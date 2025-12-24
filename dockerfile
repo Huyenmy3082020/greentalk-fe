@@ -26,7 +26,7 @@ FROM nginx:alpine
 
 # Copy file build từ stage trước
 COPY --from=builder /app/dist /usr/share/nginx/html
-
+COPY nginx.conf /etc/nginx/conf.d/default.conf
 
 EXPOSE 80
 
