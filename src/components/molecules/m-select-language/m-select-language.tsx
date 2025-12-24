@@ -18,10 +18,12 @@ export const MSelectLanguage = () => {
     i18n.changeLanguage(value);
   };
 
+  const currentLang = i18n.language.split("-")[0];
+
   return (
     <ASelect
       variant="ghost"
-      value={i18n.language}
+      value={currentLang}
       options={languageOptions}
       defaultValue={i18n.language}
       onChange={handleChangeLanguage}
