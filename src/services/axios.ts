@@ -6,6 +6,7 @@ import type { ApiResponse } from "@/types";
 
 import { ENV } from "@/lib/configs";
 import { handleAuthError, handleError } from "@/lib/error-handler";
+import i18n from "@/lib/i18n";
 
 /** Extended config để track retry status */
 interface CustomAxiosRequestConfig extends InternalAxiosRequestConfig {
@@ -51,6 +52,8 @@ const axiosInstance = axios.create({
   timeout: 5000,
   headers: {
     "Content-Type": "application/json",
+    "Accept-Language": i18n.language,
+
   },
   withCredentials: true,
 });

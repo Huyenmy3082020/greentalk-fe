@@ -67,17 +67,12 @@ export const ASelect = React.forwardRef<HTMLButtonElement, ASelectProps>(
     return (
       <div className="relative">
         {label && <AFieldLabel htmlFor={id} required={required} label={label} />}
-        <Select
-          data-slot="a-select"
-          value={value}
-          defaultValue={defaultValue}
-          onValueChange={onChange}
-        >
+        <Select value={value} defaultValue={defaultValue} onValueChange={onChange}>
           <SelectTrigger
             ref={ref}
             id={id}
             disabled={disabled}
-            className={cn(selectVariants({ size, variant }), className)}
+            className={cn("cursor-pointer", selectVariants({ size, variant }), className)}
           >
             <SelectValue placeholder={placeholder} />
           </SelectTrigger>

@@ -33,13 +33,23 @@ const router = createBrowserRouter([
       {
         path: ROUTES.AUTH.ROOT,
         Component: AuthLayout,
-        children: [...authRoutes],
+        children: [
+          {
+            index: true,
+            loader: () => {
+              return redirect(ROUTES.AUTH.LOGIN);
+            },
+          },
+          ...authRoutes,
+        ],
       },
       { path: "*", Component: NotFound },
     ],
   },
 ]);
 
-const RouterProvider = () => <ReactRouterProvider router={router} />;
+const RouterProvider = () => {
+  return <ReactRouterProvider router={router} />;
+};
 
 export default RouterProvider;
