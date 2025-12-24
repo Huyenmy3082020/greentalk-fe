@@ -1,0 +1,81 @@
+{
+  "button": {
+    "cancel": "Đóng",
+    "continue": "Tiếp tục",
+    "confirm": "Xác nhận",
+    "agree": "Đồng ý",
+    "delete": "Xoá"
+  },
+  "empty": {
+    "select": "Chưa có lựa chọn."
+  },
+  "select": {
+    "startHour": "Giờ bắt đầu",
+    "endHour": "Giờ kết thúc"
+  },
+  "sidebar": {
+    "simpleGraph": {
+      "root": "Biểu đồ đơn giản",
+      "simpleDemand": "Nhu cầu đơn giản"
+    },
+    "demandGraph": {
+      "root": "Biểu đồ nhu cầu",
+      "thirtyMinutes": "Biểu đồ nhu cầu (30 phút)",
+      "sixtyMinutes": "Biểu đồ nhu cầu (60 phút)"
+    },
+    "trendGraph": {
+      "root": "Biểu đồ xu hướng",
+      "view": "Biểu đồ xu hướng"
+    },
+    "managementGraph": {
+      "root": "Biểu đồ quản lý",
+      "realTime": "Biểu đồ quản lý (Thời gian thực)",
+      "history": "Biểu đồ quản lý (Lịch sử)"
+    },
+    "list": {
+      "root": "Danh sách",
+      "view": "Danh sách"
+    },
+    "alarm": {
+      "root": "Cảnh báo",
+      "history": "Lịch sử cảnh báo)"
+    },
+    "reports": {
+      "root": "Báo cáo / Sổ sách",
+      "dailyMonthlyYearly": "Báo cáo/Biểu mẫu",
+      "rawData": "Báo cáo dữ liệu thô",
+      "demandData": "Báo cáo dữ liệu nhu cầu"
+    },
+    "graphic": {
+      "root": "Đồ họa",
+      "view": "Đồ họa",
+      "list": "Danh sách đồ họa"
+    },
+    "control": {
+      "root": "Điều khiển/Cài đặt",
+      "settings": "Cài đặt điều khiển"
+    },
+    "solarViewR": {
+      "root": "Solar View R",
+      "pcsStatus": "Thông tin trạng thái PCS"
+    },
+    "account": {
+      "root": "Tài khoản",
+      "settings": "Cài đặt tài khoản"
+    },
+    "utility": {
+      "root": "Tiện ích",
+      "deviceSettings": "Cài đặt thiết bị",
+      "pointSettings": "Cài đặt điểm",
+      "pointGroupSettings": "Cài đặt nhóm điểm",
+      "userSettings": "Cài đặt người dùng",
+      "monitoringSettings": "Cài đặt giám sát",
+      "monitoringControlSettings": "Cài đặt giám sát & điều khiển",
+      "databaseConstruction": "Xây dựng cơ sở dữ liệu",
+      "cyclePatternSettings": "Cài đặt mẫu chu kỳ"
+    }
+  },
+  "header": {
+    "logout": "Đăng xuất"
+  }
+}

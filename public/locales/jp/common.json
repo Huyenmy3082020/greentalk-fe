@@ -1,0 +1,81 @@
+{
+  "button": {
+    "cancel": "キャンセル",
+    "continue": "続く",
+    "confirm": "確認",
+    "agree": "同意",
+    "delete": "削除"
+  },
+  "empty": {
+    "select": "オプションがまだありません。"
+  },
+  "select": {
+    "startHour": "開始時間",
+    "endHour": "終了時間"
+  },
+  "sidebar": {
+    "simpleGraph": {
+      "root": "簡易グラフ",
+      "simpleDemand": "簡易デマンド"
+    },
+    "demandGraph": {
+      "root": "デマンドグラフ",
+      "thirtyMinutes": "デマンドグラフ（30分）",
+      "sixtyMinutes": "デマンドグラフ（60分）"
+    },
+    "trendGraph": {
+      "root": "トレンドグラフ",
+      "view": "トレンドグラフ"
+    },
+    "managementGraph": {
+      "root": "管理グラフ",
+      "realTime": "管理グラフ（リアルタイム）",
+      "history": "管理グラフ（履歴）"
+    },
+    "list": {
+      "root": "リスト",
+      "view": "リスト"
+    },
+    "alarm": {
+      "root": "警報",
+      "history": "警報履歴"
+    },
+    "reports": {
+      "root": "帳票",
+      "dailyMonthlyYearly": "日報・月報・年報",
+      "rawData": "生データ帳票",
+      "demandData": "デマンドデータ帳票"
+    },
+    "graphic": {
+      "root": "グラフィック",
+      "view": "グラフィック",
+      "list": "グラフィック一覧"
+    },
+    "control": {
+      "root": "制御",
+      "settings": "制御設定"
+    },
+    "solarViewR": {
+      "root": "SolarView®",
+      "pcsStatus": "PCSステータス情報"
+    },
+    "account": {
+      "root": "アカウント",
+      "settings": "アカウント設定"
+    },
+    "utility": {
+      "root": "ユーティリティ",
+      "deviceSettings": "デバイス設定",
+      "pointSettings": "ポイント設定",
+      "pointGroupSettings": "ポイントグループ設定",
+      "userSettings": "ユーザ設定",
+      "monitoringSettings": "監視設定",
+      "monitoringControlSettings": "監視制御設定",
+      "databaseConstruction": "データベース構築",
+      "cyclePatternSettings": "サイクルパターン設定"
+    }
+  },
+  "header": {
+    "logout": "ログアウト"
+  }
+}

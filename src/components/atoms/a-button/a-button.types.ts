@@ -1,0 +1,30 @@
+import type { buttonVariants } from '@/components/ui/button';
+import type { VariantProps } from 'class-variance-authority';
+import type { ButtonHTMLAttributes } from 'react';
+
+export type AButtonVariant = VariantProps<typeof buttonVariants>['variant'];
+export type AButtonSize = VariantProps<typeof buttonVariants>['size'];
+
+/**
+ * Props for `AButton`.
+ *
+ * Extends the native button element with:
+ * - Loading state and optional loading text
+ * - Optional left and right icon slots
+ * - Variant and size tokens derived from base button variants
+ */
+export type AButtonProps = {
+  /** Whether the button is currently in a loading state. */
+  loading?: boolean;
+  /** Optional text to show while loading. Defaults to children if not provided. */
+  loadingText?: string;
+  /** Icon element displayed before the button label when not loading. */
+  iconLeft?: React.ReactNode;
+  /** Icon element displayed after the button label when not loading. */
+  iconRight?: React.ReactNode;
+} & ButtonHTMLAttributes<HTMLButtonElement> & {
+  /** Visual style variant of the button. */
+  variant?: AButtonVariant;
+  /** Size variant of the button. */
+  size?: AButtonSize;
+};

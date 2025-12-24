@@ -1,0 +1,70 @@
+"use client";
+
+import { DotIcon } from "lucide-react";
+import React from "react";
+
+import type { ATabsProps } from "./a-tabs.types";
+
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { cn } from "@/lib/utils";
+
+/**
+ * ATabs
+ *
+ * Tab component built on top of the base `Tabs` that:
+ * - Accepts a list of tab configs (label, value, content)
+ * - Automatically uses the first tab as the default when not provided
+ * - Adds visual indicator and styles for active vs inactive states
+ */
+export const ATabs = React.forwardRef<HTMLDivElement, ATabsProps>(
+  ({ tabs, defaultValue, value, onChange, className, ...props }, ref) => {
+    const firstTab = tabs[0];
+    return (
+      <Tabs
+        {...props}
+        data-slot="a-tabs"
+        ref={ref}
+        defaultValue={defaultValue ?? firstTab?.value}
+        value={value}
+        onValueChange={onChange}
+        className={cn("w-[400px]", className)}
+      >
+        <TabsList className={cn("h-10 bg-transparent p-0")}>
+          {tabs.map(
+            (tab, index) =>
+              !tab.hidden && (
+                <TabsTrigger
+                  data-label={tab.label}
+                  key={`trigger-${index}`}
+                  value={tab?.value}
+                  disabled={tab.disabled}
+                  className={cn(
+                    "group/tabs-trigger rounded-none border-x-0 border-b-muted min-w-[120px] transition-all duration-500",
+                    "data-[state=inactive]:text-muted-foreground data-[state=inactive]:font-medium",
+                    "data-[state=active]:bg-transparent data-[state=active]:shadow-none data-[state=active]:border-b-primary data-[state=active]:text-primary data-[state=active]:font-bold",
+                  )}
+                >
+                  <DotIcon
+                    size="256px"
+                    strokeWidth={3}
+                    className="group-data-[state=inactive]/tabs-trigger:invisible"
+                  />
+                  {tab.label}
+                </TabsTrigger>
+              ),
+          )}
+        </TabsList>
+        {tabs.map(
+          (tab, index) =>
+            !tab.hidden && (
+              <TabsContent key={`content-${index}`} value={tab?.value}>
+                {tab.content}
+              </TabsContent>
+            ),
+        )}
+      </Tabs>
+    );
+  },
+);
+
+ATabs.displayName = "ATabs";

@@ -1,0 +1,3 @@
+echo "🔍 Running full checks before push..."
+
+pnpm build

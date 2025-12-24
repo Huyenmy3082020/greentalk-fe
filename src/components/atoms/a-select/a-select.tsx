@@ -1,0 +1,142 @@
+import { cva } from "class-variance-authority";
+import React, { Fragment } from "react";
+import { useTranslation } from "react-i18next";
+
+import { AFieldLabel } from "../a-field";
+
+import type { ASelectEmptyProps, ASelectMenuProps, ASelectProps } from "./a-select.types";
+
+import {
+  Select,
+  SelectContent,
+  SelectGroup,
+  SelectItem,
+  SelectLabel,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
+import { cn } from "@/lib/utils";
+
+export const selectVariants = cva("w-max [&_svg]:h-4 [&_svg]:w-4", {
+  variants: {
+    size: {
+      lg: "!h-10",
+      default: "!h-9",
+      sm: "!h-8",
+    },
+    variant: {
+      default: "",
+      ghost: "border-none hover:bg-accent shadow-none",
+    },
+  },
+  defaultVariants: {
+    size: "default",
+    variant: "default",
+  },
+});
+
+/**
+ * ASelect
+ *
+ * Accessible select component that:
+ * - Supports flat option lists and grouped options
+ * - Shows an optional floating label and required indicator
+ * - Displays a customizable empty state when no options are available
+ */
+export const ASelect = React.forwardRef<HTMLButtonElement, ASelectProps>(
+  (
+    {
+      id,
+      options,
+      groups,
+      className,
+      placeholder,
+      size,
+      label,
+      required,
+      emptyText,
+      disabled,
+      value,
+      defaultValue,
+      variant,
+      onChange,
+    },
+    ref,
+  ) => {
+    const hasItems = (options && options.length > 0) || (groups && groups.length > 0);
+    return (
+      <div className="relative">
+        {label && <AFieldLabel htmlFor={id} required={required} label={label} />}
+        <Select
+          data-slot="a-select"
+          value={value}
+          defaultValue={defaultValue}
+          onValueChange={onChange}
+        >
+          <SelectTrigger
+            ref={ref}
+            id={id}
+            disabled={disabled}
+            className={cn(selectVariants({ size, variant }), className)}
+          >
+            <SelectValue placeholder={placeholder} />
+          </SelectTrigger>
+          <SelectContent>
+            {!hasItems && <ASelectEmpty emptyText={emptyText} />}
+            {options && <ASelectMenu options={options} />}
+            {groups &&
+              groups.map((group, index) => (
+                <SelectGroup>
+                  {group?.label && <SelectLabel>{group?.label}</SelectLabel>}
+                  <ASelectMenu key={index} options={group?.options} />
+                </SelectGroup>
+              ))}
+          </SelectContent>
+        </Select>
+      </div>
+    );
+  },
+);
+
+/**
+ * ASelectMenu
+ *
+ * Renders a list of `SelectItem` options for use inside `ASelect`.
+ */
+const ASelectMenu = ({ options }: ASelectMenuProps) => {
+  return (
+    <Fragment>
+      {options
+        .filter((option) => !option.hidden)
+        .map((option) => (
+          <SelectItem
+            data-slot={`select-item-${option.value}`}
+            key={option.value}
+            value={option.value}
+            disabled={option.disabled}
+          >
+            {option?.icon}
+            {option?.label}
+          </SelectItem>
+        ))}
+    </Fragment>
+  );
+};
+
+/**
+ * ASelectEmpty
+ *
+ * Simple empty state for `ASelect` that:
+ * - Shows a translated default message
+ * - Can be overridden via the `emptyText` prop
+ */
+const ASelectEmpty = ({ emptyText }: ASelectEmptyProps) => {
+  const { t } = useTranslation("common");
+  return (
+    <div data-slot="a-select-empty" className="px-3 py-2 text-sm text-muted-foreground text-center">
+      {emptyText ?? t("empty.select")}
+    </div>
+  );
+};
+
+ASelect.displayName = "ASelect";

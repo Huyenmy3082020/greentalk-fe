@@ -1,0 +1,12 @@
+MSG_FILE=$1
+
+# Lấy tên branch
+BRANCH_NAME=$(git rev-parse --abbrev-ref HEAD)
+
+# Nếu footer chưa có "branch:" thì thêm vào
+if ! grep -q "^branch:" "$MSG_FILE"; then
+  printf "\nbranch: %s\n" "$BRANCH_NAME" >> "$MSG_FILE"
+fi
+
+# Cuối cùng chạy commitlint
+pnpm commitlint --edit "$MSG_FILE"

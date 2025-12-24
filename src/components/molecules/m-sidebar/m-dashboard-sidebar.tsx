@@ -1,0 +1,51 @@
+"use client";
+
+import { SidebarIcon } from "lucide-react";
+import * as React from "react";
+
+import { AButton } from "@/components/atoms/a-button";
+import { ALogoCompany } from "@/components/atoms/a-logo/a-logo-company";
+import { NavItem } from "@/components/atoms/a-navbar/a-navbar-item";
+import {
+  Sidebar,
+  SidebarContent,
+  SidebarFooter,
+  SidebarGroup,
+  SidebarHeader,
+  SidebarMenu,
+  useSidebar,
+} from "@/components/ui/sidebar";
+import { getSidebarRoutes } from "@/lib/helpers/routes-helper";
+
+export function MDashboardSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
+  const { toggleSidebar } = useSidebar();
+
+  const sidebarRoutes = getSidebarRoutes();
+  return (
+    <Sidebar
+      collapsible="icon"
+      className="top-(--header-height) h-[calc(100svh-var(--header-height))]!"
+      {...props}
+    >
+      <SidebarHeader className="pb-0">
+        <SidebarMenu>
+          <AButton className="h-8 w-8 ml-auto" variant="ghost" size="icon" onClick={toggleSidebar}>
+            <SidebarIcon />
+          </AButton>
+        </SidebarMenu>
+      </SidebarHeader>
+      <SidebarContent>
+        <SidebarGroup className="p-4">
+          <SidebarMenu className="gap-0">
+            {sidebarRoutes.map((route) => (
+              <NavItem key={route.path} route={route} />
+            ))}
+          </SidebarMenu>
+        </SidebarGroup>
+      </SidebarContent>
+      <SidebarFooter>
+        <ALogoCompany size="lg" />
+      </SidebarFooter>
+    </Sidebar>
+  );
+}

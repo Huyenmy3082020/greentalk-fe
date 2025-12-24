@@ -1,0 +1,81 @@
+{
+  "button": {
+    "cancel": "Cancel",
+    "continue": "Continue",
+    "confirm": "Confirm",
+    "agree": "Agree",
+    "delete": "Delete"
+  },
+  "empty": {
+    "select": "No options yet."
+  },
+  "select": {
+    "startHour": "Start Hour",
+    "endHour": "End Hour"
+  },
+  "sidebar": {
+    "simpleGraph": {
+      "root": "Simple Graph",
+      "simpleDemand": "Simple Demand"
+    },
+    "demandGraph": {
+      "root": "Demand Graph",
+      "thirtyMinutes": "Demand Graph (30 minutes)",
+      "sixtyMinutes": "Demand Graph (60 minutes)"
+    },
+    "trendGraph": {
+      "root": "Trend Graph",
+      "view": "Trend Graph"
+    },
+    "managementGraph": {
+      "root": "Management Graph",
+      "realTime": "Management Graph (Real-Time)",
+      "history": "Management Graph (History)"
+    },
+    "list": {
+      "root": "List",
+      "view": "List"
+    },
+    "alarm": {
+      "root": "Alarm",
+      "history": "Alarm History"
+    },
+    "reports": {
+      "root": "Reports",
+      "dailyMonthlyYearly": "Daily/Monthly/Yearly",
+      "rawData": "Raw Data Report",
+      "demandData": "Demand Data Report"
+    },
+    "graphic": {
+      "root": "Graphic",
+      "view": "Graphic",
+      "list": "Graphic List"
+    },
+    "control": {
+      "root": "Control",
+      "settings": "Control Settings"
+    },
+    "solarViewR": {
+      "root": "Solar View R",
+      "pcsStatus": "PCS Status Information"
+    },
+    "account": {
+      "root": "Account",
+      "settings": "Account Settings"
+    },
+    "utility": {
+      "root": "Utility",
+      "deviceSettings": "Device Settings",
+      "pointSettings": "Point Settings",
+      "pointGroupSettings": "Point Group Settings",
+      "userSettings": "User Settings",
+      "monitoringSettings": "Monitoring Settings",
+      "monitoringControlSettings": "Monitoring/Control Settings",
+      "databaseConstruction": "Database Construction",
+      "cyclePatternSettings": "Cycle Pattern Settings"
+    }
+  },
+  "header": {
+    "logout": "Logout"
+  }
+}

@@ -1,0 +1,33 @@
+/**
+ * Centralized query key definitions.
+ *
+ * Used to centrally define and manage `queryKey`
+ * for `useQuery`, `useInfiniteQuery`, `useMutation` (invalidateQueries)
+ * in React Query, helps:
+ * - Avoid hard-coding queryKey scattered throughout the code
+ * - Easy to reuse and refactor
+ * - Ensure type-safety with `as const`
+ *
+ * Usage:
+ *
+ * useQuery({
+ *   queryKey: QUERY_KEYS.AUTH.ME,
+ *   queryFn: fetchMe,
+ * })
+ *
+ * useQuery({
+ *   queryKey: QUERY_KEYS.USERS.DETAIL({id}),
+ *   queryFn: fetchMe,
+ * })
+ *
+ * Example:
+ *
+ * USERS: {
+ *    DETAIL: (id: string) => ['user', 'detail', id] as const,
+ * }
+ */
+export const QUERY_KEYS = {
+  AUTH: {
+    ME: ["auth", "me"] as const,
+  },
+} as const;

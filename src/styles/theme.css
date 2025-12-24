@@ -1,0 +1,398 @@
+/**
+ * THEME CONFIGURATION
+ * ===================
+ *
+ * This file contains all color and design token definitions for the application.
+ * Colors are defined using OKLCH color space for better perceptual uniformity.
+ *
+ * COLOR SYSTEM OVERVIEW:
+ * ---------------------
+ * The theme uses a semantic color naming system where each color has a specific purpose:
+ *
+ * 1. BASE COLORS (background, foreground)
+ *    - Used for main page background and primary text
+ *
+ * 2. SURFACE COLORS (card, popover)
+ *    - Used for elevated surfaces like cards, modals, dropdowns
+ *
+ * 3. SEMANTIC COLORS (primary, secondary, accent, destructive)
+ *    - Primary: Main brand color, used for CTAs and important actions
+ *    - Secondary: Supporting color for less prominent actions
+ *    - Accent: Highlights and emphasis
+ *    - Destructive: Error states, delete actions, warnings
+ *
+ * 4. NEUTRAL COLORS (muted, border, input)
+ *    - Used for borders, disabled states, placeholders
+ *
+ * 5. INTERACTIVE COLORS (ring)
+ *    - Focus rings and interactive element highlights
+ *
+ * 6. CHART COLORS (chart-1 through chart-5)
+ *    - Predefined colors for data visualization
+ *
+ * 7. SIDEBAR COLORS (sidebar-*)
+ *    - Specific colors for sidebar navigation component
+ *
+ * OKLCH COLOR FORMAT:
+ * ------------------
+ * Colors use OKLCH format: oklch(lightness chroma hue)
+ * - Lightness: 0-1 (0 = black, 1 = white)
+ * - Chroma: 0-0.4 (saturation, 0 = grayscale)
+ * - Hue: 0-360 (color wheel position)
+ *
+ * Example: oklch(0.5 0.2 180) = medium lightness, moderate saturation, cyan hue
+ *
+ * HOW TO UPDATE COLORS:
+ * --------------------
+ * 1. Get color values from designer (hex, rgb, or OKLCH)
+ * 2. Convert to OKLCH if needed (use online converter or design tool)
+ * 3. Update the corresponding variable in :root (light mode) or .dark (dark mode)
+ * 4. Ensure contrast ratios meet WCAG AA standards (4.5:1 for text, 3:1 for UI)
+ * 5. Test in both light and dark modes
+ *
+ * DESIGNER HANDOFF:
+ * ----------------
+ * When designer provides color palette:
+ * - Ask for both light and dark mode variants
+ * - Request semantic mapping (which color = primary, secondary, etc.)
+ * - Get accessibility contrast ratios verified
+ * - Request OKLCH values if possible, or provide hex/rgb for conversion
+ */
+
+/**
+ * RADIUS TOKENS
+ * -------------
+ * Border radius values for consistent rounded corners across components.
+ * All radius values are calculated relative to the base --radius value.
+ */
+:root {
+  /* Base radius - adjust this to change all rounded corners globally */
+  --radius: 0.625rem; /* 10px - default border radius */
+}
+
+/**
+ * LIGHT MODE COLOR DEFINITIONS
+ * =============================
+ * These colors are used when the application is in light mode.
+ * Ensure sufficient contrast for readability (WCAG AA: 4.5:1 for normal text).
+ */
+
+:root {
+  /* ============================================
+     BASE COLORS - Page foundation
+     ============================================ */
+
+  /**
+   * --background
+   * Main page background color.
+   * Usage: body background, main container backgrounds
+   * Contrast: Must contrast with --foreground (text)
+   */
+  --background: oklch(1 0 0); /* Pure white */
+
+  /**
+   * --foreground
+   * Primary text color for main content.
+   * Usage: body text, headings, primary content
+   * Contrast: Must contrast with --background
+   */
+  --foreground: oklch(0.2077 0.0398 265.75); /* Dark slate - near black */
+
+  /* ============================================
+     SURFACE COLORS - Elevated elements
+     ============================================ */
+
+  /**
+   * --card
+   * Background color for card components.
+   * Usage: Card backgrounds, elevated panels
+   * Contrast: Must contrast with --card-foreground
+   */
+  --card: oklch(1 0 0); /* White */
+
+  /**
+   * --card-foreground
+   * Text color inside cards.
+   * Usage: Card content text
+   */
+  --card-foreground: oklch(0.145 0 0); /* Very dark gray */
+
+  /**
+   * --popover
+   * Background color for popover/dropdown menus.
+   * Usage: Dropdowns, tooltips, context menus
+   * Contrast: Must contrast with --popover-foreground
+   */
+  --popover: oklch(1 0 0); /* White */
+
+  /**
+   * --popover-foreground
+   * Text color inside popovers.
+   * Usage: Popover menu items, tooltip text
+   */
+  --popover-foreground: oklch(0.145 0 0); /* Very dark gray */
+
+  /* ============================================
+     SEMANTIC COLORS - Brand and actions
+     ============================================ */
+
+  /**
+   * --primary
+   * Main brand color for primary actions.
+   * Usage: Primary buttons, links, active states, brand elements
+   * This is your main brand color - update with designer's primary color
+   * Contrast: Must contrast with --primary-foreground
+   */
+  --primary: oklch(0.5615 0.1733 143.87); /* Dark gray/black - REPLACE WITH BRAND COLOR */
+
+  /**
+   * --primary-foreground
+   * Text color on primary-colored backgrounds.
+   * Usage: Text inside primary buttons, text on primary backgrounds
+   */
+  --primary-foreground: oklch(0.985 0 0); /* Near white */
+
+  /**
+   * --secondary
+   * Supporting color for secondary actions.
+   * Usage: Secondary buttons, less prominent elements
+   * Contrast: Must contrast with --secondary-foreground
+   */
+  --secondary: oklch(0.97 0 0); /* Light gray */
+
+  /**
+   * --secondary-foreground
+   * Text color on secondary-colored backgrounds.
+   * Usage: Text inside secondary buttons
+   */
+  --secondary-foreground: oklch(0.205 0 0); /* Dark gray */
+
+  /**
+   * --accent
+   * Accent color for highlights and emphasis.
+   * Usage: Hover states, highlights, emphasis elements
+   * Contrast: Must contrast with --accent-foreground
+   */
+  --accent: oklch(0.97 0 0); /* Light gray */
+
+  /**
+   * --accent-foreground
+   * Text color on accent-colored backgrounds.
+   * Usage: Text on accent backgrounds
+   */
+  --accent-foreground: oklch(0.205 0 0); /* Dark gray */
+
+  /**
+   * --destructive
+   * Color for destructive/dangerous actions.
+   * Usage: Delete buttons, error states, warning messages
+   * Typically red/orange - ensure it stands out
+   * Contrast: Must contrast with --destructive-foreground
+   */
+  --destructive: oklch(0.577 0.245 27.325); /* Red-orange */
+
+  /* ============================================
+     NEUTRAL COLORS - Borders and muted elements
+     ============================================ */
+
+  /**
+   * --muted
+   * Muted background color for subtle elements.
+   * Usage: Disabled states, subtle backgrounds, inactive elements
+   * Contrast: Must contrast with --muted-foreground
+   */
+  --muted: oklch(0.97 0 0); /* Light gray */
+
+  /**
+   * --muted-foreground
+   * Text color for muted/secondary content.
+   * Usage: Placeholder text, helper text, secondary information
+   */
+  --muted-foreground: oklch(0.556 0 0); /* Medium gray */
+
+  /**
+   * --border
+   * Default border color for dividers and outlines.
+   * Usage: Input borders, card borders, dividers
+   */
+  --border: oklch(0.922 0 0); /* Light gray border */
+
+  /**
+   * --input
+   * Background color for input fields.
+   * Usage: Text inputs, selects, textareas
+   * Slightly different from background for visual separation
+   */
+  --input: oklch(0.922 0 0); /* Light gray */
+
+  /**
+   * --ring
+   * Color for focus rings and interactive highlights.
+   * Usage: Focus states, active element indicators
+   * Should be visible but not overwhelming
+   */
+  --ring: oklch(0.5615 0.1733 143.87); /* Medium gray */
+
+  /* ============================================
+     CHART COLORS - Data visualization
+     ============================================ */
+
+  /**
+   * Chart colors for data visualization components.
+   * These should be distinct and colorblind-friendly.
+   * Usage: Charts, graphs, data visualizations
+   *
+   * --chart-1: First data series color
+   * --chart-2: Second data series color
+   * --chart-3: Third data series color
+   * --chart-4: Fourth data series color
+   * --chart-5: Fifth data series color
+   */
+  --chart-1: oklch(0.646 0.222 41.116); /* Yellow-orange */
+  --chart-2: oklch(0.6 0.118 184.704); /* Cyan-blue */
+  --chart-3: oklch(0.398 0.07 227.392); /* Blue */
+  --chart-4: oklch(0.828 0.189 84.429); /* Yellow-green */
+  --chart-5: oklch(0.769 0.188 70.08); /* Yellow */
+
+  /* ============================================
+     SIDEBAR COLORS - Navigation sidebar
+     ============================================ */
+
+  /**
+   * Sidebar-specific colors for navigation components.
+   * These can match or differ from main theme colors.
+   */
+
+  /**
+   * --sidebar
+   * Background color for sidebar navigation.
+   */
+  --sidebar: oklch(1 0 0); /* Near white */
+
+  /**
+   * --sidebar-foreground
+   * Text color in sidebar.
+   */
+  --sidebar-foreground: oklch(0.145 0 0); /* Very dark gray */
+
+  /**
+   * --sidebar-primary
+   * Primary color for sidebar active states.
+   */
+  --sidebar-primary: oklch(0.205 0 0); /* Dark gray */
+
+  /**
+   * --sidebar-primary-foreground
+   * Text color on sidebar primary elements.
+   */
+  --sidebar-primary-foreground: oklch(0.985 0 0); /* Near white */
+
+  /**
+   * --sidebar-accent
+   * Accent color for sidebar hover states.
+   */
+  --sidebar-accent: oklch(0.97 0 0); /* Light gray */
+
+  /**
+   * --sidebar-accent-foreground
+   * Text color on sidebar accent elements.
+   */
+  --sidebar-accent-foreground: oklch(0.205 0 0); /* Dark gray */
+
+  /**
+   * --sidebar-border
+   * Border color for sidebar dividers.
+   */
+  --sidebar-border: oklch(0.922 0 0); /* Light gray */
+
+  /**
+   * --sidebar-ring
+   * Focus ring color for sidebar interactive elements.
+   */
+  --sidebar-ring: oklch(0.708 0 0); /* Medium gray */
+}
+
+/**
+ * DARK MODE COLOR DEFINITIONS
+ * ===========================
+ * These colors are used when the application is in dark mode.
+ * Ensure sufficient contrast for readability in low-light conditions.
+ *
+ * NOTE: When updating colors, always update both :root and .dark sections
+ * to maintain consistency across light and dark modes.
+ */
+
+.dark {
+  /* ============================================
+     BASE COLORS - Dark mode foundation
+     ============================================ */
+
+  --background: oklch(0.145 0 0); /* Very dark gray - dark mode background */
+  --foreground: oklch(0.985 0 0); /* Near white - dark mode text */
+
+  /* ============================================
+     SURFACE COLORS - Dark mode surfaces
+     ============================================ */
+
+  --card: oklch(0.205 0 0); /* Dark gray - elevated in dark mode */
+  --card-foreground: oklch(0.985 0 0); /* Near white */
+  --popover: oklch(0.205 0 0); /* Dark gray */
+  --popover-foreground: oklch(0.985 0 0); /* Near white */
+
+  /* ============================================
+     SEMANTIC COLORS - Dark mode brand colors
+     ============================================ */
+
+  /**
+   * In dark mode, primary is often lighter for visibility.
+   * Update this with your brand color's dark mode variant.
+   */
+  --primary: oklch(0.922 0 0); /* Light gray - REPLACE WITH BRAND COLOR DARK MODE */
+  --primary-foreground: oklch(0.205 0 0); /* Dark gray */
+
+  --secondary: oklch(0.269 0 0); /* Medium-dark gray */
+  --secondary-foreground: oklch(0.985 0 0); /* Near white */
+
+  --muted: oklch(0.269 0 0); /* Medium-dark gray */
+  --muted-foreground: oklch(0.708 0 0); /* Medium gray */
+
+  --accent: oklch(0.269 0 0); /* Medium-dark gray */
+  --accent-foreground: oklch(0.985 0 0); /* Near white */
+
+  --destructive: oklch(0.704 0.191 22.216); /* Brighter red for dark mode */
+
+  /* ============================================
+     NEUTRAL COLORS - Dark mode borders
+     ============================================ */
+
+  --border: oklch(1 0 0 / 10%); /* White with 10% opacity */
+  --input: oklch(1 0 0 / 15%); /* White with 15% opacity */
+  --ring: oklch(0.556 0 0); /* Medium gray */
+
+  /* ============================================
+     CHART COLORS - Dark mode charts
+     ============================================ */
+
+  /**
+   * Chart colors may need adjustment for dark mode visibility.
+   * Ensure they remain distinct and visible on dark backgrounds.
+   */
+  --chart-1: oklch(0.488 0.243 264.376); /* Adjusted purple */
+  --chart-2: oklch(0.696 0.17 162.48); /* Adjusted cyan */
+  --chart-3: oklch(0.769 0.188 70.08); /* Yellow */
+  --chart-4: oklch(0.627 0.265 303.9); /* Adjusted magenta */
+  --chart-5: oklch(0.645 0.246 16.439); /* Adjusted orange */
+
+  /* ============================================
+     SIDEBAR COLORS - Dark mode sidebar
+     ============================================ */
+
+  --sidebar: oklch(0.205 0 0); /* Dark gray */
+  --sidebar-foreground: oklch(0.985 0 0); /* Near white */
+  --sidebar-primary: oklch(0.488 0.243 264.376); /* Purple accent */
+  --sidebar-primary-foreground: oklch(0.985 0 0); /* Near white */
+  --sidebar-accent: oklch(0.269 0 0); /* Medium-dark gray */
+  --sidebar-accent-foreground: oklch(0.985 0 0); /* Near white */
+  --sidebar-border: oklch(1 0 0 / 10%); /* White with 10% opacity */
+  --sidebar-ring: oklch(0.556 0 0); /* Medium gray */
+}
