@@ -1,6 +1,6 @@
 # Architecture Overview
 
-Tài liệu này mô tả kiến trúc tổng thể của project.
+This document describes the overall architecture of the project.
 
 ## 🏗️ Tech Stack
 
@@ -28,7 +28,7 @@ green-talk-fe/
 │   ├── components/             # Reusable components
 │   │   ├── atoms/              # Atomic Design: Atoms
 │   │   ├── molecules/          # Atomic Design: Molecules
-│   │   ├── organisms/         # Atomic Design: Organisms
+│   │   ├── organisms/          # Atomic Design: Organisms
 │   │   ├── layouts/            # Layout components
 │   │   └── ui/                 # Shadcn UI components
 │   │
@@ -74,10 +74,10 @@ green-talk-fe/
 │   │
 │   └── types/                  # TypeScript types
 │       ├── api.types.ts        # API response types
-│       ├── auth.types.ts        # Auth-related types
-│       ├── common.types.ts      # Common utility types
-│       ├── error.types.ts       # Error types
-│       └── index.ts             # Type exports
+│       ├── auth.types.ts       # Auth-related types
+│       ├── common.types.ts     # Common utility types
+│       ├── error.types.ts      # Error types
+│       └── index.ts            # Type exports
 │
 ├── docs/                       # Documentation
 ├── public/                     # Static assets
@@ -99,9 +99,9 @@ API Call via axiosInstance (src/services/axios.ts)
   ↓
 Success → Update Zustand Store (src/stores/auth.store.ts)
   ↓
-Update localStorage (STORAGE_KEYS từ src/lib/configs/storage-keys.ts)
+Update localStorage (STORAGE_KEYS from src/lib/configs/storage-keys.ts)
   ↓
-Redirect to Dashboard (ROUTES từ src/lib/configs/routes.ts)
+Redirect to Dashboard (ROUTES from src/lib/configs/routes.ts)
 ```
 
 ### Data Fetching Flow
@@ -138,31 +138,31 @@ Show Toast / Redirect (if auth error)
 
 ## 🛡️ Error Handling
 
-Error handling được tổ chức trong `src/lib/` và `src/types/`:
+Error handling is organized in `src/lib/` and `src/types/`:
 
-1. **Error Types** (`src/types/error.types.ts`): Định nghĩa ErrorCode enum và AppError interface
+1. **Error Types** (`src/types/error.types.ts`): Defines ErrorCode enum and AppError interface
 2. **Error Handler** (`src/lib/error-handler.ts`):
-   - Convert Axios errors thành AppError format
+   - Convert Axios errors to AppError format
    - Show error toast notifications
-   - Handle authentication errors và redirect
-3. **Axios Interceptor** (`src/services/axios.ts`): Xử lý HTTP errors (401, 403, 500, etc.)
-4. **Error Boundary** (`src/app/error-boundary.tsx`): Catch React errors
+   - Handle authentication errors and redirects
+3. **Axios Interceptor** (`src/services/axios.ts`): Handles HTTP errors (401, 403, 500, etc.)
+4. **Error Boundary** (`src/app/error-boundary.tsx`): Catches React runtime errors
 
 ## 🔐 Security
 
-- **Token Storage:** localStorage (có thể chuyển sang httpOnly cookies)
-- **Token Refresh:** Tự động refresh khi token hết hạn
-- **Route Protection:** Middleware check authentication
-- **XSS Protection:** React tự động escape
-- **CSRF Protection:** withCredentials trong Axios
+- **Token Storage:** localStorage (can be migrated to httpOnly cookies)
+- **Token Refresh:** Automatically refresh when token expires
+- **Route Protection:** Middleware checks authentication
+- **XSS Protection:** React auto-escaping
+- **CSRF Protection:** withCredentials in Axios
 
 ## 📦 State Management Strategy
 
 - **Server State:** TanStack Query (caching, refetching, mutations)
-  - Query keys được định nghĩa trong `src/lib/configs/query-keys.ts`
-  - Service hooks trong `src/services/hooks/`
+  - Query keys are defined in `src/lib/configs/query-keys.ts`
+  - Service hooks are in `src/services/hooks/`
 - **Client State:** Zustand (auth, UI state)
-  - Stores trong `src/stores/`
+  - Stores under `src/stores/`
 - **Form State:** React Hook Form (local form state)
 - **URL State:** React Router (query params, route params)
 
@@ -205,7 +205,7 @@ Error handling được tổ chức trong `src/lib/` và `src/types/`:
 
 ### Import Paths
 
-Project sử dụng path aliases được định nghĩa trong `tsconfig.json`:
+The project uses path aliases defined in `tsconfig.json`:
 
 - `@/` → `src/`
 - `@app/` → `src/app/`
@@ -218,7 +218,7 @@ Project sử dụng path aliases được định nghĩa trong `tsconfig.json`:
 
 ### Configuration Organization
 
-Tất cả configs được tổ chức trong `src/lib/configs/`:
+All configs are organized in `src/lib/configs/`:
 
 - **api-endpoints.ts**: API endpoint paths
 - **routes.ts**: Frontend route paths
@@ -231,20 +231,20 @@ Tất cả configs được tổ chức trong `src/lib/configs/`:
 
 ### Type Organization
 
-Types được tổ chức theo domain trong `src/types/`:
+Types are organized by domain in `src/types/`:
 
 - **api.types.ts**: API response/request types
 - **auth.types.ts**: Authentication-related types
 - **common.types.ts**: Common utility types
-- **error.types.ts**: Error types và ErrorCode enum
+- **error.types.ts**: Error types and ErrorCode enum
 
 ### Service Organization
 
-Services được tổ chức trong `src/services/`:
+Services are organized under `src/services/`:
 
 - **api/**: API service functions (auth.service.ts, etc.)
 - **hooks/**: Service hooks (useAuth.ts, etc.)
-- **axios.ts**: Axios instance với interceptors
+- **axios.ts**: Axios instance with interceptors
 
 ---
 

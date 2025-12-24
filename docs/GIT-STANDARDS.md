@@ -24,7 +24,7 @@
 
 ✅ Correct:
 
-- GRNT-1200
+- GTRF-1200
 
 ❌ Incorrect:
 
