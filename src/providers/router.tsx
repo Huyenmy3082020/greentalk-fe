@@ -5,7 +5,7 @@ import NotFound from "@/app/not-found";
 import { DashboardLayout } from "@/layouts";
 import { ROUTES } from "@/lib/configs";
 import { dashboardRoutes, authRoutes, DEFAULT_ROUTE } from "@/lib/configs/routes";
-import { protectedRouteLoader, authRouteLoader } from "@/lib/helpers/route-loaders";
+import { protectedRouteLoader, authRouteLoader } from "@/lib/helpers/routes-loaders";
 
 const router = createBrowserRouter([
   {

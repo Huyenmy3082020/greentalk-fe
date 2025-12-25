@@ -1,3 +1,3 @@
 export default function SimpleDemandPage() {
-  return <div>Simple Demand Page</div>;
+  return <div></div>;
 }

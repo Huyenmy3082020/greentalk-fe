@@ -1,3 +1,3 @@
 export default function UserSettingsPage() {
-  return <div>User Settings Page</div>;
+  return <div></div>;
 }

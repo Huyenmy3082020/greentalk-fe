@@ -1,5 +1,6 @@
 import { dashboardRouteConfig } from "../configs/routes";
 
+import type { ABreadcrumbItem } from "@/components/atoms/a-breadcrumb";
 import type { MenuList, RouteConfig } from "@/types";
 import type { RouteObject } from "react-router";
 
@@ -114,8 +115,8 @@ export function isPathActive(
 }
 
 // Get breadcrumb items from path
-export function getBreadcrumbs(path: string): { title: string; path: string }[] {
-  const breadcrumbs: { title: string; path: string }[] = [];
+export function getBreadcrumbs(path: string): ABreadcrumbItem[] {
+  const breadcrumbs: ABreadcrumbItem[] = [];
 
   const findBreadcrumbs = (routes: RouteConfig[], targetPath: string): boolean => {
     for (const route of routes) {

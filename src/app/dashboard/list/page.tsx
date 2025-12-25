@@ -1,3 +1,3 @@
 export default function ListPage() {
-  return <div>List Page</div>;
+  return <div></div>;
 }
