@@ -14,6 +14,10 @@ const router = createBrowserRouter([
     Component: RootLayout,
     children: [
       {
+        index: true,
+        loader: () => redirect(DEFAULT_ROUTE),
+      },
+      {
         path: ROUTES.DASHBOARD.ROOT,
         loader: protectedRouteLoader,
         Component: DashboardLayout,
