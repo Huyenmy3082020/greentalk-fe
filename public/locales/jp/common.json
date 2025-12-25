@@ -77,5 +77,17 @@
   },
   "header": {
     "logout": "ログアウト"
+  },
+  "notFound": {
+    "noPage": "ページが見つかりません",
+    "noUrl": "アクセスしたページは存在しません。",
+    "goDashboard": "ダッシュボードへ",
+    "goLogin": "ログインへ"
+  },
+  "errorBoundary": {
+    "routeErrorLabel": "ルートエラー",
+    "unexpectedLabel": "予期しないエラー",
+    "errorTitle": "エラーが発生しました",
+    "tryAgain": "もう一度お試しいただくか、詳細はコンソールをご確認ください。"
   }
 }

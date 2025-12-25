@@ -3,7 +3,7 @@ import { AMultiSelect } from "./a-multi-select";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 
 const meta: Meta<typeof AMultiSelect> = {
-  title: "Atom/AMultiSelect",
+  title: "Atoms/AMultiSelect",
   component: AMultiSelect,
   parameters: {
     layout: "centered",

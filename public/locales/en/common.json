@@ -20,8 +20,8 @@
     },
     "demandGraph": {
       "root": "Demand Graph",
-      "thirtyMinutes": "Demand Graph (30 minutes)",
-      "sixtyMinutes": "Demand Graph (60 minutes)"
+      "thirtyMinutes": "30 minutes",
+      "sixtyMinutes": "60 minutes"
     },
     "trendGraph": {
       "root": "Trend Graph",
@@ -29,8 +29,8 @@
     },
     "managementGraph": {
       "root": "Management Graph",
-      "realTime": "Management Graph (Real-Time)",
-      "history": "Management Graph (History)"
+      "realTime": "Real-Time",
+      "history": "History"
     },
     "list": {
       "root": "List",
@@ -70,12 +70,24 @@
       "pointGroupSettings": "Point Group Settings",
       "userSettings": "User Settings",
       "monitoringSettings": "Monitoring Settings",
-      "monitoringControlSettings": "Monitoring/Control Settings",
+      "monitoringControlSettings": "Monitoring/Control",
       "databaseConstruction": "Database Construction",
       "cyclePatternSettings": "Cycle Pattern Settings"
     }
   },
   "header": {
     "logout": "Logout"
+  },
+  "notFound": {
+    "noPage": "Page Not Found",
+    "noUrl": "The page you are looking for does not exist.",
+    "goDashboard": "Go to Dashboard",
+    "goLogin": "Go to Login"
+  },
+  "errorBoundary": {
+    "routeErrorLabel": "Route Error",
+    "unexpectedLabel": "Unexpected Error",
+    "errorTitle": "An error occurred",
+    "tryAgain": "Please try again or check the console for details."
   }
 }

@@ -11,3 +11,6 @@ export { SolarViewIcon } from "./solar-view-icon";
 export { TrendGrapIcon } from "./trend-grap-icon";
 export { UtilitiesIcon } from "./utilities-icon";
 export { WarningIcon } from "./warning-icon";
+export { VietNamIcon } from "./vietnam-icon";
+export { EnglishIcon } from "./english-icon";
+export { JapanIcon } from "./japan-icon";
