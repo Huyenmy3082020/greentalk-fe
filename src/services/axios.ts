@@ -53,7 +53,7 @@ const processQueue = (error: AxiosError | null): void => {
 };
 
 /** Get current language to send with requests; fallback to i18n fallbackLng */
-const getAcceptLanguage = () => i18n.resolvedLanguage ?? i18n.language ?? "jp";
+const getAcceptLanguage = () => i18n.resolvedLanguage ?? i18n.language ?? "ja";
 
 const axiosInstance = axios.create({
   baseURL: ENV.VITE_API_URL,
