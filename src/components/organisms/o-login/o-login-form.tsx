@@ -39,6 +39,7 @@ export const OLoginForm = () => {
       id: user?.userId ?? "",
       password: "",
     },
+    shouldFocusError: true,
   });
 
   const onSubmit = async (data: LoginFormData) => {
@@ -58,6 +59,11 @@ export const OLoginForm = () => {
       },
     });
   };
+
+  const handleInputChange = () => {
+    if (!form.formState.errors.root) return;
+    form.clearErrors("root"); // Delete error api when user input
+  };
   return (
     <form onSubmit={form.handleSubmit(onSubmit)} className="gap-0 space-y-6">
       <FieldGroup>
@@ -70,6 +76,10 @@ export const OLoginForm = () => {
               <AInput
                 {...field}
                 value={field.value}
+                onChange={(e) => {
+                  field.onChange(e);
+                  handleInputChange();
+                }}
                 id={field.name}
                 aria-invalid={fieldState.invalid}
                 label="ID"
@@ -88,6 +98,10 @@ export const OLoginForm = () => {
               <Field data-invalid={fieldState.invalid} className="gap-1">
                 <MInputPassword
                   {...field}
+                  onChange={(e) => {
+                    field.onChange(e);
+                    handleInputChange();
+                  }}
                   id="password"
                   aria-invalid={fieldState.invalid}
                   label={t("form.password")}
