@@ -29,8 +29,8 @@
     },
     "managementGraph": {
       "root": "Biểu đồ quản lý",
-      "realTime": "Biểu đồ quản lý (Thời gian thực)",
-      "history": "Biểu đồ quản lý (Lịch sử)"
+      "realTime": "Thời gian thực",
+      "history": "Lịch sử"
     },
     "list": {
       "root": "Danh sách",
@@ -70,12 +70,24 @@
       "pointGroupSettings": "Cài đặt nhóm điểm",
       "userSettings": "Cài đặt người dùng",
       "monitoringSettings": "Cài đặt giám sát",
-      "monitoringControlSettings": "Cài đặt giám sát & điều khiển",
+      "monitoringControlSettings": "Giám sát & điều khiển",
       "databaseConstruction": "Xây dựng cơ sở dữ liệu",
       "cyclePatternSettings": "Cài đặt mẫu chu kỳ"
     }
   },
   "header": {
     "logout": "Đăng xuất"
+  },
+  "notFound": {
+    "noPage": "Không tìm thấy trang",
+    "noUrl": "Đường dẫn bạn truy cập không tồn tại.",
+    "goDashboard": "Về Dashboard",
+    "goLogin": "Đi tới Đăng nhập"
+  },
+  "errorBoundary": {
+    "routeErrorLabel": "Lỗi Route",
+    "unexpectedLabel": "Lỗi không mong đợi",
+    "errorTitle": "Đã có lỗi xảy ra",
+    "tryAgain": "Vui lòng thử lại hoặc kiểm tra console để biết chi tiết."
   }
 }

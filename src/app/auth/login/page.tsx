@@ -12,7 +12,7 @@ export default function LoginPage() {
   return (
     <div className="flex min-h-screen relative">
       <div className="hidden md:flex md:w-full xl:w-2/3 relative transition-all duration-200">
-        <div className="absolute inset-0 h-full bg-[#47FB6E66] z-50"></div>
+        <div className="absolute inset-0 h-full bg-[#47FB6E66] z-10"></div>
         <img
           src={LoginBackground}
           alt="Green landscape"
@@ -20,7 +20,7 @@ export default function LoginPage() {
         />
       </div>
 
-      <div className="md:absolute z-100 h-screen right-0 top-0 bottom-0 flex flex-col w-full md:w-1/2 lg:w-1/3 xl:w-1/3 items-center justify-center bg-background p-8 transition-all duration-200">
+      <div className="md:absolute z-20 h-screen right-0 top-0 bottom-0 flex flex-col w-full md:w-1/2 lg:w-1/3 xl:w-1/3 items-center justify-center bg-background p-8 transition-all duration-200">
         <div className="absolute top-5 right-5">
           <MSelectLanguage />
         </div>

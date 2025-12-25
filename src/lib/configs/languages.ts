@@ -1,7 +1,7 @@
-import { GlobeIcon } from "lucide-react";
+import { EnglishIcon, JapanIcon, VietNamIcon } from "@/components/atoms/a-icon";
 
 export const LANGUAGES = [
-  { value: "vi", label: "VIE", icon: GlobeIcon },
-  { value: "jp", label: "JPN", icon: GlobeIcon },
-  { value: "en", label: "ENG", icon: GlobeIcon },
+  { value: "jp", label: "日本語", icon: JapanIcon },
+  { value: "vi", label: "Việt Nam", icon: VietNamIcon },
+  { value: "en", label: "English", icon: EnglishIcon },
 ];
