@@ -13,7 +13,7 @@ import { ACheckbox } from "@/components/atoms/a-checkbox";
 import { AInput } from "@/components/atoms/a-input";
 import { MInputPassword } from "@/components/molecules/m-input-password";
 import { Field, FieldError, FieldGroup } from "@/components/ui/field";
-import { encryptKey } from "@/lib/helpers/encrypt-key";
+import { encryptKey } from "@/lib/helpers/encrypt-helper";
 import { useAuth } from "@/services/hooks";
 
 const loginSchema = (t: TFunction) =>
