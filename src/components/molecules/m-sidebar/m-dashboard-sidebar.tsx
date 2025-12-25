@@ -16,6 +16,7 @@ import {
   useSidebar,
 } from "@/components/ui/sidebar";
 import { getSidebarRoutes } from "@/lib/helpers/routes-helper";
+import { cn } from "@/lib/utils";
 import { useAuthStore } from "@/stores";
 
 export function MDashboardSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
@@ -32,8 +33,15 @@ export function MDashboardSidebar({ ...props }: React.ComponentProps<typeof Side
     >
       <SidebarHeader className="pb-0">
         <SidebarMenu>
-          <AButton className="h-8 w-8 ml-auto" variant="ghost" size="icon" onClick={toggleSidebar}>
-            <SidebarIcon />
+          <AButton
+            className={cn(
+              "ml-auto p-2! transition-all duration-700 ease-linear",
+              "group-data-[collapsible=icon]:mx-auto",
+            )}
+            variant="ghost"
+            onClick={toggleSidebar}
+          >
+            <SidebarIcon className="size-6!" />
           </AButton>
         </SidebarMenu>
       </SidebarHeader>

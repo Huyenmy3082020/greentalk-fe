@@ -1,4 +1,9 @@
-import axios, { AxiosError, type AxiosRequestConfig, type InternalAxiosRequestConfig } from "axios";
+import axios, {
+  AxiosError,
+  type AxiosRequestConfig,
+  type AxiosRequestHeaders,
+  type InternalAxiosRequestConfig,
+} from "axios";
 
 import { authService } from "./api";
 
@@ -47,19 +52,25 @@ const processQueue = (error: AxiosError | null): void => {
   failedQueue = [];
 };
 
+/** Get current language to send with requests; fallback to i18n fallbackLng */
+const getAcceptLanguage = () => i18n.resolvedLanguage ?? i18n.language ?? "jp";
+
 const axiosInstance = axios.create({
   baseURL: ENV.VITE_API_URL,
   timeout: 5000,
   headers: {
     "Content-Type": "application/json",
-    "Accept-Language": i18n.language,
-
+    "Accept-Language": getAcceptLanguage(),
   },
   withCredentials: true,
 });
 
 axiosInstance.interceptors.request.use(
   (config) => {
+    // Always send latest language for every request
+    const headers = (config.headers ?? {}) as AxiosRequestHeaders;
+    headers["Accept-Language"] = getAcceptLanguage();
+    config.headers = headers;
     return config;
   },
   (error) => {

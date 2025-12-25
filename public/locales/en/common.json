@@ -20,8 +20,8 @@
     },
     "demandGraph": {
       "root": "Demand Graph",
-      "thirtyMinutes": "30 minutes",
-      "sixtyMinutes": "60 minutes"
+      "thirtyMinutes": "Demand Graph (30m)",
+      "sixtyMinutes": "Demand Graph (60m)"
     },
     "trendGraph": {
       "root": "Trend Graph",
@@ -56,7 +56,7 @@
       "settings": "Control Settings"
     },
     "solarViewR": {
-      "root": "Solar View R",
+      "root": "SolarView®",
       "pcsStatus": "PCS Status Information"
     },
     "account": {
