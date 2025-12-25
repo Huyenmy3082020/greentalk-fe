@@ -54,53 +54,48 @@ export function getRouteById(pathId: number): RouteConfig | undefined {
   return findRoute(dashboardRouteConfig, pathId);
 }
 
-
 export function getMenuItemIds(menu: MenuList[]) {
-  return new Set(
-    menu?.flatMap(m =>
-      m.menuItemList.map(i => i.menuItemId)
-    )
-  )
+  return new Set(menu?.flatMap((m) => m.menuItemList.map((i) => i.menuItemId)));
 }
 
 // Render sidebar by menu item form api
 export function getSidebarRoutes(menu?: MenuList[]): RouteConfig[] {
-  if (!menu) return []
+  if (!menu) return [];
   // Build a set of menuItemIds that the backend allows the user to access
   // Using Set for O(1) lookup
-  const allowedMenuItemIds = getMenuItemIds(menu)
+  const allowedMenuItemIds = getMenuItemIds(menu);
 
-  return dashboardRouteConfig
-    // 1. Keep only route groups that are allowed to appear in the sidebar (FE rule)
-    .filter(route => route.showInSidebar)
+  return (
+    dashboardRouteConfig
+      // 1. Keep only route groups that are allowed to appear in the sidebar (FE rule)
+      .filter((route) => route.showInSidebar)
 
-    // 2. For each route group, filter its children based on backend menu permissions
-    .map(route => {
-      // Skip route groups without children
-      if (!route.children) return null
+      // 2. For each route group, filter its children based on backend menu permissions
+      .map((route) => {
+        // Skip route groups without children
+        if (!route.children) return null;
 
-      // Keep only children that:
-      // - are allowed to be shown in the sidebar by FE (showInSidebar)
-      // - are allowed by BE (menuItemId exists in menuList)
-      const filteredChildren = route.children.filter(
-        child =>
-          child.showInSidebar &&
-          allowedMenuItemIds.has(child.id)
-      )
+        // Keep only children that:
+        // - are allowed to be shown in the sidebar by FE (showInSidebar)
+        // - are allowed by BE (menuItemId exists in menuList)
+        const filteredChildren = route.children.filter(
+          (child) => child.showInSidebar && allowedMenuItemIds.has(child.id),
+        );
 
-      // If no children remain after filtering,
-      // do not display this group in the sidebar
-      if (filteredChildren.length === 0) return null
+        // If no children remain after filtering,
+        // do not display this group in the sidebar
+        if (filteredChildren.length === 0) return null;
 
-      // Return the route group with filtered children
-      return {
-        ...route,
-        children: filteredChildren,
-      }
-    })
+        // Return the route group with filtered children
+        return {
+          ...route,
+          children: filteredChildren,
+        };
+      })
 
-    // 3. Remove null values returned for hidden route groups
-    .filter(Boolean) as RouteConfig[]
+      // 3. Remove null values returned for hidden route groups
+      .filter(Boolean) as RouteConfig[]
+  );
 }
 
 // Check if path is active (including children)
@@ -140,4 +135,45 @@ export function getBreadcrumbs(path: string): { title: string; path: string }[] 
 
   findBreadcrumbs(dashboardRouteConfig, path);
   return breadcrumbs;
+}
+
+/**
+ * Check if a path is allowed based on menu list permissions
+ * @param path - The path to check
+ * @param menuList - The menu list from backend
+ * @returns true if the path is allowed, false otherwise
+ */
+export function isPathAllowed(path?: string, menuList?: MenuList[]): boolean {
+  if (!path || !menuList || menuList.length === 0) return false;
+
+  // Get allowed menu item IDs from menu list
+  const allowedMenuItemIds = getMenuItemIds(menuList);
+
+  // Find the route config for this path
+  const route = getRouteByPath(path);
+  if (!route) return false;
+
+  // If route has component, it's a leaf route - check directly
+  if (route.component) {
+    return allowedMenuItemIds.has(route.id);
+  }
+
+  // If route is a parent route (no component), check if any child route is allowed
+  if (route.children && route.children.length > 0) {
+    return route.children.some((child) => {
+      // Check if child has component and is allowed
+      if (child.component && allowedMenuItemIds.has(child.id)) {
+        return true;
+      }
+      // Recursively check nested children
+      if (child.children) {
+        return child.children.some(
+          (nestedChild) => nestedChild.component && allowedMenuItemIds.has(nestedChild.id),
+        );
+      }
+      return false;
+    });
+  }
+
+  return false;
 }

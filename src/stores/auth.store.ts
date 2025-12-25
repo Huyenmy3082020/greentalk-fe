@@ -14,7 +14,7 @@ const initialState: AuthState = {
   isAuthenticated: false,
   rememberMe: false,
   path: "",
-  routes: []
+  routes: [],
 };
 
 export const useAuthStore = create<AuthStore>()(
@@ -34,10 +34,10 @@ export const useAuthStore = create<AuthStore>()(
           isAuthenticated: !!user,
         }),
 
-      setRoutes: (menu: MenuList[]) => set((state: AuthState) => {
-
-        state.routes = menu
-      }),
+      setRoutes: (menu: MenuList[]) =>
+        set((state: AuthState) => {
+          state.routes = menu;
+        }),
 
       login: ({ user, path, rememberMe }) =>
         set((state: AuthState) => {
@@ -53,6 +53,17 @@ export const useAuthStore = create<AuthStore>()(
           user: state.rememberMe ? state.user : null,
           rememberMe: state.rememberMe,
         })),
+
+      clearAuthStorage: () => {
+        // Clear persist storage manually
+        localStorage.removeItem(STORAGE_KEYS.AUTH_STORAGE);
+        // Reset to initial state
+        set((state) => ({
+          ...initialState,
+          user: state.rememberMe ? state.user : null,
+          rememberMe: state.rememberMe,
+        }));
+      },
     })),
     {
       name: STORAGE_KEYS.AUTH_STORAGE,

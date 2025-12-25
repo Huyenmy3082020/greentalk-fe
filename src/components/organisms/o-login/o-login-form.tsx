@@ -36,7 +36,8 @@ export const OLoginForm = () => {
     resolver: zodResolver(loginSchema(t)),
     defaultValues: {
       rememberMe,
-      id: user?.userId,
+      id: user?.userId ?? "",
+      password: "",
     },
   });
 
@@ -68,6 +69,7 @@ export const OLoginForm = () => {
             <Field data-invalid={fieldState.invalid} className="gap-1">
               <AInput
                 {...field}
+                value={field.value}
                 id={field.name}
                 aria-invalid={fieldState.invalid}
                 label="ID"

@@ -34,8 +34,9 @@ export interface AuthState {
 
 export interface AuthActions {
   setUser: (user: User | null) => void;
-  login: (data: AuthState) => void;
+  login: (payload: AuthState) => void;
   logout: () => void;
-  setRoutes: (menu: MenuList[]) => void
+  setRoutes: (menu: MenuList[]) => void;
+  clearAuthStorage: () => void;
   hydrate: (payload: Partial<AuthState>) => void;
 }

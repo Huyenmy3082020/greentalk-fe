@@ -3,6 +3,7 @@ import { useNavigate } from "react-router";
 
 import type { LoginRequest, User } from "@/types";
 
+import { QUERY_KEYS } from "@/lib/configs/query-keys";
 import { DEFAULT_ROUTE, ROUTES } from "@/lib/configs/routes";
 import { getRouteById } from "@/lib/helpers/routes-helper";
 import { notification } from "@/lib/notification";
@@ -11,28 +12,28 @@ import { useAuthStore } from "@/stores";
 
 export const useAuth = () => {
   const queryClient = useQueryClient();
-  const navigate = useNavigate()
+  const navigate = useNavigate();
   const { user, rememberMe, login, logout, setRoutes } = useAuthStore();
 
   // Login mutation
   const loginMutation = useMutation({
     mutationFn: (credentials: LoginRequest) => authService.login(credentials),
     onSuccess: ({ data, message }, variables) => {
-      const { rememberMe } = variables
+      notification.success(message);
+
+      const { rememberMe } = variables;
       const user: User = {
         userId: data.userId,
         username: data.username,
       };
-      // Get default route of user
       const route = getRouteById(data.menuItemId);
       const path = route?.path ?? DEFAULT_ROUTE;
-      // Set info to localStorage
 
       login({ user, path, rememberMe });
-      setRoutes(data.menuList)
-      // Notification and redirect path
-      notification.success(message);
-      navigate(path)
+      setRoutes(data.menuList);
+      // Invalidate menu cache to ensure fresh data on next fetch
+      queryClient.invalidateQueries({ queryKey: QUERY_KEYS.AUTH.MENU });
+      navigate(path);
     },
   });
 
@@ -41,18 +42,21 @@ export const useAuth = () => {
     mutationFn: () => authService.logout(),
     onSuccess: () => {
       logout();
+      // Clear all queries and remove menu cache
       queryClient.clear();
+      queryClient.removeQueries({ queryKey: QUERY_KEYS.AUTH.MENU });
     },
     onError: () => {
       logout();
+      // Clear all queries and remove menu cache
       queryClient.clear();
+      queryClient.removeQueries({ queryKey: QUERY_KEYS.AUTH.MENU });
     },
     onSettled: (data) => {
       // Success or failure goes to the login screen
-      navigate(ROUTES.AUTH.LOGIN)
+      navigate(ROUTES.AUTH.LOGIN);
       notification.success(data?.message);
-
-    }
+    },
   });
 
   // // Get current user

@@ -469,7 +469,7 @@ export const authRouteConfig: RouteConfig[] = [
 ];
 
 // Default route
-export const DEFAULT_ROUTE = ROUTES.DASHBOARD.SIMPLE_GRAPH.SIMPLE_DEMAND;
+export const DEFAULT_ROUTE = ROUTES.DASHBOARD.ACCOUNT.SETTINGS;
 
 // Auto-generated routes
 export const dashboardRoutes: RouteObject[] = generateRoutes(dashboardRouteConfig);

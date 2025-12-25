@@ -29,5 +29,6 @@
 export const QUERY_KEYS = {
   AUTH: {
     ME: ["auth", "me"] as const,
+    MENU: ["auth", "menu"] as const,
   },
 } as const;
