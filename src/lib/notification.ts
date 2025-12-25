@@ -10,7 +10,7 @@ type NotificationOptions = {
 };
 
 export const notification = {
-  success: (message: string, options?: NotificationOptions) => {
+  success: (message?: string, options?: NotificationOptions) => {
     toast.success(message, {
       description: options?.description,
       duration: options?.duration,

@@ -1,4 +1,4 @@
-import type { MenuItemList } from "./common.types";
+import type { MenuList } from "./common.types";
 
 export interface LoginRequest {
   userId: string;
@@ -12,7 +12,7 @@ export interface LoginResponse {
   menuItemId: number;
   menuItemUrl: string;
   menuItemName: string;
-  menuList: MenuItemList[];
+  menuList: MenuList[];
 }
 
 export interface RefreshTokenResponse {
@@ -29,10 +29,13 @@ export interface AuthState {
   isAuthenticated?: boolean;
   path: string;
   rememberMe: boolean;
+  routes?: MenuList[];
 }
 
 export interface AuthActions {
   setUser: (user: User | null) => void;
   login: (data: AuthState) => void;
   logout: () => void;
+  setRoutes: (menu: MenuList[]) => void
+  hydrate: (payload: Partial<AuthState>) => void;
 }

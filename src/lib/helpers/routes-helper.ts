@@ -1,6 +1,6 @@
 import { dashboardRouteConfig } from "../configs/routes";
 
-import type { RouteConfig } from "@/types";
+import type { MenuList, RouteConfig } from "@/types";
 import type { RouteObject } from "react-router";
 
 export function generateRoutes(configs: RouteConfig[]): RouteObject[] {
@@ -54,8 +54,53 @@ export function getRouteById(pathId: number): RouteConfig | undefined {
   return findRoute(dashboardRouteConfig, pathId);
 }
 
-export function getSidebarRoutes(): RouteConfig[] {
-  return dashboardRouteConfig.filter((route) => route.showInSidebar);
+
+export function getMenuItemIds(menu: MenuList[]) {
+  return new Set(
+    menu?.flatMap(m =>
+      m.menuItemList.map(i => i.menuItemId)
+    )
+  )
+}
+
+// Render sidebar by menu item form api
+export function getSidebarRoutes(menu?: MenuList[]): RouteConfig[] {
+  if (!menu) return []
+  // Build a set of menuItemIds that the backend allows the user to access
+  // Using Set for O(1) lookup
+  const allowedMenuItemIds = getMenuItemIds(menu)
+
+  return dashboardRouteConfig
+    // 1. Keep only route groups that are allowed to appear in the sidebar (FE rule)
+    .filter(route => route.showInSidebar)
+
+    // 2. For each route group, filter its children based on backend menu permissions
+    .map(route => {
+      // Skip route groups without children
+      if (!route.children) return null
+
+      // Keep only children that:
+      // - are allowed to be shown in the sidebar by FE (showInSidebar)
+      // - are allowed by BE (menuItemId exists in menuList)
+      const filteredChildren = route.children.filter(
+        child =>
+          child.showInSidebar &&
+          allowedMenuItemIds.has(child.id)
+      )
+
+      // If no children remain after filtering,
+      // do not display this group in the sidebar
+      if (filteredChildren.length === 0) return null
+
+      // Return the route group with filtered children
+      return {
+        ...route,
+        children: filteredChildren,
+      }
+    })
+
+    // 3. Remove null values returned for hidden route groups
+    .filter(Boolean) as RouteConfig[]
 }
 
 // Check if path is active (including children)

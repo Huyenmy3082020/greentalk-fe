@@ -1,23 +1,24 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { useTranslation } from "react-i18next";
+import { useNavigate } from "react-router";
 
 import type { LoginRequest, User } from "@/types";
 
-import { DEFAULT_ROUTE } from "@/lib/configs/routes";
+import { DEFAULT_ROUTE, ROUTES } from "@/lib/configs/routes";
 import { getRouteById } from "@/lib/helpers/routes-helper";
 import { notification } from "@/lib/notification";
 import { authService } from "@/services/api";
 import { useAuthStore } from "@/stores";
 
 export const useAuth = () => {
-  const { t } = useTranslation("auth");
   const queryClient = useQueryClient();
-  const { user, isAuthenticated, rememberMe, path, login, logout } = useAuthStore();
+  const navigate = useNavigate()
+  const { user, rememberMe, login, logout, setRoutes } = useAuthStore();
 
   // Login mutation
   const loginMutation = useMutation({
     mutationFn: (credentials: LoginRequest) => authService.login(credentials),
-    onSuccess: (data, variables) => {
+    onSuccess: ({ data, message }, variables) => {
+      const { rememberMe } = variables
       const user: User = {
         userId: data.userId,
         username: data.username,
@@ -26,12 +27,12 @@ export const useAuth = () => {
       const route = getRouteById(data.menuItemId);
       const path = route?.path ?? DEFAULT_ROUTE;
       // Set info to localStorage
-      login({
-        user,
-        path,
-        rememberMe: variables.rememberMe,
-      });
-      notification.success(t("message.loginSuccess"));
+
+      login({ user, path, rememberMe });
+      setRoutes(data.menuList)
+      // Notification and redirect path
+      notification.success(message);
+      navigate(path)
     },
   });
 
@@ -41,12 +42,17 @@ export const useAuth = () => {
     onSuccess: () => {
       logout();
       queryClient.clear();
-      notification.success(t("message.logoutSuccess"));
     },
     onError: () => {
       logout();
       queryClient.clear();
     },
+    onSettled: (data) => {
+      // Success or failure goes to the login screen
+      navigate(ROUTES.AUTH.LOGIN)
+      notification.success(data?.message);
+
+    }
   });
 
   // // Get current user
@@ -63,10 +69,8 @@ export const useAuth = () => {
   // }
 
   return {
-    path,
     rememberMe,
     user: user,
-    isAuthenticated,
     isLoading: loginMutation.isPending,
     login: loginMutation.mutateAsync,
     logout: () => logoutMutation.mutateAsync(),

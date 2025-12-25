@@ -460,6 +460,7 @@ export const dashboardRouteConfig: RouteConfig[] = [
 // Auth routes configuration
 export const authRouteConfig: RouteConfig[] = [
   {
+    id: -1,
     path: ROUTES.AUTH.LOGIN,
     title: "auth.login",
     showInSidebar: false,

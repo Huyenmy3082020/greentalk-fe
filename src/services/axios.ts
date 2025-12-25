@@ -69,9 +69,6 @@ axiosInstance.interceptors.request.use(
 
 axiosInstance.interceptors.response.use(
   async (response) => {
-    if (ENV.VITE_DEV) {
-      await new Promise((r) => setTimeout(r, 1000));
-    }
     return response;
   },
   async (error) => {

@@ -2,6 +2,7 @@ import { create } from "zustand";
 import { persist } from "zustand/middleware";
 import { immer } from "zustand/middleware/immer";
 
+import type { MenuList } from "@/types";
 import type { AuthActions, AuthState } from "@/types/auth.types";
 
 import { STORAGE_KEYS } from "@/lib/configs";
@@ -13,6 +14,7 @@ const initialState: AuthState = {
   isAuthenticated: false,
   rememberMe: false,
   path: "",
+  routes: []
 };
 
 export const useAuthStore = create<AuthStore>()(
@@ -20,11 +22,22 @@ export const useAuthStore = create<AuthStore>()(
     immer((set) => ({
       ...initialState,
 
+      hydrate: (payload) =>
+        set((state) => ({
+          ...state,
+          ...payload,
+        })),
+
       setUser: (user) =>
         set({
           user,
           isAuthenticated: !!user,
         }),
+
+      setRoutes: (menu: MenuList[]) => set((state: AuthState) => {
+
+        state.routes = menu
+      }),
 
       login: ({ user, path, rememberMe }) =>
         set((state: AuthState) => {
