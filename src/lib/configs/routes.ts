@@ -73,7 +73,6 @@ const CyclePatternSettingsPage = lazy(
 );
 
 export const ROUTES = {
-  ROOT: "/",
   // Authentication
   AUTH: {
     ROOT: "/auth",
@@ -81,89 +80,89 @@ export const ROUTES = {
   },
   // Dashboard
   DASHBOARD: {
-    ROOT: "/dashboard",
+    ROOT: "/",
     // Simple Graph
     SIMPLE_GRAPH: {
-      ROOT: "/dashboard/simpleGraph",
-      SIMPLE_DEMAND: "/dashboard/simpleGraph/officialDemand",
+      ROOT: "/simpleGraph",
+      SIMPLE_DEMAND: "/simpleGraph/officialDemand",
     },
 
     // Demand Graph
     DEMAND_GRAPH: {
-      ROOT: "/dashboard/demandGraph",
-      THIRTY_MINUTES: "/dashboard/demandGraph/demand30",
-      SIXTY_MINUTES: "/dashboard/demandGraph/demand60",
+      ROOT: "/demandGraph",
+      THIRTY_MINUTES: "/demandGraph/demand30",
+      SIXTY_MINUTES: "/demandGraph/demand60",
     },
 
     // Trend Graph
     TREND_GRAPH: {
-      ROOT: "/dashboard/trendGraph",
-      VIEW: "/dashboard/trendGraph/trend",
+      ROOT: "/trendGraph",
+      VIEW: "/trendGraph/trend",
     },
 
     // Management Graph
     MANAGEMENT_GRAPH: {
-      ROOT: "/dashboard/managementGraph",
-      REAL_TIME: "/dashboard/managementGraph/performance",
-      HISTORY: "/dashboard/managementGraph/compare",
+      ROOT: "/managementGraph",
+      REAL_TIME: "/managementGraph/performance",
+      HISTORY: "/managementGraph/compare",
     },
 
     // List
     LIST: {
-      ROOT: "/dashboard/list",
-      VIEW: "/dashboard/list/pointList",
+      ROOT: "/list",
+      VIEW: "/list/pointList",
     },
 
     // Alarm
     ALARM: {
-      ROOT: "/dashboard/alarm",
-      HISTORY: "/dashboard/alarm/alert",
+      ROOT: "/alarm",
+      HISTORY: "/alarm/alert",
     },
 
     // Reports
     REPORTS: {
-      ROOT: "/dashboard/reports",
-      DAILY_MONTHLY_YEARLY: "/dashboard/reports/report",
-      RAW_DATA: "/dashboard/reports/rawDataReport",
-      DEMAND_DATA: "/dashboard/reports/demandDataReport",
+      ROOT: "/reports",
+      DAILY_MONTHLY_YEARLY: "/reports/report",
+      RAW_DATA: "/reports/rawDataReport",
+      DEMAND_DATA: "/reports/demandDataReport",
     },
 
     // Graphic
     GRAPHIC: {
-      ROOT: "/dashboard/graphicView",
-      VIEW: "/dashboard/graphicView/graphic",
-      LIST: "/dashboard/graphicView/graphicList",
+      ROOT: "/graphicView",
+      VIEW: "/graphicView/graphic",
+      LIST: "/graphicView/graphicList",
     },
 
     // Control
     CONTROL: {
-      ROOT: "/dashboard/control",
-      SETTINGS: "/dashboard/control/controlSetting",
+      ROOT: "/control",
+      SETTINGS: "/control/controlSetting",
     },
 
     // Solar View R
     SOLAR_VIEW_R: {
-      ROOT: "/dashboard/solar-view-r",
-      PCS_STATUS: "/dashboard/solar-view-r/powerConditionerStatus",
+      ROOT: "/solar-view-r",
+      PCS_STATUS: "/solar-view-r/powerConditionerStatus",
     },
 
     // Account
     ACCOUNT: {
-      ROOT: "/dashboard/accountSetting",
-      SETTINGS: "/dashboard/accountSetting/account",
+      ROOT: "/accountSetting",
+      SETTINGS: "/accountSetting/account",
     },
 
     // Utility
     UTILITY: {
-      ROOT: "/dashboard/utility",
-      DEVICE_SETTINGS: "/dashboard/utility/deviceList",
-      POINT_SETTINGS: "/dashboard/utility/pointInfoList",
-      POINT_GROUP_SETTINGS: "/dashboard/utility/pointGroupList",
-      USER_SETTINGS: "/dashboard/utility/userList",
-      MONITORING_SETTINGS: "/dashboard/utility/surveillanceInfoList",
-      MONITORING_CONTROL_SETTINGS: "/dashboard/utility/pointControlList",
-      DATABASE_CONSTRUCTION: "/dashboard/utility/gtEditorFileLoader",
-      CYCLE_PATTERN_SETTINGS: "/dashboard/utility/cyclePatternEdit",
+      ROOT: "/utility",
+      DEVICE_SETTINGS: "/utility/deviceList",
+      POINT_SETTINGS: "/utility/pointInfoList",
+      POINT_GROUP_SETTINGS: "/utility/pointGroupList",
+      USER_SETTINGS: "/utility/userList",
+      MONITORING_SETTINGS: "/utility/surveillanceInfoList",
+      MONITORING_CONTROL_SETTINGS: "/utility/pointControlList",
+      DATABASE_CONSTRUCTION: "/utility/gtEditorFileLoader",
+      CYCLE_PATTERN_SETTINGS: "/utility/cyclePatternEdit",
     },
   },
 } as const;
