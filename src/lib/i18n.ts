@@ -10,18 +10,14 @@ i18n
   .use(LanguageDetector)
   .use(initReactI18next)
   .init({
-    supportedLngs: ["en", "vi", "jp"],
+    supportedLngs: ["en", "vi", "ja"],
     debug: ENV.VITE_DEV,
-    fallbackLng: "jp",
+    fallbackLng: "ja",
     ns: ["common", "auth"],
     defaultNS: "common",
-    nonExplicitSupportedLngs: true,
     detection: {
-      order: ["localStorage"],
-      caches: ["localStorage"],
-      lookupLocalStorage: "i18nLng",
       convertDetectedLanguage: (lng) => lng.split("-")[0],
-    }
+    },
   });
 
 export default i18n;
