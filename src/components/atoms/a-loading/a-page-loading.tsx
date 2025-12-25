@@ -10,6 +10,7 @@ export const APageLoading = () => {
         style={{
           width: 300,
         }}
+        speed={2}
       />
     </div>
   );

@@ -460,6 +460,7 @@ export const dashboardRouteConfig: RouteConfig[] = [
 // Auth routes configuration
 export const authRouteConfig: RouteConfig[] = [
   {
+    id: -1,
     path: ROUTES.AUTH.LOGIN,
     title: "auth.login",
     showInSidebar: false,
@@ -468,7 +469,7 @@ export const authRouteConfig: RouteConfig[] = [
 ];
 
 // Default route
-export const DEFAULT_ROUTE = ROUTES.DASHBOARD.SIMPLE_GRAPH.SIMPLE_DEMAND;
+export const DEFAULT_ROUTE = ROUTES.DASHBOARD.ACCOUNT.SETTINGS;
 
 // Auto-generated routes
 export const dashboardRoutes: RouteObject[] = generateRoutes(dashboardRouteConfig);

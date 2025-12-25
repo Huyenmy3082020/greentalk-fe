@@ -1,4 +1,4 @@
-import type { ApiResponse, LoginRequest, LoginResponse, RefreshTokenResponse } from "@/types";
+import type { ApiResponse, LoginRequest, LoginResponse, MenuList, RefreshTokenResponse } from "@/types";
 
 import { API_ENDPOINTS } from "@/lib/configs";
 import { post, get } from "@/services/axios";
@@ -7,16 +7,17 @@ export const authService = {
   /**
    * Login với email và password
    */
-  async login(credentials: LoginRequest): Promise<LoginResponse> {
+  async login(credentials: LoginRequest): Promise<ApiResponse<LoginResponse>> {
     const response = await post<LoginResponse>(API_ENDPOINTS.AUTH.LOGIN, credentials);
-    return response.data;
+    return response;
   },
 
   /**
    * Logout
    */
-  async logout(): Promise<void> {
-    await post(API_ENDPOINTS.AUTH.LOGOUT);
+  async logout(): Promise<ApiResponse> {
+    const response = await post(API_ENDPOINTS.AUTH.LOGOUT);
+    return response
   },
 
   /**
@@ -32,10 +33,18 @@ export const authService = {
   },
 
   /**
-   * Lấy thông tin user hiện tại
+   * Get information of current user
    */
   async getCurrentUser(): Promise<LoginResponse> {
     const response = await get<LoginResponse>(API_ENDPOINTS.AUTH.ME);
+    return response.data;
+  },
+
+  /**
+   * Get menu list
+   */
+  async getMenu(): Promise<MenuList[]> {
+    const response = await get<MenuList[]>(API_ENDPOINTS.AUTH.MENU);
     return response.data;
   },
 };

@@ -16,11 +16,14 @@ import {
   useSidebar,
 } from "@/components/ui/sidebar";
 import { getSidebarRoutes } from "@/lib/helpers/routes-helper";
+import { useAuthStore } from "@/stores";
 
 export function MDashboardSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
   const { toggleSidebar } = useSidebar();
+  const { routes } = useAuthStore();
 
-  const sidebarRoutes = getSidebarRoutes();
+  const sidebarRoutes = getSidebarRoutes(routes);
+
   return (
     <Sidebar
       collapsible="icon"
@@ -37,7 +40,7 @@ export function MDashboardSidebar({ ...props }: React.ComponentProps<typeof Side
       <SidebarContent>
         <SidebarGroup className="p-4">
           <SidebarMenu className="gap-0">
-            {sidebarRoutes.map((route) => (
+            {sidebarRoutes?.map((route) => (
               <NavItem key={route.path} route={route} />
             ))}
           </SidebarMenu>
