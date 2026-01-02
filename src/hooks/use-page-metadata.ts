@@ -3,7 +3,7 @@ import { useEffect } from "react";
 import type { MetadataInput } from "@/types";
 
 import { stableStringify } from "@/lib/helpers/metadata-helper";
-import { useMetadata } from "@/providers/seo.context";
+import { useMetadata } from "@/providers/metadata";
 
 /**
  * Set per-page metadata overrides (merged on top of route SEO + defaults).
