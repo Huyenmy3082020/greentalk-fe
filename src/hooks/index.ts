@@ -1,3 +1,3 @@
 export { useIsMobile } from "./use-mobile";
-export { useDataTable } from "./use-data-table";
+export { useTable } from "./use-table";
 export { usePageMetadata } from "./use-page-metadata";

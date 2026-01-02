@@ -2,6 +2,7 @@
 
 import { PlusCircle, XCircle } from "lucide-react";
 import * as React from "react";
+import { useTranslation } from "react-i18next";
 
 import type { Column } from "@tanstack/react-table";
 
@@ -47,6 +48,7 @@ interface ATableSliderFilterProps<TData> {
 }
 
 export function ATableSliderFilter<TData>({ column, title }: ATableSliderFilterProps<TData>) {
+  const { t } = useTranslation("common");
   const id = React.useId();
 
   const columnFilterValue = parseValuesAsNumbers(column.getFilterValue());
@@ -136,7 +138,7 @@ export function ATableSliderFilter<TData>({ column, title }: ATableSliderFilterP
           {columnFilterValue ? (
             <div
               role="button"
-              aria-label={`Clear ${title} filter`}
+              aria-label={t("table.aria.clearFilter", { title })}
               tabIndex={0}
               className="rounded-sm opacity-70 transition-opacity hover:opacity-100 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
               onClick={onReset}
@@ -166,7 +168,7 @@ export function ATableSliderFilter<TData>({ column, title }: ATableSliderFilterP
           </p>
           <div className="flex items-center gap-4">
             <Label htmlFor={`${id}-from`} className="sr-only">
-              From
+              {t("table.common.from")}
             </Label>
             <div className="relative">
               <Input
@@ -190,7 +192,7 @@ export function ATableSliderFilter<TData>({ column, title }: ATableSliderFilterP
               )}
             </div>
             <Label htmlFor={`${id}-to`} className="sr-only">
-              to
+              {t("table.common.to")}
             </Label>
             <div className="relative">
               <Input
@@ -215,7 +217,7 @@ export function ATableSliderFilter<TData>({ column, title }: ATableSliderFilterP
             </div>
           </div>
           <Label htmlFor={`${id}-slider`} className="sr-only">
-            {title} slider
+            {title ? `${title} ${t("table.aria.sliderSuffix")}` : t("table.aria.sliderSuffix")}
           </Label>
           <Slider
             id={`${id}-slider`}
@@ -226,8 +228,13 @@ export function ATableSliderFilter<TData>({ column, title }: ATableSliderFilterP
             onValueChange={onSliderValueChange}
           />
         </div>
-        <Button aria-label={`Clear ${title} filter`} variant="outline" size="sm" onClick={onReset}>
-          Clear
+        <Button
+          aria-label={t("table.aria.clearFilter", { title })}
+          variant="outline"
+          size="sm"
+          onClick={onReset}
+        >
+          {t("table.common.clear")}
         </Button>
       </PopoverContent>
     </Popover>

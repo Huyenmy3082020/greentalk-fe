@@ -2,8 +2,9 @@
 
 import { Check, PlusCircle, XCircle } from "lucide-react";
 import * as React from "react";
+import { useTranslation } from "react-i18next";
 
-import type { Option } from "./a-table.types";
+import type { ATableOption } from "./a-table.types";
 import type { Column } from "@tanstack/react-table";
 
 import { Badge } from "@/components/ui/badge";
@@ -22,9 +23,23 @@ import { Separator } from "@/components/ui/separator";
 import { cn } from "@/lib/utils";
 
 interface ATableFacetedFilterProps<TData, TValue> {
+  /**
+   * TanStack column to read/write filter value.
+   * - For multiSelect: expects `string[]`
+   * - For select: expects `[string]` (single selection stored as array for compatibility)
+   */
   column?: Column<TData, TValue>;
+  /**
+   * Display label shown on the trigger button.
+   */
   title?: string;
-  options: Option[];
+  /**
+   * List of selectable options (usually from `column.columnDef.meta.options`).
+   */
+  options: ATableOption[];
+  /**
+   * Enable multiple selection.
+   */
   multiple?: boolean;
 }
 
@@ -34,13 +49,20 @@ export function ATableFacetedFilter<TData, TValue>({
   options,
   multiple,
 }: ATableFacetedFilterProps<TData, TValue>) {
+  const { t } = useTranslation("common");
   const [open, setOpen] = React.useState(false);
 
   const columnFilterValue = column?.getFilterValue();
-  const selectedValues = new Set(Array.isArray(columnFilterValue) ? columnFilterValue : []);
+  /**
+   * For consistency, we treat the column filter value as `string[]` here.
+   * (For select, we store a single value in an array.)
+   */
+  const selectedValues = React.useMemo(() => {
+    return new Set(Array.isArray(columnFilterValue) ? columnFilterValue : []);
+  }, [columnFilterValue]);
 
   const onItemSelect = React.useCallback(
-    (option: Option, isSelected: boolean) => {
+    (option: ATableOption, isSelected: boolean) => {
       if (!column) return;
 
       if (multiple) {
@@ -75,7 +97,7 @@ export function ATableFacetedFilter<TData, TValue>({
           {selectedValues?.size > 0 ? (
             <div
               role="button"
-              aria-label={`Clear ${title} filter`}
+              aria-label={t("table.aria.clearFilter", { title })}
               tabIndex={0}
               className="rounded-sm opacity-70 transition-opacity hover:opacity-100 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
               onClick={onReset}
@@ -98,7 +120,7 @@ export function ATableFacetedFilter<TData, TValue>({
               <div className="hidden items-center gap-1 lg:flex">
                 {selectedValues.size > 2 ? (
                   <Badge variant="secondary" className="rounded-sm px-1 font-normal">
-                    {selectedValues.size} selected
+                    {t("table.common.selectedCount", { count: selectedValues.size })}
                   </Badge>
                 ) : (
                   options
@@ -122,7 +144,7 @@ export function ATableFacetedFilter<TData, TValue>({
         <Command>
           <CommandInput placeholder={title} />
           <CommandList className="max-h-full">
-            <CommandEmpty>No results found.</CommandEmpty>
+            <CommandEmpty>{t("table.common.noResults")}</CommandEmpty>
             <CommandGroup className="max-h-[300px] scroll-py-1 overflow-y-auto overflow-x-hidden">
               {options.map((option) => {
                 const isSelected = selectedValues.has(option.value);
@@ -151,7 +173,7 @@ export function ATableFacetedFilter<TData, TValue>({
                 <CommandSeparator />
                 <CommandGroup>
                   <CommandItem onSelect={() => onReset()} className="justify-center text-center">
-                    Clear filters
+                    {t("table.common.clearFilters")}
                   </CommandItem>
                 </CommandGroup>
               </>

@@ -2,6 +2,7 @@
 
 import { CalendarIcon, XCircle } from "lucide-react";
 import * as React from "react";
+import { useTranslation } from "react-i18next";
 
 import type { Column } from "@tanstack/react-table";
 import type { DateRange } from "react-day-picker";
@@ -53,6 +54,7 @@ interface ATableDateFilterProps<TData> {
 }
 
 export function ATableDateFilter<TData>({ column, title, multiple }: ATableDateFilterProps<TData>) {
+  const { t } = useTranslation("common");
   const columnFilterValue = column.getFilterValue();
 
   const selectedDates = React.useMemo<DateSelection>(() => {
@@ -121,7 +123,9 @@ export function ATableDateFilter<TData>({ column, title, multiple }: ATableDateF
       if (!getIsDateRange(selectedDates)) return null;
 
       const hasSelectedDates = selectedDates.from || selectedDates.to;
-      const dateText = hasSelectedDates ? formatDateRange(selectedDates) : "Select date range";
+      const dateText = hasSelectedDates
+        ? formatDateRange(selectedDates)
+        : t("table.dateFilter.selectDateRange");
 
       return (
         <span className="flex items-center gap-2">
@@ -142,7 +146,9 @@ export function ATableDateFilter<TData>({ column, title, multiple }: ATableDateF
     if (getIsDateRange(selectedDates)) return null;
 
     const hasSelectedDate = selectedDates.length > 0;
-    const dateText = hasSelectedDate ? formatDate(selectedDates[0]) : "Select date";
+    const dateText = hasSelectedDate
+      ? formatDate(selectedDates[0])
+      : t("table.dateFilter.selectDate");
 
     return (
       <span className="flex items-center gap-2">
@@ -155,7 +161,7 @@ export function ATableDateFilter<TData>({ column, title, multiple }: ATableDateF
         )}
       </span>
     );
-  }, [selectedDates, multiple, formatDateRange, title]);
+  }, [selectedDates, multiple, formatDateRange, title, t]);
 
   return (
     <Popover>
@@ -164,7 +170,7 @@ export function ATableDateFilter<TData>({ column, title, multiple }: ATableDateF
           {hasValue ? (
             <div
               role="button"
-              aria-label={`Clear ${title} filter`}
+              aria-label={t("table.aria.clearFilter", { title })}
               tabIndex={0}
               onClick={onReset}
               className="rounded-sm opacity-70 transition-opacity hover:opacity-100 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"

@@ -2,6 +2,7 @@
 
 import { X } from "lucide-react";
 import * as React from "react";
+import { useTranslation } from "react-i18next";
 
 import { ATableDateFilter } from "./a-table-date-filter";
 import { ATableFacetedFilter } from "./a-table-faceted-filter";
@@ -15,23 +16,43 @@ import { Input } from "@/components/ui/input";
 import { cn } from "@/lib/utils";
 
 interface ATableToolbarProps<TData> extends React.ComponentProps<"div"> {
+  /**
+   * TanStack table instance.
+   *
+   * This toolbar uses column metadata (`columnDef.meta.variant`) to auto-render
+   * a set of simple filter controls for all filterable columns.
+   */
   table: Table<TData>;
+  /**
+   * When true, show the "View" button (column visibility toggles) on desktop.
+   */
+  viewOptions?: boolean;
 }
 
 export function ATableToolbar<TData>({
   table,
   children,
   className,
+  viewOptions = false,
   ...props
 }: ATableToolbarProps<TData>) {
+  const { t } = useTranslation("common");
   const isFiltered = table.getState().columnFilters.length > 0;
 
   const columns = React.useMemo(
+    /**
+     * Only render filter controls for columns that TanStack marks as filterable.
+     * Note: actual UI selection happens in `ATableToolbarFilter` based on `columnDef.meta.variant`.
+     */
     () => table.getAllColumns().filter((column) => column.getCanFilter()),
     [table],
   );
 
   const onReset = React.useCallback(() => {
+    /**
+     * Clears TanStack columnFilters state. If your table is created by `useTable()`,
+     * this will also update the URL query params through `onColumnFiltersChange`.
+     */
     table.resetColumnFilters();
   }, [table]);
 
@@ -48,25 +69,30 @@ export function ATableToolbar<TData>({
         ))}
         {isFiltered && (
           <Button
-            aria-label="Reset filters"
+            aria-label={t("table.common.resetFilters")}
             variant="outline"
             size="sm"
             className="border-dashed"
             onClick={onReset}
           >
             <X />
-            Reset
+            {t("table.common.reset")}
           </Button>
         )}
       </div>
       <div className="flex items-center gap-2">
         {children}
-        <ATableViewOptions table={table} align="end" />
+        <React.Activity mode={viewOptions ? "visible" : "hidden"}>
+          <ATableViewOptions table={table} align="end" />
+        </React.Activity>
       </div>
     </div>
   );
 }
 interface ATableToolbarFilterProps<TData> {
+  /**
+   * A single TanStack column. Rendering is driven by `column.columnDef.meta.variant`.
+   */
   column: Column<TData>;
 }
 
@@ -79,6 +105,10 @@ function ATableToolbarFilter<TData>({ column }: ATableToolbarFilterProps<TData>)
 
       switch (columnMeta.variant) {
         case "text":
+          /**
+           * `column.getFilterValue()` / `setFilterValue()` read/write TanStack's columnFilters state.
+           * Value is treated as string here.
+           */
           return (
             <Input
               placeholder={columnMeta.placeholder ?? columnMeta.label}
@@ -108,10 +138,19 @@ function ATableToolbarFilter<TData>({ column }: ATableToolbarFilterProps<TData>)
           );
 
         case "range":
+          /**
+           * Slider-based range filter. Expects `meta.range` or uses faceted min/max values.
+           * Writes `[min,max]` into TanStack filter value.
+           */
           return <ATableSliderFilter column={column} title={columnMeta.label ?? column.id} />;
 
         case "date":
         case "dateRange":
+          /**
+           * Date picker filter:
+           * - `date`: stores a single timestamp (number) as filter value
+           * - `dateRange`: stores `[from,to]` timestamps as filter value
+           */
           return (
             <ATableDateFilter
               column={column}
@@ -122,6 +161,11 @@ function ATableToolbarFilter<TData>({ column }: ATableToolbarFilterProps<TData>)
 
         case "select":
         case "multiSelect":
+          /**
+           * Faceted options filter:
+           * - `select`: stores `[value]` array (single selection)
+           * - `multiSelect`: stores `string[]`
+           */
           return (
             <ATableFacetedFilter
               column={column}

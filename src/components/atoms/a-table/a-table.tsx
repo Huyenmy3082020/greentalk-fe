@@ -1,4 +1,5 @@
 import { flexRender, type Table as TanstackTable } from "@tanstack/react-table";
+import { useTranslation } from "react-i18next";
 
 import { ATablePagination } from "./a-table-pagination";
 
@@ -16,7 +17,17 @@ import { getCommonPinningStyles } from "@/lib/helpers/table-helper";
 import { cn } from "@/lib/utils";
 
 interface DataTableProps<TData> extends React.ComponentProps<"div"> {
+  /**
+   * Fully configured TanStack table instance.
+   *
+   * In this codebase we typically create it via `useTable()` hook
+   * to get URL-synced pagination/sorting/filtering and queryKeys injected into meta.
+   */
   table: TanstackTable<TData>;
+  /**
+   * Optional bottom action bar (e.g. bulk delete).
+   * It only appears when the user has selected at least 1 row *after filtering*.
+   */
   actionBar?: React.ReactNode;
 }
 
@@ -27,7 +38,15 @@ export function ATable<TData>({
   className,
   ...props
 }: DataTableProps<TData>) {
+  const { t } = useTranslation("common");
+
   return (
+    /**
+     * Layout:
+     * - children: consumer can render toolbars (filters/sort/view) above the grid
+     * - table: the data grid itself
+     * - pagination + selection action bar: sticky-ish bottom controls
+     */
     <div className={cn("flex w-full flex-col gap-2.5 overflow-auto", className)} {...props}>
       {children}
       <div className="overflow-hidden rounded-md border">
@@ -70,7 +89,7 @@ export function ATable<TData>({
             ) : (
               <TableRow>
                 <TableCell colSpan={table.getAllColumns().length} className="h-24 text-center">
-                  No results.
+                  {t("table.common.noResults")}
                 </TableCell>
               </TableRow>
             )}

@@ -100,5 +100,83 @@
     "validationError": "Dữ liệu không hợp lệ",
     "serverError": "Lỗi máy chủ. Vui lòng thử lại sau.",
     "unknownError": "Đã xảy ra lỗi không xác định"
+  },
+  "table": {
+    "common": {
+      "noResults": "Không có kết quả.",
+      "reset": "Đặt lại",
+      "clear": "Xoá",
+      "filter": "Lọc",
+      "filters": "Bộ lọc",
+      "sort": "Sắp xếp",
+      "view": "Hiển thị",
+      "where": "Điều kiện",
+      "from": "Từ",
+      "and": "và",
+      "or": "hoặc",
+      "to": "đến",
+      "searchFields": "Tìm trường...",
+      "searchOptions": "Tìm tuỳ chọn...",
+      "searchColumns": "Tìm cột...",
+      "noFieldsFound": "Không tìm thấy trường.",
+      "noOptionsFound": "Không tìm thấy tuỳ chọn.",
+      "noColumnsFound": "Không tìm thấy cột.",
+      "clearFilters": "Xoá bộ lọc",
+      "addFilter": "Thêm bộ lọc",
+      "addSort": "Thêm sắp xếp",
+      "resetFilters": "Đặt lại bộ lọc",
+      "resetSorting": "Đặt lại sắp xếp",
+      "selectField": "Chọn trường",
+      "selectOption": "Chọn tuỳ chọn...",
+      "selectOptions": "Chọn các tuỳ chọn...",
+      "pickDate": "Chọn ngày",
+      "pickDateEllipsis": "Chọn ngày...",
+      "typeToAddFilter": "Nhập để thêm bộ lọc...",
+      "filterBy": "Lọc theo \"{{value}}\"",
+      "selectedCount": "Đã chọn {{count}}",
+      "true": "Đúng",
+      "false": "Sai"
+    },
+    "pagination": {
+      "rowsPerPage": "Số dòng mỗi trang",
+      "pageOf": "Trang {{page}} / {{pageCount}}",
+      "selectedOfTotal": "Đã chọn {{selected}} / {{total}} dòng.",
+      "goToFirstPage": "Trang đầu",
+      "goToPreviousPage": "Trang trước",
+      "goToNextPage": "Trang sau",
+      "goToLastPage": "Trang cuối"
+    },
+    "columnHeader": {
+      "asc": "Tăng dần",
+      "desc": "Giảm dần",
+      "reset": "Đặt lại",
+      "hide": "Ẩn"
+    },
+    "viewOptions": {
+      "toggleColumns": "Bật/tắt cột"
+    },
+    "sortPanel": {
+      "sortBy": "Sắp xếp theo",
+      "noSortingApplied": "Chưa có sắp xếp",
+      "modifySorting": "Chỉnh sắp xếp để tổ chức dữ liệu.",
+      "addSorting": "Thêm sắp xếp để tổ chức dữ liệu."
+    },
+    "filterPanel": {
+      "filters": "Bộ lọc",
+      "noFiltersApplied": "Chưa có bộ lọc",
+      "modifyFilters": "Chỉnh bộ lọc để thu gọn dữ liệu.",
+      "addFilters": "Thêm bộ lọc để thu gọn dữ liệu."
+    },
+    "dateFilter": {
+      "selectDate": "Chọn ngày",
+      "selectDateRange": "Chọn khoảng ngày"
+    },
+    "aria": {
+      "selectJoinOperator": "Chọn toán tử nối",
+      "clearFilter": "Xoá bộ lọc {{title}}",
+      "minimumValueSuffix": "giá trị nhỏ nhất",
+      "maximumValueSuffix": "giá trị lớn nhất",
+      "sliderSuffix": "thanh trượt"
+    }
   }
 }

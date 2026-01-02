@@ -1,6 +1,7 @@
 "use client";
 
 import { ChevronDown, ChevronsUpDown, ChevronUp, EyeOff, X } from "lucide-react";
+import { useTranslation } from "react-i18next";
 
 import type { Column } from "@tanstack/react-table";
 
@@ -13,10 +14,17 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { cn } from "@/lib/utils";
 
-interface ATableColumnHeaderProps<TData, TValue> extends React.ComponentProps<
+export interface ATableColumnHeaderProps<TData, TValue> extends React.ComponentProps<
   typeof DropdownMenuTrigger
 > {
+  /**
+   * TanStack column instance for this header cell.
+   * Must be sortable and/or hideable for the dropdown UI to appear.
+   */
   column: Column<TData, TValue>;
+  /**
+   * Display label (usually `column.columnDef.meta.label`).
+   */
   label: string;
 }
 
@@ -26,6 +34,8 @@ export function ATableColumnHeader<TData, TValue>({
   className,
   ...props
 }: ATableColumnHeaderProps<TData, TValue>) {
+  const { t } = useTranslation("common");
+
   if (!column.getCanSort() && !column.getCanHide()) {
     return <div className={cn(className)}>{label}</div>;
   }
@@ -52,13 +62,14 @@ export function ATableColumnHeader<TData, TValue>({
       <DropdownMenuContent align="start" className="w-28">
         {column.getCanSort() && (
           <>
+            {/* Asc/Desc update TanStack sorting state (see `useTable()` for URL sync). */}
             <DropdownMenuCheckboxItem
               className="relative pr-8 pl-2 [&>span:first-child]:right-2 [&>span:first-child]:left-auto [&_svg]:text-muted-foreground"
               checked={column.getIsSorted() === "asc"}
               onClick={() => column.toggleSorting(false)}
             >
               <ChevronUp />
-              Asc
+              {t("table.columnHeader.asc")}
             </DropdownMenuCheckboxItem>
             <DropdownMenuCheckboxItem
               className="relative pr-8 pl-2 [&>span:first-child]:right-2 [&>span:first-child]:left-auto [&_svg]:text-muted-foreground"
@@ -66,7 +77,7 @@ export function ATableColumnHeader<TData, TValue>({
               onClick={() => column.toggleSorting(true)}
             >
               <ChevronDown />
-              Desc
+              {t("table.columnHeader.desc")}
             </DropdownMenuCheckboxItem>
             {column.getIsSorted() && (
               <DropdownMenuItem
@@ -74,19 +85,23 @@ export function ATableColumnHeader<TData, TValue>({
                 onClick={() => column.clearSorting()}
               >
                 <X />
-                Reset
+                {t("table.columnHeader.reset")}
               </DropdownMenuItem>
             )}
           </>
         )}
         {column.getCanHide() && (
+          /**
+           * Hide toggles column visibility (does not affect data / filtering).
+           * ViewOptions offers similar functionality across all columns.
+           */
           <DropdownMenuCheckboxItem
             className="relative pr-8 pl-2 [&>span:first-child]:right-2 [&>span:first-child]:left-auto [&_svg]:text-muted-foreground"
             checked={!column.getIsVisible()}
             onClick={() => column.toggleVisibility(false)}
           >
             <EyeOff />
-            Hide
+            {t("table.columnHeader.hide")}
           </DropdownMenuCheckboxItem>
         )}
       </DropdownMenuContent>

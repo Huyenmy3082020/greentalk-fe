@@ -2,6 +2,7 @@
 
 import { Check, Settings2 } from "lucide-react";
 import * as React from "react";
+import { useTranslation } from "react-i18next";
 
 import type { Table } from "@tanstack/react-table";
 
@@ -27,6 +28,7 @@ export function ATableViewOptions<TData>({
   disabled,
   ...props
 }: ATableViewOptionsProps<TData>) {
+  const { t } = useTranslation("common");
   const columns = React.useMemo(
     () =>
       table
@@ -39,7 +41,7 @@ export function ATableViewOptions<TData>({
     <Popover>
       <PopoverTrigger asChild>
         <Button
-          aria-label="Toggle columns"
+          aria-label={t("table.viewOptions.toggleColumns")}
           role="combobox"
           variant="outline"
           size="sm"
@@ -47,14 +49,14 @@ export function ATableViewOptions<TData>({
           disabled={disabled}
         >
           <Settings2 className="text-muted-foreground" />
-          View
+          {t("table.common.view")}
         </Button>
       </PopoverTrigger>
       <PopoverContent className="w-44 p-0" {...props}>
         <Command>
-          <CommandInput placeholder="Search columns..." />
+          <CommandInput placeholder={t("table.common.searchColumns")} />
           <CommandList>
-            <CommandEmpty>No columns found.</CommandEmpty>
+            <CommandEmpty>{t("table.common.noColumnsFound")}</CommandEmpty>
             <CommandGroup>
               {columns.map((column) => (
                 <CommandItem

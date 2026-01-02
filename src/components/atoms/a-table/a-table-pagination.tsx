@@ -1,4 +1,5 @@
 import { ChevronLeft, ChevronRight, ChevronsLeft, ChevronsRight } from "lucide-react";
+import { useTranslation } from "react-i18next";
 
 import type { Table } from "@tanstack/react-table";
 
@@ -13,7 +14,15 @@ import {
 import { cn } from "@/lib/utils";
 
 interface ATablePaginationProps<TData> extends React.ComponentProps<"div"> {
+  /**
+   * TanStack table instance with pagination state enabled.
+   * In this repo we use manual pagination (server-side),
+   * so pageIndex/pageSize updates should trigger a refetch in the consumer.
+   */
   table: Table<TData>;
+  /**
+   * Available "rows per page" options.
+   */
   pageSizeOptions?: number[];
 }
 
@@ -23,6 +32,8 @@ export function ATablePagination<TData>({
   className,
   ...props
 }: ATablePaginationProps<TData>) {
+  const { t } = useTranslation("common");
+
   return (
     <div
       className={cn(
@@ -32,12 +43,17 @@ export function ATablePagination<TData>({
       {...props}
     >
       <div className="flex-1 whitespace-nowrap text-muted-foreground text-sm">
-        {table.getFilteredSelectedRowModel().rows.length} of{" "}
-        {table.getFilteredRowModel().rows.length} row(s) selected.
+        {/* Selection count is based on the *filtered* row model. */}
+        {t("table.pagination.selectedOfTotal", {
+          selected: table.getFilteredSelectedRowModel().rows.length,
+          total: table.getFilteredRowModel().rows.length,
+        })}
       </div>
       <div className="flex flex-col-reverse items-center gap-4 sm:flex-row sm:gap-6 lg:gap-8">
         <div className="flex items-center space-x-2">
-          <p className="whitespace-nowrap font-medium text-sm">Rows per page</p>
+          <p className="whitespace-nowrap font-medium text-sm">
+            {t("table.pagination.rowsPerPage")}
+          </p>
           <Select
             value={`${table.getState().pagination.pageSize}`}
             onValueChange={(value) => {
@@ -57,11 +73,14 @@ export function ATablePagination<TData>({
           </Select>
         </div>
         <div className="flex items-center justify-center font-medium text-sm">
-          Page {table.getState().pagination.pageIndex + 1} of {table.getPageCount()}
+          {t("table.pagination.pageOf", {
+            page: table.getState().pagination.pageIndex + 1,
+            pageCount: table.getPageCount(),
+          })}
         </div>
         <div className="flex items-center space-x-2">
           <Button
-            aria-label="Go to first page"
+            aria-label={t("table.pagination.goToFirstPage")}
             variant="outline"
             size="icon"
             className="hidden size-8 lg:flex"
@@ -71,7 +90,7 @@ export function ATablePagination<TData>({
             <ChevronsLeft />
           </Button>
           <Button
-            aria-label="Go to previous page"
+            aria-label={t("table.pagination.goToPreviousPage")}
             variant="outline"
             size="icon"
             className="size-8"
@@ -81,7 +100,7 @@ export function ATablePagination<TData>({
             <ChevronLeft />
           </Button>
           <Button
-            aria-label="Go to next page"
+            aria-label={t("table.pagination.goToNextPage")}
             variant="outline"
             size="icon"
             className="size-8"
@@ -91,7 +110,7 @@ export function ATablePagination<TData>({
             <ChevronRight />
           </Button>
           <Button
-            aria-label="Go to last page"
+            aria-label={t("table.pagination.goToLastPage")}
             variant="outline"
             size="icon"
             className="hidden size-8 lg:flex"
