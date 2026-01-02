@@ -461,8 +461,12 @@ export const authRouteConfig: RouteConfig[] = [
   {
     id: -1,
     path: ROUTES.AUTH.LOGIN,
-    title: "auth.login",
+    title: "auth:title",
     showInSidebar: false,
+    seo: {
+      titleKey: "auth:title",
+      robots: { index: false, follow: false },
+    },
     component: LoginPage,
   },
 ];

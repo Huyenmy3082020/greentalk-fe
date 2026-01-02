@@ -14,6 +14,21 @@ export function generateRoutes(configs: RouteConfig[]): RouteObject[] {
       routes.push({
         path: config.path,
         Component: Component,
+        handle: {
+          seo: {
+            titleKey: config.seo?.titleKey ?? config.title,
+            description: config.seo?.description,
+            descriptionKey: config.seo?.descriptionKey,
+            canonicalUrl: config.seo?.canonicalUrl,
+            canonicalPath: config.seo?.canonicalPath,
+            robots: config.seo?.robots,
+            og: config.seo?.og,
+            twitter: config.seo?.twitter,
+            meta: config.seo?.meta,
+            // allow direct title override (rare)
+            title: config.seo?.title,
+          },
+        },
       });
     }
 

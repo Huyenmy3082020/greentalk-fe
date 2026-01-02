@@ -1,3 +1,4 @@
+import type { MetadataInput } from "./metadata.types";
 import type { AIconType } from "@/components/atoms/a-icon/a-icon.types";
 import type { ComponentType, LazyExoticComponent } from "react";
 
@@ -65,6 +66,12 @@ export interface RouteConfig {
    * (e.g. notification count, "NEW", etc.).
    */
   badge?: string | number;
+
+  /**
+   * Optional SEO metadata for this route.
+   * If omitted, we will still use `title` as the default `titleKey`.
+   */
+  seo?: MetadataInput;
 }
 
 export interface MenuItem {
