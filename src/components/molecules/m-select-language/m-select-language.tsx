@@ -10,7 +10,7 @@ export const MSelectLanguage = () => {
     const Icon = lang.icon;
     return {
       ...lang,
-      icon: <Icon className="text-muted-foreground size-6" />,
+      icon: <Icon className="text-muted-foreground size-6!" />,
     };
   });
 
@@ -27,7 +27,6 @@ export const MSelectLanguage = () => {
       options={languageOptions}
       defaultValue={i18n.language}
       onChange={handleChangeLanguage}
-      className="[&_svg]:size-6!"
     />
   );
 };

@@ -1,4 +1,4 @@
-import type { ERROR_CODES } from '@/lib/constants';
+import type { ERROR_CODES } from "@/lib/constants";
 
 export type ErrorCode = (typeof ERROR_CODES)[keyof typeof ERROR_CODES];
 
@@ -18,7 +18,7 @@ export class CustomError extends Error {
   constructor(code: ErrorCode, message: string, statusCode?: number, details?: unknown) {
     super(message);
 
-    this.name = 'CustomError';
+    this.name = "CustomError";
     this.code = code;
     this.statusCode = statusCode;
     this.details = details;

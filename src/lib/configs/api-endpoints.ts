@@ -4,7 +4,7 @@ export const API_ENDPOINTS = {
     LOGOUT: "/auth/logout",
     REFRESH: "/auth/refresh-token",
     ME: "/auth/me",
-    MENU: "/menu"
+    MENU: "/menu",
   },
   // USER: { ... },
   // PRODUCT: { ... },

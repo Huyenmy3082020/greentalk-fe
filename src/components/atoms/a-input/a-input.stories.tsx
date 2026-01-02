@@ -1,28 +1,28 @@
-import { AInput } from './a-input';
+import { AInput } from "./a-input";
 
-import type { Meta, StoryObj } from '@storybook/react-vite';
+import type { Meta, StoryObj } from "@storybook/react-vite";
 
 const meta: Meta<typeof AInput> = {
-  title: 'Atoms/AInput',
+  title: "Atoms/AInput",
   component: AInput,
   parameters: {
-    layout: 'centered',
+    layout: "centered",
   },
   argTypes: {
     variant: {
-      control: 'radio',
-      options: ['md', 'sm', 'lg'],
+      control: "radio",
+      options: ["md", "sm", "lg"],
     },
     disabled: {
-      control: 'boolean',
+      control: "boolean",
     },
   },
   args: {
-    placeholder: 'Nhập nội dung...',
-    variant: 'md',
+    placeholder: "Nhập nội dung...",
+    variant: "md",
     disabled: false,
   },
-  tags: ['autodocs'],
+  tags: ["autodocs"],
 };
 
 export default meta;
@@ -33,35 +33,35 @@ export const Default: Story = {};
 
 export const Small: Story = {
   args: {
-    variant: 'sm',
-    placeholder: 'Small input',
+    variant: "sm",
+    placeholder: "Small input",
   },
 };
 
 export const Large: Story = {
   args: {
-    variant: 'lg',
-    placeholder: 'Large input',
+    variant: "lg",
+    placeholder: "Large input",
   },
 };
 
 export const Error: Story = {
   args: {
-    'aria-invalid': true,
-    placeholder: 'Input lỗi',
+    "aria-invalid": true,
+    placeholder: "Input lỗi",
   },
 };
 
 export const Disabled: Story = {
   args: {
     disabled: true,
-    placeholder: 'Disabled input',
+    placeholder: "Disabled input",
   },
 };
 
 export const WithValue: Story = {
   args: {
-    value: 'Hello shadcn',
+    value: "Hello shadcn",
     readOnly: true,
   },
 };

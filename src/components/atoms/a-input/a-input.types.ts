@@ -1,7 +1,7 @@
-import type { inputVariants } from './a-input';
-import type { VariantProps } from 'class-variance-authority';
+import type { inputVariants } from "./a-input";
+import type { VariantProps } from "class-variance-authority";
 
-export type AInputVariant = VariantProps<typeof inputVariants>['variant'];
+export type AInputVariant = VariantProps<typeof inputVariants>["variant"];
 
 /**
  * Props for `AInput`.
@@ -24,7 +24,6 @@ export type AInputProps = {
   /** Marks the field as required and shows a visual marker next to the label. */
   required?: boolean;
 } & React.InputHTMLAttributes<HTMLInputElement> & {
-  /** Size variant of the input. */
-  variant?: AInputVariant;
-};
-
+    /** Size variant of the input. */
+    variant?: AInputVariant;
+  };

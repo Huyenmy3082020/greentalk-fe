@@ -1,9 +1,9 @@
-import type { buttonVariants } from '@/components/ui/button';
-import type { VariantProps } from 'class-variance-authority';
-import type { ButtonHTMLAttributes } from 'react';
+import type { buttonVariants } from "@/components/ui/button";
+import type { VariantProps } from "class-variance-authority";
+import type { ButtonHTMLAttributes } from "react";
 
-export type AButtonVariant = VariantProps<typeof buttonVariants>['variant'];
-export type AButtonSize = VariantProps<typeof buttonVariants>['size'];
+export type AButtonVariant = VariantProps<typeof buttonVariants>["variant"];
+export type AButtonSize = VariantProps<typeof buttonVariants>["size"];
 
 /**
  * Props for `AButton`.
@@ -23,8 +23,8 @@ export type AButtonProps = {
   /** Icon element displayed after the button label when not loading. */
   iconRight?: React.ReactNode;
 } & ButtonHTMLAttributes<HTMLButtonElement> & {
-  /** Visual style variant of the button. */
-  variant?: AButtonVariant;
-  /** Size variant of the button. */
-  size?: AButtonSize;
-};
+    /** Visual style variant of the button. */
+    variant?: AButtonVariant;
+    /** Size variant of the button. */
+    size?: AButtonSize;
+  };

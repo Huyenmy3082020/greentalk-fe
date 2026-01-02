@@ -1,4 +1,10 @@
-import type { ApiResponse, LoginRequest, LoginResponse, MenuList, RefreshTokenResponse } from "@/types";
+import type {
+  ApiResponse,
+  LoginRequest,
+  LoginResponse,
+  MenuList,
+  RefreshTokenResponse,
+} from "@/types";
 
 import { API_ENDPOINTS } from "@/lib/configs";
 import { post, get } from "@/services/axios";
@@ -17,7 +23,7 @@ export const authService = {
    */
   async logout(): Promise<ApiResponse> {
     const response = await post(API_ENDPOINTS.AUTH.LOGOUT);
-    return response
+    return response;
   },
 
   /**
