@@ -3,13 +3,15 @@ import { isRouteErrorResponse, useRouteError } from "react-router";
 
 const ErrorBoundary = () => {
   const error = useRouteError();
-  const { t } = useTranslation("common.errorBoundary");
+  const { t } = useTranslation("common");
 
   if (isRouteErrorResponse(error)) {
     return (
       <section className="mx-auto max-w-2xl space-y-3 rounded-xl border border-rose-100 bg-white p-6 shadow-sm">
         <div className="space-y-1">
-          <p className="text-xs uppercase tracking-wide text-rose-600">{t("routeErrorLabel")}</p>
+          <p className="text-xs uppercase tracking-wide text-rose-600">
+            {t("errorBoundary.routeErrorLabel")}
+          </p>
           <h1 className="text-xl font-semibold text-slate-900">
             {error.status} {error.statusText}
           </h1>
@@ -23,9 +25,11 @@ const ErrorBoundary = () => {
 
   return (
     <section className="mx-auto max-w-2xl space-y-3 rounded-xl border border-rose-100 bg-white p-6 shadow-sm">
-      <p className="text-xs uppercase tracking-wide text-rose-600">{t("unexpectedLabel")}</p>
-      <h1 className="text-xl font-semibold text-slate-900">{t("errorTitle")}</h1>
-      <p className="text-sm text-slate-600">{t("tryAgain")}</p>
+      <p className="text-xs uppercase tracking-wide text-rose-600">
+        {t("errorBoundary.unexpectedLabel")}
+      </p>
+      <h1 className="text-xl font-semibold text-slate-900">{t("errorBoundary.errorTitle")}</h1>
+      <p className="text-sm text-slate-600">{t("errorBoundary.tryAgain")}</p>
     </section>
   );
 };

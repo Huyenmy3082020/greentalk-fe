@@ -2,43 +2,58 @@ import { createBrowserRouter, redirect, RouterProvider as ReactRouterProvider } 
 
 import ErrorBoundary from "@/app/error-boundary";
 import NotFound from "@/app/not-found";
-import { DashboardLayout } from "@/layouts";
+import { DashboardLayout, RootLayout } from "@/layouts";
 import { ROUTES } from "@/lib/configs";
 import { dashboardRoutes, authRoutes, DEFAULT_ROUTE } from "@/lib/configs/routes";
 import { protectedRouteLoader, authRouteLoader } from "@/lib/helpers/routes-loaders";
 
 const router = createBrowserRouter([
   {
-    path: ROUTES.DASHBOARD.ROOT,
-    loader: protectedRouteLoader,
-    Component: DashboardLayout,
+    Component: RootLayout,
     ErrorBoundary,
     children: [
       {
-        index: true,
-        loader: () => redirect(DEFAULT_ROUTE),
-      },
-      ...dashboardRoutes.map((route) => ({
-        ...route,
+        path: ROUTES.DASHBOARD.ROOT,
         loader: protectedRouteLoader,
-      })),
-    ],
-  },
-  {
-    path: ROUTES.AUTH.ROOT,
-    loader: authRouteLoader,
-    children: [
-      {
-        index: true,
-        loader: () => redirect(ROUTES.AUTH.LOGIN),
+        Component: DashboardLayout,
+        children: [
+          {
+            index: true,
+            loader: () => redirect(DEFAULT_ROUTE),
+          },
+          ...dashboardRoutes.map((route) => ({
+            ...route,
+            loader: protectedRouteLoader,
+          })),
+        ],
       },
-      ...authRoutes.map((route) => ({
-        ...route,
+      {
+        path: ROUTES.AUTH.ROOT,
         loader: authRouteLoader,
-      })),
+        children: [
+          {
+            index: true,
+            loader: () => redirect(ROUTES.AUTH.LOGIN),
+          },
+          ...authRoutes.map((route) => ({
+            ...route,
+            loader: authRouteLoader,
+          })),
+        ],
+      },
+      {
+        path: "*",
+        Component: NotFound,
+        handle: {
+          seo: {
+            titleKey: "notFound.noPage",
+            descriptionKey: "notFound.noUrl",
+            robots: { index: false, follow: false },
+          },
+        },
+      },
     ],
   },
-  { path: "*", Component: NotFound },
 ]);
 
 const RouterProvider = () => {
