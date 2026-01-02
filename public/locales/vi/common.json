@@ -89,5 +89,16 @@
     "unexpectedLabel": "Lỗi không mong đợi",
     "errorTitle": "Đã có lỗi xảy ra",
     "tryAgain": "Vui lòng thử lại hoặc kiểm tra console để biết chi tiết."
+  },
+  "errorHandle": {
+    "timeoutError": "Yêu cầu đã hết thời gian. Vui lòng thử lại.",
+    "networkError": "Lỗi mạng. Vui lòng kiểm tra kết nối của bạn.",
+    "unauthorized": "Truy cập không được phép",
+    "forbidden": "Bạn không có quyền truy cập",
+    "notFound": "Không tìm thấy tài nguyên",
+    "badRequest": "Yêu cầu không hợp lệ",
+    "validationError": "Dữ liệu không hợp lệ",
+    "serverError": "Lỗi máy chủ. Vui lòng thử lại sau.",
+    "unknownError": "Đã xảy ra lỗi không xác định"
   }
 }

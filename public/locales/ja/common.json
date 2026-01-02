@@ -89,5 +89,16 @@
     "unexpectedLabel": "予期しないエラー",
     "errorTitle": "エラーが発生しました",
     "tryAgain": "もう一度お試しいただくか、詳細はコンソールをご確認ください。"
+  },
+  "errorHandle": {
+    "timeoutError": "リクエストがタイムアウトしました。もう一度お試しください。",
+    "networkError": "ネットワークエラーが発生しました。接続を確認してください。",
+    "unauthorized": "認証されていません",
+    "forbidden": "アクセスが拒否されました",
+    "notFound": "リソースが見つかりません",
+    "badRequest": "不正なリクエストです",
+    "validationError": "入力内容にエラーがあります",
+    "serverError": "サーバーエラーが発生しました。しばらくしてから再度お試しください。",
+    "unknownError": "予期しないエラーが発生しました"
   }
 }

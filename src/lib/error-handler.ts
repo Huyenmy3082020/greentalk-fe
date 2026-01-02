@@ -3,6 +3,7 @@ import { toast } from "sonner";
 
 import { ROUTES, STORAGE_KEYS } from "./configs";
 import { ERROR_CODES } from "./constants";
+import i18n from "./i18n";
 
 import { type AppError, CustomError, type ErrorCode } from "@/types/error.types";
 
@@ -15,14 +16,14 @@ export const handleAxiosError = (error: AxiosError): AppError => {
     if (error.code === "ECONNABORTED") {
       return {
         code: ERROR_CODES.TIMEOUT_ERROR as ErrorCode,
-        message: "Request timeout. Please try again.",
+        message: i18n.t("common.errorHandle.timeoutError"),
         timestamp: new Date().toISOString(),
       };
     }
 
     return {
       code: ERROR_CODES.NETWORK_ERROR as ErrorCode,
-      message: "Network error. Please check your connection.",
+      message: i18n.t("common.errorHandle.networkError"),
       timestamp: new Date().toISOString(),
     };
   }
@@ -34,28 +35,29 @@ export const handleAxiosError = (error: AxiosError): AppError => {
     case 401:
       return {
         code: ERROR_CODES.UNAUTHORIZED as ErrorCode,
-        message: (data as { message?: string })?.message || "Unauthorized access",
+        message:
+          (data as { message?: string })?.message || i18n.t("common.errorHandle.unauthorized"),
         statusCode: 401,
         timestamp: new Date().toISOString(),
       };
     case 403:
       return {
         code: ERROR_CODES.FORBIDDEN as ErrorCode,
-        message: (data as { message?: string })?.message || "Access forbidden",
+        message: (data as { message?: string })?.message || i18n.t("common.errorHandle.forbidden"),
         statusCode: 403,
         timestamp: new Date().toISOString(),
       };
     case 404:
       return {
         code: ERROR_CODES.NOT_FOUND as ErrorCode,
-        message: (data as { message?: string })?.message || "Resource not found",
+        message: (data as { message?: string })?.message || i18n.t("common.errorHandle.notFound"),
         statusCode: 404,
         timestamp: new Date().toISOString(),
       };
     case 400:
       return {
         code: ERROR_CODES.BAD_REQUEST as ErrorCode,
-        message: (data as { message?: string })?.message || "Bad request",
+        message: (data as { message?: string })?.message || i18n.t("common.errorHandle.badRequest"),
         statusCode: 400,
         details: data,
         timestamp: new Date().toISOString(),
@@ -63,7 +65,8 @@ export const handleAxiosError = (error: AxiosError): AppError => {
     case 422:
       return {
         code: ERROR_CODES.VALIDATION_ERROR as ErrorCode,
-        message: (data as { message?: string })?.message || "Validation error",
+        message:
+          (data as { message?: string })?.message || i18n.t("common.errorHandle.validationError"),
         statusCode: 422,
         details: data,
         timestamp: new Date().toISOString(),
@@ -73,14 +76,16 @@ export const handleAxiosError = (error: AxiosError): AppError => {
     case 503:
       return {
         code: ERROR_CODES.INTERNAL_SERVER_ERROR as ErrorCode,
-        message: (data as { message?: string })?.message || "Server error. Please try again later.",
+        message:
+          (data as { message?: string })?.message || i18n.t("common.errorHandle.serverError"),
         statusCode: status,
         timestamp: new Date().toISOString(),
       };
     default:
       return {
         code: ERROR_CODES.UNKNOWN_ERROR as ErrorCode,
-        message: (data as { message?: string })?.message || "An unexpected error occurred",
+        message:
+          (data as { message?: string })?.message || i18n.t("common.errorHandle.unknownError"),
         statusCode: status,
         timestamp: new Date().toISOString(),
       };
@@ -114,13 +119,13 @@ export const handleError = (error: unknown, showToast = true): AppError => {
   } else if (error instanceof Error) {
     appError = {
       code: ERROR_CODES.UNKNOWN_ERROR as ErrorCode,
-      message: error.message || "An unexpected error occurred",
+      message: error.message || i18n.t("common.errorHandle.unknownError"),
       timestamp: new Date().toISOString(),
     };
   } else {
     appError = {
       code: ERROR_CODES.UNKNOWN_ERROR as ErrorCode,
-      message: "An unexpected error occurred",
+      message: i18n.t("common.errorHandle.unknownError"),
       timestamp: new Date().toISOString(),
     };
   }
