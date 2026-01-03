@@ -16,14 +16,15 @@ export const handleAxiosError = (error: AxiosError): AppError => {
     if (error.code === "ECONNABORTED") {
       return {
         code: ERROR_CODES.TIMEOUT_ERROR as ErrorCode,
-        message: i18n.t("common.errorHandle.timeoutError"),
+        // NOTE: `common.json` is the "common" namespace (defaultNS). Do not prefix with "common."
+        message: i18n.t("errorHandle.timeoutError", { ns: "common" }),
         timestamp: new Date().toISOString(),
       };
     }
 
     return {
       code: ERROR_CODES.NETWORK_ERROR as ErrorCode,
-      message: i18n.t("common.errorHandle.networkError"),
+      message: i18n.t("errorHandle.networkError", { ns: "common" }),
       timestamp: new Date().toISOString(),
     };
   }
@@ -36,28 +37,35 @@ export const handleAxiosError = (error: AxiosError): AppError => {
       return {
         code: ERROR_CODES.UNAUTHORIZED as ErrorCode,
         message:
-          (data as { message?: string })?.message || i18n.t("common.errorHandle.unauthorized"),
+          (data as { message?: string })?.message ||
+          i18n.t("errorHandle.unauthorized", { ns: "common" }),
         statusCode: 401,
         timestamp: new Date().toISOString(),
       };
     case 403:
       return {
         code: ERROR_CODES.FORBIDDEN as ErrorCode,
-        message: (data as { message?: string })?.message || i18n.t("common.errorHandle.forbidden"),
+        message:
+          (data as { message?: string })?.message ||
+          i18n.t("errorHandle.forbidden", { ns: "common" }),
         statusCode: 403,
         timestamp: new Date().toISOString(),
       };
     case 404:
       return {
         code: ERROR_CODES.NOT_FOUND as ErrorCode,
-        message: (data as { message?: string })?.message || i18n.t("common.errorHandle.notFound"),
+        message:
+          (data as { message?: string })?.message ||
+          i18n.t("errorHandle.notFound", { ns: "common" }),
         statusCode: 404,
         timestamp: new Date().toISOString(),
       };
     case 400:
       return {
         code: ERROR_CODES.BAD_REQUEST as ErrorCode,
-        message: (data as { message?: string })?.message || i18n.t("common.errorHandle.badRequest"),
+        message:
+          (data as { message?: string })?.message ||
+          i18n.t("errorHandle.badRequest", { ns: "common" }),
         statusCode: 400,
         details: data,
         timestamp: new Date().toISOString(),
@@ -66,7 +74,8 @@ export const handleAxiosError = (error: AxiosError): AppError => {
       return {
         code: ERROR_CODES.VALIDATION_ERROR as ErrorCode,
         message:
-          (data as { message?: string })?.message || i18n.t("common.errorHandle.validationError"),
+          (data as { message?: string })?.message ||
+          i18n.t("errorHandle.validationError", { ns: "common" }),
         statusCode: 422,
         details: data,
         timestamp: new Date().toISOString(),
@@ -77,7 +86,8 @@ export const handleAxiosError = (error: AxiosError): AppError => {
       return {
         code: ERROR_CODES.INTERNAL_SERVER_ERROR as ErrorCode,
         message:
-          (data as { message?: string })?.message || i18n.t("common.errorHandle.serverError"),
+          (data as { message?: string })?.message ||
+          i18n.t("errorHandle.serverError", { ns: "common" }),
         statusCode: status,
         timestamp: new Date().toISOString(),
       };
@@ -85,7 +95,8 @@ export const handleAxiosError = (error: AxiosError): AppError => {
       return {
         code: ERROR_CODES.UNKNOWN_ERROR as ErrorCode,
         message:
-          (data as { message?: string })?.message || i18n.t("common.errorHandle.unknownError"),
+          (data as { message?: string })?.message ||
+          i18n.t("errorHandle.unknownError", { ns: "common" }),
         statusCode: status,
         timestamp: new Date().toISOString(),
       };
@@ -119,13 +130,13 @@ export const handleError = (error: unknown, showToast = true): AppError => {
   } else if (error instanceof Error) {
     appError = {
       code: ERROR_CODES.UNKNOWN_ERROR as ErrorCode,
-      message: error.message || i18n.t("common.errorHandle.unknownError"),
+      message: error.message || i18n.t("errorHandle.unknownError", { ns: "common" }),
       timestamp: new Date().toISOString(),
     };
   } else {
     appError = {
       code: ERROR_CODES.UNKNOWN_ERROR as ErrorCode,
-      message: i18n.t("common.errorHandle.unknownError"),
+      message: i18n.t("errorHandle.unknownError", { ns: "common" }),
       timestamp: new Date().toISOString(),
     };
   }
