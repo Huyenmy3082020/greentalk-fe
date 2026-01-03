@@ -54,6 +54,7 @@
 
   /* Base colors */
   --color-background: var(--background);
+  --color-background-secondary: var(--background-secondary);
   --color-foreground: var(--foreground);
 
   /* Surface colors */

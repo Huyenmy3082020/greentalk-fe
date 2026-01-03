@@ -24,6 +24,7 @@ export const badgeVariants = cva(
       size: {
         sm: "px-1.5 py-0.5 text-[10px] font-medium gap-0.5 [&>svg]:size-2.5",
         default: "px-2 py-0.5 text-xs font-medium gap-1 [&>svg]:size-3",
+        md: "px-1 py-[3px] text-sm font-medium gap-1 [&>svg]:size-3 leading-[18px]",
         lg: "px-3 py-1 text-sm font-medium gap-1.5 [&>svg]:size-4",
       },
     },

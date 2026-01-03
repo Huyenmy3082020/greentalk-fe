@@ -10,7 +10,7 @@ export function DashboardLayout() {
       <MDashboardHeader />
       <div className="flex flex-1">
         <MDashboardSidebar />
-        <SidebarInset className="bg-slate-50">
+        <SidebarInset className="bg-background-secondary">
           <div className="flex flex-1 flex-col">
             <div className="@container/main px-6 py-8 xl:group-data-[theme-content-layout=centered]/layout:container xl:group-data-[theme-content-layout=centered]/layout:mx-auto xl:group-data-[theme-content-layout=centered]/layout:mt-8">
               <MPageHeader />

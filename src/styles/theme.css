@@ -91,6 +91,15 @@
   --background: oklch(1 0 0); /* Pure white */
 
   /**
+   * --background-secondary
+   * Secondary background color.
+   * Usage: Secondary backgrounds, subtle elements
+   * Contrast: Must contrast with --foreground
+   */
+
+  --background-secondary: oklch(98.4% 0.003 247.858); /* Light gray */
+
+  /**
    * --foreground
    * Primary text color for main content.
    * Usage: body text, headings, primary content
