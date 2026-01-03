@@ -178,5 +178,11 @@
       "maximumValueSuffix": "最大値",
       "sliderSuffix": "スライダー"
     }
+  },
+  "multiSelect": {
+    "placeholder": "選択してください",
+    "other": "+{{count}} その他",
+    "noResults": "結果がありません。",
+    "search": "検索..."
   }
 }

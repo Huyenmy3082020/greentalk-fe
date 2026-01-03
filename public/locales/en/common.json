@@ -178,5 +178,11 @@
       "maximumValueSuffix": "maximum value",
       "sliderSuffix": "slider"
     }
+  },
+  "multiSelect": {
+    "placeholder": "Select options",
+    "other": "+{{count}} others",
+    "noResults": "No results.",
+    "search": "Search..."
   }
 }

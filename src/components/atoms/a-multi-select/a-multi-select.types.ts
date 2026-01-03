@@ -6,10 +6,13 @@ export type AMultiSelectOption = {
 };
 
 export type AMultiSelectProps = {
+  id?: string;
   options: AMultiSelectOption[];
   selected: string[];
   onChange: (selected: string[]) => void;
   placeholder?: string;
+  label?: string;
+  required?: boolean;
   className?: string;
   maxDisplayed?: number;
   icon?: React.ReactNode;

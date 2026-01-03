@@ -178,5 +178,11 @@
       "maximumValueSuffix": "giá trị lớn nhất",
       "sliderSuffix": "thanh trượt"
     }
+  },
+  "multiSelect": {
+    "placeholder": "Chọn lựa chọn",
+    "other": "+{{count}} khác",
+    "noResults": "Không tìm thấy kết quả.",
+    "search": "Tìm kiếm..."
   }
 }

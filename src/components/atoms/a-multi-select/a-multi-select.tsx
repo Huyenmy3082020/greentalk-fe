@@ -2,10 +2,13 @@
 
 import { Check, X, ChevronsUpDown } from "lucide-react";
 import * as React from "react";
+import { useTranslation } from "react-i18next";
+
+import { ABadge } from "../a-badge";
+import { AFieldLabel } from "../a-field";
 
 import type { AMultiSelectProps } from "./a-multi-select.types";
 
-import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import {
   Command,
@@ -20,9 +23,22 @@ import { cn } from "@/lib/utils";
 
 export const AMultiSelect = React.forwardRef<HTMLButtonElement, AMultiSelectProps>(
   (
-    { options, selected, onChange, placeholder, className, maxDisplayed = 3, icon, ...props },
+    {
+      id,
+      options,
+      selected,
+      onChange,
+      placeholder,
+      className,
+      maxDisplayed = 3,
+      icon,
+      label,
+      required,
+      ...props
+    },
     ref,
   ) => {
+    const { t } = useTranslation();
     const [open, setOpen] = React.useState(false);
 
     const handleSelect = (value: string) => {
@@ -44,76 +60,93 @@ export const AMultiSelect = React.forwardRef<HTMLButtonElement, AMultiSelectProp
     const remainingCount = selectedOptions.length - maxDisplayed;
 
     return (
-      <Popover open={open} onOpenChange={setOpen}>
-        <PopoverTrigger asChild {...props} ref={ref}>
-          <Button
-            variant="outline"
-            role="combobox"
-            aria-expanded={open}
-            className={cn("w-full justify-between h-auto min-h-10 px-3 py-2", className)}
-          >
-            <div className="flex flex-wrap gap-1.5 flex-1">
-              {selectedOptions.length === 0 ? (
-                <span className="text-muted-foreground">{placeholder}</span>
-              ) : (
-                <>
-                  {displayedOptions.map((option) => (
-                    <Badge key={option.value} variant="secondary" className="gap-1 pr-1">
-                      {option.label}
-                      <button
-                        type="button"
-                        onClick={(e) => handleRemove(option.value, e)}
-                        className="ml-1 rounded-full hover:bg-muted"
-                      >
-                        <X className="h-3 w-3" />
-                      </button>
-                    </Badge>
-                  ))}
-                  {remainingCount > 0 && (
-                    <Badge variant="secondary" className="gap-1">
-                      +{remainingCount} khác
-                    </Badge>
-                  )}
-                </>
+      <div className={cn("relative w-auto")}>
+        {label && <AFieldLabel htmlFor={id} required={required} label={label} />}
+        <Popover open={open} onOpenChange={setOpen}>
+          <PopoverTrigger asChild {...props} ref={ref}>
+            <Button
+              variant="outline"
+              role="combobox"
+              aria-expanded={open}
+              className={cn(
+                "w-full justify-between h-auto min-h-10 px-3 py-[9px] cursor-pointer bg-inherit",
+                "hover:bg-inherit hover:border-ring",
+                "data-[state=open]:border-ring",
+                className,
               )}
-            </div>
-            {icon ?? <ChevronsUpDown className="h-4 w-4 shrink-0 opacity-50" />}
-          </Button>
-        </PopoverTrigger>
-        <PopoverContent className="w-full p-0" align="start">
-          <Command>
-            <CommandInput placeholder="Tìm kiếm..." />
-            <CommandList>
-              <CommandEmpty>Không tìm thấy kết quả.</CommandEmpty>
-              <CommandGroup>
-                {options.map((option) => {
-                  const isSelected = selected.includes(option.value);
-                  return (
-                    <CommandItem
-                      key={option.value}
-                      value={option.value}
-                      onSelect={() => handleSelect(option.value)}
-                      className="cursor-pointer"
-                    >
-                      <div
-                        className={cn(
-                          "mr-2 flex h-4 w-4 items-center justify-center rounded-sm border border-primary",
-                          isSelected
-                            ? "bg-primary text-primary-foreground"
-                            : "opacity-50 [&_svg]:invisible",
-                        )}
+            >
+              <div className="flex flex-wrap gap-1.5 flex-1">
+                {selectedOptions.length === 0 ? (
+                  <span className="text-muted-foreground">{placeholder}</span>
+                ) : (
+                  <>
+                    {displayedOptions.map((option) => (
+                      <ABadge
+                        size="md"
+                        key={option.value}
+                        variant="default"
+                        className="gap-1 pr-1 bg-green-100 text-primary rounded-[4px] border-none"
                       >
-                        <Check className="h-4 w-4" />
-                      </div>
-                      <span>{option.label}</span>
-                    </CommandItem>
-                  );
-                })}
-              </CommandGroup>
-            </CommandList>
-          </Command>
-        </PopoverContent>
-      </Popover>
+                        {option.label}
+                        <button
+                          type="button"
+                          onClick={(e) => handleRemove(option.value, e)}
+                          className="ml-1 rounded-full hover:bg-muted"
+                        >
+                          <X className="h-3 w-3" />
+                        </button>
+                      </ABadge>
+                    ))}
+                    {remainingCount > 0 && (
+                      <ABadge
+                        size="md"
+                        variant="secondary"
+                        className="gap-1 bg-green-100 text-primary rounded-[4px] border-none"
+                      >
+                        {t("multiSelect.other", { count: remainingCount })}
+                      </ABadge>
+                    )}
+                  </>
+                )}
+              </div>
+              {icon ?? <ChevronsUpDown className="h-4 w-4 shrink-0 opacity-50" />}
+            </Button>
+          </PopoverTrigger>
+          <PopoverContent className="w-full p-0" align="start">
+            <Command>
+              <CommandInput placeholder={t("multiSelect.search")} />
+              <CommandList>
+                <CommandEmpty>{t("multiSelect.noResults")}</CommandEmpty>
+                <CommandGroup>
+                  {options.map((option) => {
+                    const isSelected = selected.includes(option.value);
+                    return (
+                      <CommandItem
+                        key={option.value}
+                        value={option.value}
+                        onSelect={() => handleSelect(option.value)}
+                        className="cursor-pointer"
+                      >
+                        <div
+                          className={cn(
+                            "mr-2 flex h-4 w-4 items-center justify-center rounded-[4px] border border-primary",
+                            isSelected
+                              ? "bg-primary text-primary-foreground"
+                              : "opacity-50 [&_svg]:invisible",
+                          )}
+                        >
+                          <Check className="h-4 w-4 text-white" />
+                        </div>
+                        <span>{option.label}</span>
+                      </CommandItem>
+                    );
+                  })}
+                </CommandGroup>
+              </CommandList>
+            </Command>
+          </PopoverContent>
+        </Popover>
+      </div>
     );
   },
 );
