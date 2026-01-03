@@ -40,11 +40,12 @@ export const useAuth = () => {
   // Logout mutation
   const logoutMutation = useMutation({
     mutationFn: () => authService.logout(),
-    onSuccess: () => {
+    onSuccess: (data) => {
       logout();
       // Clear all queries and remove menu cache
       queryClient.clear();
       queryClient.removeQueries({ queryKey: QUERY_KEYS.AUTH.MENU });
+      notification.success(data?.message);
     },
     onError: () => {
       logout();
@@ -52,10 +53,9 @@ export const useAuth = () => {
       queryClient.clear();
       queryClient.removeQueries({ queryKey: QUERY_KEYS.AUTH.MENU });
     },
-    onSettled: (data) => {
+    onSettled: () => {
       // Success or failure goes to the login screen
       navigate(ROUTES.AUTH.LOGIN);
-      notification.success(data?.message);
     },
   });
 
