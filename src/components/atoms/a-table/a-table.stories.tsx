@@ -6,7 +6,7 @@ import { ATableAdvancedToolbar } from "./a-table-advanced-toolbar";
 import { ATableColumnHeader } from "./a-table-column-header";
 import { ATableFilterList } from "./a-table-filter-list";
 import { ATableFilterMenu } from "./a-table-filter-menu";
-import { DataTableSkeleton } from "./a-table-skeleton";
+import { ATableSkeleton } from "./a-table-skeleton";
 import { ATableSortList } from "./a-table-sort-list";
 import { ATableToolbar } from "./a-table-toolbar";
 
@@ -288,7 +288,7 @@ function DemoTable({
     table,
   ]);
 
-  const toolbar = mode === "toolbar" ? <ATableToolbar table={table} viewOptions /> : null;
+  const toolbar = mode === "toolbar" ? <ATableToolbar table={table} isViewOptions /> : null;
 
   const advanced =
     mode === "advanced-menu" ? (
@@ -354,7 +354,7 @@ export const SortList: Story = {
 export const LoadingSkeleton: Story = {
   render: () => (
     <div className="max-w-5xl">
-      <DataTableSkeleton columnCount={7} filterCount={6} />
+      <ATableSkeleton columnCount={7} filterCount={6} />
     </div>
   ),
 };
