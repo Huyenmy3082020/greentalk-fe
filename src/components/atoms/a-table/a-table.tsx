@@ -69,7 +69,7 @@ export function ATable<TData>({
                     style={{
                       ...getCommonPinningStyles({ column: header.column }),
                     }}
-                    className="bg-gray-100 rounded-[4px]"
+                    className="bg-gray-100 rounded-[4px] px-4"
                   >
                     {header.isPlaceholder
                       ? null
