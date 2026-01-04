@@ -11,6 +11,7 @@ import { ATableViewOptions } from "./a-table-view-options";
 
 import type { Column, Table } from "@tanstack/react-table";
 
+import { MInputSearch } from "@/components/molecules/m-input-search";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { cn } from "@/lib/utils";
@@ -26,14 +27,19 @@ interface ATableToolbarProps<TData> extends React.ComponentProps<"div"> {
   /**
    * When true, show the "View" button (column visibility toggles) on desktop.
    */
-  viewOptions?: boolean;
+  isViewOptions?: boolean;
+  /**
+   * When true, show the "Reset" button.
+   */
+  isRest?: boolean;
 }
 
 export function ATableToolbar<TData>({
   table,
   children,
   className,
-  viewOptions = false,
+  isViewOptions = false,
+  isRest = false,
   ...props
 }: ATableToolbarProps<TData>) {
   const { t } = useTranslation("common");
@@ -67,7 +73,7 @@ export function ATableToolbar<TData>({
         {columns.map((column) => (
           <ATableToolbarFilter key={column.id} column={column} />
         ))}
-        {isFiltered && (
+        {isRest && isFiltered && (
           <Button
             aria-label={t("table.common.resetFilters")}
             variant="outline"
@@ -82,7 +88,7 @@ export function ATableToolbar<TData>({
       </div>
       <div className="flex items-center gap-2">
         {children}
-        <React.Activity mode={viewOptions ? "visible" : "hidden"}>
+        <React.Activity mode={isViewOptions ? "visible" : "hidden"}>
           <ATableViewOptions table={table} align="end" />
         </React.Activity>
       </div>
@@ -110,11 +116,11 @@ function ATableToolbarFilter<TData>({ column }: ATableToolbarFilterProps<TData>)
            * Value is treated as string here.
            */
           return (
-            <Input
+            <MInputSearch
               placeholder={columnMeta.placeholder ?? columnMeta.label}
               value={(column.getFilterValue() as string) ?? ""}
-              onChange={(event) => column.setFilterValue(event.target.value)}
-              className="h-8 w-40 lg:w-56"
+              onSearch={(value) => column.setFilterValue(value)}
+              className="w-40 lg:w-56"
             />
           );
 

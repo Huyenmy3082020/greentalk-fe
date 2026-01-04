@@ -1,5 +1,5 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
-import type { DataTableConfig } from "@/lib/configs/table";
+import type { ATableConfig } from "@/lib/configs/table";
 import type { FilterItemSchema } from "@/lib/table-parsers";
 import type { ColumnSort, Row, RowData } from "@tanstack/react-table";
 
@@ -89,12 +89,12 @@ export interface ATableOption {
 }
 
 /**
- * Operator names come from `dataTableConfig.operators`.
+ * Operator names come from `TABLE_CONFIG.operators`.
  * These are persisted to URL (advanced filter) and should be treated as API contracts.
  */
-export type FilterOperator = DataTableConfig["operators"][number];
-export type FilterVariant = DataTableConfig["filterVariants"][number];
-export type JoinOperator = DataTableConfig["joinOperators"][number];
+export type FilterOperator = ATableConfig["operators"][number];
+export type FilterVariant = ATableConfig["filterVariants"][number];
+export type JoinOperator = ATableConfig["joinOperators"][number];
 
 /**
  * Sorting state with id typed as keyof TData.

@@ -64,6 +64,17 @@ interface UseDataTableProps<TData>
   throttleMs?: number;
   clearOnDefault?: boolean;
   enableAdvancedFilter?: boolean;
+  /**
+   * Table mode:
+   * - "server": pagination/sorting/filtering are handled outside TanStack table (default behavior in this repo)
+   * - "client": TanStack applies pagination/sorting/filtering on the client
+   */
+  mode?: "server" | "client";
+  /**
+   * Whether to keep pagination state and URL sync.
+   * When false, pagination UI can be hidden and the table shows all rows.
+   */
+  enablePagination?: boolean;
   scroll?: boolean;
   shallow?: boolean;
   startTransition?: React.TransitionStartFunction;
@@ -80,6 +91,8 @@ export function useTable<TData>(props: UseDataTableProps<TData>) {
     throttleMs = THROTTLE_MS,
     clearOnDefault = false,
     enableAdvancedFilter = false,
+    mode = "client",
+    enablePagination = false,
     scroll = false,
     shallow = true,
     startTransition,
@@ -111,6 +124,9 @@ export function useTable<TData>(props: UseDataTableProps<TData>) {
     initialState?.columnVisibility ?? {},
   );
 
+  // Pagination state is URL-synced by default.
+  // When `enablePagination=false`, we still keep these hooks (to satisfy hook rules),
+  // but we ignore them in `pagination` and prevent pagination updates.
   const [page, setPage] = useQueryState(
     pageKey,
     parseAsInteger.withOptions(queryStateOptions).withDefault(1),
@@ -122,15 +138,27 @@ export function useTable<TData>(props: UseDataTableProps<TData>) {
       .withDefault(initialState?.pagination?.pageSize ?? 10),
   );
 
+  const dataLength = React.useMemo(() => {
+    const data = (tableProps as unknown as { data?: unknown }).data;
+    return Array.isArray(data) ? data.length : 0;
+  }, [tableProps]);
+
   const pagination: PaginationState = React.useMemo(() => {
+    if (!enablePagination) {
+      return {
+        pageIndex: 0,
+        pageSize: Math.max(dataLength, initialState?.pagination?.pageSize ?? 10),
+      };
+    }
     return {
       pageIndex: page - 1, // zero-based index -> one-based index
       pageSize: perPage,
     };
-  }, [page, perPage]);
+  }, [dataLength, enablePagination, initialState?.pagination?.pageSize, page, perPage]);
 
   const onPaginationChange = React.useCallback(
     (updaterOrValue: Updater<PaginationState>) => {
+      if (!enablePagination) return;
       if (typeof updaterOrValue === "function") {
         const newPagination = updaterOrValue(pagination);
         void setPage(newPagination.pageIndex + 1);
@@ -140,7 +168,7 @@ export function useTable<TData>(props: UseDataTableProps<TData>) {
         void setPerPage(updaterOrValue.pageSize);
       }
     },
-    [pagination, setPage, setPerPage],
+    [enablePagination, pagination, setPage, setPerPage],
   );
 
   const columnIds = React.useMemo(() => {
@@ -193,7 +221,7 @@ export function useTable<TData>(props: UseDataTableProps<TData>) {
   const [filterValues, setFilterValues] = useQueryStates(filterParsers);
 
   const debouncedSetFilterValues = useDebounceCallback((values: typeof filterValues) => {
-    void setPage(1);
+    if (enablePagination) void setPage(1);
     void setFilterValues(values);
   }, debounceMs);
 
@@ -280,9 +308,9 @@ export function useTable<TData>(props: UseDataTableProps<TData>) {
     getFacetedRowModel: getFacetedRowModel(),
     getFacetedUniqueValues: getFacetedUniqueValues(),
     getFacetedMinMaxValues: getFacetedMinMaxValues(),
-    manualPagination: true,
-    manualSorting: true,
-    manualFiltering: true,
+    manualPagination: mode === "server" && enablePagination,
+    manualSorting: mode === "server",
+    manualFiltering: mode === "server",
     meta: {
       ...tableProps.meta,
       queryKeys: {

@@ -26,11 +26,13 @@ export interface ATableColumnHeaderProps<TData, TValue> extends React.ComponentP
    * Display label (usually `column.columnDef.meta.label`).
    */
   label: string;
+  subLabel?: string;
 }
 
 export function ATableColumnHeader<TData, TValue>({
   column,
   label,
+  subLabel,
   className,
   ...props
 }: ATableColumnHeaderProps<TData, TValue>) {
@@ -44,12 +46,15 @@ export function ATableColumnHeader<TData, TValue>({
     <DropdownMenu>
       <DropdownMenuTrigger
         className={cn(
-          "-ml-1.5 flex h-8 items-center gap-1.5 rounded-md px-2 py-1.5 hover:bg-accent focus:outline-none focus:ring-1 focus:ring-ring data-[state=open]:bg-accent [&_svg]:size-4 [&_svg]:shrink-0 [&_svg]:text-muted-foreground",
+          "-ml-1.5 flex h-auto items-center gap-1.5 rounded-md px-2 py-2.5 hover:bg-accent focus:outline-none focus:ring-0 focus:ring-ring data-[state=open]:bg-accent [&_svg]:size-4 [&_svg]:shrink-0 [&_svg]:text-muted-foreground cursor-pointer",
           className,
         )}
         {...props}
       >
-        {label}
+        <div className="[&_p]:leading-[18px]">
+          <p>{label}</p>
+          <p>{subLabel}</p>
+        </div>
         {column.getCanSort() &&
           (column.getIsSorted() === "desc" ? (
             <ChevronDown />
@@ -64,7 +69,7 @@ export function ATableColumnHeader<TData, TValue>({
           <>
             {/* Asc/Desc update TanStack sorting state (see `useTable()` for URL sync). */}
             <DropdownMenuCheckboxItem
-              className="relative pr-8 pl-2 [&>span:first-child]:right-2 [&>span:first-child]:left-auto [&_svg]:text-muted-foreground"
+              className="relative pr-8 pl-2 [&>span:first-child]:right-2 [&>span:first-child]:left-auto [&_svg]:text-muted-foreground cursor-pointer"
               checked={column.getIsSorted() === "asc"}
               onClick={() => column.toggleSorting(false)}
             >
@@ -72,7 +77,7 @@ export function ATableColumnHeader<TData, TValue>({
               {t("table.columnHeader.asc")}
             </DropdownMenuCheckboxItem>
             <DropdownMenuCheckboxItem
-              className="relative pr-8 pl-2 [&>span:first-child]:right-2 [&>span:first-child]:left-auto [&_svg]:text-muted-foreground"
+              className="relative pr-8 pl-2 [&>span:first-child]:right-2 [&>span:first-child]:left-auto [&_svg]:text-muted-foreground cursor-pointer"
               checked={column.getIsSorted() === "desc"}
               onClick={() => column.toggleSorting(true)}
             >
@@ -96,7 +101,7 @@ export function ATableColumnHeader<TData, TValue>({
            * ViewOptions offers similar functionality across all columns.
            */
           <DropdownMenuCheckboxItem
-            className="relative pr-8 pl-2 [&>span:first-child]:right-2 [&>span:first-child]:left-auto [&_svg]:text-muted-foreground"
+            className="relative pr-8 pl-2 [&>span:first-child]:right-2 [&>span:first-child]:left-auto [&_svg]:text-muted-foreground cursor-pointer"
             checked={!column.getIsVisible()}
             onClick={() => column.toggleVisibility(false)}
           >

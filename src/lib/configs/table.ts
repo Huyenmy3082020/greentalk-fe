@@ -1,6 +1,6 @@
-export type DataTableConfig = typeof dataTableConfig;
+export type ATableConfig = typeof TABLE_CONFIG;
 
-export const dataTableConfig = {
+export const TABLE_CONFIG = {
   textOperators: [
     { label: "Contains", value: "iLike" as const },
     { label: "Does not contain", value: "notILike" as const },
@@ -79,4 +79,5 @@ export const dataTableConfig = {
     "isRelativeToToday",
   ] as const,
   joinOperators: ["and", "or"] as const,
+  cellEmpty: "ー",
 };

@@ -31,7 +31,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { dataTableConfig } from "@/lib/configs/table";
+import { TABLE_CONFIG } from "@/lib/configs/table";
 import { cn } from "@/lib/utils";
 
 const SORT_SHORTCUT_KEY = "s";
@@ -347,7 +347,7 @@ function ATableSortItem({
             <SelectValue />
           </SelectTrigger>
           <SelectContent id={directionListboxId} className="min-w-(--radix-select-trigger-width)">
-            {dataTableConfig.sortOrders.map((order) => (
+            {TABLE_CONFIG.sortOrders.map((order) => (
               <SelectItem key={order.value} value={order.value}>
                 {order.label}
               </SelectItem>

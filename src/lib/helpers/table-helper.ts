@@ -1,4 +1,4 @@
-import { dataTableConfig } from "../configs/table";
+import { TABLE_CONFIG } from "../configs/table";
 
 import type {
   ExtendedColumnFilter,
@@ -30,7 +30,6 @@ export function getCommonPinningStyles<TData>({
     right: isPinned === "right" ? `${column.getAfter("right")}px` : undefined,
     opacity: isPinned ? 0.97 : 1,
     position: isPinned ? "sticky" : "relative",
-    background: isPinned ? "var(--background)" : "var(--background)",
     width: column.getSize(),
     zIndex: isPinned ? 1 : undefined,
   };
@@ -38,17 +37,17 @@ export function getCommonPinningStyles<TData>({
 
 export function getFilterOperators(filterVariant: FilterVariant) {
   const operatorMap: Record<FilterVariant, { label: string; value: FilterOperator }[]> = {
-    text: dataTableConfig.textOperators,
-    number: dataTableConfig.numericOperators,
-    range: dataTableConfig.numericOperators,
-    date: dataTableConfig.dateOperators,
-    dateRange: dataTableConfig.dateOperators,
-    boolean: dataTableConfig.booleanOperators,
-    select: dataTableConfig.selectOperators,
-    multiSelect: dataTableConfig.multiSelectOperators,
+    text: TABLE_CONFIG.textOperators,
+    number: TABLE_CONFIG.numericOperators,
+    range: TABLE_CONFIG.numericOperators,
+    date: TABLE_CONFIG.dateOperators,
+    dateRange: TABLE_CONFIG.dateOperators,
+    boolean: TABLE_CONFIG.booleanOperators,
+    select: TABLE_CONFIG.selectOperators,
+    multiSelect: TABLE_CONFIG.multiSelectOperators,
   };
 
-  return operatorMap[filterVariant] ?? dataTableConfig.textOperators;
+  return operatorMap[filterVariant] ?? TABLE_CONFIG.textOperators;
 }
 
 export function getDefaultFilterOperator(filterVariant: FilterVariant) {

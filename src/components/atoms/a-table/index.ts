@@ -7,7 +7,7 @@ export { ATableSliderFilter } from "./a-table-slider-filter";
 export { ATableToolbar } from "./a-table-toolbar";
 export { ATableViewOptions } from "./a-table-view-options";
 export { ATableColumnHeader } from "./a-table-column-header";
-export { DataTableSkeleton } from "./a-table-skeleton";
+export { ATableSkeleton } from "./a-table-skeleton";
 export { ATableFilterList } from "./a-table-filter-list";
 export { ATableRangeFilter } from "./a-table-range-filter";
 export { ATableAdvancedToolbar } from "./a-table-advanced-toolbar";

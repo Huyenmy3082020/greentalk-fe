@@ -56,7 +56,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { dataTableConfig } from "@/lib/configs/table";
+import { TABLE_CONFIG } from "@/lib/configs/table";
 import { formatDate } from "@/lib/format";
 import { getDefaultFilterOperator, getFilterOperators } from "@/lib/helpers";
 import { generateId } from "@/lib/id";
@@ -399,7 +399,7 @@ function ATableFilterItem<TData>({
                 position="popper"
                 className="min-w-(--radix-select-trigger-width) lowercase"
               >
-                {dataTableConfig.joinOperators.map((joinOperator) => (
+                {TABLE_CONFIG.joinOperators.map((joinOperator) => (
                   <SelectItem key={joinOperator} value={joinOperator}>
                     {joinOperator === "and" ? t("table.common.and") : t("table.common.or")}
                   </SelectItem>

@@ -29,11 +29,19 @@ interface DataTableProps<TData> extends React.ComponentProps<"div"> {
    * It only appears when the user has selected at least 1 row *after filtering*.
    */
   actionBar?: React.ReactNode;
+  /**
+   * Render the pagination footer (page size + navigation).
+   * Default: true.
+   *
+   * Some screens want a simple client-side table without pagination UI.
+   */
+  withPagination?: boolean;
 }
 
 export function ATable<TData>({
   table,
   actionBar,
+  withPagination = true,
   children,
   className,
   ...props
@@ -47,11 +55,11 @@ export function ATable<TData>({
      * - table: the data grid itself
      * - pagination + selection action bar: sticky-ish bottom controls
      */
-    <div className={cn("flex w-full flex-col gap-2.5 overflow-auto", className)} {...props}>
+    <div className={cn("flex w-full flex-col gap-2.5 overflow-auto pb-4", className)} {...props}>
       {children}
-      <div className="overflow-hidden rounded-md border">
+      <div className="overflow-hidden rounded-2xl p-4 bg-white">
         <Table>
-          <TableHeader>
+          <TableHeader className="[&_tr]:border-none">
             {table.getHeaderGroups().map((headerGroup) => (
               <TableRow key={headerGroup.id}>
                 {headerGroup.headers.map((header) => (
@@ -61,6 +69,7 @@ export function ATable<TData>({
                     style={{
                       ...getCommonPinningStyles({ column: header.column }),
                     }}
+                    className="bg-gray-100 rounded-[4px]"
                   >
                     {header.isPlaceholder
                       ? null
@@ -80,6 +89,7 @@ export function ATable<TData>({
                       style={{
                         ...getCommonPinningStyles({ column: cell.column }),
                       }}
+                      className="px-4 py-3"
                     >
                       {flexRender(cell.column.columnDef.cell, cell.getContext())}
                     </TableCell>
@@ -97,7 +107,7 @@ export function ATable<TData>({
         </Table>
       </div>
       <div className="flex flex-col gap-2.5">
-        <ATablePagination table={table} />
+        {withPagination && <ATablePagination table={table} />}
         {actionBar && table.getFilteredSelectedRowModel().rows.length > 0 && actionBar}
       </div>
     </div>

@@ -1,7 +1,7 @@
 import { createParser } from "nuqs/server";
 import { z } from "zod";
 
-import { dataTableConfig } from "./configs/table";
+import { TABLE_CONFIG } from "./configs/table";
 
 import type {
   ExtendedColumnFilter,
@@ -43,8 +43,8 @@ export const getSortingStateParser = <TData>(columnIds?: string[] | Set<string>)
 const filterItemSchema = z.object({
   id: z.string(),
   value: z.union([z.string(), z.array(z.string())]),
-  variant: z.enum(dataTableConfig.filterVariants),
-  operator: z.enum(dataTableConfig.operators),
+  variant: z.enum(TABLE_CONFIG.filterVariants),
+  operator: z.enum(TABLE_CONFIG.operators),
   filterId: z.string(),
 });
 
