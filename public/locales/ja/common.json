@@ -4,7 +4,8 @@
     "continue": "続く",
     "confirm": "確認",
     "agree": "同意",
-    "delete": "削除"
+    "delete": "削除",
+    "search": "検索"
   },
   "empty": {
     "select": "オプションがまだありません。"

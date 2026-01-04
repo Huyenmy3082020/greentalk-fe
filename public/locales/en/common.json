@@ -4,7 +4,8 @@
     "continue": "Continue",
     "confirm": "Confirm",
     "agree": "Agree",
-    "delete": "Delete"
+    "delete": "Delete",
+    "search": "Search"
   },
   "empty": {
     "select": "No options yet."
