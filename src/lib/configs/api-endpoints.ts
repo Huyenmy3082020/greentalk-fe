@@ -3,9 +3,9 @@ export const API_ENDPOINTS = {
     LOGIN: "/auth/login",
     LOGOUT: "/auth/logout",
     REFRESH: "/auth/refresh-token",
-    ME: "/auth/me",
     MENU: "/menu",
   },
-  // USER: { ... },
-  // PRODUCT: { ... },
+  ACCOUNT: {
+    ME: "/account/me",
+  },
 } as const;

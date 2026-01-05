@@ -3,3 +3,4 @@ export * from "./error.types";
 export * from "./api.types";
 export * from "./auth.types";
 export * from "./metadata.types";
+export * from "./account.types";

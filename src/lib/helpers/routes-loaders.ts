@@ -2,12 +2,12 @@ import { redirect } from "react-router";
 
 import { isPathAllowed } from "./routes-helper";
 
-import type { MenuList } from "@/types";
+import type { Profile } from "@/types";
 
 import { QUERY_KEYS } from "@/lib/configs/query-keys";
 import { DEFAULT_ROUTE, ROUTES } from "@/lib/configs/routes";
 import { queryClient } from "@/providers/query-client";
-import { authService } from "@/services/api";
+import { accountService, authService } from "@/services/api";
 import { useAuthStore } from "@/stores";
 
 /**
@@ -19,7 +19,7 @@ import { useAuthStore } from "@/stores";
  * - Logs out and redirects to login if path is not allowed
  */
 export async function protectedRouteLoader({ request }: { request: Request }) {
-  const { isAuthenticated, clearAuthStorage, setRoutes } = useAuthStore.getState();
+  const { isAuthenticated, clearAuthStorage, setRoutes, setUser } = useAuthStore.getState();
   const url = new URL(request.url);
   const currentPath = url.pathname;
 
@@ -31,18 +31,21 @@ export async function protectedRouteLoader({ request }: { request: Request }) {
   try {
     // 2. Fetch menu list from API using react-query
     // This will use react-query's cache (staleTime: 5 minutes)
-    const menuList = await queryClient.fetchQuery<MenuList[]>({
+    const profile = await queryClient.fetchQuery<Profile>({
       queryKey: QUERY_KEYS.AUTH.MENU,
-      queryFn: () => authService.getMenu(),
-      staleTime: 5 * 60 * 1000, // 5 minutes (same as default)
+      queryFn: () => accountService.getProfile(),
     });
 
+    setUser({
+      userId: profile.userId,
+      username: profile.userId,
+    });
     // 3. Update routes in store
-    setRoutes(menuList);
+    setRoutes(profile.menuList);
 
     // 4. Check if current path is allowed based on menu list
     // Skip validation for dashboard root path (will be redirected by index route)
-    if (currentPath !== ROUTES.DASHBOARD.ROOT && !isPathAllowed(currentPath, menuList)) {
+    if (currentPath !== ROUTES.DASHBOARD.ROOT && !isPathAllowed(currentPath, profile.menuList)) {
       // Path is not allowed, logout and redirect to login
       // Invalidate menu cache on logout
       queryClient.removeQueries({ queryKey: QUERY_KEYS.AUTH.MENU });
