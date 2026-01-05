@@ -1,9 +1,9 @@
 import axios, { type AxiosError } from "axios";
-import { toast } from "sonner";
 
 import { ROUTES, STORAGE_KEYS } from "./configs";
 import { ERROR_CODES } from "./constants";
 import i18n from "./i18n";
+import { notification } from "./notification";
 
 import { type AppError, CustomError, type ErrorCode } from "@/types/error.types";
 
@@ -108,7 +108,7 @@ export const handleAxiosError = (error: AxiosError): AppError => {
  */
 export const showErrorToast = (error: AppError | string): void => {
   const message = typeof error === "string" ? error : error.message;
-  toast.error(message);
+  notification.error(message);
 };
 
 /**

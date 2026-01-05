@@ -4,3 +4,4 @@ export * from "./api.types";
 export * from "./auth.types";
 export * from "./metadata.types";
 export * from "./account.types";
+export * from "./point.types";

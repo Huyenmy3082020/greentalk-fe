@@ -1,0 +1,17 @@
+{
+  "pointName": "Tên điểm",
+  "type": "Loại",
+  "operationStatus": "Trạng thái hoạt động",
+  "subOperationStatus": "(Thiết bị trạng thái)",
+  "measuredValue": "Giá trị đo / Giá trị cài đặt",
+  "subMeasuredValue": "(Thiết bị đo lường)",
+  "controlLock": "Khoá điều khiển",
+  "subControlLock": "(Thiết bị Do/Ao)",
+  "locked": "Đang khoá",
+  "unlocked": "Mở khoá",
+  "deviceRecognition": "Nhận dạng thiết bị",
+  "alarm": "Cảnh báo",
+  "lastUpdatedAt": "Thời điểm lấy dữ liệu mới nhất",
+  "weighing": "Giá trị đo",
+  "subWeighing": "(Thiết bị đo lường)"
+}

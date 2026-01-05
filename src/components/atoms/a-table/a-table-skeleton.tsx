@@ -47,9 +47,9 @@ export function ATableSkeleton({
         </div>
         {withViewOptions ? <Skeleton className="ml-auto hidden h-7 w-18 lg:flex" /> : null}
       </div>
-      <div className="rounded-md border">
+      <div className="rounded-2xl p-4 bg-white">
         <Table>
-          <TableHeader>
+          <TableHeader className="[&_tr]:border-none">
             {Array.from({ length: 1 }).map((_, i) => (
               <TableRow key={i} className="hover:bg-transparent">
                 {Array.from({ length: columnCount }).map((_, j) => (
@@ -59,8 +59,9 @@ export function ATableSkeleton({
                       width: cozyCellWidths[j],
                       minWidth: shrinkZero ? cozyCellWidths[j] : "auto",
                     }}
+                    className="bg-gray-100 px-4"
                   >
-                    <Skeleton className="h-6 w-full" />
+                    <Skeleton className="h-6 w-full bg-gray-100" />
                   </TableHead>
                 ))}
               </TableRow>
@@ -76,6 +77,7 @@ export function ATableSkeleton({
                       width: cozyCellWidths[j],
                       minWidth: shrinkZero ? cozyCellWidths[j] : "auto",
                     }}
+                    className="px-4 py-3"
                   >
                     <Skeleton className="h-6 w-full" />
                   </TableCell>

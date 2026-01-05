@@ -1,0 +1,17 @@
+{
+  "pointName": "Point Name",
+  "type": "Type",
+  "operationStatus": "Operation Status",
+  "subOperationStatus": "(Status Devices)",
+  "measuredValue": "Measured Value / Set Value",
+  "subMeasuredValue": "(Measurement Devices)",
+  "controlLock": "Control Lock",
+  "subControlLock": "(Do/Ao Devices)",
+  "locked": "Locked",
+  "unlocked": "Unlocked",
+  "deviceRecognition": "Device Recognition",
+  "alarm": "Alarm",
+  "lastUpdatedAt": "Latest Data Acquisition Time",
+  "weighing": "Measured Value",
+  "subWeighing": "(Measurement Devices)"
+}
