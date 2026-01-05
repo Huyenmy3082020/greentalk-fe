@@ -55,9 +55,9 @@ export function ATable<TData>({
      * - table: the data grid itself
      * - pagination + selection action bar: sticky-ish bottom controls
      */
-    <div className={cn("flex w-full flex-col gap-2.5 overflow-auto pb-4", className)} {...props}>
+    <div className={cn("flex w-full flex-col gap-2.5 overflow-auto", className)} {...props}>
       {children}
-      <div className="overflow-hidden rounded-2xl p-4 bg-white">
+      <div className="overflow-hidden rounded-2xl p-4 bg-white [&_[data-slot=table-container]]:pb-4">
         <Table>
           <TableHeader className="[&_tr]:border-none">
             {table.getHeaderGroups().map((headerGroup) => (
@@ -89,7 +89,7 @@ export function ATable<TData>({
                       style={{
                         ...getCommonPinningStyles({ column: cell.column }),
                       }}
-                      className="px-4 py-3"
+                      className="px-4 py-3 leading-[18px]"
                     >
                       {flexRender(cell.column.columnDef.cell, cell.getContext())}
                     </TableCell>
