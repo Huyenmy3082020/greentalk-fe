@@ -23,7 +23,6 @@ const router = createBrowserRouter([
           },
           ...dashboardRoutes.map((route) => ({
             ...route,
-            loader: protectedRouteLoader,
           })),
         ],
       },
