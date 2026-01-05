@@ -1,0 +1,17 @@
+{
+  "pointName": "ポイント名称",
+  "type": "種類",
+  "operationStatus": "動作状態",
+  "subOperationStatus": "(状態系機器)",
+  "measuredValue": "計測値/設定値",
+  "subMeasuredValue": "(計量系機器)",
+  "controlLock": "操作ロック",
+  "subControlLock": "(Do/Ao機器)",
+  "locked": "ロック中",
+  "unlocked": "解除",
+  "deviceRecognition": "機器認識",
+  "alarm": "警報",
+  "lastUpdatedAt": "最新データ取得日時",
+  "weighing": "計量値",
+  "subWeighing": "(計量系機器)"
+}
