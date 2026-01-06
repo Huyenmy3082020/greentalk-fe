@@ -10,6 +10,7 @@ export const MPageHeader = () => {
   const { t } = useTranslation();
 
   const breadcrumbItems: ABreadcrumbItem[] = getBreadcrumbs(location.pathname);
+  console.log("breadcrumbItems", breadcrumbItems);
 
   const currentTitle = breadcrumbItems.at(-1)?.title;
   return (
