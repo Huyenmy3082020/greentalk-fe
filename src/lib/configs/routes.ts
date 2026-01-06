@@ -33,6 +33,9 @@ import {
   WarningIcon,
 } from "@/components/atoms/a-icon";
 
+// Placeholder component for routes without implementation
+const PlaceholderPage = lazy(() => Promise.resolve({ default: () => null }));
+
 // Lazy load pages
 const LoginPage = lazy(() => import("@/app/auth/login/page"));
 const SimpleGraphPage = lazy(() => import("@/app/dashboard/simple-graph/simple-demand/page"));
@@ -44,6 +47,7 @@ const ManagementRealTimePage = lazy(
 );
 const ManagementHistoryPage = lazy(() => import("@/app/dashboard/management-graph/history/page"));
 const ListViewPage = lazy(() => import("@/app/dashboard/list/page"));
+const ListDetailPage = lazy(() => import("@/app/dashboard/list/detail"));
 const AlarmHistoryPage = lazy(() => import("@/app/dashboard/alarm/history/page"));
 const ReportsDailyPage = lazy(() => import("@/app/dashboard/reports/daily-monthly-yearly/page"));
 const ReportsRawDataPage = lazy(() => import("@/app/dashboard/reports/demand-data/page"));
@@ -85,6 +89,7 @@ export const ROUTES = {
     SIMPLE_GRAPH: {
       ROOT: "/simpleGraph",
       SIMPLE_DEMAND: "/simpleGraph/officialDemand",
+      SIMPLE_DEMAND_NO_LOGIN: "/simpleGraph/officialDemandAny",
     },
 
     // Demand Graph
@@ -111,12 +116,14 @@ export const ROUTES = {
     LIST: {
       ROOT: "/list",
       VIEW: "/list/pointList",
+      DETAIL: "/list/pointDetail/:pointId",
     },
 
     // Alarm
     ALARM: {
       ROOT: "/alarm",
       HISTORY: "/alarm/alert",
+      POPUP: "/alarm/alertPopup",
     },
 
     // Reports
@@ -132,12 +139,16 @@ export const ROUTES = {
       ROOT: "/graphicView",
       VIEW: "/graphicView/graphic",
       LIST: "/graphicView/graphicList",
+      EDIT: "/graphicView/graphicEdit",
+      TEMPLATE_LIST: "/graphicView/graphicTemplateList",
+      TEMPLATE_EDIT: "/graphicView/graphicTemplateEdit",
     },
 
     // Control
     CONTROL: {
       ROOT: "/control",
       SETTINGS: "/control/controlSetting",
+      SETTINGS_POPUP: "/control/controlSettingPopup",
     },
 
     // Solar View R
@@ -179,10 +190,19 @@ export const dashboardRouteConfig: RouteConfig[] = [
     children: [
       {
         id: 1010,
+        menuId: 10,
         path: ROUTES.DASHBOARD.SIMPLE_GRAPH.SIMPLE_DEMAND,
         title: "sidebar.simpleGraph.simpleDemand",
         showInSidebar: true,
         component: SimpleGraphPage,
+      },
+      {
+        id: 1050,
+        menuId: 10,
+        path: ROUTES.DASHBOARD.SIMPLE_GRAPH.SIMPLE_DEMAND_NO_LOGIN,
+        title: "sidebar.simpleGraph.simpleDemandNoLogin",
+        showInSidebar: false,
+        component: PlaceholderPage,
       },
     ],
   },
@@ -195,6 +215,7 @@ export const dashboardRouteConfig: RouteConfig[] = [
     children: [
       {
         id: 2010,
+        menuId: 20,
         path: ROUTES.DASHBOARD.DEMAND_GRAPH.THIRTY_MINUTES,
         title: "sidebar.demandGraph.thirtyMinutes",
         showInSidebar: true,
@@ -202,6 +223,7 @@ export const dashboardRouteConfig: RouteConfig[] = [
       },
       {
         id: 2020,
+        menuId: 20,
         path: ROUTES.DASHBOARD.DEMAND_GRAPH.SIXTY_MINUTES,
         title: "sidebar.demandGraph.sixtyMinutes",
         showInSidebar: true,
@@ -218,6 +240,7 @@ export const dashboardRouteConfig: RouteConfig[] = [
     children: [
       {
         id: 3010,
+        menuId: 30,
         path: ROUTES.DASHBOARD.TREND_GRAPH.VIEW,
         title: "sidebar.trendGraph.view",
         showInSidebar: true,
@@ -234,13 +257,15 @@ export const dashboardRouteConfig: RouteConfig[] = [
     children: [
       {
         id: 4010,
+        menuId: 40,
         path: ROUTES.DASHBOARD.MANAGEMENT_GRAPH.REAL_TIME,
         title: "sidebar.managementGraph.realTime",
         showInSidebar: true,
         component: ManagementRealTimePage,
       },
       {
-        id: 4010,
+        id: 4020,
+        menuId: 40,
         path: ROUTES.DASHBOARD.MANAGEMENT_GRAPH.HISTORY,
         title: "sidebar.managementGraph.history",
         showInSidebar: true,
@@ -248,7 +273,6 @@ export const dashboardRouteConfig: RouteConfig[] = [
       },
     ],
   },
-
   {
     id: 50,
     path: ROUTES.DASHBOARD.LIST.ROOT,
@@ -258,10 +282,19 @@ export const dashboardRouteConfig: RouteConfig[] = [
     children: [
       {
         id: 5010,
+        menuId: 50,
         path: ROUTES.DASHBOARD.LIST.VIEW,
         title: "sidebar.list.view",
         showInSidebar: true,
         component: ListViewPage,
+      },
+      {
+        id: 5011,
+        menuId: 50,
+        path: ROUTES.DASHBOARD.LIST.DETAIL,
+        title: "sidebar.list.detail",
+        showInSidebar: false,
+        component: ListDetailPage,
       },
     ],
   },
@@ -275,10 +308,19 @@ export const dashboardRouteConfig: RouteConfig[] = [
     children: [
       {
         id: 6010,
+        menuId: 60,
         path: ROUTES.DASHBOARD.ALARM.HISTORY,
         title: "sidebar.alarm.history",
         showInSidebar: true,
         component: AlarmHistoryPage,
+      },
+      {
+        id: 6011,
+        menuId: 60,
+        path: ROUTES.DASHBOARD.ALARM.POPUP,
+        title: "sidebar.alarm.popup",
+        showInSidebar: false,
+        component: PlaceholderPage,
       },
     ],
   },
@@ -292,6 +334,7 @@ export const dashboardRouteConfig: RouteConfig[] = [
     children: [
       {
         id: 7010,
+        menuId: 70,
         path: ROUTES.DASHBOARD.REPORTS.DAILY_MONTHLY_YEARLY,
         title: "sidebar.reports.dailyMonthlyYearly",
         showInSidebar: true,
@@ -299,6 +342,7 @@ export const dashboardRouteConfig: RouteConfig[] = [
       },
       {
         id: 7020,
+        menuId: 70,
         path: ROUTES.DASHBOARD.REPORTS.RAW_DATA,
         title: "sidebar.reports.rawData",
         showInSidebar: true,
@@ -306,6 +350,7 @@ export const dashboardRouteConfig: RouteConfig[] = [
       },
       {
         id: 7030,
+        menuId: 70,
         path: ROUTES.DASHBOARD.REPORTS.DEMAND_DATA,
         title: "sidebar.reports.demandData",
         showInSidebar: true,
@@ -323,6 +368,7 @@ export const dashboardRouteConfig: RouteConfig[] = [
     children: [
       {
         id: 9010,
+        menuId: 90,
         path: ROUTES.DASHBOARD.GRAPHIC.VIEW,
         title: "sidebar.graphic.view",
         showInSidebar: true,
@@ -330,10 +376,35 @@ export const dashboardRouteConfig: RouteConfig[] = [
       },
       {
         id: 9011,
+        menuId: 90,
         path: ROUTES.DASHBOARD.GRAPHIC.LIST,
         title: "sidebar.graphic.list",
         showInSidebar: true,
         component: GraphicListPage,
+      },
+      {
+        id: 9012,
+        menuId: 90,
+        path: ROUTES.DASHBOARD.GRAPHIC.EDIT,
+        title: "sidebar.graphic.edit",
+        showInSidebar: false,
+        component: PlaceholderPage,
+      },
+      {
+        id: 9013,
+        menuId: 90,
+        path: ROUTES.DASHBOARD.GRAPHIC.TEMPLATE_LIST,
+        title: "sidebar.graphic.templateList",
+        showInSidebar: false,
+        component: PlaceholderPage,
+      },
+      {
+        id: 9014,
+        menuId: 90,
+        path: ROUTES.DASHBOARD.GRAPHIC.TEMPLATE_EDIT,
+        title: "sidebar.graphic.templateEdit",
+        showInSidebar: false,
+        component: PlaceholderPage,
       },
     ],
   },
@@ -347,10 +418,19 @@ export const dashboardRouteConfig: RouteConfig[] = [
     children: [
       {
         id: 10010,
+        menuId: 100,
         path: ROUTES.DASHBOARD.CONTROL.SETTINGS,
         title: "sidebar.control.settings",
         showInSidebar: true,
         component: ControlSettingsPage,
+      },
+      {
+        id: 10020,
+        menuId: 100,
+        path: ROUTES.DASHBOARD.CONTROL.SETTINGS_POPUP,
+        title: "sidebar.control.settingsPopup",
+        showInSidebar: false,
+        component: PlaceholderPage,
       },
     ],
   },
@@ -364,6 +444,7 @@ export const dashboardRouteConfig: RouteConfig[] = [
     children: [
       {
         id: 11010,
+        menuId: 110,
         path: ROUTES.DASHBOARD.SOLAR_VIEW_R.PCS_STATUS,
         title: "sidebar.solarViewR.pcsStatus",
         showInSidebar: true,
@@ -381,6 +462,7 @@ export const dashboardRouteConfig: RouteConfig[] = [
     children: [
       {
         id: 99810,
+        menuId: 998,
         path: ROUTES.DASHBOARD.ACCOUNT.SETTINGS,
         title: "sidebar.account.settings",
         showInSidebar: true,
@@ -398,6 +480,7 @@ export const dashboardRouteConfig: RouteConfig[] = [
     children: [
       {
         id: 99910,
+        menuId: 999,
         path: ROUTES.DASHBOARD.UTILITY.DEVICE_SETTINGS,
         title: "sidebar.utility.deviceSettings",
         showInSidebar: true,
@@ -405,6 +488,7 @@ export const dashboardRouteConfig: RouteConfig[] = [
       },
       {
         id: 99920,
+        menuId: 999,
         path: ROUTES.DASHBOARD.UTILITY.POINT_SETTINGS,
         title: "sidebar.utility.pointSettings",
         showInSidebar: true,
@@ -412,6 +496,7 @@ export const dashboardRouteConfig: RouteConfig[] = [
       },
       {
         id: 99930,
+        menuId: 999,
         path: ROUTES.DASHBOARD.UTILITY.POINT_GROUP_SETTINGS,
         title: "sidebar.utility.pointGroupSettings",
         showInSidebar: true,
@@ -419,6 +504,7 @@ export const dashboardRouteConfig: RouteConfig[] = [
       },
       {
         id: 99950,
+        menuId: 999,
         path: ROUTES.DASHBOARD.UTILITY.USER_SETTINGS,
         title: "sidebar.utility.userSettings",
         showInSidebar: true,
@@ -426,6 +512,7 @@ export const dashboardRouteConfig: RouteConfig[] = [
       },
       {
         id: 99960,
+        menuId: 999,
         path: ROUTES.DASHBOARD.UTILITY.MONITORING_SETTINGS,
         title: "sidebar.utility.monitoringSettings",
         showInSidebar: true,
@@ -433,6 +520,7 @@ export const dashboardRouteConfig: RouteConfig[] = [
       },
       {
         id: 99970,
+        menuId: 999,
         path: ROUTES.DASHBOARD.UTILITY.MONITORING_CONTROL_SETTINGS,
         title: "sidebar.utility.monitoringControlSettings",
         showInSidebar: true,
@@ -440,6 +528,7 @@ export const dashboardRouteConfig: RouteConfig[] = [
       },
       {
         id: 99980,
+        menuId: 999,
         path: ROUTES.DASHBOARD.UTILITY.DATABASE_CONSTRUCTION,
         title: "sidebar.utility.databaseConstruction",
         showInSidebar: true,
@@ -447,6 +536,7 @@ export const dashboardRouteConfig: RouteConfig[] = [
       },
       {
         id: 99991,
+        menuId: 999,
         path: ROUTES.DASHBOARD.UTILITY.CYCLE_PATTERN_SETTINGS,
         title: "sidebar.utility.cyclePatternSettings",
         showInSidebar: true,

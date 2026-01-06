@@ -6,7 +6,7 @@ import { useAuthStore } from "@/stores";
 
 const NotFound = () => {
   const { t } = useTranslation("common");
-  const { isAuthenticated } = useAuthStore();
+  const isAuthenticated = useAuthStore((s) => s.isAuthenticated);
   return (
     <section className="mx-auto max-w-2xl space-y-3 rounded-xl border border-emerald-100 bg-white p-6 shadow-sm">
       <div className="space-y-1">

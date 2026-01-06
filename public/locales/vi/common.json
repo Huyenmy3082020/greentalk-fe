@@ -17,7 +17,8 @@
   "sidebar": {
     "simpleGraph": {
       "root": "Biểu đồ đơn giản",
-      "simpleDemand": "Nhu cầu đơn giản"
+      "simpleDemand": "Nhu cầu đơn giản",
+      "simpleDemandNoLogin": "Nhu cầu đơn giản (Không cần đăng nhập)"
     },
     "demandGraph": {
       "root": "Biểu đồ nhu cầu",
@@ -35,11 +36,13 @@
     },
     "list": {
       "root": "Danh sách",
-      "view": "Danh sách"
+      "view": "Danh sách",
+      "detail": "Chi tiết danh sách"
     },
     "alarm": {
       "root": "Cảnh báo",
-      "history": "Lịch sử cảnh báo)"
+      "history": "Lịch sử cảnh báo",
+      "popup": "Cửa sổ cảnh báo"
     },
     "reports": {
       "root": "Báo cáo / Sổ sách",
@@ -50,11 +53,15 @@
     "graphic": {
       "root": "Đồ họa",
       "view": "Đồ họa",
-      "list": "Danh sách đồ họa"
+      "list": "Danh sách đồ họa",
+      "edit": "Chỉnh sửa đồ họa",
+      "templateList": "Danh sách mẫu",
+      "templateEdit": "Chỉnh sửa mẫu"
     },
     "control": {
       "root": "Điều khiển/Cài đặt",
-      "settings": "Cài đặt điều khiển"
+      "settings": "Cài đặt điều khiển",
+      "settingsPopup": "Cài đặt điều khiển riêng lẻ"
     },
     "solarViewR": {
       "root": "SolarView®",

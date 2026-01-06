@@ -34,6 +34,7 @@ export async function protectedRouteLoader({ request }: { request: Request }) {
     const profile = await queryClient.fetchQuery<Profile>({
       queryKey: QUERY_KEYS.AUTH.MENU,
       queryFn: () => accountService.getProfile(),
+      staleTime: 24 * 60 * 1000, // 24
     });
 
     setUser({

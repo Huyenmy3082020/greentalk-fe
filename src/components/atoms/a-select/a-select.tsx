@@ -17,9 +17,10 @@ import {
 } from "@/components/ui/select";
 import { cn } from "@/lib/utils";
 
-export const selectVariants = cva("w-max [&_svg]:h-4 [&_svg]:w-4", {
+export const selectVariants = cva("w-full [&_svg]:h-4 [&_svg]:w-4", {
   variants: {
     size: {
+      xl: "!h-11",
       lg: "!h-10",
       default: "!h-9",
       sm: "!h-8",
@@ -65,7 +66,7 @@ export const ASelect = React.forwardRef<HTMLButtonElement, ASelectProps>(
   ) => {
     const hasItems = (options && options.length > 0) || (groups && groups.length > 0);
     return (
-      <div className="relative">
+      <div className="relative w-full">
         {label && <AFieldLabel htmlFor={id} required={required} label={label} />}
         <Select value={value} defaultValue={defaultValue} onValueChange={onChange}>
           <SelectTrigger

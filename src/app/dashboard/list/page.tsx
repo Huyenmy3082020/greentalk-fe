@@ -1,9 +1,9 @@
-import { OListPointTable } from "@/components/organisms/o-list-point";
+import { OListTable } from "@/components/organisms/o-list";
 
 export default function ListPage() {
   return (
     <div>
-      <OListPointTable />
+      <OListTable />
     </div>
   );
 }

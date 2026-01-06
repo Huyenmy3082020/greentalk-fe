@@ -19,7 +19,7 @@ export function DashboardLayout() {
           }
         >
           <div className="flex flex-1 flex-col">
-            <div className="@container/main px-6 py-8 xl:group-data-[theme-content-layout=centered]/layout:container xl:group-data-[theme-content-layout=centered]/layout:mx-auto xl:group-data-[theme-content-layout=centered]/layout:mt-8">
+            <div className="@container/main px-6 py-8 xl:group-data-[theme-content-layout=centered]/layout:container xl:group-data-[theme-content-layout=centered]/layout:mx-auto xl:group-data-[theme-content-layout=centered]/layout:mt-8 space-y-8">
               <MPageHeader />
               <Outlet />
             </div>

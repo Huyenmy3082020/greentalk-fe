@@ -13,5 +13,55 @@
   "alarm": "警報",
   "lastUpdatedAt": "最新データ取得日時",
   "weighing": "計量値",
-  "subWeighing": "(計量系機器)"
+  "subWeighing": "(計量系機器)",
+  "detail": {
+    "basicInfo": {
+      "title": "基本情報",
+      "id": "ID",
+      "name": "名称",
+      "device": "機器",
+      "measurementType": "計測種類",
+      "group": "グループ"
+    },
+    "recentChanges": {
+      "title": "最近10分間における値の変化"
+    },
+    "statusInfo": {
+      "title": "状態情報",
+      "operationLock": "操作ロック",
+      "departure": "離脱",
+      "noDeparture": "離脱なし"
+    },
+    "alarmSettings": {
+      "title": "警報設定情報",
+      "monitoringName": "監視名称",
+      "alarm": "警報",
+      "upperLowerLimitSettings": "上下限警報値設定情報",
+      "upperOccurrenceValue": "上限発生値",
+      "upperRecoveryValue": "上限復旧値",
+      "lowerOccurrenceValue": "下限発生値",
+      "lowerRecoveryValue": "下限復旧値",
+      "demandAlarmSettings": "デマンド警報設定情報",
+      "alarmLevel1": "警報レベル１",
+      "alarmLevel2": "警報レベル２",
+      "alarmLevel3": "警報レベル３",
+      "alarmLevel4": "警報レベル４"
+    },
+    "measurementInfo": {
+      "title": "測定情報",
+      "operationStatus": "動作状態",
+      "di1": "Di1",
+      "di2": "Di2",
+      "iDi1": "iDi1",
+      "iDi2": "iDi2",
+      "iDi3": "iDi3",
+      "do": "Do",
+      "measurementValue": "計量値",
+      "totalIntegratedValue": "総積算値",
+      "hourlyDifferenceValue": "1時間差分値",
+      "dailyDifferenceValue": "当日差分値",
+      "measuredOrSetValue": "計測値／設定値"
+    },
+    "backToList": "一覧へ戻る"
+  }
 }

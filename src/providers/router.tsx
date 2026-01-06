@@ -16,6 +16,7 @@ const router = createBrowserRouter([
         path: ROUTES.DASHBOARD.ROOT,
         loader: protectedRouteLoader,
         Component: DashboardLayout,
+        HydrateFallback: () => null,
         children: [
           {
             index: true,

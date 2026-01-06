@@ -21,10 +21,8 @@ import { useAuthStore } from "@/stores";
 
 export function MDashboardSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
   const { toggleSidebar } = useSidebar();
-  const { routes } = useAuthStore();
-
-  const sidebarRoutes = getSidebarRoutes(routes);
-
+  const routes = useAuthStore((state) => state.routes);
+  const sidebarRoutes = React.useMemo(() => getSidebarRoutes(routes), [routes]);
   return (
     <Sidebar
       collapsible="icon"

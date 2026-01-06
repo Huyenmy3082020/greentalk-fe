@@ -13,5 +13,56 @@
   "alarm": "Cảnh báo",
   "lastUpdatedAt": "Thời điểm lấy dữ liệu mới nhất",
   "weighing": "Giá trị đo",
-  "subWeighing": "(Thiết bị đo lường)"
+  "subWeighing": "(Thiết bị đo lường)",
+
+  "detail": {
+    "basicInfo": {
+      "title": "Thông tin cơ bản",
+      "id": "ID",
+      "name": "Tên",
+      "device": "Thiết bị",
+      "measurementType": "Loại đo lường",
+      "group": "Nhóm"
+    },
+    "recentChanges": {
+      "title": "Thay đổi giá trị trong 10 phút gần đây"
+    },
+    "statusInfo": {
+      "title": "Thông tin trạng thái",
+      "operationLock": "Khóa vận hành",
+      "departure": "Rời khỏi/Lệch",
+      "noDeparture": "Không rời khỏi"
+    },
+    "alarmSettings": {
+      "title": "Cấu hình cảnh báo",
+      "monitoringName": "Tên giám sát",
+      "alarm": "Cảnh báo",
+      "upperLowerLimitSettings": "Cấu hình giá trị cảnh báo ngưỡng trên/dưới",
+      "upperOccurrenceValue": "Giá trị kích hoạt ngưỡng trên",
+      "upperRecoveryValue": "Giá trị phục hồi ngưỡng trên",
+      "lowerOccurrenceValue": "Giá trị kích hoạt ngưỡng dưới",
+      "lowerRecoveryValue": "Giá trị phục hồi ngưỡng dưới",
+      "demandAlarmSettings": "Cấu hình cảnh báo nhu cầu (Demand)",
+      "alarmLevel1": "Cảnh báo cấp độ 1",
+      "alarmLevel2": "Cảnh báo cấp độ 2",
+      "alarmLevel3": "Cảnh báo cấp độ 3",
+      "alarmLevel4": "Cảnh báo cấp độ 4"
+    },
+    "measurementInfo": {
+      "title": "Thông tin đo lường",
+      "operationStatus": "Trạng thái hoạt động",
+      "di1": "Di1",
+      "di2": "Di2",
+      "iDi1": "iDi1",
+      "iDi2": "iDi2",
+      "iDi3": "iDi3",
+      "do": "Do",
+      "measurementValue": "Giá trị đo đạc",
+      "totalIntegratedValue": "Tổng giá trị tích lũy",
+      "hourlyDifferenceValue": "Giá trị chênh lệch theo giờ",
+      "dailyDifferenceValue": "Giá trị chênh lệch trong ngày",
+      "measuredOrSetValue": "Giá trị đo đạc/Cài đặt"
+    },
+    "backToList": "Quay lại danh sách"
+  }
 }

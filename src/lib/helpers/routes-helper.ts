@@ -1,8 +1,9 @@
+import { matchPath, type RouteObject } from "react-router";
+
 import { dashboardRouteConfig } from "../configs/routes";
 
 import type { ABreadcrumbItem } from "@/components/atoms/a-breadcrumb";
 import type { MenuList, RouteConfig } from "@/types";
-import type { RouteObject } from "react-router";
 
 export function generateRoutes(configs: RouteConfig[]): RouteObject[] {
   const routes: RouteObject[] = [];
@@ -45,7 +46,7 @@ export function generateRoutes(configs: RouteConfig[]): RouteObject[] {
 export function getRouteByPath(path: string): RouteConfig | undefined {
   const findRoute = (routes: RouteConfig[], targetPath: string): RouteConfig | undefined => {
     for (const route of routes) {
-      if (route.path === targetPath) return route;
+      if (matchPath({ path: route.path, end: true }, targetPath)) return route;
       if (route.children) {
         const found = findRoute(route.children, targetPath);
         if (found) return found;
@@ -72,6 +73,10 @@ export function getRouteById(pathId: number): RouteConfig | undefined {
 
 export function getMenuItemIds(menu: MenuList[]) {
   return new Set(menu?.flatMap((m) => m.menuItemList.map((i) => i.menuItemId)));
+}
+
+export function getMenuIds(menu: MenuList[]) {
+  return new Set(menu?.map((m) => m.menuId));
 }
 
 // Render sidebar by menu item form api
@@ -135,7 +140,7 @@ export function getBreadcrumbs(path: string): ABreadcrumbItem[] {
 
   const findBreadcrumbs = (routes: RouteConfig[], targetPath: string): boolean => {
     for (const route of routes) {
-      if (route.path === targetPath) {
+      if (matchPath({ path: route.path, end: true }, targetPath)) {
         breadcrumbs.push({ title: route.title, path: route.path });
         return true;
       }
@@ -161,31 +166,38 @@ export function getBreadcrumbs(path: string): ABreadcrumbItem[] {
  */
 export function isPathAllowed(path?: string, menuList?: MenuList[]): boolean {
   if (!path || !menuList || menuList.length === 0) return false;
-
   // Get allowed menu item IDs from menu list
   const allowedMenuItemIds = getMenuItemIds(menuList);
+  const allowedMenuIds = getMenuIds(menuList);
 
   // Find the route config for this path
   const route = getRouteByPath(path);
+
   if (!route) return false;
+
+  const allowed = route.menuId
+    ? allowedMenuIds.has(route.menuId)
+    : allowedMenuItemIds.has(route.id);
 
   // If route has component, it's a leaf route - check directly
   if (route.component) {
-    return allowedMenuItemIds.has(route.id);
+    return allowed;
   }
 
   // If route is a parent route (no component), check if any child route is allowed
   if (route.children && route.children.length > 0) {
     return route.children.some((child) => {
       // Check if child has component and is allowed
-      if (child.component && allowedMenuItemIds.has(child.id)) {
+      const allowedChild = route.menuId
+        ? allowedMenuIds.has(child.id)
+        : allowedMenuItemIds.has(child.id);
+
+      if (child.component && allowedChild) {
         return true;
       }
       // Recursively check nested children
       if (child.children) {
-        return child.children.some(
-          (nestedChild) => nestedChild.component && allowedMenuItemIds.has(nestedChild.id),
-        );
+        return child.children.some((nestedChild) => nestedChild.component && allowedChild);
       }
       return false;
     });
