@@ -2,7 +2,7 @@ import { parseAsString, useQueryState } from "nuqs";
 import React from "react";
 import { useTranslation } from "react-i18next";
 
-import { getOListTablePointColumn } from "./o-list-point-columns";
+import { getOListTableColumn } from "./o-list-columns";
 
 import type { Point } from "@/types";
 import type { ColumnDef } from "@tanstack/react-table";
@@ -11,11 +11,11 @@ import { ATable, ATableToolbar, ATableSkeleton } from "@/components/atoms/a-tabl
 import { useTable } from "@/hooks";
 import { useListPoints } from "@/services/hooks";
 
-export const OListPointTable = () => {
+export const OListTable = () => {
   const { t } = useTranslation("list");
   const [pointName] = useQueryState("pointName", parseAsString.withDefault(""));
 
-  const columns = React.useMemo<ColumnDef<Point>[]>(() => getOListTablePointColumn({ t }), [t]);
+  const columns = React.useMemo<ColumnDef<Point>[]>(() => getOListTableColumn({ t }), [t]);
 
   const { data, isLoading } = useListPoints();
 
@@ -35,6 +35,10 @@ export const OListPointTable = () => {
     getRowId: (row, index) => row.id ?? `${row.pointName}-${index}`,
     shallow: false,
     clearOnDefault: true,
+    defaultColumn: {
+      minSize: 60,
+      maxSize: 800,
+    },
   });
 
   if (isLoading) {

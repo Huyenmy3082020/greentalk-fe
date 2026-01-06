@@ -58,7 +58,11 @@ export function ATable<TData>({
     <div className={cn("flex w-full flex-col gap-2.5 overflow-auto", className)} {...props}>
       {children}
       <div className="overflow-hidden rounded-2xl p-4 bg-white [&_[data-slot=table-container]]:pb-4">
-        <Table>
+        <Table
+          style={{
+            width: table.getTotalSize(),
+          }}
+        >
           <TableHeader className="[&_tr]:border-none">
             {table.getHeaderGroups().map((headerGroup) => (
               <TableRow key={headerGroup.id}>
