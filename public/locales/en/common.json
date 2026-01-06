@@ -17,7 +17,8 @@
   "sidebar": {
     "simpleGraph": {
       "root": "Simple Graph",
-      "simpleDemand": "Simple Demand"
+      "simpleDemand": "Simple Demand",
+      "simpleDemandNoLogin": "Simple Demand (No Login)"
     },
     "demandGraph": {
       "root": "Demand Graph",
@@ -35,11 +36,13 @@
     },
     "list": {
       "root": "List",
-      "view": "List"
+      "view": "List",
+      "detail": "List Detail"
     },
     "alarm": {
       "root": "Alarm",
-      "history": "Alarm History"
+      "history": "Alarm History",
+      "popup": "Alarm Popup"
     },
     "reports": {
       "root": "Reports",
@@ -50,11 +53,15 @@
     "graphic": {
       "root": "Graphic",
       "view": "Graphic",
-      "list": "Graphic List"
+      "list": "Graphic List",
+      "edit": "Graphic Edit",
+      "templateList": "Template List",
+      "templateEdit": "Template Edit"
     },
     "control": {
       "root": "Control",
-      "settings": "Control Settings"
+      "settings": "Control Settings",
+      "settingsPopup": "Individual Control Settings"
     },
     "solarViewR": {
       "root": "SolarView®",

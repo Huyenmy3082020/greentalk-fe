@@ -13,5 +13,56 @@
   "alarm": "Alarm",
   "lastUpdatedAt": "Latest Data Acquisition Time",
   "weighing": "Measured Value",
-  "subWeighing": "(Measurement Devices)"
+  "subWeighing": "(Measurement Devices)",
+
+  "detail": {
+    "basicInfo": {
+      "title": "Basic Information",
+      "id": "ID",
+      "name": "Name",
+      "device": "Device",
+      "measurementType": "Measurement Type",
+      "group": "Group"
+    },
+    "recentChanges": {
+      "title": "Value changes in the last 10 minutes"
+    },
+    "statusInfo": {
+      "title": "Status Information",
+      "operationLock": "Operation Lock",
+      "departure": "Departure",
+      "noDeparture": "No Departure"
+    },
+    "alarmSettings": {
+      "title": "Alarm Settings",
+      "monitoringName": "Monitoring Name",
+      "alarm": "Alarm",
+      "upperLowerLimitSettings": "Upper/Lower Limit Alarm Settings",
+      "upperOccurrenceValue": "Upper Limit Occurrence Value",
+      "upperRecoveryValue": "Upper Limit Recovery Value",
+      "lowerOccurrenceValue": "Lower Limit Occurrence Value",
+      "lowerRecoveryValue": "Lower Limit Recovery Value",
+      "demandAlarmSettings": "Demand Alarm Settings",
+      "alarmLevel1": "Alarm Level 1",
+      "alarmLevel2": "Alarm Level 2",
+      "alarmLevel3": "Alarm Level 3",
+      "alarmLevel4": "Alarm Level 4"
+    },
+    "measurementInfo": {
+      "title": "Measurement Information",
+      "operationStatus": "Operation Status",
+      "di1": "Di1",
+      "di2": "Di2",
+      "iDi1": "iDi1",
+      "iDi2": "iDi2",
+      "iDi3": "iDi3",
+      "do": "Do",
+      "measurementValue": "Measured Value",
+      "totalIntegratedValue": "Total Integrated Value",
+      "hourlyDifferenceValue": "1-Hour Difference",
+      "dailyDifferenceValue": "Daily Difference",
+      "measuredOrSetValue": "Measured/Set Value"
+    },
+    "backToList": "Back to List"
+  }
 }

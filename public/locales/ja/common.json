@@ -17,7 +17,8 @@
   "sidebar": {
     "simpleGraph": {
       "root": "簡易グラフ",
-      "simpleDemand": "簡易デマンド"
+      "simpleDemand": "簡易デマンド",
+      "simpleDemandNoLogin": "簡易デマンド（ログインなし）"
     },
     "demandGraph": {
       "root": "デマンドグラフ",
@@ -35,11 +36,13 @@
     },
     "list": {
       "root": "リスト",
-      "view": "リスト"
+      "view": "リスト",
+      "detail": "リスト詳細"
     },
     "alarm": {
       "root": "警報",
-      "history": "警報履歴"
+      "history": "警報履歴",
+      "popup": "警報ポップアップ"
     },
     "reports": {
       "root": "帳票",
@@ -50,11 +53,15 @@
     "graphic": {
       "root": "グラフィック",
       "view": "グラフィック",
-      "list": "グラフィック一覧"
+      "list": "グラフィック一覧",
+      "edit": "グラフィック編集",
+      "templateList": "テンプレート一覧",
+      "templateEdit": "テンプレート編集"
     },
     "control": {
       "root": "制御",
-      "settings": "制御設定"
+      "settings": "制御設定",
+      "settingsPopup": "個別制御設定"
     },
     "solarViewR": {
       "root": "SolarView®",
