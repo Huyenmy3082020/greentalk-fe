@@ -72,6 +72,7 @@ export const useAuthStore = create<AuthStore>()(
           user: state.user,
           rememberMe: state.rememberMe,
           isAuthenticated: state.isAuthenticated,
+          routes: state.routes,
         };
       },
     },
