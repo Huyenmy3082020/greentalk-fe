@@ -23,6 +23,12 @@ export interface RouteConfig {
    */
   id: number;
   /**
+   * Parent menu ID reference.
+   * Used to match child routes with their parent menu.
+   * Only present in child routes.
+   */
+  menuId?: number;
+  /**
    * URL path of the route.
    * Example: "/demand30"
    */
