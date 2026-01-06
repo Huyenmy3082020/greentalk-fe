@@ -1,8 +1,7 @@
 "use client";
 
-import { zodResolver } from "@hookform/resolvers/zod";
 import * as React from "react";
-import { Controller, useForm } from "react-hook-form";
+import { Controller } from "react-hook-form";
 import { useTranslation } from "react-i18next";
 import * as z from "zod";
 
@@ -13,6 +12,7 @@ import { ACheckbox } from "@/components/atoms/a-checkbox";
 import { AInput } from "@/components/atoms/a-input";
 import { MInputPassword } from "@/components/molecules/m-input-password";
 import { Field, FieldError, FieldGroup } from "@/components/ui/field";
+import { useI18nForm } from "@/hooks";
 import { encryptKey } from "@/lib/helpers/encrypt-helper";
 import { useAuth } from "@/services/hooks";
 
@@ -32,8 +32,8 @@ export const OLoginForm = () => {
 
   const { login, isLoggingIn, rememberMe, user } = useAuth();
 
-  const form = useForm<LoginFormData>({
-    resolver: zodResolver(loginSchema(t)),
+  const form = useI18nForm<LoginFormData>({
+    schema: loginSchema(t),
     defaultValues: {
       rememberMe,
       id: user?.userId ?? "",

@@ -13,7 +13,11 @@ import { useAuthStore } from "@/stores";
 export const useAuth = () => {
   const queryClient = useQueryClient();
   const navigate = useNavigate();
-  const { user, rememberMe, login, logout, setRoutes } = useAuthStore();
+  const user = useAuthStore((s) => s.user);
+  const rememberMe = useAuthStore((s) => s.rememberMe);
+  const login = useAuthStore((s) => s.login);
+  const logout = useAuthStore((s) => s.logout);
+  const setRoutes = useAuthStore((s) => s.setRoutes);
 
   // Login mutation
   const loginMutation = useMutation({
