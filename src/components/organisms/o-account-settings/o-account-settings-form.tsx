@@ -9,17 +9,6 @@ import { ARadioGroup } from "@/components/atoms/a-radio-group";
 import { ATabs } from "@/components/atoms/a-tabs";
 import { ScrollArea } from "@/components/ui/scroll-area";
 
-// Custom styles for green theme
-const greenTabsStyle = `
-  [data-slot="a-tabs"] [data-state="active"] {
-    color: #178D23 !important;
-    border-bottom-color: #178D23 !important;
-  }
-  [data-slot="a-tabs"] [data-state="active"] svg {
-    color: #178D23 !important;
-  }
-`;
-
 export const OAccountSettingsForm = () => {
   const { t } = useTranslation("account");
   const [activeTab, setActiveTab] = React.useState("basicInfo");
@@ -156,7 +145,7 @@ export const OAccountSettingsForm = () => {
                 />
                 <AButton
                   type="button"
-                  className="bg-[#178D23] hover:bg-[#15791f] text-white px-8 h-11"
+                  className="bg-primary hover:bg-primary/90 text-primary-foreground px-8 h-11"
                   onClick={() => console.log("Change password")}
                 >
                   {t("buttons.change")}
@@ -175,7 +164,7 @@ export const OAccountSettingsForm = () => {
                     value={formData.initialScreen}
                     onValueChange={(value) => setFormData({ ...formData, initialScreen: value })}
                     items={initialScreenItems}
-                    variant="default"
+                    variant="vertical"
                   />
                 </ScrollArea>
               </div>
@@ -205,23 +194,20 @@ export const OAccountSettingsForm = () => {
   ];
 
   return (
-    <>
-      <style>{greenTabsStyle}</style>
-      <div className="bg-card rounded-lg shadow-sm p-6">
-        {/* Header with Tabs and Register Button */}
-        <div className="flex justify-between items-start gap-6 mb-6">
-          <div className="flex-1">
-            <ATabs tabs={tabs} value={activeTab} onChange={setActiveTab} className="w-full" />
-          </div>
-          <AButton
-            type="submit"
-            className="bg-[#178D23] hover:bg-[#15791f] text-white px-12 h-10 shrink-0"
-            onClick={handleSubmit}
-          >
-            {t("buttons.register")}
-          </AButton>
+    <div className="bg-card rounded-lg shadow-sm p-6">
+      {/* Header with Tabs and Register Button */}
+      <div className="flex justify-between items-start gap-6 mb-6">
+        <div className="flex-1">
+          <ATabs tabs={tabs} value={activeTab} onChange={setActiveTab} className="w-full" />
         </div>
+        <AButton
+          type="submit"
+          className="bg-primary hover:bg-primary/90 text-primary-foreground px-12 h-10 shrink-0"
+          onClick={handleSubmit}
+        >
+          {t("buttons.register")}
+        </AButton>
       </div>
-    </>
+    </div>
   );
 };
