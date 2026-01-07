@@ -232,7 +232,7 @@
    * Usage: Text inputs, selects, textareas
    * Slightly different from background for visual separation
    */
-  --input: oklch(0.922 0 0); /* Light gray */
+  --input: oklch(0.8717 0.0093 258.34); /* gray-300 */
 
   /**
    * --ring
