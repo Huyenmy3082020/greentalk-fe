@@ -42,7 +42,7 @@ export const Default: Story = {
   args: {
     placeholder: "Chọn vai trò",
     options,
-    size: "default",
+    size: "md",
   },
 };
 
