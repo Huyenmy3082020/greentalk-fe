@@ -1,0 +1,26 @@
+{
+  "title": "アカウント編集",
+  "tabs": {
+    "basicInfo": "基本情報",
+    "managementSettings": "管理設定情報",
+    "functionSettings": "機能設定情報"
+  },
+  "fields": {
+    "userId": "ユーザーID",
+    "userName": "ユーザー名称",
+    "password": "パスワード",
+    "initialScreen": "ログイン後 初期画面選択"
+  },
+  "buttons": {
+    "register": "登録",
+    "change": "変更"
+  },
+  "initialScreenOptions": {
+    "accountSettings": "アカウント設定",
+    "trendGraph": "トレンドグラフ",
+    "simpleGraph": "簡易グラフ",
+    "demandGraph": "デマンドグラフ",
+    "managementGraph": "管理グラフ",
+    "list": "リスト"
+  }
+}

@@ -1,6 +1,6 @@
 "use client";
 
-import { DotIcon } from "lucide-react";
+// import { DotIcon } from "lucide-react";
 import React from "react";
 
 import type { ATabsProps } from "./a-tabs.types";
@@ -39,16 +39,20 @@ export const ATabs = React.forwardRef<HTMLDivElement, ATabsProps>(
                   value={tab?.value}
                   disabled={tab.disabled}
                   className={cn(
+                    "inline-flex items-center justify-center gap-2",
                     "group/tabs-trigger rounded-none border-x-0 border-b-muted min-w-[120px] transition-all duration-500",
                     "data-[state=inactive]:text-muted-foreground data-[state=inactive]:font-medium",
                     "data-[state=active]:bg-transparent data-[state=active]:shadow-none data-[state=active]:border-b-primary data-[state=active]:text-primary data-[state=active]:font-bold",
                   )}
                 >
-                  <DotIcon
-                    size="256px"
-                    strokeWidth={3}
-                    className="group-data-[state=inactive]/tabs-trigger:invisible"
-                  />
+                  <svg
+                    className="size-1.5 shrink-0 group-data-[state=inactive]/tabs-trigger:invisible"
+                    viewBox="0 0 8 8"
+                    fill="none"
+                    xmlns="http://www.w3.org/2000/svg"
+                  >
+                    <circle cx="4" cy="4" r="4" fill="currentColor" />
+                  </svg>
                   {tab.label}
                 </TabsTrigger>
               ),
