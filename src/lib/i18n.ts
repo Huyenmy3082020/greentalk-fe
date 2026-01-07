@@ -13,7 +13,7 @@ i18n
     supportedLngs: ["en", "vi", "ja"],
     debug: ENV.VITE_DEV,
     fallbackLng: "ja",
-    ns: ["common", "auth", "list"],
+    ns: ["common", "auth", "list", "point-info"],
     defaultNS: "common",
     detection: {
       convertDetectedLanguage: (lng) => lng.split("-")[0],

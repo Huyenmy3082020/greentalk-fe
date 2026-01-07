@@ -12,10 +12,14 @@ import { useTable } from "@/hooks";
 import { useListPoints } from "@/services/hooks";
 
 export const OListTable = () => {
-  const { t } = useTranslation("list");
+  const { t, i18n } = useTranslation("list");
   const [pointName] = useQueryState("pointName", parseAsString.withDefault(""));
 
-  const columns = React.useMemo<ColumnDef<Point>[]>(() => getOListTableColumn({ t }), [t]);
+  const columns = React.useMemo<ColumnDef<Point>[]>(
+    () => getOListTableColumn({ t }),
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [i18n.language],
+  );
 
   const { data, isLoading } = useListPoints();
 
