@@ -1,0 +1,26 @@
+{
+  "title": "Account Settings",
+  "tabs": {
+    "basicInfo": "Basic Information",
+    "managementSettings": "Management Settings",
+    "functionSettings": "Function Settings"
+  },
+  "fields": {
+    "userId": "User ID",
+    "userName": "User Name",
+    "password": "Password",
+    "initialScreen": "Initial Screen After Login"
+  },
+  "buttons": {
+    "register": "Register",
+    "change": "Change"
+  },
+  "initialScreenOptions": {
+    "accountSettings": "Account Settings",
+    "trendGraph": "Trend Graph",
+    "simpleGraph": "Simple Graph",
+    "demandGraph": "Demand Graph",
+    "managementGraph": "Management Graph",
+    "list": "List"
+  }
+}
