@@ -1,6 +1,12 @@
 "use client";
 
-import { parseAsString, useQueryState } from "nuqs";
+import {
+  parseAsArrayOf,
+  parseAsString,
+  useQueryState,
+  useQueryStates,
+  type UseQueryStatesKeysMap,
+} from "nuqs";
 import * as React from "react";
 import { useTranslation } from "react-i18next";
 
@@ -8,121 +14,76 @@ import { getOPointInfoTableColumn } from "./o-point-info-columns";
 import { OPointInfoFilter } from "./o-point-info-filter";
 import { OPointInfoToolbarActions } from "./o-point-info-toolbar-actions";
 
-import type { PointInfo } from "@/types";
+import type { FilterPoint, PointInfo } from "@/types";
 import type { ColumnDef } from "@tanstack/react-table";
 
 import { ATable, ATableToolbar, ATableSkeleton } from "@/components/atoms/a-table";
 import { useTable } from "@/hooks";
-
-// Mock data - Trong thực tế sẽ lấy từ API
-const mockPointSettings: PointInfo[] = [
-  {
-    id: 1,
-    name: "増減電力能力エネタル・H1",
-    type: "Pi",
-    unit: "kWh",
-    device: "デバイス情報",
-    demand: "デマンドポイント登録: 11",
-  },
-  {
-    id: 2,
-    name: "増減電力能力エネタル・H1",
-    type: "Pi",
-    unit: "kW",
-    device: "デバイス情報",
-    demand: "—",
-  },
-  {
-    id: 3,
-    name: "増減電力能力エネタル・H1",
-    type: "Ai",
-    unit: "kWh",
-    device: "デバイス情報",
-    demand: "—",
-  },
-  {
-    id: 4,
-    name: "増減電力能力エネタル・H1",
-    type: "Ai",
-    unit: "kW",
-    device: "デバイス情報",
-    demand: "—",
-  },
-  {
-    id: 5,
-    name: "増減電力能力エネタル・H1",
-    type: "Pi",
-    unit: "kW",
-    device: "デバイス情報",
-    demand: "—",
-  },
-  {
-    id: 6,
-    name: "増減電力能力エネタル・H1-増減電力能力エネタル・H1-増減電力能力エネタル・H1.増減電力能力エネタル・H1",
-    type: "Ai",
-    unit: "kWh",
-    device: "デバイス情報",
-    demand: "—",
-  },
-  {
-    id: 7,
-    name: "増減電力能力エネタル・H1",
-    type: "Ai",
-    unit: "kWh",
-    device: "デバイス情報",
-    demand: "—",
-  },
-  {
-    id: 8,
-    name: "増減電力能力エネタル・H1",
-    type: "Pi",
-    unit: "kW",
-    device: "デバイス情報",
-    demand: "—",
-  },
-  {
-    id: 9,
-    name: "増減電力能力エネタル・H1",
-    type: "Pi",
-    unit: "kWh",
-    device: "デバイス情報",
-    demand: "—",
-  },
-  {
-    id: 10,
-    name: "増減電力能力エネタル・H1",
-    type: "Ai",
-    unit: "kW",
-    device: "デバイス情報",
-    demand: "—",
-  },
-];
+import { usePointInfo } from "@/services/hooks";
 
 export const OPointInfoTable = () => {
   const { t } = useTranslation("point-info");
+  const { data: pointInfoList, isLoading } = usePointInfo();
   const [searchQuery] = useQueryState("search", parseAsString.withDefault(""));
 
-  const [isLoading] = React.useState(false);
+  const [filterQuery, setFilterQuery] = useQueryStates<UseQueryStatesKeysMap<FilterPoint>>({
+    groupId: parseAsString.withDefault(""),
+    type: parseAsArrayOf(parseAsString, ";").withDefault([]),
+    unit: parseAsArrayOf(parseAsString, ";").withDefault([]),
+  });
+
   const [openFilter, setOpenFilter] = React.useState<boolean>(false);
 
   const columns = React.useMemo<ColumnDef<PointInfo>[]>(() => getOPointInfoTableColumn({ t }), [t]);
 
   // Filter data based on search query and applied filters
   const filteredData = React.useMemo(() => {
-    let data = mockPointSettings;
+    let data = pointInfoList;
 
     // Apply search filter
     if (searchQuery) {
       data = data.filter((point) => {
         const matchesName = point.name.toLowerCase().includes(searchQuery.toLowerCase());
-        const matchesType = point.type.toLowerCase().includes(searchQuery.toLowerCase());
-        const matchesDevice = point.device?.toLowerCase().includes(searchQuery.toLowerCase());
+        return matchesName;
+      });
+    }
 
-        return matchesName || matchesType || matchesDevice;
+    const filter = filterQuery as FilterPoint;
+    // Check whether the filter contains any active criteria.
+    if (Boolean(filter.groupId) || filter.type.length > 0 || filter.unit.length > 0) {
+      data = data.filter((point) => {
+        const matchesGroup = !filter.groupId || point.groupId === filter.groupId;
+        const matchesType = filter.type.length === 0 || filter.type.includes(point.type);
+        const matchesUnit = filter.unit.length === 0 || filter.unit.includes(point.unit);
+        return matchesGroup && matchesType && matchesUnit;
       });
     }
     return data;
-  }, [searchQuery]);
+  }, [searchQuery, filterQuery, pointInfoList]);
+
+  /**
+   * Sync filter state to URL (nuqs) when user clicks Apply.
+   * @param data - Filter values chosen in the filter UI.
+   */
+  const handleFilter = (data: FilterPoint) => {
+    setFilterQuery({
+      groupId: data.groupId,
+      type: data.type,
+      unit: data.unit,
+    });
+  };
+
+  /**
+   * Reset filter params in URL back to defaults.
+   * @param _unused - No params.
+   */
+  const handleResetFilter = () => {
+    setFilterQuery({
+      groupId: "",
+      type: [],
+      unit: [],
+    });
+  };
 
   const { table } = useTable<PointInfo>({
     data: filteredData,
@@ -147,7 +108,14 @@ export const OPointInfoTable = () => {
           setOpenFilter={setOpenFilter}
         />
       </ATableToolbar>
-      {openFilter && <OPointInfoFilter />}
+      <React.Activity mode={openFilter ? "visible" : "hidden"}>
+        <OPointInfoFilter
+          filter={filterQuery as FilterPoint}
+          onFilter={handleFilter}
+          onRest={handleResetFilter}
+          isOpen={openFilter}
+        />
+      </React.Activity>
     </ATable>
   );
 };

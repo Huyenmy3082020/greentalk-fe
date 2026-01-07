@@ -1,6 +1,8 @@
 import React from "react";
 import { useTranslation } from "react-i18next";
 
+import type { FilterPoint } from "@/types";
+
 import { AButton } from "@/components/atoms/a-button";
 import { AMultiSelect } from "@/components/atoms/a-multi-select";
 import { ASelect } from "@/components/atoms/a-select";
@@ -9,7 +11,7 @@ import { Card, CardContent, CardFooter } from "@/components/ui/card";
 const POINT_TYPES = [
   { value: "Pi", label: "Pi" },
   { value: "Ai", label: "Ai" },
-  { value: "Ai_Enum", label: "Ai Enum" },
+  { value: "Ai Enum", label: "Ai Enum" },
   { value: "Do", label: "Do" },
   { value: "Ao", label: "Ao" },
 ];
@@ -25,29 +27,60 @@ const GROUPS = [
   { value: "group2", label: "グループ2" },
 ];
 
-export const OPointInfoFilter = () => {
+interface Props {
+  filter: FilterPoint;
+  onFilter: (filter: FilterPoint) => void;
+  onRest: () => void;
+  isOpen: boolean;
+}
+
+export const OPointInfoFilter = ({ filter, onFilter, onRest, isOpen }: Props) => {
   const { t } = useTranslation("point-info");
 
-  const [poinsType, setPointsType] = React.useState<string[]>([]);
+  const [filterPoint, setFilterPoint] = React.useState<FilterPoint>(filter);
+
+  React.useEffect(() => {
+    if (!isOpen) return;
+    setFilterPoint(filter);
+  }, [isOpen, filter]);
+
+  /**
+   * Apply current filter selections.
+   * @param _unused - No params.
+   */
+  const handleApply = () => {
+    onFilter(filterPoint);
+  };
+
+  /**
+   * Reset filter selections (UI + URL state).
+   * @param _unused - No params.
+   */
+  const handleReset = () => {
+    setFilterPoint({ groupId: "", type: [], unit: [] });
+    onRest();
+  };
 
   return (
     <Card className="rounded-2xl py-4 border-none">
       <CardContent className="px-4 grid grid-cols-3 gap-6">
         <ASelect
-          id="group"
+          id="groupId"
           label={t("group")}
           placeholder={t("group")}
+          value={filterPoint.groupId}
+          onChange={(value) => setFilterPoint((prev) => ({ ...prev, groupId: value }))}
           options={GROUPS}
           classNames={{
             label: "bg-card",
           }}
         />
         <AMultiSelect
-          id="pointType"
+          id="type"
           label={t("pointType")}
           placeholder={t("pointType")}
-          onChange={(selected: string[]) => setPointsType(selected)}
-          selected={poinsType}
+          onChange={(selected: string[]) => setFilterPoint((prev) => ({ ...prev, type: selected }))}
+          selected={filterPoint.type}
           options={POINT_TYPES}
           showSearch={false}
           classNames={{
@@ -58,8 +91,8 @@ export const OPointInfoFilter = () => {
           id="unit"
           label={t("unit")}
           placeholder={t("unit")}
-          onChange={() => []}
-          selected={[]}
+          onChange={(selected: string[]) => setFilterPoint((prev) => ({ ...prev, unit: selected }))}
+          selected={filterPoint.unit}
           options={UNITS}
           showSearch={false}
           classNames={{
@@ -68,10 +101,10 @@ export const OPointInfoFilter = () => {
         />
       </CardContent>
       <CardFooter className="px-4 gap-4 justify-end">
-        <AButton variant="ghost" className="">
+        <AButton variant="ghost" onClick={handleReset}>
           {t("filterSection.reset")}
         </AButton>
-        <AButton className="">{t("filterSection.apply")}</AButton>
+        <AButton onClick={handleApply}>{t("filterSection.apply")}</AButton>
       </CardFooter>
     </Card>
   );

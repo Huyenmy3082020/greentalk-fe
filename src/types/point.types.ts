@@ -21,7 +21,7 @@ export type Point = {
   weighing: string; // 計量値
 };
 
-export interface PointInfo {
+export type PointInfo = {
   id: number; // ポイントID
   name: string; // ポイント名称
   type: string; // ポイント種別
@@ -29,4 +29,20 @@ export interface PointInfo {
   device: string; // デバイス／PCL情報
   demand: string; // 計算順序
   isSelected?: boolean;
+  groupId: string;
+};
+
+export interface PointInfoUpsertPayload {
+  name: string;
+  type: string;
+  unit: string;
+  device: string;
+  demand: string;
+  groupId: string;
 }
+
+export type FilterPoint = {
+  groupId: PointInfo["groupId"];
+  type: PointInfo["type"][];
+  unit: PointInfo["unit"][];
+};

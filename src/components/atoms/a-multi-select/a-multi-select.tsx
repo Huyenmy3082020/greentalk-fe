@@ -24,7 +24,7 @@ import { cn } from "@/lib/utils";
 
 export const multiSelectVariants = cva(
   `
-    w-full justify-between h-auto min-h-11 py-[9px] cursor-pointer bg-inherit border-input
+    w-full justify-between h-auto min-h-11 pt-[11px] pb-[7px] cursor-pointer bg-inherit border-input
     hover:bg-inherit hover:border-ring
     data-[state=open]:border-ring
     has-[>svg]:px-3

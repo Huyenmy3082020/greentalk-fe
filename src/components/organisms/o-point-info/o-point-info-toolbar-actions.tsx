@@ -57,7 +57,7 @@ export const OPointInfoToolbarActions = ({ table, openFilter, setOpenFilter }: P
         <AButton
           variant={"outline"}
           className={cn("border-gray-600", {
-            "bg-primary text-white": openFilter,
+            "bg-primary text-white border-primary": openFilter,
           })}
           onClick={() => onOpenFilter()}
         >

@@ -4,6 +4,7 @@ import type { PointInfo } from "@/types";
 import type { Row } from "@tanstack/react-table";
 
 import { ADialog } from "@/components/atoms/a-dialog";
+import { usePointInfo } from "@/services/hooks";
 
 interface ODeletePointDialogProps {
   open?: boolean;
@@ -19,10 +20,12 @@ export const ODeletePointDialog = ({
   onSuccess,
 }: ODeletePointDialogProps) => {
   const { t } = useTranslation("point-info");
+  const { removeMany, isDeleting } = usePointInfo();
 
-  const handleDeletePoint = () => {
-    console.log("points", points);
+  const handleDeletePoint = async () => {
+    await removeMany(points.map((p) => p.id));
     onSuccess?.();
+    onOpenChange?.(false);
   };
 
   return (
@@ -33,7 +36,8 @@ export const ODeletePointDialog = ({
       cancelText={t("confirmDelete.cancel")}
       actionText={t("confirmDelete.confirm")}
       description={t("confirmDelete.message")}
-      onCancel={handleDeletePoint}
+      actionButtonProps={{ disabled: isDeleting }}
+      onAction={handleDeletePoint}
       variant="destructive"
     />
   );
