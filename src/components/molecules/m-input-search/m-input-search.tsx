@@ -37,12 +37,12 @@ export const MInputSearch = React.forwardRef<HTMLInputElement, MInputSearchProps
     return (
       <ButtonGroup>
         <ButtonGroup>
-          <InputGroup>
+          <InputGroup className="transition-all duration-300 hover:border-ring">
             <InputGroupInput
               ref={ref}
               value={searchValue}
               onChange={handleChangeSearch}
-              className={cn("transition-all duration-200", className)}
+              className={cn(className)}
               {...props}
             />
             <InputGroupAddon>
@@ -50,10 +50,7 @@ export const MInputSearch = React.forwardRef<HTMLInputElement, MInputSearchProps
             </InputGroupAddon>
             <InputGroupAddon
               align="inline-end"
-              className={cn(
-                "transition-all duration-200",
-                !searchValue ? "opacity-0" : "opacity-100",
-              )}
+              className={cn(!searchValue ? "opacity-0" : "opacity-100")}
             >
               <InputGroupButton
                 aria-label="Rest"

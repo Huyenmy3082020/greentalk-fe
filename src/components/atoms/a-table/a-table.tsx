@@ -31,7 +31,7 @@ interface DataTableProps<TData> extends React.ComponentProps<"div"> {
   actionBar?: React.ReactNode;
   /**
    * Render the pagination footer (page size + navigation).
-   * Default: true.
+   * Default: false.
    *
    * Some screens want a simple client-side table without pagination UI.
    */
@@ -41,7 +41,7 @@ interface DataTableProps<TData> extends React.ComponentProps<"div"> {
 export function ATable<TData>({
   table,
   actionBar,
-  withPagination = true,
+  withPagination = false,
   children,
   className,
   ...props
@@ -55,14 +55,10 @@ export function ATable<TData>({
      * - table: the data grid itself
      * - pagination + selection action bar: sticky-ish bottom controls
      */
-    <div className={cn("flex w-full flex-col gap-2.5 overflow-auto", className)} {...props}>
+    <div className={cn("flex w-full flex-col gap-4 overflow-auto", className)} {...props}>
       {children}
-      <div className="overflow-hidden rounded-2xl p-4 bg-white [&_[data-slot=table-container]]:pb-4">
-        <Table
-          style={{
-            width: table.getTotalSize(),
-          }}
-        >
+      <div className="overflow-hidden rounded-2xl p-4 bg-white shadow-sm [&_[data-slot=table-container]]:pb-4">
+        <Table>
           <TableHeader className="[&_tr]:border-none">
             {table.getHeaderGroups().map((headerGroup) => (
               <TableRow key={headerGroup.id}>
@@ -72,8 +68,9 @@ export function ATable<TData>({
                     colSpan={header.colSpan}
                     style={{
                       ...getCommonPinningStyles({ column: header.column }),
+                      maxWidth: header.column.columnDef.maxSize,
                     }}
-                    className="bg-gray-100 rounded-[4px] px-4"
+                    className="bg-gray-100 px-4"
                   >
                     {header.isPlaceholder
                       ? null
@@ -92,8 +89,9 @@ export function ATable<TData>({
                       key={cell.id}
                       style={{
                         ...getCommonPinningStyles({ column: cell.column }),
+                        maxWidth: cell.column.columnDef.maxSize,
                       }}
-                      className="px-4 py-3 leading-[18px]"
+                      className="px-4 py-3 leading-[18px] truncate"
                     >
                       {flexRender(cell.column.columnDef.cell, cell.getContext())}
                     </TableCell>

@@ -12,7 +12,12 @@ export const ACheckbox = React.forwardRef<HTMLButtonElement, ACheckboxProps>(
   ({ id, label, description, className, ...props }, ref) => {
     return (
       <div className="flex items-start gap-2">
-        <Checkbox ref={ref} id={id} className={cn(className)} {...props} />
+        <Checkbox
+          ref={ref}
+          id={id}
+          className={cn("cursor-pointer bg-white", className)}
+          {...props}
+        />
         <div className="grid gap-2">
           {label && <FieldLabel htmlFor={id}>{label}</FieldLabel>}
           {description && <Text className="text-muted-foreground text-sm">{description}</Text>}

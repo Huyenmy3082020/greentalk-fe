@@ -15,6 +15,7 @@ import {
   SidebarMenuSubItem,
   useSidebar,
 } from "@/components/ui/sidebar";
+import { isPathActive } from "@/lib/helpers";
 import { cn } from "@/lib/utils";
 
 export function NavItem({ route }: NavItemProps) {
@@ -22,8 +23,7 @@ export function NavItem({ route }: NavItemProps) {
   const { state, open, toggleSidebar } = useSidebar();
   const { t } = useTranslation("common");
   const isCollapsed = state === "collapsed";
-  const isActive =
-    location.pathname === route.path || location.pathname.startsWith(route.path + "/");
+  const isActive = isPathActive(location.pathname, route.path);
 
   const hasChildren = route.children && route.children.length > 0;
 
@@ -76,7 +76,7 @@ export function NavItem({ route }: NavItemProps) {
             <SidebarMenuSub>
               {route.children?.map((child) => {
                 const ChildIcon = child?.icon;
-                const isChildActive = location.pathname === child.path;
+                const isChildActive = isPathActive(location.pathname, child.path);
                 return (
                   <SidebarMenuSubItem key={child.path}>
                     <SidebarMenuSubButton

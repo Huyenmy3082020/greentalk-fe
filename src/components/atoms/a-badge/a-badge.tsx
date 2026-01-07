@@ -7,7 +7,7 @@ import { Slot } from "@/components/ui/badge";
 import { cn } from "@/lib/utils";
 
 export const badgeVariants = cva(
-  "inline-flex items-center justify-center rounded-full border w-fit whitespace-nowrap shrink-0 transition-[color,box-shadow] overflow-hidden [&>svg]:pointer-events-none focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-[3px] aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive",
+  `inline-flex items-center justify-center border w-fit whitespace-nowrap shrink-0 transition-[color,box-shadow] overflow-hidden [&>svg]:pointer-events-none focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-[3px] aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive`,
   {
     variants: {
       variant: {
@@ -22,15 +22,15 @@ export const badgeVariants = cva(
         info: "border-transparent bg-blue-600 text-white [a&]:hover:bg-blue-700",
       },
       size: {
-        sm: "px-1.5 py-0.5 text-[10px] font-medium gap-0.5 [&>svg]:size-2.5",
-        default: "px-2 py-0.5 text-xs font-medium gap-1 [&>svg]:size-3",
-        md: "px-1 py-[3px] text-sm font-medium gap-1 [&>svg]:size-3 leading-[18px]",
-        lg: "px-3 py-1 text-sm font-medium gap-1.5 [&>svg]:size-4",
+        xl: "px-1 py-[3px] text-sm font-medium gap-1.5 [&_svg:not([class*='size-'])]:size-4! leading-[18px]",
+        lg: "px-2 py-0.5 text-xs font-medium gap-1 [&_svg:not([class*='size-'])]:size-3.5! leading-[18px]",
+        md: "px-1.5 py-0.5 text-[10px] font-medium gap-0.5 [&_svg:not([class*='size-'])]:size-3! leading-[18px]",
+        sm: "px-1 py-[3px] text-sm font-medium gap-1 [&_svg:not([class*='size-'])]:size-3! leading-[18px]",
       },
     },
     defaultVariants: {
       variant: "default",
-      size: "default",
+      size: "xl",
     },
   },
 );
