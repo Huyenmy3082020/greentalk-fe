@@ -65,6 +65,9 @@ export type ASelectProps = {
   onChange?: (value: string) => void;
   /** Visual style variant of the select. */
   variant?: ASelectVariant;
+  classNames?: {
+    label?: string;
+  };
 } & React.RefAttributes<HTMLButtonElement>;
 
 /**

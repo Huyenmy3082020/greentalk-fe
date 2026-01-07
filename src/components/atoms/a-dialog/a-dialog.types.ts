@@ -30,4 +30,7 @@ export type DialogProps = {
   cancelButtonProps?: React.ButtonHTMLAttributes<HTMLButtonElement>;
   /** Extra props passed to the primary action button element. */
   actionButtonProps?: React.ButtonHTMLAttributes<HTMLButtonElement>;
+
+  onCancel?: () => void;
+  onAction?: () => void;
 };

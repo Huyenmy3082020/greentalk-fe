@@ -20,3 +20,29 @@ export type Point = {
   lastUpdatedAt: string; // 最新データ取得日時 (ISO string)
   weighing: string; // 計量値
 };
+
+export type PointInfo = {
+  id: number; // ポイントID
+  name: string; // ポイント名称
+  type: string; // ポイント種別
+  unit: string; // 単位
+  device: string; // デバイス／PCL情報
+  demand: string; // 計算順序
+  isSelected?: boolean;
+  groupId: string;
+};
+
+export interface PointInfoUpsertPayload {
+  name: string;
+  type: string;
+  unit: string;
+  device: string;
+  demand: string;
+  groupId: string;
+}
+
+export type FilterPoint = {
+  groupId: PointInfo["groupId"];
+  type: PointInfo["type"][];
+  unit: PointInfo["unit"][];
+};

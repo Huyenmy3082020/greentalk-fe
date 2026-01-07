@@ -1,0 +1,37 @@
+{
+  "title": "Point Settings",
+  "pointId": "Point ID",
+  "pointName": "Point Name",
+  "type": "Type",
+  "unit": "Unit",
+  "device": "Device",
+  "demand": "Demand",
+  "newRegistration": "New Registration",
+  "filter": "Filter",
+  "search": "Search",
+  "searchPlaceholder": "Search points",
+  "selected": "Selected",
+  "noData": "No data available",
+  "selectAll": "Select All",
+  "delete": "Delete",
+  "edit": "Edit",
+  "lastUpdate": "Last Update",
+  "totalPoints": "Total Registered Points",
+  "demandPoints": "Demand Points Registered",
+  "deviceRegistered": "Devices Registered",
+  "softwarePoints": "Software Points Registered",
+  "reset": "Reset",
+  "group": "Group",
+  "pointType": "Point Type",
+  "confirmDelete": {
+    "title": "Are you sure you want to delete the selected data?",
+    "message": "This action cannot be undone. The deleted data will be permanently removed from the server.",
+    "confirm": "Delete",
+    "cancel": "Cancel"
+  },
+  "deleteSelected": "Delete ({{count}})",
+  "filterSection": {
+    "apply": "Search",
+    "reset": "Reset"
+  }
+}

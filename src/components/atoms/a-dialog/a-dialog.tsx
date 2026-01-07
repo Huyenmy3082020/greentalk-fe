@@ -33,6 +33,8 @@ export const ADialog = ({
   children,
   cancelButtonProps,
   actionButtonProps,
+  onAction,
+  onCancel,
   ...props
 }: DialogProps) => {
   const { t } = useTranslation("common");
@@ -47,10 +49,22 @@ export const ADialog = ({
           {hasDescription && <AlertDialogDescription>{description}</AlertDialogDescription>}
         </AlertDialogHeader>
         <AlertDialogFooter>
-          <AlertDialogCancel {...cancelButtonProps}>
+          <AlertDialogCancel
+            {...cancelButtonProps}
+            className={cn("min-w-[120px] cursor-pointer", cancelButtonProps?.className)}
+            onClick={onCancel}
+          >
             {cancelText ?? t("button.cancel")}
           </AlertDialogCancel>
-          <AlertDialogAction className={cn(buttonVariants({ variant }))} {...actionButtonProps}>
+          <AlertDialogAction
+            {...actionButtonProps}
+            className={cn(
+              buttonVariants({ variant }),
+              "min-w-[120px] cursor-pointer",
+              actionButtonProps?.className,
+            )}
+            onClick={onAction}
+          >
             {actionText ?? t("button.continue")}
           </AlertDialogAction>
         </AlertDialogFooter>

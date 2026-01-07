@@ -17,24 +17,31 @@ import {
 } from "@/components/ui/select";
 import { cn } from "@/lib/utils";
 
-export const selectVariants = cva("w-full [&_svg]:h-4 [&_svg]:w-4", {
-  variants: {
-    size: {
-      xl: "!h-11",
-      lg: "!h-10",
-      default: "!h-9",
-      sm: "!h-8",
+export const selectVariants = cva(
+  `
+    w-full cursor-pointer transition-all duration-300 leading-[18px] py-2.5
+    hover:border-ring
+    data-[state=open]:border-ring
+  `,
+  {
+    variants: {
+      size: {
+        xl: "!h-11 [&_svg:not([class*='size-'])]:size-6",
+        lg: "!h-10 [&_svg:not([class*='size-'])]:size-5",
+        md: "!h-9 [&_svg:not([class*='size-'])]:size-4",
+        sm: "!h-8 [&_svg:not([class*='size-'])]:size-3",
+      },
+      variant: {
+        default: "",
+        ghost: "border-none hover:bg-accent shadow-none",
+      },
     },
-    variant: {
-      default: "",
-      ghost: "border-none hover:bg-accent shadow-none",
+    defaultVariants: {
+      size: "xl",
+      variant: "default",
     },
   },
-  defaultVariants: {
-    size: "default",
-    variant: "default",
-  },
-});
+);
 
 /**
  * ASelect
@@ -60,20 +67,33 @@ export const ASelect = React.forwardRef<HTMLButtonElement, ASelectProps>(
       value,
       defaultValue,
       variant,
+      classNames,
       onChange,
     },
     ref,
   ) => {
     const hasItems = (options && options.length > 0) || (groups && groups.length > 0);
     return (
-      <div className="relative w-full">
-        {label && <AFieldLabel htmlFor={id} required={required} label={label} />}
-        <Select value={value} defaultValue={defaultValue} onValueChange={onChange}>
+      <div className="relative w-full group">
+        {label && (
+          <AFieldLabel
+            htmlFor={id}
+            required={required}
+            label={label}
+            className={cn(
+              "transition-all duration-300",
+              "group-has-data-[state=open]:text-primary",
+              "group-has-[[data-slot=select-trigger]:hover]:text-primary",
+              classNames?.label,
+            )}
+          />
+        )}
+        <Select name={id} value={value} defaultValue={defaultValue} onValueChange={onChange}>
           <SelectTrigger
             ref={ref}
             id={id}
             disabled={disabled}
-            className={cn("cursor-pointer", selectVariants({ size, variant }), className)}
+            className={cn(selectVariants({ size, variant }), className)}
           >
             <SelectValue placeholder={placeholder} />
           </SelectTrigger>

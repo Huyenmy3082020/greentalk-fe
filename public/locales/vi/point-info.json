@@ -1,0 +1,38 @@
+{
+  "title": "Cài đặt điểm",
+  "pointId": "ID điểm",
+  "pointName": "Tên điểm",
+  "type": "Loại",
+  "unit": "Đơn vị",
+  "device": "Thiết bị",
+  "demand": "Nhu cầu",
+  "newRegistration": "Đăng ký mới",
+  "filter": "Bộ lọc",
+  "search": "Tìm kiếm",
+  "searchPlaceholder": "Tìm kiếm điểm",
+  "selected": "Đã chọn",
+  "noData": "Không có dữ liệu",
+  "selectAll": "Chọn tất cả",
+  "delete": "Xóa",
+  "edit": "Sửa",
+  "lastUpdate": "Cập nhật cuối",
+  "totalPoints": "Tổng số điểm đã đăng ký",
+  "demandPoints": "Số điểm nhu cầu đã đăng ký",
+  "deviceRegistered": "Thiết bị đã đăng ký",
+  "softwarePoints": "Điểm phần mềm đã đăng ký",
+  "reset": "Đặt lại",
+  "group": "Nhóm",
+  "pointType": "Loại điểm",
+  "confirmDelete": {
+    "title": "Bạn có chắc chắn muốn xóa dữ liệu đã chọn không?",
+    "message": "Hành động này không thể hoàn tác. Dữ liệu sau khi xóa sẽ bị loại bỏ hoàn toàn khỏi hệ thống.",
+    "confirm": "Xóa",
+    "cancel": "Hủy"
+  },
+  "deleteSelected": "Xóa ({{count}})",
+  "filterSection": {
+    "title": "Lọc",
+    "apply": "Tìm kiếm",
+    "reset": "Đặt lại"
+  }
+}

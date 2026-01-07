@@ -119,7 +119,7 @@ export const AllSizes: Story = {
   render: () => (
     <div className="flex items-center gap-4">
       <ABadge size="sm">Small</ABadge>
-      <ABadge size="default">Default</ABadge>
+      <ABadge size="md">Default</ABadge>
       <ABadge size="lg">Large</ABadge>
     </div>
   ),

@@ -36,4 +36,7 @@ export const QUERY_KEYS = {
   LIST: {
     POINTS: ["list", "points"] as const,
   },
+  POINT_INFO: {
+    GET_LIST: ["point-info", "lists"] as const,
+  },
 } as const;

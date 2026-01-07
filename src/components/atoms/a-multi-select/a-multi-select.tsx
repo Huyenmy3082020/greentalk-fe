@@ -1,10 +1,11 @@
 "use client";
 
-import { Check, X, ChevronsUpDown } from "lucide-react";
+import { cva } from "class-variance-authority";
+import { Check, X, ChevronDown } from "lucide-react";
 import * as React from "react";
 import { useTranslation } from "react-i18next";
 
-import { ABadge } from "../a-badge";
+import { ABadge, badgeVariants } from "../a-badge";
 import { AFieldLabel } from "../a-field";
 
 import type { AMultiSelectProps } from "./a-multi-select.types";
@@ -21,6 +22,28 @@ import {
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { cn } from "@/lib/utils";
 
+export const multiSelectVariants = cva(
+  `
+    w-full justify-between h-auto min-h-11 pt-[11px] pb-[7px] cursor-pointer bg-inherit border-input
+    hover:bg-inherit hover:border-ring
+    data-[state=open]:border-ring
+    has-[>svg]:px-3
+  `,
+  {
+    variants: {
+      size: {
+        xl: "min-h-11 [&_svg:not([class*='size-'])]:size-5",
+        lg: "min-h-10 [&_svg:not([class*='size-'])]:size-4",
+        md: "min-h-9 [&_svg:not([class*='size-'])]:size-3",
+        sm: "min-h-8 [&_svg:not([class*='size-'])]:size-2",
+      },
+    },
+    defaultVariants: {
+      size: "xl",
+    },
+  },
+);
+
 export const AMultiSelect = React.forwardRef<HTMLButtonElement, AMultiSelectProps>(
   (
     {
@@ -34,6 +57,9 @@ export const AMultiSelect = React.forwardRef<HTMLButtonElement, AMultiSelectProp
       icon,
       label,
       required,
+      size = "xl",
+      showSearch = true,
+      classNames,
       ...props
     },
     ref,
@@ -60,20 +86,28 @@ export const AMultiSelect = React.forwardRef<HTMLButtonElement, AMultiSelectProp
     const remainingCount = selectedOptions.length - maxDisplayed;
 
     return (
-      <div className={cn("relative w-auto")}>
-        {label && <AFieldLabel htmlFor={id} required={required} label={label} />}
-        <Popover open={open} onOpenChange={setOpen}>
+      <div className={cn("relative w-auto group")}>
+        {label && (
+          <AFieldLabel
+            htmlFor={id}
+            required={required}
+            label={label}
+            className={cn(
+              "transition-all duration-300",
+              "group-has-data-[state=open]:text-primary",
+              "group-has-[[data-slot=popover-trigger]:hover]:text-primary",
+              classNames?.label,
+            )}
+          />
+        )}
+        <Popover open={open} onOpenChange={setOpen} modal>
           <PopoverTrigger asChild {...props} ref={ref}>
             <Button
+              name={id}
               variant="outline"
               role="combobox"
               aria-expanded={open}
-              className={cn(
-                "w-full justify-between h-auto min-h-10 px-3 py-[9px] cursor-pointer bg-inherit",
-                "hover:bg-inherit hover:border-ring",
-                "data-[state=open]:border-ring",
-                className,
-              )}
+              className={cn(multiSelectVariants({ size }), className)}
             >
               <div className="flex flex-wrap gap-1.5 flex-1">
                 {selectedOptions.length === 0 ? (
@@ -82,10 +116,12 @@ export const AMultiSelect = React.forwardRef<HTMLButtonElement, AMultiSelectProp
                   <>
                     {displayedOptions.map((option) => (
                       <ABadge
-                        size="md"
                         key={option.value}
                         variant="default"
-                        className="gap-1 pr-1 bg-green-100 text-primary rounded-[4px] border-none"
+                        className={cn(
+                          badgeVariants({ size }),
+                          "gap-1 pr-1 bg-green-100 text-primary rounded-[4px] border-none",
+                        )}
                       >
                         {option.label}
                         <button
@@ -93,15 +129,17 @@ export const AMultiSelect = React.forwardRef<HTMLButtonElement, AMultiSelectProp
                           onClick={(e) => handleRemove(option.value, e)}
                           className="ml-1 rounded-full hover:bg-muted"
                         >
-                          <X className="h-3 w-3" />
+                          <X />
                         </button>
                       </ABadge>
                     ))}
                     {remainingCount > 0 && (
                       <ABadge
-                        size="md"
                         variant="secondary"
-                        className="gap-1 bg-green-100 text-primary rounded-[4px] border-none"
+                        className={cn(
+                          badgeVariants({ size }),
+                          "gap-1 bg-green-100 text-primary rounded-[4px] border-none",
+                        )}
                       >
                         {t("multiSelect.other", { count: remainingCount })}
                       </ABadge>
@@ -109,12 +147,12 @@ export const AMultiSelect = React.forwardRef<HTMLButtonElement, AMultiSelectProp
                   </>
                 )}
               </div>
-              {icon ?? <ChevronsUpDown className="h-4 w-4 shrink-0 opacity-50" />}
+              {icon ?? <ChevronDown className="shrink-0 opacity-50" />}
             </Button>
           </PopoverTrigger>
-          <PopoverContent className="w-full p-0" align="start">
+          <PopoverContent className="p-0" align="start">
             <Command>
-              <CommandInput placeholder={t("multiSelect.search")} />
+              {showSearch && <CommandInput placeholder={t("multiSelect.search")} />}
               <CommandList>
                 <CommandEmpty>{t("multiSelect.noResults")}</CommandEmpty>
                 <CommandGroup>

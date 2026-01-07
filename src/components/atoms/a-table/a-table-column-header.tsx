@@ -46,7 +46,7 @@ export function ATableColumnHeader<TData, TValue>({
     <DropdownMenu>
       <DropdownMenuTrigger
         className={cn(
-          "flex h-auto items-center gap-1.5 rounded-md py-2.5 hover:bg-accent focus:outline-none focus:ring-0 focus:ring-ring data-[state=open]:bg-accent [&_svg]:size-4 [&_svg]:shrink-0 [&_svg]:text-muted-foreground cursor-pointer",
+          "w-full flex h-auto items-center justify-between gap-1.5 rounded-md py-2.5 hover:bg-accent focus:outline-none focus:ring-0 focus:ring-ring data-[state=open]:bg-accent [&_svg]:size-5 [&_svg]:shrink-0 [&_svg]:text-muted-foreground cursor-pointer",
           className,
         )}
         {...props}
