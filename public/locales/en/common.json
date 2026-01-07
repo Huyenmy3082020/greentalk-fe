@@ -75,6 +75,7 @@
       "root": "Utility",
       "deviceSettings": "Device Settings",
       "pointSettings": "Point Settings",
+      "pointInfoEdit": "Point Update",
       "pointGroupSettings": "Point Group Settings",
       "userSettings": "User Settings",
       "monitoringSettings": "Monitoring Settings",

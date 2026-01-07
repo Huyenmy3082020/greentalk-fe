@@ -75,6 +75,7 @@
       "root": "ユーティリティ",
       "deviceSettings": "デバイス設定",
       "pointSettings": "ポイント設定",
+      "pointInfoEdit": "ポイント更新",
       "pointGroupSettings": "ポイントグループ設定",
       "userSettings": "ユーザ設定",
       "monitoringSettings": "監視設定",
