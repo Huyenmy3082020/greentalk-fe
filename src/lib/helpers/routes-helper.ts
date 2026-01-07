@@ -125,7 +125,7 @@ export function isPathActive(
   routePath: string,
   children?: RouteConfig[],
 ): boolean {
-  if (currentPath === routePath) return true;
+  if (currentPath === routePath || currentPath.startsWith(routePath + "/")) return true;
   if (children) {
     return children.some(
       (child) => currentPath === child.path || currentPath.startsWith(child.path + "/"),

@@ -58,7 +58,8 @@ const ControlSettingsPage = lazy(() => import("@/app/dashboard/control/settings/
 const PcsStatusPage = lazy(() => import("@/app/dashboard/solar-view-r/pcs-status/page"));
 const AccountSettingsPage = lazy(() => import("@/app/dashboard/account/settings/page"));
 const DeviceSettingsPage = lazy(() => import("@/app/dashboard/utility/device-settings/page"));
-const PointSettingsPage = lazy(() => import("@/app/dashboard/utility/point-settings/page"));
+const PointsInfoPage = lazy(() => import("@/app/dashboard/utility/point-info/page"));
+const PointInfoEditPage = lazy(() => import("@/app/dashboard/utility/point-info/edit"));
 const PointGroupSettingsPage = lazy(
   () => import("@/app/dashboard/utility/point-group-settings/page"),
 );
@@ -116,7 +117,7 @@ export const ROUTES = {
     LIST: {
       ROOT: "/list",
       VIEW: "/list/pointList",
-      DETAIL: "/list/pointDetail/:pointId",
+      DETAIL: "/list/pointList/pointDetail/:pointId",
     },
 
     // Alarm
@@ -167,7 +168,8 @@ export const ROUTES = {
     UTILITY: {
       ROOT: "/utility",
       DEVICE_SETTINGS: "/utility/deviceList",
-      POINT_SETTINGS: "/utility/pointInfoList",
+      POINT_INFO: "/utility/pointInfoList",
+      POINT_INFO_EDIT: "/utility/pointInfoList/pointInfoEdit/:pointInfoId",
       POINT_GROUP_SETTINGS: "/utility/pointGroupList",
       USER_SETTINGS: "/utility/userList",
       MONITORING_SETTINGS: "/utility/surveillanceInfoList",
@@ -287,18 +289,19 @@ export const dashboardRouteConfig: RouteConfig[] = [
         title: "sidebar.list.view",
         showInSidebar: true,
         component: ListViewPage,
-      },
-      {
-        id: 5011,
-        menuId: 50,
-        path: ROUTES.DASHBOARD.LIST.DETAIL,
-        title: "sidebar.list.detail",
-        showInSidebar: false,
-        component: ListDetailPage,
+        children: [
+          {
+            id: 5011,
+            menuId: 50,
+            path: ROUTES.DASHBOARD.LIST.DETAIL,
+            title: "sidebar.list.detail",
+            showInSidebar: false,
+            component: ListDetailPage,
+          },
+        ],
       },
     ],
   },
-
   {
     id: 60,
     path: ROUTES.DASHBOARD.ALARM.ROOT,
@@ -489,11 +492,22 @@ export const dashboardRouteConfig: RouteConfig[] = [
       {
         id: 99920,
         menuId: 999,
-        path: ROUTES.DASHBOARD.UTILITY.POINT_SETTINGS,
+        path: ROUTES.DASHBOARD.UTILITY.POINT_INFO,
         title: "sidebar.utility.pointSettings",
         showInSidebar: true,
-        component: PointSettingsPage,
+        component: PointsInfoPage,
+        children: [
+          {
+            id: 99921,
+            menuId: 999,
+            path: ROUTES.DASHBOARD.UTILITY.POINT_INFO_EDIT,
+            title: "sidebar.utility.pointInfoEdit",
+            showInSidebar: true,
+            component: PointInfoEditPage,
+          },
+        ],
       },
+
       {
         id: 99930,
         menuId: 999,
