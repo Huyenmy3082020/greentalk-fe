@@ -17,6 +17,7 @@ export const usePointInfo = () => {
     queryKey: QUERY_KEYS.POINT_INFO.GET_LIST,
     queryFn: () => pointInfoService.getPointInfoList(),
     staleTime: 5 * 60 * 1000, // 5m
+    retry: false,
   });
 
   /**
