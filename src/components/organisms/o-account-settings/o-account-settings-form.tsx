@@ -5,79 +5,64 @@ import { useTranslation } from "react-i18next";
 
 import { AButton } from "@/components/atoms/a-button";
 import { AInput } from "@/components/atoms/a-input";
+import { APageLoading } from "@/components/atoms/a-loading";
 import { ARadioGroup } from "@/components/atoms/a-radio-group";
 import { ATabs } from "@/components/atoms/a-tabs";
+import { Body2, Subtitle2 } from "@/components/atoms/a-typography";
 import { ScrollArea } from "@/components/ui/scroll-area";
+import { useChangeInformation } from "@/services/hooks/use-change-information";
+import { useGetProfile } from "@/services/hooks/use-get-profile";
 
 export const OAccountSettingsForm = () => {
   const { t } = useTranslation("account");
   const [activeTab, setActiveTab] = React.useState("basicInfo");
+
+  const { data: profile, isLoading: isLoadingProfile } = useGetProfile();
+  const changeInformationMutation = useChangeInformation();
+
   const [formData, setFormData] = React.useState({
-    userId: "Administrator",
-    userNameDisplay: "管理者",
-    userNameEditable: "システム管理者",
-    password: "••••••••••••",
-    initialScreen: "simpleGraph",
+    username: "",
+    menuItemId: 0,
   });
+
+  // Generate initial screen items from menuList
+  const initialScreenItems = React.useMemo(() => {
+    if (!profile?.menuList) return [];
+
+    return profile.menuList.flatMap((menu) =>
+      menu.menuItemList.map((item) => ({
+        id: item.menuItemId.toString(),
+        value: item.menuItemId.toString(),
+        label: item.menuItemName,
+      })),
+    );
+  }, [profile]);
+
+  // Sync formData with profile data when loaded
+  React.useEffect(() => {
+    if (profile) {
+      setFormData({
+        username: profile.username || "",
+        menuItemId: profile.menuItemId || 0,
+      });
+    }
+  }, [profile]);
+
+  if (isLoadingProfile) {
+    return <APageLoading />;
+  }
+
+  if (!profile) {
+    return <div>No profile found</div>;
+  }
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    // Handle form submission
-    console.log("Form submitted:", formData);
+    changeInformationMutation.mutate({
+      username: formData.username,
+      menuItemId: formData.menuItemId,
+    });
   };
-
-  const initialScreenItems = [
-    {
-      id: "accountSettings",
-      value: "accountSettings",
-      label: t("initialScreenOptions.accountSettings"),
-    },
-    {
-      id: "trendGraph1",
-      value: "trendGraph1",
-      label: t("initialScreenOptions.trendGraph"),
-    },
-    {
-      id: "simpleGraph",
-      value: "simpleGraph",
-      label: t("initialScreenOptions.simpleGraph"),
-    },
-    {
-      id: "demandGraph",
-      value: "demandGraph",
-      label: t("initialScreenOptions.demandGraph"),
-    },
-    {
-      id: "trendGraph2",
-      value: "trendGraph2",
-      label: t("initialScreenOptions.trendGraph"),
-    },
-    {
-      id: "trendGraph3",
-      value: "trendGraph3",
-      label: t("initialScreenOptions.trendGraph"),
-    },
-    {
-      id: "managementGraph",
-      value: "managementGraph",
-      label: t("initialScreenOptions.managementGraph"),
-    },
-    {
-      id: "trendGraph4",
-      value: "trendGraph4",
-      label: t("initialScreenOptions.trendGraph"),
-    },
-    {
-      id: "trendGraph5",
-      value: "trendGraph5",
-      label: t("initialScreenOptions.trendGraph"),
-    },
-    {
-      id: "list",
-      value: "list",
-      label: t("initialScreenOptions.list"),
-    },
-  ];
 
   const tabs = [
     {
@@ -88,65 +73,59 @@ export const OAccountSettingsForm = () => {
           <form onSubmit={handleSubmit} className="space-y-6">
             {/* User ID - Read Only */}
             <div className="flex items-center gap-4">
-              <label className="min-w-[140px] text-sm font-medium text-foreground">
-                {t("fields.userId")}
-              </label>
-              <div className="flex-1 max-w-[600px]">
-                <AInput
-                  value={formData.userId}
-                  disabled
-                  className="bg-muted text-muted-foreground"
-                  variant="xl"
-                />
+              <Subtitle2 className="min-w-[140px] text-foreground">{t("fields.userId")}</Subtitle2>
+              <div className="flex-1 max-w-full">
+                <div className="flex h-10 items-center">
+                  <Body2 className="text-foreground">{profile.userId}</Body2>
+                </div>
               </div>
             </div>
 
-            {/* User Name Display - Read Only */}
+            {/* User Type - Read Only */}
             <div className="flex items-center gap-4">
-              <label className="min-w-[140px] text-sm font-medium text-foreground">
-                {t("fields.userName")}
-              </label>
-              <div className="flex-1 max-w-[600px]">
-                <AInput
-                  value={formData.userNameDisplay}
-                  disabled
-                  className="bg-muted text-muted-foreground"
-                  variant="xl"
-                />
+              <Subtitle2 className="min-w-[140px] text-foreground">
+                {t("fields.userType")}
+              </Subtitle2>
+              <div className="flex-1 max-w-full">
+                <div className="flex h-10 items-center">
+                  <Body2 className="text-foreground">{profile.userTypeName}</Body2>
+                </div>
               </div>
             </div>
 
             {/* User Name Editable */}
             <div className="flex items-center gap-4">
-              <label className="min-w-[140px] text-sm font-medium text-foreground">
+              <Subtitle2 className="min-w-[140px] text-foreground">
                 {t("fields.userName")}
-              </label>
-              <div className="flex-1 max-w-[600px]">
+              </Subtitle2>
+              <div className="flex-1 max-w-full">
                 <AInput
-                  value={formData.userNameEditable}
-                  onChange={(e) => setFormData({ ...formData, userNameEditable: e.target.value })}
-                  variant="xl"
+                  value={formData.username}
+                  onChange={(e) => setFormData({ ...formData, username: e.target.value })}
+                  variant="lg"
                 />
               </div>
             </div>
 
             {/* Password */}
             <div className="flex items-center gap-4">
-              <label className="min-w-[140px] text-sm font-medium text-foreground">
+              <Subtitle2 className="min-w-[140px] text-foreground">
                 {t("fields.password")}
-              </label>
-              <div className="flex flex-1 max-w-[600px] gap-3">
+              </Subtitle2>
+              <div className="flex flex-1 max-w-full gap-3">
                 <AInput
                   type="password"
-                  value={formData.password}
-                  disabled
-                  className="flex-1 bg-muted text-muted-foreground"
-                  variant="xl"
+                  value="••••••••••••"
+                  readOnly
+                  className="flex-1"
+                  variant="lg"
                 />
                 <AButton
                   type="button"
-                  className="bg-primary hover:bg-primary/90 text-primary-foreground px-8 h-11"
-                  onClick={() => console.log("Change password")}
+                  className="bg-primary hover:bg-primary/90 text-primary-foreground px-8 h-10"
+                  onClick={() => {
+                    // TODO: Open password change dialog
+                  }}
                 >
                   {t("buttons.change")}
                 </AButton>
@@ -161,8 +140,10 @@ export const OAccountSettingsForm = () => {
               <div className="flex-1 max-w-full">
                 <ScrollArea className="h-[280px] border rounded-md p-4">
                   <ARadioGroup
-                    value={formData.initialScreen}
-                    onValueChange={(value) => setFormData({ ...formData, initialScreen: value })}
+                    value={formData.menuItemId.toString()}
+                    onValueChange={(value) =>
+                      setFormData({ ...formData, menuItemId: parseInt(value, 10) })
+                    }
                     items={initialScreenItems}
                     variant="vertical"
                   />
@@ -194,20 +175,23 @@ export const OAccountSettingsForm = () => {
   ];
 
   return (
-    <div className="bg-card rounded-lg shadow-sm p-6">
-      {/* Header with Tabs and Register Button */}
-      <div className="flex justify-between items-start gap-6 mb-6">
-        <div className="flex-1">
-          <ATabs tabs={tabs} value={activeTab} onChange={setActiveTab} className="w-full" />
-        </div>
-        <AButton
-          type="submit"
-          className="bg-primary hover:bg-primary/90 text-primary-foreground px-12 h-10 shrink-0"
-          onClick={handleSubmit}
-        >
-          {t("buttons.register")}
-        </AButton>
-      </div>
+    <div className="p-6">
+      <ATabs
+        tabs={tabs}
+        value={activeTab}
+        onChange={setActiveTab}
+        className="w-full"
+        actionSlot={
+          <AButton
+            type="submit"
+            className="bg-primary hover:bg-primary/90 text-primary-foreground px-12 h-10"
+            onClick={handleSubmit}
+            loading={changeInformationMutation.isPending}
+          >
+            {t("buttons.register")}
+          </AButton>
+        }
+      />
     </div>
   );
 };

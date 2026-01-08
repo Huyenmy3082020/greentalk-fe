@@ -1,10 +1,10 @@
 "use client";
 
-// import { DotIcon } from "lucide-react";
 import React from "react";
 
 import type { ATabsProps } from "./a-tabs.types";
 
+import dot from "@/assets/icons/dot.svg";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { cn } from "@/lib/utils";
 
@@ -15,9 +15,10 @@ import { cn } from "@/lib/utils";
  * - Accepts a list of tab configs (label, value, content)
  * - Automatically uses the first tab as the default when not provided
  * - Adds visual indicator and styles for active vs inactive states
+ * - Optional actionSlot for rendering buttons/actions next to tabs
  */
 export const ATabs = React.forwardRef<HTMLDivElement, ATabsProps>(
-  ({ tabs, defaultValue, value, onChange, className, ...props }, ref) => {
+  ({ tabs, defaultValue, value, onChange, className, actionSlot, ...props }, ref) => {
     const firstTab = tabs[0];
     return (
       <Tabs
@@ -29,35 +30,35 @@ export const ATabs = React.forwardRef<HTMLDivElement, ATabsProps>(
         onValueChange={onChange}
         className={cn("w-[400px]", className)}
       >
-        <TabsList className={cn("h-10 bg-transparent p-0")}>
-          {tabs.map(
-            (tab, index) =>
-              !tab.hidden && (
-                <TabsTrigger
-                  data-label={tab.label}
-                  key={`trigger-${index}`}
-                  value={tab?.value}
-                  disabled={tab.disabled}
-                  className={cn(
-                    "inline-flex items-center justify-center gap-2",
-                    "group/tabs-trigger rounded-none border-x-0 border-b-muted min-w-[120px] transition-all duration-500",
-                    "data-[state=inactive]:text-muted-foreground data-[state=inactive]:font-medium",
-                    "data-[state=active]:bg-transparent data-[state=active]:shadow-none data-[state=active]:border-b-primary data-[state=active]:text-primary data-[state=active]:font-bold",
-                  )}
-                >
-                  <svg
-                    className="size-1.5 shrink-0 group-data-[state=inactive]/tabs-trigger:invisible"
-                    viewBox="0 0 8 8"
-                    fill="none"
-                    xmlns="http://www.w3.org/2000/svg"
+        <div className={cn(actionSlot && "flex items-center justify-between gap-4")}>
+          <TabsList className={cn("h-10 bg-transparent p-0 border-b-2")}>
+            {tabs.map(
+              (tab, index) =>
+                !tab.hidden && (
+                  <TabsTrigger
+                    data-label={tab.label}
+                    key={`trigger-${index}`}
+                    value={tab?.value}
+                    disabled={tab.disabled}
+                    className={cn(
+                      "inline-flex items-center justify-center gap-2",
+                      "group/tabs-trigger rounded-none border-x-0 border-b-muted min-w-[120px] transition-all duration-500",
+                      "data-[state=inactive]:text-muted-foreground data-[state=inactive]:font-medium",
+                      "data-[state=active]:bg-transparent data-[state=active]:shadow-none data-[state=active]:border-b-primary data-[state=active]:text-primary data-[state=active]:font-bold",
+                    )}
                   >
-                    <circle cx="4" cy="4" r="4" fill="currentColor" />
-                  </svg>
-                  {tab.label}
-                </TabsTrigger>
-              ),
-          )}
-        </TabsList>
+                    <img
+                      src={dot}
+                      alt="dot"
+                      className="size-1.5 shrink-0 group-data-[state=inactive]/tabs-trigger:invisible"
+                    />
+                    {tab.label}
+                  </TabsTrigger>
+                ),
+            )}
+          </TabsList>
+          {actionSlot && <div className="shrink-0">{actionSlot}</div>}
+        </div>
         {tabs.map(
           (tab, index) =>
             !tab.hidden && (

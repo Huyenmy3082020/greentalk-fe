@@ -28,4 +28,6 @@ export type ATabsProps = {
   onChange?: (value: string) => void;
   /** Additional classes applied to the outer tabs container. */
   className?: string;
+  /** Optional action slot (e.g., button) rendered next to tabs. */
+  actionSlot?: React.ReactNode;
 } & React.RefAttributes<HTMLDivElement>;

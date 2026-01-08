@@ -8,6 +8,7 @@
   "fields": {
     "userId": "ユーザーID",
     "userName": "ユーザー名称",
+    "userType": "ユーザー種別",
     "password": "パスワード",
     "initialScreen": "ログイン後 初期画面選択"
   },

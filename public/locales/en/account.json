@@ -8,6 +8,7 @@
   "fields": {
     "userId": "User ID",
     "userName": "User Name",
+    "userType": "User Type",
     "password": "Password",
     "initialScreen": "Initial Screen After Login"
   },
