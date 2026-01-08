@@ -169,7 +169,7 @@ export const ROUTES = {
       ROOT: "/utility",
       DEVICE_SETTINGS: "/utility/deviceList",
       POINT_INFO: "/utility/pointInfoList",
-      POINT_INFO_EDIT: "/utility/pointInfoList/pointInfoEdit/:pointInfoId",
+      POINT_INFO_EDIT: "/utility/pointInfoList/pointInfoEdit",
       POINT_GROUP_SETTINGS: "/utility/pointGroupList",
       USER_SETTINGS: "/utility/userList",
       MONITORING_SETTINGS: "/utility/surveillanceInfoList",
