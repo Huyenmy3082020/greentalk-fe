@@ -9,24 +9,35 @@ interface UpdatePointInfoVariables {
   pointInfoId: number;
   payload: PointInfoUpsertPayload;
 }
-
-export const usePointInfo = () => {
-  const queryClient = useQueryClient();
-
+export const usePointInfoQuery = () => {
   const listQuery = useQuery({
     queryKey: QUERY_KEYS.POINT_INFO.GET_LIST,
     queryFn: () => pointInfoService.getPointInfoList(),
-    staleTime: 5 * 60 * 1000, // 5m
-    retry: false,
+    staleTime: 5 * 60 * 1000, // 5 phút
   });
 
-  /**
-   * Invalidate point-info list cache to refetch latest data.
-   * @param _unused - No params.
-   */
-  const invalidatePointInfoList = () =>
-    queryClient.invalidateQueries({ queryKey: QUERY_KEYS.POINT_INFO.GET_LIST });
+  return {
+    data: listQuery.data ?? [],
+    isLoading: listQuery.isLoading,
+    isError: listQuery.isError,
+    error: listQuery.error,
+    refetch: listQuery.refetch,
+  };
+};
 
+export const usePointInfoMutations = () => {
+  const queryClient = useQueryClient();
+
+  /**
+   * Invalidate point-info list cache để refetch data mới nhất
+   */
+  const invalidatePointInfoList = async () => {
+    await queryClient.invalidateQueries({
+      queryKey: QUERY_KEYS.POINT_INFO.GET_LIST,
+    });
+  };
+
+  // CREATE mutation
   const createMutation = useMutation({
     mutationFn: (payload: PointInfoUpsertPayload) => pointInfoService.createPointInfo(payload),
     onSuccess: async () => {
@@ -51,7 +62,8 @@ export const usePointInfo = () => {
 
   const deleteManyMutation = useMutation({
     mutationFn: async (pointInfoIds: number[]) => {
-      await Promise.all(pointInfoIds.map((id) => pointInfoService.deletePointInfo(id)));
+      // Xử lý parallel với error handling
+      await Promise.allSettled(pointInfoIds.map((id) => pointInfoService.deletePointInfo(id)));
     },
     onSuccess: async () => {
       await invalidatePointInfoList();
@@ -59,19 +71,32 @@ export const usePointInfo = () => {
   });
 
   return {
-    data: listQuery.data ?? [],
-    isLoading: listQuery.isLoading,
-    refetch: listQuery.refetch,
-
+    // Create
     create: createMutation.mutateAsync,
     isCreating: createMutation.isPending,
+    createError: createMutation.error,
 
+    // Update
     update: (pointInfoId: number, payload: PointInfoUpsertPayload) =>
       updateMutation.mutateAsync({ pointInfoId, payload }),
     isUpdating: updateMutation.isPending,
+    updateError: updateMutation.error,
 
+    // Delete
     remove: deleteMutation.mutateAsync,
+    isDeleting: deleteMutation.isPending,
+    deleteError: deleteMutation.error,
+
+    // Delete many
     removeMany: deleteManyMutation.mutateAsync,
-    isDeleting: deleteMutation.isPending || deleteManyMutation.isPending,
+    isDeletingMany: deleteManyMutation.isPending,
+    deleteManyError: deleteManyMutation.error,
+
+    // Tổng hợp trạng thái
+    isMutating:
+      createMutation.isPending ||
+      updateMutation.isPending ||
+      deleteMutation.isPending ||
+      deleteManyMutation.isPending,
   };
 };

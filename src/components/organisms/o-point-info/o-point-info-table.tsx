@@ -19,11 +19,11 @@ import type { ColumnDef } from "@tanstack/react-table";
 
 import { ATable, ATableToolbar, ATableSkeleton } from "@/components/atoms/a-table";
 import { useTable } from "@/hooks";
-import { usePointInfo } from "@/services/hooks";
+import { usePointInfoQuery } from "@/services/hooks";
 
 export const OPointInfoTable = () => {
   const { t } = useTranslation("point-info");
-  const { data: pointInfoList, isLoading } = usePointInfo();
+  const { data: pointInfoList, isLoading } = usePointInfoQuery();
   const [searchQuery] = useQueryState("search", parseAsString.withDefault(""));
 
   const [filterQuery, setFilterQuery] = useQueryStates<UseQueryStatesKeysMap<FilterPoint>>({
