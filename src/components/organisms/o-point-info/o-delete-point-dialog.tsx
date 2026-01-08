@@ -4,7 +4,7 @@ import type { PointInfo } from "@/types";
 import type { Row } from "@tanstack/react-table";
 
 import { ADialog } from "@/components/atoms/a-dialog";
-import { usePointInfo } from "@/services/hooks";
+import { usePointInfoMutations } from "@/services/hooks";
 
 interface ODeletePointDialogProps {
   open?: boolean;
@@ -20,7 +20,7 @@ export const ODeletePointDialog = ({
   onSuccess,
 }: ODeletePointDialogProps) => {
   const { t } = useTranslation("point-info");
-  const { removeMany, isDeleting } = usePointInfo();
+  const { removeMany, isDeleting } = usePointInfoMutations();
 
   const handleDeletePoint = async () => {
     await removeMany(points.map((p) => p.id));
