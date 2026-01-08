@@ -7,6 +7,8 @@ export const API_ENDPOINTS = {
   },
   ACCOUNT: {
     ME: "/account/me",
+    UPDATE_INFORMATION: "/account/me/information",
+    UPDATE_PASSWORD: "/account/me/password",
   },
   LIST: {
     GET: "/list/list",

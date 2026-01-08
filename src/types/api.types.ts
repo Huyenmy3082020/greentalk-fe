@@ -1,6 +1,9 @@
 export interface ApiResponse<T = unknown> {
-  data: T;
+  status?: number;
+  error?: string;
+  timestamp?: string;
   message?: string;
+  data: T;
 }
 
 export interface ApiError {

@@ -32,6 +32,8 @@ export const QUERY_KEYS = {
   },
   ACCOUNT: {
     ME: ["auth", "me"] as const,
+    UPDATE_PASSWORD: ["auth", "update-password"] as const,
+    UPDATE_INFORMATION: ["auth", "update-information"] as const,
   },
   LIST: {
     POINTS: ["list", "points"] as const,

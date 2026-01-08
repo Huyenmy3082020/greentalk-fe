@@ -8,6 +8,7 @@
   "fields": {
     "userId": "ID Người Dùng",
     "userName": "Tên Người Dùng",
+    "userType": "Loại Người Dùng",
     "password": "Mật Khẩu",
     "initialScreen": "Chọn Màn Hình Khởi Động Sau Đăng Nhập"
   },
