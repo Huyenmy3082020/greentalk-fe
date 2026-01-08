@@ -4,6 +4,7 @@ import React from "react";
 
 import type { ATabsProps } from "./a-tabs.types";
 
+import dot from "@/assets/icons/dot.svg";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { cn } from "@/lib/utils";
 
@@ -46,14 +47,11 @@ export const ATabs = React.forwardRef<HTMLDivElement, ATabsProps>(
                       "data-[state=active]:bg-transparent data-[state=active]:shadow-none data-[state=active]:border-b-primary data-[state=active]:text-primary data-[state=active]:font-bold",
                     )}
                   >
-                    <svg
+                    <img
+                      src={dot}
+                      alt="dot"
                       className="size-1.5 shrink-0 group-data-[state=inactive]/tabs-trigger:invisible"
-                      viewBox="0 0 8 8"
-                      fill="none"
-                      xmlns="http://www.w3.org/2000/svg"
-                    >
-                      <circle cx="4" cy="4" r="4" fill="currentColor" />
-                    </svg>
+                    />
                     {tab.label}
                   </TabsTrigger>
                 ),
