@@ -20,6 +20,7 @@ export type AInputProps = {
   classnames?: {
     /** Class applied to the outer wrapper element. */
     wrapper?: string;
+    label?: string;
   };
   /** Marks the field as required and shows a visual marker next to the label. */
   required?: boolean;

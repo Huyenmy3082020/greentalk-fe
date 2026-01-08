@@ -67,6 +67,7 @@ export type ASelectProps = {
   variant?: ASelectVariant;
   classNames?: {
     label?: string;
+    wrapper?: string;
   };
 } & React.RefAttributes<HTMLButtonElement>;
 

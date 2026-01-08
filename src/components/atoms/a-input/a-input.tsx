@@ -10,6 +10,7 @@ import { cn } from "@/lib/utils";
 export const inputVariants = cva(
   [
     "tracking-6",
+    "hover:border-ring",
     "file:text-foreground placeholder:text-muted-foreground",
     "selection:bg-primary selection:text-primary-foreground",
     "dark:bg-input/30 border-input",
@@ -17,9 +18,9 @@ export const inputVariants = cva(
     "py-1 shadow-xs",
     "transition-[color,box-shadow] outline-none",
     "file:inline-flex file:h-7 file:border-0 file:bg-transparent file:text-sm file:font-medium",
-    "disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50",
+    "disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:border-input",
     "md:text-sm",
-    "focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-[3px]",
+    "focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-[2px]",
     "aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40",
     "aria-invalid:border-destructive",
   ].join(" "),
@@ -52,11 +53,28 @@ export const AInput = React.forwardRef<HTMLInputElement, AInputProps>(
     const inputId = id ?? (label ? generatedId : undefined);
 
     return (
-      <div className={cn("relative w-full", classnames?.wrapper)}>
-        {label && <AFieldLabel htmlFor={id} required={required} label={label} />}
+      <div className={cn("relative w-full group", classnames?.wrapper)}>
+        {label && (
+          <AFieldLabel
+            htmlFor={id}
+            required={required}
+            label={label}
+            className={cn(
+              "transition-colors",
+              "group-focus-within:text-primary",
+              "group-has-aria-invalid:text-destructive",
+              "group-hover:text-primary",
+              "group-has-[input[aria-invalid=true]:hover]:text-destructive",
+              "in-data-[slot=card]:bg-card",
+              "group-has-disabled:text-muted-foreground group-has-disabled:cursor-not-allowed",
+              classnames?.label,
+            )}
+          />
+        )}
         <input
           ref={ref}
           id={inputId}
+          data-slot="a-input"
           className={cn(inputVariants({ variant }), className)}
           {...props}
         />

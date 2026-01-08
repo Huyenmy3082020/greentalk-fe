@@ -19,9 +19,13 @@ import { cn } from "@/lib/utils";
 
 export const selectVariants = cva(
   `
-    w-full cursor-pointer transition-all duration-300 leading-[18px] py-2.5
+    w-full cursor-pointer transition-color leading-[18px] py-2.5
     hover:border-ring
-    data-[state=open]:border-ring
+    data-[state=open]:border-ring  data-[state=open]:aria-invalid:border-destructive
+    disabled:border-input
+    [&_svg:not([class*='text-'])]:text-gray-400
+    focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-[2px]
+
   `,
   {
     variants: {
@@ -69,21 +73,41 @@ export const ASelect = React.forwardRef<HTMLButtonElement, ASelectProps>(
       variant,
       classNames,
       onChange,
+      ...props
     },
     ref,
   ) => {
     const hasItems = (options && options.length > 0) || (groups && groups.length > 0);
     return (
-      <div className="relative w-full group">
+      <div className={cn("relative w-full group", classNames?.wrapper)}>
         {label && (
           <AFieldLabel
             htmlFor={id}
             required={required}
             label={label}
             className={cn(
-              "transition-all duration-300",
-              "group-has-data-[state=open]:text-primary",
-              "group-has-[[data-slot=select-trigger]:hover]:text-primary",
+              "transition-colors",
+
+              // --- NHÓM 1: MẶC ĐỊNH & CARD ---
+              "text-foreground",
+              "[[data-slot=card]_&]:bg-card",
+
+              // --- NHÓM 2: TRẠNG THÁI BÌNH THƯỜNG (Primary) ---
+              // Chỉ hiện màu xanh nếu KHÔNG có lỗi (aria-invalid=false/undefined)
+              "group-hover:text-primary",
+              "group-focus-within:text-primary",
+              "group-has-[[data-state=open]]:text-primary",
+
+              // --- NHÓM 3: TRẠNG THÁI LỖI (Destructive) ---
+              // Đặt ở đây để ghi đè hoàn toàn nhóm 2 khi aria-invalid=true
+              "group-has-[[aria-invalid=true]]:text-destructive",
+              "group-has-[[aria-invalid=true]:hover]:text-destructive/90",
+              // Thêm dòng này để khi đang MỞ mà vẫn LỖI thì nó vẫn ĐỎ
+              "group-has-[[data-state=open][aria-invalid=true]]:text-destructive",
+
+              // --- NHÓM 4: DISABLED ---
+              "group-has-[:disabled]:text-muted-foreground",
+
               classNames?.label,
             )}
           />
@@ -94,6 +118,7 @@ export const ASelect = React.forwardRef<HTMLButtonElement, ASelectProps>(
             id={id}
             disabled={disabled}
             className={cn(selectVariants({ size, variant }), className)}
+            {...props}
           >
             <SelectValue placeholder={placeholder} />
           </SelectTrigger>
