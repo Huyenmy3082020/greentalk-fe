@@ -8,6 +8,7 @@ import { AInput } from "@/components/atoms/a-input";
 import { APageLoading } from "@/components/atoms/a-loading";
 import { ARadioGroup } from "@/components/atoms/a-radio-group";
 import { ATabs } from "@/components/atoms/a-tabs";
+import { Body2, Subtitle2 } from "@/components/atoms/a-typography";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { useChangeInformation } from "@/services/hooks/use-change-information";
 import { useGetProfile } from "@/services/hooks/use-get-profile";
@@ -72,64 +73,56 @@ export const OAccountSettingsForm = () => {
           <form onSubmit={handleSubmit} className="space-y-6">
             {/* User ID - Read Only */}
             <div className="flex items-center gap-4">
-              <label className="min-w-[140px] text-sm font-medium text-foreground">
-                {t("fields.userId")}
-              </label>
-              <div className="flex-1 max-w-[600px]">
-                <AInput
-                  value={profile.userId}
-                  disabled
-                  className="bg-muted text-muted-foreground"
-                  variant="xl"
-                />
+              <Subtitle2 className="min-w-[140px] text-foreground">{t("fields.userId")}</Subtitle2>
+              <div className="flex-1 max-w-full">
+                <div className="flex h-10 items-center">
+                  <Body2 className="text-foreground">{profile.userId}</Body2>
+                </div>
               </div>
             </div>
 
             {/* User Type - Read Only */}
             <div className="flex items-center gap-4">
-              <label className="min-w-[140px] text-sm font-medium text-foreground">
+              <Subtitle2 className="min-w-[140px] text-foreground">
                 {t("fields.userType")}
-              </label>
-              <div className="flex-1 max-w-[600px]">
-                <AInput
-                  value={profile.userTypeName}
-                  disabled
-                  className="bg-muted text-muted-foreground"
-                  variant="xl"
-                />
+              </Subtitle2>
+              <div className="flex-1 max-w-full">
+                <div className="flex h-10 items-center">
+                  <Body2 className="text-foreground">{profile.userTypeName}</Body2>
+                </div>
               </div>
             </div>
 
             {/* User Name Editable */}
             <div className="flex items-center gap-4">
-              <label className="min-w-[140px] text-sm font-medium text-foreground">
+              <Subtitle2 className="min-w-[140px] text-foreground">
                 {t("fields.userName")}
-              </label>
-              <div className="flex-1 max-w-[600px]">
+              </Subtitle2>
+              <div className="flex-1 max-w-full">
                 <AInput
                   value={formData.username}
                   onChange={(e) => setFormData({ ...formData, username: e.target.value })}
-                  variant="xl"
+                  variant="lg"
                 />
               </div>
             </div>
 
             {/* Password */}
             <div className="flex items-center gap-4">
-              <label className="min-w-[140px] text-sm font-medium text-foreground">
+              <Subtitle2 className="min-w-[140px] text-foreground">
                 {t("fields.password")}
-              </label>
-              <div className="flex flex-1 max-w-[600px] gap-3">
+              </Subtitle2>
+              <div className="flex flex-1 max-w-full gap-3">
                 <AInput
                   type="password"
                   value="••••••••••••"
-                  disabled
-                  className="flex-1 bg-muted text-muted-foreground"
-                  variant="xl"
+                  readOnly
+                  className="flex-1"
+                  variant="lg"
                 />
                 <AButton
                   type="button"
-                  className="bg-primary hover:bg-primary/90 text-primary-foreground px-8 h-11"
+                  className="bg-primary hover:bg-primary/90 text-primary-foreground px-8 h-10"
                   onClick={() => {
                     // TODO: Open password change dialog
                   }}
@@ -182,21 +175,23 @@ export const OAccountSettingsForm = () => {
   ];
 
   return (
-    <div className="bg-card rounded-lg shadow-sm p-6">
-      {/* Header with Tabs and Register Button */}
-      <div className="flex justify-between items-start gap-6 mb-6">
-        <div className="flex-1">
-          <ATabs tabs={tabs} value={activeTab} onChange={setActiveTab} className="w-full" />
-        </div>
-        <AButton
-          type="submit"
-          className="bg-primary hover:bg-primary/90 text-primary-foreground px-12 h-10 shrink-0"
-          onClick={handleSubmit}
-          loading={changeInformationMutation.isPending}
-        >
-          {t("buttons.register")}
-        </AButton>
-      </div>
+    <div className="p-6">
+      <ATabs
+        tabs={tabs}
+        value={activeTab}
+        onChange={setActiveTab}
+        className="w-full"
+        actionSlot={
+          <AButton
+            type="submit"
+            className="bg-primary hover:bg-primary/90 text-primary-foreground px-12 h-10"
+            onClick={handleSubmit}
+            loading={changeInformationMutation.isPending}
+          >
+            {t("buttons.register")}
+          </AButton>
+        }
+      />
     </div>
   );
 };
