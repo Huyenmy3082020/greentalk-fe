@@ -30,7 +30,7 @@ export const ATabs = React.forwardRef<HTMLDivElement, ATabsProps>(
         className={cn("w-[400px]", className)}
       >
         <div className={cn(actionSlot && "flex items-center justify-between gap-4")}>
-          <TabsList className={cn("h-10 bg-transparent p-0")}>
+          <TabsList className={cn("h-10 bg-transparent p-0 border-b-2")}>
             {tabs.map(
               (tab, index) =>
                 !tab.hidden && (
