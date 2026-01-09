@@ -9,9 +9,7 @@ import type { ASelectEmptyProps, ASelectMenuProps, ASelectProps } from "./a-sele
 import {
   Select,
   SelectContent,
-  SelectGroup,
   SelectItem,
-  SelectLabel,
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
@@ -55,12 +53,11 @@ export const selectVariants = cva(
  * - Shows an optional floating label and required indicator
  * - Displays a customizable empty state when no options are available
  */
-export const ASelect = React.forwardRef<HTMLButtonElement, ASelectProps>(
-  (
+export const ASelect = React.forwardRef(
+  <T,>(
     {
       id,
       options,
-      groups,
       className,
       placeholder,
       size,
@@ -74,10 +71,10 @@ export const ASelect = React.forwardRef<HTMLButtonElement, ASelectProps>(
       classNames,
       onChange,
       ...props
-    },
-    ref,
+    }: ASelectProps<T>,
+    ref: React.Ref<HTMLButtonElement>,
   ) => {
-    const hasItems = (options && options.length > 0) || (groups && groups.length > 0);
+    const hasItems = options && options.length > 0;
     return (
       <div className={cn("relative w-full group", classNames?.wrapper)}>
         {label && (
@@ -112,7 +109,17 @@ export const ASelect = React.forwardRef<HTMLButtonElement, ASelectProps>(
             )}
           />
         )}
-        <Select name={id} value={value} defaultValue={defaultValue} onValueChange={onChange}>
+        <Select
+          name={id}
+          value={value}
+          defaultValue={defaultValue}
+          onValueChange={(value) => {
+            const currentOption = options?.find((option) => option.value === value);
+            if (currentOption) {
+              onChange?.(value, currentOption);
+            }
+          }}
+        >
           <SelectTrigger
             ref={ref}
             id={id}
@@ -125,19 +132,12 @@ export const ASelect = React.forwardRef<HTMLButtonElement, ASelectProps>(
           <SelectContent>
             {!hasItems && <ASelectEmpty emptyText={emptyText} />}
             {options && <ASelectMenu options={options} />}
-            {groups &&
-              groups.map((group, index) => (
-                <SelectGroup>
-                  {group?.label && <SelectLabel>{group?.label}</SelectLabel>}
-                  <ASelectMenu key={index} options={group?.options} />
-                </SelectGroup>
-              ))}
           </SelectContent>
         </Select>
       </div>
     );
   },
-);
+) as <T>(props: ASelectProps<T> & { ref?: React.Ref<HTMLButtonElement> }) => React.ReactElement;
 
 /**
  * ASelectMenu
@@ -179,5 +179,3 @@ const ASelectEmpty = ({ emptyText }: ASelectEmptyProps) => {
     </div>
   );
 };
-
-ASelect.displayName = "ASelect";
