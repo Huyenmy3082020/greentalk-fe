@@ -108,14 +108,13 @@ export const OPointInfoTable = () => {
           setOpenFilter={setOpenFilter}
         />
       </ATableToolbar>
-      <React.Activity mode={openFilter ? "visible" : "hidden"}>
-        <OPointInfoFilter
-          filter={filterQuery as FilterPoint}
-          onFilter={handleFilter}
-          onRest={handleResetFilter}
-          isOpen={openFilter}
-        />
-      </React.Activity>
+      <OPointInfoFilter
+        filter={filterQuery as FilterPoint}
+        onFilter={handleFilter}
+        onRest={handleResetFilter}
+        open={openFilter}
+        onOpenChange={setOpenFilter}
+      />
     </ATable>
   );
 };
