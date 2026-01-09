@@ -120,3 +120,8 @@
     @apply bg-background text-foreground overscroll-none antialiased;
   }
 }
+
+input[type="password"]::-ms-reveal,
+input[type="password"]::-ms-clear {
+  display: none;
+}
