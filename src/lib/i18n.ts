@@ -13,7 +13,7 @@ i18n
     supportedLngs: ["en", "vi", "ja"],
     debug: ENV.VITE_DEV,
     fallbackLng: "ja",
-    ns: ["common", "auth", "list", "point-info"],
+    ns: ["common", "auth", "list", "point-info", "control-list"],
     defaultNS: "common",
     backend: {
       loadPath: `${import.meta.env.BASE_URL}locales/{{lng}}/{{ns}}.json`,

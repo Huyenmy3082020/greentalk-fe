@@ -1,3 +1,5 @@
+import { OListTableControlList } from "@/components/organisms/o-control-list";
+
 export default function MonitoringControlSettingsPage() {
-  return <div></div>;
+  return <OListTableControlList />;
 }

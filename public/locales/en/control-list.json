@@ -1,0 +1,11 @@
+{
+  "pointName": "Point Name",
+  "type": "Type",
+  "surveillance": "Surveillance",
+  "controlValue": "Control Value",
+  "pointType": "Point Type",
+  "filter": "Filter",
+  "reset": "Reset",
+  "pointId": "Point ID",
+  "search": "Search"
+}
