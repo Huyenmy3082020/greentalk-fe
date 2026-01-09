@@ -16,6 +16,22 @@
     "register": "登録",
     "change": "変更"
   },
+  "changePassword": {
+    "title": "パスワード変更",
+    "fields": {
+      "currentPassword": "現在パスワード",
+      "newPassword": "新しいパスワード",
+      "confirmNewPassword": "新しいパスワード(確認用)"
+    },
+    "buttons": {
+      "cancel": "中止",
+      "set": "設定"
+    },
+    "validation": {
+      "required": "必須項目です。",
+      "passwordMismatch": "パスワードが一致しません。"
+    }
+  },
   "initialScreenOptions": {
     "accountSettings": "アカウント設定",
     "trendGraph": "トレンドグラフ",

@@ -3,6 +3,8 @@
 import React from "react";
 import { useTranslation } from "react-i18next";
 
+import { OChangePasswordDialog } from "./o-change-password-dialog";
+
 import { AButton } from "@/components/atoms/a-button";
 import { AInput } from "@/components/atoms/a-input";
 import { APageLoading } from "@/components/atoms/a-loading";
@@ -16,6 +18,7 @@ import { useGetProfile } from "@/services/hooks/use-get-profile";
 export const OAccountSettingsForm = () => {
   const { t } = useTranslation("account");
   const [activeTab, setActiveTab] = React.useState("basicInfo");
+  const [isChangePasswordOpen, setIsChangePasswordOpen] = React.useState(false);
 
   const { data: profile, isLoading: isLoadingProfile } = useGetProfile();
   const changeInformationMutation = useChangeInformation();
@@ -123,9 +126,7 @@ export const OAccountSettingsForm = () => {
                 <AButton
                   type="button"
                   className="bg-primary hover:bg-primary/90 text-primary-foreground px-8 h-10"
-                  onClick={() => {
-                    // TODO: Open password change dialog
-                  }}
+                  onClick={() => setIsChangePasswordOpen(true)}
                 >
                   {t("buttons.change")}
                 </AButton>
@@ -192,6 +193,7 @@ export const OAccountSettingsForm = () => {
           </AButton>
         }
       />
+      <OChangePasswordDialog open={isChangePasswordOpen} onOpenChange={setIsChangePasswordOpen} />
     </div>
   );
 };
