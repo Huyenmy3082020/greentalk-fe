@@ -33,5 +33,12 @@
   "filterSection": {
     "apply": "検索",
     "reset": "リセット"
-  }
+  },
+  "pointStatus": "ポイント状態",
+  "deviceName": "デバイス名称",
+  "deviceMaker": "デバイスメーカー",
+  "deviceEquipment": "デバイス機器",
+  "deviceData": "デバイスデータ",
+  "displaySettings": "表示設定",
+  "backToList": "一覧へ戻る"
 }
