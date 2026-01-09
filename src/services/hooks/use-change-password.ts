@@ -2,22 +2,20 @@ import { useMutation } from "@tanstack/react-query";
 
 import { accountService } from "../api";
 
+import type { ApiResponse, ChangePasswordRequest } from "@/types";
+import type { AxiosError } from "axios";
+
 import { notification } from "@/lib/notification";
 
-interface UpdatePasswordParams {
-  password: string;
-}
-
 export const useChangePassword = () => {
-  return useMutation({
-    mutationFn: ({ password }: UpdatePasswordParams) => accountService.updatePassword(password),
-    onSuccess: () => {
-      notification.success("パスワードを変更しました"); // "Password changed successfully"
+  return useMutation<ApiResponse<null>, AxiosError<ApiResponse<null>>, ChangePasswordRequest>({
+    mutationFn: (payload: ChangePasswordRequest) => accountService.updatePassword(payload),
+    onSuccess: ({ message }) => {
+      notification.success(message);
     },
-    onError: (error: Error) => {
-      notification.error("パスワードの変更に失敗しました", {
-        description: error.message,
-      });
+    onError: (error) => {
+      const backendMessage = (error.response?.data as ApiResponse<null>)?.message || error.message;
+      notification.error(backendMessage);
     },
   });
 };

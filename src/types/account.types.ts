@@ -11,3 +11,8 @@ export type Profile = {
   menuItemName: string;
   menuList: MenuList[];
 };
+
+export interface ChangePasswordRequest {
+  currentPassword?: string;
+  newPassword?: string;
+}

@@ -1,6 +1,6 @@
-import { get, put } from "../axios";
+import { get, put, post } from "../axios";
 
-import type { ApiResponse, Profile } from "@/types";
+import type { ApiResponse, ChangePasswordRequest, Profile } from "@/types";
 
 import { API_ENDPOINTS } from "@/lib/configs";
 
@@ -16,11 +16,9 @@ export const accountService = {
   /**
    * Update password
    */
-  async updatePassword(password: string): Promise<ApiResponse<null>> {
-    const response = await put<ApiResponse<null>>(API_ENDPOINTS.ACCOUNT.UPDATE_PASSWORD, {
-      password,
-    });
-    return response.data;
+  async updatePassword(payload: ChangePasswordRequest): Promise<ApiResponse<null>> {
+    const response = await post<null>(API_ENDPOINTS.ACCOUNT.UPDATE_PASSWORD, payload);
+    return response;
   },
 
   /**

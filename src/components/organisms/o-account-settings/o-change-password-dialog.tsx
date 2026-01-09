@@ -12,6 +12,7 @@ import { MInputPassword } from "@/components/molecules/m-input-password";
 import { Dialog, DialogContent } from "@/components/ui/dialog";
 import { Field, FieldError, FieldGroup } from "@/components/ui/field";
 import { useI18nForm } from "@/hooks";
+import { encryptKey } from "@/lib/helpers/encrypt-helper";
 import { useChangePassword } from "@/services/hooks/use-change-password";
 
 interface ChangePasswordDialogProps {
@@ -54,17 +55,26 @@ export const OChangePasswordDialog = ({ open, onOpenChange }: ChangePasswordDial
     shouldFocusError: true,
   });
 
-  const onSubmit = (data: ChangePasswordFormData) => {
-    // Backend contract in this repo currently accepts only `password`
-    changePasswordMutation.mutate(
-      { password: data.newPassword },
-      {
-        onSuccess: () => {
-          form.reset();
-          onOpenChange(false);
+  const onSubmit = async (data: ChangePasswordFormData) => {
+    try {
+      const encryptedCurrentPassword = await encryptKey(data.currentPassword);
+      const encryptedNewPassword = await encryptKey(data.newPassword);
+
+      await changePasswordMutation.mutateAsync(
+        {
+          currentPassword: encryptedCurrentPassword,
+          newPassword: encryptedNewPassword,
         },
-      },
-    );
+        {
+          onSuccess: () => {
+            form.reset();
+            onOpenChange(false);
+          },
+        },
+      );
+    } catch (error) {
+      console.error("Error updating password:", error);
+    }
   };
 
   return (
