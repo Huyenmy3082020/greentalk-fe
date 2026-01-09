@@ -16,6 +16,22 @@
     "register": "Đăng Ký",
     "change": "Thay Đổi"
   },
+  "changePassword": {
+    "title": "Đổi Mật Khẩu",
+    "fields": {
+      "currentPassword": "Mật Khẩu Hiện Tại",
+      "newPassword": "Mật Khẩu Mới",
+      "confirmNewPassword": "Xác Nhận Mật Khẩu Mới"
+    },
+    "buttons": {
+      "cancel": "Hủy",
+      "set": "Thiết Lập"
+    },
+    "validation": {
+      "required": "Trường này là bắt buộc.",
+      "passwordMismatch": "Mật khẩu không khớp."
+    }
+  },
   "initialScreenOptions": {
     "accountSettings": "Cài Đặt Tài Khoản",
     "trendGraph": "Biểu Đồ Xu Hướng",

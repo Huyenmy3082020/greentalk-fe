@@ -16,6 +16,22 @@
     "register": "Register",
     "change": "Change"
   },
+  "changePassword": {
+    "title": "Change Password",
+    "fields": {
+      "currentPassword": "Current Password",
+      "newPassword": "New Password",
+      "confirmNewPassword": "Confirm New Password"
+    },
+    "buttons": {
+      "cancel": "Cancel",
+      "set": "Set"
+    },
+    "validation": {
+      "required": "This field is required.",
+      "passwordMismatch": "Passwords do not match."
+    }
+  },
   "initialScreenOptions": {
     "accountSettings": "Account Settings",
     "trendGraph": "Trend Graph",
