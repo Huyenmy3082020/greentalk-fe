@@ -13,9 +13,5 @@ export const useChangePassword = () => {
     onSuccess: ({ message }) => {
       notification.success(message);
     },
-    onError: (error) => {
-      const backendMessage = (error.response?.data as ApiResponse<null>)?.message || error.message;
-      notification.error(backendMessage);
-    },
   });
 };
