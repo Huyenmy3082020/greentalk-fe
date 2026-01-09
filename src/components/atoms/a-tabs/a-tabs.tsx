@@ -44,7 +44,7 @@ export const ATabs = React.forwardRef<HTMLDivElement, ATabsProps>(
                       "inline-flex items-center justify-center gap-2",
                       "group/tabs-trigger rounded-none border-x-0 border-b-muted min-w-[120px] transition-all duration-500",
                       "data-[state=inactive]:text-muted-foreground data-[state=inactive]:font-medium",
-                      "data-[state=active]:bg-transparent data-[state=active]:shadow-none data-[state=active]:border-b-primary data-[state=active]:text-primary data-[state=active]:font-bold",
+                      "data-[state=active]:bg-transparent data-[state=active]:shadow-none data-[state=active]:border-b-primary data-[state=active]:text-primary data-[state=active]:font-medium",
                     )}
                   >
                     <img
