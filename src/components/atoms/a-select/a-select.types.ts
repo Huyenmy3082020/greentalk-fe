@@ -4,7 +4,7 @@ import type { VariantProps } from "class-variance-authority";
 /**
  * Option item used by `ASelect`.
  */
-export type ASelectOption = {
+export type ASelectOption<TExtra = unknown> = {
   /** Unique value submitted when the option is selected. */
   value: string;
   /** Human-readable label displayed in the option list. */
@@ -15,17 +15,7 @@ export type ASelectOption = {
   disabled?: boolean;
   /** Optional leading icon rendered before label (e.g. Lucide icon) */
   icon?: React.ReactNode;
-};
-
-/**
- * Group of options displayed under an optional group label.
- */
-export type ASelectGroupOption = {
-  /** Optional label displayed above the group of options. */
-  label?: string;
-  /** Options contained within this group. */
-  options: Array<ASelectOption>;
-};
+} & TExtra;
 
 export type ASelectSize = VariantProps<typeof selectVariants>["size"];
 export type ASelectVariant = VariantProps<typeof selectVariants>["variant"];
@@ -36,15 +26,13 @@ export type ASelectVariant = VariantProps<typeof selectVariants>["variant"];
  * Supports flat and grouped options, optional label, and
  * controlled/uncontrolled value handling.
  */
-export type ASelectProps = {
+export type ASelectProps<T = unknown> = {
   /** Id used to associate the select trigger with its label. */
   id?: string;
   /** Optional floating label above the select trigger. */
   label?: string;
   /** Flat list of options to render. */
-  options?: Array<ASelectOption>;
-  /** List of grouped options to render. */
-  groups?: Array<ASelectGroupOption>;
+  options?: Array<ASelectOption<T>>;
   /** Additional class applied to the select trigger. */
   className?: string;
   /** Placeholder text shown when no value is selected. */
@@ -62,11 +50,12 @@ export type ASelectProps = {
   /** Initial value for uncontrolled mode. */
   defaultValue?: string;
   /** Called when the selected value changes. */
-  onChange?: (value: string) => void;
+  onChange?: (value: string, option?: ASelectOption<T>) => void;
   /** Visual style variant of the select. */
   variant?: ASelectVariant;
   classNames?: {
     label?: string;
+    wrapper?: string;
   };
 } & React.RefAttributes<HTMLButtonElement>;
 

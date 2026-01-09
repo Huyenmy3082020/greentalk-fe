@@ -93,9 +93,10 @@ export const AMultiSelect = React.forwardRef<HTMLButtonElement, AMultiSelectProp
             required={required}
             label={label}
             className={cn(
-              "transition-all duration-300",
+              "transition-color",
               "group-has-data-[state=open]:text-primary",
               "group-has-[[data-slot=popover-trigger]:hover]:text-primary",
+              "in-data-[slot=card]:bg-card",
               classNames?.label,
             )}
           />

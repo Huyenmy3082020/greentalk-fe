@@ -9,9 +9,7 @@ import type { ASelectEmptyProps, ASelectMenuProps, ASelectProps } from "./a-sele
 import {
   Select,
   SelectContent,
-  SelectGroup,
   SelectItem,
-  SelectLabel,
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
@@ -19,9 +17,13 @@ import { cn } from "@/lib/utils";
 
 export const selectVariants = cva(
   `
-    w-full cursor-pointer transition-all duration-300 leading-[18px] py-2.5
+    w-full cursor-pointer transition-color leading-[18px] py-2.5
     hover:border-ring
-    data-[state=open]:border-ring
+    data-[state=open]:border-ring  data-[state=open]:aria-invalid:border-destructive
+    disabled:border-input
+    [&_svg:not([class*='text-'])]:text-gray-400
+    focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-[2px]
+
   `,
   {
     variants: {
@@ -51,12 +53,11 @@ export const selectVariants = cva(
  * - Shows an optional floating label and required indicator
  * - Displays a customizable empty state when no options are available
  */
-export const ASelect = React.forwardRef<HTMLButtonElement, ASelectProps>(
-  (
+export const ASelect = React.forwardRef(
+  <T,>(
     {
       id,
       options,
-      groups,
       className,
       placeholder,
       size,
@@ -69,50 +70,74 @@ export const ASelect = React.forwardRef<HTMLButtonElement, ASelectProps>(
       variant,
       classNames,
       onChange,
-    },
-    ref,
+      ...props
+    }: ASelectProps<T>,
+    ref: React.Ref<HTMLButtonElement>,
   ) => {
-    const hasItems = (options && options.length > 0) || (groups && groups.length > 0);
+    const hasItems = options && options.length > 0;
     return (
-      <div className="relative w-full group">
+      <div className={cn("relative w-full group", classNames?.wrapper)}>
         {label && (
           <AFieldLabel
             htmlFor={id}
             required={required}
             label={label}
             className={cn(
-              "transition-all duration-300",
-              "group-has-data-[state=open]:text-primary",
-              "group-has-[[data-slot=select-trigger]:hover]:text-primary",
+              "transition-colors",
+
+              // --- NHÓM 1: MẶC ĐỊNH & CARD ---
+              "text-foreground",
+              "[[data-slot=card]_&]:bg-card",
+
+              // --- NHÓM 2: TRẠNG THÁI BÌNH THƯỜNG (Primary) ---
+              // Chỉ hiện màu xanh nếu KHÔNG có lỗi (aria-invalid=false/undefined)
+              "group-hover:text-primary",
+              "group-focus-within:text-primary",
+              "group-has-[[data-state=open]]:text-primary",
+
+              // --- NHÓM 3: TRẠNG THÁI LỖI (Destructive) ---
+              // Đặt ở đây để ghi đè hoàn toàn nhóm 2 khi aria-invalid=true
+              "group-has-[[aria-invalid=true]]:text-destructive",
+              "group-has-[[aria-invalid=true]:hover]:text-destructive/90",
+              // Thêm dòng này để khi đang MỞ mà vẫn LỖI thì nó vẫn ĐỎ
+              "group-has-[[data-state=open][aria-invalid=true]]:text-destructive",
+
+              // --- NHÓM 4: DISABLED ---
+              "group-has-[:disabled]:text-muted-foreground",
+
               classNames?.label,
             )}
           />
         )}
-        <Select name={id} value={value} defaultValue={defaultValue} onValueChange={onChange}>
+        <Select
+          name={id}
+          value={value}
+          defaultValue={defaultValue}
+          onValueChange={(value) => {
+            const currentOption = options?.find((option) => option.value === value);
+            if (currentOption) {
+              onChange?.(value, currentOption);
+            }
+          }}
+        >
           <SelectTrigger
             ref={ref}
             id={id}
             disabled={disabled}
             className={cn(selectVariants({ size, variant }), className)}
+            {...props}
           >
             <SelectValue placeholder={placeholder} />
           </SelectTrigger>
           <SelectContent>
             {!hasItems && <ASelectEmpty emptyText={emptyText} />}
             {options && <ASelectMenu options={options} />}
-            {groups &&
-              groups.map((group, index) => (
-                <SelectGroup>
-                  {group?.label && <SelectLabel>{group?.label}</SelectLabel>}
-                  <ASelectMenu key={index} options={group?.options} />
-                </SelectGroup>
-              ))}
           </SelectContent>
         </Select>
       </div>
     );
   },
-);
+) as <T>(props: ASelectProps<T> & { ref?: React.Ref<HTMLButtonElement> }) => React.ReactElement;
 
 /**
  * ASelectMenu
@@ -154,5 +179,3 @@ const ASelectEmpty = ({ emptyText }: ASelectEmptyProps) => {
     </div>
   );
 };
-
-ASelect.displayName = "ASelect";

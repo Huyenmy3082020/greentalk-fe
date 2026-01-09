@@ -1,9 +1,10 @@
 import { cva } from "class-variance-authority";
 import * as React from "react";
 
+import { Content1 } from "../a-typography";
+
 import type { ARadioGroupProps } from "./a-radio-group.types";
 
-import { FieldLabel } from "@/components/ui/field";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { cn } from "@/lib/utils";
 
@@ -54,13 +55,13 @@ export const ARadioGroup = React.forwardRef<HTMLDivElement, ARadioGroupProps>(
     return (
       <RadioGroup ref={ref} className={cn(radioGroupVariants({ variant }), className)} {...props}>
         {items?.map((item) => (
-          <div key={item.id} className="flex items-center gap-3">
+          <div key={item.id} className="flex items-center gap-2">
             <RadioGroupItem
               value={item.value}
               id={item.id}
               className={cn(radioGroupItemVariants({ size }))}
             />
-            <FieldLabel htmlFor={item.id}>{item.label}</FieldLabel>
+            <Content1>{item.label}</Content1>
           </div>
         ))}
       </RadioGroup>

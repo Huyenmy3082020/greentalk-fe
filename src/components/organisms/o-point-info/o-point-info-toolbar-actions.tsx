@@ -1,6 +1,7 @@
 import { PlusIcon, X } from "lucide-react";
 import * as React from "react";
 import { useTranslation } from "react-i18next";
+import { useNavigate } from "react-router";
 
 import { ODeletePointDialog } from "./o-delete-point-dialog";
 
@@ -9,6 +10,7 @@ import type { Table } from "@tanstack/react-table";
 
 import { AButton } from "@/components/atoms/a-button";
 import { Separator } from "@/components/ui/separator";
+import { ROUTES } from "@/lib/configs";
 import { cn } from "@/lib/utils";
 
 interface Props {
@@ -18,6 +20,7 @@ interface Props {
 }
 
 export const OPointInfoToolbarActions = ({ table, openFilter, setOpenFilter }: Props) => {
+  const navigate = useNavigate();
   const { t } = useTranslation("point-info");
   const [openDelete, setOpenDelete] = React.useState(false);
 
@@ -25,16 +28,16 @@ export const OPointInfoToolbarActions = ({ table, openFilter, setOpenFilter }: P
 
   const selectedPoint = table.getFilteredSelectedRowModel().rows.map((row) => row.original);
 
-  const onOpenDelete = () => {
-    setOpenDelete(true);
+  const handleToggleDeleteDialog = (open: boolean) => {
+    setOpenDelete(open);
   };
 
-  const onCloseDelete = () => {
-    setOpenDelete(false);
-  };
-
-  const onOpenFilter = () => {
+  const handleToggleFilter = () => {
     setOpenFilter((prev) => !prev);
+  };
+
+  const handleNavigateCreatePage = () => {
+    navigate(ROUTES.DASHBOARD.UTILITY.POINT_INFO_EDIT);
   };
 
   return (
@@ -45,7 +48,7 @@ export const OPointInfoToolbarActions = ({ table, openFilter, setOpenFilter }: P
           <AButton
             variant="outline"
             className={cn("gap-2 text-red-500 border-red-500", "hover:text-red-500")}
-            onClick={onOpenDelete}
+            onClick={() => handleToggleDeleteDialog(true)}
           >
             {t("deleteSelected", { count: selectedRows })}
             <Separator orientation="vertical" className="bg-red-500" />
@@ -59,13 +62,15 @@ export const OPointInfoToolbarActions = ({ table, openFilter, setOpenFilter }: P
           className={cn("border-gray-600", {
             "bg-primary text-white border-primary": openFilter,
           })}
-          onClick={() => onOpenFilter()}
+          onClick={handleToggleFilter}
         >
           {t("filter")}
         </AButton>
 
         {/* Add New Button */}
-        <AButton iconLeft={<PlusIcon />}>{t("newRegistration")}</AButton>
+        <AButton iconLeft={<PlusIcon />} onClick={handleNavigateCreatePage}>
+          {t("newRegistration")}
+        </AButton>
       </div>
 
       {/* Delete Confirmation Dialog */}
@@ -73,7 +78,7 @@ export const OPointInfoToolbarActions = ({ table, openFilter, setOpenFilter }: P
         open={openDelete}
         points={selectedPoint}
         onSuccess={() => table.toggleAllRowsSelected(false)}
-        onOpenChange={onCloseDelete}
+        onOpenChange={() => handleToggleDeleteDialog(false)}
       />
     </>
   );

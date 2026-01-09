@@ -1,5 +1,5 @@
 import { SquarePenIcon } from "lucide-react";
-import { generatePath, Link } from "react-router";
+import { Link } from "react-router";
 
 import type { PointInfo } from "@/types";
 import type { ColumnDef } from "@tanstack/react-table";
@@ -9,6 +9,7 @@ import { ACheckbox } from "@/components/atoms/a-checkbox";
 import { ATableColumnHeader } from "@/components/atoms/a-table";
 import { ROUTES } from "@/lib/configs";
 import { TABLE_CONFIG } from "@/lib/configs/table";
+import { serializeUrl } from "@/lib/search-params";
 
 interface Props {
   t: TFunction;
@@ -47,24 +48,24 @@ export function getOPointInfoTableColumn({ t }: Props): ColumnDef<PointInfo>[] {
       header: ({ column }) => <ATableColumnHeader column={column} label={t("pointId")} />,
       enableColumnFilter: true,
       enableHiding: false,
-      cell: ({ row }) => <div className="w-[80px]">{row.original.id}</div>,
+      cell: ({ cell }) => <div className="w-[80px]">{cell.getValue<PointInfo["id"]>()}</div>,
       maxSize: 120,
     },
     {
       id: "name",
       accessorKey: "name",
       header: ({ column }) => <ATableColumnHeader column={column} label={t("pointName")} />,
-      cell: ({ cell }) => {
+      cell: ({ cell, row }) => {
         const pointName = cell.getValue<PointInfo["name"]>();
-        const pointId = cell.getValue<PointInfo["id"]>();
+        const pointId = row.original.id;
         return (
           <div className="flex justify-between">
             <span className="truncate" title={pointName}>
               {pointName}
             </span>
             <Link
-              to={generatePath(ROUTES.DASHBOARD.UTILITY.POINT_INFO_EDIT, {
-                pointInfoId: String(pointId),
+              to={serializeUrl(ROUTES.DASHBOARD.UTILITY.POINT_INFO_EDIT, {
+                pid: String(pointId),
               })}
             >
               <SquarePenIcon className="size-5 text-primary" />
@@ -73,7 +74,7 @@ export function getOPointInfoTableColumn({ t }: Props): ColumnDef<PointInfo>[] {
         );
       },
       meta: {
-        label: t("pointName"),
+        label: "point-info:pointName",
         variant: "text",
       },
       enableColumnFilter: true,
@@ -81,34 +82,38 @@ export function getOPointInfoTableColumn({ t }: Props): ColumnDef<PointInfo>[] {
       maxSize: 350,
     },
     {
+      id: "type",
       accessorKey: "type",
       header: ({ column }) => <ATableColumnHeader column={column} label={t("type")} />,
       enableColumnFilter: true,
       enableHiding: false,
-      cell: ({ row }) => row.original.type ?? TABLE_CONFIG.cellEmpty,
+      cell: ({ cell }) => cell.getValue<PointInfo["type"]>() ?? TABLE_CONFIG.cellEmpty,
       maxSize: 160,
     },
     {
+      id: "unit",
       accessorKey: "unit",
       header: ({ column }) => <ATableColumnHeader column={column} label={t("unit")} />,
       enableColumnFilter: true,
       enableHiding: false,
-      cell: ({ row }) => row.original.unit ?? TABLE_CONFIG.cellEmpty,
+      cell: ({ cell }) => cell.getValue<PointInfo["unit"]>() ?? TABLE_CONFIG.cellEmpty,
       maxSize: 120,
     },
     {
+      id: "device",
       accessorKey: "device",
       header: ({ column }) => <ATableColumnHeader column={column} label={t("device")} />,
       enableColumnFilter: true,
       enableHiding: false,
-      cell: ({ row }) => row.original.device ?? TABLE_CONFIG.cellEmpty,
+      cell: ({ cell }) => cell.getValue<PointInfo["device"]>() ?? TABLE_CONFIG.cellEmpty,
     },
     {
+      id: "demand",
       accessorKey: "demand",
       header: ({ column }) => <ATableColumnHeader column={column} label={t("demand")} />,
       enableColumnFilter: true,
       enableHiding: false,
-      cell: ({ row }) => row.original.demand ?? TABLE_CONFIG.cellEmpty,
+      cell: ({ cell }) => cell.getValue<PointInfo["demand"]>() ?? TABLE_CONFIG.cellEmpty,
     },
     // {
     //   id: "actions",
