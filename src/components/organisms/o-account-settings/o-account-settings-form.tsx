@@ -176,24 +176,27 @@ export const OAccountSettingsForm = () => {
   ];
 
   return (
-    <div className="p-6">
-      <ATabs
-        tabs={tabs}
-        value={activeTab}
-        onChange={setActiveTab}
-        className="w-full"
-        actionSlot={
-          <AButton
-            type="submit"
-            className="bg-primary hover:bg-primary/90 text-primary-foreground px-12 h-10"
-            onClick={handleSubmit}
-            loading={changeInformationMutation.isPending}
-          >
-            {t("buttons.register")}
-          </AButton>
-        }
-      />
-      <OChangePasswordDialog open={isChangePasswordOpen} onOpenChange={setIsChangePasswordOpen} />
+    <div className="h-full min-h-screen bg-background overflow-hidden">
+      <div className="h-full p-6 flex flex-col">
+        <ATabs
+          tabs={tabs}
+          value={activeTab}
+          onChange={setActiveTab}
+          className="w-full flex-1 overflow-hidden"
+          actionSlot={
+            <AButton
+              type="submit"
+              className="bg-primary hover:bg-primary/90 text-primary-foreground px-12 h-10"
+              onClick={handleSubmit}
+              loading={changeInformationMutation.isPending}
+            >
+              {t("buttons.register")}
+            </AButton>
+          }
+        />
+
+        <OChangePasswordDialog open={isChangePasswordOpen} onOpenChange={setIsChangePasswordOpen} />
+      </div>
     </div>
   );
 };
