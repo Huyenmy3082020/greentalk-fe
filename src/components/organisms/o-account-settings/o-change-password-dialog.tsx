@@ -13,6 +13,7 @@ import { Dialog, DialogContent } from "@/components/ui/dialog";
 import { Field, FieldError, FieldGroup } from "@/components/ui/field";
 import { useI18nForm } from "@/hooks";
 import { encryptKey } from "@/lib/helpers/encrypt-helper";
+import { cn } from "@/lib/utils";
 import { useChangePassword } from "@/services/hooks/use-change-password";
 
 interface ChangePasswordDialogProps {
@@ -160,7 +161,12 @@ export const OChangePasswordDialog = ({ open, onOpenChange }: ChangePasswordDial
 
               <AButton
                 type="submit"
-                className="min-w-40 h-10 bg-gray-400 hover:bg-gray-400/90 text-white"
+                className={cn(
+                  "min-w-40 h-10 text-white transition-colors",
+                  form.formState.isValid
+                    ? "bg-primary hover:bg-primary/90"
+                    : "bg-gray-400 hover:bg-gray-400/90",
+                )}
                 loading={changePasswordMutation.isPending}
                 disabled={!form.formState.isValid || changePasswordMutation.isPending}
               >
