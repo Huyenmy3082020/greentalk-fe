@@ -34,5 +34,12 @@
     "title": "Lọc",
     "apply": "Tìm kiếm",
     "reset": "Đặt lại"
-  }
+  },
+  "pointStatus": "Trạng thái điểm",
+  "deviceName": "Tên thiết bị",
+  "deviceMaker": "Nhà sản xuất thiết bị",
+  "deviceEquipment": "Thiết bị",
+  "deviceData": "Dữ liệu thiết bị",
+  "displaySettings": "Cài đặt hiển thị",
+  "backToList": "Quay lại danh sách"
 }

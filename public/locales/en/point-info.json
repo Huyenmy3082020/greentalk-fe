@@ -33,5 +33,12 @@
   "filterSection": {
     "apply": "Search",
     "reset": "Reset"
-  }
+  },
+  "pointStatus": "Point Status",
+  "deviceName": "Device Name",
+  "deviceMaker": "Device Manufacturer",
+  "deviceEquipment": "Device Equipment",
+  "deviceData": "Device Data",
+  "displaySettings": "Display Settings",
+  "backToList": "Back to List"
 }
