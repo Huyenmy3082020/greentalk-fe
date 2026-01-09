@@ -9,9 +9,10 @@ import type { TFunction } from "i18next";
 
 import { AButton } from "@/components/atoms/a-button";
 import { ACheckbox } from "@/components/atoms/a-checkbox";
+import { AField, AFieldError } from "@/components/atoms/a-field";
 import { AInput } from "@/components/atoms/a-input";
 import { MInputPassword } from "@/components/molecules/m-input-password";
-import { Field, FieldError, FieldGroup } from "@/components/ui/field";
+import { FieldGroup } from "@/components/ui/field";
 import { useI18nForm } from "@/hooks";
 import { encryptKey } from "@/lib/helpers/encrypt-helper";
 import { useAuth } from "@/services/hooks";
@@ -72,7 +73,7 @@ export const OLoginForm = () => {
           name="id"
           control={form.control}
           render={({ field, fieldState }) => (
-            <Field data-invalid={fieldState.invalid} className="gap-1">
+            <AField data-invalid={fieldState.invalid} className="gap-1">
               <AInput
                 {...field}
                 value={field.value}
@@ -85,8 +86,8 @@ export const OLoginForm = () => {
                 label="ID"
                 placeholder="ID"
               />
-              {fieldState.invalid && <FieldError errors={[fieldState.error]} />}
-            </Field>
+              {fieldState.invalid && <AFieldError errors={[fieldState.error]} />}
+            </AField>
           )}
         />
         {/* Field Password */}
@@ -95,7 +96,7 @@ export const OLoginForm = () => {
           control={form.control}
           render={({ field, fieldState }) => {
             return (
-              <Field data-invalid={fieldState.invalid} className="gap-1">
+              <AField data-invalid={fieldState.invalid} className="gap-1">
                 <MInputPassword
                   {...field}
                   onChange={(e) => {
@@ -107,11 +108,11 @@ export const OLoginForm = () => {
                   label={t("form.password")}
                   placeholder={t("form.passwordPlaceholder")}
                 />
-                {fieldState.invalid && <FieldError errors={[fieldState.error]} />}
+                {fieldState.invalid && <AFieldError errors={[fieldState.error]} />}
                 <React.Activity mode={form?.formState?.errors?.root ? "visible" : "hidden"}>
-                  <FieldError errors={[form?.formState?.errors?.root]} />
+                  <AFieldError errors={[form?.formState?.errors?.root]} />
                 </React.Activity>
-              </Field>
+              </AField>
             );
           }}
         />
@@ -121,7 +122,7 @@ export const OLoginForm = () => {
           control={form.control}
           render={({ field }) => {
             return (
-              <Field>
+              <AField>
                 <ACheckbox
                   id="rememberMe"
                   defaultChecked={false}
@@ -129,7 +130,7 @@ export const OLoginForm = () => {
                   checked={field.value}
                   onCheckedChange={field.onChange}
                 />
-              </Field>
+              </AField>
             );
           }}
         />

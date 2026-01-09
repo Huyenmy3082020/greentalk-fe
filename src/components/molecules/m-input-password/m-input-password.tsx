@@ -3,10 +3,12 @@ import React, { useState } from "react";
 
 import type { MInputPasswordProps } from "./m-input-password.types";
 
-import { AInputGroup, AInputGroupButton } from "@/components/atoms/a-input-group";
+import { AButton } from "@/components/atoms/a-button";
+import { AInput } from "@/components/atoms/a-input";
+import { cn } from "@/lib/utils";
 
 export const MInputPassword = React.forwardRef<HTMLInputElement, MInputPasswordProps>(
-  ({ ...props }, ref) => {
+  ({ className, ...props }, ref) => {
     const [showPassword, setShowPassword] = useState<boolean>(false);
 
     const inputType: React.HTMLInputTypeAttribute = showPassword ? "text" : "password";
@@ -18,21 +20,20 @@ export const MInputPassword = React.forwardRef<HTMLInputElement, MInputPasswordP
     };
 
     return (
-      <AInputGroup
-        {...props}
-        ref={ref}
-        type={inputType}
-        endAddon={
-          <AInputGroupButton
-            type="button"
-            onClick={handleShowPassword}
-            aria-pressed={showPassword}
-            aria-label="Password"
-          >
-            <Icon strokeWidth={3} />
-          </AInputGroupButton>
-        }
-      />
+      <div className="relative">
+        <AInput ref={ref} type={inputType} className={cn("pr-9", className)} {...props} />
+        <AButton
+          variant="ghost"
+          type="button"
+          size="icon"
+          onClick={handleShowPassword}
+          aria-pressed={showPassword}
+          aria-label="Password"
+          className="size-8 absolute right-2.5 top-1/2 -translate-y-1/2 [&>svg:not([class*='size-'])]:size-5"
+        >
+          <Icon />
+        </AButton>
+      </div>
     );
   },
 );

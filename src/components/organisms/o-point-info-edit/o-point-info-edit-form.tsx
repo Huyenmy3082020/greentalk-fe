@@ -81,7 +81,7 @@ export const OPointInfoEditForm = () => {
                       value={field.value}
                       onChange={field.onChange}
                       aria-invalid={fieldState.invalid}
-                      classnames={{
+                      classNames={{
                         wrapper: "mt-2.5",
                       }}
                     />
