@@ -48,12 +48,12 @@ export const inputVariants = cva(
  * - Full-width layout and accessible label association
  */
 export const AInput = React.forwardRef<HTMLInputElement, AInputProps>(
-  ({ id, className, variant, label, classnames, required, ...props }, ref) => {
+  ({ id, className, variant, label, classNames, required, ...props }, ref) => {
     const generatedId = React.useId();
     const inputId = id ?? (label ? generatedId : undefined);
 
     return (
-      <div className={cn("relative w-full group", classnames?.wrapper)}>
+      <div className={cn("relative w-full group", classNames?.wrapper)}>
         {label && (
           <AFieldLabel
             htmlFor={id}
@@ -67,7 +67,7 @@ export const AInput = React.forwardRef<HTMLInputElement, AInputProps>(
               "group-has-[input[aria-invalid=true]:hover]:text-destructive",
               "in-data-[slot=card]:bg-card",
               "group-has-disabled:text-muted-foreground group-has-disabled:cursor-not-allowed",
-              classnames?.label,
+              classNames?.label,
             )}
           />
         )}

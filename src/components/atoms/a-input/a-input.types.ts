@@ -17,7 +17,7 @@ export type AInputProps = {
   /** Optional label rendered above the input as a floating label. */
   label?: string;
   /** Custom class names for internal layout elements. */
-  classnames?: {
+  classNames?: {
     /** Class applied to the outer wrapper element. */
     wrapper?: string;
     label?: string;
