@@ -15,6 +15,9 @@ i18n
     fallbackLng: "ja",
     ns: ["common", "auth", "list", "point-info"],
     defaultNS: "common",
+    backend: {
+      loadPath: `${import.meta.env.BASE_URL}locales/{{lng}}/{{ns}}.json`,
+    },
     detection: {
       convertDetectedLanguage: (lng) => lng.split("-")[0],
     },
