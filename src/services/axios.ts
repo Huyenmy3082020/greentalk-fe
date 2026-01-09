@@ -92,7 +92,7 @@ axiosInstance.interceptors.response.use(
     const originalRequest = error.config as CustomAxiosRequestConfig;
     const statusCode = error.response.status;
 
-    const appError = handleError(error, false);
+    const appError = handleError(error, true);
 
     if (statusCode === 401 && originalRequest && !originalRequest._retry) {
       /**
@@ -137,14 +137,6 @@ axiosInstance.interceptors.response.use(
     if (statusCode === 403) {
       const appError = handleError(error, false);
       handleAuthError(appError); // Show toast + redirect
-      return Promise.reject(error);
-    }
-
-    // ----------------------------------------
-    // Handle 5xx Server Errors
-    // ----------------------------------------
-    if (statusCode >= 500) {
-      handleError(error, true); // Show toast for server errors
       return Promise.reject(error);
     }
 
