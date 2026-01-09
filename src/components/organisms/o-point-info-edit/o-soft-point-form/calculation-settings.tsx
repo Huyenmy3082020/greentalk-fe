@@ -2,7 +2,7 @@ import { padStart } from "lodash-es";
 import { PlusCircleIcon, Trash2Icon } from "lucide-react";
 import { Controller, useFieldArray, type UseFormReturn } from "react-hook-form";
 
-import type { PointInfoEditFormData } from "../schema";
+import type { PointInfoEditFormData } from "../o-point-info-edit-schema";
 
 import { AButton } from "@/components/atoms/a-button";
 import { AField, AFieldError } from "@/components/atoms/a-field";

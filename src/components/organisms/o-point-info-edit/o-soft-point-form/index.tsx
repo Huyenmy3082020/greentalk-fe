@@ -2,7 +2,7 @@ import { Controller, type UseFormReturn } from "react-hook-form";
 
 import { CalculationSettings } from "./calculation-settings";
 
-import type { PointInfoEditFormData } from "../schema";
+import type { PointInfoEditFormData } from "../o-point-info-edit-schema";
 
 import { AField, AFieldError } from "@/components/atoms/a-field";
 import { AInput } from "@/components/atoms/a-input";
@@ -56,13 +56,13 @@ export const SoftPointForm = ({ form }: Props) => {
               )}
             />
             <Controller
-              name="unitId"
+              name="softUnit"
               control={form.control}
               render={({ field, fieldState }) => (
                 <AField data-invalid={fieldState.invalid}>
                   <ASelect
                     required
-                    id="unitId"
+                    id="softUnit"
                     label="単位"
                     value={field.value}
                     aria-invalid={fieldState.invalid}

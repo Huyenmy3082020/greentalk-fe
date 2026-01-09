@@ -119,4 +119,17 @@
   body {
     @apply bg-background text-foreground overscroll-none antialiased;
   }
+
+  /* For WebKit browsers (Chrome, Safari, Edge) */
+  input[type="number"]::-webkit-outer-spin-button,
+  input[type="number"]::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0; /* Ensures no extra margin is left behind */
+  }
+
+  /* For Firefox */
+  input[type="number"] {
+    -moz-appearance: textfield;
+    appearance: none; /* General property */
+  }
 }

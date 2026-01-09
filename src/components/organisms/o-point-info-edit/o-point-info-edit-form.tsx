@@ -1,10 +1,9 @@
 import React from "react";
 import { Controller } from "react-hook-form";
-import { useTranslation } from "react-i18next";
 
 import { DevicePointForm } from "./o-device-point-form";
+import { pointInfoEditSchema, type PointInfoEditFormData } from "./o-point-info-edit-schema";
 import { SoftPointForm } from "./o-soft-point-form";
-import { pointInfoEditSchema, type PointInfoEditFormData } from "./schema";
 
 import { AField, AFieldError } from "@/components/atoms/a-field";
 import { AInput } from "@/components/atoms/a-input";
@@ -16,20 +15,22 @@ import { FieldGroup } from "@/components/ui/field";
 import { useI18nForm } from "@/hooks";
 
 export const OPointInfoEditForm = () => {
-  const { t } = useTranslation();
-
   const form = useI18nForm<PointInfoEditFormData>({
-    schema: pointInfoEditSchema(t),
+    schema: pointInfoEditSchema(),
     defaultValues: {
-      deviceId: "2",
-      pointStatus: "0",
+      // Base
+      pointName: "",
       pointStatusType: "0",
+      pointStatus: "0",
+      //
+      deviceId: "2",
+      deviceDataId: "1",
       deviceIntegerNumber: 5,
       deviceDecimalNumber: 1,
     },
   });
 
-  console.log(form.formState.errors);
+  console.log("errors", form.formState.errors);
   const onSubmit = (data: PointInfoEditFormData) => {
     console.log("data", data);
   };
@@ -118,6 +119,10 @@ export const OPointInfoEditForm = () => {
           </FieldGroup>
         </CardContent>
       </Card>
+      {/**
+       * Render UI by pointStatusType field
+       * pointStatusType = "0" | "1"
+       * */}
       <React.Activity mode={pointStatusType === "0" ? "visible" : "hidden"}>
         <DevicePointForm form={form} />
       </React.Activity>
