@@ -67,13 +67,13 @@ export default function ListDetailPage() {
     <div className="flex w-full flex-col">
       <div className="flex w-full flex-col gap-8">
         {/* Basic Info and Chart Row */}
-        <div className="grid w-full grid-cols-1 gap-4 lg:grid-cols-[minmax(400px,444px)_1fr]">
+        <div className="grid w-full grid-cols-1 gap-4 xl:grid-cols-[minmax(400px,444px)_1fr]">
           <OListDetailBasicInfo {...mockData.basicInfo} />
           <OListDetailChart />
         </div>
 
         {/* Status, Alarm Settings and Measurement Row */}
-        <div className="grid w-full grid-cols-1 gap-4 lg:grid-cols-[minmax(400px,444px)_1fr]">
+        <div className="grid w-full grid-cols-1 gap-4 xl:grid-cols-[minmax(400px,444px)_1fr]">
           {/* Left Column: Status and Alarm Settings */}
           <div className="flex flex-col gap-6">
             <OListDetailStatus {...mockData.statusInfo} />
