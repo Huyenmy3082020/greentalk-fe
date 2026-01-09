@@ -74,7 +74,7 @@ export function getOPointInfoTableColumn({ t }: Props): ColumnDef<PointInfo>[] {
         );
       },
       meta: {
-        label: t("pointName"),
+        label: "point-info:pointName",
         variant: "text",
       },
       enableColumnFilter: true,

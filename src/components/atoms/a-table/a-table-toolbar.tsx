@@ -104,33 +104,42 @@ interface ATableToolbarFilterProps<TData> {
 
 function ATableToolbarFilter<TData>({ column }: ATableToolbarFilterProps<TData>) {
   {
+    const { t } = useTranslation();
     const columnMeta = column.columnDef.meta;
 
     const onFilterRender = React.useCallback(() => {
       if (!columnMeta?.variant) return null;
 
       switch (columnMeta.variant) {
-        case "text":
+        case "text": {
           /**
            * `column.getFilterValue()` / `setFilterValue()` read/write TanStack's columnFilters state.
            * Value is treated as string here.
+           * Use keyPrefix instead of t() in table columns
+           * @example
+           * meta: {
+           * label: "point-info:pointName",
+           * variant: "text",
+           * },
            */
+          const placeholder = columnMeta.placeholder ?? columnMeta.label;
           return (
             <MInputSearch
-              placeholder={columnMeta.placeholder ?? columnMeta.label}
+              placeholder={t(placeholder ?? "")}
               value={(column.getFilterValue() as string) ?? ""}
               onSearch={(value) => column.setFilterValue(value)}
               className="w-40 lg:w-56"
             />
           );
-
-        case "number":
+        }
+        case "number": {
+          const placeholder = columnMeta.placeholder ?? columnMeta.label;
           return (
             <div className="relative">
               <Input
                 type="number"
                 inputMode="numeric"
-                placeholder={columnMeta.placeholder ?? columnMeta.label}
+                placeholder={t(placeholder ?? "")}
                 value={(column.getFilterValue() as string) ?? ""}
                 onChange={(event) => column.setFilterValue(event.target.value)}
                 className={cn("h-8 w-[120px]", columnMeta.unit && "pr-8")}
@@ -142,16 +151,18 @@ function ATableToolbarFilter<TData>({ column }: ATableToolbarFilterProps<TData>)
               )}
             </div>
           );
-
-        case "range":
+        }
+        case "range": {
+          const title = columnMeta.placeholder ?? column.id;
           /**
            * Slider-based range filter. Expects `meta.range` or uses faceted min/max values.
            * Writes `[min,max]` into TanStack filter value.
            */
-          return <ATableSliderFilter column={column} title={columnMeta.label ?? column.id} />;
-
+          return <ATableSliderFilter column={column} title={t(title)} />;
+        }
         case "date":
-        case "dateRange":
+        case "dateRange": {
+          const title = columnMeta.placeholder ?? column.id;
           /**
            * Date picker filter:
            * - `date`: stores a single timestamp (number) as filter value
@@ -160,13 +171,15 @@ function ATableToolbarFilter<TData>({ column }: ATableToolbarFilterProps<TData>)
           return (
             <ATableDateFilter
               column={column}
-              title={columnMeta.label ?? column.id}
+              title={t(title)}
               multiple={columnMeta.variant === "dateRange"}
             />
           );
+        }
 
         case "select":
-        case "multiSelect":
+        case "multiSelect": {
+          const title = columnMeta.placeholder ?? column.id;
           /**
            * Faceted options filter:
            * - `select`: stores `[value]` array (single selection)
@@ -175,16 +188,16 @@ function ATableToolbarFilter<TData>({ column }: ATableToolbarFilterProps<TData>)
           return (
             <ATableFacetedFilter
               column={column}
-              title={columnMeta.label ?? column.id}
+              title={t(title)}
               options={columnMeta.options ?? []}
               multiple={columnMeta.variant === "multiSelect"}
             />
           );
-
+        }
         default:
           return null;
       }
-    }, [column, columnMeta]);
+    }, [t, column, columnMeta]);
 
     return onFilterRender();
   }
