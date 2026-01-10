@@ -1,7 +1,7 @@
 import React from "react";
 import { useTranslation } from "react-i18next";
 
-import type { FilterPoint } from "@/types";
+import type { FilterPointInfo } from "@/types";
 
 import { AButton } from "@/components/atoms/a-button";
 import { ACollapsible } from "@/components/atoms/a-collapsible/a-collapsible";
@@ -30,8 +30,8 @@ const GROUPS = [
 
 interface Props {
   open?: boolean;
-  filter: FilterPoint;
-  onFilter: (filter: FilterPoint) => void;
+  filter: FilterPointInfo;
+  onFilter: (filter: FilterPointInfo) => void;
   onRest: () => void;
   onOpenChange?: (open: boolean) => void;
 }
@@ -39,7 +39,7 @@ interface Props {
 export const OPointInfoFilter = ({ filter, open, onFilter, onRest, onOpenChange }: Props) => {
   const { t } = useTranslation("point-info");
 
-  const [filterPoint, setFilterPoint] = React.useState<FilterPoint>(filter);
+  const [filterPoint, setFilterPoint] = React.useState<FilterPointInfo>(filter);
 
   React.useEffect(() => {
     if (!open) return;

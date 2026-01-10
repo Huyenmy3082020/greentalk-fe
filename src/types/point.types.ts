@@ -20,17 +20,40 @@ export type OperationStatus =
   | "Do:OFF";
 
 export type Point = {
-  id?: string;
-  pointName: string; // ポイント名称
-  type: PointType; // 種類
-  operationStatus: OperationStatus; // 動作状態
-  measuredValue?: number | null; // 計測値
-  measuredValueWithUnit?: string; // 計測値／設定値 (ex: "45.0 [Hz]")
-  controlLock?: boolean | null; // 操作ロック
-  deviceRecognition?: string | null; // 機器認識
-  alarm?: string | null; // 警報
-  lastUpdatedAt: string; // 最新データ取得日時 (ISO string)
-  weighing: string; // 計量値
+  pointId: string;
+  pointName: string;
+  pointType: string; // 'unknown' hoặc giá trị khác
+  groupId: string;
+
+  // Status information
+  pointStatus: [string, string]; // [text, color]
+  pointStatusDi1: [string, string]; // [text, color]
+  pointStatusDi2: [string, string]; // [text, color]
+  pointStatusDo: [string, string]; // [text, color]
+  statusControlSettingUrl: string | null;
+
+  // Values
+  pulseValue: string;
+  pulseDeviceValue: string;
+  analogValue: string;
+  analogControlSettingUrl: string | null;
+
+  // Lock and secession
+  operationLock: [string]; // Array với phần tử đầu là giá trị hiển thị
+  pointSecession: [string]; // Array với phần tử đầu là giá trị hiển thị
+
+  // Alert
+  alert: [string, string, string]; // [text, textColor, backgroundColor]
+
+  // Timestamp
+  lastUpdate: string;
+};
+
+export type FilterPoint = {
+  groupId: Point["groupId"];
+  status: string;
+  pointType: Point["pointType"][];
+  alert: string[];
 };
 
 export type PointInfo = {
@@ -53,7 +76,7 @@ export interface PointInfoUpsertPayload {
   groupId: string;
 }
 
-export type FilterPoint = {
+export type FilterPointInfo = {
   groupId: PointInfo["groupId"];
   type: PointInfo["type"][];
   unit: PointInfo["unit"][];

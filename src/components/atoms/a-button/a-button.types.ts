@@ -22,9 +22,12 @@ export type AButtonProps = {
   iconLeft?: React.ReactNode;
   /** Icon element displayed after the button label when not loading. */
   iconRight?: React.ReactNode;
-} & ButtonHTMLAttributes<HTMLButtonElement> & {
-    /** Visual style variant of the button. */
-    variant?: AButtonVariant;
-    /** Size variant of the button. */
-    size?: AButtonSize;
-  };
+  /** Visual style variant of the button. */
+  variant?: AButtonVariant;
+  /** Size variant of the button. */
+  size?: AButtonSize;
+} & ButtonHTMLAttributes<HTMLButtonElement>;
+
+export type AButtonFilterProps = {
+  open?: boolean;
+} & AButtonProps;

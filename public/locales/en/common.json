@@ -5,7 +5,10 @@
     "confirm": "Confirm",
     "agree": "Agree",
     "delete": "Delete",
-    "search": "Search"
+    "search": "Search",
+    "filter": "Filter",
+    "reset": "Reset",
+    "apply": "Apply"
   },
   "empty": {
     "select": "No options yet."

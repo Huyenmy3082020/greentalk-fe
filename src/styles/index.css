@@ -96,6 +96,9 @@
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-ring: var(--sidebar-ring);
 
+  /* Alarm colors */
+  --color-alarm-4: var(--alarm-4);
+
   /* ============================================
      TYPOGRAPHY
      ============================================
