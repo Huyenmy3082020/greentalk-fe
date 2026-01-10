@@ -2,7 +2,7 @@ import { useTranslation } from "react-i18next";
 import { useLocation } from "react-router";
 
 import { ABreadcrumb, type ABreadcrumbItem } from "@/components/atoms/a-breadcrumb";
-import { H2 } from "@/components/atoms/a-typography";
+import { H4 } from "@/components/atoms/a-typography";
 import { getBreadcrumbs } from "@/lib/helpers";
 
 export const MPageHeader = () => {
@@ -13,9 +13,9 @@ export const MPageHeader = () => {
 
   const currentTitle = breadcrumbItems.at(-1)?.title;
   return (
-    <div>
+    <div className="space-y-2">
       <ABreadcrumb items={breadcrumbItems} />
-      <H2 className="leading-9 text-[34px] font-bold">{t(currentTitle ?? "")}</H2>
+      <H4>{t(currentTitle ?? "")}</H4>
     </div>
   );
 };
