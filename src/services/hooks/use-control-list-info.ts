@@ -1,6 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
 
-import { controlListInfoService } from "../api/control-list.service";
+import { controlListInfoService } from "../api";
 
 import type { ControlListPoint } from "@/types";
 
