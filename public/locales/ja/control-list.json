@@ -5,7 +5,8 @@
   "pointType": "ポイント種別",
   "pointId": "ポイントID",
   "type": "種類",
-  "filter": "フィルタ",
-  "reset": "初期化",
-  "search": "検索"
+  "filter": "フィルター",
+  "reset": "リセット",
+  "search": "検索",
+  "initialize": "初期化"
 }

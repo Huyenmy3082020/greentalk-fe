@@ -95,7 +95,7 @@ export const OListTableControlList = () => {
             setPointType("");
           }}
         >
-          {t("reset")}
+          {t("initialize")}
         </AButton>
       </ATableToolbar>
 

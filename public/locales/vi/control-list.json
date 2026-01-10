@@ -7,5 +7,6 @@
   "filter": "Bộ lọc",
   "reset": "Đặt lại",
   "type": "Loại",
-  "search": "Tìm kiếm"
+  "search": "Tìm kiếm",
+  "initialize": "Khởi tạo"
 }

@@ -7,5 +7,6 @@
   "filter": "Filter",
   "reset": "Reset",
   "pointId": "Point ID",
-  "search": "Search"
+  "search": "Search",
+  "initialize": "Initialize"
 }
