@@ -1,4 +1,4 @@
-import { PlusIcon, X } from "lucide-react";
+import { PlusIcon } from "lucide-react";
 import * as React from "react";
 import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router";
@@ -8,10 +8,8 @@ import { ODeletePointDialog } from "./o-delete-point-dialog";
 import type { PointInfo } from "@/types";
 import type { Table } from "@tanstack/react-table";
 
-import { AButton, AButtonFilter } from "@/components/atoms/a-button";
-import { Separator } from "@/components/ui/separator";
+import { AButton, AButtonDeleteRows, AButtonFilter } from "@/components/atoms/a-button";
 import { ROUTES } from "@/lib/configs";
-import { cn } from "@/lib/utils";
 
 interface Props {
   table: Table<PointInfo>;
@@ -45,15 +43,10 @@ export const OPointInfoToolbarActions = ({ table, openFilter, setOpenFilter }: P
       <div className="flex items-center gap-2">
         {/* Delete Button - Only show when items are selected */}
         {selectedRows > 0 && (
-          <AButton
-            variant="outline"
-            className={cn("gap-2 text-red-500 border-red-500", "hover:text-red-500")}
+          <AButtonDeleteRows
+            selectedRows={selectedRows}
             onClick={() => handleToggleDeleteDialog(true)}
-          >
-            {t("deleteSelected", { count: selectedRows })}
-            <Separator orientation="vertical" className="bg-red-500" />
-            <X className="h-4 w-4" />
-          </AButton>
+          />
         )}
 
         {/* Filter Button */}
