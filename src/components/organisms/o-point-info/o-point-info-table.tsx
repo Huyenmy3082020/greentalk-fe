@@ -14,7 +14,7 @@ import { getOPointInfoTableColumn } from "./o-point-info-columns";
 import { OPointInfoFilter } from "./o-point-info-filter";
 import { OPointInfoToolbarActions } from "./o-point-info-toolbar-actions";
 
-import type { FilterPoint, PointInfo } from "@/types";
+import type { FilterPointInfo, PointInfo } from "@/types";
 import type { ColumnDef } from "@tanstack/react-table";
 
 import { ATable, ATableToolbar, ATableSkeleton } from "@/components/atoms/a-table";
@@ -26,7 +26,7 @@ export const OPointInfoTable = () => {
   const { data: pointInfoList, isLoading } = usePointInfoQuery();
   const [searchQuery] = useQueryState("search", parseAsString.withDefault(""));
 
-  const [filterQuery, setFilterQuery] = useQueryStates<UseQueryStatesKeysMap<FilterPoint>>({
+  const [filterQuery, setFilterQuery] = useQueryStates<UseQueryStatesKeysMap<FilterPointInfo>>({
     groupId: parseAsString.withDefault(""),
     type: parseAsArrayOf(parseAsString, ";").withDefault([]),
     unit: parseAsArrayOf(parseAsString, ";").withDefault([]),
@@ -48,7 +48,7 @@ export const OPointInfoTable = () => {
       });
     }
 
-    const filter = filterQuery as FilterPoint;
+    const filter = filterQuery as FilterPointInfo;
     // Check whether the filter contains any active criteria.
     if (Boolean(filter.groupId) || filter.type.length > 0 || filter.unit.length > 0) {
       data = data.filter((point) => {
@@ -65,7 +65,7 @@ export const OPointInfoTable = () => {
    * Sync filter state to URL (nuqs) when user clicks Apply.
    * @param data - Filter values chosen in the filter UI.
    */
-  const handleFilter = (data: FilterPoint) => {
+  const handleFilter = (data: FilterPointInfo) => {
     setFilterQuery({
       groupId: data.groupId,
       type: data.type,
@@ -109,7 +109,7 @@ export const OPointInfoTable = () => {
         />
       </ATableToolbar>
       <OPointInfoFilter
-        filter={filterQuery as FilterPoint}
+        filter={filterQuery as FilterPointInfo}
         onFilter={handleFilter}
         onRest={handleResetFilter}
         open={openFilter}

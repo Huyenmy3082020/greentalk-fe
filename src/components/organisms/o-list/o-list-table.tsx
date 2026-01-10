@@ -1,10 +1,18 @@
-import { parseAsString, useQueryState } from "nuqs";
+import {
+  parseAsArrayOf,
+  parseAsString,
+  useQueryState,
+  useQueryStates,
+  type UseQueryStatesKeysMap,
+} from "nuqs";
 import React from "react";
 import { useTranslation } from "react-i18next";
 
 import { getOListTableColumn } from "./o-list-columns";
+import { OListFilter } from "./o-list-filter";
+import { OListToolbarActions } from "./o-list-toolbar-actions";
 
-import type { Point } from "@/types";
+import type { FilterPoint, Point } from "@/types";
 import type { ColumnDef } from "@tanstack/react-table";
 
 import { ATable, ATableToolbar, ATableSkeleton } from "@/components/atoms/a-table";
@@ -13,12 +21,26 @@ import { useListPoints } from "@/services/hooks";
 
 export const OListTable = () => {
   const { t } = useTranslation("list");
-  const [pointName] = useQueryState("pointName", parseAsString.withDefault(""));
 
+  // Get columns
   const columns = React.useMemo<ColumnDef<Point>[]>(() => getOListTableColumn({ t }), [t]);
 
+  // Query
   const { data, isLoading } = useListPoints();
 
+  // Search and Filter state
+  const [pointName] = useQueryState("pointName", parseAsString.withDefault(""));
+  const [filterQuery, setFilterQuery] = useQueryStates<UseQueryStatesKeysMap<FilterPoint>>({
+    groupId: parseAsString.withDefault(""),
+    status: parseAsString.withDefault(""),
+    pointType: parseAsArrayOf(parseAsString, ";").withDefault([]),
+    alert: parseAsArrayOf(parseAsString, ";").withDefault([]),
+  });
+
+  // State
+  const [openFilter, setOpenFilter] = React.useState<boolean>(false);
+
+  // Filter data with Search or Filter state
   const filteredData = React.useMemo(() => {
     return data.filter((project) => {
       const matchesTitle =
@@ -28,11 +50,33 @@ export const OListTable = () => {
     });
   }, [pointName, data]);
 
+  /**
+   * Sync filter state to URL (nuqs) when user clicks Apply.
+   * @param data - Filter values chosen in the filter UI.
+   */
+  const handleFilter = (data: FilterPoint) => {
+    setFilterQuery({
+      groupId: data.groupId,
+      status: data.status,
+      pointType: data.pointType,
+      alert: data.alert,
+    });
+  };
+
+  /**
+   * Reset filter params in URL back to defaults.
+   * @param _unused - No params.
+   */
+  const handleResetFilter = () => {
+    setFilterQuery({ groupId: "", status: "", pointType: [], alert: [] });
+  };
+
+  // Table config
   const { table } = useTable<Point>({
     data: filteredData,
     columns,
     pageCount: 1,
-    getRowId: (row, index) => row.id ?? `${row.pointName}-${index}`,
+    getRowId: (row, index) => row.pointId ?? `${row.pointName}-${index}`,
     shallow: false,
     clearOnDefault: true,
     defaultColumn: {
@@ -47,7 +91,16 @@ export const OListTable = () => {
 
   return (
     <ATable table={table} withPagination={false}>
-      <ATableToolbar table={table} />
+      <ATableToolbar table={table}>
+        <OListToolbarActions table={table} openFilter={openFilter} setOpenFilter={setOpenFilter} />
+      </ATableToolbar>
+      <OListFilter
+        filter={filterQuery as FilterPoint}
+        onFilter={handleFilter}
+        onRest={handleResetFilter}
+        open={openFilter}
+        onOpenChange={setOpenFilter}
+      />
     </ATable>
   );
 };
