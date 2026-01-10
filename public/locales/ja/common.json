@@ -5,7 +5,10 @@
     "confirm": "確認",
     "agree": "同意",
     "delete": "削除",
-    "search": "検索"
+    "search": "検索",
+    "filter": "フィルター",
+    "reset": "リセット",
+    "apply": "適用"
   },
   "empty": {
     "select": "オプションがまだありません。"

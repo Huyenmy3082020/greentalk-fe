@@ -5,7 +5,10 @@
     "confirm": "Xác nhận",
     "agree": "Đồng ý",
     "delete": "Xoá",
-    "search": "Tìm kiếm"
+    "search": "Tìm kiếm",
+    "filter": "Bộ lọc",
+    "reset": "Đặt lại",
+    "apply": "Áp dụng"
   },
   "empty": {
     "select": "Chưa có lựa chọn."
