@@ -8,7 +8,7 @@ import { ODeletePointDialog } from "./o-delete-point-dialog";
 import type { PointInfo } from "@/types";
 import type { Table } from "@tanstack/react-table";
 
-import { AButton } from "@/components/atoms/a-button";
+import { AButton, AButtonFilter } from "@/components/atoms/a-button";
 import { Separator } from "@/components/ui/separator";
 import { ROUTES } from "@/lib/configs";
 import { cn } from "@/lib/utils";
@@ -57,15 +57,7 @@ export const OPointInfoToolbarActions = ({ table, openFilter, setOpenFilter }: P
         )}
 
         {/* Filter Button */}
-        <AButton
-          variant={"outline"}
-          className={cn("border-gray-600", {
-            "bg-primary text-white border-primary": openFilter,
-          })}
-          onClick={handleToggleFilter}
-        >
-          {t("filter")}
-        </AButton>
+        <AButtonFilter open={openFilter} onClick={handleToggleFilter} />
 
         {/* Add New Button */}
         <AButton iconLeft={<PlusIcon />} onClick={handleNavigateCreatePage}>
