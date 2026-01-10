@@ -1,6 +1,6 @@
 import { get } from "../axios";
 
-import type { ControlListPoint } from "@/types/control-list.types";
+import type { ControlListPoint } from "@/types";
 
 import { API_ENDPOINTS } from "@/lib/configs";
 

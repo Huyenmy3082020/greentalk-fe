@@ -2,7 +2,7 @@ import { useQuery } from "@tanstack/react-query";
 
 import { controlListInfoService } from "../api/control-list.service";
 
-import type { ControlListPoint } from "@/types/control-list.types";
+import type { ControlListPoint } from "@/types";
 
 import { QUERY_KEYS } from "@/lib/configs";
 

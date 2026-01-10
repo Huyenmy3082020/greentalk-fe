@@ -5,7 +5,7 @@ import { useTranslation } from "react-i18next";
 import { getOListTableControlListColumn } from "./o-point-control-list-column";
 import { PointTypeMultiSelect } from "./o-point-control-list-filter";
 
-import type { ControlListPoint } from "@/types/control-list.types";
+import type { ControlListPoint } from "@/types";
 import type { ColumnDef } from "@tanstack/react-table";
 
 import { AButton } from "@/components/atoms/a-button";
