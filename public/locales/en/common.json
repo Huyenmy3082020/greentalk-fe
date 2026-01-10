@@ -8,7 +8,8 @@
     "search": "Search",
     "filter": "Filter",
     "reset": "Reset",
-    "apply": "Apply"
+    "apply": "Apply",
+    "deleteCount": "Delete ({{count}})"
   },
   "empty": {
     "select": "No options yet."

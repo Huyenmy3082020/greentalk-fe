@@ -31,3 +31,7 @@ export type AButtonProps = {
 export type AButtonFilterProps = {
   open?: boolean;
 } & AButtonProps;
+
+export type AButtonDeleteRowsProps = {
+  selectedRows?: number;
+} & AButtonProps;

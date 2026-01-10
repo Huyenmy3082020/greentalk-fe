@@ -29,7 +29,6 @@
     "confirm": "Delete",
     "cancel": "Cancel"
   },
-  "deleteSelected": "Delete ({{count}})",
   "filterSection": {
     "apply": "Search",
     "reset": "Reset"

@@ -8,7 +8,8 @@
     "search": "検索",
     "filter": "フィルター",
     "reset": "リセット",
-    "apply": "適用"
+    "apply": "適用",
+    "deleteCount": "削除({{count}})"
   },
   "empty": {
     "select": "オプションがまだありません。"

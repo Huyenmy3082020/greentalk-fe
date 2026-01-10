@@ -29,7 +29,6 @@
     "confirm": "Xóa",
     "cancel": "Hủy"
   },
-  "deleteSelected": "Xóa ({{count}})",
   "filterSection": {
     "title": "Lọc",
     "apply": "Tìm kiếm",

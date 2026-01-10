@@ -8,7 +8,8 @@
     "search": "Tìm kiếm",
     "filter": "Bộ lọc",
     "reset": "Đặt lại",
-    "apply": "Áp dụng"
+    "apply": "Áp dụng",
+    "deleteCount": "Xóa ({{count}})"
   },
   "empty": {
     "select": "Chưa có lựa chọn."
