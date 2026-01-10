@@ -24,4 +24,12 @@ export type MCardFilterProps = {
    * @param _unused - No params.
    */
   onApply?: () => void;
+
+  /**
+   * Class names for the content and footer.
+   */
+  classNames?: {
+    content?: string;
+    footer?: string;
+  };
 };

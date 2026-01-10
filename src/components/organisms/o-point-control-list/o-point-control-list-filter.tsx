@@ -1,62 +1,55 @@
 import React from "react";
 import { useTranslation } from "react-i18next";
 
-import { AButton } from "@/components/atoms/a-button";
 import { AMultiSelect } from "@/components/atoms/a-multi-select";
-
-/**
- * Option item for point type filter.
- */
-type Option = {
-  label: string;
-  value: string;
-};
-
-/**
- * Props for PointTypeMultiSelect component.
- */
+import { MCardFilter } from "@/components/molecules/m-card-filter";
 interface PointTypeFilterProps {
-  options: Option[];
+  /** filter state */
+  open: boolean;
   value: string[];
+
+  /** handlers */
+  onOpenChange: (open: boolean) => void;
   onChange: (value: string[]) => void;
   onReset: () => void;
-  onSearch: () => void;
-  placeholder?: string;
+  onApply: () => void;
+
+  /** data */
+  options: {
+    label: string;
+    value: string;
+  }[];
 }
 
-/**
- * Multi-select filter component for point type.
- */
 export const PointTypeMultiSelect: React.FC<PointTypeFilterProps> = ({
+  open,
+  onOpenChange,
   options,
   value,
   onChange,
   onReset,
-  onSearch,
+  onApply,
 }) => {
   const { t } = useTranslation("control-list");
 
   return (
-    <div className="rounded-lg bg-white p-4 space-y-3">
-      {/* Point type multi-select */}
+    <MCardFilter
+      open={open}
+      onOpenChange={onOpenChange}
+      onReset={onReset}
+      onApply={onApply}
+      classNames={{
+        content: "grid-cols-1",
+      }}
+    >
       <AMultiSelect
         id="pointType"
         label={t("pointType")}
         options={options}
         selected={value}
         onChange={onChange}
-        maxDisplayed={100}
-        className="w-full"
+        className="col-span-4 w-full"
       />
-
-      {/* Action buttons */}
-      <div className="flex justify-end gap-3">
-        <AButton variant="ghost" onClick={onReset}>
-          {t("reset")}
-        </AButton>
-
-        <AButton onClick={onSearch}>{t("search")}</AButton>
-      </div>
-    </div>
+    </MCardFilter>
   );
 };

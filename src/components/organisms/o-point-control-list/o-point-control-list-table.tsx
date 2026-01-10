@@ -8,7 +8,7 @@ import { PointTypeMultiSelect } from "./o-point-control-list-filter";
 import type { ControlListPoint } from "@/types";
 import type { ColumnDef } from "@tanstack/react-table";
 
-import { AButton } from "@/components/atoms/a-button";
+import { AButton, AButtonFilter } from "@/components/atoms/a-button";
 import { ACollapsible } from "@/components/atoms/a-collapsible/a-collapsible";
 import { ATable, ATableToolbar, ATableSkeleton } from "@/components/atoms/a-table";
 import { useTable } from "@/hooks";
@@ -80,12 +80,7 @@ export const OListTableControlList = () => {
     <ATable table={table} withPagination={false}>
       <ATableToolbar table={table} className="flex items-center gap-2">
         {/* Toggle filter panel */}
-        <AButton
-          variant={showFilter ? "default" : "outline"}
-          onClick={() => setShowFilter((prev) => !prev)}
-        >
-          {t("filter")}
-        </AButton>
+        <AButtonFilter open={showFilter} onClick={() => setShowFilter((prev) => !prev)} />
 
         {/* Reset filters */}
         <AButton
@@ -102,14 +97,17 @@ export const OListTableControlList = () => {
       {/* Filter panel (Collapsible) */}
       <ACollapsible open={showFilter} onOpenChange={setShowFilter}>
         <PointTypeMultiSelect
+          open={showFilter}
+          onOpenChange={setShowFilter}
           options={POINT_TYPE_OPTIONS}
           value={pointTypes}
           onChange={setPointTypes}
           onReset={() => {
+            setPointName("");
             setPointTypes([]);
             setPointType("");
           }}
-          onSearch={() => {
+          onApply={() => {
             setPointType(pointTypes[0] ?? "");
           }}
         />
