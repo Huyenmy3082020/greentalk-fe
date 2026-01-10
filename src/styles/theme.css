@@ -319,6 +319,12 @@
    * Focus ring color for sidebar interactive elements.
    */
   --sidebar-ring: oklch(0.708 0 0); /* Medium gray */
+
+  /**
+   * --alarm-4
+   * Color for alarm level 4.
+   */
+  --alarm-4: oklch(0.6476 0.2328 34.01);
 }
 
 /**
