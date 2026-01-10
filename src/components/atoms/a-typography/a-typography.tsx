@@ -244,9 +244,13 @@ export const Body1 = React.forwardRef<
 export const Body2 = React.forwardRef<
   HTMLParagraphElement,
   TypographyProps & React.ComponentProps<"p">
->(({ children, className }, ref) => {
+>(({ children, className, ...props }, ref) => {
   return (
-    <p ref={ref} className={cn("text-sm font-normal leading-5 tracking-[0.017857em]", className)}>
+    <p
+      ref={ref}
+      className={cn("text-sm font-normal leading-5 tracking-[0.017857em]", className)}
+      {...props}
+    >
       {children}
     </p>
   );
