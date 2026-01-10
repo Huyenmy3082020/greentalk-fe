@@ -54,7 +54,7 @@ export function getOListTableControlListColumn({
 
             {authorityFlag === "1" && (
               <Link
-                to={generatePath(ROUTES.DASHBOARD.LIST.DETAIL, {
+                to={generatePath(ROUTES.DASHBOARD.UTILITY.MONITORING_CONTROL_DETAIL, {
                   pointId,
                 })}
               >

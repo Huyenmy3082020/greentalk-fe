@@ -86,7 +86,8 @@
       "monitoringSettings": "Monitoring Settings",
       "monitoringControlSettings": "Monitoring/Control",
       "databaseConstruction": "Database Construction",
-      "cyclePatternSettings": "Cycle Pattern Settings"
+      "cyclePatternSettings": "Cycle Pattern Settings",
+      "controlListDetail": "Control List Detail"
     }
   },
   "header": {

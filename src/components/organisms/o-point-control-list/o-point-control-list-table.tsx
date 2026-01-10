@@ -2,8 +2,8 @@ import { parseAsString, useQueryState } from "nuqs";
 import React from "react";
 import { useTranslation } from "react-i18next";
 
-import { getOListTableControlListColumn } from "./o-list-control-column";
-import { PointTypeMultiSelect } from "./o-list-control-filter";
+import { getOListTableControlListColumn } from "./o-point-control-list-column";
+import { PointTypeMultiSelect } from "./o-point-control-list-filter";
 
 import type { ControlListPoint } from "@/types/control-list.types";
 import type { ColumnDef } from "@tanstack/react-table";

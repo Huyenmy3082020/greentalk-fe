@@ -86,7 +86,8 @@
       "monitoringSettings": "監視設定",
       "monitoringControlSettings": "監視制御設定",
       "databaseConstruction": "データベース構築",
-      "cyclePatternSettings": "サイクルパターン設定"
+      "cyclePatternSettings": "サイクルパターン設定",
+      "controlListDetail": "制御詳細"
     }
   },
   "header": {
