@@ -21,4 +21,9 @@ export type ACollapsibleProps = {
    * @param open - The new open state.
    */
   onOpenChange?: (open: boolean) => void;
+  /**
+   * The class name to be applied to the collapsible trigger.
+   * @default undefined
+   */
+  className?: string;
 };

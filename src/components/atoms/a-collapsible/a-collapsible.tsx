@@ -6,9 +6,9 @@ import type { ACollapsibleProps } from "./a-collapsible.types";
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
 
 export const ACollapsible = React.forwardRef<HTMLDivElement, ACollapsibleProps>(
-  ({ children, trigger, open, onOpenChange, ...props }, ref) => {
+  ({ children, trigger, open, onOpenChange, className, ...props }, ref) => {
     return (
-      <Collapsible ref={ref} open={open} onOpenChange={onOpenChange}>
+      <Collapsible ref={ref} open={open} onOpenChange={onOpenChange} className={className}>
         {trigger && <CollapsibleTrigger {...props}>{trigger}</CollapsibleTrigger>}
 
         <CollapsibleContent forceMount>
@@ -33,6 +33,7 @@ export const ACollapsible = React.forwardRef<HTMLDivElement, ACollapsibleProps>(
                     "linear-gradient(black var(--mask-stop), transparent var(--mask-stop))",
                   overflow: "hidden",
                 }}
+                className="p-1"
               >
                 {children}
               </motion.div>

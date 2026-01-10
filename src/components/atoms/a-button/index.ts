@@ -1,3 +1,10 @@
 export { AButton } from "./a-button";
 export { AButtonFilter } from "./a-button-filter";
-export type { AButtonProps, AButtonVariant, AButtonSize } from "./a-button.types";
+export { AButtonDeleteRows } from "./a-button-delete-rows";
+export type {
+  AButtonProps,
+  AButtonVariant,
+  AButtonSize,
+  AButtonDeleteRowsProps,
+  AButtonFilterProps,
+} from "./a-button.types";

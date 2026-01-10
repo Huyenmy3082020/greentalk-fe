@@ -55,7 +55,13 @@ export function ATable<TData>({
      * - table: the data grid itself
      * - pagination + selection action bar: sticky-ish bottom controls
      */
-    <div className={cn("flex w-full flex-col gap-4 overflow-auto", className)} {...props}>
+    <div
+      className={cn(
+        "flex w-full flex-col gap-4 overflow-auto has-data-[state=closed]:gap-2",
+        className,
+      )}
+      {...props}
+    >
       {children}
       <div className="overflow-hidden rounded-2xl p-4 bg-white shadow-sm [&_[data-slot=table-container]]:pb-4">
         <Table>
