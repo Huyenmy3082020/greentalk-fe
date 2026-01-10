@@ -86,7 +86,8 @@
       "monitoringSettings": "Cài đặt giám sát",
       "monitoringControlSettings": "Giám sát & điều khiển",
       "databaseConstruction": "Xây dựng cơ sở dữ liệu",
-      "cyclePatternSettings": "Cài đặt mẫu chu kỳ"
+      "cyclePatternSettings": "Cài đặt mẫu chu kỳ",
+      "controlListDetail": "Chi tiết danh sách điều khiển"
     }
   },
   "header": {

@@ -71,13 +71,16 @@ const MonitoringSettingsPage = lazy(
   () => import("@/app/dashboard/utility/monitoring-settings/page"),
 );
 const MonitoringControlSettingsPage = lazy(
-  () => import("@/app/dashboard/utility/monitoring-control-settings/page"),
+  () => import("@/app/dashboard/utility/point-control-settings/page"),
 );
 const DatabaseConstructionPage = lazy(
   () => import("@/app/dashboard/utility/database-construction/page"),
 );
 const CyclePatternSettingsPage = lazy(
   () => import("@/app/dashboard/utility/cycle-pattern-settings/page"),
+);
+const PointControlDetailPage = lazy(
+  () => import("@/app/dashboard/utility/point-control-settings/edit"),
 );
 
 export const ROUTES = {
@@ -178,6 +181,7 @@ export const ROUTES = {
       USER_SETTINGS: "/utility/userList",
       MONITORING_SETTINGS: "/utility/surveillanceInfoList",
       MONITORING_CONTROL_SETTINGS: "/utility/pointControlList",
+      MONITORING_CONTROL_DETAIL: "/utility/pointControlDetail/:pointId",
       DATABASE_CONSTRUCTION: "/utility/gtEditorFileLoader",
       CYCLE_PATTERN_SETTINGS: "/utility/cyclePatternEdit",
     },
@@ -551,6 +555,16 @@ export const dashboardRouteConfig: RouteConfig[] = [
         title: "sidebar.utility.monitoringControlSettings",
         showInSidebar: true,
         component: MonitoringControlSettingsPage,
+        children: [
+          {
+            id: 99971,
+            menuId: 999,
+            path: ROUTES.DASHBOARD.UTILITY.MONITORING_CONTROL_DETAIL,
+            title: "sidebar.utility.controlListDetail",
+            showInSidebar: false,
+            component: PointControlDetailPage,
+          },
+        ],
       },
       {
         id: 99980,

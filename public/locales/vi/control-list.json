@@ -1,0 +1,12 @@
+{
+  "pointName": "Tên điểm",
+  "surveillance": "Giám sát",
+  "controlValue": "Giá trị điều khiển",
+  "pointType": "Loại điểm",
+  "pointId": "ID điểm",
+  "filter": "Bộ lọc",
+  "reset": "Đặt lại",
+  "type": "Loại",
+  "search": "Tìm kiếm",
+  "initialize": "Khởi tạo"
+}

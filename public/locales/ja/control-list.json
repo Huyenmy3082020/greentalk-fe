@@ -1,0 +1,12 @@
+{
+  "pointName": "ポイント名称",
+  "surveillance": "稼動監視",
+  "controlValue": "稼動制御",
+  "pointType": "ポイント種別",
+  "pointId": "ポイントID",
+  "type": "種類",
+  "filter": "フィルター",
+  "reset": "リセット",
+  "search": "検索",
+  "initialize": "初期化"
+}
