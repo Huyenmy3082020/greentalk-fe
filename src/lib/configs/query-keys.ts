@@ -44,4 +44,7 @@ export const QUERY_KEYS = {
   CONTROL_LIST_INFO: {
     GET_LIST: ["control-list", "lists"] as const,
   },
+  USER: {
+    LIST: ["user", "list"] as const,
+  },
 } as const;

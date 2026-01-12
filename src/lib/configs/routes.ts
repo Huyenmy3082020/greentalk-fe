@@ -70,6 +70,8 @@ const PointGroupSettingsPage = lazy(
   () => import("@/app/dashboard/utility/point-group-settings/page"),
 );
 const UserSettingsPage = lazy(() => import("@/app/dashboard/utility/user-settings/page"));
+const UserSettingsEditPage = lazy(() => import("@/app/dashboard/utility/user-settings/edit"));
+
 const MonitoringSettingsPage = lazy(
   () => import("@/app/dashboard/utility/monitoring-settings/page"),
 );
@@ -182,6 +184,7 @@ export const ROUTES = {
       POINT_INFO_EDIT_COMPLETE: "/utility/pointInfoList/pointInfoEditComplete",
       POINT_GROUP_SETTINGS: "/utility/pointGroupList",
       USER_SETTINGS: "/utility/userList",
+      USER_EDIT: "/utility/userList/userEdit",
       MONITORING_SETTINGS: "/utility/surveillanceInfoList",
       MONITORING_CONTROL_SETTINGS: "/utility/pointControlList",
       MONITORING_CONTROL_DETAIL: "/utility/pointControlDetail/:pointId",
@@ -536,6 +539,16 @@ export const dashboardRouteConfig: RouteConfig[] = [
         title: "sidebar.utility.userSettings",
         showInSidebar: true,
         component: UserSettingsPage,
+        children: [
+          {
+            id: 99951,
+            menuId: 999,
+            path: ROUTES.DASHBOARD.UTILITY.USER_EDIT,
+            title: "sidebar.utility.userUpdate",
+            showInSidebar: true,
+            component: UserSettingsEditPage,
+          },
+        ],
       },
       {
         id: 99960,

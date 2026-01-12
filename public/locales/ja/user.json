@@ -1,0 +1,14 @@
+{
+  "userId": "ユーザーID",
+  "userName": "ユーザー名",
+  "mailAddress": "メールアドレス",
+  "alertPopup": "アラートポップアップ",
+  "initialize": "初期化",
+  "newRegistration": "新規登録",
+  "confirmDelete": {
+    "title": "タイトル",
+    "cancel": "キャンセル",
+    "confirm": "確認",
+    "message": "選択したユーザーを削除してもよろしいですか？この操作は元に戻せません。"
+  }
+}

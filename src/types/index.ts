@@ -7,3 +7,4 @@ export * from "./account.types";
 export * from "./point.types";
 export * from "./control-list.types";
 export * from "./point-info.types";
+export * from "./user.types";

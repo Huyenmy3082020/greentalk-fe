@@ -87,7 +87,8 @@
       "monitoringControlSettings": "Giám sát & điều khiển",
       "databaseConstruction": "Xây dựng cơ sở dữ liệu",
       "cyclePatternSettings": "Cài đặt mẫu chu kỳ",
-      "controlListDetail": "Chi tiết danh sách điều khiển"
+      "controlListDetail": "Chi tiết danh sách điều khiển",
+      "userUpdate": "Cập nhật người dùng"
     }
   },
   "header": {
@@ -199,5 +200,6 @@
     "other": "+{{count}} khác",
     "noResults": "Không tìm thấy kết quả.",
     "search": "Tìm kiếm..."
-  }
+  },
+  "initialize": "Khởi tạo"
 }
