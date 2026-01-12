@@ -12,7 +12,7 @@ import { AButton, AButtonFilter } from "@/components/atoms/a-button";
 import { ACollapsible } from "@/components/atoms/a-collapsible/a-collapsible";
 import { ATable, ATableToolbar, ATableSkeleton } from "@/components/atoms/a-table";
 import { useTable } from "@/hooks";
-import { useControlListInfo } from "@/services/hooks";
+import { usePointControlListInfo } from "@/services/hooks";
 
 const POINT_TYPE_OPTIONS = [
   { label: "Pi", value: "Pi" },
@@ -23,7 +23,7 @@ const POINT_TYPE_OPTIONS = [
 export const OListTableControlList = () => {
   const { t } = useTranslation("control-list");
 
-  const { data, isLoading } = useControlListInfo();
+  const { data, isLoading } = usePointControlListInfo();
 
   /**
    * Query params for filtering.
