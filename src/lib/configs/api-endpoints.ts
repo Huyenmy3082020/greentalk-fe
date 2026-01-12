@@ -26,4 +26,8 @@ export const API_ENDPOINTS = {
   CONTROL_LIST_INFO: {
     GET_LIST: "/control-list/list",
   },
+  USER: {
+    GET_LIST: "/user/list",
+    DELETE: (userId: string) => `/user/delete/${userId}`,
+  },
 } as const;

@@ -9,6 +9,7 @@ export const searchParams = {
   pid: parseAsString.withDefault(""),
   id: parseAsString.withDefault(""),
   type: parseAsString.withDefault(""),
+  uid: parseAsString.withDefault(""),
 };
 
 /**

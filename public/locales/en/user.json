@@ -1,0 +1,14 @@
+{
+  "userId": "User ID",
+  "userName": "User Name",
+  "mailAddress": "Mail Address",
+  "alertPopup": "Alert Popup",
+  "initialize": "Initialize",
+  "newRegistration": "New Registration",
+  "confirmDelete": {
+    "title": "Title",
+    "cancel": "Cancel",
+    "confirm": "Confirm",
+    "message": "Are you sure you want to delete the selected user(s)? This action cannot be undone."
+  }
+}

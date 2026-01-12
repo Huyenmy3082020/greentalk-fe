@@ -1,0 +1,14 @@
+{
+  "userId": "ID người dùng",
+  "userName": "Tên người dùng",
+  "mailAddress": "Địa chỉ email",
+  "alertPopup": "Cửa sổ thông báo",
+  "initialize": "Khởi tạo",
+  "newRegistration": "Đăng ký mới",
+  "confirmDelete": {
+    "title": "Tiêu đề",
+    "cancel": "Hủy",
+    "confirm": "Xác nhận",
+    "message": "Bạn có chắc chắn muốn xóa người dùng đã chọn không? Hành động này không thể hoàn tác."
+  }
+}

@@ -87,7 +87,8 @@
       "monitoringControlSettings": "監視制御設定",
       "databaseConstruction": "データベース構築",
       "cyclePatternSettings": "サイクルパターン設定",
-      "controlListDetail": "制御詳細"
+      "controlListDetail": "制御詳細",
+      "userUpdate": "ユーザ更新"
     }
   },
   "header": {
@@ -199,5 +200,6 @@
     "other": "+{{count}} その他",
     "noResults": "結果がありません。",
     "search": "検索..."
-  }
+  },
+  "initialize": "初期化"
 }
