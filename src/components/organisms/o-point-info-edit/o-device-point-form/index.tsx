@@ -1,5 +1,6 @@
 import React from "react";
 import { Controller, type UseFormReturn } from "react-hook-form";
+import { useTranslation } from "react-i18next";
 
 import { deviceDataList, devices } from "./data";
 
@@ -18,6 +19,7 @@ interface Props {
   form: UseFormReturn<PointInfoEditFormData>;
 }
 export const DevicePointForm = ({ form }: Props) => {
+  const { t } = useTranslation("point-info-edit");
   const deviceId = form.watch("deviceId");
   const deviceMakerName = form.watch("deviceMakerName");
   const deviceProductName = form.watch("deviceProductName");
@@ -47,7 +49,7 @@ export const DevicePointForm = ({ form }: Props) => {
                 <ASelect
                   required
                   id="deviceId"
-                  label="デバイス名称"
+                  label={t("fields.deviceName")}
                   value={field.value}
                   aria-invalid={fieldState.invalid}
                   onChange={(value: string, option?: ASelectOption<Device>) => {
@@ -64,11 +66,11 @@ export const DevicePointForm = ({ form }: Props) => {
           />
           <div className="space-y-2">
             <div className="flex gap-2">
-              <Body1 className="w-[150px]">デバイス:</Body1>
+              <Body1 className="w-[150px]">{t("fields.device")}:</Body1>
               <Body1>{deviceMakerName}</Body1>
             </div>
             <div className="flex gap-2">
-              <Body1 className="w-[150px]">デバイス機器(型番):</Body1>
+              <Body1 className="w-[150px]">{t("fields.deviceEquipment")}:</Body1>
               <Body1>{deviceProductName}</Body1>
             </div>
           </div>
@@ -82,7 +84,7 @@ export const DevicePointForm = ({ form }: Props) => {
                 <ASelect
                   required
                   id="deviceDataId"
-                  label="デバイスデータ"
+                  label={t("fields.deviceData")}
                   value={field.value}
                   aria-invalid={fieldState.invalid}
                   onChange={(value: string, option?: ASelectOption<DeviceData>) => {
@@ -102,7 +104,7 @@ export const DevicePointForm = ({ form }: Props) => {
           <div className="space-y-2">
             <div className="flex gap-2">
               <Body1 id="pointType" className="w-[120px]">
-                ポイント種別
+                {t("fields.pointTypeLabel")}
               </Body1>
               <ABadge
                 id="pointType"
@@ -113,7 +115,7 @@ export const DevicePointForm = ({ form }: Props) => {
               </ABadge>
             </div>
             <div className="flex gap-2">
-              <Body1 className="w-[120px]">単位</Body1>
+              <Body1 className="w-[120px]">{t("fields.unit")}</Body1>
               <ABadge
                 id="unitName"
                 variant="outline"
@@ -126,7 +128,7 @@ export const DevicePointForm = ({ form }: Props) => {
         </FieldGroup>
         <React.Activity mode={deviceId === "2" || deviceId === "5" ? "visible" : "hidden"}>
           <FieldGroup className="flex-row items-center">
-            <Body1>表示設定</Body1>
+            <Body1>{t("fields.displaySettings")}</Body1>
             <div className="grid grid-cols-2 gap-4 w-max">
               <Controller
                 name="deviceIntegerNumber"
@@ -137,7 +139,7 @@ export const DevicePointForm = ({ form }: Props) => {
                       required
                       type="number"
                       id="deviceIntegerNumber"
-                      label="整数"
+                      label={t("fields.integer")}
                       value={field.value}
                       onChange={field.onChange}
                       aria-invalid={fieldState.invalid}
@@ -155,7 +157,7 @@ export const DevicePointForm = ({ form }: Props) => {
                       required
                       type="number"
                       id="deviceDecimalNumber"
-                      label="小数"
+                      label={t("fields.decimal")}
                       value={field.value}
                       onChange={field.onChange}
                       aria-invalid={fieldState.invalid}

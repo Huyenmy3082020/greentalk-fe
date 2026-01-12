@@ -1,0 +1,34 @@
+{
+  "buttons": {
+    "backToList": "Back to List",
+    "register": "Register"
+  },
+  "fields": {
+    "pointType": "Point Type",
+    "devicePoint": "Device Point",
+    "softPoint": "Soft Point",
+    "pointName": "Point Name",
+    "pointStatus": "Point Status",
+    "pointStatusNormal": "Normal Status",
+    "pointStatusDetached": "Detached Status",
+    "deviceName": "Device Name",
+    "device": "Device",
+    "deviceEquipment": "Device Equipment (Model Number)",
+    "deviceData": "Device Data",
+    "pointTypeLabel": "Point Type",
+    "unit": "Unit",
+    "displaySettings": "Display Settings",
+    "integer": "Integer",
+    "decimal": "Decimal",
+    "dataType": "Data Type",
+    "calcSettings": "Calculation Settings",
+    "calcOrder": "Calculation Order",
+    "calcInterval": "Calculation Interval",
+    "pointNameCalc": "Point Name",
+    "sign": "Sign",
+    "coefficient": "Coefficient"
+  },
+  "validation": {
+    "pointNameRequired": "Point name is required."
+  }
+}

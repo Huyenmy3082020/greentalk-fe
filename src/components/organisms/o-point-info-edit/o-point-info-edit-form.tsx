@@ -1,5 +1,6 @@
 import React from "react";
 import { Controller } from "react-hook-form";
+import { useTranslation } from "react-i18next";
 
 import { DevicePointForm } from "./o-device-point-form";
 import { pointInfoEditSchema, type PointInfoEditFormData } from "./o-point-info-edit-schema";
@@ -15,8 +16,11 @@ import { FieldGroup } from "@/components/ui/field";
 import { useI18nForm } from "@/hooks";
 
 export const OPointInfoEditForm = () => {
+  const { t } = useTranslation("point-info-edit");
+  const schema = React.useMemo(() => pointInfoEditSchema(t), [t]);
+
   const form = useI18nForm<PointInfoEditFormData>({
-    schema: pointInfoEditSchema(),
+    schema,
     defaultValues: {
       // Base
       pointName: "",
@@ -50,18 +54,18 @@ export const OPointInfoEditForm = () => {
                   <ASelect
                     required
                     id="pointStatusType"
-                    label="ポイントタイプ"
+                    label={t("fields.pointType")}
                     value={field.value}
                     aria-invalid={fieldState.invalid}
                     onChange={field.onChange}
                     options={[
                       {
                         value: "0",
-                        label: "デバイスポイント",
+                        label: t("fields.devicePoint"),
                       },
                       {
                         value: "1",
-                        label: "ソフトポイント",
+                        label: t("fields.softPoint"),
                       },
                     ]}
                   />
@@ -77,7 +81,7 @@ export const OPointInfoEditForm = () => {
                     <AInput
                       required
                       id="pointName"
-                      label="ポイント名称"
+                      label={t("fields.pointName")}
                       value={field.value}
                       onChange={field.onChange}
                       aria-invalid={fieldState.invalid}
@@ -91,7 +95,7 @@ export const OPointInfoEditForm = () => {
                 control={form.control}
                 render={({ field, fieldState }) => (
                   <AField data-invalid={fieldState.invalid} className="gap-2.5">
-                    <Subtitle1>ポイント状態:</Subtitle1>
+                    <Subtitle1>{t("fields.pointStatus")}:</Subtitle1>
                     <ARadioGroup
                       className="grid-cols-2 gap-[26px] w-max!"
                       value={field.value}
@@ -100,12 +104,12 @@ export const OPointInfoEditForm = () => {
                         {
                           id: "0",
                           value: "0",
-                          label: "正常状態",
+                          label: t("fields.pointStatusNormal"),
                         },
                         {
                           id: "1",
                           value: "1",
-                          label: "離脱状態",
+                          label: t("fields.pointStatusDetached"),
                         },
                       ]}
                     />

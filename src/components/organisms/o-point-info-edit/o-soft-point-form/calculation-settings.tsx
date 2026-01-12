@@ -1,6 +1,7 @@
 import { padStart } from "lodash-es";
 import { PlusCircleIcon, Trash2Icon } from "lucide-react";
 import { Controller, useFieldArray, type UseFormReturn } from "react-hook-form";
+import { useTranslation } from "react-i18next";
 
 import type { PointInfoEditFormData } from "../o-point-info-edit-schema";
 
@@ -15,6 +16,7 @@ interface Props {
   form: UseFormReturn<PointInfoEditFormData>;
 }
 export const CalculationSettings = ({ form }: Props) => {
+  const { t } = useTranslation("point-info-edit");
   const { fields, append, remove } = useFieldArray({
     control: form.control,
     name: "calcPoints",
@@ -34,7 +36,7 @@ export const CalculationSettings = ({ form }: Props) => {
                     <ASelect
                       required
                       id={`calcPoints.${index}.pointId`}
-                      label="ポイント名称"
+                      label={t("fields.pointNameCalc")}
                       value={field.value}
                       aria-invalid={fieldState.invalid}
                       onChange={field.onChange}
@@ -51,7 +53,7 @@ export const CalculationSettings = ({ form }: Props) => {
                     <ASelect
                       required
                       id={`calcPoints.${index}.sign`}
-                      label="符号"
+                      label={t("fields.sign")}
                       value={field.value}
                       aria-invalid={fieldState.invalid}
                       onChange={field.onChange}
@@ -78,7 +80,7 @@ export const CalculationSettings = ({ form }: Props) => {
                       type="number"
                       required
                       id={`calcPoints.${index}.coefficient`}
-                      label="係数"
+                      label={t("fields.coefficient")}
                       value={field.value}
                       onChange={field.onChange}
                       aria-invalid={fieldState.invalid}
