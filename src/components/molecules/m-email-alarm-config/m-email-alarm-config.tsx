@@ -65,7 +65,6 @@ export const MEmailAlarmConfig = ({ title, config, onChange, number }: MEmailAla
         label={t("alarmSettings.emailSection.emailLabel")}
         variant="xl"
         className="bg-background-secondary"
-        classnames={{ label: "bg-background-secondary" }}
       />
 
       {/* Time + Day row */}
