@@ -29,7 +29,7 @@ export const MInputPassword = React.forwardRef<HTMLInputElement, MInputPasswordP
           onClick={handleShowPassword}
           aria-pressed={showPassword}
           aria-label="Password"
-          className="size-8 absolute right-2.5 top-1/2 -translate-y-1/2 [&>svg:not([class*='size-'])]:size-5"
+          className="size-8 absolute right-2.5 top-1/2 translate-y-[calc(-50%+5px)] [&>svg:not([class*='size-'])]:size-5"
         >
           <Icon />
         </AButton>
