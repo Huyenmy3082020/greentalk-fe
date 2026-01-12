@@ -1,4 +1,5 @@
 import { Controller, type UseFormReturn } from "react-hook-form";
+import { useTranslation } from "react-i18next";
 
 import { CalculationSettings } from "./calculation-settings";
 
@@ -15,6 +16,7 @@ interface Props {
   form: UseFormReturn<PointInfoEditFormData>;
 }
 export const SoftPointForm = ({ form }: Props) => {
+  const { t } = useTranslation("point-info-edit");
   return (
     <Card className="py-4">
       <CardContent className="px-4 space-y-6">
@@ -29,7 +31,7 @@ export const SoftPointForm = ({ form }: Props) => {
                   <ASelect
                     required
                     id="dataTypeNumber"
-                    label="データタイプ"
+                    label={t("fields.dataType")}
                     value={field.value}
                     aria-invalid={fieldState.invalid}
                     onChange={field.onChange}
@@ -46,7 +48,7 @@ export const SoftPointForm = ({ form }: Props) => {
                   <ASelect
                     required
                     id="pointType"
-                    label="ポイント種別"
+                    label={t("fields.pointTypeLabel")}
                     value={field.value}
                     aria-invalid={fieldState.invalid}
                     onChange={field.onChange}
@@ -63,7 +65,7 @@ export const SoftPointForm = ({ form }: Props) => {
                   <ASelect
                     required
                     id="softUnit"
-                    label="単位"
+                    label={t("fields.unit")}
                     value={field.value}
                     aria-invalid={fieldState.invalid}
                     onChange={field.onChange}
@@ -76,7 +78,7 @@ export const SoftPointForm = ({ form }: Props) => {
         </FieldGroup>
         {/* Section 2 */}
         <FieldGroup className="flex-row items-center">
-          <Body1>表示設定</Body1>
+          <Body1>{t("fields.displaySettings")}</Body1>
           <div className="grid grid-cols-2 gap-4 w-max">
             <Controller
               name="deviceIntegerNumber"
@@ -86,7 +88,7 @@ export const SoftPointForm = ({ form }: Props) => {
                   <AInput
                     required
                     id="deviceIntegerNumber"
-                    label="整数"
+                    label={t("fields.integer")}
                     value={field.value}
                     onChange={field.onChange}
                     aria-invalid={fieldState.invalid}
@@ -103,7 +105,7 @@ export const SoftPointForm = ({ form }: Props) => {
                   <AInput
                     required
                     id="deviceDecimalNumber"
-                    label="小数"
+                    label={t("fields.decimal")}
                     value={field.value}
                     onChange={field.onChange}
                     aria-invalid={fieldState.invalid}
@@ -125,7 +127,7 @@ export const SoftPointForm = ({ form }: Props) => {
                   <ASelect
                     required
                     id="functionType"
-                    label="計算設定"
+                    label={t("fields.calcSettings")}
                     value={field.value}
                     aria-invalid={fieldState.invalid}
                     onChange={field.onChange}
@@ -151,7 +153,7 @@ export const SoftPointForm = ({ form }: Props) => {
                   <AInput
                     required
                     id="calcOrder"
-                    label="計算順序"
+                    label={t("fields.calcOrder")}
                     value={field.value}
                     onChange={field.onChange}
                     aria-invalid={fieldState.invalid}
@@ -168,7 +170,7 @@ export const SoftPointForm = ({ form }: Props) => {
                   <ASelect
                     required
                     id="calcInterval"
-                    label="計算間隔"
+                    label={t("fields.calcInterval")}
                     value={field.value}
                     aria-invalid={fieldState.invalid}
                     onChange={field.onChange}

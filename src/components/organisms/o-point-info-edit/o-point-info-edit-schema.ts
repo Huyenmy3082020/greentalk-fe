@@ -1,9 +1,13 @@
 import { z } from "zod";
 
-const BasePointFields = {
-  pointName: z.string().min(1, { error: "ポイント名称は必須です。" }),
+import type { TFunction } from "i18next";
+
+const BasePointFields = (t: TFunction) => ({
+  pointName: z
+    .string()
+    .min(1, { error: t("validation.pointNameRequired", { ns: "point-info-edit" }) }),
   pointStatus: z.enum(["0", "1"]),
-};
+});
 
 const BaseDeviceFields = {
   deviceMakerName: z.string(),
@@ -19,44 +23,49 @@ const DeviceWithUnitFields = {
   deviceDecimalNumber: z.coerce.number(),
 };
 
-const Device2Schema = z.object({
-  pointStatusType: z.literal("0"),
-  deviceId: z.literal("2"),
-  ...BasePointFields,
-  ...DeviceWithUnitFields,
-});
+const Device2Schema = (t: TFunction) =>
+  z.object({
+    pointStatusType: z.literal("0"),
+    deviceId: z.literal("2"),
+    ...BasePointFields(t),
+    ...DeviceWithUnitFields,
+  });
 
-const Device3Schema = z.object({
-  pointStatusType: z.literal("0"),
-  deviceId: z.literal("3"),
-  ...BasePointFields,
-  ...BaseDeviceFields,
-});
+const Device3Schema = (t: TFunction) =>
+  z.object({
+    pointStatusType: z.literal("0"),
+    deviceId: z.literal("3"),
+    ...BasePointFields(t),
+    ...BaseDeviceFields,
+  });
 
-const Device4Schema = z.object({
-  pointStatusType: z.literal("0"),
-  deviceId: z.literal("4"),
-  ...BasePointFields,
-  ...BaseDeviceFields,
-});
+const Device4Schema = (t: TFunction) =>
+  z.object({
+    pointStatusType: z.literal("0"),
+    deviceId: z.literal("4"),
+    ...BasePointFields(t),
+    ...BaseDeviceFields,
+  });
 
-const Device5Schema = z.object({
-  pointStatusType: z.literal("0"),
-  deviceId: z.literal("5"),
-  ...BasePointFields,
-  ...DeviceWithUnitFields,
-});
+const Device5Schema = (t: TFunction) =>
+  z.object({
+    pointStatusType: z.literal("0"),
+    deviceId: z.literal("5"),
+    ...BasePointFields(t),
+    ...DeviceWithUnitFields,
+  });
 
-export const PointStatusType0Schema = z.discriminatedUnion("deviceId", [
-  Device2Schema,
-  Device3Schema,
-  Device4Schema,
-  Device5Schema,
-]);
+export const PointStatusType0Schema = (t: TFunction) =>
+  z.discriminatedUnion("deviceId", [
+    Device2Schema(t),
+    Device3Schema(t),
+    Device4Schema(t),
+    Device5Schema(t),
+  ]);
 
-const PointStatusType1BaseFields = {
+const PointStatusType1BaseFields = (t: TFunction) => ({
   pointStatusType: z.literal("1"),
-  ...BasePointFields,
+  ...BasePointFields(t),
 
   dataTypeNumber: z.string(),
   pointTypeSel: z.string(),
@@ -66,15 +75,16 @@ const PointStatusType1BaseFields = {
   functionType: z.string(),
   calcOrder: z.number().int(),
   calcInterval: z.string(),
-};
-
-const DataTypeFixedSchema = z.object({
-  ...PointStatusType1BaseFields,
-  dataTypeNumber: z.union([z.literal("10000"), z.literal("10010")]),
-
-  calcPoint0: z.string(),
-  calcPoint1: z.string(),
 });
+
+const DataTypeFixedSchema = (t: TFunction) =>
+  z.object({
+    ...PointStatusType1BaseFields(t),
+    dataTypeNumber: z.union([z.literal("10000"), z.literal("10010")]),
+
+    calcPoint0: z.string(),
+    calcPoint1: z.string(),
+  });
 
 const CalcItemSchema = z.object({
   pointId: z.string(),
@@ -82,21 +92,20 @@ const CalcItemSchema = z.object({
   coefficient: z.coerce.number(),
 });
 
-const DataTypeDynamicSchema = z.object({
-  ...PointStatusType1BaseFields,
-  dataTypeNumber: z
-    .string()
-    .refine((v) => v !== "10000" && v !== "10010", { message: "Unsupported dataTypeNumber" }),
+const DataTypeDynamicSchema = (t: TFunction) =>
+  z.object({
+    ...PointStatusType1BaseFields(t),
+    dataTypeNumber: z
+      .string()
+      .refine((v) => v !== "10000" && v !== "10010", { message: "Unsupported dataTypeNumber" }),
 
-  calcPoints: z.array(CalcItemSchema).min(1),
-});
+    calcPoints: z.array(CalcItemSchema).min(1),
+  });
 
-export const PointStatusType1Schema = z.discriminatedUnion("dataTypeNumber", [
-  DataTypeFixedSchema,
-  DataTypeDynamicSchema,
-]);
+export const PointStatusType1Schema = (t: TFunction) =>
+  z.discriminatedUnion("dataTypeNumber", [DataTypeFixedSchema(t), DataTypeDynamicSchema(t)]);
 
-export const pointInfoEditSchema = () =>
-  z.discriminatedUnion("pointStatusType", [PointStatusType0Schema, PointStatusType1Schema]);
+export const pointInfoEditSchema = (t: TFunction) =>
+  z.discriminatedUnion("pointStatusType", [PointStatusType0Schema(t), PointStatusType1Schema(t)]);
 
 export type PointInfoEditFormData = z.infer<ReturnType<typeof pointInfoEditSchema>>;

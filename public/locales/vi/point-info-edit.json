@@ -1,0 +1,34 @@
+{
+  "buttons": {
+    "backToList": "Quay lại danh sách",
+    "register": "Đăng ký"
+  },
+  "fields": {
+    "pointType": "Loại điểm",
+    "devicePoint": "Điểm thiết bị",
+    "softPoint": "Điểm phần mềm",
+    "pointName": "Tên điểm",
+    "pointStatus": "Trạng thái điểm",
+    "pointStatusNormal": "Trạng thái bình thường",
+    "pointStatusDetached": "Trạng thái tách rời",
+    "deviceName": "Tên thiết bị",
+    "device": "Thiết bị",
+    "deviceEquipment": "Thiết bị (Số model)",
+    "deviceData": "Dữ liệu thiết bị",
+    "pointTypeLabel": "Loại điểm",
+    "unit": "Đơn vị",
+    "displaySettings": "Cài đặt hiển thị",
+    "integer": "Số nguyên",
+    "decimal": "Số thập phân",
+    "dataType": "Loại dữ liệu",
+    "calcSettings": "Cài đặt tính toán",
+    "calcOrder": "Thứ tự tính toán",
+    "calcInterval": "Khoảng thời gian tính toán",
+    "pointNameCalc": "Tên điểm",
+    "sign": "Dấu",
+    "coefficient": "Hệ số"
+  },
+  "validation": {
+    "pointNameRequired": "Tên điểm là bắt buộc."
+  }
+}
