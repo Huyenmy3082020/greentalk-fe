@@ -19,7 +19,7 @@ import { useAuthStore } from "@/stores";
  * - Logs out and redirects to login if path is not allowed
  */
 export async function protectedRouteLoader({ request }: { request: Request }) {
-  const { isAuthenticated, clearAuthStorage, setRoutes, setUser } = useAuthStore.getState();
+  const { user, isAuthenticated, clearAuthStorage, setRoutes, setUser } = useAuthStore.getState();
   const url = new URL(request.url);
   const currentPath = url.pathname;
 
@@ -38,9 +38,10 @@ export async function protectedRouteLoader({ request }: { request: Request }) {
     });
 
     setUser({
+      ...user,
       userId: profile.userId,
       username: profile.userId,
-    });
+    } as Profile);
     // 3. Update routes in store
     setRoutes(profile.menuList);
 

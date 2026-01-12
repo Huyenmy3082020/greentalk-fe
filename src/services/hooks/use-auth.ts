@@ -1,7 +1,7 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useNavigate } from "react-router";
 
-import type { LoginRequest, User } from "@/types";
+import type { LoginRequest, Profile } from "@/types";
 
 import { QUERY_KEYS } from "@/lib/configs/query-keys";
 import { DEFAULT_ROUTE, ROUTES } from "@/lib/configs/routes";
@@ -26,14 +26,15 @@ export const useAuth = () => {
       notification.success(message);
 
       const { rememberMe } = variables;
-      const user: User = {
+      const currentUser = {
+        ...user,
         userId: data.userId,
         username: data.username,
-      };
+      } as Profile;
       const route = getRouteById(data.menuItemId);
       const path = route?.path ?? DEFAULT_ROUTE;
 
-      login({ user, path, rememberMe });
+      login({ user: currentUser, path, rememberMe });
       setRoutes(data.menuList);
       // Invalidate menu cache to ensure fresh data on next fetch
       queryClient.invalidateQueries({ queryKey: QUERY_KEYS.AUTH.MENU });

@@ -1,3 +1,4 @@
+import type { Profile } from "./account.types";
 import type { MenuList } from "./common.types";
 
 export interface LoginRequest {
@@ -19,13 +20,8 @@ export interface RefreshTokenResponse {
   accessToken: string;
 }
 
-export interface User {
-  userId: string;
-  username: string;
-}
-
 export interface AuthState {
-  user: User | null;
+  user: Profile | null;
   isAuthenticated?: boolean;
   path: string;
   rememberMe: boolean;
@@ -33,7 +29,7 @@ export interface AuthState {
 }
 
 export interface AuthActions {
-  setUser: (user: User | null) => void;
+  setUser: (user: Profile | null) => void;
   login: (payload: AuthState) => void;
   logout: () => void;
   setRoutes: (menu: MenuList[]) => void;
