@@ -6,3 +6,4 @@ export * from "./metadata.types";
 export * from "./account.types";
 export * from "./point.types";
 export * from "./control-list.types";
+export * from "./point-info.types";
