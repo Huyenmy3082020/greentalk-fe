@@ -3,7 +3,7 @@ import { useTranslation } from "react-i18next";
 import LoginBackground from "@/assets/images/login-bg.jpg";
 import { ALogo } from "@/components/atoms/a-logo/a-logo";
 import { ALogoCompany } from "@/components/atoms/a-logo/a-logo-company";
-import { Text } from "@/components/atoms/a-typography";
+import { Content1 } from "@/components/atoms/a-typography";
 import { MSelectLanguage } from "@/components/molecules/m-select-language";
 import { OLoginForm } from "@/components/organisms/o-login/o-login-form";
 
@@ -35,11 +35,13 @@ export default function LoginPage() {
         <div className="absolute top-5 right-5">
           <MSelectLanguage />
         </div>
-        <div className="w-full space-y-6 mt-auto max-w-(--login-form-max-width)">
+        <div className="w-full mt-auto max-w-(--login-form-max-width)">
           {/* Logo */}
           <ALogo />
           {/* Subtitle */}
-          <Text className="text-sm md:text-base">{t("title")}</Text>
+          <Content1 className="text-sm md:text-base mb-4 mt-[22px] text-slate-400">
+            {t("title")}
+          </Content1>
           {/* Login Form */}
           <OLoginForm />
           {/* SEIKO Logo */}

@@ -66,8 +66,8 @@ export const OLoginForm = () => {
     form.clearErrors("root"); // Delete error api when user input
   };
   return (
-    <form onSubmit={form.handleSubmit(onSubmit)} className="gap-0 space-y-6">
-      <FieldGroup>
+    <form onSubmit={form.handleSubmit(onSubmit)} className="gap-0 space-y-8">
+      <FieldGroup className="gap-6">
         {/* Field ID */}
         <Controller
           name="id"

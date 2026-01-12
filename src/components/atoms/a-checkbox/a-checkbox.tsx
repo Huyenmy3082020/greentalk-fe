@@ -1,6 +1,6 @@
 import React from "react";
 
-import { Text } from "../a-typography";
+import { Caption } from "../a-typography";
 
 import type { ACheckboxProps } from "./a-checkbox.types";
 
@@ -9,7 +9,7 @@ import { FieldLabel } from "@/components/ui/field";
 import { cn } from "@/lib/utils";
 
 export const ACheckbox = React.forwardRef<HTMLButtonElement, ACheckboxProps>(
-  ({ id, label, description, className, ...props }, ref) => {
+  ({ id, label, description, className, classNames, ...props }, ref) => {
     return (
       <div className="flex items-start gap-2">
         <Checkbox
@@ -19,8 +19,17 @@ export const ACheckbox = React.forwardRef<HTMLButtonElement, ACheckboxProps>(
           {...props}
         />
         <div className="grid gap-2">
-          {label && <FieldLabel htmlFor={id}>{label}</FieldLabel>}
-          {description && <Text className="text-muted-foreground text-sm">{description}</Text>}
+          {label && (
+            <FieldLabel
+              htmlFor={id}
+              className={cn("text-base font-normal leading-5 tracking-tight", classNames?.label)}
+            >
+              {label}
+            </FieldLabel>
+          )}
+          {description && (
+            <Caption className="text-muted-foreground text-sm">{description}</Caption>
+          )}
         </div>
       </div>
     );
