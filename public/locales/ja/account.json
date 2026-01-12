@@ -32,6 +32,28 @@
       "passwordMismatch": "パスワードが一致しません。"
     }
   },
+  "alarmSettings": {
+    "popupToggle": "警報ポップアップ通知",
+    "emailSection": {
+      "title1": "メールアドレス1",
+      "title2": "メールアドレス2",
+      "title3": "メールアドレス3",
+      "emailLabel": "メールアドレス",
+      "emailPlaceholder": "example@email.com",
+      "startTime": "開始時間",
+      "endTime": "終了時間",
+      "days": "曜日"
+    }
+  },
+  "days": {
+    "sunday": "日",
+    "monday": "月",
+    "tuesday": "火",
+    "wednesday": "水",
+    "thursday": "木",
+    "friday": "金",
+    "saturday": "土"
+  },
   "initialScreenOptions": {
     "accountSettings": "アカウント設定",
     "trendGraph": "トレンドグラフ",

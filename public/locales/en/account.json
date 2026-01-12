@@ -32,6 +32,28 @@
       "passwordMismatch": "Passwords do not match."
     }
   },
+  "alarmSettings": {
+    "popupToggle": "Alarm Popup Notification",
+    "emailSection": {
+      "title1": "Email Address 1",
+      "title2": "Email Address 2",
+      "title3": "Email Address 3",
+      "emailLabel": "Email Address",
+      "emailPlaceholder": "example@email.com",
+      "startTime": "Start Time",
+      "endTime": "End Time",
+      "days": "Days of Week"
+    }
+  },
+  "days": {
+    "sunday": "Sun",
+    "monday": "Mon",
+    "tuesday": "Tue",
+    "wednesday": "Wed",
+    "thursday": "Thu",
+    "friday": "Fri",
+    "saturday": "Sat"
+  },
   "initialScreenOptions": {
     "accountSettings": "Account Settings",
     "trendGraph": "Trend Graph",
