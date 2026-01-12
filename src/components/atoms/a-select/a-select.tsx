@@ -76,7 +76,7 @@ export const ASelect = React.forwardRef(
   ) => {
     const hasItems = options && options.length > 0;
     return (
-      <div className={cn("relative w-full group", classNames?.wrapper)}>
+      <div className={cn("relative w-full group mt-2.5", classNames?.wrapper)}>
         {label && (
           <AFieldLabel
             htmlFor={id}

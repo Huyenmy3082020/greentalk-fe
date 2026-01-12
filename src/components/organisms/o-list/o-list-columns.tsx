@@ -5,11 +5,12 @@ import type { Point } from "@/types";
 import type { ColumnDef } from "@tanstack/react-table";
 import type { TFunction } from "i18next";
 
-import { AButton } from "@/components/atoms/a-button";
+import { APopupWindow } from "@/components/atoms/a-popup";
 import { ATableColumnHeader } from "@/components/atoms/a-table";
 import { Body2 } from "@/components/atoms/a-typography";
 import { ROUTES } from "@/lib/configs";
 import { TABLE_CONFIG } from "@/lib/configs/table";
+import { serializeUrl } from "@/lib/search-params";
 import { cn } from "@/lib/utils";
 
 interface GetOListTableColumnProps {
@@ -85,6 +86,8 @@ export function getOListTableColumn({ t }: GetOListTableColumnProps): ColumnDef<
         const pointStatusDi2 = row.original.pointStatusDi2;
         const pointStatusDo = row.original.pointStatusDo;
         const statusControlSettingUrl = row.original.statusControlSettingUrl;
+        const id = row.original.pointId;
+        const type = row.original.pointType;
 
         // Build status display
         const statusDisplay: React.ReactNode[] = [];
@@ -137,9 +140,16 @@ export function getOListTableColumn({ t }: GetOListTableColumnProps): ColumnDef<
             <Body2>{statusDisplay}</Body2>
             {/* Nếu có URL thì wrap bằng link/button để popup  */}
             {statusControlSettingUrl && (
-              <AButton variant="ghost" className="hover:bg-transparent">
+              <APopupWindow
+                variant="ghost"
+                className="hover:bg-transparent"
+                url={serializeUrl(ROUTES.DASHBOARD.CONTROL.SETTINGS_POPUP, {
+                  id,
+                  type,
+                })}
+              >
                 <SquarePenIcon className="size-5 text-primary" />
-              </AButton>
+              </APopupWindow>
             )}
           </div>
         );
@@ -206,6 +216,8 @@ export function getOListTableColumn({ t }: GetOListTableColumnProps): ColumnDef<
       cell: ({ row }) => {
         const analogValue = row.original.analogValue;
         const analogControlSettingUrl = row.original.analogControlSettingUrl;
+        const id = row.original.pointId;
+        const type = row.original.pointType;
 
         if (!analogValue) return TABLE_CONFIG.cellEmpty;
         return (
@@ -213,9 +225,16 @@ export function getOListTableColumn({ t }: GetOListTableColumnProps): ColumnDef<
             <Body2>{analogValue}</Body2>
             {/* Nếu có URL thì wrap bằng link/button để popup */}
             {analogControlSettingUrl && (
-              <AButton variant="ghost" className="hover:bg-transparent">
+              <APopupWindow
+                variant="ghost"
+                className="hover:bg-transparent"
+                url={serializeUrl(ROUTES.DASHBOARD.CONTROL.SETTINGS_POPUP, {
+                  id,
+                  type,
+                })}
+              >
                 <SquarePenIcon className="size-5 text-primary" />
-              </AButton>
+              </APopupWindow>
             )}
           </div>
         );

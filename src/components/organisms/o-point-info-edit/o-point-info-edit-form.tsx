@@ -40,8 +40,8 @@ export const OPointInfoEditForm = () => {
   return (
     <form id="point-info-edit-form" onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
       <Card className="py-4 ">
-        <CardContent className="px-4 space-y-4">
-          <FieldGroup>
+        <CardContent className="px-4">
+          <FieldGroup className="gap-4">
             <Controller
               name="pointStatusType"
               control={form.control}
@@ -81,9 +81,6 @@ export const OPointInfoEditForm = () => {
                       value={field.value}
                       onChange={field.onChange}
                       aria-invalid={fieldState.invalid}
-                      classNames={{
-                        wrapper: "mt-2.5",
-                      }}
                     />
                     {fieldState.error && <AFieldError>{fieldState.error.message}</AFieldError>}
                   </AField>

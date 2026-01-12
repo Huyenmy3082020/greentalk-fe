@@ -1,0 +1,24 @@
+{
+  "title": "Individual Control Settings",
+  "sections": {
+    "controlPointInfo": {
+      "title": "Control Point Information",
+      "pointId": "Point ID",
+      "pointName": "Point Name"
+    },
+    "settingInfo": {
+      "title": "Setting Information",
+      "currentValue": "Current Setting Value",
+      "afterControl": "Setting Value after Control"
+    },
+    "controlInfo": {
+      "title": "Control Information",
+      "controlResult": "Control Result",
+      "remarks": "Remarks"
+    }
+  },
+  "buttons": {
+    "close": "Close",
+    "executeControl": "Execute Control"
+  }
+}
