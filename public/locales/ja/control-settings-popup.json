@@ -1,0 +1,24 @@
+{
+  "title": "個別制御設定",
+  "sections": {
+    "controlPointInfo": {
+      "title": "制御ポイント情報",
+      "pointId": "ポイントID",
+      "pointName": "ポイント名称"
+    },
+    "settingInfo": {
+      "title": "設定情報",
+      "currentValue": "現在の設定値",
+      "afterControl": "制御後の設定値"
+    },
+    "controlInfo": {
+      "title": "制御情報",
+      "controlResult": "制御結果",
+      "remarks": "備考"
+    }
+  },
+  "buttons": {
+    "close": "閉じる",
+    "executeControl": "制御実行"
+  }
+}

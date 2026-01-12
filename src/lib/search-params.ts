@@ -7,6 +7,8 @@ import { createSerializer, parseAsString } from "nuqs";
 export const searchParams = {
   /** The unique identifier for a point (Point ID) */
   pid: parseAsString.withDefault(""),
+  id: parseAsString.withDefault(""),
+  type: parseAsString.withDefault(""),
 };
 
 /**

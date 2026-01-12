@@ -36,7 +36,9 @@ import {
 // Placeholder component for routes without implementation
 const PlaceholderPage = lazy(() => Promise.resolve({ default: () => null }));
 
-// Lazy load pages
+/**
+ * Lazy load pages
+ */
 const LoginPage = lazy(() => import("@/app/auth/login/page"));
 const SimpleGraphPage = lazy(() => import("@/app/dashboard/simple-graph/simple-demand/page"));
 const DemandGraph30Page = lazy(() => import("@/app/dashboard/demand-graph/30-minutes/page"));
@@ -55,6 +57,7 @@ const ReportsDemandDataPage = lazy(() => import("@/app/dashboard/reports/demand-
 const GraphicViewPage = lazy(() => import("@/app/dashboard/graphic/view/page"));
 const GraphicListPage = lazy(() => import("@/app/dashboard/graphic/list/page"));
 const ControlSettingsPage = lazy(() => import("@/app/dashboard/control/settings/page"));
+const ControlSettingsPopupPage = lazy(() => import("@/app/dashboard/control/settings/popup"));
 const PcsStatusPage = lazy(() => import("@/app/dashboard/solar-view-r/pcs-status/page"));
 const AccountSettingsPage = lazy(() => import("@/app/dashboard/account/settings/page"));
 const DeviceSettingsPage = lazy(() => import("@/app/dashboard/utility/device-settings/page"));
@@ -188,8 +191,10 @@ export const ROUTES = {
   },
 } as const;
 
-// Sidebar route configuration
-// The Id field is synchronized with the Database. Please do not make arbitrary changes
+/**
+ * Sidebar route configuration
+ * The Id field is synchronized with the Database. Please do not make arbitrary changes
+ */
 export const dashboardRouteConfig: RouteConfig[] = [
   {
     id: 10,
@@ -435,14 +440,6 @@ export const dashboardRouteConfig: RouteConfig[] = [
         showInSidebar: true,
         component: ControlSettingsPage,
       },
-      {
-        id: 10020,
-        menuId: 100,
-        path: ROUTES.DASHBOARD.CONTROL.SETTINGS_POPUP,
-        title: "sidebar.control.settingsPopup",
-        showInSidebar: false,
-        component: PlaceholderPage,
-      },
     ],
   },
 
@@ -586,7 +583,9 @@ export const dashboardRouteConfig: RouteConfig[] = [
   },
 ];
 
-// Auth routes configuration
+/**
+ * Auth routes configuration
+ */
 export const authRouteConfig: RouteConfig[] = [
   {
     id: -1,
@@ -601,9 +600,33 @@ export const authRouteConfig: RouteConfig[] = [
   },
 ];
 
-// Default route
+/**
+ * Popup routes configuration
+ * The Id field is synchronized with the Database. Please do not make arbitrary changes
+ */
+export const popupRouteConfig: RouteConfig[] = [
+  {
+    id: 10020,
+    menuId: 100,
+    path: ROUTES.DASHBOARD.CONTROL.SETTINGS_POPUP,
+    title: "sidebar.control.settingsPopup",
+    showInSidebar: false,
+    component: ControlSettingsPopupPage,
+  },
+];
+
+/**
+ * Default route
+ * The route to redirect to when the user is not logged in
+ */
 export const DEFAULT_ROUTE = ROUTES.DASHBOARD.ACCOUNT.SETTINGS;
 
-// Auto-generated routes
+/**
+ * Auto-generated routes
+ * - Dashboard routes
+ * - Auth routes
+ * - Popup routes
+ */
 export const dashboardRoutes: RouteObject[] = generateRoutes(dashboardRouteConfig);
 export const authRoutes: RouteObject[] = generateRoutes(authRouteConfig);
+export const popupRoutes: RouteObject[] = generateRoutes(popupRouteConfig);

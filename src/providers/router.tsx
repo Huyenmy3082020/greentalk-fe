@@ -4,7 +4,7 @@ import ErrorBoundary from "@/app/error-boundary";
 import NotFound from "@/app/not-found";
 import { DashboardLayout, RootLayout } from "@/layouts";
 import { ROUTES } from "@/lib/configs";
-import { dashboardRoutes, authRoutes, DEFAULT_ROUTE } from "@/lib/configs/routes";
+import { dashboardRoutes, authRoutes, DEFAULT_ROUTE, popupRoutes } from "@/lib/configs/routes";
 import { protectedRouteLoader, authRouteLoader } from "@/lib/helpers/routes-loaders";
 
 const router = createBrowserRouter([
@@ -23,6 +23,13 @@ const router = createBrowserRouter([
             loader: () => redirect(DEFAULT_ROUTE),
           },
           ...dashboardRoutes.map((route) => ({
+            ...route,
+          })),
+        ],
+      },
+      {
+        children: [
+          ...popupRoutes.map((route) => ({
             ...route,
           })),
         ],
