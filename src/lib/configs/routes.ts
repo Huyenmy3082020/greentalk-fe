@@ -186,8 +186,8 @@ export const ROUTES = {
       USER_SETTINGS: "/utility/userList",
       USER_EDIT: "/utility/userList/userEdit",
       MONITORING_SETTINGS: "/utility/surveillanceInfoList",
-      MONITORING_CONTROL_SETTINGS: "/utility/pointControlList",
-      MONITORING_CONTROL_DETAIL: "/utility/pointControlDetail/:pointId",
+      POINT_CONTROL_LIST: "/utility/pointControlList",
+      POINT_CONTROL_DETAIL: "/utility/pointControlList/pointControlDetail",
       DATABASE_CONSTRUCTION: "/utility/gtEditorFileLoader",
       CYCLE_PATTERN_SETTINGS: "/utility/cyclePatternEdit",
     },
@@ -561,7 +561,7 @@ export const dashboardRouteConfig: RouteConfig[] = [
       {
         id: 99970,
         menuId: 999,
-        path: ROUTES.DASHBOARD.UTILITY.MONITORING_CONTROL_SETTINGS,
+        path: ROUTES.DASHBOARD.UTILITY.POINT_CONTROL_LIST,
         title: "sidebar.utility.monitoringControlSettings",
         showInSidebar: true,
         component: MonitoringControlSettingsPage,
@@ -569,7 +569,7 @@ export const dashboardRouteConfig: RouteConfig[] = [
           {
             id: 99971,
             menuId: 999,
-            path: ROUTES.DASHBOARD.UTILITY.MONITORING_CONTROL_DETAIL,
+            path: ROUTES.DASHBOARD.UTILITY.POINT_CONTROL_DETAIL,
             title: "sidebar.utility.controlListDetail",
             showInSidebar: false,
             component: PointControlDetailPage,

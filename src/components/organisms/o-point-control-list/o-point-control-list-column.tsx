@@ -1,13 +1,14 @@
 import { SquarePenIcon } from "lucide-react";
-import { generatePath, Link } from "react-router";
+import { Link } from "react-router";
 
-import type { ControlListPoint } from "@/types/control-list.types";
+import type { ControlListPoint } from "@/types/point-control.types";
 import type { ColumnDef } from "@tanstack/react-table";
 import type { TFunction } from "i18next";
 
 import { ATableColumnHeader } from "@/components/atoms/a-table";
 import { ROUTES } from "@/lib/configs";
 import { TABLE_CONFIG } from "@/lib/configs/table";
+import { serializeUrl } from "@/lib/search-params";
 
 interface GetOListTableColumnProps {
   t: TFunction;
@@ -54,8 +55,8 @@ export function getOListTableControlListColumn({
 
             {authorityFlag === "1" && (
               <Link
-                to={generatePath(ROUTES.DASHBOARD.UTILITY.MONITORING_CONTROL_DETAIL, {
-                  pointId,
+                to={serializeUrl(ROUTES.DASHBOARD.UTILITY.POINT_CONTROL_DETAIL, {
+                  pid: pointId,
                 })}
               >
                 <SquarePenIcon className="size-5 text-primary" />

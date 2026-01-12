@@ -41,8 +41,8 @@ export const QUERY_KEYS = {
   POINT_INFO: {
     GET_LIST: ["point-info", "lists"] as const,
   },
-  CONTROL_LIST_INFO: {
-    GET_LIST: ["control-list", "lists"] as const,
+  POINT_CONTROL: {
+    GET_LIST: ["point-control", "lists"] as const,
   },
   USER: {
     LIST: ["user", "list"] as const,
