@@ -85,7 +85,7 @@ export default function ControlSettingsPopupPage() {
                 <Subtitle1>{t("sections.controlInfo.remarks")}</Subtitle1>
               </CardHeader>
               <CardContent className="grid grid-cols-2 px-4 py-3 bg-slate-50 rounded-b-[4px]">
-                <div></div>
+                <div />
               </CardContent>
               {/* Empty area for control results table */}
             </Card>

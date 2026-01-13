@@ -64,7 +64,7 @@ export const ASwitch = React.forwardRef<HTMLButtonElement, ASwitchProps>(
         data-slot="switch"
         className={cn(switchVariants({ variant, size }), className)}
         {...props}
-      ></Switch>
+      />
     );
   },
 );

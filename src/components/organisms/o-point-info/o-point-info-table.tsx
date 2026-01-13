@@ -43,8 +43,7 @@ export const OPointInfoTable = () => {
     // Apply search filter
     if (searchQuery) {
       data = data.filter((point) => {
-        const matchesName = point.name.toLowerCase().includes(searchQuery.toLowerCase());
-        return matchesName;
+        return point.name.toLowerCase().includes(searchQuery.toLowerCase());
       });
     }
 

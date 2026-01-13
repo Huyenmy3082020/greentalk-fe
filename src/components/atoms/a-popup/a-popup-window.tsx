@@ -14,7 +14,7 @@ const buildWindowFeatures = (
   const { width, height, left, top, menubar, toolbar, location, status, resizable, scrollbars } =
     options;
 
-  const features = [
+  return [
     `width=${width}`,
     `height=${height}`,
     `left=${left}`,
@@ -26,8 +26,6 @@ const buildWindowFeatures = (
     `resizable=${resizable ? "yes" : "no"}`,
     `scrollbars=${scrollbars ? "yes" : "no"}`,
   ].join(",");
-
-  return features;
 };
 
 export const APopupWindow = React.forwardRef<HTMLButtonElement, APopupWindowProps>(

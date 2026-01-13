@@ -17,8 +17,7 @@ export const accountService = {
    * Update password
    */
   async updatePassword(payload: ChangePasswordRequest): Promise<ApiResponse<null>> {
-    const response = await post<null>(API_ENDPOINTS.ACCOUNT.UPDATE_PASSWORD, payload);
-    return response;
+    return post<null>(API_ENDPOINTS.ACCOUNT.UPDATE_PASSWORD, payload);
   },
 
   /**

@@ -1,8 +1,8 @@
 import axios, {
-  AxiosError,
   type AxiosRequestConfig,
   type AxiosRequestHeaders,
   type InternalAxiosRequestConfig,
+  type AxiosError,
 } from "axios";
 
 import { authService } from "./api";

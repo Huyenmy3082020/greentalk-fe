@@ -1,3 +1,3 @@
 export default function PointGroupSettingsPage() {
-  return <div></div>;
+  return <div />;
 }
