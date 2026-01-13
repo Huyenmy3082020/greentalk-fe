@@ -11,11 +11,11 @@ import { ROUTES } from "@/lib/configs";
 import { TABLE_CONFIG } from "@/lib/configs/table";
 import { serializeUrl } from "@/lib/search-params";
 
-interface GetUserTableColumnProps {
+interface GetOUserListColumnProps {
   t: TFunction;
 }
 
-export function getUserTableColumns({ t }: GetUserTableColumnProps): ColumnDef<User>[] {
+export function getOUserListColumns({ t }: GetOUserListColumnProps): ColumnDef<User>[] {
   return [
     {
       id: "select",
