@@ -47,4 +47,7 @@ export const QUERY_KEYS = {
   USER: {
     LIST: ["user", "list"] as const,
   },
+  CYCLE_PATTERN: {
+    GET_LIST: ["cycle-pattern", "lists"] as const,
+  },
 } as const;

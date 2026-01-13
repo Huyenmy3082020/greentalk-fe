@@ -88,7 +88,9 @@
       "databaseConstruction": "Xây dựng cơ sở dữ liệu",
       "cyclePatternSettings": "Cài đặt mẫu chu kỳ",
       "controlListDetail": "Chi tiết danh sách điều khiển",
-      "userUpdate": "Cập nhật người dùng"
+      "userUpdate": "Cập nhật người dùng",
+      "cyclePatternList": "Danh sách mẫu chu kỳ",
+      "cyclePatternEdit": "Chỉnh sửa mẫu chu kỳ"
     }
   },
   "header": {

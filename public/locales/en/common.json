@@ -88,7 +88,9 @@
       "databaseConstruction": "Database Construction",
       "cyclePatternSettings": "Cycle Pattern Settings",
       "controlListDetail": "Control List Detail",
-      "userUpdate": "User Update"
+      "userUpdate": "User Update",
+      "cyclePatternList": "Cycle Pattern List",
+      "cyclePatternEdit": "Cycle Pattern Edit"
     }
   },
   "header": {
