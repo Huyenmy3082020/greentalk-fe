@@ -21,7 +21,7 @@ interface MeasurementInfoProps {
   measuredOrSetValue?: string;
 }
 
-export const OListDetailMeasurement = ({
+export const OPointDetailMeasurement = ({
   operationStatus,
   measurementValue,
   measuredOrSetValue,

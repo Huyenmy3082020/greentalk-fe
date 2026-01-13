@@ -49,7 +49,7 @@ const ManagementRealTimePage = lazy(
 );
 const ManagementHistoryPage = lazy(() => import("@/app/dashboard/management-graph/history/page"));
 const PointListPage = lazy(() => import("@/app/dashboard/list/point-list/page"));
-const PointListDetailPage = lazy(() => import("@/app/dashboard/list/point-list/detail"));
+const PointDetailPage = lazy(() => import("@/app/dashboard/list/point-list/detail"));
 const AlarmHistoryPage = lazy(() => import("@/app/dashboard/alarm/history/page"));
 const ReportsDailyPage = lazy(() => import("@/app/dashboard/reports/daily-monthly-yearly/page"));
 const ReportsRawDataPage = lazy(() => import("@/app/dashboard/reports/demand-data/page"));
@@ -127,7 +127,7 @@ export const ROUTES = {
     LIST: {
       ROOT: "/list",
       POINT_LIST: "/list/pointList",
-      POINT_LIST_DETAIL: "/list/pointList/pointDetail/:pointId",
+      POINT_DETAIL: "/list/pointList/pointDetail/:pointId",
     },
 
     // Alarm
@@ -309,10 +309,10 @@ export const dashboardRouteConfig: RouteConfig[] = [
           {
             id: 5011,
             menuId: 50,
-            path: ROUTES.DASHBOARD.LIST.POINT_LIST_DETAIL,
+            path: ROUTES.DASHBOARD.LIST.POINT_DETAIL,
             title: "sidebar.list.detail",
             showInSidebar: false,
-            component: PointListDetailPage,
+            component: PointDetailPage,
           },
         ],
       },

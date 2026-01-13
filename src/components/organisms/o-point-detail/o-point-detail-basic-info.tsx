@@ -12,7 +12,7 @@ interface BasicInfoProps {
   group?: string;
 }
 
-export const OListDetailBasicInfo = ({
+export const OPointDetailBasicInfo = ({
   id,
   name,
   device,
