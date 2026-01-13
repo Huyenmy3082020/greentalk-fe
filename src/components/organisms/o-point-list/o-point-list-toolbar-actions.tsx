@@ -10,7 +10,7 @@ interface Props {
   openFilter: boolean;
   setOpenFilter: React.Dispatch<React.SetStateAction<boolean>>;
 }
-export const OListToolbarActions = ({ openFilter, setOpenFilter }: Props) => {
+export const OPointListToolbarActions = ({ openFilter, setOpenFilter }: Props) => {
   const handleToggleFilter = () => {
     setOpenFilter((prev) => !prev);
   };

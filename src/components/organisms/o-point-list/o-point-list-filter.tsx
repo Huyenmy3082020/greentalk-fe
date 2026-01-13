@@ -30,14 +30,20 @@ const STATUS = [
   { value: "off", label: "OFF" },
 ];
 
-interface OListFilterProps {
+interface OPointListFilterProps {
   open?: boolean;
   filter: FilterPoint;
   onFilter: (filter: FilterPoint) => void;
   onRest: () => void;
   onOpenChange?: (open: boolean) => void;
 }
-export const OListFilter = ({ open, filter, onRest, onFilter, onOpenChange }: OListFilterProps) => {
+export const OPointListFilter = ({
+  open,
+  filter,
+  onRest,
+  onFilter,
+  onOpenChange,
+}: OPointListFilterProps) => {
   const { t } = useTranslation("list");
 
   const [filterPoint, setFilterPoint] = React.useState<FilterPoint>(filter);

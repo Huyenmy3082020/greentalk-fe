@@ -13,7 +13,7 @@ import {
 } from "@/components/organisms/o-list-detail";
 import { ROUTES } from "@/lib/configs";
 
-export default function ListDetailPage() {
+export default function PointListDetailPage() {
   const { t } = useTranslation("list");
 
   // Mock data - replace with actual data from API
@@ -90,7 +90,7 @@ export default function ListDetailPage() {
             variant="outline"
             className="ml-auto h-10 w-fit min-w-[154px] border-gray-600 bg-slate-50 px-[52px] py-2.5 text-sm font-medium leading-5 tracking-[1.25px] text-gray-600 hover:bg-slate-100"
           >
-            <Link to={ROUTES.DASHBOARD.LIST.VIEW}>{t("detail.backToList")}</Link>
+            <Link to={ROUTES.DASHBOARD.LIST.POINT_LIST}>{t("detail.backToList")}</Link>
           </AButton>
         </div>
       </div>
