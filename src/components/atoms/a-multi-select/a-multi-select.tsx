@@ -153,7 +153,7 @@ export const AMultiSelect = React.forwardRef<HTMLButtonElement, AMultiSelectProp
           </PopoverTrigger>
           <PopoverContent
             className={cn(
-              "bg-popover rounded-[4px] p-4 w-[var(--radix-popover-trigger-width)]",
+              "bg-popover rounded-[4px] p-0 w-[var(--radix-popover-trigger-width)]",
               "shadow-[0_4px_8px_rgba(0,0,0,0.08)]",
             )}
             align="start"

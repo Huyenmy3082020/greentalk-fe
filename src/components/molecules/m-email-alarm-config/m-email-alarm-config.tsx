@@ -18,20 +18,6 @@ interface MEmailAlarmConfigProps {
   number: number;
 }
 
-// Generate time options from 00:00 to 23:45 in 15-minute intervals
-const generateTimeOptions = () => {
-  const options: { value: string; label: string }[] = [];
-  for (let hour = 0; hour < 24; hour++) {
-    for (let minute = 0; minute < 60; minute += 15) {
-      const timeStr = `${hour.toString().padStart(2, "0")}:${minute.toString().padStart(2, "0")}`;
-      options.push({ value: timeStr, label: timeStr });
-    }
-  }
-  return options;
-};
-
-const TIME_OPTIONS = generateTimeOptions();
-
 export const MEmailAlarmConfig = ({ title, config, onChange, number }: MEmailAlarmConfigProps) => {
   const { t } = useTranslation("account");
   console.log(number);
@@ -66,8 +52,8 @@ export const MEmailAlarmConfig = ({ title, config, onChange, number }: MEmailAla
         onChange={(e) => onChange({ ...config, email: e.target.value })}
         placeholder={t("alarmSettings.emailSection.emailPlaceholder")}
         label={t("alarmSettings.emailSection.emailLabel")}
-        variant="xl"
-        className="bg-background-secondary"
+        variant="lg"
+        classNames={{ wrapper: "p-2" }}
       />
 
       {/* Time + Day row */}
@@ -77,7 +63,8 @@ export const MEmailAlarmConfig = ({ title, config, onChange, number }: MEmailAla
             label={t("alarmSettings.emailSection.startTime")}
             value={config.startTime}
             onChange={(value) => onChange({ ...config, startTime: value })}
-            options={TIME_OPTIONS}
+            stepMinute={60}
+            // options={TIME_OPTIONS}
             size="xl"
             className="w-[134px] bg-background-secondary"
             classNames={{ label: "bg-background-secondary" }}
@@ -89,7 +76,8 @@ export const MEmailAlarmConfig = ({ title, config, onChange, number }: MEmailAla
             label={t("alarmSettings.emailSection.endTime")}
             value={config.endTime}
             onChange={(value) => onChange({ ...config, endTime: value })}
-            options={TIME_OPTIONS}
+            stepMinute={60}
+            // options={TIME_OPTIONS}
             size="xl"
             className="w-[134px] bg-background-secondary"
             classNames={{ label: "bg-background-secondary" }}
