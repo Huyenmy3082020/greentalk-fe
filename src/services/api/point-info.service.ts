@@ -1,4 +1,9 @@
-import type { PointInfo, PointInfoUpsertPayload } from "@/types";
+import type {
+  PointInfo,
+  PointInfoListRequest,
+  PointInfoListResponse,
+  PointInfoUpsertPayload,
+} from "@/types";
 
 import { API_ENDPOINTS } from "@/lib/configs";
 import { del, get, post, put } from "@/services/axios";
@@ -7,8 +12,10 @@ export const pointInfoService = {
   /**
    * Get point info list
    */
-  async getPointInfoList(): Promise<PointInfo[]> {
-    const response = await get<PointInfo[]>(API_ENDPOINTS.POINT_INFO.GET_LIST);
+  async getPointInfoList(payload?: PointInfoListRequest): Promise<PointInfoListResponse> {
+    const response = await post<PointInfoListResponse>(API_ENDPOINTS.POINT_INFO.GET_LIST, {
+      ...payload,
+    });
     return response.data;
   },
   /**

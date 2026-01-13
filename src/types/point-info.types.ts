@@ -1,14 +1,31 @@
 import type { PointStatusType } from "./point.types";
 
 export type PointInfo = {
-  id: number; // ポイントID
-  name: string; // ポイント名称
-  type: string; // ポイント種別
-  unit: string; // 単位
-  device: string; // デバイス／PCL情報
-  demand: string; // 計算順序
-  isSelected?: boolean;
-  groupId: string;
+  pointId: number;
+  pointName: string;
+  pointType: string;
+  unitName: string;
+  deviceTypeName: string;
+  surveillanceSetting: string;
+  calcPriority: string;
+  pointUpdateDate: number;
+  surveillanceUpdateDate: number;
+};
+
+export type PointInfoListResponse = {
+  lastUpdate: string;
+  pointLength: number;
+  demandPointLength: number;
+  devicePointLength: number;
+  softPointLength: number;
+  pointListDataResponseList: PointInfo[];
+};
+
+export type PointInfoListRequest = {
+  pointName: string;
+  group: string;
+  type: number[];
+  unitIds: number[];
 };
 
 export interface PointInfoUpsertPayload {
@@ -19,12 +36,6 @@ export interface PointInfoUpsertPayload {
   demand: string;
   groupId: string;
 }
-
-export type FilterPointInfo = {
-  groupId: PointInfo["groupId"];
-  type: PointInfo["type"][];
-  unit: PointInfo["unit"][];
-};
 
 export interface BasePointInfo {
   pointId?: string; // Trống nếu là tạo mới

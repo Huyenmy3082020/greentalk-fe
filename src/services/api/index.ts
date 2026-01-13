@@ -5,3 +5,7 @@ export { pointInfoService } from "./point-info.service";
 export { pointControlService } from "./point-control.service";
 export { userService } from "./user.service";
 export { cyclePatternService } from "./cycle-pattern.service.ts";
+export { pointGroupService } from "./point-group.service";
+export { dataTypeService } from "./data-type.service";
+export { unitService } from "./unit.service";
+export { pointService } from "./point.service";

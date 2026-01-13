@@ -1,4 +1,7 @@
-export type PointType = "Ai" | "Do" | "Pi" | "Ao";
+export type PointType = {
+  pointTypeId: number;
+  pointTypeName: string;
+};
 
 export type PointStatusType = "0" | "1" | "2" | "3"; // 0: Device, 1: Soft, 2: PLC, 3: IEEE
 

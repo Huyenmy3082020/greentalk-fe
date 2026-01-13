@@ -1,6 +1,6 @@
-import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { keepPreviousData, useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 
-import type { PointInfoUpsertPayload } from "@/types";
+import type { PointInfoListRequest, PointInfoListResponse, PointInfoUpsertPayload } from "@/types";
 
 import { QUERY_KEYS } from "@/lib/configs/query-keys";
 import { pointInfoService } from "@/services/api";
@@ -9,16 +9,23 @@ interface UpdatePointInfoVariables {
   pointInfoId: number;
   payload: PointInfoUpsertPayload;
 }
-export const usePointInfoQuery = () => {
-  const listQuery = useQuery({
-    queryKey: QUERY_KEYS.POINT_INFO.GET_LIST,
-    queryFn: () => pointInfoService.getPointInfoList(),
-    staleTime: 5 * 60 * 1000, // 5 phút
+export const usePointInfoQuery = (payload?: PointInfoListRequest) => {
+  const listQuery = useQuery<PointInfoListResponse>({
+    queryKey: QUERY_KEYS.POINT_INFO.GET_LIST(payload),
+    queryFn: () => pointInfoService.getPointInfoList(payload),
+    placeholderData: keepPreviousData,
   });
 
   return {
-    data: listQuery.data ?? [],
-    isLoading: listQuery.isLoading,
+    lastUpdate: listQuery.data?.lastUpdate ?? new Date(),
+    statistics: {
+      pointLength: listQuery.data?.pointLength ?? 0,
+      demandPointLength: listQuery.data?.demandPointLength ?? 0,
+      devicePointLength: listQuery.data?.devicePointLength ?? 0,
+      softPointLength: listQuery.data?.softPointLength ?? 0,
+    },
+    data: listQuery.data?.pointListDataResponseList ?? [],
+    isLoading: listQuery.isLoading || listQuery.isFetching || listQuery.isPending,
     isError: listQuery.isError,
     error: listQuery.error,
     refetch: listQuery.refetch,
@@ -33,7 +40,8 @@ export const usePointInfoMutations = () => {
    */
   const invalidatePointInfoList = async () => {
     await queryClient.invalidateQueries({
-      queryKey: QUERY_KEYS.POINT_INFO.GET_LIST,
+      queryKey: QUERY_KEYS.POINT_INFO.GET_LIST(),
+      exact: true,
     });
   };
 
