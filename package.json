@@ -68,7 +68,6 @@
     "highcharts-react-official": "^3.2.3",
     "immer": "^11.1.0",
     "input-otp": "^1.4.2",
-    "jsencrypt": "^3.5.4",
     "lodash-es": "^4.17.22",
     "lucide-react": "^0.560.0",
     "motion": "^12.24.12",
