@@ -1,12 +1,15 @@
+import { CalendarDays } from "lucide-react";
 import React from "react";
 import { useTranslation } from "react-i18next";
+
+import { MSelectHour } from "../m-select-hour";
 
 import type { EmailAlarmConfig } from "@/types";
 
 import { AInput } from "@/components/atoms/a-input";
-import { ASelect } from "@/components/atoms/a-select";
+import { AMultiSelect } from "@/components/atoms/a-multi-select";
 import { Subtitle1 } from "@/components/atoms/a-typography";
-import { MAlarmDaySelect } from "@/components/molecules/m-alarm-day-select";
+import { cn } from "@/lib/utils";
 
 interface MEmailAlarmConfigProps {
   title: string;
@@ -70,45 +73,51 @@ export const MEmailAlarmConfig = ({ title, config, onChange, number }: MEmailAla
       {/* Time + Day row */}
       <div className="flex gap-4 items-end">
         <div className="flex gap-2 items-end">
-          <ASelect
+          <MSelectHour
             label={t("alarmSettings.emailSection.startTime")}
             value={config.startTime}
-            onChange={(value: string) => onChange({ ...config, startTime: value })}
+            onChange={(value) => onChange({ ...config, startTime: value })}
             options={TIME_OPTIONS}
             size="xl"
-            className={
-              "w-[134px] bg-background-secondary " +
-              "[&_[data-slot=select-value]]:w-full [&_[data-slot=select-value]]:justify-center [&_[data-slot=select-value]]:text-center"
-            }
+            className="w-[134px] bg-background-secondary"
             classNames={{ label: "bg-background-secondary" }}
           />
           <span className="w-4 h-10 flex items-center justify-center text-gray-400 text-base leading-5">
             ～
           </span>
-          <ASelect
+          <MSelectHour
             label={t("alarmSettings.emailSection.endTime")}
             value={config.endTime}
-            onChange={(value: string) => onChange({ ...config, endTime: value })}
+            onChange={(value) => onChange({ ...config, endTime: value })}
             options={TIME_OPTIONS}
             size="xl"
-            className={
-              "w-[134px] bg-background-secondary " +
-              "[&_[data-slot=select-value]]:w-full [&_[data-slot=select-value]]:justify-center [&_[data-slot=select-value]]:text-center"
-            }
+            className="w-[134px] bg-background-secondary"
             classNames={{ label: "bg-background-secondary" }}
           />
         </div>
 
         <div className="flex-1">
-          <MAlarmDaySelect
+          <AMultiSelect
             label={t("alarmSettings.emailSection.days")}
-            options={dayOptions}
             selected={selectedDays}
             onChange={(values) =>
               onChange({
                 ...config,
                 daysOfWeek: values.map((v) => parseInt(v, 10)),
               })
+            }
+            showSearch={false}
+            options={dayOptions}
+            size="xl"
+            className="w-full bg-background-secondary"
+            classNames={{ label: "bg-background-secondary" }}
+            icon={
+              <CalendarDays
+                className={cn(
+                  "size-6 shrink-0 text-muted-foreground",
+                  "group-has-[[data-state=open]]:text-primary",
+                )}
+              />
             }
           />
         </div>

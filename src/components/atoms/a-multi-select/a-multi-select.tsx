@@ -151,7 +151,13 @@ export const AMultiSelect = React.forwardRef<HTMLButtonElement, AMultiSelectProp
               {icon ?? <ChevronDown className="shrink-0 opacity-50" />}
             </Button>
           </PopoverTrigger>
-          <PopoverContent className="p-0" align="start">
+          <PopoverContent
+            className={cn(
+              "bg-popover rounded-[4px] p-4 w-[var(--radix-popover-trigger-width)]",
+              "shadow-[0_4px_8px_rgba(0,0,0,0.08)]",
+            )}
+            align="start"
+          >
             <Command>
               {showSearch && <CommandInput placeholder={t("multiSelect.search")} />}
               <CommandList>
