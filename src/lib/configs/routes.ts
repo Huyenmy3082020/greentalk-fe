@@ -81,8 +81,8 @@ const MonitoringControlSettingsPage = lazy(
 const DatabaseConstructionPage = lazy(
   () => import("@/app/dashboard/utility/database-construction/page"),
 );
-const CyclePatternSettingsPage = lazy(() => import("@/app/dashboard/utility/cycle-pattern/page"));
-const CyclePatternEditPage = lazy(() => import("@/app/dashboard/utility/cycle-pattern/edit"));
+const CyclePatternListPage = lazy(() => import("@/app/dashboard/utility/cycle-pattern-list/page"));
+const CyclePatternEditPage = lazy(() => import("@/app/dashboard/utility/cycle-pattern-list/edit"));
 const PointControlDetailPage = lazy(
   () => import("@/app/dashboard/utility/point-control-list/detail"),
 );
@@ -188,7 +188,7 @@ export const ROUTES = {
       POINT_CONTROL_LIST: "/utility/pointControlList",
       POINT_CONTROL_DETAIL: "/utility/pointControlList/pointControlDetail",
       DATABASE_CONSTRUCTION: "/utility/gtEditorFileLoader",
-      CYCLE_PATTERN_EDIT: "/utility/cyclePatternEdit",
+      CYCLE_PATTERN_EDIT: "/utility/cyclePatternList/cyclePatternEdit",
       CYCLE_PATTERN_LIST: "/utility/cyclePatternList",
     },
   },
@@ -591,7 +591,7 @@ export const dashboardRouteConfig: RouteConfig[] = [
         path: ROUTES.DASHBOARD.UTILITY.CYCLE_PATTERN_LIST,
         title: "sidebar.utility.cyclePatternList",
         showInSidebar: true,
-        component: CyclePatternSettingsPage,
+        component: CyclePatternListPage,
         children: [
           {
             id: 99991,
