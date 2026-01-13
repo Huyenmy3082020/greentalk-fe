@@ -32,6 +32,28 @@
       "passwordMismatch": "Mật khẩu không khớp."
     }
   },
+  "alarmSettings": {
+    "popupToggle": "Thông Báo Popup",
+    "emailSection": {
+      "title1": "Địa Chỉ Email 1",
+      "title2": "Địa Chỉ Email 2",
+      "title3": "Địa Chỉ Email 3",
+      "emailLabel": "Địa Chỉ Email",
+      "emailPlaceholder": "example@email.com",
+      "startTime": "Giờ Bắt Đầu",
+      "endTime": "Giờ Kết Thúc",
+      "days": "Ngày Trong Tuần"
+    }
+  },
+  "days": {
+    "sunday": "CN",
+    "monday": "T2",
+    "tuesday": "T3",
+    "wednesday": "T4",
+    "thursday": "T5",
+    "friday": "T6",
+    "saturday": "T7"
+  },
   "initialScreenOptions": {
     "accountSettings": "Cài Đặt Tài Khoản",
     "trendGraph": "Biểu Đồ Xu Hướng",

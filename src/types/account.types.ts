@@ -16,3 +16,20 @@ export interface ChangePasswordRequest {
   currentPassword?: string;
   newPassword?: string;
 }
+
+export interface EmailAlarmConfig {
+  email: string;
+  startTime: string; // HH:MM format
+  endTime: string; // HH:MM format
+  daysOfWeek: number[]; // 0=Sunday, 1=Monday, etc.
+}
+
+export interface AlarmSettings {
+  popupEnabled: boolean;
+  emailConfigs: EmailAlarmConfig[];
+}
+
+export interface AlarmSettingsRequest {
+  popupEnabled: boolean;
+  emailConfigs: EmailAlarmConfig[];
+}
