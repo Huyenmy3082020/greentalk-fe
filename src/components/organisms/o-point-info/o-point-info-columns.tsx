@@ -43,21 +43,21 @@ export function getOPointInfoTableColumn({ t }: Props): ColumnDef<PointInfo>[] {
       maxSize: 56,
     },
     {
-      id: "id",
-      accessorKey: "id",
+      id: "pointId",
+      accessorKey: "pointId",
       header: ({ column }) => <ATableColumnHeader column={column} label={t("pointId")} />,
       enableColumnFilter: true,
       enableHiding: false,
-      cell: ({ cell }) => <div className="w-[80px]">{cell.getValue<PointInfo["id"]>()}</div>,
+      cell: ({ cell }) => <div className="w-[80px]">{cell.getValue<PointInfo["pointId"]>()}</div>,
       maxSize: 120,
     },
     {
-      id: "name",
-      accessorKey: "name",
+      id: "pointName",
+      accessorKey: "pointName",
       header: ({ column }) => <ATableColumnHeader column={column} label={t("pointName")} />,
       cell: ({ cell, row }) => {
-        const pointName = cell.getValue<PointInfo["name"]>();
-        const pointId = row.original.id;
+        const pointName = cell.getValue<PointInfo["pointName"]>();
+        const pointId = row.original.pointId;
         return (
           <div className="flex justify-between">
             <span className="truncate" title={pointName}>
@@ -73,47 +73,43 @@ export function getOPointInfoTableColumn({ t }: Props): ColumnDef<PointInfo>[] {
           </div>
         );
       },
-      meta: {
-        label: "point-info:pointName",
-        variant: "text",
-      },
       enableColumnFilter: true,
       enableHiding: false,
       maxSize: 350,
     },
     {
-      id: "type",
-      accessorKey: "type",
+      id: "pointType",
+      accessorKey: "pointType",
       header: ({ column }) => <ATableColumnHeader column={column} label={t("type")} />,
       enableColumnFilter: true,
       enableHiding: false,
-      cell: ({ cell }) => cell.getValue<PointInfo["type"]>() ?? TABLE_CONFIG.cellEmpty,
+      cell: ({ cell }) => cell.getValue<PointInfo["pointType"]>() ?? TABLE_CONFIG.cellEmpty,
       maxSize: 160,
     },
     {
-      id: "unit",
-      accessorKey: "unit",
+      id: "unitName",
+      accessorKey: "unitName",
       header: ({ column }) => <ATableColumnHeader column={column} label={t("unit")} />,
       enableColumnFilter: true,
       enableHiding: false,
-      cell: ({ cell }) => cell.getValue<PointInfo["unit"]>() ?? TABLE_CONFIG.cellEmpty,
+      cell: ({ cell }) => cell.getValue<PointInfo["unitName"]>() ?? TABLE_CONFIG.cellEmpty,
       maxSize: 120,
     },
     {
-      id: "device",
-      accessorKey: "device",
+      id: "deviceTypeName",
+      accessorKey: "deviceTypeName",
       header: ({ column }) => <ATableColumnHeader column={column} label={t("device")} />,
       enableColumnFilter: true,
       enableHiding: false,
-      cell: ({ cell }) => cell.getValue<PointInfo["device"]>() ?? TABLE_CONFIG.cellEmpty,
+      cell: ({ cell }) => cell.getValue<PointInfo["deviceTypeName"]>() ?? TABLE_CONFIG.cellEmpty,
     },
     {
-      id: "demand",
-      accessorKey: "demand",
+      id: "calcPriority",
+      accessorKey: "calcPriority",
       header: ({ column }) => <ATableColumnHeader column={column} label={t("demand")} />,
       enableColumnFilter: true,
       enableHiding: false,
-      cell: ({ cell }) => cell.getValue<PointInfo["demand"]>() ?? TABLE_CONFIG.cellEmpty,
+      cell: ({ cell }) => cell.getValue<PointInfo["calcPriority"]>() ?? TABLE_CONFIG.cellEmpty,
     },
     // {
     //   id: "actions",

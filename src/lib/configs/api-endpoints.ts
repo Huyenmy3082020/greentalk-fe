@@ -10,6 +10,9 @@ export const API_ENDPOINTS = {
     UPDATE_INFORMATION: "/account/me/information",
     UPDATE_PASSWORD: "/account/me/password",
   },
+  POINT: {
+    GET_POINT_TYPE_LIST: "/point-list/get-point-type-list",
+  },
   LIST: {
     GET: "/list/list",
     DETAIL: (id: string) => `/list/detail/${id}`,
@@ -17,7 +20,7 @@ export const API_ENDPOINTS = {
     UPDATE: (id: string) => `/list/delete/${id}`,
   },
   POINT_INFO: {
-    GET_LIST: "/point-info/list",
+    GET_LIST: "/point-list/search",
     DETAIL: (id: string) => `/point-info/detail/${id}`,
     CREATE: "/point-info/create",
     DELETE: (id: string) => `/point-info/delete/${id}`,
@@ -35,5 +38,14 @@ export const API_ENDPOINTS = {
     DELETE: (cyclePatternId: string) => `/cycle-pattern/delete/${cyclePatternId}`,
     CREATE: "/cycle-pattern/create",
     UPDATE: (id: string) => `/cycle-pattern/update/${id}`,
+  },
+  POINT_GROUP: {
+    GET_LIST: "/group-master/get-group-list",
+  },
+  DATA_TYPE: {
+    GET_LIST: "/data-type/get-data-type-list",
+  },
+  UNIT: {
+    GET_LIST: "/unit/get-unit-list",
   },
 } as const;

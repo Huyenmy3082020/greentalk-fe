@@ -1,6 +1,8 @@
 import { flexRender, type Table as TanstackTable } from "@tanstack/react-table";
 import { useTranslation } from "react-i18next";
 
+import { ALoading } from "../a-loading";
+
 import { ATablePagination } from "./a-table-pagination";
 
 import type * as React from "react";
@@ -36,6 +38,11 @@ interface DataTableProps<TData> extends React.ComponentProps<"div"> {
    * Some screens want a simple client-side table without pagination UI.
    */
   withPagination?: boolean;
+  /**
+   * Whether the table is loading.
+   * Default: false.
+   */
+  isLoading?: boolean;
 }
 
 export function ATable<TData>({
@@ -44,6 +51,7 @@ export function ATable<TData>({
   withPagination = false,
   children,
   className,
+  isLoading = false,
   ...props
 }: DataTableProps<TData>) {
   const { t } = useTranslation("common");
@@ -63,8 +71,8 @@ export function ATable<TData>({
       {...props}
     >
       {children}
-      <div className="overflow-hidden rounded-2xl p-4 bg-white shadow-sm [&_[data-slot=table-container]]:pb-4">
-        <Table>
+      <div className="overflow-hidden rounded-2xl p-4 bg-white shadow-sm [&_[data-slot=table-container]]:pb-4 ">
+        <Table className="relative">
           <TableHeader className="[&_tr]:border-none">
             {table.getHeaderGroups().map((headerGroup) => (
               <TableRow key={headerGroup.id}>
@@ -112,6 +120,11 @@ export function ATable<TData>({
               </TableRow>
             )}
           </TableBody>
+          {isLoading && (
+            <div className="absolute inset-0 flex items-center justify-center bg-white/50">
+              <ALoading className="size-6" />
+            </div>
+          )}
         </Table>
       </div>
       <div className="flex flex-col gap-2.5">

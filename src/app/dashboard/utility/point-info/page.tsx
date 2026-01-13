@@ -1,13 +1,27 @@
-import React from "react";
+import { parseAsArrayOf, parseAsInteger, parseAsString, useQueryStates } from "nuqs";
 import { useTranslation } from "react-i18next";
+
+import type { PointInfoListRequest } from "@/types";
+import type { UseQueryStatesKeysMap } from "nuqs";
 
 import { Body1 } from "@/components/atoms/a-typography";
 import { OPointInfoStatistics, OPointInfoTable } from "@/components/organisms/o-point-info";
 import { formatDateTime } from "@/lib/format";
+import { usePointInfoQuery } from "@/services/hooks";
 
 export default function PointInfoPage() {
   const { t } = useTranslation("point-info");
-  const [lastUpdate] = React.useState(new Date());
+
+  const [filter, setFilter] = useQueryStates<UseQueryStatesKeysMap<PointInfoListRequest>>({
+    pointName: parseAsString.withDefault(""),
+    group: parseAsString.withDefault(""),
+    type: parseAsArrayOf(parseAsInteger, ";").withDefault([]),
+    unitIds: parseAsArrayOf(parseAsInteger, ";").withDefault([]),
+  });
+
+  const { data, statistics, lastUpdate, isLoading } = usePointInfoQuery(
+    filter as PointInfoListRequest,
+  );
 
   return (
     <div className="space-y-6">
@@ -16,13 +30,18 @@ export default function PointInfoPage() {
           {t("lastUpdate")}: {formatDateTime(lastUpdate)}
         </Body1>
         <OPointInfoStatistics
-          totalPoints={0}
-          demandPoints={0}
-          deviceRegistered={0}
-          softwarePoints={0}
+          pointLength={statistics.pointLength}
+          demandPointLength={statistics.demandPointLength}
+          devicePointLength={statistics.devicePointLength}
+          softPointLength={statistics.softPointLength}
         />
       </div>
-      <OPointInfoTable />
+      <OPointInfoTable
+        data={data}
+        isLoading={isLoading}
+        filter={filter as PointInfoListRequest}
+        setFilter={setFilter}
+      />
     </div>
   );
 }

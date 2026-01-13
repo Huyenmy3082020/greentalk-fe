@@ -23,7 +23,7 @@ export const ODeletePointDialog = ({
   const { removeMany, isDeleting } = usePointInfoMutations();
 
   const handleDeletePoint = async () => {
-    await removeMany(points.map((p) => p.id));
+    await removeMany(points.map((p) => p.pointId));
     onSuccess?.();
     onOpenChange?.(false);
   };
