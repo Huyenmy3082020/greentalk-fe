@@ -88,7 +88,9 @@
       "databaseConstruction": "データベース構築",
       "cyclePatternSettings": "サイクルパターン設定",
       "controlListDetail": "制御詳細",
-      "userUpdate": "ユーザ更新"
+      "userUpdate": "ユーザ更新",
+      "cyclePatternList": "サイクルパターン一覧",
+      "cyclePatternEdit": "サイクルパターン編集"
     }
   },
   "header": {

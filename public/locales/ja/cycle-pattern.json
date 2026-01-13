@@ -1,0 +1,12 @@
+{
+  "cyclePatternName": "名称",
+  "notes": "説明",
+  "cyclePatternId": "ID",
+  "newRegistration": "新規登録",
+  "confirmDelete": {
+    "title": "タイトル",
+    "cancel": "キャンセル",
+    "confirm": "確認",
+    "message": "選択したサイクルパターンを削除してもよろしいですか？この操作は元に戻せません。"
+  }
+}

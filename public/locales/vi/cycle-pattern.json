@@ -1,0 +1,12 @@
+{
+  "cyclePatternName": "Tên chu kỳ",
+  "notes": "Ghi chú",
+  "cyclePatternId": "ID",
+  "newRegistration": "Đăng ký mới",
+  "confirmDelete": {
+    "title": "Tiêu đề",
+    "cancel": "Hủy",
+    "confirm": "Xác nhận",
+    "message": "Bạn có chắc chắn muốn xóa mẫu chu kỳ đã chọn không? Hành động này không thể hoàn tác."
+  }
+}

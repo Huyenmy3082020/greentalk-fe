@@ -10,6 +10,7 @@ export const searchParams = {
   id: parseAsString.withDefault(""),
   type: parseAsString.withDefault(""),
   uid: parseAsString.withDefault(""),
+  cid: parseAsString.withDefault(""),
 };
 
 /**
