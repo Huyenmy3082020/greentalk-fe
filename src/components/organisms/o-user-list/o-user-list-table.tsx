@@ -3,7 +3,7 @@ import React from "react";
 import { useTranslation } from "react-i18next";
 
 import { ODeleteUserDialog } from "./o-delele-user-dialog";
-import { getUserTableColumns } from "./o-user-list-column";
+import { getOUserListColumns } from "./o-user-list-columns";
 
 import type { User } from "@/types";
 import type { ColumnDef } from "@tanstack/react-table";
@@ -13,12 +13,12 @@ import { ATable, ATableToolbar, ATableSkeleton } from "@/components/atoms/a-tabl
 import { useTable } from "@/hooks";
 import { useListUser } from "@/services/hooks";
 
-export const UserListTable = () => {
+export const OUserListTable = () => {
   const { t } = useTranslation("user");
 
   const { data, isLoading } = useListUser();
 
-  const columns = React.useMemo<ColumnDef<User>[]>(() => getUserTableColumns({ t }), [t]);
+  const columns = React.useMemo<ColumnDef<User>[]>(() => getOUserListColumns({ t }), [t]);
   const [openDelete, setOpenDelete] = React.useState(false);
 
   const { table } = useTable<User>({

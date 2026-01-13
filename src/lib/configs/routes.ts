@@ -69,8 +69,8 @@ const PointInfoEditCompletePage = lazy(
 const PointGroupSettingsPage = lazy(
   () => import("@/app/dashboard/utility/point-group-settings/page"),
 );
-const UserSettingsPage = lazy(() => import("@/app/dashboard/utility/user-settings/page"));
-const UserSettingsEditPage = lazy(() => import("@/app/dashboard/utility/user-settings/edit"));
+const UserListPage = lazy(() => import("@/app/dashboard/utility/user-list/page"));
+const UserEditPage = lazy(() => import("@/app/dashboard/utility/user-list/edit"));
 
 const MonitoringSettingsPage = lazy(
   () => import("@/app/dashboard/utility/monitoring-settings/page"),
@@ -182,7 +182,7 @@ export const ROUTES = {
       POINT_INFO_EDIT: "/utility/pointInfoList/pointInfoEdit",
       POINT_INFO_EDIT_COMPLETE: "/utility/pointInfoList/pointInfoEditComplete",
       POINT_GROUP_SETTINGS: "/utility/pointGroupList",
-      USER_SETTINGS: "/utility/userList",
+      USER_LIST: "/utility/userList",
       USER_EDIT: "/utility/userList/userEdit",
       MONITORING_SETTINGS: "/utility/surveillanceInfoList",
       POINT_CONTROL_LIST: "/utility/pointControlList",
@@ -535,10 +535,10 @@ export const dashboardRouteConfig: RouteConfig[] = [
       {
         id: 99950,
         menuId: 999,
-        path: ROUTES.DASHBOARD.UTILITY.USER_SETTINGS,
+        path: ROUTES.DASHBOARD.UTILITY.USER_LIST,
         title: "sidebar.utility.userSettings",
         showInSidebar: true,
-        component: UserSettingsPage,
+        component: UserListPage,
         children: [
           {
             id: 99951,
@@ -546,7 +546,7 @@ export const dashboardRouteConfig: RouteConfig[] = [
             path: ROUTES.DASHBOARD.UTILITY.USER_EDIT,
             title: "sidebar.utility.userUpdate",
             showInSidebar: true,
-            component: UserSettingsEditPage,
+            component: UserEditPage,
           },
         ],
       },
