@@ -129,6 +129,7 @@ export const OLoginForm = () => {
                   label={t("form.rememberMe")}
                   checked={field.value}
                   onCheckedChange={field.onChange}
+                  className="size-5"
                 />
               </AField>
             );

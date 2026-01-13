@@ -17,7 +17,7 @@ interface GetOListTableColumnProps {
   t: TFunction;
 }
 
-export function getOListTableColumn({ t }: GetOListTableColumnProps): ColumnDef<Point>[] {
+export function getOPointListTableColumn({ t }: GetOListTableColumnProps): ColumnDef<Point>[] {
   return [
     {
       id: "pointName",
@@ -34,7 +34,7 @@ export function getOListTableColumn({ t }: GetOListTableColumnProps): ColumnDef<
             <Body2 className="truncate">{pointName}</Body2>
             {pointType !== "unknown" && (
               <Link
-                to={generatePath(ROUTES.DASHBOARD.LIST.DETAIL, {
+                to={generatePath(ROUTES.DASHBOARD.LIST.POINT_LIST_DETAIL, {
                   pointId: pointId,
                 })}
               >

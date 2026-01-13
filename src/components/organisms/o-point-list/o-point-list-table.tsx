@@ -8,9 +8,9 @@ import {
 import React from "react";
 import { useTranslation } from "react-i18next";
 
-import { getOListTableColumn } from "./o-list-columns";
-import { OListFilter } from "./o-list-filter";
-import { OListToolbarActions } from "./o-list-toolbar-actions";
+import { getOPointListTableColumn } from "./o-point-list-columns";
+import { OPointListFilter } from "./o-point-list-filter";
+import { OPointListToolbarActions } from "./o-point-list-toolbar-actions";
 
 import type { FilterPoint, Point } from "@/types";
 import type { ColumnDef } from "@tanstack/react-table";
@@ -19,11 +19,11 @@ import { ATable, ATableToolbar, ATableSkeleton } from "@/components/atoms/a-tabl
 import { useTable } from "@/hooks";
 import { useListPoints } from "@/services/hooks";
 
-export const OListTable = () => {
+export const OPointListTable = () => {
   const { t } = useTranslation("list");
 
   // Get columns
-  const columns = React.useMemo<ColumnDef<Point>[]>(() => getOListTableColumn({ t }), [t]);
+  const columns = React.useMemo<ColumnDef<Point>[]>(() => getOPointListTableColumn({ t }), [t]);
 
   // Query
   const { data, isLoading } = useListPoints();
@@ -92,9 +92,13 @@ export const OListTable = () => {
   return (
     <ATable table={table} withPagination={false}>
       <ATableToolbar table={table}>
-        <OListToolbarActions table={table} openFilter={openFilter} setOpenFilter={setOpenFilter} />
+        <OPointListToolbarActions
+          table={table}
+          openFilter={openFilter}
+          setOpenFilter={setOpenFilter}
+        />
       </ATableToolbar>
-      <OListFilter
+      <OPointListFilter
         filter={filterQuery as FilterPoint}
         onFilter={handleFilter}
         onRest={handleResetFilter}
