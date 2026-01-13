@@ -1,13 +1,16 @@
 export type ATableConfig = typeof TABLE_CONFIG;
 
+const LABEL_IS_EMPTY = "Is empty";
+const LABEL_IS_NOT_EMPTY = "Is not empty";
+
 export const TABLE_CONFIG = {
   textOperators: [
     { label: "Contains", value: "iLike" as const },
     { label: "Does not contain", value: "notILike" as const },
     { label: "Is", value: "eq" as const },
     { label: "Is not", value: "ne" as const },
-    { label: "Is empty", value: "isEmpty" as const },
-    { label: "Is not empty", value: "isNotEmpty" as const },
+    { label: LABEL_IS_EMPTY, value: "isEmpty" as const },
+    { label: LABEL_IS_NOT_EMPTY, value: "isNotEmpty" as const },
   ],
   numericOperators: [
     { label: "Is", value: "eq" as const },
@@ -17,8 +20,8 @@ export const TABLE_CONFIG = {
     { label: "Is greater than", value: "gt" as const },
     { label: "Is greater than or equal to", value: "gte" as const },
     { label: "Is between", value: "isBetween" as const },
-    { label: "Is empty", value: "isEmpty" as const },
-    { label: "Is not empty", value: "isNotEmpty" as const },
+    { label: LABEL_IS_EMPTY, value: "isEmpty" as const },
+    { label: LABEL_IS_NOT_EMPTY, value: "isNotEmpty" as const },
   ],
   dateOperators: [
     { label: "Is", value: "eq" as const },
@@ -29,20 +32,20 @@ export const TABLE_CONFIG = {
     { label: "Is on or after", value: "gte" as const },
     { label: "Is between", value: "isBetween" as const },
     { label: "Is relative to today", value: "isRelativeToToday" as const },
-    { label: "Is empty", value: "isEmpty" as const },
-    { label: "Is not empty", value: "isNotEmpty" as const },
+    { label: LABEL_IS_EMPTY, value: "isEmpty" as const },
+    { label: LABEL_IS_NOT_EMPTY, value: "isNotEmpty" as const },
   ],
   selectOperators: [
     { label: "Is", value: "eq" as const },
     { label: "Is not", value: "ne" as const },
-    { label: "Is empty", value: "isEmpty" as const },
-    { label: "Is not empty", value: "isNotEmpty" as const },
+    { label: LABEL_IS_EMPTY, value: "isEmpty" as const },
+    { label: LABEL_IS_NOT_EMPTY, value: "isNotEmpty" as const },
   ],
   multiSelectOperators: [
     { label: "Has any of", value: "inArray" as const },
     { label: "Has none of", value: "notInArray" as const },
-    { label: "Is empty", value: "isEmpty" as const },
-    { label: "Is not empty", value: "isNotEmpty" as const },
+    { label: LABEL_IS_EMPTY, value: "isEmpty" as const },
+    { label: LABEL_IS_NOT_EMPTY, value: "isNotEmpty" as const },
   ],
   booleanOperators: [
     { label: "Is", value: "eq" as const },

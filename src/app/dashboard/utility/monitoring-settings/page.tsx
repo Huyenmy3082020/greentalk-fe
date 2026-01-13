@@ -1,3 +1,3 @@
 export default function MonitoringSettingsPage() {
-  return <div></div>;
+  return <div />;
 }

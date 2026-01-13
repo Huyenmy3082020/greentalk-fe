@@ -8,8 +8,7 @@ import { getUserTableColumns } from "./o-user-list-column";
 import type { User } from "@/types";
 import type { ColumnDef } from "@tanstack/react-table";
 
-import { AButtonDeleteRows } from "@/components/atoms/a-button";
-import { AButton } from "@/components/atoms/a-button";
+import { AButtonDeleteRows, AButton } from "@/components/atoms/a-button";
 import { ATable, ATableToolbar, ATableSkeleton } from "@/components/atoms/a-table";
 import { useTable } from "@/hooks";
 import { useListUser } from "@/services/hooks";

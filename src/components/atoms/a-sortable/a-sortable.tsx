@@ -280,7 +280,7 @@ function ASortableContent(props: ASortableContentProps) {
   const ContentPrimitive = asChild ? Slot : "div";
 
   return (
-    <ASortableContentContext.Provider value={true}>
+    <ASortableContentContext.Provider value>
       <SortableContext items={context.items} strategy={strategyProp ?? context.strategy}>
         {withoutSlot ? (
           children
@@ -472,7 +472,7 @@ function ASortableOverlay(props: ASortableOverlayProps) {
       className={cn(!context.flatCursor && "cursor-grabbing")}
       {...overlayProps}
     >
-      <ASortableOverlayContext.Provider value={true}>
+      <ASortableOverlayContext.Provider value>
         {context.activeId
           ? typeof children === "function"
             ? children({ value: context.activeId })

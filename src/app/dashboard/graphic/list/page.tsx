@@ -1,3 +1,3 @@
 export default function GraphicListPage() {
-  return <div></div>;
+  return <div />;
 }

@@ -47,7 +47,7 @@ export const Default: Story = {
 
 export const Pressed: Story = {
   render: (args) => {
-    return <AToggle {...args} pressed={true} />;
+    return <AToggle {...args} pressed />;
   },
   args: {
     children: "Toggle",

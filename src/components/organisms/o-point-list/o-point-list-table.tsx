@@ -43,10 +43,7 @@ export const OPointListTable = () => {
   // Filter data with Search or Filter state
   const filteredData = React.useMemo(() => {
     return data.filter((project) => {
-      const matchesTitle =
-        pointName === "" || project.pointName.toLowerCase().includes(pointName.toLowerCase());
-
-      return matchesTitle;
+      return pointName === "" || project.pointName.toLowerCase().includes(pointName.toLowerCase());
     });
   }, [pointName, data]);
 

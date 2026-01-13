@@ -2,9 +2,11 @@
 
 import React from "react";
 
+import { DotIcon } from "../a-icon";
+import { Subtitle2 } from "../a-typography";
+
 import type { ATabsProps } from "./a-tabs.types";
 
-import dot from "@/assets/icons/dot.svg";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { cn } from "@/lib/utils";
 
@@ -31,7 +33,7 @@ export const ATabs = React.forwardRef<HTMLDivElement, ATabsProps>(
         className={cn("w-[400px]", className)}
       >
         <div className={cn(actionSlot && "flex items-center justify-between gap-4")}>
-          <TabsList className={cn("h-10 bg-transparent p-0 border-b-2")}>
+          <TabsList className={cn("h-10 bg-transparent p-0 border-0")}>
             {tabs.map(
               (tab, index) =>
                 !tab.hidden && (
@@ -41,18 +43,23 @@ export const ATabs = React.forwardRef<HTMLDivElement, ATabsProps>(
                     value={tab?.value}
                     disabled={tab.disabled}
                     className={cn(
+                      "cursor-pointer",
                       "inline-flex items-center justify-center gap-2",
-                      "group/tabs-trigger rounded-none border-x-0 border-b-muted min-w-[120px] transition-all duration-500",
+                      "group rounded-none border-x-0 border-b-2 border-b-slate-200 min-w-[120px]",
                       "data-[state=inactive]:text-muted-foreground data-[state=inactive]:font-medium",
                       "data-[state=active]:bg-transparent data-[state=active]:shadow-none data-[state=active]:border-b-primary data-[state=active]:text-primary data-[state=active]:font-medium",
+                      "hover:border-b-primary",
                     )}
                   >
-                    <img
-                      src={dot}
-                      alt="dot"
-                      className="size-1.5 shrink-0 group-data-[state=inactive]/tabs-trigger:invisible"
-                    />
-                    {tab.label}
+                    <DotIcon className="size-1.5 shrink-0 group-data-[state=inactive]:invisible" />
+                    <Subtitle2
+                      className={cn(
+                        "text-slate-400 group-data-[state=active]:text-primary",
+                        "group-hover:text-primary",
+                      )}
+                    >
+                      {tab.label}
+                    </Subtitle2>
                   </TabsTrigger>
                 ),
             )}

@@ -1,3 +1,3 @@
 export default function RawDataReportPage() {
-  return <div></div>;
+  return <div />;
 }

@@ -1,3 +1,3 @@
 export default function DemandDataReportPage() {
-  return <div></div>;
+  return <div />;
 }

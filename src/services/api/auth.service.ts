@@ -5,19 +5,17 @@ import { post } from "@/services/axios";
 
 export const authService = {
   /**
-   * Login với email và password
+   * Login with email and password
    */
   async login(credentials: LoginRequest): Promise<ApiResponse<LoginResponse>> {
-    const response = await post<LoginResponse>(API_ENDPOINTS.AUTH.LOGIN, credentials);
-    return response;
+    return post<LoginResponse>(API_ENDPOINTS.AUTH.LOGIN, credentials);
   },
 
   /**
    * Logout
    */
   async logout(): Promise<ApiResponse> {
-    const response = await post(API_ENDPOINTS.AUTH.LOGOUT);
-    return response;
+    return post(API_ENDPOINTS.AUTH.LOGOUT);
   },
 
   /**

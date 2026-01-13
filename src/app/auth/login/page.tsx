@@ -23,7 +23,7 @@ export default function LoginPage() {
       }
     >
       <div className="hidden md:flex md:w-full xl:w-[calc(100vw-var(--login-form-wrapper-width))] relative transition-all duration-200">
-        <div className="absolute inset-0 h-full bg-[#47FB6E66] z-10"></div>
+        <div className="absolute inset-0 h-full bg-[#47FB6E66] z-10" />
         <img
           src={LoginBackground}
           alt="Green landscape"

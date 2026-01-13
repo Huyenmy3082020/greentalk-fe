@@ -1,3 +1,3 @@
 export default function DeviceSettingsPage() {
-  return <div></div>;
+  return <div />;
 }

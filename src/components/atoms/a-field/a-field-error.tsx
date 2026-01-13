@@ -22,7 +22,7 @@ export const AFieldError = React.forwardRef<HTMLDivElement, AFieldErrorProps>(
           className,
         )}
         {...props}
-      ></FieldError>
+      />
     );
   },
 );

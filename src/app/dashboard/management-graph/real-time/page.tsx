@@ -1,3 +1,3 @@
 export default function ManagementGraphRealTimePage() {
-  return <div></div>;
+  return <div />;
 }
