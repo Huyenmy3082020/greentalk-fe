@@ -2,8 +2,8 @@ import { parseAsString, useQueryState } from "nuqs";
 import React from "react";
 import { useTranslation } from "react-i18next";
 
-import { getOListTableControlListColumn } from "./o-point-control-list-column";
-import { PointTypeMultiSelect } from "./o-point-control-list-filter";
+import { getOPointControlListColumn } from "./o-point-control-list-column";
+import { OPointControlListFilter } from "./o-point-control-list-filter";
 
 import type { ControlListPoint } from "@/types";
 import type { ColumnDef } from "@tanstack/react-table";
@@ -20,7 +20,7 @@ const POINT_TYPE_OPTIONS = [
   { label: "Ai Enum", value: "Ai Enum" },
 ];
 
-export const OListTableControlList = () => {
+export const OPointControlListTable = () => {
   const { t } = useTranslation("control-list");
 
   const { data, isLoading } = usePointControlListInfo();
@@ -38,7 +38,7 @@ export const OListTableControlList = () => {
    * Table column definitions.
    */
   const columns = React.useMemo<ColumnDef<ControlListPoint>[]>(
-    () => getOListTableControlListColumn({ t }),
+    () => getOPointControlListColumn({ t }),
     [t],
   );
 
@@ -96,7 +96,7 @@ export const OListTableControlList = () => {
 
       {/* Filter panel (Collapsible) */}
       <ACollapsible open={showFilter} onOpenChange={setShowFilter}>
-        <PointTypeMultiSelect
+        <OPointControlListFilter
           open={showFilter}
           onOpenChange={setShowFilter}
           options={POINT_TYPE_OPTIONS}
