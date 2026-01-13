@@ -34,7 +34,7 @@ export function getOPointListTableColumn({ t }: GetOListTableColumnProps): Colum
             <Body2 className="truncate">{pointName}</Body2>
             {pointType !== "unknown" && (
               <Link
-                to={generatePath(ROUTES.DASHBOARD.LIST.POINT_LIST_DETAIL, {
+                to={generatePath(ROUTES.DASHBOARD.LIST.POINT_DETAIL, {
                   pointId: pointId,
                 })}
               >

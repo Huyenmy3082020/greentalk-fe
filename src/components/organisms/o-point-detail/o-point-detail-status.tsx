@@ -9,7 +9,7 @@ interface StatusInfoProps {
   departure?: string;
 }
 
-export const OListDetailStatus = ({ operationLock, departure }: StatusInfoProps) => {
+export const OPointDetailStatus = ({ operationLock, departure }: StatusInfoProps) => {
   const { t } = useTranslation("list");
 
   return (

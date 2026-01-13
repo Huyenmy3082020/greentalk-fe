@@ -6,7 +6,7 @@ import { useTranslation } from "react-i18next";
 import { H6 } from "@/components/atoms/a-typography";
 import { Card, CardContent } from "@/components/ui/card";
 
-export const OListDetailChart = () => {
+export const OPointDetailChart = () => {
   const { t } = useTranslation("list");
 
   const chartComponentRef = React.useRef<HighchartsReact.RefObject>(null);

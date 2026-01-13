@@ -5,15 +5,15 @@ import { Link } from "react-router";
 
 import { AButton } from "@/components/atoms/a-button";
 import {
-  OListDetailAlarmSettings,
-  OListDetailBasicInfo,
-  OListDetailChart,
-  OListDetailMeasurement,
-  OListDetailStatus,
-} from "@/components/organisms/o-list-detail";
+  OPointDetailAlarmSettings,
+  OPointDetailBasicInfo,
+  OPointDetailChart,
+  OPointDetailMeasurement,
+  OPointDetailStatus,
+} from "@/components/organisms/o-point-detail";
 import { ROUTES } from "@/lib/configs";
 
-export default function PointListDetailPage() {
+export default function PointDetailPage() {
   const { t } = useTranslation("list");
 
   // Mock data - replace with actual data from API
@@ -68,20 +68,20 @@ export default function PointListDetailPage() {
       <div className="flex w-full flex-col gap-8">
         {/* Basic Info and Chart Row */}
         <div className="grid w-full grid-cols-1 gap-4 xl:grid-cols-[minmax(400px,444px)_1fr]">
-          <OListDetailBasicInfo {...mockData.basicInfo} />
-          <OListDetailChart />
+          <OPointDetailBasicInfo {...mockData.basicInfo} />
+          <OPointDetailChart />
         </div>
 
         {/* Status, Alarm Settings and Measurement Row */}
         <div className="grid w-full grid-cols-1 gap-4 xl:grid-cols-[minmax(400px,444px)_1fr]">
           {/* Left Column: Status and Alarm Settings */}
           <div className="flex flex-col gap-6">
-            <OListDetailStatus {...mockData.statusInfo} />
-            <OListDetailAlarmSettings {...mockData.alarmSettings} />
+            <OPointDetailStatus {...mockData.statusInfo} />
+            <OPointDetailAlarmSettings {...mockData.alarmSettings} />
           </div>
 
           {/* Right Column: Measurement Info */}
-          <OListDetailMeasurement {...mockData.measurementInfo} />
+          <OPointDetailMeasurement {...mockData.measurementInfo} />
         </div>
 
         {/* Back Button */}

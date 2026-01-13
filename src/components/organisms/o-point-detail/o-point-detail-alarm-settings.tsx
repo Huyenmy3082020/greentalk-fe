@@ -22,7 +22,7 @@ interface AlarmSettingsProps {
   };
 }
 
-export const OListDetailAlarmSettings = ({
+export const OPointDetailAlarmSettings = ({
   monitoringName,
   alarm,
   upperLimitSettings,
