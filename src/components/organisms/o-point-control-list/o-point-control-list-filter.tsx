@@ -3,7 +3,7 @@ import { useTranslation } from "react-i18next";
 
 import { AMultiSelect } from "@/components/atoms/a-multi-select";
 import { MCardFilter } from "@/components/molecules/m-card-filter";
-interface PointTypeFilterProps {
+interface OPointControlListFilterProps {
   /** filter state */
   open: boolean;
   value: string[];
@@ -21,7 +21,7 @@ interface PointTypeFilterProps {
   }[];
 }
 
-export const PointTypeMultiSelect: React.FC<PointTypeFilterProps> = ({
+export const OPointControlListFilter: React.FC<OPointControlListFilterProps> = ({
   open,
   onOpenChange,
   options,

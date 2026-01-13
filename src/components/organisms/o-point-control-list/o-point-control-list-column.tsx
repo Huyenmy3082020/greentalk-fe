@@ -10,13 +10,13 @@ import { ROUTES } from "@/lib/configs";
 import { TABLE_CONFIG } from "@/lib/configs/table";
 import { serializeUrl } from "@/lib/search-params";
 
-interface GetOListTableColumnProps {
+interface GetOPointControlListColumnProps {
   t: TFunction;
 }
 
-export function getOListTableControlListColumn({
+export function getOPointControlListColumn({
   t,
-}: GetOListTableColumnProps): ColumnDef<ControlListPoint>[] {
+}: GetOPointControlListColumnProps): ColumnDef<ControlListPoint>[] {
   return [
     {
       accessorKey: "pointId",

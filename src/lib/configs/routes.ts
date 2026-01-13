@@ -76,7 +76,7 @@ const MonitoringSettingsPage = lazy(
   () => import("@/app/dashboard/utility/monitoring-settings/page"),
 );
 const MonitoringControlSettingsPage = lazy(
-  () => import("@/app/dashboard/utility/point-control-settings/page"),
+  () => import("@/app/dashboard/utility/point-control-list/page"),
 );
 const DatabaseConstructionPage = lazy(
   () => import("@/app/dashboard/utility/database-construction/page"),
@@ -84,7 +84,7 @@ const DatabaseConstructionPage = lazy(
 const CyclePatternSettingsPage = lazy(() => import("@/app/dashboard/utility/cycle-pattern/page"));
 const CyclePatternEditPage = lazy(() => import("@/app/dashboard/utility/cycle-pattern/edit"));
 const PointControlDetailPage = lazy(
-  () => import("@/app/dashboard/utility/point-control-settings/edit"),
+  () => import("@/app/dashboard/utility/point-control-list/detail"),
 );
 
 export const ROUTES = {
