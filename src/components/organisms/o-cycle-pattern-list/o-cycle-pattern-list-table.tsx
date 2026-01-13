@@ -13,7 +13,7 @@ import { ATable, ATableToolbar, ATableSkeleton } from "@/components/atoms/a-tabl
 import { useTable } from "@/hooks";
 import { useCyclePatternList } from "@/services/hooks";
 
-export const OListTableCyclePattern = () => {
+export const OCyclePatternListTable = () => {
   const { t } = useTranslation("cycle-pattern");
 
   const [openDelete, setOpenDelete] = React.useState(false);

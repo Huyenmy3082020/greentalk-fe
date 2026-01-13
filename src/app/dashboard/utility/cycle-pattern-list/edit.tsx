@@ -1,0 +1,5 @@
+import { OCyclePatternEdit } from "@/components/organisms/o-cycle-pattern-edit";
+
+export default function CyclePatternEditPage() {
+  return <OCyclePatternEdit />;
+}
