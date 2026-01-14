@@ -21,15 +21,23 @@
     "fields": {
       "currentPassword": "Mật Khẩu Hiện Tại",
       "newPassword": "Mật Khẩu Mới",
-      "confirmNewPassword": "Xác Nhận Mật Khẩu Mới"
+      "confirmNewPassword": "Mật khẩu mới (xác nhận lại)"
     },
     "buttons": {
       "cancel": "Hủy",
       "set": "Thiết Lập"
     },
     "validation": {
-      "required": "Trường này là bắt buộc.",
-      "passwordMismatch": "Mật khẩu không khớp."
+      "requiredCurrentPassword": "Mật khẩu hiện tại là bắt buộc.",
+      "passwordMaxLength": "Mật khẩu không vượt quá 32 ký tự.",
+      "passwordInvalidChars": "Mật khẩu chứa ký tự không hợp lệ.",
+      "requiredNewPassword": "Mật khẩu mới là bắt buộc.",
+      "newPasswordMaxLength": "Mật khẩu mới không vượt quá 32 ký tự.",
+      "newPasswordInvalidChars": "Mật khẩu mới chứa ký tự không hợp lệ.",
+      "requiredConfirmNewPassword": "Xác nhận mật khẩu mới là bắt buộc.",
+      "passwordMismatch": "Mật khẩu mới và mật khẩu xác nhận không khớp.",
+      "confirmNewPasswordMaxLength": "Xác nhận mật khẩu mới không vượt quá 32 ký tự.",
+      "confirmNewPasswordInvalidChars": "Xác nhận mật khẩu mới chứa ký tự không hợp lệ."
     }
   },
   "alarmSettings": {

@@ -21,15 +21,23 @@
     "fields": {
       "currentPassword": "Current Password",
       "newPassword": "New Password",
-      "confirmNewPassword": "Confirm New Password"
+      "confirmNewPassword": "New password (confirmation)"
     },
     "buttons": {
       "cancel": "Cancel",
       "set": "Set"
     },
     "validation": {
-      "required": "This field is required.",
-      "passwordMismatch": "Passwords do not match."
+      "requiredCurrentPassword": "Current password is required.",
+      "passwordMaxLength": "Current password must not exceed 32 characters.",
+      "passwordInvalidChars": "Current password contains prohibited characters.",
+      "requiredNewPassword": "New password is required.",
+      "newPasswordMaxLength": "New password must not exceed 32 characters.",
+      "newPasswordInvalidChars": "New password contains prohibited characters.",
+      "requiredConfirmNewPassword": "New password (confirmation) is required.",
+      "passwordMismatch": "The new password and confirmation password do not match.",
+      "confirmNewPasswordMaxLength": "Confirm password must not exceed 32 characters.",
+      "confirmNewPasswordInvalidChars": "Confirm password contains prohibited characters."
     }
   },
   "alarmSettings": {

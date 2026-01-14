@@ -86,6 +86,7 @@ const OInformationSettingsTab = ({
                     onBlur={field.onBlur}
                     aria-invalid={fieldState.invalid}
                     variant="lg"
+                    maxLength={24}
                   />
                   {fieldState.error && <AFieldError>{fieldState.error.message}</AFieldError>}
                 </AField>

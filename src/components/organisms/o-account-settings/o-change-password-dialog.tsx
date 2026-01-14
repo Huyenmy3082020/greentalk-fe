@@ -2,9 +2,8 @@
 
 import { Controller } from "react-hook-form";
 import { useTranslation } from "react-i18next";
-import * as z from "zod";
 
-import type { TFunction } from "i18next";
+import { changePasswordSchema, type ChangePasswordFormData } from "./o-account-settings-schema";
 
 import { AButton } from "@/components/atoms/a-button";
 import { ButtonText, Subtitle1 } from "@/components/atoms/a-typography";
@@ -20,26 +19,6 @@ interface ChangePasswordDialogProps {
   open: boolean;
   onOpenChange: (open: boolean) => void;
 }
-
-const changePasswordSchema = (t: TFunction) =>
-  z
-    .object({
-      currentPassword: z
-        .string({ error: t("changePassword.validation.required") })
-        .min(1, { error: t("changePassword.validation.required") }),
-      newPassword: z
-        .string({ error: t("changePassword.validation.required") })
-        .min(1, { error: t("changePassword.validation.required") }),
-      confirmNewPassword: z
-        .string({ error: t("changePassword.validation.required") })
-        .min(1, { error: t("changePassword.validation.required") }),
-    })
-    .refine((values) => values.newPassword === values.confirmNewPassword, {
-      path: ["confirmNewPassword"],
-      message: t("changePassword.validation.passwordMismatch"),
-    });
-
-type ChangePasswordFormData = z.infer<ReturnType<typeof changePasswordSchema>>;
 
 export const OChangePasswordDialog = ({ open, onOpenChange }: ChangePasswordDialogProps) => {
   const { t } = useTranslation("account");
@@ -85,7 +64,7 @@ export const OChangePasswordDialog = ({ open, onOpenChange }: ChangePasswordDial
           <Subtitle1 className="text-slate-900">{t("changePassword.title")}</Subtitle1>
 
           <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
-            <FieldGroup>
+            <FieldGroup className="gap-4">
               <Controller
                 name="currentPassword"
                 control={form.control}
@@ -95,9 +74,11 @@ export const OChangePasswordDialog = ({ open, onOpenChange }: ChangePasswordDial
                       {...field}
                       value={field.value}
                       onChange={field.onChange}
+                      placeholder={t("changePassword.fields.currentPassword")}
                       id={field.name}
                       aria-invalid={fieldState.invalid}
                       label={t("changePassword.fields.currentPassword")}
+                      maxLength={32}
                     />
                     {fieldState.invalid && <FieldError errors={[fieldState.error]} />}
                   </Field>
@@ -113,9 +94,11 @@ export const OChangePasswordDialog = ({ open, onOpenChange }: ChangePasswordDial
                       {...field}
                       value={field.value}
                       onChange={field.onChange}
+                      placeholder={t("changePassword.fields.newPassword")}
                       id={field.name}
                       aria-invalid={fieldState.invalid}
                       label={t("changePassword.fields.newPassword")}
+                      maxLength={32}
                     />
                     {fieldState.invalid && <FieldError errors={[fieldState.error]} />}
                   </Field>
@@ -131,9 +114,11 @@ export const OChangePasswordDialog = ({ open, onOpenChange }: ChangePasswordDial
                       {...field}
                       value={field.value}
                       onChange={field.onChange}
+                      placeholder={t("changePassword.fields.confirmNewPassword")}
                       id={field.name}
                       aria-invalid={fieldState.invalid}
                       label={t("changePassword.fields.confirmNewPassword")}
+                      maxLength={32}
                     />
                     {fieldState.invalid && <FieldError errors={[fieldState.error]} />}
                   </Field>
@@ -159,13 +144,10 @@ export const OChangePasswordDialog = ({ open, onOpenChange }: ChangePasswordDial
               <AButton
                 type="submit"
                 className={cn(
-                  "min-w-40 h-10 text-white transition-colors",
-                  form.formState.isValid
-                    ? "bg-primary hover:bg-primary/90"
-                    : "bg-gray-400 hover:bg-gray-400/90",
+                  "min-w-40 h-10 text-white transition-colors bg-primary hover:bg-primary/90",
                 )}
                 loading={changePasswordMutation.isPending}
-                disabled={!form.formState.isValid || changePasswordMutation.isPending}
+                disabled={changePasswordMutation.isPending}
               >
                 <ButtonText className="text-white">{t("changePassword.buttons.set")}</ButtonText>
               </AButton>

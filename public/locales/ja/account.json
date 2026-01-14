@@ -28,8 +28,16 @@
       "set": "設定"
     },
     "validation": {
-      "required": "必須項目です。",
-      "passwordMismatch": "パスワードが一致しません。"
+      "requiredCurrentPassword": "現在パスワードは必須です。",
+      "passwordMaxLength": "パスワードの長さが最大値32を超えています。",
+      "passwordInvalidChars": "パスワードに禁則文字を含んでいます。",
+      "requiredNewPassword": "新しいパスワードは必須です。",
+      "newPasswordMaxLength": "新しいパスワードの長さが最大値32を超えています。",
+      "newPasswordInvalidChars": "新しいパスワードに禁則文字を含んでいます。",
+      "requiredConfirmNewPassword": "新しいパスワード(確認用)は必須です。",
+      "passwordMismatch": "新しいパスワードと確認用パスワードが一致しません。",
+      "confirmNewPasswordMaxLength": "新しいパスワード(確認用)の長さが最大値32を超えています。",
+      "confirmNewPasswordInvalidChars": "新しいパスワード(確認用)に禁則文字を含んでいます。"
     }
   },
   "alarmSettings": {
@@ -63,7 +71,7 @@
     "list": "リスト"
   },
   "validation": {
-    "usernameRequired": "ユーザ名称 は必須です。",
+    "usernameRequired": "ユーザ名称は必須です。",
     "usernameMaxLength": "ユーザ名称 の長さが最大値24を超えています。",
     "usernameInvalidChars": "ユーザ名称 に禁則文字を含んでいます。"
   }
