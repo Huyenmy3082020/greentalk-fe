@@ -6,6 +6,7 @@ import { MSelectHour } from "../m-select-hour";
 
 import type { EmailAlarmConfig } from "@/types";
 
+import { AFieldError } from "@/components/atoms/a-field";
 import { AInput } from "@/components/atoms/a-input";
 import { AMultiSelect } from "@/components/atoms/a-multi-select";
 import { Subtitle1 } from "@/components/atoms/a-typography";
@@ -16,11 +17,18 @@ interface MEmailAlarmConfigProps {
   config: EmailAlarmConfig;
   onChange: (config: EmailAlarmConfig) => void;
   number: number;
+  error?: string;
 }
 
-export const MEmailAlarmConfig = ({ title, config, onChange, number }: MEmailAlarmConfigProps) => {
+export const MEmailAlarmConfig = ({
+  title,
+  config,
+  onChange,
+
+  number: _number,
+  error,
+}: MEmailAlarmConfigProps) => {
   const { t } = useTranslation("account");
-  console.log(number);
 
   const dayOptions = React.useMemo(
     () => [
@@ -110,6 +118,9 @@ export const MEmailAlarmConfig = ({ title, config, onChange, number }: MEmailAla
           />
         </div>
       </div>
+
+      {/* Error message */}
+      {error && <AFieldError>{error}</AFieldError>}
     </div>
   );
 };

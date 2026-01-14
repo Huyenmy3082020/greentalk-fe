@@ -639,6 +639,26 @@ export const popupRouteConfig: RouteConfig[] = [
   },
 ];
 
+const buildRouteTitleKeyById = (routes: RouteConfig[], acc: Record<number, string> = {}) => {
+  routes.forEach((route) => {
+    acc[route.id] = route.title;
+    if (route.children && route.children.length > 0) {
+      buildRouteTitleKeyById(route.children, acc);
+    }
+  });
+  return acc;
+};
+
+/**
+ * Lookup table for converting backend `menuId/menuItemId` -> i18n title key.
+ *
+ * Notes:
+ * - RouteConfig.id is the contract with backend (see RouteConfig docs)
+ * - Keys are the i18n keys (e.g. "sidebar.simpleGraph.simpleDemand")
+ */
+export const ROUTE_TITLE_KEY_BY_MENU_ITEM_ID: Record<number, string> =
+  buildRouteTitleKeyById(dashboardRouteConfig);
+
 /**
  * Default route
  * The route to redirect to when the user is not logged in

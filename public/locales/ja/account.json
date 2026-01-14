@@ -61,5 +61,10 @@
     "demandGraph": "デマンドグラフ",
     "managementGraph": "管理グラフ",
     "list": "リスト"
+  },
+  "validation": {
+    "usernameRequired": "ユーザ名称 は必須です。",
+    "usernameMaxLength": "ユーザ名称 の長さが最大値24を超えています。",
+    "usernameInvalidChars": "ユーザ名称 に禁則文字を含んでいます。"
   }
 }
