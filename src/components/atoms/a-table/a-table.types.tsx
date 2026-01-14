@@ -121,6 +121,6 @@ export interface ExtendedColumnFilter<TData> extends FilterItemSchema {
 }
 
 export interface ATableRowAction<TData> {
-  row: Row<TData>;
+  rows: Row<TData>[];
   variant: "update" | "delete";
 }

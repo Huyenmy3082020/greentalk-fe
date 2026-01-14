@@ -18,7 +18,7 @@ import {
 import { getCommonPinningStyles } from "@/lib/helpers/table-helper";
 import { cn } from "@/lib/utils";
 
-interface DataTableProps<TData> extends React.ComponentProps<"div"> {
+interface ATableProps<TData> extends React.ComponentProps<"div"> {
   /**
    * Fully configured TanStack table instance.
    *
@@ -53,7 +53,7 @@ export function ATable<TData>({
   className,
   isLoading = false,
   ...props
-}: DataTableProps<TData>) {
+}: ATableProps<TData>) {
   const { t } = useTranslation("common");
 
   return (
@@ -84,7 +84,10 @@ export function ATable<TData>({
                       ...getCommonPinningStyles({ column: header.column }),
                       maxWidth: header.column.columnDef.maxSize,
                     }}
-                    className="bg-gray-100 px-4"
+                    className={cn("bg-gray-100 px-4 border-b border-b-gray-100", {
+                      "bg-green-50 text-primary border-b border-b-primary/50 hover:bg-green-50 hover:text-primary [&_svg]:text-primary":
+                        !!header.column.getIsSorted(),
+                    })}
                   >
                     {header.isPlaceholder
                       ? null
