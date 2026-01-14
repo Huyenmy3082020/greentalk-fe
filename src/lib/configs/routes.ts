@@ -61,6 +61,7 @@ const ControlSettingsPopupPage = lazy(() => import("@/app/dashboard/control/sett
 const PcsStatusPage = lazy(() => import("@/app/dashboard/solar-view-r/pcs-status/page"));
 const AccountSettingsPage = lazy(() => import("@/app/dashboard/account/settings/page"));
 const DeviceSettingsPage = lazy(() => import("@/app/dashboard/utility/device-settings/page"));
+const DeviceEdit = lazy(() => import("@/app/dashboard/utility/device-settings/edit"));
 const PointsInfoPage = lazy(() => import("@/app/dashboard/utility/point-info/page"));
 const PointInfoEditPage = lazy(() => import("@/app/dashboard/utility/point-info/edit"));
 const PointInfoEditCompletePage = lazy(
@@ -177,7 +178,8 @@ export const ROUTES = {
     // Utility
     UTILITY: {
       ROOT: "/utility",
-      DEVICE_SETTINGS: "/utility/deviceList",
+      DEVICE_LIST: "/utility/deviceList",
+      DEVICE_EDIT: "/utility/deviceList/deviceEdit",
       POINT_INFO: "/utility/pointInfoList",
       POINT_INFO_EDIT: "/utility/pointInfoList/pointInfoEdit",
       POINT_INFO_EDIT_COMPLETE: "/utility/pointInfoList/pointInfoEditComplete",
@@ -492,10 +494,20 @@ export const dashboardRouteConfig: RouteConfig[] = [
       {
         id: 99910,
         menuId: 999,
-        path: ROUTES.DASHBOARD.UTILITY.DEVICE_SETTINGS,
+        path: ROUTES.DASHBOARD.UTILITY.DEVICE_LIST,
         title: "sidebar.utility.deviceSettings",
         showInSidebar: true,
         component: DeviceSettingsPage,
+        children: [
+          {
+            id: 99911,
+            menuId: 999,
+            path: ROUTES.DASHBOARD.UTILITY.DEVICE_EDIT,
+            title: "sidebar.utility.deviceEdit",
+            showInSidebar: true,
+            component: DeviceEdit,
+          },
+        ],
       },
       {
         id: 99920,

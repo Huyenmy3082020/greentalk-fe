@@ -64,4 +64,7 @@ export const QUERY_KEYS = {
   UNIT: {
     GET_LIST: ["unit", "lists"] as const,
   },
+  DEVICE: {
+    LIST: ["device", "list"] as const,
+  },
 } as const;

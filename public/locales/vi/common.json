@@ -90,7 +90,8 @@
       "controlListDetail": "Chi tiết danh sách điều khiển",
       "userUpdate": "Cập nhật người dùng",
       "cyclePatternList": "Danh sách mẫu chu kỳ",
-      "cyclePatternEdit": "Chỉnh sửa mẫu chu kỳ"
+      "cyclePatternEdit": "Chỉnh sửa mẫu chu kỳ",
+      "deviceEdit": "Chỉnh sửa thiết bị"
     }
   },
   "header": {

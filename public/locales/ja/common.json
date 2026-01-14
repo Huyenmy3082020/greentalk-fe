@@ -90,7 +90,8 @@
       "controlListDetail": "制御詳細",
       "userUpdate": "ユーザ更新",
       "cyclePatternList": "サイクルパターン一覧",
-      "cyclePatternEdit": "サイクルパターン編集"
+      "cyclePatternEdit": "サイクルパターン編集",
+      "deviceEdit": "デバイス編集"
     }
   },
   "header": {

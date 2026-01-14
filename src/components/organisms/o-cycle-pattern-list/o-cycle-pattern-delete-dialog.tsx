@@ -4,7 +4,7 @@ import type { CyclePatternList } from "@/types";
 import type { Row } from "@tanstack/react-table";
 
 import { ADialog } from "@/components/atoms/a-dialog";
-import { useCyclePatternMutations } from "@/services/hooks/use-cycle-pattern";
+import { useCyclePatternMutations } from "@/services/hooks";
 
 interface OCyclePatternDeleteDialogProps {
   open?: boolean;
