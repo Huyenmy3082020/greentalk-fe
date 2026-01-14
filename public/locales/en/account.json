@@ -61,5 +61,10 @@
     "demandGraph": "Demand Graph",
     "managementGraph": "Management Graph",
     "list": "List"
+  },
+  "validation": {
+    "usernameRequired": "User name is required.",
+    "usernameMaxLength": "Username must not exceed 24 characters.",
+    "usernameInvalidChars": "Username contains prohibited characters."
   }
 }

@@ -16,11 +16,18 @@ interface MEmailAlarmConfigProps {
   config: EmailAlarmConfig;
   onChange: (config: EmailAlarmConfig) => void;
   number: number;
+  error?: string;
 }
 
-export const MEmailAlarmConfig = ({ title, config, onChange, number }: MEmailAlarmConfigProps) => {
+export const MEmailAlarmConfig = ({
+  title,
+  config,
+  onChange,
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
+  number: _number,
+  error,
+}: MEmailAlarmConfigProps) => {
   const { t } = useTranslation("account");
-  console.log(number);
 
   const dayOptions = React.useMemo(
     () => [
@@ -110,6 +117,9 @@ export const MEmailAlarmConfig = ({ title, config, onChange, number }: MEmailAla
           />
         </div>
       </div>
+
+      {/* Error message */}
+      {error && <p className="text-sm text-destructive">{error}</p>}
     </div>
   );
 };

@@ -61,5 +61,10 @@
     "demandGraph": "Biểu Đồ Nhu Cầu",
     "managementGraph": "Biểu Đồ Quản Lý",
     "list": "Danh Sách"
+  },
+  "validation": {
+    "usernameRequired": "Tên người dùng là bắt buộc.",
+    "usernameMaxLength": "Tên người dùng không vượt quá 24 ký tự.",
+    "usernameInvalidChars": "Tên người dùng chứa ký tự không hợp lệ."
   }
 }
