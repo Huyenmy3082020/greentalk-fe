@@ -94,13 +94,12 @@ axiosInstance.interceptors.response.use(
     const originalRequest = error.config as CustomAxiosRequestConfig;
     const statusCode = error.response.status;
 
-    const appError = handleError(error, false);
-
     const requestUrl = originalRequest?.url ?? "";
     const isRefreshEndpoint = requestUrl.includes(API_ENDPOINTS.AUTH.REFRESH);
 
     // If the refresh-token endpoint itself fails with 401, we cannot recover.
     if (statusCode === 401 && isRefreshEndpoint) {
+      const appError = handleError(error, false);
       handleAuthError(appError);
       return Promise.reject(error);
     }
@@ -163,7 +162,7 @@ axiosInstance.interceptors.response.use(
     // Handle 403 Forbidden
     // ----------------------------------------
     if (statusCode === 403) {
-      const appError = handleError(error, false);
+      const appError = handleError(error, true);
       handleAuthError(appError); // Show toast + redirect
       return Promise.reject(error);
     }
@@ -172,6 +171,7 @@ axiosInstance.interceptors.response.use(
     // Handle other errors (400, 404, 422, etc.)
     // ----------------------------------------
     // Don't show the toast automatically, let the component handle it itself
+    handleError(error, true);
     return Promise.reject(error);
   },
 );
