@@ -40,4 +40,39 @@ export const accountSettingsSchema = (t: TFunction) =>
     emailConfigs: z.array(emailAlarmConfigSchema()),
   });
 
+/**
+ * Change password form schema
+ */
+export const changePasswordSchema = (t: TFunction) =>
+  z
+    .object({
+      currentPassword: z
+        .string()
+        .min(1, {
+          message: t("changePassword.validation.requiredCurrentPassword", { ns: "account" }),
+        })
+        .refine((val) => !PROHIBITED_CHARS_REGEX.test(val), {
+          message: t("changePassword.validation.passwordInvalidChars", { ns: "account" }),
+        }),
+      newPassword: z
+        .string()
+        .min(1, { message: t("changePassword.validation.requiredNewPassword", { ns: "account" }) })
+        .refine((val) => !PROHIBITED_CHARS_REGEX.test(val), {
+          message: t("changePassword.validation.newPasswordInvalidChars", { ns: "account" }),
+        }),
+      confirmNewPassword: z
+        .string()
+        .min(1, {
+          message: t("changePassword.validation.requiredConfirmNewPassword", { ns: "account" }),
+        })
+        .refine((val) => !PROHIBITED_CHARS_REGEX.test(val), {
+          message: t("changePassword.validation.confirmNewPasswordInvalidChars", { ns: "account" }),
+        }),
+    })
+    .refine((values) => values.newPassword === values.confirmNewPassword, {
+      path: ["confirmNewPassword"],
+      message: t("changePassword.validation.passwordMismatch", { ns: "account" }),
+    });
+
+export type ChangePasswordFormData = z.infer<ReturnType<typeof changePasswordSchema>>;
 export type AccountSettingsFormData = z.infer<ReturnType<typeof accountSettingsSchema>>;
