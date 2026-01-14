@@ -6,23 +6,34 @@ import { AButton } from "./a-button";
 
 import type { AButtonDeleteRowsProps } from "./a-button.types";
 
-import { Separator } from "@/components/ui/separator";
+import { ButtonGroup } from "@/components/ui/button-group";
 import { cn } from "@/lib/utils";
 
 export const AButtonDeleteRows = React.forwardRef<HTMLButtonElement, AButtonDeleteRowsProps>(
-  ({ selectedRows = 0, ...props }, ref) => {
+  ({ selectedRows = 0, onClearSelectedRows, disabled, onDelete }, ref) => {
     const { t } = useTranslation("common");
     return (
-      <AButton
-        ref={ref}
-        variant="outline"
-        className={cn("gap-2 text-red-500 border-red-500", "hover:text-red-500")}
-        {...props}
-      >
-        {t("button.deleteCount", { count: selectedRows })}
-        <Separator orientation="vertical" className="bg-red-500" />
-        <X className="h-4 w-4" />
-      </AButton>
+      <ButtonGroup>
+        <AButton
+          ref={ref}
+          variant="outline"
+          className={cn("gap-2 text-red-500 border-red-500", "hover:text-white hover:bg-red-500")}
+          disabled={disabled}
+          onClick={onDelete}
+        >
+          {selectedRows > 0 ? t("button.deleteCount", { count: selectedRows }) : t("button.delete")}
+        </AButton>
+        {selectedRows > 0 && onClearSelectedRows && (
+          <AButton
+            variant="outline"
+            className={cn("gap-2 text-red-500 border-red-500", "hover:text-white hover:bg-red-500")}
+            onClick={onClearSelectedRows}
+            disabled={disabled}
+          >
+            <X className="h-4 w-4" />
+          </AButton>
+        )}
+      </ButtonGroup>
     );
   },
 );

@@ -22,8 +22,9 @@ export const AButton = React.forwardRef<HTMLButtonElement, AButtonProps>(
         disabled={disabled || loading}
         aria-busy={loading || undefined}
         className={cn(
-          "cursor-pointer ",
+          "cursor-pointer",
           "focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-2",
+          "disabled:cursor-not-allowed",
           className,
         )}
         {...props}

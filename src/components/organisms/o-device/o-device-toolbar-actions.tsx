@@ -29,7 +29,7 @@ export const ODeviceToolbarActions = ({
   return (
     <ATableToolbar table={table} className="flex items-center gap-2">
       {selectedRows > 0 && (
-        <AButtonDeleteRows selectedRows={selectedRows} onClick={onClickDelete} />
+        <AButtonDeleteRows selectedRows={selectedRows} onDelete={onClickDelete} />
       )}
 
       <AButtonFilter open={showFilter} onClick={onToggleFilter} />
