@@ -90,7 +90,8 @@
       "controlListDetail": "Control List Detail",
       "userUpdate": "User Update",
       "cyclePatternList": "Cycle Pattern List",
-      "cyclePatternEdit": "Cycle Pattern Edit"
+      "cyclePatternEdit": "Cycle Pattern Edit",
+      "deviceEdit": "Device Edit"
     }
   },
   "header": {

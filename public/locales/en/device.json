@@ -1,0 +1,11 @@
+{
+  "deviceName": "Device Name",
+  "deviceId": "Device ID",
+  "makerName": "Maker Name",
+  "deviceProductName": "Device Product Name",
+  "deviceParentName": "Device Parent Name",
+  "newRegistration": "New Registration",
+  "deviceSetting": "Device Setting",
+  "deviceSettingSize": "Device Setting Size",
+  "pointSettingSize": "Point Setting Size"
+}

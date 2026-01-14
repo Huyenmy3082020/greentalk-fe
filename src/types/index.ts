@@ -13,3 +13,4 @@ export * from "./point-group.types";
 export * from "./data-type.types";
 export * from "./unit.types";
 export * from "./point.types";
+export * from "./device.types";

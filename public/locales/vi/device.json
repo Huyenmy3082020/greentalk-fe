@@ -1,0 +1,11 @@
+{
+  "deviceName": "Tên thiết bị",
+  "deviceId": "ID thiết bị",
+  "makerName": "Nhà sản xuất",
+  "deviceProductName": "Tên sản phẩm",
+  "deviceParentName": "Thiết bị cha",
+  "newRegistration": "Đăng ký mới",
+  "deviceSetting": "Cài đặt thiết bị",
+  "deviceSettingSize": "Kích thước cài đặt thiết bị",
+  "pointSettingSize": "Kích thước cài đặt điểm"
+}
