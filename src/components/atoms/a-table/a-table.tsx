@@ -1,6 +1,8 @@
 import { flexRender, type Table as TanstackTable } from "@tanstack/react-table";
 import { useTranslation } from "react-i18next";
 
+import { ALoading } from "../a-loading";
+
 import { ATablePagination } from "./a-table-pagination";
 
 import type * as React from "react";
@@ -16,7 +18,7 @@ import {
 import { getCommonPinningStyles } from "@/lib/helpers/table-helper";
 import { cn } from "@/lib/utils";
 
-interface DataTableProps<TData> extends React.ComponentProps<"div"> {
+interface ATableProps<TData> extends React.ComponentProps<"div"> {
   /**
    * Fully configured TanStack table instance.
    *
@@ -36,6 +38,11 @@ interface DataTableProps<TData> extends React.ComponentProps<"div"> {
    * Some screens want a simple client-side table without pagination UI.
    */
   withPagination?: boolean;
+  /**
+   * Whether the table is loading.
+   * Default: false.
+   */
+  isLoading?: boolean;
 }
 
 export function ATable<TData>({
@@ -44,8 +51,9 @@ export function ATable<TData>({
   withPagination = false,
   children,
   className,
+  isLoading = false,
   ...props
-}: DataTableProps<TData>) {
+}: ATableProps<TData>) {
   const { t } = useTranslation("common");
 
   return (
@@ -63,8 +71,8 @@ export function ATable<TData>({
       {...props}
     >
       {children}
-      <div className="overflow-hidden rounded-2xl p-4 bg-white shadow-sm [&_[data-slot=table-container]]:pb-4">
-        <Table>
+      <div className="overflow-hidden rounded-2xl p-4 bg-white shadow-sm [&_[data-slot=table-container]]:pb-4 ">
+        <Table className="relative">
           <TableHeader className="[&_tr]:border-none">
             {table.getHeaderGroups().map((headerGroup) => (
               <TableRow key={headerGroup.id}>
@@ -76,7 +84,10 @@ export function ATable<TData>({
                       ...getCommonPinningStyles({ column: header.column }),
                       maxWidth: header.column.columnDef.maxSize,
                     }}
-                    className="bg-gray-100 px-4"
+                    className={cn("bg-gray-100 px-4 border-b border-b-gray-100", {
+                      "bg-green-50 text-primary border-b border-b-primary/50 hover:bg-green-50 hover:text-primary [&_svg]:text-primary":
+                        !!header.column.getIsSorted(),
+                    })}
                   >
                     {header.isPlaceholder
                       ? null
@@ -112,6 +123,11 @@ export function ATable<TData>({
               </TableRow>
             )}
           </TableBody>
+          {isLoading && (
+            <div className="absolute inset-0 flex items-center justify-center bg-white/50">
+              <ALoading className="size-6" />
+            </div>
+          )}
         </Table>
       </div>
       <div className="flex flex-col gap-2.5">

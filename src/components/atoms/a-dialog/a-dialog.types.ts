@@ -9,11 +9,11 @@ import type { AButtonVariant } from "../a-button";
  * - Button variant to control the primary action appearance
  * - Controlled open state via `open` and `onOpenChange`
  */
-export type DialogProps = {
+export type ADialogProps = {
   /** Optional trigger element to open the dialog. */
   children?: React.ReactNode;
   /** Dialog title displayed in the header. */
-  title: string;
+  title?: string;
   /** Optional description text shown under the title. */
   description?: string;
   /** Label for the cancel button. Falls back to i18n default when omitted. */
@@ -30,7 +30,10 @@ export type DialogProps = {
   cancelButtonProps?: React.ButtonHTMLAttributes<HTMLButtonElement>;
   /** Extra props passed to the primary action button element. */
   actionButtonProps?: React.ButtonHTMLAttributes<HTMLButtonElement>;
-
+  /** Callback fired when the cancel button is clicked. */
   onCancel?: () => void;
+  /** Callback fired when the primary action button is clicked. */
   onAction?: () => void;
+  /** Whether the dialog is in a loading state. */
+  isLoading?: boolean;
 };

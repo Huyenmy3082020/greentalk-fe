@@ -1,9 +1,7 @@
-import { useTranslation } from "react-i18next";
-
 import type { PointInfo } from "@/types";
 import type { Row } from "@tanstack/react-table";
 
-import { ADialog } from "@/components/atoms/a-dialog";
+import { MConfirmDeleteDialog } from "@/components/molecules/m-dialog/m-confirm-delete-dialog";
 import { usePointInfoMutations } from "@/services/hooks";
 
 interface ODeletePointDialogProps {
@@ -19,26 +17,21 @@ export const ODeletePointDialog = ({
   onOpenChange,
   onSuccess,
 }: ODeletePointDialogProps) => {
-  const { t } = useTranslation("point-info");
-  const { removeMany, isDeleting } = usePointInfoMutations();
+  const { remove, isDeleting } = usePointInfoMutations();
 
   const handleDeletePoint = async () => {
-    await removeMany(points.map((p) => p.id));
+    if (!points.length) return;
+    await remove(points.map((p) => String(p.pointId)));
     onSuccess?.();
     onOpenChange?.(false);
   };
 
   return (
-    <ADialog
+    <MConfirmDeleteDialog
       open={open}
+      isLoading={isDeleting}
       onOpenChange={onOpenChange}
-      title={t("confirmDelete.title")}
-      cancelText={t("confirmDelete.cancel")}
-      actionText={t("confirmDelete.confirm")}
-      description={t("confirmDelete.message")}
-      actionButtonProps={{ disabled: isDeleting }}
-      onAction={handleDeletePoint}
-      variant="destructive"
+      onDelete={handleDeletePoint}
     />
   );
 };

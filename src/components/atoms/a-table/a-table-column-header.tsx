@@ -1,17 +1,12 @@
 "use client";
 
-import { ChevronDown, ChevronsUpDown, ChevronUp, EyeOff, X } from "lucide-react";
-import { useTranslation } from "react-i18next";
+import { ChevronDown, ChevronsUpDown, ChevronUp } from "lucide-react";
 
+import { AButton } from "../a-button";
+
+import type { DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
 import type { Column } from "@tanstack/react-table";
 
-import {
-  DropdownMenu,
-  DropdownMenuCheckboxItem,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu";
 import { cn } from "@/lib/utils";
 
 export interface ATableColumnHeaderProps<TData, TValue> extends React.ComponentProps<
@@ -36,80 +31,48 @@ export function ATableColumnHeader<TData, TValue>({
   className,
   ...props
 }: ATableColumnHeaderProps<TData, TValue>) {
-  const { t } = useTranslation("common");
-
   if (!column.getCanSort() && !column.getCanHide()) {
     return <div className={cn(className)}>{label}</div>;
   }
 
   return (
-    <DropdownMenu>
-      <DropdownMenuTrigger
-        className={cn(
-          "w-full flex h-auto items-center justify-between gap-1.5 rounded-md py-2.5 hover:bg-accent focus:outline-none focus:ring-0 focus:ring-ring data-[state=open]:bg-accent [&_svg]:size-5 [&_svg]:shrink-0 [&_svg]:text-muted-foreground cursor-pointer",
-          className,
-        )}
-        {...props}
-      >
-        <div className="[&_p]:leading-[18px]">
-          <p>{label}</p>
-          <p>{subLabel}</p>
-        </div>
-        {column.getCanSort() &&
-          (column.getIsSorted() === "desc" ? (
-            <ChevronDown />
-          ) : column.getIsSorted() === "asc" ? (
-            <ChevronUp />
-          ) : (
-            <ChevronsUpDown />
-          ))}
-      </DropdownMenuTrigger>
-      <DropdownMenuContent align="start" className="w-28">
-        {column.getCanSort() && (
-          <>
-            {/* Asc/Desc update TanStack sorting state (see `useTable()` for URL sync). */}
-            <DropdownMenuCheckboxItem
-              className="relative pr-8 pl-2 [&>span:first-child]:right-2 [&>span:first-child]:left-auto [&_svg]:text-muted-foreground cursor-pointer"
-              checked={column.getIsSorted() === "asc"}
-              onClick={() => column.toggleSorting(false)}
-            >
-              <ChevronUp />
-              {t("table.columnHeader.asc")}
-            </DropdownMenuCheckboxItem>
-            <DropdownMenuCheckboxItem
-              className="relative pr-8 pl-2 [&>span:first-child]:right-2 [&>span:first-child]:left-auto [&_svg]:text-muted-foreground cursor-pointer"
-              checked={column.getIsSorted() === "desc"}
-              onClick={() => column.toggleSorting(true)}
-            >
-              <ChevronDown />
-              {t("table.columnHeader.desc")}
-            </DropdownMenuCheckboxItem>
-            {column.getIsSorted() && (
-              <DropdownMenuItem
-                className="pl-2 [&_svg]:text-muted-foreground"
-                onClick={() => column.clearSorting()}
-              >
-                <X />
-                {t("table.columnHeader.reset")}
-              </DropdownMenuItem>
-            )}
-          </>
-        )}
-        {column.getCanHide() && (
-          /**
-           * Hide toggles column visibility (does not affect data / filtering).
-           * ViewOptions offers similar functionality across all columns.
-           */
-          <DropdownMenuCheckboxItem
-            className="relative pr-8 pl-2 [&>span:first-child]:right-2 [&>span:first-child]:left-auto [&_svg]:text-muted-foreground cursor-pointer"
-            checked={!column.getIsVisible()}
-            onClick={() => column.toggleVisibility(false)}
-          >
-            <EyeOff />
-            {t("table.columnHeader.hide")}
-          </DropdownMenuCheckboxItem>
-        )}
-      </DropdownMenuContent>
-    </DropdownMenu>
+    <AButton
+      variant="ghost"
+      className={cn(
+        "px-0! w-full flex h-auto items-center justify-between gap-1.5 rounded-none py-2.5 focus:outline-none focus:ring-0 focus:ring-ring data-[state=open]:bg-accent [&_svg]:size-5 [&_svg]:shrink-0 [&_svg]:text-muted-foreground cursor-pointer hover:bg-transparent",
+        {
+          "hover:text-primary": !!column.getIsSorted(),
+        },
+        className,
+      )}
+      onClick={(e) => {
+        if (!column.getCanSort()) return;
+        e.stopPropagation();
+        e.preventDefault();
+
+        const isSorted = column.getIsSorted();
+        if (!isSorted) {
+          column.toggleSorting(true);
+        } else if (isSorted === "desc") {
+          column.toggleSorting(false);
+        } else if (isSorted === "asc") {
+          column.clearSorting();
+        }
+      }}
+      {...props}
+    >
+      <div className="[&_p]:leading-[18px]">
+        <p>{label}</p>
+        <p>{subLabel}</p>
+      </div>
+      {column.getCanSort() &&
+        (column.getIsSorted() === "desc" ? (
+          <ChevronDown />
+        ) : column.getIsSorted() === "asc" ? (
+          <ChevronUp />
+        ) : (
+          <ChevronsUpDown />
+        ))}
+    </AButton>
   );
 }

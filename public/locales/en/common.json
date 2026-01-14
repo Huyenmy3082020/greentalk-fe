@@ -203,5 +203,9 @@
     "noResults": "No results.",
     "search": "Search..."
   },
-  "initialize": "Initialize"
+  "initialize": "Initialize",
+  "confirmDelete": {
+    "title": "Are you sure you want to delete the selected data?",
+    "message": "This action cannot be undone. The deleted data will be permanently removed from the server."
+  }
 }

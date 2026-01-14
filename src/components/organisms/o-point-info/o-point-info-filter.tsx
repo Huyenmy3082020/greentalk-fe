@@ -1,35 +1,18 @@
 import React from "react";
 import { useTranslation } from "react-i18next";
 
-import type { FilterPointInfo } from "@/types";
+import type { PointInfoListRequest } from "@/types";
 
-import { AMultiSelect } from "@/components/atoms/a-multi-select";
-import { ASelect } from "@/components/atoms/a-select";
+import { AMultiSelect, type AMultiSelectOption } from "@/components/atoms/a-multi-select";
+import { ASelect, type ASelectOption } from "@/components/atoms/a-select";
 import { MCardFilter } from "@/components/molecules/m-card-filter";
-
-const POINT_TYPES = [
-  { value: "Pi", label: "Pi" },
-  { value: "Ai", label: "Ai" },
-  { value: "Ai Enum", label: "Ai Enum" },
-  { value: "Do", label: "Do" },
-  { value: "Ao", label: "Ao" },
-];
-
-const UNITS = [
-  { value: "kWh", label: "kWh" },
-  { value: "kW", label: "kW" },
-  { value: "%", label: "%" },
-];
-
-const GROUPS = [
-  { value: "group1", label: "グループ1" },
-  { value: "group2", label: "グループ2" },
-];
+import { usePointGroupQuery, useUnitQuery } from "@/services/hooks";
+import { usePointTypeQuery } from "@/services/hooks/use-point";
 
 interface Props {
   open?: boolean;
-  filter: FilterPointInfo;
-  onFilter: (filter: FilterPointInfo) => void;
+  filter: PointInfoListRequest;
+  onFilter: (filter: PointInfoListRequest) => void;
   onRest: () => void;
   onOpenChange?: (open: boolean) => void;
 }
@@ -37,12 +20,38 @@ interface Props {
 export const OPointInfoFilter = ({ filter, open, onFilter, onRest, onOpenChange }: Props) => {
   const { t } = useTranslation("point-info");
 
-  const [filterPoint, setFilterPoint] = React.useState<FilterPointInfo>(filter);
+  const { data: pointGroups } = usePointGroupQuery();
+  const { data: pointTypes } = usePointTypeQuery();
+  const { data: units } = useUnitQuery();
 
-  React.useEffect(() => {
-    if (!open) return;
-    setFilterPoint(filter);
-  }, [open, filter]);
+  const [filterPoint, setFilterPoint] = React.useState<PointInfoListRequest>(filter);
+
+  const pointGroupOptions: ASelectOption[] = React.useMemo(() => {
+    return (
+      pointGroups?.map((item) => ({
+        value: item.id.toString(),
+        label: item.name,
+      })) ?? []
+    );
+  }, [pointGroups]);
+
+  const pointTypeOptions: AMultiSelectOption[] = React.useMemo(() => {
+    return (
+      pointTypes?.map((item) => ({
+        value: item.pointTypeId.toString(),
+        label: item.pointTypeName,
+      })) ?? []
+    );
+  }, [pointTypes]);
+
+  const unitOptions: AMultiSelectOption[] = React.useMemo(() => {
+    return (
+      units?.map((item) => ({
+        value: item.unitId.toString(),
+        label: item.unitName,
+      })) ?? []
+    );
+  }, [units]);
 
   /**
    * Apply current filter selections.
@@ -57,9 +66,14 @@ export const OPointInfoFilter = ({ filter, open, onFilter, onRest, onOpenChange 
    * @param _unused - No params.
    */
   const handleReset = () => {
-    setFilterPoint({ groupId: "", type: [], unit: [] });
+    setFilterPoint({ ...filter, group: "", type: [], unitIds: [] });
     onRest();
   };
+
+  React.useEffect(() => {
+    if (!open) return;
+    setFilterPoint(filter);
+  }, [open, filter]);
 
   return (
     <MCardFilter
@@ -67,14 +81,17 @@ export const OPointInfoFilter = ({ filter, open, onFilter, onRest, onOpenChange 
       onOpenChange={onOpenChange}
       onReset={handleReset}
       onApply={handleApply}
+      classNames={{
+        content: "grid-cols-3",
+      }}
     >
       <ASelect
-        id="groupId"
+        id="group"
         label={t("group")}
         placeholder={t("group")}
-        value={filterPoint.groupId}
-        onChange={(value) => setFilterPoint((prev) => ({ ...prev, groupId: value }))}
-        options={GROUPS}
+        value={filterPoint.group}
+        onChange={(value) => setFilterPoint((prev) => ({ ...prev, group: value }))}
+        options={pointGroupOptions}
         classNames={{
           label: "bg-card",
         }}
@@ -83,21 +100,28 @@ export const OPointInfoFilter = ({ filter, open, onFilter, onRest, onOpenChange 
         id="type"
         label={t("pointType")}
         placeholder={t("pointType")}
-        onChange={(selected: string[]) => setFilterPoint((prev) => ({ ...prev, type: selected }))}
-        selected={filterPoint.type}
-        options={POINT_TYPES}
+        onChange={(selected: string[]) =>
+          setFilterPoint((prev) => ({ ...prev, type: selected.map((type) => parseInt(type)) }))
+        }
+        selected={filterPoint.type.map((type) => type.toString())}
+        options={pointTypeOptions}
         showSearch={false}
         classNames={{
           label: "bg-card",
         }}
       />
       <AMultiSelect
-        id="unit"
+        id="unitIds"
         label={t("unit")}
         placeholder={t("unit")}
-        onChange={(selected: string[]) => setFilterPoint((prev) => ({ ...prev, unit: selected }))}
-        selected={filterPoint.unit}
-        options={UNITS}
+        onChange={(selected: string[]) =>
+          setFilterPoint((prev) => ({
+            ...prev,
+            unitIds: selected.map((unitId) => parseInt(unitId)),
+          }))
+        }
+        selected={filterPoint.unitIds.map((unitId) => unitId.toString())}
+        options={unitOptions}
         showSearch={false}
         classNames={{
           label: "bg-card",

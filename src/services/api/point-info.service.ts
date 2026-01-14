@@ -1,4 +1,10 @@
-import type { PointInfo, PointInfoUpsertPayload } from "@/types";
+import type {
+  ApiResponse,
+  PointInfo,
+  PointInfoListRequest,
+  PointInfoListResponse,
+  PointInfoUpsertPayload,
+} from "@/types";
 
 import { API_ENDPOINTS } from "@/lib/configs";
 import { del, get, post, put } from "@/services/axios";
@@ -7,8 +13,10 @@ export const pointInfoService = {
   /**
    * Get point info list
    */
-  async getPointInfoList(): Promise<PointInfo[]> {
-    const response = await get<PointInfo[]>(API_ENDPOINTS.POINT_INFO.GET_LIST);
+  async getPointInfoList(payload?: PointInfoListRequest): Promise<PointInfoListResponse> {
+    const response = await post<PointInfoListResponse>(API_ENDPOINTS.POINT_INFO.GET_LIST, {
+      ...payload,
+    });
     return response.data;
   },
   /**
@@ -41,8 +49,12 @@ export const pointInfoService = {
   /**
    * Delete point info
    */
-  async deletePointInfo(pointInfoId: number): Promise<void> {
-    const response = await del<void>(API_ENDPOINTS.POINT_INFO.DELETE(String(pointInfoId)));
-    return response.data;
+  async deletePointInfo(pointInfoIds: string[]): Promise<ApiResponse<void>> {
+    const payload = {
+      checkboxList: pointInfoIds,
+    };
+    return await del<void>(API_ENDPOINTS.POINT_INFO.DELETE, {
+      data: payload,
+    });
   },
 };
