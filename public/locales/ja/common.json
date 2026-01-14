@@ -1,6 +1,6 @@
 {
   "button": {
-    "cancel": "キャンセル",
+    "cancel": "中止",
     "continue": "続く",
     "confirm": "確認",
     "agree": "同意",
@@ -203,5 +203,9 @@
     "noResults": "結果がありません。",
     "search": "検索..."
   },
-  "initialize": "初期化"
+  "initialize": "初期化",
+  "confirmDelete": {
+    "title": "選択したデータを削除してもよろしいですか？",
+    "message": "この操作は元に戻すことが出来ません。削除されたデータはサーバーから完全に消去されます。"
+  }
 }

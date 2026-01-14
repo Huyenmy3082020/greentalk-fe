@@ -1,6 +1,6 @@
 {
   "button": {
-    "cancel": "Đóng",
+    "cancel": "Thoát",
     "continue": "Tiếp tục",
     "confirm": "Xác nhận",
     "agree": "Đồng ý",
@@ -203,5 +203,9 @@
     "noResults": "Không tìm thấy kết quả.",
     "search": "Tìm kiếm..."
   },
-  "initialize": "Khởi tạo"
+  "initialize": "Khởi tạo",
+  "confirmDelete": {
+    "title": "Bạn có chắc chắn muốn xóa dữ liệu đã chọn không?",
+    "message": "Thao tác này không thể hoàn tác. Dữ liệu đã bị xóa sẽ được loại bỏ hoàn toàn khỏi máy chủ."
+  }
 }

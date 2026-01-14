@@ -4,10 +4,9 @@
   "pointName": "ポイント名称",
   "type": "ポイント種別",
   "unit": "単位",
-  "device": "デバイス／PCL情報",
+  "device": "デバイス/PCL情報",
   "demand": "計算順序",
   "newRegistration": "新規登録",
-  "filter": "フィルター",
   "search": "検索",
   "searchPlaceholder": "ポイントを検索",
   "selected": "選択済み",
@@ -23,16 +22,6 @@
   "reset": "リセット",
   "group": "グループ",
   "pointType": "ポイント種別",
-  "confirmDelete": {
-    "title": "選択したデータを削除してもよろしいですか？",
-    "message": "この操作は元に戻すことが出来ません。削除されたデータはサーバーから完全に消去されます。",
-    "confirm": "削除 ",
-    "cancel": "中止"
-  },
-  "filterSection": {
-    "apply": "検索",
-    "reset": "リセット"
-  },
   "pointStatus": "ポイント状態",
   "deviceName": "デバイス名称",
   "deviceMaker": "デバイスメーカー",
