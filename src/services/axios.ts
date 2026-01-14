@@ -5,22 +5,25 @@ import axios, {
   type AxiosError,
 } from "axios";
 
-import { authService } from "./api";
-
 import type { ApiResponse } from "@/types";
 
-import { ENV } from "@/lib/configs";
+import { API_ENDPOINTS, ENV } from "@/lib/configs";
 import { handleAuthError, handleError } from "@/lib/error-handler";
 import i18n from "@/lib/i18n";
 
 /** Extended config để track retry status */
 interface CustomAxiosRequestConfig extends InternalAxiosRequestConfig {
   _retry?: boolean;
+  /**
+   * Skip 401 refresh-token handling for this request.
+   * Used for refresh-token endpoint itself to avoid deadlock/loop.
+   */
+  _skipAuthRefresh?: boolean;
 }
 
 /** Queue item cho pending requests khi đang refresh token */
 interface QueueItem {
-  resolve: (config: InternalAxiosRequestConfig) => void;
+  resolve: () => void;
   reject: (error: AxiosError) => void;
 }
 
@@ -43,8 +46,7 @@ const processQueue = (error: AxiosError | null): void => {
     if (error) {
       prom.reject(error);
     } else {
-      // Resolve with the original config, axios will automatically retry
-      prom.resolve({} as InternalAxiosRequestConfig);
+      prom.resolve();
     }
   });
 
@@ -92,17 +94,37 @@ axiosInstance.interceptors.response.use(
     const originalRequest = error.config as CustomAxiosRequestConfig;
     const statusCode = error.response.status;
 
-    const appError = handleError(error, true);
+    const appError = handleError(error, false);
 
-    if (statusCode === 401 && originalRequest && !originalRequest._retry) {
+    const requestUrl = originalRequest?.url ?? "";
+    const isRefreshEndpoint = requestUrl.includes(API_ENDPOINTS.AUTH.REFRESH);
+
+    // If the refresh-token endpoint itself fails with 401, we cannot recover.
+    if (statusCode === 401 && isRefreshEndpoint) {
+      handleAuthError(appError);
+      return Promise.reject(error);
+    }
+
+    if (
+      statusCode === 401 &&
+      originalRequest &&
+      !originalRequest._retry &&
+      !originalRequest._skipAuthRefresh
+    ) {
       /**
        * If you are refreshing the token, queue this request again
        * When refresh is complete, all requests in the queue will be retried
        */
 
       if (isRefreshing) {
-        return new Promise<InternalAxiosRequestConfig>((resolve, reject) => {
-          failedQueue.push({ resolve, reject });
+        // Mark as retried so if it still 401 after refresh we don't loop.
+        originalRequest._retry = true;
+
+        return new Promise<void>((resolve, reject) => {
+          failedQueue.push({
+            resolve: () => resolve(),
+            reject: (err) => reject(err),
+          });
         }).then(() => {
           // Retry request with original config
           return axiosInstance(originalRequest);
@@ -113,17 +135,23 @@ axiosInstance.interceptors.response.use(
       isRefreshing = true;
 
       try {
-        // Call refresh token API
-        await authService.refreshToken();
-        // Refresh success - handle queue
+        // Call refresh token API (skip refresh handling to avoid deadlock/loop)
+        await axiosInstance.post(API_ENDPOINTS.AUTH.REFRESH, {}, {
+          withCredentials: true,
+          _skipAuthRefresh: true,
+        } as AxiosRequestConfig);
+
+        // Refresh success - handle queue, then retry the original request
         processQueue(null);
-        // Retry request with original config
+
         return axiosInstance(originalRequest);
       } catch (refreshError) {
         // Refresh failed - reject all requests in queue
         processQueue(refreshError as AxiosError);
-        // Refresh failed - reject all requests in queue
-        handleAuthError(appError);
+
+        const refreshAppError = handleError(refreshError, false);
+        handleAuthError(refreshAppError);
+
         return Promise.reject(refreshError);
       } finally {
         // Reset refresh status
