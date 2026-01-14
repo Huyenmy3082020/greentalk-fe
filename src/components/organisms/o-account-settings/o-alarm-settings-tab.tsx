@@ -5,9 +5,9 @@ import { useTranslation } from "react-i18next";
 
 import type { AccountSettingsFormData } from "./o-account-settings-schema";
 
+import { ASwitch } from "@/components/atoms/a-switch";
 import { Body2 } from "@/components/atoms/a-typography";
 import { MEmailAlarmConfig } from "@/components/molecules/m-email-alarm-config";
-import { Switch } from "@/components/ui/switch";
 
 interface OAlarmSettingsTabProps {
   form: UseFormReturn<AccountSettingsFormData>;
@@ -30,7 +30,7 @@ export const OAlarmSettingsTab = ({ form }: OAlarmSettingsTabProps) => {
           name="popupEnabled"
           control={form.control}
           render={({ field }) => (
-            <Switch
+            <ASwitch
               checked={field.value}
               onCheckedChange={field.onChange}
               className={`

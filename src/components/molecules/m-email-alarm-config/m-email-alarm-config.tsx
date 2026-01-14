@@ -6,6 +6,7 @@ import { MSelectHour } from "../m-select-hour";
 
 import type { EmailAlarmConfig } from "@/types";
 
+import { AFieldError } from "@/components/atoms/a-field";
 import { AInput } from "@/components/atoms/a-input";
 import { AMultiSelect } from "@/components/atoms/a-multi-select";
 import { Subtitle1 } from "@/components/atoms/a-typography";
@@ -23,7 +24,7 @@ export const MEmailAlarmConfig = ({
   title,
   config,
   onChange,
-  // eslint-disable-next-line @typescript-eslint/no-unused-vars
+
   number: _number,
   error,
 }: MEmailAlarmConfigProps) => {
@@ -119,7 +120,7 @@ export const MEmailAlarmConfig = ({
       </div>
 
       {/* Error message */}
-      {error && <p className="text-sm text-destructive">{error}</p>}
+      {error && <AFieldError>{error}</AFieldError>}
     </div>
   );
 };
