@@ -1,8 +1,14 @@
 import { keepPreviousData, useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 
-import type { PointInfoListRequest, PointInfoListResponse, PointInfoUpsertPayload } from "@/types";
+import type {
+  ApiResponse,
+  PointInfoListRequest,
+  PointInfoListResponse,
+  PointInfoUpsertPayload,
+} from "@/types";
 
 import { QUERY_KEYS } from "@/lib/configs/query-keys";
+import { notification } from "@/lib/notification";
 import { pointInfoService } from "@/services/api";
 
 interface UpdatePointInfoVariables {
@@ -41,7 +47,7 @@ export const usePointInfoMutations = () => {
   const invalidatePointInfoList = async () => {
     await queryClient.invalidateQueries({
       queryKey: QUERY_KEYS.POINT_INFO.GET_LIST(),
-      exact: true,
+      exact: false,
     });
   };
 
@@ -62,19 +68,10 @@ export const usePointInfoMutations = () => {
   });
 
   const deleteMutation = useMutation({
-    mutationFn: (pointInfoId: number) => pointInfoService.deletePointInfo(pointInfoId),
-    onSuccess: async () => {
+    mutationFn: (pointInfoIds: string[]) => pointInfoService.deletePointInfo(pointInfoIds),
+    onSuccess: async (data: ApiResponse<void>) => {
       await invalidatePointInfoList();
-    },
-  });
-
-  const deleteManyMutation = useMutation({
-    mutationFn: async (pointInfoIds: number[]) => {
-      // Xử lý parallel với error handling
-      await Promise.allSettled(pointInfoIds.map((id) => pointInfoService.deletePointInfo(id)));
-    },
-    onSuccess: async () => {
-      await invalidatePointInfoList();
+      notification.success(data.message);
     },
   });
 
@@ -95,16 +92,7 @@ export const usePointInfoMutations = () => {
     isDeleting: deleteMutation.isPending,
     deleteError: deleteMutation.error,
 
-    // Delete many
-    removeMany: deleteManyMutation.mutateAsync,
-    isDeletingMany: deleteManyMutation.isPending,
-    deleteManyError: deleteManyMutation.error,
-
     // Tổng hợp trạng thái
-    isMutating:
-      createMutation.isPending ||
-      updateMutation.isPending ||
-      deleteMutation.isPending ||
-      deleteManyMutation.isPending,
+    isMutating: createMutation.isPending || updateMutation.isPending || deleteMutation.isPending,
   };
 };

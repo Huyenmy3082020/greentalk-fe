@@ -106,7 +106,6 @@ export default defineConfig([
       "no-debugger": "error",
       "no-duplicate-imports": "error",
       eqeqeq: ["error", "always"],
-      "no-return-await": "error",
 
       /* =====================
        * SonarJS - Critical (Bug Detection & Security)

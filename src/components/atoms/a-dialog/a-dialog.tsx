@@ -1,16 +1,17 @@
 import { useTranslation } from "react-i18next";
 
-import type { DialogProps } from "./a-dialog.types";
+import { ALoading } from "../a-loading";
+import { Content1, H6 } from "../a-typography";
+
+import type { ADialogProps } from "./a-dialog.types";
 
 import {
   AlertDialog,
   AlertDialogAction,
   AlertDialogCancel,
   AlertDialogContent,
-  AlertDialogDescription,
   AlertDialogFooter,
   AlertDialogHeader,
-  AlertDialogTitle,
   AlertDialogTrigger,
 } from "@/components/ui/alert-dialog";
 import { buttonVariants } from "@/components/ui/button";
@@ -35,8 +36,9 @@ export const ADialog = ({
   actionButtonProps,
   onAction,
   onCancel,
+  isLoading,
   ...props
-}: DialogProps) => {
+}: ADialogProps) => {
   const { t } = useTranslation("common");
   const hasDescription = Boolean(description);
 
@@ -45,13 +47,16 @@ export const ADialog = ({
       {children && <AlertDialogTrigger asChild>{children}</AlertDialogTrigger>}
       <AlertDialogContent>
         <AlertDialogHeader>
-          <AlertDialogTitle>{title}</AlertDialogTitle>
-          {hasDescription && <AlertDialogDescription>{description}</AlertDialogDescription>}
+          <H6>{title}</H6>
+          {hasDescription && <Content1 className="text-slate-600">{description}</Content1>}
         </AlertDialogHeader>
         <AlertDialogFooter>
           <AlertDialogCancel
             {...cancelButtonProps}
-            className={cn("min-w-[120px] cursor-pointer", cancelButtonProps?.className)}
+            className={cn(
+              "min-w-[120px] cursor-pointer border-gray-600 text-gray-600",
+              cancelButtonProps?.className,
+            )}
             onClick={onCancel}
           >
             {cancelText ?? t("button.cancel")}
@@ -63,8 +68,13 @@ export const ADialog = ({
               "min-w-[120px] cursor-pointer",
               actionButtonProps?.className,
             )}
-            onClick={onAction}
+            onClick={(e) => {
+              e.preventDefault();
+              e.stopPropagation();
+              onAction?.();
+            }}
           >
+            {isLoading && <ALoading />}
             {actionText ?? t("button.continue")}
           </AlertDialogAction>
         </AlertDialogFooter>

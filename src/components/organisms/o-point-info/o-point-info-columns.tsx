@@ -1,21 +1,23 @@
-import { SquarePenIcon } from "lucide-react";
+import { SquarePenIcon, Trash2Icon } from "lucide-react";
 import { Link } from "react-router";
 
 import type { PointInfo } from "@/types";
 import type { ColumnDef } from "@tanstack/react-table";
 import type { TFunction } from "i18next";
 
+import { AButton } from "@/components/atoms/a-button";
 import { ACheckbox } from "@/components/atoms/a-checkbox";
-import { ATableColumnHeader } from "@/components/atoms/a-table";
+import { ATableColumnHeader, type ATableRowAction } from "@/components/atoms/a-table";
 import { ROUTES } from "@/lib/configs";
 import { TABLE_CONFIG } from "@/lib/configs/table";
 import { serializeUrl } from "@/lib/search-params";
 
 interface Props {
   t: TFunction;
+  setRowsAction: (rowsAction: ATableRowAction<PointInfo>) => void;
 }
 
-export function getOPointInfoTableColumn({ t }: Props): ColumnDef<PointInfo>[] {
+export function getOPointInfoTableColumn({ t, setRowsAction }: Props): ColumnDef<PointInfo>[] {
   return [
     {
       id: "select",
@@ -27,7 +29,7 @@ export function getOPointInfoTableColumn({ t }: Props): ColumnDef<PointInfo>[] {
           }
           onCheckedChange={(value) => table.toggleAllPageRowsSelected(!!value)}
           aria-label="Select all"
-          className="translate-y-0.5 size-5 border-[1.5px]"
+          className="translate-y-0.5 size-5 border-[1.5px] "
         />
       ),
       cell: ({ row }) => (
@@ -111,20 +113,29 @@ export function getOPointInfoTableColumn({ t }: Props): ColumnDef<PointInfo>[] {
       enableHiding: false,
       cell: ({ cell }) => cell.getValue<PointInfo["calcPriority"]>() ?? TABLE_CONFIG.cellEmpty,
     },
-    // {
-    //   id: "actions",
-    //   accessorKey: "actions",
-    //   header: () => null,
-    //   enableColumnFilter: false,
-    //   enableHiding: false,
-    //   maxSize: 64,
-    //   cell: () => {
-    //     return (
-    //       <AButton variant="ghost" size="icon-sm">
-    //         <Trash2Icon className="size-5 text-red-500" />
-    //       </AButton>
-    //     );
-    //   },
-    // },
+    {
+      id: "actions",
+      accessorKey: "actions",
+      header: () => null,
+      enableColumnFilter: false,
+      enableHiding: false,
+      maxSize: 64,
+      cell: ({ row }) => {
+        return (
+          <div className="flex items-center justify-end">
+            <AButton
+              variant="ghost"
+              size="icon-sm"
+              onClick={(e) => {
+                e.stopPropagation();
+                setRowsAction({ rows: [row], variant: "delete" });
+              }}
+            >
+              <Trash2Icon className="size-5 text-red-500" />
+            </AButton>
+          </div>
+        );
+      },
+    },
   ];
 }

@@ -3,8 +3,7 @@ import * as React from "react";
 import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router";
 
-import { ODeletePointDialog } from "./o-delete-point-dialog";
-
+import type { ATableRowAction } from "@/components/atoms/a-table";
 import type { PointInfo, PointInfoListRequest } from "@/types";
 import type { Table } from "@tanstack/react-table";
 
@@ -17,30 +16,25 @@ interface Props {
   openFilter: boolean;
   filter: PointInfoListRequest;
   onFilter: (filter: PointInfoListRequest) => void;
-  setOpenFilter: React.Dispatch<React.SetStateAction<boolean>>;
+  onOpenFilter: React.Dispatch<React.SetStateAction<boolean>>;
+  onRowsAction: (action: ATableRowAction<PointInfo>) => void;
 }
 
 export const OPointInfoToolbarActions = ({
   table,
   filter,
   openFilter,
-  setOpenFilter,
+  onOpenFilter,
   onFilter,
+  onRowsAction,
 }: Props) => {
   const navigate = useNavigate();
   const { t } = useTranslation("point-info");
-  const [openDelete, setOpenDelete] = React.useState(false);
 
-  const selectedRows = table.getFilteredSelectedRowModel().rows.length;
+  const selectedRows = table.getFilteredSelectedRowModel().rows;
 
-  const selectedPoint = table.getFilteredSelectedRowModel().rows.map((row) => row.original);
-
-  const handleToggleDeleteDialog = (open: boolean) => {
-    setOpenDelete(open);
-  };
-
-  const handleToggleFilter = () => {
-    setOpenFilter((prev) => !prev);
+  const handleToggleDeleteDialog = () => {
+    onRowsAction({ rows: selectedRows, variant: "delete" });
   };
 
   const handleNavigateCreatePage = () => {
@@ -61,29 +55,21 @@ export const OPointInfoToolbarActions = ({
       />
       <div className="flex items-center gap-2">
         {/* Delete Button - Only show when items are selected */}
-        {selectedRows > 0 && (
+        {selectedRows.length > 0 && (
           <AButtonDeleteRows
-            selectedRows={selectedRows}
-            onClick={() => handleToggleDeleteDialog(true)}
+            selectedRows={selectedRows.length}
+            onClick={handleToggleDeleteDialog}
           />
         )}
 
         {/* Filter Button */}
-        <AButtonFilter open={openFilter} onClick={handleToggleFilter} />
+        <AButtonFilter open={openFilter} onClick={() => onOpenFilter(!openFilter)} />
 
         {/* Add New Button */}
         <AButton iconLeft={<PlusIcon />} onClick={handleNavigateCreatePage}>
           {t("newRegistration")}
         </AButton>
       </div>
-
-      {/* Delete Confirmation Dialog */}
-      <ODeletePointDialog
-        open={openDelete}
-        points={selectedPoint}
-        onSuccess={() => table.toggleAllRowsSelected(false)}
-        onOpenChange={() => handleToggleDeleteDialog(false)}
-      />
     </div>
   );
 };

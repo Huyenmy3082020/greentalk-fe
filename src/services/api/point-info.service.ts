@@ -1,4 +1,5 @@
 import type {
+  ApiResponse,
   PointInfo,
   PointInfoListRequest,
   PointInfoListResponse,
@@ -48,8 +49,12 @@ export const pointInfoService = {
   /**
    * Delete point info
    */
-  async deletePointInfo(pointInfoId: number): Promise<void> {
-    const response = await del<void>(API_ENDPOINTS.POINT_INFO.DELETE(String(pointInfoId)));
-    return response.data;
+  async deletePointInfo(pointInfoIds: string[]): Promise<ApiResponse<void>> {
+    const payload = {
+      checkboxList: pointInfoIds,
+    };
+    return await del<void>(API_ENDPOINTS.POINT_INFO.DELETE, {
+      data: payload,
+    });
   },
 };

@@ -1,8 +1,13 @@
-import { parseAsArrayOf, parseAsInteger, parseAsString, useQueryStates } from "nuqs";
+import {
+  parseAsArrayOf,
+  parseAsInteger,
+  parseAsString,
+  useQueryStates,
+  type UseQueryStatesKeysMap,
+} from "nuqs";
 import { useTranslation } from "react-i18next";
 
 import type { PointInfoListRequest } from "@/types";
-import type { UseQueryStatesKeysMap } from "nuqs";
 
 import { Body1 } from "@/components/atoms/a-typography";
 import { OPointInfoStatistics, OPointInfoTable } from "@/components/organisms/o-point-info";

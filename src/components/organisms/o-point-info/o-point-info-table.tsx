@@ -3,6 +3,7 @@
 import * as React from "react";
 import { useTranslation } from "react-i18next";
 
+import { ODeletePointDialog } from "./o-delete-point-dialog";
 import { getOPointInfoTableColumn } from "./o-point-info-columns";
 import { OPointInfoFilter } from "./o-point-info-filter";
 import { OPointInfoToolbarActions } from "./o-point-info-toolbar-actions";
@@ -10,7 +11,7 @@ import { OPointInfoToolbarActions } from "./o-point-info-toolbar-actions";
 import type { PointInfo, PointInfoListRequest } from "@/types";
 import type { ColumnDef } from "@tanstack/react-table";
 
-import { ATable } from "@/components/atoms/a-table";
+import { ATable, type ATableRowAction } from "@/components/atoms/a-table";
 import { useTable } from "@/hooks";
 
 interface OPointInfoTableProps {
@@ -23,8 +24,12 @@ export const OPointInfoTable = ({ data, isLoading, filter, setFilter }: OPointIn
   const { t } = useTranslation("point-info");
 
   const [openFilter, setOpenFilter] = React.useState<boolean>(false);
+  const [rowsAction, setRowsAction] = React.useState<ATableRowAction<PointInfo> | null>(null);
 
-  const columns = React.useMemo<ColumnDef<PointInfo>[]>(() => getOPointInfoTableColumn({ t }), [t]);
+  const columns = React.useMemo<ColumnDef<PointInfo>[]>(
+    () => getOPointInfoTableColumn({ t, setRowsAction }),
+    [t],
+  );
 
   /**
    * Sync filter state to URL (nuqs) when user clicks Apply.
@@ -63,21 +68,31 @@ export const OPointInfoTable = ({ data, isLoading, filter, setFilter }: OPointIn
   });
 
   return (
-    <ATable table={table} isLoading={isLoading}>
-      <OPointInfoToolbarActions
-        filter={filter as PointInfoListRequest}
-        table={table}
-        openFilter={openFilter}
-        setOpenFilter={setOpenFilter}
-        onFilter={handleFilter}
+    <>
+      <ATable table={table} isLoading={isLoading}>
+        <OPointInfoToolbarActions
+          filter={filter as PointInfoListRequest}
+          table={table}
+          openFilter={openFilter}
+          onOpenFilter={(open) => setOpenFilter(open)}
+          onFilter={handleFilter}
+          onRowsAction={setRowsAction}
+        />
+        <OPointInfoFilter
+          filter={filter as PointInfoListRequest}
+          onFilter={handleFilter}
+          onRest={handleResetFilter}
+          open={openFilter}
+          onOpenChange={setOpenFilter}
+        />
+      </ATable>
+      {/* Delete Confirmation Dialog */}
+      <ODeletePointDialog
+        open={rowsAction?.variant === "delete"}
+        points={rowsAction?.rows.map((row) => row?.original) ?? []}
+        onSuccess={() => table.toggleAllRowsSelected(false)}
+        onOpenChange={() => setRowsAction(null)}
       />
-      <OPointInfoFilter
-        filter={filter as PointInfoListRequest}
-        onFilter={handleFilter}
-        onRest={handleResetFilter}
-        open={openFilter}
-        onOpenChange={setOpenFilter}
-      />
-    </ATable>
+    </>
   );
 };
