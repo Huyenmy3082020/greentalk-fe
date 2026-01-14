@@ -33,5 +33,15 @@ export type AButtonFilterProps = {
 } & AButtonProps;
 
 export type AButtonDeleteRowsProps = {
+  /** The number of selected rows. */
   selectedRows?: number;
-} & AButtonProps;
+
+  /** Whether the button is disabled. */
+  disabled?: boolean;
+
+  /** Callback fired when the selected rows are cleared. */
+  onClearSelectedRows?: () => void;
+
+  /** Callback fired when the delete button is clicked. */
+  onDelete?: () => void;
+};

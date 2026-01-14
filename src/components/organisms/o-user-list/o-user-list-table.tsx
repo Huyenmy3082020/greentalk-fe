@@ -55,7 +55,7 @@ export const OUserListTable = () => {
         {selectedRows > 0 && (
           <AButtonDeleteRows
             selectedRows={selectedRows}
-            onClick={() => handleToggleDeleteDialog(true)}
+            onDelete={() => handleToggleDeleteDialog(true)}
           />
         )}
 

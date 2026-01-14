@@ -55,12 +55,13 @@ export const OPointInfoToolbarActions = ({
       />
       <div className="flex items-center gap-2">
         {/* Delete Button - Only show when items are selected */}
-        {selectedRows.length > 0 && (
-          <AButtonDeleteRows
-            selectedRows={selectedRows.length}
-            onClick={handleToggleDeleteDialog}
-          />
-        )}
+
+        <AButtonDeleteRows
+          selectedRows={selectedRows.length}
+          onDelete={handleToggleDeleteDialog}
+          disabled={selectedRows.length === 0}
+          onClearSelectedRows={() => table.toggleAllRowsSelected(false)}
+        />
 
         {/* Filter Button */}
         <AButtonFilter open={openFilter} onClick={() => onOpenFilter(!openFilter)} />
