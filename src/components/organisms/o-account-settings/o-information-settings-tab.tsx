@@ -118,7 +118,7 @@ const OInformationSettingsTab = ({
         </div>
 
         {/* Initial Screen Selection */}
-        <div className="flex flex-col gap-4">
+        <div className="flex flex-col gap-4 mt-8">
           <Subtitle1 className="min-w-[140px] text-foreground">
             {t("fields.initialScreen")}
           </Subtitle1>

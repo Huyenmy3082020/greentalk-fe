@@ -36,6 +36,10 @@ export const QUERY_KEYS = {
     ME: ["auth", "me"] as const,
     UPDATE_PASSWORD: ["auth", "update-password"] as const,
     UPDATE_INFORMATION: ["auth", "update-information"] as const,
+    EMAIL_POINT_CONFIG: ["account", "email-point-config"] as const,
+    FAVORITE_POINT_CONFIG: (demandType: string) =>
+      ["account", "favorite-point-config", demandType] as const,
+    SIMPLE_GRAPH_POINT_CONFIG: ["account", "simple-graph-point-config"] as const,
   },
   LIST: {
     POINTS: ["list", "points"] as const,

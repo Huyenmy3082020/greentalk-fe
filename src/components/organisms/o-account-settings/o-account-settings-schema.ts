@@ -2,21 +2,18 @@ import { z } from "zod";
 
 import type { TFunction } from "i18next";
 
-/**
- * Prohibited characters regex for username validation
- * Characters: [<>&"'\\~/\[\]:;|=,+*?￣～∥￠￡￢－＼①②③④⑤⑥⑦⑧⑨⑩⑪⑫⑬⑭⑮⑯⑰⑱⑲⑳ⅠⅡⅢⅣⅤⅥⅦⅧⅨⅩ㍉㌔㌢㍍㌘㌧㌃㌶㍑㍗㌍㌦㌣㌫㍊㌻㎜㎝㎞㎎㎏㏄㎡㍻〝〟№㏍℡㊤㊥㊦㊧㊨㈱㈲㈹㍾㍽㍼≒≡∫∮∑√⊥∠∟⊿∵∩∪]
- */
-const PROHIBITED_CHARS_REGEX =
-  /[<>&"'\\~/[\]:;|=,+*?￣～∥￠￡￢－＼①②③④⑤⑥⑦⑧⑨⑩⑪⑫⑬⑭⑮⑯⑰⑱⑲⑳ⅠⅡⅢⅣⅤⅥⅦⅧⅨⅩ㍉㌔㌢㍍㌘㌧㌃㌶㍑㍗㌍㌦㌣㌫㍊㌻㎜㎝㎞㎎㎏㏄㎡㍻〝〟№㏍℡㊤㊥㊦㊧㊨㈱㈲㈹㍾㍽㍼≒≡∫∮∑√⊥∠∟⊿∵∩∪]/;
+import { PROHIBITED_CHARS_REGEX } from "@/lib/constants";
 
 /**
  * Email alarm config validation schema
  */
-const emailAlarmConfigSchema = () =>
+const emailAlarmConfigSchema = (t: TFunction) =>
   z.object({
-    email: z.string(),
-    startTime: z.string(),
-    endTime: z.string(),
+    email: z.string().refine((val) => val === "" || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val), {
+      message: t("validation.emailInvalid", { ns: "account" }),
+    }),
+    startTime: z.number(),
+    endTime: z.number(),
     daysOfWeek: z.array(z.number().min(0).max(6)),
   });
 
@@ -37,7 +34,7 @@ export const accountSettingsSchema = (t: TFunction) =>
 
     // Alarm Settings Tab
     popupEnabled: z.boolean(),
-    emailConfigs: z.array(emailAlarmConfigSchema()),
+    emailConfigs: z.array(emailAlarmConfigSchema(t)),
   });
 
 /**
