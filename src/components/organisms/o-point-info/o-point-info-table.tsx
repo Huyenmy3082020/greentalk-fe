@@ -37,9 +37,9 @@ export const OPointInfoTable = ({ data, isLoading, filter, setFilter }: OPointIn
    */
   const handleFilter = (data: PointInfoListRequest) => {
     setFilter({
-      pointName: data.pointName,
+      keyword: data.keyword,
       group: data.group,
-      type: data.type,
+      typeList: data.typeList,
       unitIds: data.unitIds,
     });
   };
@@ -52,7 +52,7 @@ export const OPointInfoTable = ({ data, isLoading, filter, setFilter }: OPointIn
     setFilter({
       ...filter,
       group: "",
-      type: [],
+      typeList: [],
       unitIds: [],
     });
   };

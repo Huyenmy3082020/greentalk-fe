@@ -66,7 +66,7 @@ export const OPointInfoFilter = ({ filter, open, onFilter, onRest, onOpenChange 
    * @param _unused - No params.
    */
   const handleReset = () => {
-    setFilterPoint({ ...filter, group: "", type: [], unitIds: [] });
+    setFilterPoint({ ...filter, group: "", typeList: [], unitIds: [] });
     onRest();
   };
 
@@ -97,13 +97,13 @@ export const OPointInfoFilter = ({ filter, open, onFilter, onRest, onOpenChange 
         }}
       />
       <AMultiSelect
-        id="type"
+        id="typeList"
         label={t("pointType")}
         placeholder={t("pointType")}
         onChange={(selected: string[]) =>
-          setFilterPoint((prev) => ({ ...prev, type: selected.map((type) => parseInt(type)) }))
+          setFilterPoint((prev) => ({ ...prev, typeList: selected.map((type) => parseInt(type)) }))
         }
-        selected={filterPoint.type.map((type) => type.toString())}
+        selected={filterPoint.typeList.map((type) => type.toString())}
         options={pointTypeOptions}
         showSearch={false}
         classNames={{

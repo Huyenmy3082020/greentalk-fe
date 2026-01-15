@@ -42,14 +42,14 @@ export const OPointInfoToolbarActions = ({
   };
 
   const handleFilter = (value: string) => {
-    onFilter({ ...filter, pointName: value });
+    onFilter({ ...filter, keyword: value });
   };
 
   return (
     <div className="flex flex-1 flex-wrap items-center justify-between p-1">
       <MInputSearch
         placeholder={t("pointName")}
-        value={filter.pointName}
+        value={filter.keyword}
         onSearch={(value) => handleFilter(value as string)}
         className="w-40 lg:w-56"
         maxLength={20}

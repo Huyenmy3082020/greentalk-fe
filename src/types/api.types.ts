@@ -1,21 +1,24 @@
-export interface ApiResponse<T = unknown> {
+/**
+ * API response for single data
+ * Used for screens with detail data, form, ...
+ */
+export type ApiResponse<T = unknown> = {
   status?: number;
   error?: string;
   timestamp?: string;
   message?: string;
   data: T;
-}
+};
 
-export interface ApiError {
+/**
+ * API response for list data with pagination metadata
+ * Used for screens with table, list data, infinite scroll, ...
+ */
+export type ApiListData<T = unknown, O extends object = object> = {
+  content: T[];
+  // Pagination metadata
+} & O;
+
+export type ApiError = {
   message: string;
-}
-
-export interface PaginatedResponse<T> {
-  data: T[];
-  pagination: {
-    page: number;
-    limit: number;
-    total: number;
-    totalPages: number;
-  };
-}
+};

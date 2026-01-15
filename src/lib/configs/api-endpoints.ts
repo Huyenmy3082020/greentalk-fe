@@ -11,7 +11,7 @@ export const API_ENDPOINTS = {
     UPDATE_PASSWORD: "/account/me/password",
   },
   POINT: {
-    GET_POINT_TYPE_LIST: "/point-list/get-point-type-list",
+    GET_POINT_TYPE_LIST: "/point/get-point-type-list",
   },
   LIST: {
     GET: "/list/list",
@@ -20,10 +20,10 @@ export const API_ENDPOINTS = {
     UPDATE: (id: string) => `/list/delete/${id}`,
   },
   POINT_INFO: {
-    GET_LIST: "/point-list/search",
+    GET_LIST: "/point/search",
     DETAIL: (id: string) => `/point-info/detail/${id}`,
     CREATE: "/point-info/create",
-    DELETE: `/point-list/delete`,
+    DELETE: `/point/delete`,
     UPDATE: (id: string) => `/point-info/update/${id}`,
   },
   POINT_CONTROL: {
