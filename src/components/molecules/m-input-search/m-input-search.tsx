@@ -12,27 +12,98 @@ import {
   InputGroupButton,
   InputGroupInput,
 } from "@/components/ui/input-group";
+import { INPUT_CONSTANTS } from "@/lib/constants/input";
 import { cn } from "@/lib/utils";
 
 export const MInputSearch = React.forwardRef<HTMLInputElement, MInputSearchProps>(
-  ({ onSearch, value, defaultValue, className, ...props }, ref) => {
+  (
+    {
+      onSearch,
+      value,
+      defaultValue,
+      className,
+      maxLength = INPUT_CONSTANTS.DEFAULT_SEARCH_MAX_LENGTH,
+      ...props
+    },
+    ref,
+  ) => {
     const { t } = useTranslation("common");
-
     const [searchValue, setSearchValue] = React.useState<React.ComponentProps<"input">["value"]>(
       value ?? defaultValue,
     );
+    const isComposingRef = React.useRef(false);
 
+    /**
+     * Track composition state for IME
+     */
+    const handleCompositionStart = () => {
+      isComposingRef.current = true;
+    };
+
+    const handleCompositionEnd = (e: React.CompositionEvent<HTMLInputElement>) => {
+      isComposingRef.current = false;
+
+      // Enforce maxLength after composition ends
+      if (maxLength && e.currentTarget.value.length > maxLength) {
+        const truncatedValue = e.currentTarget.value.slice(0, maxLength);
+        setSearchValue(truncatedValue);
+        e.currentTarget.value = truncatedValue;
+      }
+    };
+
+    /**
+     * Handle change value of search input with maxLength enforcement
+     */
     const handleChangeSearch = (e: React.ChangeEvent<HTMLInputElement>) => {
-      setSearchValue(e.target.value);
-    };
-    const handleSearch = () => {
-      onSearch?.(searchValue);
+      const newValue = e.target.value;
+
+      // If exceeds maxLength and not composing, truncate immediately
+      if (maxLength && newValue.length > maxLength) {
+        if (!isComposingRef.current) {
+          setSearchValue(newValue.slice(0, maxLength));
+          return;
+        }
+        // During composition, allow temporary overflow
+        // Will be fixed in compositionend
+      }
+
+      setSearchValue(newValue);
     };
 
+    /**
+     * Handle click search button
+     */
+    const handleClickSearch = () => {
+      if (searchValue) {
+        onSearch?.(searchValue.toString().trim());
+      }
+    };
+
+    /**
+     * Handle reset search
+     */
     const handleReset = () => {
       setSearchValue("");
       onSearch?.("");
     };
+
+    /**
+     * Handle key enter down input to search
+     * Support IME composition (Vietnamese, Chinese, Japanese, Korean)
+     */
+    const handleKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
+      if (e.key === "Enter" && !e.nativeEvent.isComposing) {
+        e.preventDefault();
+        handleClickSearch();
+      }
+    };
+
+    // Sync controlled value
+    React.useEffect(() => {
+      if (value !== undefined) {
+        setSearchValue(value);
+      }
+    }, [value]);
 
     return (
       <ButtonGroup>
@@ -42,6 +113,10 @@ export const MInputSearch = React.forwardRef<HTMLInputElement, MInputSearchProps
               ref={ref}
               value={searchValue}
               onChange={handleChangeSearch}
+              onKeyDown={handleKeyDown}
+              onCompositionStart={handleCompositionStart}
+              onCompositionEnd={handleCompositionEnd}
+              maxLength={maxLength}
               className={cn(className)}
               {...props}
             />
@@ -50,13 +125,17 @@ export const MInputSearch = React.forwardRef<HTMLInputElement, MInputSearchProps
             </InputGroupAddon>
             <InputGroupAddon
               align="inline-end"
-              className={cn(!searchValue ? "opacity-0" : "opacity-100")}
+              className={cn(
+                "transition-opacity duration-200",
+                !searchValue ? "pointer-events-none opacity-0" : "opacity-100",
+              )}
             >
               <InputGroupButton
-                aria-label="Rest"
+                aria-label="Reset"
                 size="icon-xs"
                 className="cursor-pointer"
                 onClick={handleReset}
+                tabIndex={searchValue ? 0 : -1}
               >
                 <XIcon />
               </InputGroupButton>
@@ -64,7 +143,12 @@ export const MInputSearch = React.forwardRef<HTMLInputElement, MInputSearchProps
           </InputGroup>
         </ButtonGroup>
         <ButtonGroup>
-          <AButton aria-label="Search" type="button" onClick={handleSearch}>
+          <AButton
+            aria-label="Search"
+            type="button"
+            onClick={handleClickSearch}
+            disabled={!searchValue}
+          >
             {t("button.search")}
           </AButton>
         </ButtonGroup>

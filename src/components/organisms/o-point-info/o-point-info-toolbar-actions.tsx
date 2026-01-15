@@ -52,6 +52,7 @@ export const OPointInfoToolbarActions = ({
         value={filter.pointName}
         onSearch={(value) => handleFilter(value as string)}
         className="w-40 lg:w-56"
+        maxLength={20}
       />
       <div className="flex items-center gap-2">
         {/* Delete Button - Only show when items are selected */}
