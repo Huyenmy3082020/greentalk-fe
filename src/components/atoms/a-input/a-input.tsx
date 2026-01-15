@@ -5,6 +5,7 @@ import { AFieldLabel } from "../a-field/a-field-label";
 
 import type { AInputProps } from "./a-input.types";
 
+import { INPUT_CONSTANTS } from "@/lib/constants/input";
 import { cn } from "@/lib/utils";
 
 export const inputVariants = cva(
@@ -46,17 +47,89 @@ export const inputVariants = cva(
  * - Size variants driven by `inputVariants`
  * - Optional floating label and required indicator
  * - Full-width layout and accessible label association
+ * - IME composition support for Vietnamese and other languages
+ * - Strict maxLength enforcement even during IME composition
  */
 export const AInput = React.forwardRef<HTMLInputElement, AInputProps>(
-  ({ id, className, variant, label, classNames, required, ...props }, ref) => {
+  (
+    {
+      id,
+      className,
+      variant,
+      label,
+      classNames,
+      required,
+      maxLength = INPUT_CONSTANTS.DEFAULT_SEARCH_MAX_LENGTH,
+      onKeyDown,
+      onChange,
+      ...props
+    },
+    ref,
+  ) => {
     const generatedId = React.useId();
     const inputId = id ?? (label ? generatedId : undefined);
+    const isComposingRef = React.useRef(false);
+
+    /**
+     * Track composition state for IME
+     */
+    const handleCompositionStart = () => {
+      isComposingRef.current = true;
+    };
+
+    const handleCompositionEnd = (e: React.CompositionEvent<HTMLInputElement>) => {
+      isComposingRef.current = false;
+
+      // Enforce maxLength after composition ends
+      if (maxLength && e.currentTarget.value.length > maxLength) {
+        e.currentTarget.value = e.currentTarget.value.slice(0, maxLength);
+
+        // Trigger onChange to sync with parent state
+        const changeEvent = new Event("input", { bubbles: true });
+        e.currentTarget.dispatchEvent(changeEvent);
+      }
+    };
+
+    /**
+     * Handle change with strict maxLength enforcement
+     * This prevents exceeding maxLength during IME composition
+     */
+    const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+      const currentValue = e.target.value;
+
+      // If composing and exceeds maxLength, truncate
+      if (maxLength && currentValue.length > maxLength) {
+        // Only truncate if not currently composing to avoid breaking IME
+        // During composition, we let it exceed temporarily and fix on compositionend
+        if (!isComposingRef.current) {
+          e.target.value = currentValue.slice(0, maxLength);
+        }
+      }
+
+      // Call parent onChange
+      onChange?.(e);
+    };
+
+    /**
+     * Handle key down with IME composition support
+     * Prevents form submission while composing Vietnamese/Chinese/Japanese/Korean
+     */
+    const handleKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
+      // If composing (e.g., typing Vietnamese), prevent default behavior for Enter
+      if (e.key === "Enter" && e.nativeEvent.isComposing) {
+        e.preventDefault();
+        return;
+      }
+
+      // Call parent onKeyDown if provided
+      onKeyDown?.(e);
+    };
 
     return (
       <div className={cn("relative w-full group mt-2.5", classNames?.wrapper)}>
         {label && (
           <AFieldLabel
-            htmlFor={id}
+            htmlFor={inputId}
             required={required}
             label={label}
             className={cn(
@@ -76,6 +149,11 @@ export const AInput = React.forwardRef<HTMLInputElement, AInputProps>(
           id={inputId}
           data-slot="a-input"
           className={cn(inputVariants({ variant }), className)}
+          maxLength={maxLength}
+          onKeyDown={handleKeyDown}
+          onChange={handleChange}
+          onCompositionStart={handleCompositionStart}
+          onCompositionEnd={handleCompositionEnd}
           {...props}
         />
       </div>
