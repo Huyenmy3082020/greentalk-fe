@@ -57,6 +57,7 @@ export const usePostFavoritePointConfig = () => {
     mutationFn: (payload) => accountService.postFavoritePointConfig(payload),
     onSuccess: (_, variables) => {
       notification.success("Update favorite point config successfully");
+      console.log(variables);
       // Invalidate queries that might be affected
       // Note: We might need to invalidate all demandTypes or just the one related to variables if possible
       // Since we don't know the exact demandType from the response always, we can invalidate all favorite configs
