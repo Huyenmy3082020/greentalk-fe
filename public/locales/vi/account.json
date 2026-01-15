@@ -54,13 +54,13 @@
     }
   },
   "days": {
-    "sunday": "CN",
-    "monday": "T2",
-    "tuesday": "T3",
-    "wednesday": "T4",
-    "thursday": "T5",
-    "friday": "T6",
-    "saturday": "T7"
+    "sunday": "Chủ nhật",
+    "monday": "Thứ hai",
+    "tuesday": "Thứ ba",
+    "wednesday": "Thứ tư",
+    "thursday": "Thứ năm",
+    "friday": "Thứ sáu",
+    "saturday": "Thứ bảy"
   },
   "initialScreenOptions": {
     "accountSettings": "Cài Đặt Tài Khoản",
