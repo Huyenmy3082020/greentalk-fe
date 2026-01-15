@@ -73,6 +73,8 @@
   "validation": {
     "usernameRequired": "User name is required.",
     "usernameMaxLength": "Username must not exceed 24 characters.",
-    "usernameInvalidChars": "Username contains prohibited characters."
+    "usernameInvalidChars": "Username contains prohibited characters.",
+    "emailRequired": "Email address is required.",
+    "emailInvalid": "Please enter a valid email address."
   }
 }

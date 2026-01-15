@@ -72,7 +72,7 @@
   },
   "validation": {
     "usernameRequired": "ユーザ名称は必須です。",
-    "usernameMaxLength": "ユーザ名称 の長さが最大値24を超えています。",
-    "usernameInvalidChars": "ユーザ名称 に禁則文字を含んでいます。"
+    "usernameMaxLength": "ユーザ名称の長さが最大値24を超えています。",
+    "usernameInvalidChars": "ユーザ名称に禁則文字を含んでいます。"
   }
 }

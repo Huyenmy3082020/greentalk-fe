@@ -19,17 +19,44 @@ export interface ChangePasswordRequest {
 
 export interface EmailAlarmConfig {
   email: string;
-  startTime: string; // HH:MM format
-  endTime: string; // HH:MM format
+  startTime: number; // Hour (0-23)
+  endTime: number; // Hour (0-23)
   daysOfWeek: number[]; // 0=Sunday, 1=Monday, etc.
 }
 
-export interface AlarmSettings {
-  popupEnabled: boolean;
-  emailConfigs: EmailAlarmConfig[];
+export interface EmailPointConfig {
+  emailAlertConfigList: {
+    emailAddress: string;
+    fromSendTime: number;
+    toSendTime: number;
+    useDay: {
+      MONDAY: boolean;
+      TUESDAY: boolean;
+      WEDNESDAY: boolean;
+      THURSDAY: boolean;
+      FRIDAY: boolean;
+      SATURDAY: boolean;
+      SUNDAY: boolean;
+    };
+    // useHoliday: string;
+    // useHolidayFlg: string;
+    // holidayGroupId: string;
+  }[];
+  userPopupEffective: boolean;
 }
 
-export interface AlarmSettingsRequest {
-  popupEnabled: boolean;
-  emailConfigs: EmailAlarmConfig[];
+export interface FavoritePointConfig {
+  pointId: number;
+  pointName: string;
+  unitName: string;
+  menuItemId: string;
+  isFavorite: boolean;
 }
+export type SimpleGraphPointConfig = FavoritePointConfig;
+
+export interface SimpleGraphPointConfigRequest {
+  pointId: number;
+  menuItemId: string;
+}
+
+export type FavoritePointConfigRequest = SimpleGraphPointConfigRequest;

@@ -49,19 +49,11 @@ export const OAlarmSettingsTab = ({ form }: OAlarmSettingsTabProps) => {
       {/* Email blocks */}
       <div className="flex flex-col gap-8">
         {fields.map((field, index) => (
-          <Controller
+          <MEmailAlarmConfig
             key={field.id}
-            name={`emailConfigs.${index}`}
+            title={t(`alarmSettings.emailSection.title${index + 1}`)}
             control={form.control}
-            render={({ field: emailField, fieldState }) => (
-              <MEmailAlarmConfig
-                title={t(`alarmSettings.emailSection.title${index + 1}`)}
-                config={emailField.value}
-                onChange={emailField.onChange}
-                number={index + 1}
-                error={fieldState.error?.message}
-              />
-            )}
+            index={index}
           />
         ))}
       </div>

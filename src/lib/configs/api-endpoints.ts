@@ -9,6 +9,12 @@ export const API_ENDPOINTS = {
     ME: "/account/me",
     UPDATE_INFORMATION: "/account/me/information",
     UPDATE_PASSWORD: "/account/me/password",
+    POST_EMAIL_CONFIG: "/account/me/email-alert-config",
+    GET_EMAIL_CONFIG: "/account/me/email-alert-config",
+    GET_SIMPLE_GRAPH_POINT: "/account/simple-graph-point-config",
+    POST_SIMPLE_GRAPH_POINT: "/account/simple-graph-point-config",
+    POST_FAVORITE_POINT_CONFIG: "/account/favorite-point-config",
+    GET_FAVORITE_POINT_CONFIG: "/account/favorite-point-config",
   },
   POINT: {
     GET_POINT_TYPE_LIST: "/point/get-point-type-list",
