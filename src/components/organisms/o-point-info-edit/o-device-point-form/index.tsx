@@ -49,6 +49,7 @@ export const DevicePointForm = ({ form }: Props) => {
                 <ASelect
                   required
                   id="deviceId"
+                  name={field.name}
                   label={t("fields.deviceName")}
                   value={field.value}
                   aria-invalid={fieldState.invalid}
@@ -84,6 +85,7 @@ export const DevicePointForm = ({ form }: Props) => {
                 <ASelect
                   required
                   id="deviceDataId"
+                  name={field.name}
                   label={t("fields.deviceData")}
                   value={field.value}
                   aria-invalid={fieldState.invalid}
@@ -103,11 +105,8 @@ export const DevicePointForm = ({ form }: Props) => {
           />
           <div className="space-y-2">
             <div className="flex gap-2">
-              <Body1 id="pointType" className="w-[120px]">
-                {t("fields.pointTypeLabel")}
-              </Body1>
+              <Body1 className="w-[120px]">{t("fields.pointTypeLabel")}</Body1>
               <ABadge
-                id="pointType"
                 variant="outline"
                 className="border-primary bg-green-100 rounded-[4px] text-primary px-2 py-1"
               >
@@ -138,6 +137,7 @@ export const DevicePointForm = ({ form }: Props) => {
                     <AInput
                       required
                       type="number"
+                      name={field.name}
                       id="deviceIntegerNumber"
                       label={t("fields.integer")}
                       value={field.value}
@@ -156,6 +156,7 @@ export const DevicePointForm = ({ form }: Props) => {
                     <AInput
                       required
                       type="number"
+                      name={field.name}
                       id="deviceDecimalNumber"
                       label={t("fields.decimal")}
                       value={field.value}

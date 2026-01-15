@@ -57,6 +57,7 @@ export const ASelect = React.forwardRef(
   <T,>(
     {
       id,
+      name,
       options,
       className,
       placeholder,
@@ -117,7 +118,7 @@ export const ASelect = React.forwardRef(
           />
         )}
         <Select
-          name={id}
+          name={name}
           value={value}
           defaultValue={defaultValue}
           onValueChange={(value) => {
@@ -128,8 +129,8 @@ export const ASelect = React.forwardRef(
           }}
         >
           <SelectTrigger
-            ref={ref}
             id={id}
+            ref={ref}
             disabled={disabled}
             className={cn(selectVariants({ size, variant }), className)}
             {...props}

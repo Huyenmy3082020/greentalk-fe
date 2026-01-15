@@ -53,6 +53,7 @@ export const OPointInfoEditForm = () => {
                 <AField data-invalid={fieldState.invalid}>
                   <ASelect
                     required
+                    name={field.name}
                     id="pointStatusType"
                     label={t("fields.pointType")}
                     value={field.value}
@@ -81,6 +82,7 @@ export const OPointInfoEditForm = () => {
                     <AInput
                       required
                       id="pointName"
+                      name={field.name}
                       label={t("fields.pointName")}
                       value={field.value}
                       onChange={field.onChange}
@@ -98,6 +100,7 @@ export const OPointInfoEditForm = () => {
                     <Subtitle1>{t("fields.pointStatus")}:</Subtitle1>
                     <ARadioGroup
                       className="grid-cols-2 gap-[26px] w-max!"
+                      name={field.name}
                       value={field.value}
                       onValueChange={field.onChange}
                       items={[

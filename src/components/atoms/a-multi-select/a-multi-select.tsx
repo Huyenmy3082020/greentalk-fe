@@ -88,9 +88,13 @@ export const AMultiSelect = React.forwardRef<HTMLButtonElement, AMultiSelectProp
 
     return (
       <div
-        className={cn("relative w-auto group", {
-          "mt-2.5": !!label,
-        })}
+        className={cn(
+          "relative w-auto group",
+          {
+            "mt-2.5": !!label,
+          },
+          classNames?.wrapper,
+        )}
       >
         {label && (
           <AFieldLabel

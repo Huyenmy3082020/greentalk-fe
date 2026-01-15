@@ -16,6 +16,8 @@ export type RadioItem = {
  * Extends native div element with variant support.
  */
 export type ARadioGroupProps = {
+  /** Name used to associate the radio group with its label. */
+  name?: string;
   /** Visual style size of the radio group. */
   size?: ARadioGroupSize;
   /** Visual style variant of the radio group. */

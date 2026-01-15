@@ -27,6 +27,8 @@ export type ASelectVariant = VariantProps<typeof selectVariants>["variant"];
  * controlled/uncontrolled value handling.
  */
 export type ASelectProps<T = unknown> = {
+  /** Name used to associate the select with its label. */
+  name?: string;
   /** Id used to associate the select trigger with its label. */
   id?: string;
   /** Optional floating label above the select trigger. */

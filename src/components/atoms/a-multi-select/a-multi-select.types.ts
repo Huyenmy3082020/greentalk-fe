@@ -25,5 +25,6 @@ export type AMultiSelectProps = {
   showSearch?: boolean;
   classNames?: {
     label?: string;
+    wrapper?: string;
   };
 };

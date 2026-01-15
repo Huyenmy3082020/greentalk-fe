@@ -11,12 +11,27 @@ import { ASelect } from "@/components/atoms/a-select";
 import { Body1 } from "@/components/atoms/a-typography";
 import { Card, CardContent } from "@/components/ui/card";
 import { FieldGroup } from "@/components/ui/field";
+import { useDataTypeQuery, useUnitQuery } from "@/services/hooks";
 
 interface Props {
   form: UseFormReturn<PointInfoEditFormData>;
 }
 export const SoftPointForm = ({ form }: Props) => {
   const { t } = useTranslation("point-info-edit");
+
+  const { data: dataTypeList } = useDataTypeQuery();
+  const { data: unitList } = useUnitQuery();
+
+  const dataTypeOptions = dataTypeList.map((dataType) => ({
+    value: dataType.dataTypeNumber,
+    label: dataType.dataTypeName,
+  }));
+
+  const unitOptions = unitList.map((unit) => ({
+    value: unit.unitId,
+    label: unit.unitName,
+  }));
+
   return (
     <Card className="py-4">
       <CardContent className="px-4 space-y-6">
@@ -35,7 +50,7 @@ export const SoftPointForm = ({ form }: Props) => {
                     value={field.value}
                     aria-invalid={fieldState.invalid}
                     onChange={field.onChange}
-                    options={[]}
+                    options={dataTypeOptions}
                   />
                 </AField>
               )}
@@ -69,7 +84,7 @@ export const SoftPointForm = ({ form }: Props) => {
                     value={field.value}
                     aria-invalid={fieldState.invalid}
                     onChange={field.onChange}
-                    options={[]}
+                    options={unitOptions}
                   />
                 </AField>
               )}

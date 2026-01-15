@@ -51,9 +51,14 @@ export const radioGroupItemVariants = cva(
  * Built on top of Radix UI RadioGroup primitive.
  */
 export const ARadioGroup = React.forwardRef<HTMLDivElement, ARadioGroupProps>(
-  ({ className, variant, items, size, ...props }, ref) => {
+  ({ className, variant, items, size, name, ...props }, ref) => {
     return (
-      <RadioGroup ref={ref} className={cn(radioGroupVariants({ variant }), className)} {...props}>
+      <RadioGroup
+        ref={ref}
+        name={name}
+        className={cn(radioGroupVariants({ variant }), className)}
+        {...props}
+      >
         {items?.map((item) => (
           <div key={item.id} className="flex items-center gap-2">
             <RadioGroupItem
