@@ -43,6 +43,12 @@ interface ATableProps<TData> extends React.ComponentProps<"div"> {
    * Default: false.
    */
   isLoading?: boolean;
+
+  /**
+   * Text to display when there is no data.
+   * Default: "No results".
+   */
+  noDataText?: string;
 }
 
 export function ATable<TData>({
@@ -52,6 +58,7 @@ export function ATable<TData>({
   children,
   className,
   isLoading = false,
+  noDataText,
   ...props
 }: ATableProps<TData>) {
   const { t } = useTranslation("common");
@@ -71,8 +78,8 @@ export function ATable<TData>({
       {...props}
     >
       {children}
-      <div className="overflow-hidden rounded-2xl p-4 bg-white shadow-sm [&_[data-slot=table-container]]:pb-4 ">
-        <Table className="relative">
+      <div className="relative overflow-hidden rounded-2xl p-4 bg-white shadow-sm [&_[data-slot=table-container]]:pb-4 ">
+        <Table>
           <TableHeader className="[&_tr]:border-none">
             {table.getHeaderGroups().map((headerGroup) => (
               <TableRow key={headerGroup.id}>
@@ -118,17 +125,17 @@ export function ATable<TData>({
             ) : (
               <TableRow>
                 <TableCell colSpan={table.getAllColumns().length} className="h-24 text-center">
-                  {t("table.common.noResults")}
+                  {noDataText ?? t("table.common.noResults")}
                 </TableCell>
               </TableRow>
             )}
           </TableBody>
-          {isLoading && (
-            <div className="absolute inset-0 flex items-center justify-center bg-white/50">
-              <ALoading className="size-6" />
-            </div>
-          )}
         </Table>
+        {isLoading && (
+          <div className="absolute inset-0 flex items-center justify-center bg-white/50">
+            <ALoading className="size-6" />
+          </div>
+        )}
       </div>
       <div className="flex flex-col gap-2.5">
         {withPagination && <ATablePagination table={table} />}

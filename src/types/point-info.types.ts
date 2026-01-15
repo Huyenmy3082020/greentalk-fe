@@ -1,3 +1,4 @@
+import type { ApiListData } from "./api.types";
 import type { PointStatusType } from "./point.types";
 
 export type PointInfo = {
@@ -12,19 +13,20 @@ export type PointInfo = {
   surveillanceUpdateDate: number;
 };
 
-export type PointInfoListResponse = {
+export type PointInfoListStatistics = {
   lastUpdate: string;
   pointLength: number;
   demandPointLength: number;
   devicePointLength: number;
   softPointLength: number;
-  pointListDataResponseList: PointInfo[];
 };
 
+export type PointInfoListResponse = ApiListData<PointInfo, PointInfoListStatistics>;
+
 export type PointInfoListRequest = {
-  pointName: string;
+  keyword: string;
   group: string;
-  type: number[];
+  typeList: number[];
   unitIds: number[];
 };
 

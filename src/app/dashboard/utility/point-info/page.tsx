@@ -18,9 +18,9 @@ export default function PointInfoPage() {
   const { t } = useTranslation("point-info");
 
   const [filter, setFilter] = useQueryStates<UseQueryStatesKeysMap<PointInfoListRequest>>({
-    pointName: parseAsString.withDefault(""),
+    keyword: parseAsString.withDefault(""),
     group: parseAsString.withDefault(""),
-    type: parseAsArrayOf(parseAsInteger, ";").withDefault([]),
+    typeList: parseAsArrayOf(parseAsInteger, ";").withDefault([]),
     unitIds: parseAsArrayOf(parseAsInteger, ";").withDefault([]),
   });
 

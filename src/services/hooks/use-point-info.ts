@@ -30,7 +30,7 @@ export const usePointInfoQuery = (payload?: PointInfoListRequest) => {
       devicePointLength: listQuery.data?.devicePointLength ?? 0,
       softPointLength: listQuery.data?.softPointLength ?? 0,
     },
-    data: listQuery.data?.pointListDataResponseList ?? [],
+    data: listQuery.data?.content ?? [],
     isLoading: listQuery.isLoading || listQuery.isFetching || listQuery.isPending,
     isError: listQuery.isError,
     error: listQuery.error,

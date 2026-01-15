@@ -1,3 +1,5 @@
+import queryString from "query-string";
+
 import type {
   ApiResponse,
   PointInfo,
@@ -14,9 +16,10 @@ export const pointInfoService = {
    * Get point info list
    */
   async getPointInfoList(payload?: PointInfoListRequest): Promise<PointInfoListResponse> {
-    const response = await post<PointInfoListResponse>(API_ENDPOINTS.POINT_INFO.GET_LIST, {
-      ...payload,
-    });
+    const queryParams = payload ? queryString.stringify(payload) : "";
+    const response = await get<PointInfoListResponse>(
+      `${API_ENDPOINTS.POINT_INFO.GET_LIST}?${queryParams}`,
+    );
     return response.data;
   },
   /**
