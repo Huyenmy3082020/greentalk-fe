@@ -21,6 +21,7 @@ i18n
       "control-list",
       "point-info-edit",
       "cycle-pattern",
+      "cycle-pattern-edit",
     ],
     defaultNS: "common",
     backend: {

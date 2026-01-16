@@ -9,7 +9,9 @@
     "filter": "Bộ lọc",
     "reset": "Đặt lại",
     "apply": "Áp dụng",
-    "deleteCount": "Xóa ({{count}})"
+    "deleteCount": "Xóa ({{count}})",
+    "backToList": "Quay lại danh sách",
+    "register": "Đăng ký"
   },
   "empty": {
     "select": "Chưa có lựa chọn."

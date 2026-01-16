@@ -1,0 +1,34 @@
+{
+  "form": {
+    "title": "Cycle pattern registration",
+    "name": {
+      "label": "Cycle pattern name",
+      "placeholder": "Cycle pattern name"
+    },
+    "description": {
+      "label": "Description",
+      "placeholder": "Enter description"
+    }
+  },
+  "information": {
+    "title": "Cycle pattern information",
+    "monitoringTime": {
+      "label": "Monitoring time (min)"
+    },
+    "totalMonitoringTime": "Total monitoring time"
+  },
+  "actions": {
+    "add": "Add",
+    "update": "Update"
+  },
+  "table": {
+    "columns": {
+      "order": "Order",
+      "monitoringTime": "Monitoring time"
+    },
+    "empty": "No cycle pattern information."
+  },
+  "unit": {
+    "minuteWithValue": "{{value}} min"
+  }
+}

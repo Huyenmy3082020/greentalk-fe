@@ -1,3 +1,11 @@
+export type CyclePattern = {
+  cyclePatternId: string;
+  cyclePatternName: string;
+  note: string;
+  cyclePatternTimeInfo: string;
+  order: number;
+  time?: number;
+};
 export interface CyclePatternList {
   cyclePatternId: string;
   cyclePatternName: string;

@@ -1,0 +1,67 @@
+import { Controller, type UseFormReturn } from "react-hook-form";
+import { useTranslation } from "react-i18next";
+
+import type { CyclePatternEditForm } from "./o-cycle-pattern-edit-schema";
+
+import { AField, AFieldError } from "@/components/atoms/a-field";
+import { AInput } from "@/components/atoms/a-input";
+import { ATextarea } from "@/components/atoms/a-textarea";
+import { H6 } from "@/components/atoms/a-typography";
+import { Card, CardContent } from "@/components/ui/card";
+import { FieldGroup } from "@/components/ui/field";
+
+interface Props {
+  form: UseFormReturn<CyclePatternEditForm>;
+}
+export const OCyclePatternEditRegistration = ({ form }: Props) => {
+  const { t } = useTranslation("cycle-pattern-edit");
+
+  return (
+    <div className="space-y-2">
+      <H6>{t("form.title")}</H6>
+      <Card className="py-4 border-none">
+        <CardContent className="px-4 flex flex-col gap-4">
+          <FieldGroup>
+            <Controller
+              name="cyclePatternName"
+              control={form.control}
+              render={({ field, fieldState }) => (
+                <AField data-invalid={fieldState.invalid}>
+                  <AInput
+                    id="cyclePatternName"
+                    name={field.name}
+                    label={t("form.name.label")}
+                    placeholder={t("form.name.placeholder")}
+                    value={field.value}
+                    onChange={field.onChange}
+                    aria-invalid={fieldState.invalid}
+                  />
+                  {fieldState.invalid && <AFieldError errors={[fieldState.error]} />}
+                </AField>
+              )}
+            />
+            <Controller
+              name="note"
+              control={form.control}
+              render={({ field, fieldState }) => (
+                <AField data-invalid={fieldState.invalid}>
+                  <ATextarea
+                    id="note"
+                    name={field.name}
+                    aria-invalid={fieldState.invalid}
+                    label={t("form.description.label")}
+                    placeholder={t("form.description.placeholder")}
+                    className="resize-none"
+                    value={field.value}
+                    onChange={field.onChange}
+                  />
+                  {fieldState.invalid && <AFieldError errors={[fieldState.error]} />}
+                </AField>
+              )}
+            />
+          </FieldGroup>
+        </CardContent>
+      </Card>
+    </div>
+  );
+};
