@@ -1,25 +1,29 @@
 {
   "form": {
-    "title": "Đăng ký chu kỳ",
+    "title": "Đăng ký mẫu chu kỳ",
+    "id": {
+      "label": "ID",
+      "placeholder": "ID"
+    },
     "name": {
-      "label": "Tên chu kỳ",
-      "placeholder": "Tên chu kỳ"
+      "label": "Tên mẫu chu kỳ",
+      "placeholder": "Tên mẫu chu kỳ"
     },
     "description": {
-      "label": "Mô tả",
-      "placeholder": "Nhập mô tả"
+      "label": "Mô tả mẫu chu kỳ",
+      "placeholder": "Mô tả mẫu chu kỳ"
     }
   },
   "information": {
-    "title": "Thông tin chu kỳ",
+    "title": "Thông tin mẫu chu kỳ",
     "monitoringTime": {
-      "label": "Thời gian giám sát (phút)"
+      "label": "Thời gian giám sát"
     },
     "totalMonitoringTime": "Tổng thời gian giám sát"
   },
   "actions": {
     "add": "Thêm",
-    "update": "Cập nhật"
+    "update": "Thay đổi"
   },
   "table": {
     "columns": {
@@ -30,5 +34,8 @@
   },
   "unit": {
     "minuteWithValue": "{{value}} phút"
+  },
+  "validation": {
+    "nameRequired": "Tên mẫu chu kỳ đang không được nhập"
   }
 }

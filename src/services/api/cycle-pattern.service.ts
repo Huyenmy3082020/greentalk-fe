@@ -2,10 +2,11 @@ import queryString from "query-string";
 
 import { del, get, post } from "../axios";
 
+import type { ApiResponse } from "@/types";
 import type {
+  CyclePatternEditPayload,
   CyclePatternListResponse,
   CyclePatternRequest,
-  CyclePatternUpsertPayload,
 } from "@/types/cycle-pattern.types";
 
 import { API_ENDPOINTS } from "@/lib/configs";
@@ -24,13 +25,14 @@ export const cyclePatternService = {
   /**
    * cycle pattern create
    */
-  async createCyclePattern(payload: CyclePatternUpsertPayload): Promise<void> {
-    const response = await post<void>(API_ENDPOINTS.CYCLE_PATTERN.CREATE, payload);
-    return response.data;
+  async createCyclePattern(
+    payload: CyclePatternEditPayload,
+  ): Promise<ApiResponse<CyclePatternEditPayload>> {
+    return await post<CyclePatternEditPayload>(API_ENDPOINTS.CYCLE_PATTERN.CREATE, payload);
   },
   async updateCyclePattern(
-    cyclePatternId: string,
-    payload: CyclePatternUpsertPayload,
+    cyclePatternId: number,
+    payload: CyclePatternEditPayload,
   ): Promise<void> {
     const response = await post<void>(API_ENDPOINTS.CYCLE_PATTERN.UPDATE(cyclePatternId), payload);
     return response.data;

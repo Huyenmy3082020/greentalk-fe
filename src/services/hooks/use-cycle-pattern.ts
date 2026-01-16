@@ -1,18 +1,18 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { useNavigate } from "react-router";
 
 import { cyclePatternService } from "../api";
 
 import type {
+  CyclePatternEditPayload,
   CyclePatternListResponse,
   CyclePatternRequest,
-  CyclePatternUpsertPayload,
 } from "@/types/cycle-pattern.types";
 
-import { QUERY_KEYS } from "@/lib/configs";
-interface updateCyclePatternVariables {
-  cyclePatternId: string;
-  payload: CyclePatternUpsertPayload;
-}
+import { QUERY_KEYS, ROUTES } from "@/lib/configs";
+import { notification } from "@/lib/notification";
+import { serializeUrl } from "@/lib/search-params";
+
 export const useCyclePatternQuery = (payload?: CyclePatternRequest) => {
   const query = useQuery<CyclePatternListResponse>({
     queryKey: QUERY_KEYS.CYCLE_PATTERN.GET_LIST(payload),
@@ -30,6 +30,7 @@ export const useCyclePatternQuery = (payload?: CyclePatternRequest) => {
 };
 export const useCyclePatternMutations = () => {
   const queryClient = useQueryClient();
+  const navigate = useNavigate();
 
   /**
    * Invalidat cycle-pattern list cache refetch data new
@@ -43,17 +44,32 @@ export const useCyclePatternMutations = () => {
 
   // CREATE mutation
   const createMutation = useMutation({
-    mutationFn: (payload: CyclePatternUpsertPayload) =>
+    mutationFn: (payload: CyclePatternEditPayload) =>
       cyclePatternService.createCyclePattern(payload),
-    onSuccess: async () => {
+    onSuccess: async (data) => {
       await invalidateCyclePatternList();
+      notification.success(data?.message);
+      if (data?.data?.cyclePatternId) {
+        navigate(
+          serializeUrl(ROUTES.DASHBOARD.UTILITY.CYCLE_PATTERN_EDIT, {
+            cid: data?.data?.cyclePatternId?.toString(),
+          }),
+        );
+      } else {
+        navigate(ROUTES.DASHBOARD.UTILITY.CYCLE_PATTERN_LIST, { replace: true });
+      }
     },
   });
 
   // UPDATE mutation
   const updateMutation = useMutation({
-    mutationFn: ({ cyclePatternId, payload }: updateCyclePatternVariables) =>
-      cyclePatternService.updateCyclePattern(cyclePatternId, payload),
+    mutationFn: ({
+      cyclePatternId,
+      payload,
+    }: {
+      cyclePatternId: number;
+      payload: CyclePatternEditPayload;
+    }) => cyclePatternService.updateCyclePattern(cyclePatternId, payload),
     onSuccess: async () => {
       await invalidateCyclePatternList();
     },
@@ -86,7 +102,7 @@ export const useCyclePatternMutations = () => {
     createError: createMutation.error,
 
     // Update
-    update: (cyclePatternId: string, payload: CyclePatternUpsertPayload) =>
+    update: (cyclePatternId: number, payload: CyclePatternEditPayload) =>
       updateMutation.mutateAsync({ cyclePatternId, payload }),
     isUpdating: updateMutation.isPending,
     updateError: updateMutation.error,

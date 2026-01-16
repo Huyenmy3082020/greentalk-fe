@@ -2,6 +2,7 @@ import { flexRender, type Table as TanstackTable } from "@tanstack/react-table";
 import { useTranslation } from "react-i18next";
 
 import { ALoading } from "../a-loading";
+import { Body2 } from "../a-typography";
 
 import { ATablePagination } from "./a-table-pagination";
 
@@ -135,7 +136,9 @@ export function ATable<TData>({
             ) : (
               <TableRow>
                 <TableCell colSpan={table.getAllColumns().length} className="h-24 text-center">
-                  {noDataText ?? t("table.common.noResults")}
+                  <Body2 className="text-slate-400">
+                    {noDataText ?? t("table.common.noResults")}
+                  </Body2>
                 </TableCell>
               </TableRow>
             )}
