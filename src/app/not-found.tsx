@@ -12,7 +12,7 @@ const NotFound = () => {
       <div className="space-y-1">
         <p className="text-xs uppercase tracking-wide text-emerald-600">404</p>
         <h1 className="text-2xl font-semibold text-slate-900">{t("notFound.noPage")}</h1>
-        <p className="text-sm text-slate-600">{t("notFound.noUrl")}</p>
+        <p className="text-sm text-secondary-foreground">{t("notFound.noUrl")}</p>
       </div>
       <div className="flex items-center gap-3 text-sm">
         {isAuthenticated ? (

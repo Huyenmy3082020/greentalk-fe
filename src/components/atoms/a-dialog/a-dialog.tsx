@@ -48,7 +48,9 @@ export const ADialog = ({
       <AlertDialogContent>
         <AlertDialogHeader>
           <H6>{title}</H6>
-          {hasDescription && <Content1 className="text-slate-600">{description}</Content1>}
+          {hasDescription && (
+            <Content1 className="text-secondary-foreground">{description}</Content1>
+          )}
         </AlertDialogHeader>
         <AlertDialogFooter>
           <AlertDialogCancel

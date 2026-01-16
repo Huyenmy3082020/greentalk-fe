@@ -53,7 +53,7 @@ export const OPointDetailAlarmSettings = ({
           <Subtitle1 className="w-[120px] text-slate-900">
             {t("detail.alarmSettings.alarm")}
           </Subtitle1>
-          <Subtitle2 className="flex-1 text-slate-600">{alarm || "―"}</Subtitle2>
+          <Subtitle2 className="flex-1 text-secondary-foreground">{alarm || "―"}</Subtitle2>
         </div>
 
         {/* Upper/Lower Limit and Demand Alarm Settings */}
@@ -68,7 +68,7 @@ export const OPointDetailAlarmSettings = ({
                 <Body2 className="w-24 text-slate-900">
                   {t("detail.alarmSettings.upperOccurrenceValue")}
                 </Body2>
-                <Content1 className="flex-1 text-slate-600">
+                <Content1 className="flex-1 text-secondary-foreground">
                   {upperLimitSettings?.upperOccurrenceValue || "―"}
                 </Content1>
               </div>
@@ -77,7 +77,7 @@ export const OPointDetailAlarmSettings = ({
                 <Body2 className="w-24 text-slate-900">
                   {t("detail.alarmSettings.upperRecoveryValue")}
                 </Body2>
-                <Subtitle1 className="flex-1 text-slate-600">
+                <Subtitle1 className="flex-1 text-secondary-foreground">
                   {upperLimitSettings?.upperRecoveryValue || "―"}
                 </Subtitle1>
               </div>
@@ -86,7 +86,7 @@ export const OPointDetailAlarmSettings = ({
                 <Body2 className="w-24 text-slate-900">
                   {t("detail.alarmSettings.lowerOccurrenceValue")}
                 </Body2>
-                <Subtitle1 className="flex-1 text-slate-600">
+                <Subtitle1 className="flex-1 text-secondary-foreground">
                   {upperLimitSettings?.lowerOccurrenceValue || "―"}
                 </Subtitle1>
               </div>
@@ -95,7 +95,7 @@ export const OPointDetailAlarmSettings = ({
                 <Body2 className="w-24 text-slate-900">
                   {t("detail.alarmSettings.lowerRecoveryValue")}
                 </Body2>
-                <Subtitle1 className="flex-1 text-slate-600">
+                <Subtitle1 className="flex-1 text-secondary-foreground">
                   {upperLimitSettings?.lowerRecoveryValue || "―"}
                 </Subtitle1>
               </div>
@@ -112,7 +112,7 @@ export const OPointDetailAlarmSettings = ({
                 <Body2 className="w-24 text-slate-900">
                   {t("detail.alarmSettings.alarmLevel1")}
                 </Body2>
-                <Content1 className="flex-1 text-slate-600">
+                <Content1 className="flex-1 text-secondary-foreground">
                   {demandAlarmSettings?.alarmLevel1 || "―"}
                 </Content1>
               </div>
@@ -121,7 +121,7 @@ export const OPointDetailAlarmSettings = ({
                 <Body2 className="w-24 text-slate-900">
                   {t("detail.alarmSettings.alarmLevel2")}
                 </Body2>
-                <Subtitle1 className="flex-1 text-slate-600">
+                <Subtitle1 className="flex-1 text-secondary-foreground">
                   {demandAlarmSettings?.alarmLevel2 || "―"}
                 </Subtitle1>
               </div>
@@ -130,7 +130,7 @@ export const OPointDetailAlarmSettings = ({
                 <Body2 className="w-24 text-slate-900">
                   {t("detail.alarmSettings.alarmLevel3")}
                 </Body2>
-                <Subtitle1 className="flex-1 text-slate-600">
+                <Subtitle1 className="flex-1 text-secondary-foreground">
                   {demandAlarmSettings?.alarmLevel3 || "―"}
                 </Subtitle1>
               </div>
@@ -139,7 +139,7 @@ export const OPointDetailAlarmSettings = ({
                 <Body2 className="w-24 text-slate-900">
                   {t("detail.alarmSettings.alarmLevel4")}
                 </Body2>
-                <Subtitle1 className="flex-1 text-slate-600">
+                <Subtitle1 className="flex-1 text-secondary-foreground">
                   {demandAlarmSettings?.alarmLevel4 || "―"}
                 </Subtitle1>
               </div>

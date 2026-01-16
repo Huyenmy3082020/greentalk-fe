@@ -41,14 +41,14 @@ export default function ControlSettingsPopupPage() {
                 <Subtitle1 className="w-[140px]">
                   {t("sections.controlPointInfo.pointId")}
                 </Subtitle1>
-                <Content1 className="text-right text-slate-600">1</Content1>
+                <Content1 className="text-right text-secondary-foreground">1</Content1>
               </div>
               <Separator className="bg-gray-200" />
               <div className="flex items-center gap-2">
                 <Subtitle1 className="w-[140px]">
                   {t("sections.controlPointInfo.pointName")}
                 </Subtitle1>
-                <Content1 className="text-right text-slate-600">テストDo</Content1>
+                <Content1 className="text-right text-secondary-foreground">テストDo</Content1>
               </div>
             </Card>
           </div>
@@ -61,7 +61,7 @@ export default function ControlSettingsPopupPage() {
                 <Subtitle1 className="w-[140px]">
                   {t("sections.settingInfo.currentValue")}
                 </Subtitle1>
-                <Content1 className="text-right text-slate-600">ON</Content1>
+                <Content1 className="text-right text-secondary-foreground">ON</Content1>
               </div>
               <ASelect
                 label={t("sections.settingInfo.afterControl")}

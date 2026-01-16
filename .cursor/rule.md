@@ -101,9 +101,9 @@ You are an expert Frontend Engineer. Always adhere to the following stack and co
   import { H6, Subtitle1, Body2 } from "@/components/atoms/a-typography";
 
   <H6 className="text-slate-900">Title</H6>
-  <Subtitle1 className="text-slate-600">Description</Subtitle1>
+  <Subtitle1 className="text-secondary-foreground">Description</Subtitle1>
   <Body2 className="text-slate-900">Label</Body2>
   ```
 
-- **Color Classes:** Only add color classes (e.g., `text-slate-900`, `text-slate-600`) to typography components.
+- **Color Classes:** Only add color classes (e.g., `text-slate-900`, `text-secondary-foreground`) to typography components.
 - **Override Classes:** Use `className` prop sparingly, only for colors or layout adjustments (NOT font/size overrides).

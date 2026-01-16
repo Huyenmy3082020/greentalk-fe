@@ -15,7 +15,7 @@ export const AFieldLabel = React.forwardRef<HTMLLabelElement, AFieldLabelProps>(
         ref={ref}
         htmlFor={id}
         className={cn(
-          "text-slate-600 absolute -top-2 left-3 px-1 text-xs bg-background z-10 gap-0",
+          "text-secondary-foreground absolute -top-2 left-3 px-1 text-xs bg-background z-10 gap-0",
           className,
         )}
         {...props}
