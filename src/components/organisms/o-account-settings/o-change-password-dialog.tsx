@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect } from "react";
 import { Controller } from "react-hook-form";
 import { useTranslation } from "react-i18next";
 
@@ -34,6 +35,29 @@ export const OChangePasswordDialog = ({ open, onOpenChange }: ChangePasswordDial
     },
     shouldFocusError: true,
   });
+
+  const {
+    watch,
+    trigger,
+    formState: { touchedFields },
+  } = form;
+
+  const newPassword = watch("newPassword");
+  const confirmNewPassword = watch("confirmNewPassword");
+
+  useEffect(() => {
+    if (touchedFields.confirmNewPassword) {
+      trigger("confirmNewPassword");
+    }
+  }, [newPassword, trigger, touchedFields.confirmNewPassword]);
+
+  useEffect(() => {
+    if (touchedFields.newPassword) {
+      trigger("newPassword");
+    }
+  }, [confirmNewPassword, trigger, touchedFields.newPassword]);
+
+  const mismatchMessage = t("changePassword.validation.passwordMismatch");
 
   const onSubmit = async (data: ChangePasswordFormData) => {
     try {
@@ -100,7 +124,11 @@ export const OChangePasswordDialog = ({ open, onOpenChange }: ChangePasswordDial
                       label={t("changePassword.fields.newPassword")}
                       maxLength={32}
                     />
-                    {fieldState.invalid && <FieldError errors={[fieldState.error]} />}
+                    {fieldState.invalid &&
+                      fieldState.error?.message &&
+                      fieldState.error.message !== mismatchMessage && (
+                        <FieldError errors={[fieldState.error]} />
+                      )}
                   </Field>
                 )}
               />
