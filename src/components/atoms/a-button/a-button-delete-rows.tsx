@@ -10,14 +10,18 @@ import { ButtonGroup } from "@/components/ui/button-group";
 import { cn } from "@/lib/utils";
 
 export const AButtonDeleteRows = React.forwardRef<HTMLButtonElement, AButtonDeleteRowsProps>(
-  ({ selectedRows = 0, onClearSelectedRows, disabled, onDelete }, ref) => {
+  ({ selectedRows = 0, onClearSelectedRows, disabled, onDelete, className, classNames }, ref) => {
     const { t } = useTranslation("common");
     return (
-      <ButtonGroup>
+      <ButtonGroup className={classNames?.wrrapper}>
         <AButton
           ref={ref}
           variant="outline"
-          className={cn("gap-2 text-red-500 border-red-500", "hover:text-white hover:bg-red-500")}
+          className={cn(
+            "flex-1 gap-2 text-red-500 border-red-500",
+            "hover:text-white hover:bg-red-500",
+            className,
+          )}
           disabled={disabled}
           onClick={onDelete}
         >

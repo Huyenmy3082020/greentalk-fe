@@ -97,7 +97,7 @@
    * Contrast: Must contrast with --foreground
    */
 
-  --background-secondary: oklch(98.4% 0.003 247.858); /* Light gray */
+  --background-secondary: oklch(98.4% 0.003 247.858); /* slate-50 */
 
   /**
    * --foreground
@@ -105,7 +105,7 @@
    * Usage: body text, headings, primary content
    * Contrast: Must contrast with --background
    */
-  --foreground: oklch(0.2077 0.0398 265.75); /* Dark slate - near black */
+  --foreground: oklch(0.2077 0.0398 265.75); /* slate-900 */
 
   /* ============================================
      SURFACE COLORS - Elevated elements
@@ -174,7 +174,7 @@
    * Text color on secondary-colored backgrounds.
    * Usage: Text inside secondary buttons
    */
-  --secondary-foreground: oklch(0.205 0 0); /* Dark gray */
+  --secondary-foreground: oklch(44.6% 0.043 257.281); /* slate-600 */
 
   /**
    * --accent
@@ -189,7 +189,7 @@
    * Text color on accent-colored backgrounds.
    * Usage: Text on accent backgrounds
    */
-  --accent-foreground: oklch(0.205 0 0); /* Dark gray */
+  --accent-foreground: oklch(44.6% 0.03 256.802); /* gray-600 */
 
   /**
    * --destructive

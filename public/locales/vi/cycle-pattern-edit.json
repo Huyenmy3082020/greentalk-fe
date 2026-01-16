@@ -1,0 +1,34 @@
+{
+  "form": {
+    "title": "Đăng ký chu kỳ",
+    "name": {
+      "label": "Tên chu kỳ",
+      "placeholder": "Tên chu kỳ"
+    },
+    "description": {
+      "label": "Mô tả",
+      "placeholder": "Nhập mô tả"
+    }
+  },
+  "information": {
+    "title": "Thông tin chu kỳ",
+    "monitoringTime": {
+      "label": "Thời gian giám sát (phút)"
+    },
+    "totalMonitoringTime": "Tổng thời gian giám sát"
+  },
+  "actions": {
+    "add": "Thêm",
+    "update": "Cập nhật"
+  },
+  "table": {
+    "columns": {
+      "order": "Thứ tự",
+      "monitoringTime": "Thời gian giám sát"
+    },
+    "empty": "Không có thông tin chu kỳ."
+  },
+  "unit": {
+    "minuteWithValue": "{{value}} phút"
+  }
+}

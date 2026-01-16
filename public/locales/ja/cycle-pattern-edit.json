@@ -1,0 +1,34 @@
+{
+  "form": {
+    "title": "サイクルパターン登録",
+    "name": {
+      "label": "サイクルパターン名",
+      "placeholder": "サイクルパターン名"
+    },
+    "description": {
+      "label": "サイクルパターンの説明",
+      "placeholder": "サイクルパターンの説明内容"
+    }
+  },
+  "information": {
+    "title": "サイクルパターン情報",
+    "monitoringTime": {
+      "label": "監視時間(分)"
+    },
+    "totalMonitoringTime": "監視時間合計"
+  },
+  "actions": {
+    "add": "追加",
+    "update": "変更"
+  },
+  "table": {
+    "columns": {
+      "order": "順序",
+      "monitoringTime": "監視時間"
+    },
+    "empty": "サイクルパターン情報がありません。"
+  },
+  "unit": {
+    "minuteWithValue": "{{value}}分"
+  }
+}

@@ -9,7 +9,9 @@
     "filter": "フィルター",
     "reset": "リセット",
     "apply": "適用",
-    "deleteCount": "削除({{count}})"
+    "deleteCount": "削除({{count}})",
+    "backToList": "一覧へ戻る",
+    "register": "登録"
   },
   "empty": {
     "select": "オプションがまだありません。"

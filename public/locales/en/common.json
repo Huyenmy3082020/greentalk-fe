@@ -9,7 +9,9 @@
     "filter": "Filter",
     "reset": "Reset",
     "apply": "Apply",
-    "deleteCount": "Delete ({{count}})"
+    "deleteCount": "Delete ({{count}})",
+    "backToList": "Back to List",
+    "register": "Register"
   },
   "empty": {
     "select": "No options yet."

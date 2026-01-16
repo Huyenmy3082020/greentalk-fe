@@ -14,7 +14,10 @@ export const AFieldLabel = React.forwardRef<HTMLLabelElement, AFieldLabelProps>(
       <FieldLabel
         ref={ref}
         htmlFor={id}
-        className={cn("absolute -top-2 left-3 px-1 text-xs bg-background z-10 gap-0", className)}
+        className={cn(
+          "text-slate-600 absolute -top-2 left-3 px-1 text-xs bg-background z-10 gap-0",
+          className,
+        )}
         {...props}
       >
         {required && <Asterisk className="size-2 text-red-500 bg-inherit" />}
