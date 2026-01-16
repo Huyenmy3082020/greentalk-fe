@@ -97,7 +97,8 @@
       "cyclePatternList": "Cài đặt mẫu chu kỳ",
       "cyclePatternEdit": "Chỉnh sửa mẫu chu kỳ",
       "cyclePatternCreate": "Tạo mẫu chu kỳ",
-      "deviceEdit": "Chỉnh sửa thiết bị"
+      "deviceEdit": "Chỉnh sửa thiết bị",
+      "pointGroupEdit": "Chỉnh sửa nhóm điểm"
     }
   },
   "header": {
