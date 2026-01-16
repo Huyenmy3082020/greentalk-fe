@@ -66,9 +66,20 @@ export const changePasswordSchema = (t: TFunction) =>
           message: t("changePassword.validation.confirmNewPasswordInvalidChars", { ns: "account" }),
         }),
     })
-    .refine((values) => values.newPassword === values.confirmNewPassword, {
-      path: ["confirmNewPassword"],
-      message: t("changePassword.validation.passwordMismatch", { ns: "account" }),
+    .superRefine(({ newPassword, confirmNewPassword }, ctx) => {
+      if (newPassword !== confirmNewPassword) {
+        const message = t("changePassword.validation.passwordMismatch", { ns: "account" });
+        ctx.addIssue({
+          code: z.ZodIssueCode.custom,
+          message,
+          path: ["newPassword"],
+        });
+        ctx.addIssue({
+          code: z.ZodIssueCode.custom,
+          message,
+          path: ["confirmNewPassword"],
+        });
+      }
     });
 
 export type ChangePasswordFormData = z.infer<ReturnType<typeof changePasswordSchema>>;
