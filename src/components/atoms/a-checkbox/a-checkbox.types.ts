@@ -33,4 +33,5 @@ export type ACheckboxProps = {
      */
     label?: string;
   };
+  disabled?: boolean;
 } & React.RefAttributes<HTMLButtonElement>;

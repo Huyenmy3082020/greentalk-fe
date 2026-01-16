@@ -11,14 +11,17 @@
     "apply": "Áp dụng",
     "deleteCount": "Xóa ({{count}})",
     "backToList": "Quay lại danh sách",
-    "register": "Đăng ký"
+    "register": "Đăng ký",
+    "renew": "Gia hạn"
   },
   "empty": {
     "select": "Chưa có lựa chọn."
   },
   "select": {
     "startHour": "Giờ bắt đầu",
-    "endHour": "Giờ kết thúc"
+    "endHour": "Giờ kết thúc",
+    "startMinute": "Phút bắt đầu",
+    "endMinute": "Phút kết thúc"
   },
   "sidebar": {
     "simpleGraph": {
@@ -210,5 +213,23 @@
   "confirmDelete": {
     "title": "Bạn có chắc chắn muốn xóa dữ liệu đã chọn không?",
     "message": "Thao tác này không thể hoàn tác. Dữ liệu đã bị xóa sẽ được loại bỏ hoàn toàn khỏi máy chủ."
+  },
+  "timeUnit": {
+    "second": "giây",
+    "minute": "phút",
+    "hour": "giờ",
+    "day": "ngày",
+    "week": "tuần",
+    "month": "tháng",
+    "year": "năm"
+  },
+  "timeUnitWithValue": {
+    "secondWithValue": "{{value}} giây",
+    "minuteWithValue": "{{value}} phút",
+    "hourWithValue": "{{value}} giờ",
+    "dayWithValue": "{{value}} ngày",
+    "weekWithValue": "{{value}} tuần",
+    "monthWithValue": "{{value}} tháng",
+    "yearWithValue": "{{value}} năm"
   }
 }

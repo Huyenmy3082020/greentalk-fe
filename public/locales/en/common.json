@@ -11,14 +11,17 @@
     "apply": "Apply",
     "deleteCount": "Delete ({{count}})",
     "backToList": "Back to List",
-    "register": "Register"
+    "register": "Register",
+    "renew": "Renew"
   },
   "empty": {
     "select": "No options yet."
   },
   "select": {
     "startHour": "Start Hour",
-    "endHour": "End Hour"
+    "endHour": "End Hour",
+    "startMinute": "Start Minute",
+    "endMinute": "End Minute"
   },
   "sidebar": {
     "simpleGraph": {
@@ -210,5 +213,23 @@
   "confirmDelete": {
     "title": "Are you sure you want to delete the selected data?",
     "message": "This action cannot be undone. The deleted data will be permanently removed from the server."
+  },
+  "timeUnit": {
+    "second": "second",
+    "minute": "minute",
+    "hour": "hour",
+    "day": "day",
+    "week": "week",
+    "month": "month",
+    "year": "year"
+  },
+  "timeUnitWithValue": {
+    "secondWithValue": "{{value}} seconds",
+    "minuteWithValue": "{{value}} minutes",
+    "hourWithValue": "{{value}} hours",
+    "dayWithValue": "{{value}} days",
+    "weekWithValue": "{{value}} weeks",
+    "monthWithValue": "{{value}} months",
+    "yearWithValue": "{{value}} years"
   }
 }

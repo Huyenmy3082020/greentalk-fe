@@ -1,10 +1,8 @@
-import { Trash2Icon } from "lucide-react";
-
-import type { CyclePattern } from "@/types";
+import type { CyclePatternTime } from "@/types";
 import type { ColumnDef } from "@tanstack/react-table";
 import type { TFunction } from "i18next";
 
-import { AButton } from "@/components/atoms/a-button";
+import { AButtonDeleteRow } from "@/components/atoms/a-button/a-button-delete-row";
 import { ACheckbox } from "@/components/atoms/a-checkbox";
 import { ATableColumnHeader } from "@/components/atoms/a-table";
 
@@ -12,7 +10,7 @@ interface Props {
   t: TFunction;
 }
 
-export const getOCyclePatternEditColumns = ({ t }: Props): ColumnDef<CyclePattern>[] => {
+export const getOCyclePatternEditColumns = ({ t }: Props): ColumnDef<CyclePatternTime>[] => {
   return [
     {
       id: "select",
@@ -25,6 +23,7 @@ export const getOCyclePatternEditColumns = ({ t }: Props): ColumnDef<CyclePatter
           onCheckedChange={(value) => table.toggleAllPageRowsSelected(!!value)}
           aria-label="Select all"
           className="translate-y-0.5 size-5 border-[1.5px]"
+          disabled={table.getRowModel().rows.length === 0}
         />
       ),
       cell: ({ row }) => (
@@ -40,27 +39,23 @@ export const getOCyclePatternEditColumns = ({ t }: Props): ColumnDef<CyclePatter
       maxSize: 56,
     },
     {
-      id: "order",
-      accessorKey: "order",
+      id: "cycleSurveillanceOrder",
+      accessorKey: "cycleSurveillanceOrder",
       header: ({ column }) => (
         <ATableColumnHeader column={column} label={t("table.columns.order")} />
       ),
-      cell: ({ cell }) => <div className="text-center">{cell.getValue<number>()}</div>,
+      cell: ({ cell }) => cell.getValue<number>(),
       enableColumnFilter: false,
       enableHiding: false,
       maxSize: 120,
     },
     {
-      id: "monitoringTimeMinutes",
-      accessorKey: "monitoringTimeMinutes",
+      id: "cycleSurveillanceTime",
+      accessorKey: "cycleSurveillanceTime",
       header: ({ column }) => (
         <ATableColumnHeader column={column} label={t("table.columns.monitoringTime")} />
       ),
-      cell: ({ cell }) => (
-        <div className="text-center">
-          {t("unit.minuteWithValue", { value: cell.getValue<number>() })}
-        </div>
-      ),
+      cell: ({ cell }) => t("unit.minuteWithValue", { value: cell.getValue<number>() }),
       enableColumnFilter: false,
       enableHiding: false,
       maxSize: 240,
@@ -73,19 +68,7 @@ export const getOCyclePatternEditColumns = ({ t }: Props): ColumnDef<CyclePatter
       enableHiding: false,
       maxSize: 64,
       cell: () => {
-        return (
-          <div className="flex items-center justify-end">
-            <AButton
-              variant="ghost"
-              size="icon-sm"
-              onClick={(e) => {
-                e.stopPropagation();
-              }}
-            >
-              <Trash2Icon className="size-5 text-red-500" />
-            </AButton>
-          </div>
-        );
+        return <AButtonDeleteRow onDelete={() => {}} />;
       },
     },
   ];

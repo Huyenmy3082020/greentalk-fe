@@ -9,13 +9,14 @@ import { FieldLabel } from "@/components/ui/field";
 import { cn } from "@/lib/utils";
 
 export const ACheckbox = React.forwardRef<HTMLButtonElement, ACheckboxProps>(
-  ({ id, label, description, className, classNames, ...props }, ref) => {
+  ({ id, label, description, className, classNames, disabled, ...props }, ref) => {
     return (
       <div className="flex items-start gap-2">
         <Checkbox
           ref={ref}
           id={id}
-          className={cn("cursor-pointer bg-white", className)}
+          disabled={disabled}
+          className={cn("cursor-pointer bg-white disabled:bg-input", className)}
           {...props}
         />
         <div className="grid gap-2">

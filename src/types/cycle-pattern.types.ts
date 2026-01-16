@@ -8,6 +8,11 @@ export type CyclePattern = {
   order: number;
   time?: number;
 };
+
+export type CyclePatternTime = {
+  cycleSurveillanceOrder: number;
+  cycleSurveillanceTime: number;
+};
 export interface CyclePatternList {
   cyclePatternId: string;
   cyclePatternName: string;
@@ -20,11 +25,11 @@ export interface CyclePatternInfo {
   time: number;
 }
 
-export interface CyclePatternUpsertPayload {
-  id?: string;
-  name: string;
-  notes?: string;
-  cyclePatternInfos: CyclePatternInfo[];
+export interface CyclePatternEditPayload {
+  cyclePatternId?: number;
+  cyclePatternName: string;
+  note?: string;
+  cyclePatternTimes: CyclePatternTime[];
 }
 
 export interface CyclePatternRequest {

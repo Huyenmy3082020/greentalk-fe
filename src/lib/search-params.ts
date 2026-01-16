@@ -5,12 +5,17 @@ import { createSerializer, parseAsString } from "nuqs";
  * Uses `nuqs` parsers to define how data is read from and written to the URL.
  */
 export const searchParams = {
-  /** The unique identifier for a point (Point ID) */
+  /** Point ID */
   pid: parseAsString.withDefault(""),
+  /** ID */
   id: parseAsString.withDefault(""),
+  /** Type */
   type: parseAsString.withDefault(""),
+  /** User ID */
   uid: parseAsString.withDefault(""),
+  /** Cycle Pattern ID */
   cid: parseAsString.withDefault(""),
+  /** Device ID */
   did: parseAsString.withDefault(""),
 };
 

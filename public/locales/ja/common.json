@@ -11,14 +11,17 @@
     "apply": "適用",
     "deleteCount": "削除({{count}})",
     "backToList": "一覧へ戻る",
-    "register": "登録"
+    "register": "登録",
+    "renew": "更新"
   },
   "empty": {
     "select": "オプションがまだありません。"
   },
   "select": {
     "startHour": "開始時間",
-    "endHour": "終了時間"
+    "endHour": "終了時間",
+    "startMinute": "開始分",
+    "endMinute": "終了分"
   },
   "sidebar": {
     "simpleGraph": {
@@ -210,5 +213,23 @@
   "confirmDelete": {
     "title": "選択したデータを削除してもよろしいですか？",
     "message": "この操作は元に戻すことが出来ません。削除されたデータはサーバーから完全に消去されます。"
+  },
+  "timeUnit": {
+    "second": "秒",
+    "minute": "分",
+    "hour": "時間",
+    "day": "日",
+    "week": "週",
+    "month": "月",
+    "year": "年"
+  },
+  "timeUnitWithValue": {
+    "secondWithValue": "{{value}}秒",
+    "minuteWithValue": "{{value}}分",
+    "hourWithValue": "{{value}}時間",
+    "dayWithValue": "{{value}}日",
+    "weekWithValue": "{{value}}週",
+    "monthWithValue": "{{value}}月",
+    "yearWithValue": "{{value}}年"
   }
 }

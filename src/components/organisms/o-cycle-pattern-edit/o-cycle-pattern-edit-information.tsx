@@ -2,16 +2,28 @@ import { useTranslation } from "react-i18next";
 
 import { OCyclePatternEditTable } from "./o-cycle-pattern-edit-table";
 
+import type { CyclePatternEditForm } from "./o-cycle-pattern-edit-schema";
+import type { UseFormReturn } from "react-hook-form";
+
 import { Body2, H6 } from "@/components/atoms/a-typography";
 
-export const OCyclePatternEditInformation = () => {
+interface Props {
+  form: UseFormReturn<CyclePatternEditForm>;
+}
+export const OCyclePatternEditInformation = ({ form }: Props) => {
   const { t } = useTranslation("cycle-pattern-edit");
-  const totalMonitoringTimeMinutes = 0;
+
+  const watchCyclePatternTimes = form.watch("cyclePatternTimes");
+
+  const totalMonitoringTimeMinutes = watchCyclePatternTimes.reduce(
+    (acc, curr) => acc + curr.cycleSurveillanceTime,
+    0,
+  );
 
   return (
     <div className="space-y-2">
       <H6>{t("information.title")}</H6>
-      <OCyclePatternEditTable />
+      <OCyclePatternEditTable form={form} />
       <Body2>
         {t("information.totalMonitoringTime")}{" "}
         <span className="font-bold">

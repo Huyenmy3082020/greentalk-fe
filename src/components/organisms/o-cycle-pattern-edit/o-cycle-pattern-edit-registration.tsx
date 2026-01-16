@@ -11,17 +11,39 @@ import { Card, CardContent } from "@/components/ui/card";
 import { FieldGroup } from "@/components/ui/field";
 
 interface Props {
+  isUpdate: boolean;
   form: UseFormReturn<CyclePatternEditForm>;
 }
-export const OCyclePatternEditRegistration = ({ form }: Props) => {
+export const OCyclePatternEditRegistration = ({ form, isUpdate }: Props) => {
   const { t } = useTranslation("cycle-pattern-edit");
 
   return (
     <div className="space-y-2">
       <H6>{t("form.title")}</H6>
       <Card className="py-4 border-none">
-        <CardContent className="px-4 flex flex-col gap-4">
-          <FieldGroup>
+        <CardContent className="px-4 flex flex-col">
+          <FieldGroup className="gap-4">
+            {isUpdate && (
+              <Controller
+                name="cyclePatternId"
+                control={form.control}
+                render={({ field, fieldState }) => (
+                  <AField data-invalid={fieldState.invalid}>
+                    <AInput
+                      disabled
+                      id="cyclePatternId"
+                      name={field.name}
+                      label={t("form.id.label")}
+                      placeholder={t("form.id.placeholder")}
+                      value={field.value}
+                      onChange={field.onChange}
+                      maxLength={16}
+                    />
+                    {fieldState.invalid && <AFieldError errors={[fieldState.error]} />}
+                  </AField>
+                )}
+              />
+            )}
             <Controller
               name="cyclePatternName"
               control={form.control}
@@ -35,6 +57,7 @@ export const OCyclePatternEditRegistration = ({ form }: Props) => {
                     value={field.value}
                     onChange={field.onChange}
                     aria-invalid={fieldState.invalid}
+                    maxLength={16}
                   />
                   {fieldState.invalid && <AFieldError errors={[fieldState.error]} />}
                 </AField>
@@ -54,6 +77,7 @@ export const OCyclePatternEditRegistration = ({ form }: Props) => {
                     className="resize-none"
                     value={field.value}
                     onChange={field.onChange}
+                    maxLength={50}
                   />
                   {fieldState.invalid && <AFieldError errors={[fieldState.error]} />}
                 </AField>
