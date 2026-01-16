@@ -1,12 +1,12 @@
 import { SquarePenIcon, Trash2Icon } from "lucide-react";
 import { Link } from "react-router";
 
-import type { CyclePatternList } from "@/types";
+import type { CyclePattern } from "@/types";
 import type { ColumnDef } from "@tanstack/react-table";
 import type { TFunction } from "i18next";
 
 import { AButton } from "@/components/atoms/a-button";
-import { ATableColumnHeader } from "@/components/atoms/a-table";
+import { ATableColumnHeader, type ATableRowAction } from "@/components/atoms/a-table";
 import { Body2 } from "@/components/atoms/a-typography";
 import { ROUTES } from "@/lib/configs";
 import { TABLE_CONFIG } from "@/lib/configs/table";
@@ -14,13 +14,13 @@ import { serializeUrl } from "@/lib/search-params";
 
 interface GetCyclePatternTableColumnProps {
   t: TFunction;
-  onDelete: () => void;
+  setRowsAction: (rowsAction: ATableRowAction<CyclePattern>) => void;
 }
 
 export function getCyclePatternTableColumn({
   t,
-  onDelete,
-}: GetCyclePatternTableColumnProps): ColumnDef<CyclePatternList>[] {
+  setRowsAction,
+}: GetCyclePatternTableColumnProps): ColumnDef<CyclePattern>[] {
   return [
     {
       id: "cyclePatternId",
@@ -57,10 +57,6 @@ export function getCyclePatternTableColumn({
       },
       enableColumnFilter: true,
       enableHiding: false,
-      meta: {
-        label: "cycle-pattern:cyclePatternName",
-        variant: "text",
-      },
     },
     {
       id: "notes",
@@ -68,7 +64,7 @@ export function getCyclePatternTableColumn({
       minSize: 320,
       header: ({ column }) => <ATableColumnHeader column={column} label={t("notes")} />,
       cell: ({ row }) => {
-        const notes = row.original.notes;
+        const notes = row.original.note;
         if (!notes) return TABLE_CONFIG.cellEmpty;
         return <Body2 className="truncate">{notes}</Body2>;
       },
@@ -82,14 +78,14 @@ export function getCyclePatternTableColumn({
       enableColumnFilter: false,
       enableHiding: false,
       maxSize: 64,
-      cell: () => {
+      cell: ({ row }) => {
         return (
           <AButton
             variant="ghost"
             size="icon-sm"
             onClick={(e) => {
               e.stopPropagation();
-              onDelete();
+              setRowsAction({ rows: [row], variant: "delete" });
             }}
           >
             <Trash2Icon className="size-5 text-red-500" />

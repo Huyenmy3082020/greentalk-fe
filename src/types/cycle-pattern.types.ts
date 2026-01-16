@@ -1,3 +1,5 @@
+import type { ApiListData } from "./api.types";
+
 export type CyclePattern = {
   cyclePatternId: string;
   cyclePatternName: string;
@@ -9,8 +11,9 @@ export type CyclePattern = {
 export interface CyclePatternList {
   cyclePatternId: string;
   cyclePatternName: string;
-  notes?: string | null;
+  note: string;
 }
+
 export interface CyclePatternInfo {
   id?: string;
   order: number;
@@ -23,3 +26,8 @@ export interface CyclePatternUpsertPayload {
   notes?: string;
   cyclePatternInfos: CyclePatternInfo[];
 }
+
+export interface CyclePatternRequest {
+  keyword: string;
+}
+export type CyclePatternListResponse = ApiListData<CyclePattern>;
