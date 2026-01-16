@@ -1,9 +1,7 @@
-import { useTranslation } from "react-i18next";
-
 import type { ATableRowAction } from "@/components/atoms/a-table";
 import type { CyclePattern } from "@/types";
 
-import { ADialog } from "@/components/atoms/a-dialog";
+import { MConfirmDeleteDialog } from "@/components/molecules/m-dialog";
 import { useCyclePatternMutations } from "@/services/hooks";
 
 interface OCyclePatternDeleteDialogProps {
@@ -19,7 +17,6 @@ export const OCyclePatternDeleteDialog = ({
   onOpenChange,
   onSuccess,
 }: OCyclePatternDeleteDialogProps) => {
-  const { t } = useTranslation("cycle-pattern");
   const { remove, isDeleting } = useCyclePatternMutations();
   const handleDelete = async () => {
     const patternId = patterns?.rows[0]?.original?.cyclePatternId;
@@ -30,16 +27,11 @@ export const OCyclePatternDeleteDialog = ({
   };
 
   return (
-    <ADialog
+    <MConfirmDeleteDialog
       open={open}
+      isLoading={isDeleting}
+      onDelete={handleDelete}
       onOpenChange={onOpenChange}
-      title={t("confirmDelete.title")}
-      cancelText={t("confirmDelete.cancel")}
-      actionText={t("confirmDelete.confirm")}
-      description={t("confirmDelete.message")}
-      actionButtonProps={{ disabled: isDeleting }}
-      onAction={handleDelete}
-      variant="destructive"
     />
   );
 };
