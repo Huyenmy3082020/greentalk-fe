@@ -56,7 +56,7 @@ export const MEmailAlarmConfig = ({ title, control, index }: MEmailAlarmConfigPr
                 placeholder={t("alarmSettings.emailSection.emailPlaceholder")}
                 label={t("alarmSettings.emailSection.emailLabel")}
                 variant="lg"
-                classNames={{ wrapper: "p-2" }}
+                classNames={{ wrapper: "pr-2" }}
                 aria-invalid={fieldState.invalid}
                 maxLength={255}
               />
@@ -103,7 +103,7 @@ export const MEmailAlarmConfig = ({ title, control, index }: MEmailAlarmConfigPr
                 }}
                 stepMinute={60}
                 size="xl"
-                className="w-[134px] bg-background-secondary"
+                className="w-[134px] bg-background-secondary text-center"
                 classNames={{ label: "bg-background-secondary" }}
               />
             )}

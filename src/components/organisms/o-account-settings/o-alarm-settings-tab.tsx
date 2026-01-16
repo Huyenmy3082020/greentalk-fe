@@ -25,7 +25,7 @@ export const OAlarmSettingsTab = ({ form }: OAlarmSettingsTabProps) => {
     <div className="py-8 flex flex-col gap-6">
       {/* Toggle row */}
       <div className="flex items-center gap-2">
-        <Body2 className="text-gray-400">{t("alarmSettings.popupToggle")}</Body2>
+        <Body2 className="text-foreground">{t("alarmSettings.popupToggle")}</Body2>
         <Controller
           name="popupEnabled"
           control={form.control}
