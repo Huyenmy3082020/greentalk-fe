@@ -49,6 +49,11 @@ interface ATableProps<TData> extends React.ComponentProps<"div"> {
    * Default: "No results".
    */
   noDataText?: string;
+
+  classNames?: {
+    wrapper?: string;
+    container?: string;
+  };
 }
 
 export function ATable<TData>({
@@ -59,7 +64,7 @@ export function ATable<TData>({
   className,
   isLoading = false,
   noDataText,
-  ...props
+  classNames,
 }: ATableProps<TData>) {
   const { t } = useTranslation("common");
 
@@ -72,15 +77,20 @@ export function ATable<TData>({
      */
     <div
       className={cn(
-        "flex w-full flex-col gap-4 overflow-auto has-data-[state=closed]:gap-2",
-        className,
+        "flex w-full flex-col gap-4 has-data-[state=closed]:gap-2",
+        classNames?.wrapper,
       )}
-      {...props}
     >
       {children}
-      <div className="relative overflow-hidden rounded-2xl p-4 bg-white shadow-sm [&_[data-slot=table-container]]:pb-4 ">
-        <Table>
-          <TableHeader className="[&_tr]:border-none">
+      <div
+        className={cn(
+          "relative overflow-hidden rounded-2xl p-4 bg-white shadow-sm",
+          "**:data-[slot=table-container]:pb-4 **:data-[slot=table-container]:overflow-y-auto",
+          classNames?.container,
+        )}
+      >
+        <Table className={cn("relative", className)}>
+          <TableHeader className="[&_tr]:border-none sticky top-0 left-0 z-10">
             {table.getHeaderGroups().map((headerGroup) => (
               <TableRow key={headerGroup.id}>
                 {headerGroup.headers.map((header) => (
