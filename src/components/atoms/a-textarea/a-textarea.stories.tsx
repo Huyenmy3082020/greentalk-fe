@@ -12,11 +12,7 @@ const meta: Meta<typeof ATextarea> = {
   argTypes: {
     variant: {
       control: "select",
-      options: ["default", "ghost"],
-    },
-    size: {
-      control: "select",
-      options: ["sm", "default", "lg"],
+      options: ["sm", "md", "lg", "xl"],
     },
     disabled: {
       control: "boolean",
@@ -24,8 +20,8 @@ const meta: Meta<typeof ATextarea> = {
   },
   args: {
     placeholder: "Enter your message...",
-    variant: "default",
-    size: "default",
+    label: "Message",
+    variant: "xl",
   },
 };
 
@@ -34,23 +30,31 @@ type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {};
 
-export const Ghost: Story = {
+export const Small: Story = {
   args: {
-    variant: "ghost",
+    variant: "sm",
+    placeholder: "Small textarea",
   },
 };
 
-export const Small: Story = {
+export const Medium: Story = {
   args: {
-    size: "sm",
-    placeholder: "Small textarea",
+    variant: "md",
+    placeholder: "Medium textarea",
   },
 };
 
 export const Large: Story = {
   args: {
-    size: "lg",
+    variant: "lg",
     placeholder: "Large textarea",
+  },
+};
+
+export const Required: Story = {
+  args: {
+    required: true,
+    placeholder: "Required textarea",
   },
 };
 
@@ -79,31 +83,16 @@ export const AllSizes: Story = {
   render: () => (
     <div className="flex flex-col gap-4 w-full max-w-md">
       <div>
-        <label className="text-sm font-medium mb-2 block">Small</label>
-        <ATextarea size="sm" placeholder="Small textarea" />
+        <ATextarea label="Small" variant="sm" placeholder="Small textarea" />
       </div>
       <div>
-        <label className="text-sm font-medium mb-2 block">Default</label>
-        <ATextarea size="default" placeholder="Default textarea" />
+        <ATextarea label="Medium" variant="md" placeholder="Medium textarea" />
       </div>
       <div>
-        <label className="text-sm font-medium mb-2 block">Large</label>
-        <ATextarea size="lg" placeholder="Large textarea" />
-      </div>
-    </div>
-  ),
-};
-
-export const AllVariants: Story = {
-  render: () => (
-    <div className="flex flex-col gap-4 w-full max-w-md">
-      <div>
-        <label className="text-sm font-medium mb-2 block">Default</label>
-        <ATextarea variant="default" placeholder="Default variant" />
+        <ATextarea label="Large" variant="lg" placeholder="Large textarea" />
       </div>
       <div>
-        <label className="text-sm font-medium mb-2 block">Ghost</label>
-        <ATextarea variant="ghost" placeholder="Ghost variant" />
+        <ATextarea label="Extra large" variant="xl" placeholder="Extra large textarea" />
       </div>
     </div>
   ),
@@ -113,16 +102,13 @@ export const States: Story = {
   render: () => (
     <div className="flex flex-col gap-4 w-full max-w-md">
       <div>
-        <label className="text-sm font-medium mb-2 block">Normal</label>
-        <ATextarea placeholder="Normal state" />
+        <ATextarea label="Normal" placeholder="Normal state" />
       </div>
       <div>
-        <label className="text-sm font-medium mb-2 block">Disabled</label>
-        <ATextarea disabled placeholder="Disabled state" />
+        <ATextarea label="Disabled" disabled placeholder="Disabled state" />
       </div>
       <div>
-        <label className="text-sm font-medium mb-2 block">Error</label>
-        <ATextarea aria-invalid placeholder="Error state" />
+        <ATextarea label="Error" aria-invalid placeholder="Error state" />
       </div>
     </div>
   ),
