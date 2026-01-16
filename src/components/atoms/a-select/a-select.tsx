@@ -131,7 +131,7 @@ export const ASelect = React.forwardRef(
           </SelectTrigger>
           <SelectContent>
             {!hasItems && <ASelectEmpty emptyText={emptyText} />}
-            {options && <ASelectMenu options={options} />}
+            {options && <ASelectMenu options={options} className={classNames?.item} />}
           </SelectContent>
         </Select>
       </div>
@@ -144,7 +144,7 @@ export const ASelect = React.forwardRef(
  *
  * Renders a list of `SelectItem` options for use inside `ASelect`.
  */
-const ASelectMenu = ({ options }: ASelectMenuProps) => {
+const ASelectMenu = ({ options, className }: ASelectMenuProps) => {
   return (
     <Fragment>
       {options
@@ -155,6 +155,7 @@ const ASelectMenu = ({ options }: ASelectMenuProps) => {
             key={option.value}
             value={option.value}
             disabled={option.disabled}
+            className={cn(className)}
           >
             {option?.icon}
             {option?.label}

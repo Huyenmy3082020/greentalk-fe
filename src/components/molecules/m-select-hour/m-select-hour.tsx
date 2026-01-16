@@ -3,9 +3,23 @@ import React from "react";
 import type { MSelectHourProps } from "./m-select-hour.types";
 
 import { ASelect } from "@/components/atoms/a-select";
+import { cn } from "@/lib/utils";
 
 export const MSelectHour = React.forwardRef<HTMLButtonElement, MSelectHourProps>(
-  ({ label, value, defaultValue, formatHour = 24, stepMinute = 30, onChange, ...props }, ref) => {
+  (
+    {
+      label,
+      value,
+      defaultValue,
+      formatHour = 24,
+      stepMinute = 30,
+      onChange,
+      className,
+      classNames,
+      ...props
+    },
+    ref,
+  ) => {
     const [selectedValue, setSelectedValue] = React.useState(value || defaultValue);
 
     React.useEffect(() => {
@@ -47,7 +61,12 @@ export const MSelectHour = React.forwardRef<HTMLButtonElement, MSelectHourProps>
         value={selectedValue}
         onChange={handleChange}
         options={timeOptions}
-        className="w-[130px]"
+        className={cn("w-[130px]", "*:data-[slot=select-value]:mx-auto", className)}
+        classNames={{
+          item: cn("justify-center", classNames?.item),
+          label: cn(classNames?.label),
+          wrapper: cn(classNames?.wrapper),
+        }}
         size="lg"
         {...props}
       />
