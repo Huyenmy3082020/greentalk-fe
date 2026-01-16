@@ -56,6 +56,7 @@ export type ASelectProps<T = unknown> = {
   classNames?: {
     label?: string;
     wrapper?: string;
+    item?: string;
   };
 } & React.RefAttributes<HTMLButtonElement>;
 
@@ -65,6 +66,11 @@ export type ASelectProps<T = unknown> = {
 export type ASelectMenuProps = {
   /** Options to render inside the menu section. */
   options: Array<ASelectOption>;
+  /** Custom class name for the menu container. */
+  className?: string;
+
+  /** Custom render function for each option. */
+  renderItem?: (option: ASelectOption) => React.ReactNode;
 };
 
 /**

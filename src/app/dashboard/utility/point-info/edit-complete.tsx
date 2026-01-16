@@ -30,37 +30,37 @@ export default function PointInfoEditCompletePage() {
       <Card className="flex flex-col gap-2 rounded-2xl border-0 bg-white p-4">
         <div className="flex items-center gap-2">
           <Subtitle1 className="w-[180px]">{t("pointId")}</Subtitle1>
-          <Content1 className="text-slate-600">{pointData.pointId}</Content1>
+          <Content1 className="text-secondary-foreground">{pointData.pointId}</Content1>
         </div>
         <Separator className="bg-gray-200" />
         <div className="flex items-start gap-2">
           <Subtitle1 className="w-[180px]">{t("pointName")}</Subtitle1>
-          <Content1 className="text-slate-600">{pointData.pointName}</Content1>
+          <Content1 className="text-secondary-foreground">{pointData.pointName}</Content1>
         </div>
         <Separator className="bg-gray-200" />
         <div className="flex items-start gap-2">
           <Subtitle1 className="w-[180px]">{t("pointStatus")}</Subtitle1>
-          <Content1 className="text-slate-600">{pointData.pointStatus}</Content1>
+          <Content1 className="text-secondary-foreground">{pointData.pointStatus}</Content1>
         </div>
         <Separator className="bg-gray-200" />
         <div className="flex items-start gap-2">
           <Subtitle1 className="w-[180px]">{t("deviceName")}</Subtitle1>
-          <Content1 className="text-slate-600">{pointData.deviceName}</Content1>
+          <Content1 className="text-secondary-foreground">{pointData.deviceName}</Content1>
         </div>
         <Separator className="bg-gray-200" />
         <div className="flex items-start gap-2">
           <Subtitle1 className="w-[180px]">{t("deviceMaker")}</Subtitle1>
-          <Content1 className="text-slate-600">{pointData.deviceMaker}</Content1>
+          <Content1 className="text-secondary-foreground">{pointData.deviceMaker}</Content1>
         </div>
         <Separator className="bg-gray-200" />
         <div className="flex items-start gap-2">
           <Subtitle1 className="w-[180px]">{t("deviceEquipment")}</Subtitle1>
-          <Content1 className="text-slate-600">{pointData.deviceEquipment}</Content1>
+          <Content1 className="text-secondary-foreground">{pointData.deviceEquipment}</Content1>
         </div>
         <Separator className="bg-gray-200" />
         <div className="flex items-start gap-2">
           <Subtitle1 className="w-[180px]">{t("deviceData")}</Subtitle1>
-          <Content1 className="text-slate-600">{pointData.deviceData}</Content1>
+          <Content1 className="text-secondary-foreground">{pointData.deviceData}</Content1>
         </div>
         <Separator className="bg-gray-200" />
         <div className="flex items-start gap-2">
@@ -79,7 +79,7 @@ export default function PointInfoEditCompletePage() {
         <Separator className="bg-gray-200" />
         <div className="flex items-start gap-2">
           <Subtitle1 className="w-[180px]">{t("displaySettings")}</Subtitle1>
-          <Content1 className="text-slate-600">{pointData.displaySettings}</Content1>
+          <Content1 className="text-secondary-foreground">{pointData.displaySettings}</Content1>
         </div>
       </Card>
 

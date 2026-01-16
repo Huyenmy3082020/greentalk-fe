@@ -43,14 +43,16 @@ export const OPointDetailMeasurement = ({
                 <Body2 className="w-[120px] text-slate-900">
                   {t("detail.measurementInfo.di1")}
                 </Body2>
-                <Content1 className="flex-1 text-slate-600">{operationStatus?.di1 || "―"}</Content1>
+                <Content1 className="flex-1 text-secondary-foreground">
+                  {operationStatus?.di1 || "―"}
+                </Content1>
               </div>
               <Separator className="bg-gray-200" />
               <div className="flex items-start gap-2">
                 <Body2 className="w-[120px] text-slate-900">
                   {t("detail.measurementInfo.di2")}
                 </Body2>
-                <Subtitle1 className="flex-1 text-slate-600">
+                <Subtitle1 className="flex-1 text-secondary-foreground">
                   {operationStatus?.di2 || "―"}
                 </Subtitle1>
               </div>
@@ -59,7 +61,7 @@ export const OPointDetailMeasurement = ({
                 <Body2 className="w-[120px] text-slate-900">
                   {t("detail.measurementInfo.iDi1")}
                 </Body2>
-                <Subtitle1 className="flex-1 text-slate-600">
+                <Subtitle1 className="flex-1 text-secondary-foreground">
                   {operationStatus?.iDi1 || "―"}
                 </Subtitle1>
               </div>
@@ -68,7 +70,7 @@ export const OPointDetailMeasurement = ({
                 <Body2 className="w-[120px] text-slate-900">
                   {t("detail.measurementInfo.iDi2")}
                 </Body2>
-                <Subtitle1 className="flex-1 text-slate-600">
+                <Subtitle1 className="flex-1 text-secondary-foreground">
                   {operationStatus?.iDi2 || "―"}
                 </Subtitle1>
               </div>
@@ -77,14 +79,14 @@ export const OPointDetailMeasurement = ({
                 <Body2 className="w-[120px] text-slate-900">
                   {t("detail.measurementInfo.iDi3")}
                 </Body2>
-                <Subtitle1 className="flex-1 text-slate-600">
+                <Subtitle1 className="flex-1 text-secondary-foreground">
                   {operationStatus?.iDi3 || "―"}
                 </Subtitle1>
               </div>
               <Separator className="bg-gray-200" />
               <div className="flex items-start gap-2">
                 <Body2 className="w-[120px] text-slate-900">{t("detail.measurementInfo.do")}</Body2>
-                <Subtitle1 className="flex-1 text-slate-600">
+                <Subtitle1 className="flex-1 text-secondary-foreground">
                   {operationStatus?.do || "―"}
                 </Subtitle1>
               </div>
@@ -103,7 +105,7 @@ export const OPointDetailMeasurement = ({
                   <Body2 className="w-[120px] text-slate-900">
                     {t("detail.measurementInfo.totalIntegratedValue")}
                   </Body2>
-                  <Content1 className="flex-1 text-slate-600">
+                  <Content1 className="flex-1 text-secondary-foreground">
                     {measurementValue?.totalIntegratedValue || "―"}
                   </Content1>
                 </div>
@@ -112,7 +114,7 @@ export const OPointDetailMeasurement = ({
                   <Body2 className="w-[120px] text-slate-900">
                     {t("detail.measurementInfo.hourlyDifferenceValue")}
                   </Body2>
-                  <Subtitle1 className="flex-1 text-slate-600">
+                  <Subtitle1 className="flex-1 text-secondary-foreground">
                     {measurementValue?.hourlyDifferenceValue || "―"}
                   </Subtitle1>
                 </div>
@@ -121,7 +123,7 @@ export const OPointDetailMeasurement = ({
                   <Body2 className="w-[120px] text-slate-900">
                     {t("detail.measurementInfo.dailyDifferenceValue")}
                   </Body2>
-                  <Subtitle1 className="flex-1 text-slate-600">
+                  <Subtitle1 className="flex-1 text-secondary-foreground">
                     {measurementValue?.dailyDifferenceValue || "―"}
                   </Subtitle1>
                 </div>
@@ -138,7 +140,7 @@ export const OPointDetailMeasurement = ({
                   <Body2 className="w-[120px] text-slate-900">
                     {t("detail.measurementInfo.measuredOrSetValue")}
                   </Body2>
-                  <Content1 className="flex-1 text-slate-600">
+                  <Content1 className="flex-1 text-secondary-foreground">
                     {measuredOrSetValue || "― [V]"}
                   </Content1>
                 </div>

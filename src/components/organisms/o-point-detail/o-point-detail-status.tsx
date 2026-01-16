@@ -20,14 +20,14 @@ export const OPointDetailStatus = ({ operationLock, departure }: StatusInfoProps
           <Subtitle1 className="w-[120px] text-slate-900">
             {t("detail.statusInfo.operationLock")}
           </Subtitle1>
-          <Content1 className="text-slate-600">{operationLock || "―"}</Content1>
+          <Content1 className="text-secondary-foreground">{operationLock || "―"}</Content1>
         </div>
         <Separator className="bg-gray-200" />
         <div className="flex items-start gap-2">
           <Subtitle1 className="w-[120px] text-slate-900">
             {t("detail.statusInfo.departure")}
           </Subtitle1>
-          <Subtitle1 className="text-slate-600">
+          <Subtitle1 className="text-secondary-foreground">
             {departure || t("detail.statusInfo.noDeparture")}
           </Subtitle1>
         </div>

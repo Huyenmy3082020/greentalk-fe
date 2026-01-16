@@ -29,7 +29,7 @@ const ErrorBoundary = () => {
         {t("errorBoundary.unexpectedLabel")}
       </p>
       <h1 className="text-xl font-semibold text-slate-900">{t("errorBoundary.errorTitle")}</h1>
-      <p className="text-sm text-slate-600">{t("errorBoundary.tryAgain")}</p>
+      <p className="text-sm text-secondary-foreground">{t("errorBoundary.tryAgain")}</p>
     </section>
   );
 };
