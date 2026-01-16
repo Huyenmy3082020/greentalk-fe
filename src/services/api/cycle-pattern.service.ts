@@ -1,6 +1,12 @@
+import queryString from "query-string";
+
 import { del, get, post } from "../axios";
 
-import type { CyclePatternList, CyclePatternUpsertPayload } from "@/types/cycle-pattern.types";
+import type {
+  CyclePatternListResponse,
+  CyclePatternRequest,
+  CyclePatternUpsertPayload,
+} from "@/types/cycle-pattern.types";
 
 import { API_ENDPOINTS } from "@/lib/configs";
 
@@ -8,8 +14,11 @@ export const cyclePatternService = {
   /**
    * cycle pattern get list
    */
-  async getListCyclePattern(): Promise<CyclePatternList[]> {
-    const response = await get<CyclePatternList[]>(API_ENDPOINTS.CYCLE_PATTERN.GET_LIST, {});
+  async getListCyclePattern(payload?: CyclePatternRequest): Promise<CyclePatternListResponse> {
+    const queryParams = payload ? queryString.stringify(payload) : "";
+    const response = await get<CyclePatternListResponse>(
+      `${API_ENDPOINTS.CYCLE_PATTERN.GET_LIST}?${queryParams}`,
+    );
     return response.data;
   },
   /**

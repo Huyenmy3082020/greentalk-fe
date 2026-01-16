@@ -12,6 +12,7 @@ export const ODeleteDeviceRestrictedDialog = ({
       open={open}
       onOpenChange={onOpenChange}
       actionText="OK"
+      isLoading
       onDelete={() => onOpenChange(false)}
     />
   );

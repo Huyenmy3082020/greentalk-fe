@@ -1,4 +1,4 @@
-import type { PointInfoListRequest } from "@/types";
+import type { CyclePatternRequest, PointInfoListRequest } from "@/types";
 
 /**
  * Centralized query key definitions.
@@ -57,7 +57,8 @@ export const QUERY_KEYS = {
     LIST: ["user", "list"] as const,
   },
   CYCLE_PATTERN: {
-    GET_LIST: ["cycle-pattern", "lists"] as const,
+    GET_LIST: (payload?: CyclePatternRequest) =>
+      ["cycle-pattern", "lists", { ...payload }] as const,
   },
   POINT_GROUP: {
     GET_LIST: ["point-group", "lists"] as const,

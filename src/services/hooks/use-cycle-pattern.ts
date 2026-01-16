@@ -2,22 +2,26 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 
 import { cyclePatternService } from "../api";
 
-import type { CyclePatternList, CyclePatternUpsertPayload } from "@/types/cycle-pattern.types";
+import type {
+  CyclePatternListResponse,
+  CyclePatternRequest,
+  CyclePatternUpsertPayload,
+} from "@/types/cycle-pattern.types";
 
 import { QUERY_KEYS } from "@/lib/configs";
 interface updateCyclePatternVariables {
   cyclePatternId: string;
   payload: CyclePatternUpsertPayload;
 }
-export const useCyclePatternList = () => {
-  const query = useQuery<CyclePatternList[]>({
-    queryKey: QUERY_KEYS.CYCLE_PATTERN.GET_LIST,
-    queryFn: () => cyclePatternService.getListCyclePattern(),
+export const useCyclePatternQuery = (payload?: CyclePatternRequest) => {
+  const query = useQuery<CyclePatternListResponse>({
+    queryKey: QUERY_KEYS.CYCLE_PATTERN.GET_LIST(payload),
+    queryFn: () => cyclePatternService.getListCyclePattern(payload),
     staleTime: 5 * 60 * 1000,
   });
 
   return {
-    data: query.data ?? [],
+    data: query.data?.content ?? [],
     isLoading: query.isLoading,
     isError: query.isError,
     error: query.error,
@@ -32,7 +36,8 @@ export const useCyclePatternMutations = () => {
    */
   const invalidateCyclePatternList = async () => {
     await queryClient.invalidateQueries({
-      queryKey: QUERY_KEYS.CYCLE_PATTERN.GET_LIST,
+      queryKey: QUERY_KEYS.CYCLE_PATTERN.GET_LIST(),
+      exact: false,
     });
   };
 

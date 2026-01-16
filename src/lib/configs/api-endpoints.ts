@@ -40,7 +40,7 @@ export const API_ENDPOINTS = {
     DELETE: (userId: string) => `/user/delete/${userId}`,
   },
   CYCLE_PATTERN: {
-    GET_LIST: "/cycle-pattern/list",
+    GET_LIST: "/cycle-pattern/search",
     DELETE: (cyclePatternId: string) => `/cycle-pattern/delete/${cyclePatternId}`,
     CREATE: "/cycle-pattern/create",
     UPDATE: (id: string) => `/cycle-pattern/update/${id}`,

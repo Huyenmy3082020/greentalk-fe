@@ -6,7 +6,7 @@ export { useChangeInformation } from "./use-change-information";
 export { useChangePassword } from "./use-change-password";
 export { usePointControlListInfo } from "./use-point-control";
 export { useListUser } from "./use-list-user";
-export { useCyclePatternList, useCyclePatternMutations } from "./use-cycle-pattern";
+export { useCyclePatternQuery, useCyclePatternMutations } from "./use-cycle-pattern";
 export { usePointGroupQuery } from "./use-point-group";
 export { useDataTypeQuery } from "./use-data-type";
 export { useUnitQuery } from "./use-unit";
