@@ -50,3 +50,8 @@ export type AButtonDeleteRowsProps = {
     wrrapper?: string;
   };
 };
+
+export type AButtonDeleteRowProps = {
+  /** Callback fired when the delete button is clicked. */
+  onDelete?: () => void;
+} & AButtonProps;
