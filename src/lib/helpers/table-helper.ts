@@ -7,6 +7,14 @@ import type {
 } from "@/components/atoms/a-table/a-table.types";
 import type { Column } from "@tanstack/react-table";
 
+/**
+ * Get common pinning styles.
+ * @description
+ * Get common pinning styles based on column.
+ * @param column - Column.
+ * @param withBorder - With border.
+ * @returns Common pinning styles.
+ */
 export function getCommonPinningStyles<TData>({
   column,
   withBorder = false,
@@ -35,6 +43,13 @@ export function getCommonPinningStyles<TData>({
   };
 }
 
+/**
+ * Get filter operators.
+ * @description
+ * Get filter operators based on filter variant.
+ * @param filterVariant - Filter variant.
+ * @returns Filter operators.
+ */
 export function getFilterOperators(filterVariant: FilterVariant) {
   const operatorMap: Record<FilterVariant, { label: string; value: FilterOperator }[]> = {
     text: TABLE_CONFIG.textOperators,
@@ -50,12 +65,26 @@ export function getFilterOperators(filterVariant: FilterVariant) {
   return operatorMap[filterVariant] ?? TABLE_CONFIG.textOperators;
 }
 
+/**
+ * Get default filter operator.
+ * @description
+ * Get default filter operator based on filter variant.
+ * @param filterVariant - Filter variant.
+ * @returns Default filter operator.
+ */
 export function getDefaultFilterOperator(filterVariant: FilterVariant) {
   const operators = getFilterOperators(filterVariant);
 
   return operators[0]?.value ?? (filterVariant === "text" ? "iLike" : "eq");
 }
 
+/**
+ * Get valid filters.
+ * @description
+ * Filter out invalid filters from filters.
+ * @param filters - Filters.
+ * @returns Valid filters.
+ */
 export function getValidFilters<TData>(
   filters: ExtendedColumnFilter<TData>[],
 ): ExtendedColumnFilter<TData>[] {

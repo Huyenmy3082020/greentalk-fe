@@ -1,5 +1,5 @@
 import type { CyclePatternTime } from "@/types";
-import type { ColumnDef } from "@tanstack/react-table";
+import type { ColumnDef, Row } from "@tanstack/react-table";
 import type { TFunction } from "i18next";
 
 import { AButtonDeleteRow } from "@/components/atoms/a-button/a-button-delete-row";
@@ -8,9 +8,13 @@ import { ATableColumnHeader } from "@/components/atoms/a-table";
 
 interface Props {
   t: TFunction;
+  onDeleteRows: (rows: Row<CyclePatternTime>[]) => void;
 }
 
-export const getOCyclePatternEditColumns = ({ t }: Props): ColumnDef<CyclePatternTime>[] => {
+export const getOCyclePatternEditColumns = ({
+  t,
+  onDeleteRows,
+}: Props): ColumnDef<CyclePatternTime>[] => {
   return [
     {
       id: "select",
@@ -67,8 +71,15 @@ export const getOCyclePatternEditColumns = ({ t }: Props): ColumnDef<CyclePatter
       enableColumnFilter: false,
       enableHiding: false,
       maxSize: 64,
-      cell: () => {
-        return <AButtonDeleteRow onDelete={() => {}} />;
+      cell: ({ row, table }) => {
+        return (
+          <AButtonDeleteRow
+            onDelete={() => {
+              onDeleteRows([row]);
+              table.toggleAllRowsSelected(false);
+            }}
+          />
+        );
       },
     },
   ];
