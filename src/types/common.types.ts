@@ -37,7 +37,17 @@ export interface RouteConfig {
    * i18n key for the route title.
    * Used for sidebar labels, breadcrumbs, page titles, etc.
    */
-  title: string;
+  title?: string;
+  /**
+   * Optional breadcrumb title override.
+   * If provided, it will be used by breadcrumbs/page header instead of `title`.
+   */
+  breadcrumbTitle?: string;
+  /**
+   * Optional dynamic breadcrumb title resolver.
+   * Useful when the same path needs different breadcrumb titles based on query params.
+   */
+  getBreadcrumbTitle?: (ctx: { pathname: string; search: string }) => string;
   /**
    * Optional icon displayed in the sidebar.
    * Usually defined at the parent (group) level.

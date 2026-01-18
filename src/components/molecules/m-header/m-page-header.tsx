@@ -9,7 +9,7 @@ export const MPageHeader = () => {
   const location = useLocation();
   const { t } = useTranslation();
 
-  const breadcrumbItems: ABreadcrumbItem[] = getBreadcrumbs(location.pathname);
+  const breadcrumbItems: ABreadcrumbItem[] = getBreadcrumbs(location.pathname, location.search);
 
   const currentTitle = breadcrumbItems.at(-1)?.title;
   return (
