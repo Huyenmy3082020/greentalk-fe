@@ -19,6 +19,17 @@ export const searchParams = {
   did: parseAsString.withDefault(""),
 };
 
+export type SearchParamKey = keyof typeof searchParams;
+
+/**
+ * Read a raw query param value from a `location.search` string with compile-time safety.
+ * @param search - window.location.search (e.g. "?cid=1")
+ * @param key - a key from `searchParams` (renaming in `searchParams` will break callers)
+ */
+export function getSearchParamValue(search: string, key: SearchParamKey): string | null {
+  return new URLSearchParams(search).get(key);
+}
+
 /**
  * A powerful URL serializer built from `searchParams`.
  * Use this to generate type-safe URL strings for navigation.

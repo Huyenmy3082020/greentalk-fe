@@ -86,7 +86,11 @@ export const AMultiSelect = React.forwardRef<HTMLButtonElement, AMultiSelectProp
     const remainingCount = selectedOptions.length - maxDisplayed;
 
     return (
-      <div className={cn("relative w-auto group mt-2.5")}>
+      <div
+        className={cn("relative w-auto group", {
+          "mt-2.5": !!label,
+        })}
+      >
         {label && (
           <AFieldLabel
             htmlFor={id}

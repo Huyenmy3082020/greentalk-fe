@@ -108,7 +108,7 @@ export const MInputSearch = React.forwardRef<HTMLInputElement, MInputSearchProps
     return (
       <ButtonGroup>
         <ButtonGroup>
-          <InputGroup className="transition-all duration-300 hover:border-ring">
+          <InputGroup className="transition-all hover:border-ring">
             <InputGroupInput
               ref={ref}
               value={searchValue}
@@ -117,7 +117,7 @@ export const MInputSearch = React.forwardRef<HTMLInputElement, MInputSearchProps
               onCompositionStart={handleCompositionStart}
               onCompositionEnd={handleCompositionEnd}
               maxLength={maxLength}
-              className={cn(className)}
+              className={cn("max-w-48 @3xl:max-w-56", className)}
               {...props}
             />
             <InputGroupAddon>

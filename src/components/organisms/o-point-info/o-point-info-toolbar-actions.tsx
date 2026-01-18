@@ -46,7 +46,7 @@ export const OPointInfoToolbarActions = ({
   };
 
   return (
-    <div className="flex flex-1 flex-wrap items-center justify-between p-1">
+    <div className="flex flex-1 flex-wrap items-center justify-between p-1 gap-4">
       <MInputSearch
         placeholder={t("pointName")}
         value={filter.keyword}

@@ -91,11 +91,11 @@
       "monitoringSettings": "Monitoring Settings",
       "monitoringControlSettings": "Monitoring/Control",
       "databaseConstruction": "Database Construction",
-      "cyclePatternSettings": "Cycle Pattern Settings",
       "controlListDetail": "Control List Detail",
       "userUpdate": "User Update",
-      "cyclePatternList": "Cycle Pattern List",
+      "cyclePatternList": "Cycle Pattern Settings",
       "cyclePatternEdit": "Cycle Pattern Edit",
+      "cyclePatternCreate": "Cycle Pattern Create",
       "deviceEdit": "Device Edit"
     }
   },
@@ -231,5 +231,9 @@
     "weekWithValue": "{{value}} weeks",
     "monthWithValue": "{{value}} months",
     "yearWithValue": "{{value}} years"
+  },
+  "datePicker": {
+    "selectDate": "Select date",
+    "selectDateRange": "Select date range"
   }
 }

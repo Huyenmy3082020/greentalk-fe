@@ -32,6 +32,7 @@ import {
   UtilitiesIcon,
   WarningIcon,
 } from "@/components/atoms/a-icon";
+import { getSearchParamValue } from "@/lib/search-params";
 
 // Placeholder component for routes without implementation
 const PlaceholderPage = lazy(() => Promise.resolve({ default: () => null }));
@@ -609,7 +610,12 @@ export const dashboardRouteConfig: RouteConfig[] = [
             id: 99991,
             menuId: 999,
             path: ROUTES.DASHBOARD.UTILITY.CYCLE_PATTERN_EDIT,
-            title: "sidebar.utility.cyclePatternEdit",
+            getBreadcrumbTitle: ({ search }) => {
+              const cid = getSearchParamValue(search, "cid");
+              return cid !== null && cid !== ""
+                ? "sidebar.utility.cyclePatternEdit"
+                : "sidebar.utility.cyclePatternCreate";
+            },
             showInSidebar: false,
             component: CyclePatternEditPage,
           },
@@ -653,7 +659,7 @@ export const popupRouteConfig: RouteConfig[] = [
 
 const buildRouteTitleKeyById = (routes: RouteConfig[], acc: Record<number, string> = {}) => {
   routes.forEach((route) => {
-    acc[route.id] = route.title;
+    acc[route.id] = route.title ?? "";
     if (route.children && route.children.length > 0) {
       buildRouteTitleKeyById(route.children, acc);
     }

@@ -4,6 +4,7 @@ import { SidebarIcon } from "lucide-react";
 import * as React from "react";
 
 import { AButton } from "@/components/atoms/a-button";
+import { ALogo } from "@/components/atoms/a-logo";
 import { ALogoCompany } from "@/components/atoms/a-logo/a-logo-company";
 import { NavItem } from "@/components/atoms/a-navbar/a-navbar-item";
 import {
@@ -30,7 +31,8 @@ export function MDashboardSidebar({ ...props }: React.ComponentProps<typeof Side
       {...props}
     >
       <SidebarHeader className="pb-0">
-        <SidebarMenu>
+        <SidebarMenu className="flex flex-row items-center justify-center">
+          <ALogo size="sm" className="sm:hidden flex-1" />
           <AButton
             className={cn(
               "ml-auto p-2! transition-all duration-700 ease-linear",

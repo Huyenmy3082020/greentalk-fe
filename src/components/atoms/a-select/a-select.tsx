@@ -76,7 +76,15 @@ export const ASelect = React.forwardRef(
   ) => {
     const hasItems = options && options.length > 0;
     return (
-      <div className={cn("relative w-full group mt-2.5", classNames?.wrapper)}>
+      <div
+        className={cn(
+          "relative w-full group",
+          {
+            "mt-2.5": !!label,
+          },
+          classNames?.wrapper,
+        )}
+      >
         {label && (
           <AFieldLabel
             htmlFor={id}
@@ -86,7 +94,6 @@ export const ASelect = React.forwardRef(
               "transition-colors",
 
               // --- NHÓM 1: MẶC ĐỊNH & CARD ---
-              "text-foreground",
               "[[data-slot=card]_&]:bg-card",
 
               // --- NHÓM 2: TRẠNG THÁI BÌNH THƯỜNG (Primary) ---

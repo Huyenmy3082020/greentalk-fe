@@ -29,7 +29,7 @@ export function NavItem({ route }: NavItemProps) {
 
   const Icon = route.icon;
 
-  const title = useMemo(() => t(route.title), [t, route.title]);
+  const title = useMemo(() => t(route.title ?? ""), [t, route.title]);
 
   const handleClick = (e: React.MouseEvent<HTMLButtonElement>) => {
     if (!open) {
@@ -94,7 +94,7 @@ export function NavItem({ route }: NavItemProps) {
                             "text-primary": isChildActive,
                           })}
                         >
-                          {t(child.title)}
+                          {t(child.title ?? "")}
                         </span>
                       </Link>
                     </SidebarMenuSubButton>

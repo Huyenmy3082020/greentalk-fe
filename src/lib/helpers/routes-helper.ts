@@ -135,26 +135,46 @@ export function isPathActive(
 }
 
 // Get breadcrumb items from path
-export function getBreadcrumbs(path: string): ABreadcrumbItem[] {
+/**
+ * Build breadcrumb items for a location.
+ * @param pathname - current location pathname (no query string)
+ * @param search - current location search string (e.g. "?cid=1")
+ */
+export function getBreadcrumbs(pathname: string, search = ""): ABreadcrumbItem[] {
   const breadcrumbs: ABreadcrumbItem[] = [];
 
-  const findBreadcrumbs = (routes: RouteConfig[], targetPath: string): boolean => {
+  /**
+   * Resolve the breadcrumb title key for a route.
+   * @param route - matched route config
+   * @param ctx - current location context
+   */
+  const resolveBreadcrumbTitle: (
+    route: RouteConfig,
+    ctx: { pathname: string; search: string },
+  ) => string = (route, ctx) =>
+    route.getBreadcrumbTitle?.(ctx) ?? route.breadcrumbTitle ?? route.title ?? "";
+
+  const findBreadcrumbs = (routes: RouteConfig[], targetPathname: string): boolean => {
     for (const route of routes) {
-      if (matchPath({ path: route.path, end: true }, targetPath)) {
-        breadcrumbs.push({ title: route.title, path: route.path });
+      if (matchPath({ path: route.path, end: true }, targetPathname)) {
+        breadcrumbs.push({
+          title: resolveBreadcrumbTitle(route, { pathname: targetPathname, search }),
+          path: route.path,
+        });
         return true;
       }
-      if (route.children) {
-        if (findBreadcrumbs(route.children, targetPath)) {
-          breadcrumbs.unshift({ title: route.title, path: route.path });
-          return true;
-        }
+      if (route.children && findBreadcrumbs(route.children, targetPathname)) {
+        breadcrumbs.unshift({
+          title: resolveBreadcrumbTitle(route, { pathname: targetPathname, search }),
+          path: route.path,
+        });
+        return true;
       }
     }
     return false;
   };
 
-  findBreadcrumbs(dashboardRouteConfig, path);
+  findBreadcrumbs(dashboardRouteConfig, pathname);
   return breadcrumbs;
 }
 
