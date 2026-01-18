@@ -13,6 +13,7 @@ import { ATable } from "@/components/atoms/a-table";
 import { Body2 } from "@/components/atoms/a-typography";
 import { MSelectMinute } from "@/components/molecules/m-select-minute";
 import { useTable } from "@/hooks/use-table";
+import { cn } from "@/lib/utils";
 
 interface Props {
   form: UseFormReturn<CyclePatternEditForm>;
@@ -101,17 +102,21 @@ export const OCyclePatternEditTable = ({ form }: Props) => {
   const selectedRows = table.getFilteredSelectedRowModel().rows;
 
   return (
-    <div className="flex gap-4">
+    <div className="flex flex-col gap-4 @3xl:flex-row">
       <ATable
         table={table}
         noDataText={t("table.empty")}
         classNames={{
-          wrapper: "gap-0",
+          wrapper: "gap-0 order-2 @3xl:order-1 col-span-1 @3xl:col-span-9",
           container: "[&_[data-slot=table-container]]:h-[264px]",
         }}
       />
-      <div className="space-y-6 w-[240px] shrink-0">
-        <div className="flex gap-1 items-center">
+      <div
+        className={cn(
+          "space-y-6 w-full @3xl:w-[clamp(240px,25%,240px)] order-1 @3xl:order-2 col-span-1 @3xl:col-span-3 shrink-0 transition-[width]",
+        )}
+      >
+        <div className="flex-1 flex gap-1 items-center">
           <MSelectMinute
             id="monitoring-time"
             label={t("information.monitoringTime.label")}
@@ -122,11 +127,11 @@ export const OCyclePatternEditTable = ({ form }: Props) => {
           />
           <Body2>{tCommon("timeUnit.minute")}</Body2>
         </div>
-        <div className="flex flex-col gap-4">
-          <AButton type="button" aria-label="Add" onClick={handleAddRow}>
+        <div className="flex flex-row @3xl:flex-col gap-4">
+          <AButton type="button" aria-label="Add" onClick={handleAddRow} className="flex-1">
             {t("actions.add")}
           </AButton>
-          <AButton type="button" aria-label="Update" onClick={handleUpdateRows}>
+          <AButton type="button" aria-label="Update" onClick={handleUpdateRows} className="flex-1">
             {t("actions.update")}
           </AButton>
           <AButtonDeleteRows
@@ -137,7 +142,7 @@ export const OCyclePatternEditTable = ({ form }: Props) => {
             onClearSelectedRows={() => table.toggleAllRowsSelected(false)}
             selectedRows={selectedRows.length}
             classNames={{
-              wrrapper: "w-full",
+              wrrapper: "flex-1 w-full",
             }}
             disabled={selectedRows.length === 0}
           />

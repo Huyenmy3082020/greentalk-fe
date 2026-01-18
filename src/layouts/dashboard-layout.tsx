@@ -7,7 +7,10 @@ import { SidebarInset, SidebarProvider } from "@/components/ui/sidebar";
 export function DashboardLayout() {
   const defaultOpen = document.cookie.includes("sidebar_state=true");
   return (
-    <SidebarProvider className="h-screen flex flex-col overflow-hidden" defaultOpen={defaultOpen}>
+    <SidebarProvider
+      className="h-screen flex flex-col sm:overflow-hidden"
+      defaultOpen={defaultOpen}
+    >
       <MDashboardHeader />
       <div className="flex flex-1 min-h-0">
         <MDashboardSidebar />

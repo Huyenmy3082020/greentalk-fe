@@ -20,7 +20,7 @@ export function MDashboardHeader() {
               <MenuIcon className="size-5" />
             </AButton>
           )}
-          <ALogo size="sm" />
+          <ALogo size="sm" className="max-sm:hidden" />
         </div>
         <div className="ml-auto flex items-center gap-5">
           <MSelectLanguage />

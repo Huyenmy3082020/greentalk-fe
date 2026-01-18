@@ -126,7 +126,15 @@ export const AInput = React.forwardRef<HTMLInputElement, AInputProps>(
     };
 
     return (
-      <div className={cn("relative w-full group mt-2.5", classNames?.wrapper)}>
+      <div
+        className={cn(
+          "relative w-full group",
+          {
+            "mt-2.5": !!label,
+          },
+          classNames?.wrapper,
+        )}
+      >
         {label && (
           <AFieldLabel
             htmlFor={inputId}
