@@ -231,5 +231,9 @@
     "weekWithValue": "{{value}} tuần",
     "monthWithValue": "{{value}} tháng",
     "yearWithValue": "{{value}} năm"
+  },
+  "datePicker": {
+    "selectDate": "Chọn ngày",
+    "selectDateRange": "Chọn khoảng ngày"
   }
 }

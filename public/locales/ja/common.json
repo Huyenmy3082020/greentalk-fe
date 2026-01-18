@@ -231,5 +231,9 @@
     "weekWithValue": "{{value}}週",
     "monthWithValue": "{{value}}月",
     "yearWithValue": "{{value}}年"
+  },
+  "datePicker": {
+    "selectDate": "日付を選択",
+    "selectDateRange": "期間を選択"
   }
 }

@@ -231,5 +231,9 @@
     "weekWithValue": "{{value}} weeks",
     "monthWithValue": "{{value}} months",
     "yearWithValue": "{{value}} years"
+  },
+  "datePicker": {
+    "selectDate": "Select date",
+    "selectDateRange": "Select date range"
   }
 }
