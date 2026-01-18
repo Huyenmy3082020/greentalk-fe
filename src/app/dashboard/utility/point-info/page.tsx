@@ -29,7 +29,7 @@ export default function PointInfoPage() {
   );
 
   return (
-    <div className="space-y-6">
+    <div className="flex flex-col flex-1 min-h-0 gap-6">
       <div className="flex flex-col gap-4 items-end">
         <Body1>
           {t("lastUpdate")}: {formatDateTime(lastUpdate)}

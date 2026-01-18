@@ -86,7 +86,6 @@ export const ASelect = React.forwardRef(
               "transition-colors",
 
               // --- NHÓM 1: MẶC ĐỊNH & CARD ---
-              "text-foreground",
               "[[data-slot=card]_&]:bg-card",
 
               // --- NHÓM 2: TRẠNG THÁI BÌNH THƯỜNG (Primary) ---

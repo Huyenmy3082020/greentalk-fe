@@ -76,17 +76,12 @@ export function ATable<TData>({
      * - table: the data grid itself
      * - pagination + selection action bar: sticky-ish bottom controls
      */
-    <div
-      className={cn(
-        "flex w-full flex-col gap-4 has-data-[state=closed]:gap-2",
-        classNames?.wrapper,
-      )}
-    >
-      {children}
+    <div className={cn("flex-1 min-h-0 flex w-full flex-col h-full gap-4", classNames?.wrapper)}>
+      <div className="shrink-0">{children}</div>
       <div
         className={cn(
-          "relative overflow-hidden rounded-2xl p-4 bg-white shadow-sm",
-          "**:data-[slot=table-container]:pb-4 **:data-[slot=table-container]:overflow-y-auto",
+          "relative h-full flex-1 min-h-0 overflow-hidden rounded-2xl p-4 bg-white shadow-sm",
+          "**:data-[slot=table-container]:pb-4 **:data-[slot=table-container]:overflow-y-auto **:data-[slot=table-container]:h-full",
           classNames?.container,
         )}
       >
