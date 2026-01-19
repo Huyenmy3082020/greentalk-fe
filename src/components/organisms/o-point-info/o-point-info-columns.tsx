@@ -8,6 +8,7 @@ import type { TFunction } from "i18next";
 import { AButton } from "@/components/atoms/a-button";
 import { ACheckbox } from "@/components/atoms/a-checkbox";
 import { ATableColumnHeader, type ATableRowAction } from "@/components/atoms/a-table";
+import { Body2 } from "@/components/atoms/a-typography";
 import { ROUTES } from "@/lib/configs";
 import { TABLE_CONFIG } from "@/lib/configs/table";
 import { serializeUrl } from "@/lib/search-params";
@@ -103,7 +104,17 @@ export function getOPointInfoTableColumn({ t, setRowsAction }: Props): ColumnDef
       header: ({ column }) => <ATableColumnHeader column={column} label={t("device")} />,
       enableColumnFilter: true,
       enableHiding: false,
-      cell: ({ cell }) => cell.getValue<PointInfo["deviceTypeName"]>() ?? TABLE_CONFIG.cellEmpty,
+      cell: ({ cell }) => {
+        const deviceTypeName = cell.getValue<PointInfo["deviceTypeName"]>();
+        const parts = deviceTypeName.split(/<br\s*\/?>/i);
+        return (
+          <div className="flex flex-col">
+            {parts.map((part, index) => (
+              <Body2 key={index}>{part}</Body2>
+            ))}
+          </div>
+        );
+      },
     },
     {
       id: "calcPriority",
