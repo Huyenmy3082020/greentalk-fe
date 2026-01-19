@@ -70,6 +70,24 @@
     "managementGraph": "管理グラフ",
     "list": "リスト"
   },
+  "functionSettings": {
+    "favoritePointSelection": "お気に入りポイント選択",
+    "simpleGraphPointSelection": "簡易グラフポイント選択",
+    "select": "選択",
+    "demandGraph30min": "デマンドグラフ30分",
+    "demandGraph60min": "デマンドグラフ60分",
+    "managementGraph": "管理グラフ",
+    "simpleGraph": "簡易グラフ",
+    "trendGraph": "トレンドグラフ"
+  },
+  "pointSelection": {
+    "pointId": "ポイントID",
+    "pointName": "ポイント名称",
+    "unit": "単位",
+    "noPoints": "ポイントがありません。",
+    "cancel": "中止",
+    "confirm": "設定"
+  },
   "validation": {
     "usernameRequired": "ユーザ名称は必須です。",
     "usernameMaxLength": "ユーザ名称の長さが最大値24を超えています。",

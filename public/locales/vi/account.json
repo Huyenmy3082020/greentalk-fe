@@ -70,6 +70,24 @@
     "managementGraph": "Biểu Đồ Quản Lý",
     "list": "Danh Sách"
   },
+  "functionSettings": {
+    "favoritePointSelection": "Chọn Điểm Yêu Thích",
+    "simpleGraphPointSelection": "Chọn Điểm Biểu Đồ Đơn Giản",
+    "select": "Chọn",
+    "demandGraph30min": "Biểu Đồ Nhu Cầu 30 phút",
+    "demandGraph60min": "Biểu Đồ Nhu Cầu 60 phút",
+    "managementGraph": "Biểu Đồ Quản Lý",
+    "simpleGraph": "Biểu Đồ Đơn Giản",
+    "trendGraph": "Biểu Đồ Xu Hướng"
+  },
+  "pointSelection": {
+    "pointId": "ID Điểm",
+    "pointName": "Tên Điểm",
+    "unit": "Đơn vị",
+    "noPoints": "Không có điểm nào.",
+    "cancel": "Hủy",
+    "confirm": "Thiết lập"
+  },
   "validation": {
     "usernameRequired": "Tên người dùng là bắt buộc.",
     "usernameMaxLength": "Tên người dùng không vượt quá 24 ký tự.",

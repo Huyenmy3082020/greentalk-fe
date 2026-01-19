@@ -70,6 +70,24 @@
     "managementGraph": "Management Graph",
     "list": "List"
   },
+  "functionSettings": {
+    "favoritePointSelection": "Favorite Point Selection",
+    "simpleGraphPointSelection": "Simple Graph Point Selection",
+    "select": "Select",
+    "demandGraph30min": "Demand Graph 30min",
+    "demandGraph60min": "Demand Graph 60min",
+    "managementGraph": "Management Graph",
+    "simpleGraph": "Simple Graph",
+    "trendGraph": "Trend Graph"
+  },
+  "pointSelection": {
+    "pointId": "Point ID",
+    "pointName": "Point Name",
+    "unit": "Unit",
+    "noPoints": "No points available.",
+    "cancel": "Cancel",
+    "confirm": "Set"
+  },
   "validation": {
     "usernameRequired": "User name is required.",
     "usernameMaxLength": "Username must not exceed 24 characters.",
