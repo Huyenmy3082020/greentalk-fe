@@ -1,6 +1,6 @@
 import { del, get } from "../axios";
 
-import type { PointGroup } from "@/types";
+import type { PointGroup, PointGroupPoint } from "@/types";
 
 import { API_ENDPOINTS } from "@/lib/configs";
 
@@ -17,6 +17,10 @@ export const pointGroupService = {
    */
   async deletePointGroup(pointGroupId: string): Promise<void> {
     const response = await del<void>(API_ENDPOINTS.POINT_GROUP.DELETE(pointGroupId));
+    return response.data;
+  },
+  async getPointGroupPoints(): Promise<PointGroupPoint[]> {
+    const response = await get<PointGroupPoint[]>(API_ENDPOINTS.POINT_GROUP.GET_POINTS);
     return response.data;
   },
 };

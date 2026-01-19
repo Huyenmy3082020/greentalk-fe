@@ -5,5 +5,30 @@
   "groupId": "Mã nhóm",
   "groupName": "Tên nhóm",
   "groupKind": "Loại nhóm",
-  "notes": "Ghi chú"
+  "notes": "Ghi chú",
+  "fields": {
+    "groupType": "Loại nhóm",
+    "mainGroup": "Nhóm chính",
+    "subGroup": "Nhóm phụ",
+    "groupName": "Tên nhóm",
+    "groupDescription": "Mô tả nhóm",
+    "parentGroup": "Nhóm cha"
+  },
+  "actions": {
+    "cancel": "Hủy",
+    "submit": "Gửi",
+    "relationSetting": "Cài đặt mối quan hệ"
+  },
+  "information": {
+    "title": "Thông tin nhóm",
+    "description": "Hiển thị các nhóm con và điểm hiện đang được đăng ký trong nhóm này."
+  },
+  "table": {
+    "groupId": "ID nhóm",
+    "pointId": "ID điểm",
+    "pointName": "Tên điểm",
+    "empty": "Không có dữ liệu"
+  },
+
+  "title": "Thông tin nhóm"
 }

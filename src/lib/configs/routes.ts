@@ -189,7 +189,7 @@ export const ROUTES = {
       POINT_INFO_EDIT: "/utility/pointInfoList/pointInfoEdit",
       POINT_INFO_EDIT_COMPLETE: "/utility/pointInfoList/pointInfoEditComplete",
       POINT_GROUP_LIST: "/utility/pointGroupList",
-      POINT_GROUP_EDIT: "/utility/pointGroupEdit",
+      POINT_GROUP_EDIT: "/utility/pointGroupList/pointGroupEdit",
       USER_LIST: "/utility/userList",
       USER_EDIT: "/utility/userList/userEdit",
       MONITORING_SETTINGS: "/utility/surveillanceInfoList",
@@ -561,8 +561,13 @@ export const dashboardRouteConfig: RouteConfig[] = [
             id: 99931,
             menuId: 999,
             path: ROUTES.DASHBOARD.UTILITY.POINT_GROUP_EDIT,
-            title: "sidebar.utility.pointGroupEdit",
-            showInSidebar: true,
+            getBreadcrumbTitle: ({ search }) => {
+              const pid = getSearchParamValue(search, "pid");
+              return pid !== null && pid !== ""
+                ? "sidebar.utility.pointGroupEdit"
+                : "sidebar.utility.pointGroupCreate";
+            },
+            showInSidebar: false,
             component: PointGroupSettingsEditPage,
           },
         ],

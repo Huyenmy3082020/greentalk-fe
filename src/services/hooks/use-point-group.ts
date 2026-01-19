@@ -2,7 +2,7 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 
 import { pointGroupService } from "../api";
 
-import type { PointGroup } from "@/types";
+import type { PointGroup, PointGroupPoint } from "@/types";
 
 import { QUERY_KEYS } from "@/lib/configs";
 
@@ -48,5 +48,19 @@ export const usePointGroupMutations = () => {
     deleteError: deleteMutation.error,
 
     isMutating: deleteMutation.isPending,
+  };
+};
+export const usePointGroupPointsQuery = () => {
+  const listQuery = useQuery<PointGroupPoint[]>({
+    queryKey: QUERY_KEYS.POINT_GROUP.GET_POINTS,
+    queryFn: () => pointGroupService.getPointGroupPoints(),
+  });
+
+  return {
+    data: listQuery.data ?? [],
+    isLoading: listQuery.isLoading,
+    isError: listQuery.isError,
+    error: listQuery.error,
+    refetch: listQuery.refetch,
   };
 };

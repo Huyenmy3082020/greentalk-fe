@@ -78,6 +78,7 @@ export const QUERY_KEYS = {
   },
   POINT_GROUP: {
     GET_LIST: ["point-group", "lists"] as const,
+    GET_POINTS: ["point-group", "points"] as const,
   },
   DATA_TYPE: {
     GET_LIST: ["data-type", "lists"] as const,

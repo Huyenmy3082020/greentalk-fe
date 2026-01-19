@@ -51,6 +51,7 @@ export const API_ENDPOINTS = {
   POINT_GROUP: {
     GET_LIST: "/group-master/get-group-list",
     DELETE: (pointGroupId: string) => `/group-master/delete/${pointGroupId}`,
+    GET_POINTS: "/group-master/get-group-points",
   },
   DATA_TYPE: {
     GET_LIST: "/data-type/get-data-type-list",

@@ -5,5 +5,29 @@
   "groupId": "グループID",
   "groupName": "グループ名",
   "groupKind": "グループ種別",
-  "notes": "備考"
+  "notes": "備考",
+  "fields": {
+    "groupType": "グループ種類",
+    "mainGroup": "メイングループ名",
+    "subGroup": "サブグループ",
+    "groupName": "グループ名",
+    "groupDescription": "グループ説明",
+    "parentGroup": "親グループ名"
+  },
+  "actions": {
+    "cancel": "中止",
+    "submit": "送信",
+    "relationSetting": "関連付け設定"
+  },
+  "table": {
+    "groupId": "グループID",
+    "pointId": "ポイントID",
+    "pointName": "名称"
+  },
+  "information": {
+    "title": "ポイントグループ情報",
+    "description": "ポイントグループ情報の編集を行います。",
+    "empty": "データがありません"
+  },
+  "title": "ポイントグループ編集"
 }

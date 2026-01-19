@@ -5,5 +5,30 @@
   "groupId": "Group ID",
   "groupName": "Group Name",
   "groupKind": "Group Kind",
-  "notes": "Notes"
+  "notes": "Notes",
+  "fields": {
+    "groupType": "Group Type",
+    "mainGroup": "Main Group",
+    "subGroup": "Sub Group",
+    "groupName": "Group Name",
+    "groupDescription": "Group Description",
+    "parentGroup": "Parent Group"
+  },
+  "actions": {
+    "cancel": "Cancel",
+    "submit": "Submit",
+    "relationSetting": "Relation Setting"
+  },
+  "table": {
+    "groupId": "Group ID",
+    "pointId": "Point ID",
+    "pointName": "Point Name",
+    "empty": "No data"
+  },
+  "information": {
+    "title": "Point Group Information",
+    "description": "Displays the subgroups and points currently registered in this group.",
+    "empty": "No data"
+  },
+  "title": "Point Group Information"
 }
