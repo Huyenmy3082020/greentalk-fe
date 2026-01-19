@@ -17,6 +17,7 @@ export const searchParams = {
   cid: parseAsString.withDefault(""),
   /** Device ID */
   did: parseAsString.withDefault(""),
+  gid: parseAsString.withDefault(""),
 };
 
 export type SearchParamKey = keyof typeof searchParams;

@@ -97,7 +97,8 @@
       "cyclePatternList": "サイクルパターン設定",
       "cyclePatternEdit": "サイクルパターン編集",
       "cyclePatternCreate": "サイクルパターン設定",
-      "deviceEdit": "デバイス編集"
+      "deviceEdit": "デバイス編集",
+      "pointGroupEdit": "ポイントグループ編集"
     }
   },
   "header": {

@@ -1,4 +1,4 @@
-import { useQuery } from "@tanstack/react-query";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 
 import { pointGroupService } from "../api";
 
@@ -18,5 +18,35 @@ export const usePointGroupQuery = () => {
     isError: listQuery.isError,
     error: listQuery.error,
     refetch: listQuery.refetch,
+  };
+};
+
+export const usePointGroupMutations = () => {
+  const queryClient = useQueryClient();
+
+  /**
+   * Invalidate point-group list cache để refetch data mới nhất
+   */
+  const invalidatePointGroupList = async () => {
+    await queryClient.invalidateQueries({
+      queryKey: QUERY_KEYS.POINT_GROUP.GET_LIST,
+      exact: false,
+    });
+  };
+
+  const deleteMutation = useMutation({
+    mutationFn: (pointGroupId: string) => pointGroupService.deletePointGroup(pointGroupId),
+    onSuccess: async () => {
+      await invalidatePointGroupList();
+    },
+  });
+
+  return {
+    // Delete
+    remove: deleteMutation.mutateAsync,
+    isDeleting: deleteMutation.isPending,
+    deleteError: deleteMutation.error,
+
+    isMutating: deleteMutation.isPending,
   };
 };

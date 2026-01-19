@@ -22,6 +22,7 @@ i18n
       "point-info-edit",
       "cycle-pattern",
       "cycle-pattern-edit",
+      "point-group",
     ],
     defaultNS: "common",
     backend: {
