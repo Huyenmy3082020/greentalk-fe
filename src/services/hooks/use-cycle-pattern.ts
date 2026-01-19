@@ -1,5 +1,4 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { useNavigate } from "react-router";
 
 import { cyclePatternService } from "../api";
 
@@ -9,9 +8,8 @@ import type {
   CyclePatternRequest,
 } from "@/types/cycle-pattern.types";
 
-import { QUERY_KEYS, ROUTES } from "@/lib/configs";
+import { QUERY_KEYS } from "@/lib/configs";
 import { notification } from "@/lib/notification";
-import { serializeUrl } from "@/lib/search-params";
 
 export const useCyclePatternQuery = (payload?: CyclePatternRequest) => {
   const query = useQuery<CyclePatternListResponse>({
@@ -28,9 +26,25 @@ export const useCyclePatternQuery = (payload?: CyclePatternRequest) => {
     refetch: query.refetch,
   };
 };
+
+export const useCyclePatternDetailQuery = (cyclePatternId: string) => {
+  const query = useQuery<CyclePatternEditPayload>({
+    queryKey: QUERY_KEYS.CYCLE_PATTERN.GET_DETAIL(cyclePatternId),
+    queryFn: () => cyclePatternService.getCyclePatternDetail(cyclePatternId),
+    enabled: !!cyclePatternId && cyclePatternId !== "",
+  });
+
+  return {
+    data: query.data,
+    isLoading: query.isLoading,
+    isError: query.isError,
+    error: query.error,
+    refetch: query.refetch,
+  };
+};
+
 export const useCyclePatternMutations = () => {
   const queryClient = useQueryClient();
-  const navigate = useNavigate();
 
   /**
    * Invalidat cycle-pattern list cache refetch data new
@@ -49,15 +63,6 @@ export const useCyclePatternMutations = () => {
     onSuccess: async (data) => {
       await invalidateCyclePatternList();
       notification.success(data?.message);
-      if (data?.data?.cyclePatternId) {
-        navigate(
-          serializeUrl(ROUTES.DASHBOARD.UTILITY.CYCLE_PATTERN_EDIT, {
-            cid: data?.data?.cyclePatternId?.toString(),
-          }),
-        );
-      } else {
-        navigate(ROUTES.DASHBOARD.UTILITY.CYCLE_PATTERN_LIST, { replace: true });
-      }
     },
   });
 
@@ -70,8 +75,9 @@ export const useCyclePatternMutations = () => {
       cyclePatternId: number;
       payload: CyclePatternEditPayload;
     }) => cyclePatternService.updateCyclePattern(cyclePatternId, payload),
-    onSuccess: async () => {
+    onSuccess: async (data) => {
       await invalidateCyclePatternList();
+      notification.success(data?.message);
     },
   });
 

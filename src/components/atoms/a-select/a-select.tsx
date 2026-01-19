@@ -20,7 +20,7 @@ export const selectVariants = cva(
     w-full cursor-pointer transition-color leading-[18px] py-2.5
     hover:border-ring
     data-[state=open]:border-ring  data-[state=open]:aria-invalid:border-destructive
-    disabled:border-input
+    disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 disabled:bg-gray-100 disabled:hover:border-input
     [&_svg:not([class*='text-'])]:text-gray-400
     focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-[2px]
 

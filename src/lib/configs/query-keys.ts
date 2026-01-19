@@ -59,6 +59,7 @@ export const QUERY_KEYS = {
   CYCLE_PATTERN: {
     GET_LIST: (payload?: CyclePatternRequest) =>
       ["cycle-pattern", "lists", { ...payload }] as const,
+    GET_DETAIL: (cyclePatternId: string) => ["cycle-pattern", "detail", cyclePatternId] as const,
   },
   POINT_GROUP: {
     GET_LIST: ["point-group", "lists"] as const,

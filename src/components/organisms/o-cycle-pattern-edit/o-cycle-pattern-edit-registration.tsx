@@ -19,7 +19,7 @@ export const OCyclePatternEditRegistration = ({ form, isUpdate }: Props) => {
 
   return (
     <div className="space-y-2">
-      <H6>{t("form.title")}</H6>
+      <H6>{isUpdate ? t("form.updateTitle") : t("form.title")}</H6>
       <Card className="py-4 border-none">
         <CardContent className="px-4 flex flex-col">
           <FieldGroup className="gap-4">

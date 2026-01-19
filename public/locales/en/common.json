@@ -12,7 +12,8 @@
     "deleteCount": "Delete ({{count}})",
     "backToList": "Back to List",
     "register": "Register",
-    "renew": "Renew"
+    "renew": "Renew",
+    "update": "Update"
   },
   "empty": {
     "select": "No options yet."

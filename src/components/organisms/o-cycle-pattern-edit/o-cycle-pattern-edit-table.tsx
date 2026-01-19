@@ -21,7 +21,7 @@ interface Props {
 export const OCyclePatternEditTable = ({ form }: Props) => {
   const { t } = useTranslation("cycle-pattern-edit");
   const { t: tCommon } = useTranslation("common");
-  const watchCyclePatternTimes = form.watch("cyclePatternTimes");
+  const watchCyclePatternTimes = form.watch("cycleSurveillanceTimes");
 
   const [minutes, setMinutes] = React.useState<string>("15");
 
@@ -46,7 +46,7 @@ export const OCyclePatternEditTable = ({ form }: Props) => {
           });
         }
       }
-      form.setValue("cyclePatternTimes", newCyclePatternTimes);
+      form.setValue("cycleSurveillanceTimes", newCyclePatternTimes);
     },
     [form, watchCyclePatternTimes],
   );
@@ -62,7 +62,7 @@ export const OCyclePatternEditTable = ({ form }: Props) => {
       cycleSurveillanceOrder: watchCyclePatternTimes.length + 1,
       cycleSurveillanceTime: Number(minutes),
     };
-    form.setValue("cyclePatternTimes", [...watchCyclePatternTimes, newCyclePatternTime]);
+    form.setValue("cycleSurveillanceTimes", [...watchCyclePatternTimes, newCyclePatternTime]);
   };
 
   /**
@@ -82,7 +82,7 @@ export const OCyclePatternEditTable = ({ form }: Props) => {
         : time,
     );
 
-    form.setValue("cyclePatternTimes", newCyclePatternTimes);
+    form.setValue("cycleSurveillanceTimes", newCyclePatternTimes);
   };
 
   const columns = React.useMemo<ColumnDef<CyclePatternTime>[]>(

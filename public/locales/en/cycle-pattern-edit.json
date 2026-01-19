@@ -1,6 +1,7 @@
 {
   "form": {
     "title": "Cycle pattern registration",
+    "updateTitle": "Cycle pattern update",
     "id": {
       "label": "ID",
       "placeholder": "ID"
@@ -36,6 +37,9 @@
     "minuteWithValue": "{{value}} min"
   },
   "validation": {
-    "nameRequired": "Cycle pattern name is not entered"
+    "nameRequired": "The cycle pattern name has not been entered",
+    "nameMaxLength": "Cycle pattern name must be less than 16 characters",
+    "noteMaxLength": "Cycle pattern description must be less than 50 characters",
+    "totalTimeInvalid": "Set the total surveillance time for the cycle pattern information to 30 or 60 minutes"
   }
 }

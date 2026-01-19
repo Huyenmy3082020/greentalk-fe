@@ -1,62 +1,114 @@
 import { useQueryStates } from "nuqs";
+import React from "react";
 import { useTranslation } from "react-i18next";
 import { Link } from "react-router";
 
 import { OCyclePatternEditInformation } from "./o-cycle-pattern-edit-information";
 import { OCyclePatternEditRegistration } from "./o-cycle-pattern-edit-registration";
-import { CyclePatternEditSchema, type CyclePatternEditForm } from "./o-cycle-pattern-edit-schema";
+import { cyclePatternEditSchema, type CyclePatternEditForm } from "./o-cycle-pattern-edit-schema";
+
+import type { FieldErrors } from "react-hook-form";
 
 import { AButton } from "@/components/atoms/a-button";
 import { useI18nForm } from "@/hooks";
 import { ROUTES } from "@/lib/configs";
+import { notification } from "@/lib/notification";
 import { searchParams } from "@/lib/search-params";
 import { useCyclePatternMutations } from "@/services/hooks";
+import { useCyclePatternDetailQuery } from "@/services/hooks/use-cycle-pattern";
 
 export const OCyclePatternEditForm = () => {
   const { t } = useTranslation("cycle-pattern-edit");
   const { t: tCommon } = useTranslation("common");
 
-  const [params] = useQueryStates(searchParams);
-  const cyclePatternId = params.cid;
+  const [params, setParams] = useQueryStates(searchParams);
 
   const { isMutating, create, update } = useCyclePatternMutations();
+  const { data: cyclePatternDetail } = useCyclePatternDetailQuery(params.cid);
 
+  /**
+   * Handle create cycle pattern
+   * @param data - Form data
+   */
   const handleCreate = async (data: CyclePatternEditForm) => {
-    await create({
-      note: data.note,
-      cyclePatternName: data.cyclePatternName,
-      cyclePatternTimes: data.cyclePatternTimes,
-    });
+    await create(
+      {
+        note: data.note,
+        cyclePatternName: data.cyclePatternName,
+        cycleSurveillanceTimes: data.cycleSurveillanceTimes,
+      },
+      {
+        onSuccess: ({ data }) => {
+          setParams({ cid: data.cyclePatternId?.toString() ?? "" });
+        },
+      },
+    );
   };
 
+  /**
+   * Handle update cycle pattern
+   * @param data - Form data
+   */
   const handleUpdate = async (data: CyclePatternEditForm) => {
     await update(data?.cyclePatternId ?? 0, {
       note: data?.note,
       cyclePatternName: data?.cyclePatternName,
-      cyclePatternTimes: data?.cyclePatternTimes,
+      cycleSurveillanceTimes: data?.cycleSurveillanceTimes,
     });
   };
 
   const form = useI18nForm<CyclePatternEditForm>({
-    schema: CyclePatternEditSchema(t),
+    schema: cyclePatternEditSchema(t),
     defaultValues: {
+      cyclePatternId: -1,
       cyclePatternName: "",
       note: "",
-      cyclePatternTimes: [],
+      cycleSurveillanceTimes: [],
     },
   });
 
+  /**
+   * Handle submit
+   * @param data - Form data
+   */
   const onSubmit = async (data: CyclePatternEditForm) => {
-    if (cyclePatternId) {
+    if (params.cid) {
       await handleUpdate(data);
     } else {
       await handleCreate(data);
     }
   };
+
+  /**
+   * Handle error
+   * @param errors - Field errors
+   */
+  const onError = (errors: FieldErrors<CyclePatternEditForm>) => {
+    const fields = Object.keys(errors) as Array<keyof CyclePatternEditForm>;
+    if (fields.length === 1 && fields[0] === "cycleSurveillanceTimes") {
+      notification.error(errors.cycleSurveillanceTimes?.message ?? "");
+    }
+  };
+
+  React.useEffect(() => {
+    if (cyclePatternDetail) {
+      form.reset({
+        cyclePatternId: cyclePatternDetail.cyclePatternId,
+        cyclePatternName: cyclePatternDetail.cyclePatternName,
+        note: cyclePatternDetail.note,
+        cycleSurveillanceTimes: cyclePatternDetail?.cycleSurveillanceTimes ?? [],
+      });
+    }
+  }, [form, cyclePatternDetail]);
+
   return (
-    <form id="cycle-pattern-edit-form" onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
+    <form
+      id="cycle-pattern-edit-form"
+      onSubmit={form.handleSubmit(onSubmit, onError)}
+      className="space-y-4"
+    >
       {/* Form registration */}
-      <OCyclePatternEditRegistration form={form} isUpdate={!!cyclePatternId} />
+      <OCyclePatternEditRegistration form={form} isUpdate={!!params.cid} />
       {/* Creat Cycle Pattern Information */}
       <OCyclePatternEditInformation form={form} />
       <div className="flex justify-end gap-4 mt-8">
@@ -73,7 +125,7 @@ export const OCyclePatternEditForm = () => {
           loading={isMutating}
           disabled={isMutating}
         >
-          {!cyclePatternId ? tCommon("button.register") : tCommon("button.renew")}
+          {!params.cid ? tCommon("button.register") : tCommon("button.update")}
         </AButton>
       </div>
     </form>

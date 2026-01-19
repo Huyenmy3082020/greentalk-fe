@@ -13,7 +13,7 @@ interface Props {
 export const OCyclePatternEditInformation = ({ form }: Props) => {
   const { t } = useTranslation("cycle-pattern-edit");
 
-  const watchCyclePatternTimes = form.watch("cyclePatternTimes");
+  const watchCyclePatternTimes = form.watch("cycleSurveillanceTimes");
 
   const totalMonitoringTimeMinutes = watchCyclePatternTimes.reduce(
     (acc, curr) => acc + curr.cycleSurveillanceTime,

@@ -12,7 +12,8 @@
     "deleteCount": "Xóa ({{count}})",
     "backToList": "Quay lại danh sách",
     "register": "Đăng ký",
-    "renew": "Gia hạn"
+    "renew": "Gia hạn",
+    "update": "Cập nhật"
   },
   "empty": {
     "select": "Chưa có lựa chọn."
