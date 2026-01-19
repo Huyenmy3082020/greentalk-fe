@@ -1,6 +1,8 @@
 import type {
-  CyclePatternRequest,
   DeviceFilterQuery,
+  CyclePatternRequest,
+  DeviceDataBaseParams,
+  DeviceDataParams,
   PointInfoListRequest,
   UserFilter,
 } from "@/types";
@@ -77,7 +79,11 @@ export const QUERY_KEYS = {
     GET_LIST: ["unit", "lists"] as const,
   },
   DEVICE: {
-    MAKER_LIST: ["device", "maker", "list"] as const,
     LIST: (payload?: DeviceFilterQuery) => ["device", "list", { ...payload }] as const,
+    GET_MAKER_LIST: ["device", "maker-list"] as const,
+    GET_INFO_LIST: (isUpdate: boolean) => ["device", "info-list", { isUpdate }] as const,
+    GET_DATA_LIST: (params: DeviceDataParams) => ["device", "data-list", { ...params }] as const,
+    GET_DATA_BASE_LIST: (params: DeviceDataBaseParams) =>
+      ["device", "data-base-list", { ...params }] as const,
   },
 } as const;

@@ -29,6 +29,7 @@
     "coefficient": "Hệ số"
   },
   "validation": {
-    "pointNameRequired": "Tên điểm là bắt buộc."
+    "pointNameRequired": "Tên điểm là bắt buộc.",
+    "pointNameMaxLength": "Tên điểm không được vượt quá 20 ký tự."
   }
 }

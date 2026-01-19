@@ -29,6 +29,7 @@
     "coefficient": "Coefficient"
   },
   "validation": {
-    "pointNameRequired": "Point name is required."
+    "pointNameRequired": "Point name is required.",
+    "pointNameMaxLength": "Point name must be less than 20 characters."
   }
 }

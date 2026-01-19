@@ -57,7 +57,11 @@ export const API_ENDPOINTS = {
   },
   DEVICE: {
     LIST: "/devices/search",
-    DELETE: "devices/delete",
+    GET_MAKER_LIST: "/devices/device-maker",
+    GET_INFO_LIST: "/devices/device-info",
+    GET_DATA_LIST: "/devices/device-data",
+    GET_DATA_BASE_LIST: "/devices/device-data-base",
+    DELETE: `/devices/delete`,
     CREATE: "/device/create",
     UPDATE: (id: string) => `/device/update/${id}`,
     MAKER_LIST: "/devices/device-maker",

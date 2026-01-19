@@ -3,11 +3,18 @@ import queryString from "query-string";
 import type {
   ApiResponse,
   DeviceFilterQuery,
-  DeviceList,
   DeviceListResponse,
   DeviceMakerListResponse,
   DeviceRequestDelete,
+  DeviceInfo,
+  Device,
+  DeviceMaker,
   UpsertDevice,
+  DeviceDataBase,
+  ApiListData,
+  DeviceDataResponse,
+  DeviceDataParams,
+  DeviceDataBaseParams,
 } from "@/types";
 
 import { API_ENDPOINTS } from "@/lib/configs";
@@ -20,22 +27,58 @@ export const deviceService = {
   async getListDevice(filter?: DeviceFilterQuery): Promise<DeviceListResponse> {
     const queryParams = filter ? queryString.stringify(filter) : "";
     const response = await get<DeviceListResponse>(`${API_ENDPOINTS.DEVICE.LIST}?${queryParams}`);
+    return response.data
+  },
+  /**
+   * Get device maker list
+   */
+  async getDeviceMakerList(): Promise<DeviceMaker[]> {
+    const response = await get<DeviceMaker[]>(API_ENDPOINTS.DEVICE.GET_MAKER_LIST);
+    return response.data;
+  },
+  /**
+   * Get device info list
+   */
+  async getDeviceInfoList(isUpdate: boolean = false): Promise<ApiListData<DeviceInfo>> {
+    const response = await get<ApiListData<DeviceInfo>>(
+      `${API_ENDPOINTS.DEVICE.GET_INFO_LIST}?isUpdate=${isUpdate}`,
+    );
+    return response.data;
+  },
+  /**
+   * Get device data list
+   */
+  async getDeviceDataList(params: DeviceDataParams): Promise<DeviceDataResponse> {
+    const queryParams = params ? queryString.stringify(params) : "";
+    const response = await get<DeviceDataResponse>(
+      `${API_ENDPOINTS.DEVICE.GET_DATA_LIST}?${queryParams}`,
+    );
+    return response.data;
+  },
+  /**
+   * Get device data base list
+   */
+  async getDeviceDataBaseList(params: DeviceDataBaseParams): Promise<DeviceDataBase> {
+    const queryParams = params ? queryString.stringify(params) : "";
+    const response = await get<DeviceDataBase>(
+      `${API_ENDPOINTS.DEVICE.GET_DATA_BASE_LIST}?${queryParams}`,
+    );
     return response.data;
   },
 
   /**
    * Create device
    */
-  async createDevice(payload: UpsertDevice): Promise<DeviceList> {
-    const response = await post<DeviceList, UpsertDevice>(API_ENDPOINTS.DEVICE.CREATE, payload);
+  async createDevice(payload: UpsertDevice): Promise<Device> {
+    const response = await post<Device, UpsertDevice>(API_ENDPOINTS.DEVICE.CREATE, payload);
     return response.data;
   },
 
   /**
    * Update device
    */
-  async updateDevice(deviceId: string, payload: UpsertDevice): Promise<DeviceList> {
-    const response = await put<DeviceList, UpsertDevice>(
+  async updateDevice(deviceId: string, payload: UpsertDevice): Promise<Device> {
+    const response = await put<Device, UpsertDevice>(
       API_ENDPOINTS.DEVICE.UPDATE(deviceId),
       payload,
     );

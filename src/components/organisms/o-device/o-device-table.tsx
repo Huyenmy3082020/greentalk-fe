@@ -7,7 +7,7 @@ import { ODeleteDeviceDialog } from "./o-device-delete-dialog";
 import { DeviceFilter } from "./o-device-filter";
 import { ODeviceToolbarActions } from "./o-device-toolbar-actions";
 
-import type { DeviceFilterQuery, DeviceList } from "@/types";
+import type { DeviceFilterQuery, Device } from "@/types";
 import type { ColumnDef } from "@tanstack/react-table";
 
 import { ATable, type ATableRowAction } from "@/components/atoms/a-table";
@@ -17,7 +17,7 @@ import { ROUTES } from "@/lib/configs";
 interface ODeviceTableProps {
   filter: DeviceFilterQuery;
   setFilter: (filter: DeviceFilterQuery) => void;
-  data: DeviceList[];
+  data: Device[];
   isLoading?: boolean;
 }
 export const ODeviceTable = ({ filter, setFilter, data, isLoading }: ODeviceTableProps) => {
@@ -25,13 +25,13 @@ export const ODeviceTable = ({ filter, setFilter, data, isLoading }: ODeviceTabl
   const navigate = useNavigate();
   const [showFilter, setShowFilter] = React.useState(false);
 
-  const [rowsAction, setRowsAction] = React.useState<ATableRowAction<DeviceList> | null>(null);
-  const columns = React.useMemo<ColumnDef<DeviceList>[]>(
+  const [rowsAction, setRowsAction] = React.useState<ATableRowAction<Device> | null>(null);
+  const columns = React.useMemo<ColumnDef<Device>[]>(
     () => getODeviceTableColumn({ t, setRowsAction }),
     [t],
   );
 
-  const { table } = useTable<DeviceList>({
+  const { table } = useTable<Device>({
     data: data,
     columns,
     pageCount: 1,

@@ -1,7 +1,7 @@
 import { SquarePenIcon, Trash2Icon } from "lucide-react";
 import { Link } from "react-router";
 
-import type { DeviceList } from "@/types";
+import type { Device } from "@/types";
 import type { ColumnDef } from "@tanstack/react-table";
 import type { TFunction } from "i18next";
 
@@ -15,13 +15,13 @@ import { serializeUrl } from "@/lib/search-params";
 
 interface GetODeviceTableColumnProps {
   t: TFunction;
-  setRowsAction: (rowsAction: ATableRowAction<DeviceList>) => void;
+  setRowsAction: (rowsAction: ATableRowAction<Device>) => void;
 }
 
 export function getODeviceTableColumn({
   t,
   setRowsAction,
-}: GetODeviceTableColumnProps): ColumnDef<DeviceList>[] {
+}: GetODeviceTableColumnProps): ColumnDef<Device>[] {
   return [
     {
       id: "select",

@@ -10,7 +10,7 @@ export default function PointInfoEditPage() {
   return (
     <div className="space-y-6">
       <OPointInfoEditForm />
-      <div className="flex justify-end gap-4">
+      <div className="flex justify-between sm:justify-end gap-4">
         <AButton type="button" variant="outline" className="min-w-[154px]" size="lg">
           <Link to={ROUTES.DASHBOARD.UTILITY.POINT_INFO}>{t("buttons.backToList")}</Link>
         </AButton>

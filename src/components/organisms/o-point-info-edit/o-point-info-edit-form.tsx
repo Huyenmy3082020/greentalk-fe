@@ -25,16 +25,15 @@ export const OPointInfoEditForm = () => {
       // Base
       pointName: "",
       pointStatusType: "0",
-      pointStatus: "0",
+      pointState: "0",
       //
-      deviceId: "2",
-      deviceDataId: "1",
       deviceIntegerNumber: 5,
       deviceDecimalNumber: 1,
     },
   });
 
   console.log("errors", form.formState.errors);
+  console.log("form", form.getValues());
   const onSubmit = (data: PointInfoEditFormData) => {
     console.log("data", data);
   };
@@ -93,13 +92,13 @@ export const OPointInfoEditForm = () => {
                 )}
               />
               <Controller
-                name="pointStatus"
+                name="pointState"
                 control={form.control}
                 render={({ field, fieldState }) => (
                   <AField data-invalid={fieldState.invalid} className="gap-2.5">
                     <Subtitle1>{t("fields.pointStatus")}:</Subtitle1>
                     <ARadioGroup
-                      className="grid-cols-2 gap-[26px] w-max!"
+                      className="flex flex-wrap gap-[26px]"
                       name={field.name}
                       value={field.value}
                       onValueChange={field.onChange}

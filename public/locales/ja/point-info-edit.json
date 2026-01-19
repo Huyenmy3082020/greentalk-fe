@@ -29,6 +29,7 @@
     "coefficient": "係数"
   },
   "validation": {
-    "pointNameRequired": "ポイント名称は必須です。"
+    "pointNameRequired": "ポイント名称は必須です。",
+    "pointNameMaxLength": "ポイント名称は20文字以内にしてください。"
   }
 }

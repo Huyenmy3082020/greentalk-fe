@@ -3,33 +3,97 @@ import type { ApiListData } from "./api.types";
 export type Device = {
   deviceId: number;
   deviceName: string;
-  deviceMakerName: string;
-  deviceProductName: string;
-};
-
-export type DeviceData = {
-  value: string;
-  label: string;
-  deviceDataId: string;
-  deviceDataName: string;
-  pointType: string;
-  unitName: string;
-  deviceIntegerNumber: number;
-  deviceDecimalNumber: number;
-};
-export type DeviceList = {
-  deviceId: number;
-  deviceName: string;
   updateDate: string;
   deviceProductName: string;
   deviceModelNumber: string;
   deviceMakerName: string;
-  deviceSetting1?: string;
-  deviceSetting2?: string;
-  deviceSetting3?: string;
-  deviceParentName?: string;
-  deviceSettingSize: string;
+  deviceSetting1: string;
+  deviceSetting2: string;
+  deviceSetting3: string;
+  deviceParentName: string;
   pointSettingSize: string;
+  deviceSettingSize: number;
+};
+
+export type DeviceInfo = {
+  deviceId: number;
+  deviceName: string;
+  deviceInfoId: number;
+  updateTime: string;
+  deviceProductName: string;
+  deviceModelNumber: string;
+  deviceMakerName: string;
+  devicePropertyId: number;
+  devicePropertyName: string;
+  devicePropertyValue: string;
+  devicePropertyValueReg: string;
+  devicePropertyValueBase: number;
+  ie3PointId: string;
+  deviceParentId: number;
+  deviceParentName: string;
+};
+
+export type DeviceData = {
+  deviceInfoId: number;
+  deviceDataId: number;
+  deviceDataName: string;
+  pointTypeDi1: string;
+  pointTypeDi2: string;
+  pointTypeIdi1: string;
+  pointTypeIdi2: string;
+  pointTypeIdi3: string;
+  pointTypeDo: string;
+  pointTypeAi: string;
+  pointTypeAo: string;
+  pointTypeAiEnum: string;
+  pointTypeAoEnum: string;
+  pointTypePi: string;
+  dataTypeNumber: number;
+  unitId: number;
+  pointSignificantDigits: string | null;
+  pulseValueMax: number;
+  notes: string;
+  registTime: string;
+  updateTime: string;
+};
+
+export type DeviceDataParams = {
+  deviceInfoId: number;
+};
+
+export type DeviceDataResponse = {
+  deviceData: DeviceData[];
+  status: number[];
+};
+
+export type DeviceDataBase = {
+  scaleId: number;
+  scaleMValue: number;
+  unitId: number;
+  dataTypeNumber: number;
+  pulseValueMax: number;
+  pointSignificantDigits: string;
+  registTime: string;
+  updateTime: string;
+  unitName: string;
+  pointsType: string;
+  pointTypeDi1: string;
+  pointTypeDi2: string;
+  pointTypeIdi1: string;
+  pointTypeIdi2: string;
+  pointTypeIdi3: string;
+  pointTypeDo: string;
+  pointTypeAi: string;
+  pointTypeAo: string;
+  pointTypeAiEnum: string;
+  pointTypeAoEnum: string;
+  pointTypePi: string;
+};
+
+export type DeviceDataBaseParams = {
+  deviceId: number;
+  deviceInfoId: number;
+  deviceDataId: number;
 };
 export interface DeviceFilterQuery {
   deviceName: string;
@@ -77,5 +141,5 @@ export type DeviceRequestDelete = {
   deviceId: number;
   updateTime: string;
 };
-export type DeviceListResponse = ApiListData<DeviceList>;
+export type DeviceListResponse = ApiListData<Device>;
 export type DeviceMakerListResponse = ApiListData<DeviceMaker>;
