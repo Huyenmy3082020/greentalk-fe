@@ -1,9 +1,10 @@
 import * as React from "react";
 
+import { ALoading } from "../a-loading";
+
 import type { AButtonProps } from "./a-button.types";
 
 import { Button } from "@/components/ui/button";
-import { Spinner } from "@/components/ui/spinner";
 import { cn } from "@/lib/utils";
 
 /**
@@ -22,14 +23,14 @@ export const AButton = React.forwardRef<HTMLButtonElement, AButtonProps>(
         disabled={disabled || loading}
         aria-busy={loading || undefined}
         className={cn(
-          "cursor-pointer",
+          "cursor-pointer transition-[width] duration-200",
           "focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-2",
           "disabled:cursor-not-allowed",
           className,
         )}
         {...props}
       >
-        {loading && <Spinner />}
+        {loading && <ALoading />}
         {!loading && iconLeft}
         {loading && loadingText ? loadingText : children}
         {!loading && iconRight}
