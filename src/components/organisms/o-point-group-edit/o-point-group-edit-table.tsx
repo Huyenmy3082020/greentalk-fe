@@ -30,6 +30,5 @@ export const OPointGroupTable = ({ data, isLoading }: Props) => {
     enablePagination: false,
     mode: "client",
   });
-
   return <ATable table={table} isLoading={isLoading} />;
 };

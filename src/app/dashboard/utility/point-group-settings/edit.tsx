@@ -7,7 +7,7 @@ type Mode = "register" | "edit";
 
 export default function PointGroupSettingsPage() {
   const [params] = useQueryStates(searchParams);
-  const pointGroupId = params.pid;
+  const pointGroupId = params.gid;
   const mode: Mode = pointGroupId ? "edit" : "register";
 
   return <OPointGroupForm mode={mode} />;

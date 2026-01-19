@@ -562,8 +562,8 @@ export const dashboardRouteConfig: RouteConfig[] = [
             menuId: 999,
             path: ROUTES.DASHBOARD.UTILITY.POINT_GROUP_EDIT,
             getBreadcrumbTitle: ({ search }) => {
-              const pid = getSearchParamValue(search, "pid");
-              return pid !== null && pid !== ""
+              const gid = getSearchParamValue(search, "gid");
+              return gid !== null && gid !== ""
                 ? "sidebar.utility.pointGroupEdit"
                 : "sidebar.utility.pointGroupCreate";
             },

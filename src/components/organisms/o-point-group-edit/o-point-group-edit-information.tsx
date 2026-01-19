@@ -1,6 +1,6 @@
 import { useTranslation } from "react-i18next";
 
-import { OPointGroupTable } from "./o-point--group-edit-table";
+import { OPointGroupTable } from "./o-point-group-edit-table";
 
 import { AButton } from "@/components/atoms/a-button";
 import { Body2 } from "@/components/atoms/a-typography";

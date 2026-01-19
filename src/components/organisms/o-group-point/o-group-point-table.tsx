@@ -1,5 +1,6 @@
 import React from "react";
 import { useTranslation } from "react-i18next";
+import { useNavigate } from "react-router";
 
 import { OPointGroupToolbarActions } from "./o-group-point-action";
 import { getOPointGroupTableColumn } from "./o-group-point-column";
@@ -10,6 +11,7 @@ import type { ColumnDef } from "@tanstack/react-table";
 
 import { ATable, type ATableRowAction } from "@/components/atoms/a-table";
 import { useTable } from "@/hooks";
+import { ROUTES } from "@/lib/configs";
 
 export const OPointGroupTable = () => {
   const { t } = useTranslation("point-group");
@@ -76,6 +78,7 @@ export const OPointGroupTable = () => {
   ];
   const [rowsAction, setRowsAction] = React.useState<ATableRowAction<PointGroupList> | null>(null);
 
+  const navigate = useNavigate();
   const columns = React.useMemo<ColumnDef<PointGroupList>[]>(
     () => getOPointGroupTableColumn({ t, setRowsAction }),
     [t],
@@ -93,7 +96,10 @@ export const OPointGroupTable = () => {
       maxSize: 800,
     },
   });
-  const handeOnClick = () => {};
+
+  const handeOnClick = () => {
+    navigate(ROUTES.DASHBOARD.UTILITY.POINT_GROUP_EDIT);
+  };
   const onApply = () => {};
   return (
     <div>
