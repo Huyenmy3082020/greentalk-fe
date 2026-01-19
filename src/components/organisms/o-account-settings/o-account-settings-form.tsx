@@ -6,6 +6,7 @@ import { useTranslation } from "react-i18next";
 import { accountSettingsSchema, type AccountSettingsFormData } from "./o-account-settings-schema";
 import { OAlarmSettingsTab } from "./o-alarm-settings-tab";
 import { OChangePasswordDialog } from "./o-change-password-dialog";
+import { OFunctionSettingsTab } from "./o-function-settings-tab";
 import OInformationSettingsTab from "./o-information-settings-tab";
 
 import type { EmailPointConfig } from "@/types";
@@ -169,11 +170,7 @@ export const OAccountSettingsForm = () => {
     {
       value: "functionSettings",
       label: t("tabs.functionSettings"),
-      content: (
-        <div className="py-8">
-          <p className="text-muted-foreground">{t("tabs.functionSettings")} content</p>
-        </div>
-      ),
+      content: <OFunctionSettingsTab />,
     },
   ];
 

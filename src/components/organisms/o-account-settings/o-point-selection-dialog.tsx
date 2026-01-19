@@ -1,0 +1,256 @@
+"use client";
+
+import React from "react";
+import { useTranslation } from "react-i18next";
+
+import { AButton } from "@/components/atoms/a-button";
+import { Body2, ButtonText, Subtitle1 } from "@/components/atoms/a-typography";
+import { Checkbox } from "@/components/ui/checkbox";
+import { Dialog, DialogContent } from "@/components/ui/dialog";
+import { ScrollArea } from "@/components/ui/scroll-area";
+import { cn } from "@/lib/utils";
+
+interface PointItem {
+  id: string;
+  name: string;
+  unit?: string;
+}
+
+interface GraphSection {
+  id: string;
+  labelKey: string;
+  points: PointItem[];
+  showUnit?: boolean;
+}
+
+interface PointSelectionDialogProps {
+  open: boolean;
+  onOpenChange: (open: boolean) => void;
+  onConfirm?: (selectedPoints: Record<string, string[]>) => void;
+}
+
+// Mock data for demonstration - will be replaced with API data
+const MOCK_GRAPH_SECTIONS: GraphSection[] = [
+  {
+    id: "demandGraph30min",
+    labelKey: "functionSettings.demandGraph30min",
+    showUnit: true,
+    points: [
+      { id: "001", name: "デマンドテスト1", unit: "kWh" },
+      { id: "002", name: "デマンドテスト1", unit: "kWh" },
+      { id: "003", name: "デマンドテスト1", unit: "kWh" },
+      { id: "004", name: "デマンドテスト1", unit: "kWh" },
+    ],
+  },
+  {
+    id: "demandGraph60min",
+    labelKey: "functionSettings.demandGraph60min",
+    showUnit: true,
+    points: [
+      { id: "001", name: "デマンドテスト1", unit: "kWh" },
+      { id: "002", name: "デマンドテスト1", unit: "kWh" },
+      { id: "003", name: "デマンドテスト1", unit: "kWh" },
+      { id: "004", name: "デマンドテスト1", unit: "kWh" },
+      { id: "005", name: "デマンドテスト1", unit: "kWh" },
+      { id: "006", name: "デマンドテスト1", unit: "kWh" },
+    ],
+  },
+  {
+    id: "managementGraph",
+    labelKey: "functionSettings.managementGraph",
+    showUnit: false,
+    points: [],
+  },
+  {
+    id: "simpleGraph",
+    labelKey: "functionSettings.simpleGraph",
+    showUnit: false,
+    points: [],
+  },
+  {
+    id: "trendGraph",
+    labelKey: "functionSettings.trendGraph",
+    showUnit: false,
+    points: [
+      { id: "001", name: "デマンドテスト1", unit: "kWh" },
+      { id: "002", name: "デマンドテスト1", unit: "kWh" },
+      { id: "003", name: "デマンドテスト1", unit: "kWh" },
+      { id: "004", name: "デマンドテスト1", unit: "kWh" },
+      { id: "005", name: "デマンドテスト1", unit: "kWh" },
+      { id: "006", name: "デマンドテスト1", unit: "kWh" },
+    ],
+  },
+];
+
+export const OPointSelectionDialog = ({
+  open,
+  onOpenChange,
+  onConfirm,
+}: PointSelectionDialogProps) => {
+  const { t } = useTranslation("account");
+  const [selectedPoints, setSelectedPoints] = React.useState<Record<string, string[]>>({});
+
+  const handleCheckboxChange = (sectionId: string, pointId: string, checked: boolean) => {
+    setSelectedPoints((prev) => {
+      const currentSelection = prev[sectionId] || [];
+      if (checked) {
+        return { ...prev, [sectionId]: [...currentSelection, pointId] };
+      }
+      return { ...prev, [sectionId]: currentSelection.filter((id) => id !== pointId) };
+    });
+  };
+
+  const handleConfirm = () => {
+    onConfirm?.(selectedPoints);
+    onOpenChange(false);
+  };
+
+  const handleCancel = () => {
+    setSelectedPoints({});
+    onOpenChange(false);
+  };
+
+  return (
+    <Dialog open={open} onOpenChange={onOpenChange}>
+      <DialogContent
+        className="rounded-2xl p-6 gap-6 w-full max-w-[1280px]!"
+        showCloseButton={false}
+      >
+        {/* Grid layout for sections */}
+        <div className="grid grid-cols-3 gap-4">
+          {/* First row: 2 sections with unit column */}
+          {MOCK_GRAPH_SECTIONS.slice(0, 2).map((section) => (
+            <PointSection
+              key={section.id}
+              section={section}
+              selectedPoints={selectedPoints[section.id] || []}
+              onCheckboxChange={(pointId, checked) =>
+                handleCheckboxChange(section.id, pointId, checked)
+              }
+              t={t}
+            />
+          ))}
+          <div /> {/* Empty cell for grid alignment */}
+          {/* Second row: 3 sections without unit column */}
+          {MOCK_GRAPH_SECTIONS.slice(2).map((section) => (
+            <PointSection
+              key={section.id}
+              section={section}
+              selectedPoints={selectedPoints[section.id] || []}
+              onCheckboxChange={(pointId, checked) =>
+                handleCheckboxChange(section.id, pointId, checked)
+              }
+              t={t}
+            />
+          ))}
+        </div>
+
+        {/* Footer buttons */}
+        <div className="flex justify-end gap-4 pt-2">
+          <AButton
+            type="button"
+            variant="outline"
+            className="min-w-32 h-10 border-gray-400 text-gray-400 hover:bg-transparent hover:text-gray-500"
+            onClick={handleCancel}
+          >
+            <ButtonText className="text-current">{t("pointSelection.cancel", "中止")}</ButtonText>
+          </AButton>
+
+          <AButton
+            type="button"
+            className={cn(
+              "min-w-32 h-10 text-white transition-colors bg-primary hover:bg-primary/90",
+            )}
+            onClick={handleConfirm}
+          >
+            <ButtonText className="text-white">{t("pointSelection.confirm", "設定")}</ButtonText>
+          </AButton>
+        </div>
+      </DialogContent>
+    </Dialog>
+  );
+};
+
+// Sub-component for each point section
+interface PointSectionProps {
+  section: GraphSection;
+  selectedPoints: string[];
+  onCheckboxChange: (pointId: string, checked: boolean) => void;
+  t: ReturnType<typeof useTranslation>["t"];
+}
+
+const PointSection = ({ section, selectedPoints, onCheckboxChange, t }: PointSectionProps) => {
+  const hasPoints = section.points.length > 0;
+
+  return (
+    <div className="flex flex-col gap-2">
+      {/* Header Title - Outside the table container */}
+      <Subtitle1 className="text-foreground font-medium">{t(section.labelKey)}</Subtitle1>
+
+      <div className="flex flex-col border border-gray-200 rounded-lg overflow-hidden bg-white">
+        {/* Table header */}
+        <div
+          className={cn(
+            "grid items-center mx-4 mt-4 px-4 py-3 bg-gray-100",
+            section.showUnit ? "grid-cols-[48px_80px_1fr_60px]" : "grid-cols-[48px_80px_1fr]",
+          )}
+        >
+          <div className="flex items-center justify-center">
+            {/* Empty for checkbox alignment */}
+          </div>
+          <Body2 className="text-foreground font-medium">
+            {t("pointSelection.pointId", "ポイントID")}
+          </Body2>
+          <Body2 className="text-foreground font-medium">
+            {t("pointSelection.pointName", "ポイント名称")}
+          </Body2>
+          {section.showUnit && (
+            <Body2 className="text-foreground font-medium text-right">
+              {t("pointSelection.unit", "単位")}
+            </Body2>
+          )}
+        </div>
+
+        {/* Points list */}
+        <ScrollArea className="h-40">
+          {hasPoints ? (
+            <div className="flex flex-col">
+              {section.points.map((point, idx) => (
+                <div
+                  key={`${point.id}-${idx}`}
+                  className={cn(
+                    "grid px-4 py-2.5 items-center border-t border-gray-100 first:border-0",
+                    section.showUnit
+                      ? "grid-cols-[48px_80px_1fr_60px]"
+                      : "grid-cols-[48px_80px_1fr]",
+                  )}
+                >
+                  <div className="flex items-center justify-center pr-2">
+                    <Checkbox
+                      checked={selectedPoints.includes(`${point.id}-${idx}`)}
+                      onCheckedChange={(checked) =>
+                        onCheckboxChange(`${point.id}-${idx}`, checked === true)
+                      }
+                      className="bg-white"
+                    />
+                  </div>
+                  <Body2 className="text-foreground">{point.id}</Body2>
+                  <Body2 className="text-foreground truncate">{point.name}</Body2>
+                  {section.showUnit && point.unit && (
+                    <Body2 className="text-foreground text-right">{point.unit}</Body2>
+                  )}
+                </div>
+              ))}
+            </div>
+          ) : (
+            <div className="flex items-center justify-center h-full">
+              <Body2 className="text-muted-foreground italic">
+                {t("pointSelection.noPoints", "ポイントがありません。")}
+              </Body2>
+            </div>
+          )}
+        </ScrollArea>
+      </div>
+    </div>
+  );
+};
