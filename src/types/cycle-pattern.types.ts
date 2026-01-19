@@ -29,7 +29,7 @@ export interface CyclePatternEditPayload {
   cyclePatternId?: number;
   cyclePatternName: string;
   note?: string;
-  cyclePatternTimes: CyclePatternTime[];
+  cycleSurveillanceTimes: CyclePatternTime[];
 }
 
 export interface CyclePatternRequest {

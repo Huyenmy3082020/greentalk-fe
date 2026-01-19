@@ -41,6 +41,7 @@ export const API_ENDPOINTS = {
   },
   CYCLE_PATTERN: {
     GET_LIST: "/cycle-pattern/search",
+    GET_DETAIL: (cyclePatternId: string) => `/cycle-pattern/detail/${cyclePatternId}`,
     DELETE: (cyclePatternId: string) => `/cycle-pattern/delete/${cyclePatternId}`,
     CREATE: "/cycle-pattern/create",
     UPDATE: (cyclePatternId: number) => `/cycle-pattern/update/${cyclePatternId}`,

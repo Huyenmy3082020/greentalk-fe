@@ -26,6 +26,7 @@ export const multiSelectVariants = cva(
   `
     w-full justify-between h-auto min-h-11 pt-[11px] pb-[7px] cursor-pointer bg-inherit border-input
     hover:bg-inherit hover:border-ring
+    disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 disabled:bg-gray-100 disabled:hover:border-input
     data-[state=open]:border-ring
     has-[>svg]:px-3
   `,

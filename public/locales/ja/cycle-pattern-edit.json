@@ -1,6 +1,7 @@
 {
   "form": {
     "title": "サイクルパターン登録",
+    "updateTitle": "サイクルパターン更新",
     "id": {
       "label": "ID",
       "placeholder": "ID"
@@ -36,6 +37,9 @@
     "minuteWithValue": "{{value}}分"
   },
   "validation": {
-    "nameRequired": "サイクルパターン名が入力されていません"
+    "nameRequired": "サイクルパターン名が入力されていません。",
+    "nameMaxLength": "サイクルパターン名は16文字以内にしてください",
+    "noteMaxLength": "サイクルパターン説明は50文字以内にしてください。",
+    "totalTimeInvalid": "サイクルパターン情報の監視時間の合計は３０分または６０分となるように設定してください。"
   }
 }

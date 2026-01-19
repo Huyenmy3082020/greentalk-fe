@@ -12,7 +12,8 @@
     "deleteCount": "削除({{count}})",
     "backToList": "一覧へ戻る",
     "register": "登録",
-    "renew": "更新"
+    "renew": "更新",
+    "update": "更新"
   },
   "empty": {
     "select": "オプションがまだありません。"

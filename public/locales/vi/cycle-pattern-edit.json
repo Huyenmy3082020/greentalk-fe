@@ -1,6 +1,7 @@
 {
   "form": {
     "title": "Đăng ký mẫu chu kỳ",
+    "updateTitle": "Cập nhật mẫu chu kỳ",
     "id": {
       "label": "ID",
       "placeholder": "ID"
@@ -36,6 +37,9 @@
     "minuteWithValue": "{{value}} phút"
   },
   "validation": {
-    "nameRequired": "Tên mẫu chu kỳ đang không được nhập"
+    "nameRequired": "Tên mẫu chu kỳ chưa được nhập",
+    "nameMaxLength": "Tên mẫu chu kỳ không được vượt quá 16 ký tự",
+    "noteMaxLength": "Mô tả mẫu chu kỳ không được vượt quá 50 ký tự",
+    "totalTimeInvalid": "Tổng thời gian giám sát phải là 30 hoặc 60 phút"
   }
 }
