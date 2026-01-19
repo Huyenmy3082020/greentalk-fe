@@ -1,3 +1,4 @@
+import { useQueryClient } from "@tanstack/react-query";
 import { PlusIcon } from "lucide-react";
 import * as React from "react";
 import { useTranslation } from "react-i18next";
@@ -9,7 +10,7 @@ import type { Table } from "@tanstack/react-table";
 
 import { AButton, AButtonDeleteRows, AButtonFilter } from "@/components/atoms/a-button";
 import { MInputSearch } from "@/components/molecules/m-input-search";
-import { ROUTES } from "@/lib/configs";
+import { QUERY_KEYS, ROUTES } from "@/lib/configs";
 
 interface Props {
   table: Table<PointInfo>;
@@ -29,6 +30,8 @@ export const OPointInfoToolbarActions = ({
   onRowsAction,
 }: Props) => {
   const navigate = useNavigate();
+  const queryClient = useQueryClient();
+  const [isFetchingPointInfoList, setIsFetchingPointInfoList] = React.useState(false);
   const { t } = useTranslation("point-info");
 
   const selectedRows = table.getFilteredSelectedRowModel().rows;
@@ -41,8 +44,22 @@ export const OPointInfoToolbarActions = ({
     navigate(ROUTES.DASHBOARD.UTILITY.POINT_INFO_EDIT);
   };
 
-  const handleFilter = (value: string) => {
+  /**
+   * Handle filter point info list
+   * @description If the value is empty, refetch the point info list
+   * @param value - The value of the search input
+   */
+  const handleFilter = async (value: string) => {
+    setIsFetchingPointInfoList(true);
+
     onFilter({ ...filter, keyword: value });
+
+    if (value?.trim()?.length === 0) {
+      await queryClient.refetchQueries({
+        queryKey: QUERY_KEYS.POINT_INFO.GET_LIST({ ...filter, keyword: "" }),
+      });
+    }
+    setIsFetchingPointInfoList(false);
   };
 
   return (
@@ -53,6 +70,8 @@ export const OPointInfoToolbarActions = ({
         onSearch={(value) => handleFilter(value as string)}
         className="w-40 lg:w-56"
         maxLength={20}
+        disabled={isFetchingPointInfoList}
+        isLoading={isFetchingPointInfoList}
       />
       <div className="flex items-center gap-2">
         {/* Delete Button - Only show when items are selected */}

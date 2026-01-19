@@ -21,6 +21,8 @@ export const MInputSearch = React.forwardRef<HTMLInputElement, MInputSearchProps
       onSearch,
       value,
       defaultValue,
+      isLoading,
+      disabled,
       className,
       maxLength = INPUT_CONSTANTS.DEFAULT_SEARCH_MAX_LENGTH,
       ...props
@@ -74,9 +76,7 @@ export const MInputSearch = React.forwardRef<HTMLInputElement, MInputSearchProps
      * Handle click search button
      */
     const handleClickSearch = () => {
-      if (searchValue) {
-        onSearch?.(searchValue.toString().trim());
-      }
+      onSearch?.(searchValue?.toString()?.trim());
     };
 
     /**
@@ -147,7 +147,8 @@ export const MInputSearch = React.forwardRef<HTMLInputElement, MInputSearchProps
             aria-label="Search"
             type="button"
             onClick={handleClickSearch}
-            disabled={!searchValue}
+            loading={isLoading}
+            disabled={disabled}
           >
             {t("button.search")}
           </AButton>
