@@ -26,9 +26,10 @@ export const OPointGroupTable = ({ data, isLoading }: Props) => {
     data,
     columns,
     pageCount: 1,
-    getRowId: (row, index) => String(row.pointId) || String(index),
-    enablePagination: false,
-    mode: "client",
+    getRowId: (row, index) => String(row.pointId ?? `${row.pointName}-${index}`),
+    shallow: false,
+    clearOnDefault: true,
+    enableRowSelection: true,
   });
   return <ATable table={table} isLoading={isLoading} />;
 };

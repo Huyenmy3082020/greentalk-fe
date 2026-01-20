@@ -59,6 +59,7 @@ export const OPointGroupBasicFields = ({ form }: Props) => {
         render={({ field }) => (
           <AField>
             <ATextarea
+              placeholder={t("fields.groupDescription")}
               label={t("fields.groupDescription")}
               rows={4}
               value={field.value}

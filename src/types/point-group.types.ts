@@ -21,3 +21,9 @@ export interface PointGroupPoint {
   pointId: string;
   pointName: string;
 }
+export interface PointTableRow {
+  pointId: string;
+  pointName: string;
+  dataType: string;
+  unit: string;
+}

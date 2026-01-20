@@ -96,7 +96,9 @@
       "userUpdate": "Cập nhật người dùng",
       "cyclePatternList": "Cài đặt mẫu chu kỳ",
       "deviceEdit": "Chỉnh sửa thiết bị",
-      "pointGroupEdit": "Chỉnh sửa nhóm điểm"
+      "pointGroupEdit": "Chỉnh sửa nhóm điểm",
+      "cyclePatternBreadcum": "Danh sách mẫu chu kỳ",
+      "pointGroupConnect": "Cài đặt nhóm điểm"
     }
   },
   "breadcrumb": {

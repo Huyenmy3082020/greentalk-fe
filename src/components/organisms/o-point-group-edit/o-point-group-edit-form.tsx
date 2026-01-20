@@ -8,7 +8,7 @@ import { pointGroupSchema } from "./point-group-edit-schema";
 
 import type { PointGroupFormData } from "@/types";
 
-import { Subtitle1 } from "@/components/atoms/a-typography";
+import { H6 } from "@/components/atoms/a-typography";
 import { Card, CardContent } from "@/components/ui/card";
 import { FieldGroup } from "@/components/ui/field";
 import { useI18nForm } from "@/hooks";
@@ -32,13 +32,13 @@ export const OPointGroupForm = ({ mode }: Props) => {
 
   const groupType = form.watch("groupType");
 
-  const onSubmit = (data: PointGroupFormData) => {
-    console.log(mode, data);
+  const onSubmit = (_data: PointGroupFormData) => {
+    // TODO: handle submit
   };
 
   return (
     <div>
-      <Subtitle1 className="mb-2">{t("title")}</Subtitle1>
+      <H6 className="mb-4">{t("title")}</H6>
 
       <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
         {/* ===== BASIC FORM ===== */}

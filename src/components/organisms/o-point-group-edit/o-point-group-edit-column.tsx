@@ -2,7 +2,6 @@ import type { PointGroupPoint } from "@/types";
 import type { ColumnDef } from "@tanstack/react-table";
 import type { TFunction } from "i18next";
 
-import { ACheckbox } from "@/components/atoms/a-checkbox";
 import { ATableColumnHeader } from "@/components/atoms/a-table";
 import { Body2 } from "@/components/atoms/a-typography";
 
@@ -13,34 +12,6 @@ interface GetPointGroupColumnsProps {
 export const getOPointGroupColumns = ({
   t,
 }: GetPointGroupColumnsProps): ColumnDef<PointGroupPoint>[] => [
-  /**
-   * Select column
-   */
-  {
-    id: "select",
-    header: ({ table }) => (
-      <ACheckbox
-        checked={
-          table.getIsAllPageRowsSelected() || (table.getIsSomePageRowsSelected() && "indeterminate")
-        }
-        onCheckedChange={(value) => table.toggleAllPageRowsSelected(!!value)}
-        aria-label="Select all"
-        className="translate-y-0.5 size-5 border-[1.5px] "
-      />
-    ),
-    cell: ({ row }) => (
-      <ACheckbox
-        checked={row.getIsSelected()}
-        onCheckedChange={(value) => row.toggleSelected(!!value)}
-        aria-label="Select row"
-        className="translate-y-0.5 size-5"
-      />
-    ),
-    enableSorting: false,
-    enableHiding: false,
-    maxSize: 56,
-  },
-
   /**
    * id
    */

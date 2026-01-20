@@ -33,6 +33,7 @@ export const OPointGroupParentSelect = ({ form, disabled }: OPointGroupParentSel
               value={field.value}
               onChange={field.onChange}
               disabled={disabled}
+              placeholder={t("fields.mainGroupIdPlaceholder")}
               options={[
                 { value: "1", label: "デフォルトグループ" },
                 { value: "2", label: "グループA" },
@@ -53,6 +54,7 @@ export const OPointGroupParentSelect = ({ form, disabled }: OPointGroupParentSel
               value={field.value}
               onChange={field.onChange}
               disabled={disabled}
+              placeholder={t("fields.parentGroupIdPlaceholder")}
               options={[
                 { value: "1", label: "デフォルトグループ" },
                 { value: "2", label: "サブグループB" },
