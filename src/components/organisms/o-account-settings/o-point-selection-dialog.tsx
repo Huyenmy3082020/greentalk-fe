@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 
 import { AButton } from "@/components/atoms/a-button";
@@ -80,6 +80,20 @@ export const OPointSelectionDialog = ({
     managementGraphQuery.isLoading ||
     trendGraphQuery.isLoading ||
     officialDemandQuery.isLoading;
+
+  // Sync selectedPoints with isFavorite from API when dialog opens
+  useEffect(() => {
+    if (open && !isLoading) {
+      const initialSelected: Record<string, string[]> = {};
+      sections.forEach((section) => {
+        initialSelected[section.id] = section.points
+          .filter((p) => p.isFavorite)
+          .map((p) => String(p.pointId));
+      });
+      setSelectedPoints(initialSelected);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [open, isLoading]);
 
   const handleCheckboxChange = (sectionId: string, pointId: string, checked: boolean) => {
     setSelectedPoints((prev) => {

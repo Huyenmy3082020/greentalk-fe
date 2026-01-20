@@ -138,7 +138,7 @@ export const OFunctionSettingsTab = () => {
         <AButton
           variant="outline"
           size="sm"
-          className="w-[90px] gap-1 border-primary"
+          className="w-[90px] gap-1 border-primary hover:bg-green-700 hover:text-white hover:border-green-700"
           onClick={() => setIsDialogOpen(true)}
         >
           <SquarePen className="size-4" />
@@ -190,7 +190,7 @@ export const OFunctionSettingsTab = () => {
         <AButton
           variant="outline"
           size="sm"
-          className="w-[90px] gap-1 border-primary"
+          className="w-[90px] gap-1 border-primary hover:bg-green-700 hover:text-white hover:border-green-700"
           onClick={() => setIsSimpleGraphDialogOpen(true)}
         >
           <SquarePen className="size-4" />
