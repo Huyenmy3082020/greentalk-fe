@@ -16,15 +16,10 @@ export const useChangeInformation = () => {
   return useMutation({
     mutationFn: ({ username, menuItemId }: UpdateInformationParams) =>
       accountService.updateInformation(username, menuItemId),
-    onSuccess: () => {
+    onSuccess: (data) => {
       // Invalidate and refetch profile data
       queryClient.invalidateQueries({ queryKey: QUERY_KEYS.ACCOUNT.ME });
-      notification.success("情報を更新しました"); // "Information updated successfully"
-    },
-    onError: (error: Error) => {
-      notification.error("情報の更新に失敗しました", {
-        description: error.message,
-      });
+      notification.success(data.message);
     },
   });
 };

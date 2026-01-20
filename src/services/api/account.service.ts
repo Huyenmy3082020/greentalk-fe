@@ -32,13 +32,13 @@ export const accountService = {
   /**
    * Update information
    */
-  async updateInformation(username: string, menuItemId: number): Promise<Profile> {
-    const response = await put<Profile>(API_ENDPOINTS.ACCOUNT.UPDATE_INFORMATION, {
+  async updateInformation(username: string, menuItemId: number): Promise<ApiResponse<Profile>> {
+    return await put<Profile>(API_ENDPOINTS.ACCOUNT.UPDATE_INFORMATION, {
       username,
       menuItemId,
     });
-    return response.data;
   },
+
   /**
    * Get email point config
    */
@@ -66,16 +66,15 @@ export const accountService = {
   },
 
   /**
-   * Post favorite point config
+   * Post favorite point config (batch)
    */
   async postFavoritePointConfig(
-    payload: FavoritePointConfigRequest,
-  ): Promise<FavoritePointConfig[]> {
-    const response = await post<FavoritePointConfig[]>(
+    payload: FavoritePointConfigRequest[],
+  ): Promise<ApiResponse<FavoritePointConfig[]>> {
+    return await post<FavoritePointConfig[]>(
       API_ENDPOINTS.ACCOUNT.POST_FAVORITE_POINT_CONFIG,
       payload,
     );
-    return response.data;
   },
 
   /**
@@ -93,11 +92,10 @@ export const accountService = {
    */
   async postSimpleGraphPointConfig(
     payload: SimpleGraphPointConfigRequest,
-  ): Promise<SimpleGraphPointConfig[]> {
-    const response = await post<SimpleGraphPointConfig[]>(
+  ): Promise<ApiResponse<SimpleGraphPointConfig[]>> {
+    return await post<SimpleGraphPointConfig[]>(
       API_ENDPOINTS.ACCOUNT.POST_SIMPLE_GRAPH_POINT,
       payload,
     );
-    return response.data;
   },
 };

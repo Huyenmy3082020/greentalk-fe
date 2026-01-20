@@ -16,45 +16,111 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
+import {
+  useGetFavoritePointConfig,
+  useGetSimpleGraphPointConfig,
+  usePostFavoritePointConfig,
+  usePostSimpleGraphPointConfig,
+} from "@/services/hooks/use-config-account";
+import { type FavoritePointConfig, MenuId, SECTION_TO_MENU_ID } from "@/types";
 
-// Mock data - will be replaced with actual API data
-const MOCK_SECTIONS = [
-  {
-    id: "demandGraph30min",
-    points: ["積算電力量", "空調電力", "照明電力", "電流", "P2-P3間圧", "P1-P2間間圧"],
-  },
-  {
-    id: "demandGraph60min",
-    points: [],
-  },
-  {
-    id: "managementGraph",
-    points: [],
-  },
-  {
-    id: "simpleGraph",
-    points: ["積算電力量", "P1-有効電力", "P1-ステータス"],
-  },
-  {
-    id: "trendGraph",
-    points: [],
-  },
-];
+interface SectionData {
+  id: string;
+  points: FavoritePointConfig[];
+}
 
 export const OFunctionSettingsTab = () => {
   const { t } = useTranslation("account");
   const [isDialogOpen, setIsDialogOpen] = React.useState(false);
   const [isSimpleGraphDialogOpen, setIsSimpleGraphDialogOpen] = React.useState(false);
 
-  const handleConfirmSelection = (selectedPoints: Record<string, string[]>) => {
-    console.log("Selected points:", selectedPoints);
-    // TODO: Handle selected points - save to form state or API
+  // Fetch data using React Query hooks
+  const demandGraph30minQuery = useGetFavoritePointConfig(MenuId.DEMAND_30);
+  const demandGraph60minQuery = useGetFavoritePointConfig(MenuId.DEMAND_60);
+  const managementGraphQuery = useGetFavoritePointConfig(MenuId.PERFORMANCE);
+  const trendGraphQuery = useGetFavoritePointConfig(MenuId.TREND);
+  const officialDemandQuery = useGetFavoritePointConfig(MenuId.OFFICIAL_DEMAND);
+  const simpleGraphQuery = useGetSimpleGraphPointConfig();
+
+  // Mutations
+  const postFavoritePointConfig = usePostFavoritePointConfig();
+  const postSimpleGraphPointConfig = usePostSimpleGraphPointConfig();
+
+  // Build sections data from queries
+  const sections: SectionData[] = [
+    {
+      id: "demandGraph30min",
+      points: demandGraph30minQuery.data?.filter((p) => p.isFavorite) || [],
+    },
+    {
+      id: "demandGraph60min",
+      points: demandGraph60minQuery.data?.filter((p) => p.isFavorite) || [],
+    },
+    {
+      id: "managementGraph",
+      points: managementGraphQuery.data?.filter((p) => p.isFavorite) || [],
+    },
+    {
+      id: "trendGraph",
+      points: trendGraphQuery.data?.filter((p) => p.isFavorite) || [],
+    },
+    {
+      id: "officialDemand",
+      points: officialDemandQuery.data?.filter((p) => p.isFavorite) || [],
+    },
+  ];
+
+  const simpleGraphPoints = simpleGraphQuery.data?.filter((p) => p.isFavorite) || [];
+
+  const isLoading =
+    demandGraph30minQuery.isLoading ||
+    demandGraph60minQuery.isLoading ||
+    managementGraphQuery.isLoading ||
+    trendGraphQuery.isLoading ||
+    officialDemandQuery.isLoading ||
+    simpleGraphQuery.isLoading;
+
+  const handleConfirmSelection = async (selectedPoints: Record<string, string[]>) => {
+    // For each section, batch the favorite points and post
+    for (const [sectionId, pointIds] of Object.entries(selectedPoints)) {
+      const menuId = SECTION_TO_MENU_ID[sectionId];
+      if (!menuId || pointIds.length === 0) continue;
+
+      // Build array of requests for this section
+      const requests = pointIds
+        .map((pointIdStr) => {
+          const pointId = parseInt(pointIdStr, 10);
+          if (isNaN(pointId)) return null;
+          return { pointId, menuItemId: menuId };
+        })
+        .filter((req) => req !== null);
+
+      if (requests.length > 0) {
+        postFavoritePointConfig.mutate(requests);
+      }
+    }
   };
 
   const handleSimpleGraphConfirm = (selectedPoints: string[]) => {
-    console.log("Simple graph selected points:", selectedPoints);
-    // TODO: Handle selected points - save to form state or API
+    // Post each selected point for simple graph
+    for (const pointIdStr of selectedPoints) {
+      const pointId = parseInt(pointIdStr, 10);
+      if (!isNaN(pointId)) {
+        postSimpleGraphPointConfig.mutate({
+          pointId,
+          menuItemId: MenuId.TREND,
+        });
+      }
+    }
   };
+
+  if (isLoading) {
+    return (
+      <div className="py-8 flex items-center justify-center">
+        <span className="text-muted-foreground">{t("common.loading", "Loading...")}</span>
+      </div>
+    );
+  }
 
   return (
     <div className="py-8 flex flex-col gap-3 text-primary">
@@ -82,7 +148,7 @@ export const OFunctionSettingsTab = () => {
 
       {/* Graph Accordions */}
       <Accordion type="multiple" className="w-full">
-        {MOCK_SECTIONS.map((section) => (
+        {sections.map((section) => (
           <AccordionItem key={section.id} value={section.id} className="border-b border-gray-200">
             <AccordionTrigger className="py-3 hover:no-underline">
               <Subtitle1 className="text-foreground">
@@ -94,12 +160,12 @@ export const OFunctionSettingsTab = () => {
                 <div className="flex flex-wrap gap-2">
                   {section.points.map((point) => (
                     <ABadge
-                      key={point}
+                      key={point.pointId}
                       variant="outline"
                       size="lg"
                       className="border-primary text-primary rounded-[4px] px-2"
                     >
-                      {point}
+                      {point.pointName}
                     </ABadge>
                   ))}
                 </div>
@@ -139,18 +205,24 @@ export const OFunctionSettingsTab = () => {
             <Subtitle1 className="text-foreground">{t("functionSettings.simpleGraph")}</Subtitle1>
           </AccordionTrigger>
           <AccordionContent className="pb-4">
-            <div className="flex flex-wrap gap-2">
-              {["積算電力量", "P1-有効電力", "P1-ステータス"].map((point) => (
-                <ABadge
-                  key={point}
-                  variant="outline"
-                  size="lg"
-                  className="border-primary text-primary rounded-[4px] px-3"
-                >
-                  {point}
-                </ABadge>
-              ))}
-            </div>
+            {simpleGraphPoints.length > 0 ? (
+              <div className="flex flex-wrap gap-2">
+                {simpleGraphPoints.map((point) => (
+                  <ABadge
+                    key={point.pointId}
+                    variant="outline"
+                    size="lg"
+                    className="border-primary text-primary rounded-[4px] px-3"
+                  >
+                    {point.pointName}
+                  </ABadge>
+                ))}
+              </div>
+            ) : (
+              <p className="text-muted-foreground text-sm">
+                {t("functionSettings.noPointsSelected", "No points selected")}
+              </p>
+            )}
           </AccordionContent>
         </AccordionItem>
       </Accordion>

@@ -39,6 +39,7 @@ export const OAccountSettingsForm = () => {
   // Initialize form with useI18nForm
   const form = useI18nForm<AccountSettingsFormData>({
     schema,
+    mode: "onChange",
     defaultValues: {
       username: "",
       menuItemId: 0,
@@ -98,7 +99,7 @@ export const OAccountSettingsForm = () => {
   }
 
   if (!profile) {
-    return <div>No profile found</div>;
+    return <div>{t("noProfile")}</div>;
   }
 
   const handleSubmit = form.handleSubmit((data) => {
@@ -175,8 +176,8 @@ export const OAccountSettingsForm = () => {
   ];
 
   return (
-    <div className="h-full min-h-screen bg-background overflow-hidden">
-      <div className="h-full flex flex-col">
+    <div className="h-screen bg-background overflow-auto">
+      <div className="flex flex-col min-h-full">
         <ATabs
           tabs={tabs}
           value={activeTab}

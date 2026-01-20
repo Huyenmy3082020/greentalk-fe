@@ -54,21 +54,16 @@ export const usePostFavoritePointConfig = () => {
   const queryClient = useQueryClient();
 
   return useMutation<
-    FavoritePointConfig[],
+    ApiResponse<FavoritePointConfig[]>,
     AxiosError<ApiResponse<null>>,
-    FavoritePointConfigRequest
+    FavoritePointConfigRequest[]
   >({
     mutationFn: (payload) => accountService.postFavoritePointConfig(payload),
-    onSuccess: (_, variables) => {
-      notification.success("Update favorite point config successfully");
-      console.log(variables);
-      // Invalidate queries that might be affected
-      // Note: We might need to invalidate all demandTypes or just the one related to variables if possible
-      // Since we don't know the exact demandType from the response always, we can invalidate all favorite configs
-      // Or pass demandType in variables if it was part of the request payload (which it isn't directly in `FavoritePointConfigRequest` based on previous context, but usually it is).
-      // For now, let's invalidate broadly or check if we can optimize.
+    onSuccess: (data) => {
+      notification.success(data.message);
+      // Invalidate all favorite point config queries
       queryClient.invalidateQueries({
-        queryKey: ["account", "favorite-point-config"], // Broad invalidation matching the prefix
+        queryKey: ["account", "favorite-point-config"],
       });
     },
   });
@@ -86,13 +81,13 @@ export const usePostSimpleGraphPointConfig = () => {
   const queryClient = useQueryClient();
 
   return useMutation<
-    SimpleGraphPointConfig[],
+    ApiResponse<SimpleGraphPointConfig[]>,
     AxiosError<ApiResponse<null>>,
     SimpleGraphPointConfigRequest
   >({
     mutationFn: (payload) => accountService.postSimpleGraphPointConfig(payload),
-    onSuccess: () => {
-      notification.success("Update simple graph point config successfully");
+    onSuccess: (data) => {
+      notification.success(data.message);
       queryClient.invalidateQueries({
         queryKey: QUERY_KEYS.ACCOUNT.SIMPLE_GRAPH_POINT_CONFIG,
       });
