@@ -20,7 +20,7 @@ export const useCyclePatternQuery = (payload?: CyclePatternRequest) => {
 
   return {
     data: query.data?.content ?? [],
-    isLoading: query.isLoading,
+    isLoading: query.isLoading || query.isFetching || query.isPending,
     isError: query.isError,
     error: query.error,
     refetch: query.refetch,

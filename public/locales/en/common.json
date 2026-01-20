@@ -98,7 +98,8 @@
       "cyclePatternEdit": "Cycle Pattern Edit",
       "cyclePatternCreate": "Cycle Pattern Create",
       "deviceEdit": "Device Edit",
-      "pointGroupEdit": "Point Group Edit"
+      "pointGroupEdit": "Point Group Edit",
+      "cyclePatternBreadcum": "Cycle Pattern List"
     }
   },
   "header": {
