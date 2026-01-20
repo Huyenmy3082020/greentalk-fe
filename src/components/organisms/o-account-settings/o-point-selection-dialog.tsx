@@ -1,26 +1,23 @@
 "use client";
 
-import React from "react";
+import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 
 import { AButton } from "@/components/atoms/a-button";
 import { ADialog } from "@/components/atoms/a-dialog";
+import { APageLoading } from "@/components/atoms/a-loading";
 import { Body2, ButtonText, Subtitle1 } from "@/components/atoms/a-typography";
 import { Checkbox } from "@/components/ui/checkbox";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { cn } from "@/lib/utils";
-
-interface PointItem {
-  id: string;
-  name: string;
-  unit?: string;
-}
+import { useGetFavoritePointConfig } from "@/services/hooks/use-config-account";
+import { type FavoritePointConfig, MenuId } from "@/types";
 
 interface GraphSection {
   id: string;
   labelKey: string;
-  points: PointItem[];
-  showUnit?: boolean;
+  points: FavoritePointConfig[];
+  showUnit: boolean;
 }
 
 interface PointSelectionDialogProps {
@@ -29,66 +26,75 @@ interface PointSelectionDialogProps {
   onConfirm?: (selectedPoints: Record<string, string[]>) => void;
 }
 
-// Mock data for demonstration - will be replaced with API data
-const MOCK_GRAPH_SECTIONS: GraphSection[] = [
-  {
-    id: "demandGraph30min",
-    labelKey: "functionSettings.demandGraph30min",
-    showUnit: true,
-    points: [
-      { id: "001", name: "デマンドテスト1", unit: "kWh" },
-      { id: "002", name: "デマンドテスト1", unit: "kWh" },
-      { id: "003", name: "デマンドテスト1", unit: "kWh" },
-      { id: "004", name: "デマンドテスト1", unit: "kWh" },
-    ],
-  },
-  {
-    id: "demandGraph60min",
-    labelKey: "functionSettings.demandGraph60min",
-    showUnit: true,
-    points: [
-      { id: "001", name: "デマンドテスト1", unit: "kWh" },
-      { id: "002", name: "デマンドテスト1", unit: "kWh" },
-      { id: "003", name: "デマンドテスト1", unit: "kWh" },
-      { id: "004", name: "デマンドテスト1", unit: "kWh" },
-      { id: "005", name: "デマンドテスト1", unit: "kWh" },
-      { id: "006", name: "デマンドテスト1", unit: "kWh" },
-    ],
-  },
-  {
-    id: "managementGraph",
-    labelKey: "functionSettings.managementGraph",
-    showUnit: false,
-    points: [],
-  },
-  {
-    id: "simpleGraph",
-    labelKey: "functionSettings.simpleGraph",
-    showUnit: false,
-    points: [],
-  },
-  {
-    id: "trendGraph",
-    labelKey: "functionSettings.trendGraph",
-    showUnit: false,
-    points: [
-      { id: "001", name: "デマンドテスト1", unit: "kWh" },
-      { id: "002", name: "デマンドテスト1", unit: "kWh" },
-      { id: "003", name: "デマンドテスト1", unit: "kWh" },
-      { id: "004", name: "デマンドテスト1", unit: "kWh" },
-      { id: "005", name: "デマンドテスト1", unit: "kWh" },
-      { id: "006", name: "デマンドテスト1", unit: "kWh" },
-    ],
-  },
-];
-
 export const OPointSelectionDialog = ({
   open,
   onOpenChange,
   onConfirm,
 }: PointSelectionDialogProps) => {
   const { t } = useTranslation("account");
-  const [selectedPoints, setSelectedPoints] = React.useState<Record<string, string[]>>({});
+  const [selectedPoints, setSelectedPoints] = useState<Record<string, string[]>>({});
+
+  // Fetch data using React Query hooks
+  const demandGraph30minQuery = useGetFavoritePointConfig(MenuId.DEMAND_30);
+  const demandGraph60minQuery = useGetFavoritePointConfig(MenuId.DEMAND_60);
+  const managementGraphQuery = useGetFavoritePointConfig(MenuId.PERFORMANCE);
+  const trendGraphQuery = useGetFavoritePointConfig(MenuId.TREND);
+  const officialDemandQuery = useGetFavoritePointConfig(MenuId.OFFICIAL_DEMAND);
+
+  // Build sections from query results
+  const sections: GraphSection[] = [
+    {
+      id: "demandGraph30min",
+      labelKey: "functionSettings.demandGraph30min",
+      showUnit: true,
+      points: demandGraph30minQuery.data || [],
+    },
+    {
+      id: "demandGraph60min",
+      labelKey: "functionSettings.demandGraph60min",
+      showUnit: true,
+      points: demandGraph60minQuery.data || [],
+    },
+    {
+      id: "managementGraph",
+      labelKey: "functionSettings.managementGraph",
+      showUnit: true,
+      points: managementGraphQuery.data || [],
+    },
+    {
+      id: "trendGraph",
+      labelKey: "functionSettings.trendGraph",
+      showUnit: true,
+      points: trendGraphQuery.data || [],
+    },
+    {
+      id: "officialDemand",
+      labelKey: "functionSettings.officialDemand",
+      showUnit: true,
+      points: officialDemandQuery.data || [],
+    },
+  ];
+
+  const isLoading =
+    demandGraph30minQuery.isLoading ||
+    demandGraph60minQuery.isLoading ||
+    managementGraphQuery.isLoading ||
+    trendGraphQuery.isLoading ||
+    officialDemandQuery.isLoading;
+
+  // Sync selectedPoints with isFavorite from API when dialog opens
+  useEffect(() => {
+    if (open && !isLoading) {
+      const initialSelected: Record<string, string[]> = {};
+      sections.forEach((section) => {
+        initialSelected[section.id] = section.points
+          .filter((p) => p.isFavorite)
+          .map((p) => String(p.pointId));
+      });
+      setSelectedPoints(initialSelected);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [open, isLoading]);
 
   const handleCheckboxChange = (sectionId: string, pointId: string, checked: boolean) => {
     setSelectedPoints((prev) => {
@@ -145,34 +151,38 @@ export const OPointSelectionDialog = ({
         </div>
       }
     >
-      {/* Grid layout for sections */}
-      <div className="grid grid-cols-3 gap-4">
-        {/* First row: 2 sections with unit column */}
-        {MOCK_GRAPH_SECTIONS.slice(0, 2).map((section) => (
-          <PointSection
-            key={section.id}
-            section={section}
-            selectedPoints={selectedPoints[section.id] || []}
-            onCheckboxChange={(pointId, checked) =>
-              handleCheckboxChange(section.id, pointId, checked)
-            }
-            t={t}
-          />
-        ))}
-        <div /> {/* Empty cell for grid alignment */}
-        {/* Second row: 3 sections without unit column */}
-        {MOCK_GRAPH_SECTIONS.slice(2).map((section) => (
-          <PointSection
-            key={section.id}
-            section={section}
-            selectedPoints={selectedPoints[section.id] || []}
-            onCheckboxChange={(pointId, checked) =>
-              handleCheckboxChange(section.id, pointId, checked)
-            }
-            t={t}
-          />
-        ))}
-      </div>
+      {isLoading ? (
+        <APageLoading />
+      ) : (
+        /* Grid layout for sections */
+        <div className="grid grid-cols-3 gap-4">
+          {/* First row: 2 sections */}
+          {sections.slice(0, 2).map((section) => (
+            <PointSection
+              key={section.id}
+              section={section}
+              selectedPoints={selectedPoints[section.id] || []}
+              onCheckboxChange={(pointId, checked) =>
+                handleCheckboxChange(section.id, pointId, checked)
+              }
+              t={t}
+            />
+          ))}
+          <div /> {/* Empty cell for grid alignment */}
+          {/* Second row: 3 sections */}
+          {sections.slice(2).map((section) => (
+            <PointSection
+              key={section.id}
+              section={section}
+              selectedPoints={selectedPoints[section.id] || []}
+              onCheckboxChange={(pointId, checked) =>
+                handleCheckboxChange(section.id, pointId, checked)
+              }
+              t={t}
+            />
+          ))}
+        </div>
+      )}
     </ADialog>
   );
 };
@@ -221,9 +231,9 @@ const PointSection = ({ section, selectedPoints, onCheckboxChange, t }: PointSec
         <ScrollArea className="h-40">
           {hasPoints ? (
             <div className="flex flex-col">
-              {section.points.map((point, idx) => (
+              {section.points.map((point) => (
                 <div
-                  key={`${point.id}-${idx}`}
+                  key={point.pointId}
                   className={cn(
                     "grid mx-4 px-4 py-2.5 items-center border-t border-gray-100 first:border-0",
                     section.showUnit
@@ -233,17 +243,17 @@ const PointSection = ({ section, selectedPoints, onCheckboxChange, t }: PointSec
                 >
                   <div className="flex items-center justify-center pr-2">
                     <Checkbox
-                      checked={selectedPoints.includes(`${point.id}-${idx}`)}
+                      checked={selectedPoints.includes(String(point.pointId))}
                       onCheckedChange={(checked) =>
-                        onCheckboxChange(`${point.id}-${idx}`, checked === true)
+                        onCheckboxChange(String(point.pointId), checked === true)
                       }
                       className="bg-white"
                     />
                   </div>
-                  <Body2 className="text-foreground">{point.id}</Body2>
-                  <Body2 className="text-foreground truncate">{point.name}</Body2>
-                  {section.showUnit && point.unit && (
-                    <Body2 className="text-foreground text-right">{point.unit}</Body2>
+                  <Body2 className="text-foreground">{point.pointId}</Body2>
+                  <Body2 className="text-foreground truncate">{point.pointName}</Body2>
+                  {section.showUnit && point.unitName && (
+                    <Body2 className="text-foreground text-right">{point.unitName}</Body2>
                   )}
                 </div>
               ))}

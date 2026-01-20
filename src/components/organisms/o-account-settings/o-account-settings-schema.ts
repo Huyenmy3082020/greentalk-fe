@@ -9,9 +9,12 @@ import { PROHIBITED_CHARS_REGEX } from "@/lib/constants";
  */
 const emailAlarmConfigSchema = (t: TFunction) =>
   z.object({
-    email: z.string().refine((val) => val === "" || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val), {
-      message: t("validation.emailInvalid", { ns: "account" }),
-    }),
+    email: z
+      .string()
+      .max(255, { message: t("validation.emailMaxLength", { ns: "account" }) })
+      .refine((val) => val === "" || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val), {
+        message: t("validation.emailInvalid", { ns: "account" }),
+      }),
     startTime: z.number(),
     endTime: z.number(),
     daysOfWeek: z.array(z.number().min(0).max(6)),
@@ -48,12 +51,18 @@ export const changePasswordSchema = (t: TFunction) =>
         .min(1, {
           message: t("changePassword.validation.requiredCurrentPassword", { ns: "account" }),
         })
+        .max(32, {
+          message: t("changePassword.validation.passwordMaxLength", { ns: "account" }),
+        })
         .refine((val) => !PROHIBITED_CHARS_REGEX.test(val), {
           message: t("changePassword.validation.passwordInvalidChars", { ns: "account" }),
         }),
       newPassword: z
         .string()
         .min(1, { message: t("changePassword.validation.requiredNewPassword", { ns: "account" }) })
+        .max(32, {
+          message: t("changePassword.validation.newPasswordMaxLength", { ns: "account" }),
+        })
         .refine((val) => !PROHIBITED_CHARS_REGEX.test(val), {
           message: t("changePassword.validation.newPasswordInvalidChars", { ns: "account" }),
         }),
@@ -61,6 +70,9 @@ export const changePasswordSchema = (t: TFunction) =>
         .string()
         .min(1, {
           message: t("changePassword.validation.requiredConfirmNewPassword", { ns: "account" }),
+        })
+        .max(32, {
+          message: t("changePassword.validation.confirmNewPasswordMaxLength", { ns: "account" }),
         })
         .refine((val) => !PROHIBITED_CHARS_REGEX.test(val), {
           message: t("changePassword.validation.confirmNewPasswordInvalidChars", { ns: "account" }),

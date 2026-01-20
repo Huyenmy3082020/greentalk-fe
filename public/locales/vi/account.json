@@ -29,7 +29,7 @@
     },
     "validation": {
       "requiredCurrentPassword": "Mật khẩu hiện tại là bắt buộc.",
-      "passwordMaxLength": "Mật khẩu không vượt quá 32 ký tự.",
+      "passwordMaxLength": "Mật khẩu hiện tại không vượt quá 32 ký tự.",
       "passwordInvalidChars": "Mật khẩu chứa ký tự không hợp lệ.",
       "requiredNewPassword": "Mật khẩu mới là bắt buộc.",
       "newPasswordMaxLength": "Mật khẩu mới không vượt quá 32 ký tự.",
@@ -79,6 +79,7 @@
     "managementGraph": "Biểu Đồ Quản Lý",
     "simpleGraph": "Biểu Đồ Đơn Giản",
     "trendGraph": "Biểu Đồ Xu Hướng",
+    "officialDemand": "Nhu Cầu Chính Thức",
     "noPointsSelected": "Chưa chọn điểm nào"
   },
   "pointSelection": {
@@ -93,6 +94,8 @@
     "usernameRequired": "Tên người dùng là bắt buộc.",
     "usernameMaxLength": "Tên người dùng không vượt quá 24 ký tự.",
     "usernameInvalidChars": "Tên người dùng chứa ký tự không hợp lệ.",
-    "emailInvalid": "Vui lòng nhập địa chỉ email hợp lệ."
-  }
+    "emailInvalid": "Vui lòng nhập địa chỉ email hợp lệ.",
+    "emailMaxLength": "Địa chỉ email không vượt quá 255 ký tự."
+  },
+  "noProfile": "Không tìm thấy hồ sơ"
 }

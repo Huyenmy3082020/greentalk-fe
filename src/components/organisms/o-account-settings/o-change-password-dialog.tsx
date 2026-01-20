@@ -102,7 +102,6 @@ export const OChangePasswordDialog = ({ open, onOpenChange }: ChangePasswordDial
                       id={field.name}
                       aria-invalid={fieldState.invalid}
                       label={t("changePassword.fields.currentPassword")}
-                      maxLength={32}
                     />
                     {fieldState.invalid && <FieldError errors={[fieldState.error]} />}
                   </Field>
@@ -122,7 +121,6 @@ export const OChangePasswordDialog = ({ open, onOpenChange }: ChangePasswordDial
                       id={field.name}
                       aria-invalid={fieldState.invalid}
                       label={t("changePassword.fields.newPassword")}
-                      maxLength={32}
                     />
                     {fieldState.invalid &&
                       fieldState.error?.message &&
@@ -146,7 +144,6 @@ export const OChangePasswordDialog = ({ open, onOpenChange }: ChangePasswordDial
                       id={field.name}
                       aria-invalid={fieldState.invalid}
                       label={t("changePassword.fields.confirmNewPassword")}
-                      maxLength={32}
                     />
                     {fieldState.invalid && <FieldError errors={[fieldState.error]} />}
                   </Field>

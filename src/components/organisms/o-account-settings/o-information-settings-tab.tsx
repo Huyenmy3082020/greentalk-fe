@@ -10,8 +10,8 @@ import { AButton } from "@/components/atoms/a-button";
 import { AField, AFieldError } from "@/components/atoms/a-field";
 import { AInput } from "@/components/atoms/a-input";
 import { ARadioGroup } from "@/components/atoms/a-radio-group";
+import { AScrollArea } from "@/components/atoms/a-scroll-area";
 import { Body2, Subtitle1, Subtitle2 } from "@/components/atoms/a-typography";
-import { ScrollArea } from "@/components/ui/scroll-area";
 import { ROUTE_TITLE_KEY_BY_MENU_ITEM_ID } from "@/lib/configs/routes";
 
 export interface PropsOInformationSettingsTab {
@@ -86,7 +86,6 @@ const OInformationSettingsTab = ({
                     onBlur={field.onBlur}
                     aria-invalid={fieldState.invalid}
                     variant="lg"
-                    maxLength={24}
                   />
                   {fieldState.error && <AFieldError>{fieldState.error.message}</AFieldError>}
                 </AField>
@@ -127,14 +126,17 @@ const OInformationSettingsTab = ({
               name="menuItemId"
               control={form.control}
               render={({ field }) => (
-                <ScrollArea className="h-[280px] border rounded-lg p-4">
+                <AScrollArea
+                  className="h-[280px] border rounded-lg p-4"
+                  scrollToId={field.value.toString()}
+                >
                   <ARadioGroup
                     value={field.value.toString()}
                     onValueChange={(value) => field.onChange(parseInt(value, 10))}
                     items={initialScreenItems}
                     variant="vertical"
                   />
-                </ScrollArea>
+                </AScrollArea>
               )}
             />
           </div>

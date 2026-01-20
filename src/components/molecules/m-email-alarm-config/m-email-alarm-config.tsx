@@ -56,9 +56,8 @@ export const MEmailAlarmConfig = ({ title, control, index }: MEmailAlarmConfigPr
                 placeholder={t("alarmSettings.emailSection.emailPlaceholder")}
                 label={t("alarmSettings.emailSection.emailLabel")}
                 variant="lg"
-                classNames={{ wrapper: "pr-2" }}
+                classNames={{ wrapper: "pr-[1px]" }}
                 aria-invalid={fieldState.invalid}
-                maxLength={255}
               />
               {fieldState.error && <AFieldError>{fieldState.error.message}</AFieldError>}
             </AField>
@@ -122,8 +121,8 @@ export const MEmailAlarmConfig = ({ title, control, index }: MEmailAlarmConfigPr
                 showSearch={false}
                 options={dayOptions}
                 size="xl"
-                className="w-full bg-background-secondary"
-                classNames={{ label: "bg-background-secondary" }}
+                className="w-full"
+                classNames={{ label: "" }}
                 maxDisplayed={7}
                 icon={
                   <CalendarDays
