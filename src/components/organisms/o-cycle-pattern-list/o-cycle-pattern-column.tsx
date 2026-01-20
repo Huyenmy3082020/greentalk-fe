@@ -25,7 +25,7 @@ export function getCyclePatternTableColumn({
     {
       id: "cyclePatternId",
       accessorKey: "cyclePatternId",
-      minSize: 320,
+      maxSize: 60,
       header: ({ column }) => <ATableColumnHeader column={column} label={t("cyclePatternId")} />,
       cell: ({ row }) => {
         const { cyclePatternId } = row.original;
@@ -38,7 +38,7 @@ export function getCyclePatternTableColumn({
     {
       id: "cyclePatternName",
       accessorKey: "cyclePatternName",
-      minSize: 280,
+      maxSize: 140,
       header: ({ column }) => <ATableColumnHeader column={column} label={t("cyclePatternName")} />,
       cell: ({ row }) => {
         const { cyclePatternId, cyclePatternName } = row.original;
@@ -59,10 +59,10 @@ export function getCyclePatternTableColumn({
       enableHiding: false,
     },
     {
-      id: "notes",
-      accessorKey: "notes",
+      id: "note",
+      accessorKey: "note",
       minSize: 320,
-      header: ({ column }) => <ATableColumnHeader column={column} label={t("notes")} />,
+      header: ({ column }) => <ATableColumnHeader column={column} label={t("note")} />,
       cell: ({ row }) => {
         const notes = row.original.note;
         if (!notes) return TABLE_CONFIG.cellEmpty;
@@ -77,19 +77,21 @@ export function getCyclePatternTableColumn({
       header: () => null,
       enableColumnFilter: false,
       enableHiding: false,
-      maxSize: 64,
+      maxSize: 4,
       cell: ({ row }) => {
         return (
-          <AButton
-            variant="ghost"
-            size="icon-sm"
-            onClick={(e) => {
-              e.stopPropagation();
-              setRowsAction({ rows: [row], variant: "delete" });
-            }}
-          >
-            <Trash2Icon className="size-5 text-red-500" />
-          </AButton>
+          <div className="flex items-center justify-end">
+            <AButton
+              variant="ghost"
+              size="icon-sm"
+              onClick={(e) => {
+                e.stopPropagation();
+                setRowsAction({ rows: [row], variant: "delete" });
+              }}
+            >
+              <Trash2Icon className="size-5 text-red-500" />
+            </AButton>
+          </div>
         );
       },
     },

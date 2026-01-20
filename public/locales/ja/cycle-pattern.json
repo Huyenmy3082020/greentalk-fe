@@ -1,6 +1,6 @@
 {
   "cyclePatternName": "名称",
-  "notes": "説明",
+  "note": "説明",
   "cyclePatternId": "ID",
   "newRegistration": "新規登録",
   "confirmDelete": {

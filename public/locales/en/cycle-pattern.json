@@ -1,8 +1,8 @@
 {
   "cyclePatternName": "Cycle Pattern Name",
-  "notes": "Notes",
+  "note": "Notes",
   "cyclePatternId": "ID",
-  "newRegistration": "New Registration",
+  "newRegistration": "Tạo mới",
   "confirmDelete": {
     "title": "Title",
     "cancel": "Cancel",
