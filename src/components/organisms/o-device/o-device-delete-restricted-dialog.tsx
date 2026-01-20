@@ -11,7 +11,7 @@ export const ODeleteDeviceRestrictedDialog = ({
     <MConfirmDeleteDialog
       open={open}
       onOpenChange={onOpenChange}
-      actionText="OK"
+      // actionText="OK"
       isLoading
       onDelete={() => onOpenChange(false)}
     />

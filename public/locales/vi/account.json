@@ -78,7 +78,8 @@
     "demandGraph60min": "Biểu Đồ Nhu Cầu 60 phút",
     "managementGraph": "Biểu Đồ Quản Lý",
     "simpleGraph": "Biểu Đồ Đơn Giản",
-    "trendGraph": "Biểu Đồ Xu Hướng"
+    "trendGraph": "Biểu Đồ Xu Hướng",
+    "noPointsSelected": "Chưa chọn điểm nào"
   },
   "pointSelection": {
     "pointId": "ID Điểm",
@@ -91,6 +92,7 @@
   "validation": {
     "usernameRequired": "Tên người dùng là bắt buộc.",
     "usernameMaxLength": "Tên người dùng không vượt quá 24 ký tự.",
-    "usernameInvalidChars": "Tên người dùng chứa ký tự không hợp lệ."
+    "usernameInvalidChars": "Tên người dùng chứa ký tự không hợp lệ.",
+    "emailInvalid": "Vui lòng nhập địa chỉ email hợp lệ."
   }
 }

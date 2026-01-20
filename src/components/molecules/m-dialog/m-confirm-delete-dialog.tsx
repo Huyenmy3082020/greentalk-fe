@@ -2,7 +2,7 @@ import { useTranslation } from "react-i18next";
 
 import type { MConfirmDeleteDialogProps } from "./m-dialog.types";
 
-import { ADialog } from "@/components/atoms/a-dialog";
+import { AAlertDialog } from "@/components/atoms/a-alert-dialog";
 
 export const MConfirmDeleteDialog = ({
   open,
@@ -12,7 +12,7 @@ export const MConfirmDeleteDialog = ({
 }: MConfirmDeleteDialogProps) => {
   const { t } = useTranslation("common");
   return (
-    <ADialog
+    <AAlertDialog
       open={open}
       isLoading={isLoading}
       onOpenChange={onOpenChange}

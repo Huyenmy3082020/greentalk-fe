@@ -78,7 +78,8 @@
     "demandGraph60min": "デマンドグラフ60分",
     "managementGraph": "管理グラフ",
     "simpleGraph": "簡易グラフ",
-    "trendGraph": "トレンドグラフ"
+    "trendGraph": "トレンドグラフ",
+    "noPointsSelected": "ポイントが選択されていません"
   },
   "pointSelection": {
     "pointId": "ポイントID",
@@ -91,6 +92,7 @@
   "validation": {
     "usernameRequired": "ユーザ名称は必須です。",
     "usernameMaxLength": "ユーザ名称の長さが最大値24を超えています。",
-    "usernameInvalidChars": "ユーザ名称に禁則文字を含んでいます。"
+    "usernameInvalidChars": "ユーザ名称に禁則文字を含んでいます。",
+    "emailInvalid": "メールアドレスの形式が正しくありません。"
   }
 }
