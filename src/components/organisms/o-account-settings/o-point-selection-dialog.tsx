@@ -5,6 +5,7 @@ import { useTranslation } from "react-i18next";
 
 import { AButton } from "@/components/atoms/a-button";
 import { ADialog } from "@/components/atoms/a-dialog";
+import { APageLoading } from "@/components/atoms/a-loading";
 import { Body2, ButtonText, Subtitle1 } from "@/components/atoms/a-typography";
 import { Checkbox } from "@/components/ui/checkbox";
 import { ScrollArea } from "@/components/ui/scroll-area";
@@ -151,9 +152,7 @@ export const OPointSelectionDialog = ({
       }
     >
       {isLoading ? (
-        <div className="flex items-center justify-center py-8">
-          <Body2 className="text-muted-foreground">{t("common.loading", "Loading...")}</Body2>
-        </div>
+        <APageLoading />
       ) : (
         /* Grid layout for sections */
         <div className="grid grid-cols-3 gap-4">

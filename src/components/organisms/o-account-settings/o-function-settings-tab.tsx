@@ -9,6 +9,7 @@ import { OSimpleGraphEditDialog } from "./o-simple-graph-edit-dialog";
 
 import { ABadge } from "@/components/atoms/a-badge";
 import { AButton } from "@/components/atoms/a-button";
+import { APageLoading } from "@/components/atoms/a-loading";
 import { Subtitle1 } from "@/components/atoms/a-typography";
 import {
   Accordion,
@@ -115,11 +116,7 @@ export const OFunctionSettingsTab = () => {
   };
 
   if (isLoading) {
-    return (
-      <div className="py-8 flex items-center justify-center">
-        <span className="text-muted-foreground">{t("common.loading", "Loading...")}</span>
-      </div>
-    );
+    return <APageLoading />;
   }
 
   return (
