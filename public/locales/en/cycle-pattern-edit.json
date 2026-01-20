@@ -38,8 +38,8 @@
   },
   "validation": {
     "nameRequired": "The cycle pattern name has not been entered",
-    "nameMaxLength": "Cycle pattern name must be less than 16 characters",
-    "noteMaxLength": "Cycle pattern description must be less than 50 characters",
+    "nameMaxLength": "Cycle pattern name must be 16 characters or less",
+    "noteMaxLength": "Cycle pattern description must be 50 characters or less",
     "totalTimeInvalid": "Set the total surveillance time for the cycle pattern information to 30 or 60 minutes"
   }
 }
