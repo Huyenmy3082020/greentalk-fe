@@ -238,5 +238,11 @@
   "datePicker": {
     "selectDate": "Select date",
     "selectDateRange": "Select date range"
+  },
+  "roles": {
+    "administrator": "Administrator",
+    "superUser": "SuperUser",
+    "user": "User",
+    "simpleUser": "SimpleUser"
   }
 }

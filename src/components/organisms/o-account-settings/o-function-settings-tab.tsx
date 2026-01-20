@@ -17,6 +17,7 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
+import { UserRole } from "@/lib/constants/role";
 import {
   useGetFavoritePointConfig,
   useGetSimpleGraphPointConfig,
@@ -24,7 +25,7 @@ import {
   usePostSimpleGraphPointConfig,
 } from "@/services/hooks/use-config-account";
 import { useAuthStore } from "@/stores";
-import { type FavoritePointConfig, MenuId, SECTION_TO_MENU_ID, UserRole } from "@/types";
+import { type FavoritePointConfig, MenuId, SECTION_TO_MENU_ID } from "@/types";
 
 interface SectionData {
   id: string;
