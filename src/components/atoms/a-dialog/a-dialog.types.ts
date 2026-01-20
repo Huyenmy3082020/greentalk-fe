@@ -1,39 +1,37 @@
-import type { AButtonVariant } from "../a-button";
-
 /**
  * Props for `ADialog`.
  *
- * Represents a confirmation dialog with:
- * - Title and optional description
- * - Optional custom labels for cancel and primary action buttons
- * - Button variant to control the primary action appearance
+ * Represents a dialog with custom body content:
+ * - Title displayed in the header
+ * - Custom body content via children
+ * - Optional footer with cancel and confirm buttons
  * - Controlled open state via `open` and `onOpenChange`
  */
 export type ADialogProps = {
-  /** Optional trigger element to open the dialog. */
-  children?: React.ReactNode;
   /** Dialog title displayed in the header. */
   title?: string;
-  /** Optional description text shown under the title. */
-  description?: string;
-  /** Label for the cancel button. Falls back to i18n default when omitted. */
-  cancelText?: string;
-  /** Label for the primary action button. Falls back to i18n default when omitted. */
-  actionText?: string;
-  /** Visual variant of the primary action button. */
-  variant?: AButtonVariant;
+  /** Custom body content. */
+  children?: React.ReactNode;
   /** Controlled flag indicating whether the dialog is open. */
   open?: boolean;
   /** Callback fired when the open state changes. */
   onOpenChange?: (open: boolean) => void;
-  /** Extra props passed to the cancel button element. */
-  cancelButtonProps?: React.ButtonHTMLAttributes<HTMLButtonElement>;
-  /** Extra props passed to the primary action button element. */
-  actionButtonProps?: React.ButtonHTMLAttributes<HTMLButtonElement>;
+  /** Whether to show the close button in the top-right corner. */
+  showCloseButton?: boolean;
+  /** Custom class name for the dialog content. */
+  className?: string;
+  /** Label for the cancel button. Falls back to i18n default when omitted. */
+  cancelText?: string;
+  /** Label for the confirm button. Falls back to i18n default when omitted. */
+  confirmText?: string;
   /** Callback fired when the cancel button is clicked. */
   onCancel?: () => void;
-  /** Callback fired when the primary action button is clicked. */
-  onAction?: () => void;
+  /** Callback fired when the confirm button is clicked. */
+  onConfirm?: () => void;
   /** Whether the dialog is in a loading state. */
   isLoading?: boolean;
+  /** Whether to hide the footer buttons. */
+  hideFooter?: boolean;
+  /** Custom footer content. If provided, overrides the default buttons. */
+  footer?: React.ReactNode;
 };

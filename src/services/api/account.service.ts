@@ -50,12 +50,8 @@ export const accountService = {
   /**
    * Post email point config
    */
-  async postEmailPointConfig(payload: EmailPointConfig): Promise<EmailPointConfig[]> {
-    const response = await post<EmailPointConfig[]>(
-      API_ENDPOINTS.ACCOUNT.POST_EMAIL_CONFIG,
-      payload,
-    );
-    return response.data;
+  async postEmailPointConfig(payload: EmailPointConfig): Promise<ApiResponse<EmailPointConfig[]>> {
+    return await post<EmailPointConfig[]>(API_ENDPOINTS.ACCOUNT.POST_EMAIL_CONFIG, payload);
   },
 
   /**

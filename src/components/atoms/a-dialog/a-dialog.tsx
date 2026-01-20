@@ -1,86 +1,99 @@
 import { useTranslation } from "react-i18next";
 
-import { ALoading } from "../a-loading";
-import { Content1, H6 } from "../a-typography";
+import { AButton } from "../a-button";
+import { ButtonText, Subtitle1 } from "../a-typography";
 
 import type { ADialogProps } from "./a-dialog.types";
 
-import {
-  AlertDialog,
-  AlertDialogAction,
-  AlertDialogCancel,
-  AlertDialogContent,
-  AlertDialogFooter,
-  AlertDialogHeader,
-  AlertDialogTrigger,
-} from "@/components/ui/alert-dialog";
-import { buttonVariants } from "@/components/ui/button";
+import { Dialog, DialogContent, DialogFooter, DialogHeader } from "@/components/ui/dialog";
 import { cn } from "@/lib/utils";
 
 /**
  * ADialog
  *
- * Convenience wrapper for `AlertDialog` that:
- * - Renders a confirm/cancel dialog with title and description
- * - Applies button variants to the primary action
- * - Provides i18n fallbacks for cancel/continue labels
+ * A flexible dialog component that supports custom body content:
+ * - Renders a dialog with a title header
+ * - Accepts any children as body content (tables, forms, etc.)
+ * - Optional footer with cancel/confirm buttons or custom footer
+ * - Controlled open state
  */
 export const ADialog = ({
   title,
-  description,
-  cancelText,
-  actionText,
-  variant,
   children,
-  cancelButtonProps,
-  actionButtonProps,
-  onAction,
+  open,
+  onOpenChange,
+  showCloseButton = false,
+  className,
+  cancelText,
+  confirmText,
   onCancel,
+  onConfirm,
   isLoading,
-  ...props
+  hideFooter = false,
+  footer,
 }: ADialogProps) => {
   const { t } = useTranslation("common");
-  const hasDescription = Boolean(description);
+
+  const handleCancel = () => {
+    onCancel?.();
+    onOpenChange?.(false);
+  };
+
+  const handleConfirm = () => {
+    onConfirm?.();
+  };
 
   return (
-    <AlertDialog {...props}>
-      {children && <AlertDialogTrigger asChild>{children}</AlertDialogTrigger>}
-      <AlertDialogContent>
-        <AlertDialogHeader>
-          <H6>{title}</H6>
-          {hasDescription && (
-            <Content1 className="text-secondary-foreground">{description}</Content1>
-          )}
-        </AlertDialogHeader>
-        <AlertDialogFooter>
-          <AlertDialogCancel
-            {...cancelButtonProps}
-            className={cn(
-              "min-w-[120px] cursor-pointer border-gray-600 text-gray-600",
-              cancelButtonProps?.className,
+    <Dialog open={open} onOpenChange={onOpenChange}>
+      <DialogContent
+        className={cn("rounded-2xl p-6 gap-6", className)}
+        showCloseButton={showCloseButton}
+      >
+        {/* Header */}
+        {title && (
+          <DialogHeader>
+            <Subtitle1 className="text-foreground font-semibold">{title}</Subtitle1>
+          </DialogHeader>
+        )}
+
+        {/* Body Content */}
+        {children}
+
+        {/* Footer */}
+        {!hideFooter && (
+          <DialogFooter className="gap-3">
+            {footer ? (
+              footer
+            ) : (
+              <>
+                <AButton
+                  type="button"
+                  variant="outline"
+                  className="min-w-[90px] h-10 border-gray-400 text-gray-400 hover:bg-transparent hover:text-gray-500"
+                  onClick={handleCancel}
+                  disabled={isLoading}
+                >
+                  <ButtonText className="text-current">
+                    {cancelText ?? t("button.cancel")}
+                  </ButtonText>
+                </AButton>
+
+                <AButton
+                  type="button"
+                  variant="default"
+                  className="min-w-[90px] h-10"
+                  onClick={handleConfirm}
+                  loading={isLoading}
+                >
+                  <ButtonText className="text-white">
+                    {confirmText ?? t("button.confirm")}
+                  </ButtonText>
+                </AButton>
+              </>
             )}
-            onClick={onCancel}
-          >
-            {cancelText ?? t("button.cancel")}
-          </AlertDialogCancel>
-          <AlertDialogAction
-            {...actionButtonProps}
-            className={cn(
-              buttonVariants({ variant }),
-              "min-w-[120px] cursor-pointer",
-              actionButtonProps?.className,
-            )}
-            onClick={(e) => {
-              e.preventDefault();
-              e.stopPropagation();
-              onAction?.();
-            }}
-          >
-            {isLoading && <ALoading />}
-            {actionText ?? t("button.continue")}
-          </AlertDialogAction>
-        </AlertDialogFooter>
-      </AlertDialogContent>
-    </AlertDialog>
+          </DialogFooter>
+        )}
+      </DialogContent>
+    </Dialog>
   );
 };

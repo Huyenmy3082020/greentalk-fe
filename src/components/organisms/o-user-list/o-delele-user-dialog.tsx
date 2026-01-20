@@ -3,7 +3,7 @@ import { useTranslation } from "react-i18next";
 import type { User } from "@/types";
 import type { Row } from "@tanstack/react-table";
 
-import { ADialog } from "@/components/atoms/a-dialog";
+import { AAlertDialog } from "@/components/atoms/a-alert-dialog";
 import { useUserMutations } from "@/services/hooks/use-list-user";
 
 interface ODeleteUserDialogProps {
@@ -29,7 +29,7 @@ export const ODeleteUserDialog = ({
   };
 
   return (
-    <ADialog
+    <AAlertDialog
       open={open}
       onOpenChange={onOpenChange}
       title={t("confirmDelete.title")}

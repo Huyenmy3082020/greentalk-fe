@@ -4,9 +4,9 @@ import React from "react";
 import { useTranslation } from "react-i18next";
 
 import { AButton } from "@/components/atoms/a-button";
+import { ADialog } from "@/components/atoms/a-dialog";
 import { Body2, ButtonText, Subtitle1 } from "@/components/atoms/a-typography";
 import { Checkbox } from "@/components/ui/checkbox";
-import { Dialog, DialogContent } from "@/components/ui/dialog";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { cn } from "@/lib/utils";
 
@@ -107,51 +107,28 @@ export const OPointSelectionDialog = ({
 
   const handleCancel = () => {
     setSelectedPoints({});
-    onOpenChange(false);
   };
 
   return (
-    <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent
-        className="rounded-2xl p-6 gap-6 w-full max-w-[1280px]!"
-        showCloseButton={false}
-      >
-        {/* Grid layout for sections */}
-        <div className="grid grid-cols-3 gap-4">
-          {/* First row: 2 sections with unit column */}
-          {MOCK_GRAPH_SECTIONS.slice(0, 2).map((section) => (
-            <PointSection
-              key={section.id}
-              section={section}
-              selectedPoints={selectedPoints[section.id] || []}
-              onCheckboxChange={(pointId, checked) =>
-                handleCheckboxChange(section.id, pointId, checked)
-              }
-              t={t}
-            />
-          ))}
-          <div /> {/* Empty cell for grid alignment */}
-          {/* Second row: 3 sections without unit column */}
-          {MOCK_GRAPH_SECTIONS.slice(2).map((section) => (
-            <PointSection
-              key={section.id}
-              section={section}
-              selectedPoints={selectedPoints[section.id] || []}
-              onCheckboxChange={(pointId, checked) =>
-                handleCheckboxChange(section.id, pointId, checked)
-              }
-              t={t}
-            />
-          ))}
-        </div>
-
-        {/* Footer buttons */}
-        <div className="flex justify-end gap-4 pt-2">
+    <ADialog
+      open={open}
+      onOpenChange={onOpenChange}
+      className="w-full max-w-[1280px] sm:max-w-[1280px]"
+      onCancel={handleCancel}
+      onConfirm={handleConfirm}
+      cancelText={t("pointSelection.cancel", "中止")}
+      confirmText={t("pointSelection.confirm", "設定")}
+      hideFooter={false}
+      footer={
+        <div className="flex justify-end gap-4">
           <AButton
             type="button"
             variant="outline"
             className="min-w-32 h-10 border-gray-400 text-gray-400 hover:bg-transparent hover:text-gray-500"
-            onClick={handleCancel}
+            onClick={() => {
+              handleCancel();
+              onOpenChange(false);
+            }}
           >
             <ButtonText className="text-current">{t("pointSelection.cancel", "中止")}</ButtonText>
           </AButton>
@@ -166,8 +143,37 @@ export const OPointSelectionDialog = ({
             <ButtonText className="text-white">{t("pointSelection.confirm", "設定")}</ButtonText>
           </AButton>
         </div>
-      </DialogContent>
-    </Dialog>
+      }
+    >
+      {/* Grid layout for sections */}
+      <div className="grid grid-cols-3 gap-4">
+        {/* First row: 2 sections with unit column */}
+        {MOCK_GRAPH_SECTIONS.slice(0, 2).map((section) => (
+          <PointSection
+            key={section.id}
+            section={section}
+            selectedPoints={selectedPoints[section.id] || []}
+            onCheckboxChange={(pointId, checked) =>
+              handleCheckboxChange(section.id, pointId, checked)
+            }
+            t={t}
+          />
+        ))}
+        <div /> {/* Empty cell for grid alignment */}
+        {/* Second row: 3 sections without unit column */}
+        {MOCK_GRAPH_SECTIONS.slice(2).map((section) => (
+          <PointSection
+            key={section.id}
+            section={section}
+            selectedPoints={selectedPoints[section.id] || []}
+            onCheckboxChange={(pointId, checked) =>
+              handleCheckboxChange(section.id, pointId, checked)
+            }
+            t={t}
+          />
+        ))}
+      </div>
+    </ADialog>
   );
 };
 
@@ -192,7 +198,7 @@ const PointSection = ({ section, selectedPoints, onCheckboxChange, t }: PointSec
         <div
           className={cn(
             "grid items-center mx-4 mt-4 px-4 py-3 bg-gray-100",
-            section.showUnit ? "grid-cols-[48px_80px_1fr_60px]" : "grid-cols-[48px_80px_1fr]",
+            section.showUnit ? "grid-cols-[30px_80px_1fr_60px]" : "grid-cols-[30px_80px_1fr]",
           )}
         >
           <div className="flex items-center justify-center">
@@ -219,10 +225,10 @@ const PointSection = ({ section, selectedPoints, onCheckboxChange, t }: PointSec
                 <div
                   key={`${point.id}-${idx}`}
                   className={cn(
-                    "grid px-4 py-2.5 items-center border-t border-gray-100 first:border-0",
+                    "grid mx-4 px-4 py-2.5 items-center border-t border-gray-100 first:border-0",
                     section.showUnit
-                      ? "grid-cols-[48px_80px_1fr_60px]"
-                      : "grid-cols-[48px_80px_1fr]",
+                      ? "grid-cols-[30px_80px_1fr_60px]"
+                      : "grid-cols-[30px_80px_1fr]",
                   )}
                 >
                   <div className="flex items-center justify-center pr-2">

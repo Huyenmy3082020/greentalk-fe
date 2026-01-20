@@ -124,6 +124,7 @@ export const MEmailAlarmConfig = ({ title, control, index }: MEmailAlarmConfigPr
                 size="xl"
                 className="w-full bg-background-secondary"
                 classNames={{ label: "bg-background-secondary" }}
+                maxDisplayed={7}
                 icon={
                   <CalendarDays
                     className={cn(

@@ -78,7 +78,8 @@
     "demandGraph60min": "Demand Graph 60min",
     "managementGraph": "Management Graph",
     "simpleGraph": "Simple Graph",
-    "trendGraph": "Trend Graph"
+    "trendGraph": "Trend Graph",
+    "noPointsSelected": "No points selected"
   },
   "pointSelection": {
     "pointId": "Point ID",

@@ -26,10 +26,14 @@ export const useGetEmailPointConfig = () => {
 export const usePostEmailPointConfig = () => {
   const queryClient = useQueryClient();
 
-  return useMutation<EmailPointConfig[], AxiosError<ApiResponse<null>>, EmailPointConfig>({
+  return useMutation<
+    ApiResponse<EmailPointConfig[]>,
+    AxiosError<ApiResponse<null>>,
+    EmailPointConfig
+  >({
     mutationFn: (payload) => accountService.postEmailPointConfig(payload),
-    onSuccess: () => {
-      notification.success("Update email point config successfully");
+    onSuccess: (data) => {
+      notification.success(data.message);
       queryClient.invalidateQueries({
         queryKey: QUERY_KEYS.ACCOUNT.EMAIL_POINT_CONFIG,
       });

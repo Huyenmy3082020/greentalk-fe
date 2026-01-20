@@ -34,9 +34,11 @@ export const OAlarmSettingsTab = ({ form }: OAlarmSettingsTabProps) => {
               checked={field.value}
               onCheckedChange={field.onChange}
               className={`
-                h-5 w-[33px] border border-primary bg-white
-                data-[state=checked]:bg-white data-[state=unchecked]:bg-white
-                [&_[data-slot=switch-thumb]]:bg-primary
+                h-5 w-[33px] border
+                data-[state=unchecked]:bg-white data-[state=unchecked]:border-input
+                data-[state=checked]:bg-white data-[state=checked]:border-primary
+                [&_[data-slot=switch-thumb]]:data-[state=unchecked]:bg-gray-300
+                [&_[data-slot=switch-thumb]]:data-[state=checked]:bg-primary
                 [&_[data-slot=switch-thumb]]:size-4
                 [&_[data-slot=switch-thumb]]:data-[state=checked]:translate-x-[13px]
                 [&_[data-slot=switch-thumb]]:data-[state=unchecked]:translate-x-[1px]

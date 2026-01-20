@@ -1,0 +1,134 @@
+"use client";
+
+import React from "react";
+import { useTranslation } from "react-i18next";
+
+import { AButton } from "@/components/atoms/a-button";
+import { ADialog } from "@/components/atoms/a-dialog";
+import { Body2, ButtonText } from "@/components/atoms/a-typography";
+import { Checkbox } from "@/components/ui/checkbox";
+import { ScrollArea } from "@/components/ui/scroll-area";
+
+interface PointItem {
+  id: string;
+  name: string;
+}
+
+interface SimpleGraphEditDialogProps {
+  open: boolean;
+  onOpenChange: (open: boolean) => void;
+  onConfirm?: (selectedPoints: string[]) => void;
+}
+
+// Mock data for demonstration - will be replaced with API data
+const MOCK_POINTS: PointItem[] = [
+  { id: "001", name: "デマンドテスト1" },
+  { id: "002", name: "デマンドテスト1" },
+  { id: "003", name: "デマンドテスト1" },
+  { id: "004", name: "デマンドテスト1" },
+  { id: "005", name: "デマンドテスト1" },
+  { id: "006", name: "デマンドテスト1" },
+];
+
+export const OSimpleGraphEditDialog = ({
+  open,
+  onOpenChange,
+  onConfirm,
+}: SimpleGraphEditDialogProps) => {
+  const { t } = useTranslation("account");
+  const [selectedPoints, setSelectedPoints] = React.useState<string[]>([]);
+
+  const handleCheckboxChange = (pointId: string, checked: boolean) => {
+    setSelectedPoints((prev) => {
+      if (checked) {
+        return [...prev, pointId];
+      }
+      return prev.filter((id) => id !== pointId);
+    });
+  };
+
+  const handleConfirm = () => {
+    onConfirm?.(selectedPoints);
+    onOpenChange(false);
+  };
+
+  const handleCancel = () => {
+    setSelectedPoints([]);
+  };
+
+  return (
+    <ADialog
+      open={open}
+      onOpenChange={onOpenChange}
+      title={t("functionSettings.simpleGraph", "簡易グラフ")}
+      className="w-full max-w-[720px]"
+      onCancel={handleCancel}
+      onConfirm={handleConfirm}
+      cancelText={t("pointSelection.cancel", "中止")}
+      confirmText={t("pointSelection.confirm", "設定")}
+      footer={
+        <div className="flex justify-end gap-3">
+          <AButton
+            type="button"
+            variant="outline"
+            className="w-[90px] h-10 border-gray-400 text-gray-400 hover:bg-transparent hover:text-gray-500"
+            onClick={() => {
+              handleCancel();
+              onOpenChange(false);
+            }}
+          >
+            <ButtonText className="text-current">{t("pointSelection.cancel", "中止")}</ButtonText>
+          </AButton>
+
+          <AButton
+            type="button"
+            className="w-[90px] h-10 bg-primary hover:bg-primary/90 text-white"
+            onClick={handleConfirm}
+          >
+            <ButtonText className="text-white">{t("pointSelection.confirm", "設定")}</ButtonText>
+          </AButton>
+        </div>
+      }
+    >
+      {/* Table Container */}
+      <div className="flex flex-col border border-gray-200 rounded-lg overflow-hidden bg-white">
+        {/* Table header */}
+        <div className="grid grid-cols-[48px_120px_1fr] items-center px-4 py-3 bg-[#F2F2F2] border-b border-gray-200">
+          <div className="flex items-center justify-center">
+            {/* Empty for checkbox alignment */}
+          </div>
+          <Body2 className="text-foreground font-medium">
+            {t("pointSelection.pointId", "ポイントID")}
+          </Body2>
+          <Body2 className="text-foreground font-medium">
+            {t("pointSelection.pointName", "ポイント名称")}
+          </Body2>
+        </div>
+
+        {/* Points list */}
+        <ScrollArea className="h-64">
+          <div className="flex flex-col">
+            {MOCK_POINTS.map((point, idx) => (
+              <div
+                key={`${point.id}-${idx}`}
+                className="grid grid-cols-[48px_120px_1fr] px-4 py-2.5 items-center border-t border-gray-100 first:border-0 hover:bg-gray-50"
+              >
+                <div className="flex items-center justify-center">
+                  <Checkbox
+                    checked={selectedPoints.includes(`${point.id}-${idx}`)}
+                    onCheckedChange={(checked) =>
+                      handleCheckboxChange(`${point.id}-${idx}`, checked === true)
+                    }
+                    className="bg-white"
+                  />
+                </div>
+                <Body2 className="text-foreground">{point.id}</Body2>
+                <Body2 className="text-foreground truncate">{point.name}</Body2>
+              </div>
+            ))}
+          </div>
+        </ScrollArea>
+      </div>
+    </ADialog>
+  );
+};

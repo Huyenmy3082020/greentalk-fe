@@ -5,6 +5,7 @@ import React from "react";
 import { useTranslation } from "react-i18next";
 
 import { OPointSelectionDialog } from "./o-point-selection-dialog";
+import { OSimpleGraphEditDialog } from "./o-simple-graph-edit-dialog";
 
 import { ABadge } from "@/components/atoms/a-badge";
 import { AButton } from "@/components/atoms/a-button";
@@ -43,9 +44,15 @@ const MOCK_SECTIONS = [
 export const OFunctionSettingsTab = () => {
   const { t } = useTranslation("account");
   const [isDialogOpen, setIsDialogOpen] = React.useState(false);
+  const [isSimpleGraphDialogOpen, setIsSimpleGraphDialogOpen] = React.useState(false);
 
   const handleConfirmSelection = (selectedPoints: Record<string, string[]>) => {
     console.log("Selected points:", selectedPoints);
+    // TODO: Handle selected points - save to form state or API
+  };
+
+  const handleSimpleGraphConfirm = (selectedPoints: string[]) => {
+    console.log("Simple graph selected points:", selectedPoints);
     // TODO: Handle selected points - save to form state or API
   };
 
@@ -114,7 +121,12 @@ export const OFunctionSettingsTab = () => {
             {t("functionSettings.simpleGraphPointSelection")}
           </Subtitle1>
         </div>
-        <AButton variant="outline" size="sm" className="w-[90px] gap-1 border-primary">
+        <AButton
+          variant="outline"
+          size="sm"
+          className="w-[90px] gap-1 border-primary"
+          onClick={() => setIsSimpleGraphDialogOpen(true)}
+        >
           <SquarePen className="size-4" />
           {t("functionSettings.select")}
         </AButton>
@@ -148,6 +160,13 @@ export const OFunctionSettingsTab = () => {
         open={isDialogOpen}
         onOpenChange={setIsDialogOpen}
         onConfirm={handleConfirmSelection}
+      />
+
+      {/* Simple Graph Edit Dialog */}
+      <OSimpleGraphEditDialog
+        open={isSimpleGraphDialogOpen}
+        onOpenChange={setIsSimpleGraphDialogOpen}
+        onConfirm={handleSimpleGraphConfirm}
       />
     </div>
   );
