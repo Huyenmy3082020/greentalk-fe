@@ -59,10 +59,10 @@ export function getCyclePatternTableColumn({
       enableHiding: false,
     },
     {
-      id: "notes",
-      accessorKey: "notes",
+      id: "note",
+      accessorKey: "note",
       minSize: 320,
-      header: ({ column }) => <ATableColumnHeader column={column} label={t("notes")} />,
+      header: ({ column }) => <ATableColumnHeader column={column} label={t("note")} />,
       cell: ({ row }) => {
         const notes = row.original.note;
         if (!notes) return TABLE_CONFIG.cellEmpty;

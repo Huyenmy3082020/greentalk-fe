@@ -1,6 +1,6 @@
 {
   "cyclePatternName": "Tên chu kỳ",
-  "notes": "Ghi chú",
+  "note": "Ghi chú",
   "cyclePatternId": "ID",
   "newRegistration": "Đăng ký mới",
   "confirmDelete": {
