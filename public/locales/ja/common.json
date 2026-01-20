@@ -238,5 +238,11 @@
   "datePicker": {
     "selectDate": "日付を選択",
     "selectDateRange": "期間を選択"
+  },
+  "roles": {
+    "administrator": "管理者権限",
+    "superUser": "スーパーユーザー権限",
+    "user": "ユーザ権限",
+    "simpleUser": "シンプルユーザ権限"
   }
 }

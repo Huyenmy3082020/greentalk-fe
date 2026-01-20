@@ -41,6 +41,7 @@ export async function protectedRouteLoader({ request }: { request: Request }) {
       ...user,
       userId: profile.userId,
       username: profile.userId,
+      userType: profile.userType,
     } as Profile);
     // 3. Update routes in store
     setRoutes(profile.menuList);

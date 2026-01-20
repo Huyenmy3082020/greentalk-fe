@@ -238,5 +238,11 @@
   "datePicker": {
     "selectDate": "Chọn ngày",
     "selectDateRange": "Chọn khoảng ngày"
+  },
+  "roles": {
+    "administrator": "Quyền quản trị viên",
+    "superUser": "Quyền siêu người dùng",
+    "user": "Quyền người dùng",
+    "simpleUser": "Quyền người dùng cơ bản"
   }
 }

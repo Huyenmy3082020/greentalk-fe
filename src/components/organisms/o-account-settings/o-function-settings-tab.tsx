@@ -17,12 +17,14 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
+import { UserRole } from "@/lib/constants/role";
 import {
   useGetFavoritePointConfig,
   useGetSimpleGraphPointConfig,
   usePostFavoritePointConfig,
   usePostSimpleGraphPointConfig,
 } from "@/services/hooks/use-config-account";
+import { useAuthStore } from "@/stores";
 import { type FavoritePointConfig, MenuId, SECTION_TO_MENU_ID } from "@/types";
 
 interface SectionData {
@@ -34,6 +36,10 @@ export const OFunctionSettingsTab = () => {
   const { t } = useTranslation("account");
   const [isDialogOpen, setIsDialogOpen] = React.useState(false);
   const [isSimpleGraphDialogOpen, setIsSimpleGraphDialogOpen] = React.useState(false);
+
+  // Get current user for role-based access control
+  const user = useAuthStore((s) => s.user);
+  const isAdministrator = user?.userType === UserRole.ADMINISTRATOR;
 
   // Fetch data using React Query hooks
   const demandGraph30minQuery = useGetFavoritePointConfig(MenuId.DEMAND_30);
@@ -176,53 +182,59 @@ export const OFunctionSettingsTab = () => {
         ))}
       </Accordion>
 
-      {/* Simple Graph Point Selection */}
-      <div className="flex items-center justify-between">
-        <div className="flex items-center gap-2">
-          <span className="size-2 rounded-full bg-primary" aria-hidden="true" />
-          <Subtitle1 className="text-foreground">
-            {t("functionSettings.simpleGraphPointSelection")}
-          </Subtitle1>
-        </div>
-        <AButton
-          variant="outline"
-          size="sm"
-          className="w-[90px] gap-1 border-primary hover:bg-green-700 hover:text-white hover:border-green-700"
-          onClick={() => setIsSimpleGraphDialogOpen(true)}
-        >
-          <SquarePen className="size-4" />
-          {t("functionSettings.select")}
-        </AButton>
-      </div>
+      {/* Simple Graph Point Selection - Only for Administrators */}
+      {isAdministrator && (
+        <>
+          <div className="flex items-center justify-between">
+            <div className="flex items-center gap-2">
+              <span className="size-2 rounded-full bg-primary" aria-hidden="true" />
+              <Subtitle1 className="text-foreground">
+                {t("functionSettings.simpleGraphPointSelection")}
+              </Subtitle1>
+            </div>
+            <AButton
+              variant="outline"
+              size="sm"
+              className="w-[90px] gap-1 border-primary hover:bg-green-700 hover:text-white hover:border-green-700"
+              onClick={() => setIsSimpleGraphDialogOpen(true)}
+            >
+              <SquarePen className="size-4" />
+              {t("functionSettings.select")}
+            </AButton>
+          </div>
 
-      {/* Simple Graph Section */}
-      <Accordion type="multiple" className="w-full">
-        <AccordionItem value="simpleGraphSelection" className="border-b border-gray-200">
-          <AccordionTrigger className="py-3 hover:no-underline">
-            <Subtitle1 className="text-foreground">{t("functionSettings.simpleGraph")}</Subtitle1>
-          </AccordionTrigger>
-          <AccordionContent className="pb-4">
-            {simpleGraphPoints.length > 0 ? (
-              <div className="flex flex-wrap gap-2">
-                {simpleGraphPoints.map((point) => (
-                  <ABadge
-                    key={point.pointId}
-                    variant="outline"
-                    size="lg"
-                    className="border-primary text-primary rounded-[4px] px-3"
-                  >
-                    {point.pointName}
-                  </ABadge>
-                ))}
-              </div>
-            ) : (
-              <p className="text-muted-foreground text-sm">
-                {t("functionSettings.noPointsSelected", "No points selected")}
-              </p>
-            )}
-          </AccordionContent>
-        </AccordionItem>
-      </Accordion>
+          {/* Simple Graph Section */}
+          <Accordion type="multiple" className="w-full">
+            <AccordionItem value="simpleGraphSelection" className="border-b border-gray-200">
+              <AccordionTrigger className="py-3 hover:no-underline">
+                <Subtitle1 className="text-foreground">
+                  {t("functionSettings.simpleGraph")}
+                </Subtitle1>
+              </AccordionTrigger>
+              <AccordionContent className="pb-4">
+                {simpleGraphPoints.length > 0 ? (
+                  <div className="flex flex-wrap gap-2">
+                    {simpleGraphPoints.map((point) => (
+                      <ABadge
+                        key={point.pointId}
+                        variant="outline"
+                        size="lg"
+                        className="border-primary text-primary rounded-[4px] px-3"
+                      >
+                        {point.pointName}
+                      </ABadge>
+                    ))}
+                  </div>
+                ) : (
+                  <p className="text-muted-foreground text-sm">
+                    {t("functionSettings.noPointsSelected", "No points selected")}
+                  </p>
+                )}
+              </AccordionContent>
+            </AccordionItem>
+          </Accordion>
+        </>
+      )}
 
       {/* Point Selection Dialog */}
       <OPointSelectionDialog
