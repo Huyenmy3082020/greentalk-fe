@@ -52,8 +52,7 @@ export const cyclePatternService = {
   /**
    * cycle pattern delete
    */
-  async deleteCyclePattern(cyclePatternId: string): Promise<void> {
-    const response = await del<void>(API_ENDPOINTS.CYCLE_PATTERN.DELETE(cyclePatternId));
-    return response.data;
+  async deleteCyclePattern(cyclePatternId: string): Promise<ApiResponse<void>> {
+    return await del<void>(API_ENDPOINTS.CYCLE_PATTERN.DELETE(cyclePatternId));
   },
 };
