@@ -1,6 +1,6 @@
 export const devices = [
   {
-    deviceId: "2",
+    deviceId: 2,
     deviceName: "テスト電力計",
     deviceMakerName: "セイコーインスツル株式会社",
     deviceProductName: "920MHz無線電力計ノード（SW-4260-1100）",
@@ -9,7 +9,7 @@ export const devices = [
     hasNumber: true,
   },
   {
-    deviceId: "3",
+    deviceId: 3,
     deviceName: "panasonicリモートIO",
     deviceMakerName: "Panasonic株式会社",
     deviceProductName: "FP0Rシリーズ PLC（AFP0RC14MRS）",
@@ -18,7 +18,7 @@ export const devices = [
     hasNumber: false,
   },
   {
-    deviceId: "4",
+    deviceId: 4,
     deviceName: "エムシステムDo",
     deviceMakerName: "株式会社エム・システム技研",
     deviceProductName: "R7Eシリーズ リモートI/O（Do16点）R7E-DC16A",
@@ -27,7 +27,7 @@ export const devices = [
     hasNumber: false,
   },
   {
-    deviceId: "5",
+    deviceId: 5,
     deviceName: "ソーラービューテスト",
     deviceMakerName: "株式会社コンテック",
     deviceProductName: "SolarView Compact 太陽光監視ユニット（SV-CPT-MC310）",

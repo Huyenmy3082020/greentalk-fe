@@ -102,6 +102,9 @@
       "cyclePatternBreadcum": "Cycle Pattern List"
     }
   },
+  "breadcrumb": {
+    "deviceList": "Device List"
+  },
   "header": {
     "logout": "Logout"
   },

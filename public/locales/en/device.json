@@ -1,11 +1,14 @@
 {
   "deviceName": "Device Name",
   "deviceId": "Device ID",
-  "makerName": "Maker Name",
-  "deviceProductName": "Device Product Name",
-  "deviceParentName": "Device Parent Name",
+  "makerName": "Manufacturer",
+  "deviceProductName": "Device Product Name (Model Number)",
+  "deviceParentName": "Father Device Name",
   "newRegistration": "New Registration",
-  "deviceSetting": "Device Setting",
-  "deviceSettingSize": "Device Setting Size",
-  "pointSettingSize": "Point Setting Size"
+  "deviceSetting": "Setting Items",
+  "deviceSettingSize": "Device Setting Amount",
+  "pointSettingSize": "Point Setting Amount",
+  "deviceDeleteRestrictedDialog": {
+    "description": "Please unregister the child device before attempting to delete it again."
+  }
 }

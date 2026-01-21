@@ -2,37 +2,62 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 
 import { deviceService } from "../api";
 
-import type { DeviceList, UpsertDevice } from "@/types";
+import type {
+  ApiResponse,
+  DeviceFilterQuery,
+  DeviceListResponse,
+  DeviceMakerListResponse,
+  DeviceRequestDelete,
+  UpsertDevice,
+} from "@/types";
 
 import { QUERY_KEYS } from "@/lib/configs";
+import { notification } from "@/lib/notification";
 
 interface UpdateDeviceVariables {
   deviceId: string;
   payload: UpsertDevice;
 }
-export const useDeviceListQuery = () => {
-  const query = useQuery<DeviceList[]>({
-    queryKey: QUERY_KEYS.DEVICE.LIST,
-    queryFn: () => deviceService.getListDevice(),
+export const useDeviceListQuery = (filter?: DeviceFilterQuery) => {
+  const query = useQuery<DeviceListResponse>({
+    queryKey: QUERY_KEYS.DEVICE.LIST(filter),
+    queryFn: () => deviceService.getListDevice(filter),
     staleTime: 5 * 60 * 1000,
     retry: false,
   });
 
   return {
-    data: query.data ?? [],
-    isLoading: query.isLoading,
+    data: query.data?.content ?? [],
+    isLoading: query.isLoading || query.isFetching,
     isError: query.isError,
     error: query.error,
     refetch: query.refetch,
   };
 };
 
+export const useDeviceMakerListQuery = () => {
+  const query = useQuery<DeviceMakerListResponse>({
+    queryKey: QUERY_KEYS.DEVICE.MAKER_LIST,
+    queryFn: () => deviceService.getListDeviceMaker(),
+    staleTime: 5 * 60 * 1000,
+    retry: false,
+  });
+
+  return {
+    data: query.data?.content ?? [],
+    isLoading: query.isLoading || query.isFetching,
+    isError: query.isError,
+    error: query.error,
+    refetch: query.refetch,
+  };
+};
 export const useDeviceMutations = () => {
   const queryClient = useQueryClient();
 
   const invalidateDeviceList = async () => {
     await queryClient.invalidateQueries({
-      queryKey: QUERY_KEYS.DEVICE.LIST,
+      queryKey: QUERY_KEYS.DEVICE.LIST(),
+      exact: false,
     });
   };
 
@@ -46,21 +71,18 @@ export const useDeviceMutations = () => {
   const updateMutation = useMutation({
     mutationFn: ({ deviceId, payload }: UpdateDeviceVariables) =>
       deviceService.updateDevice(deviceId, payload),
-    onSuccess: invalidateDeviceList,
+    onSuccess: async () => {
+      await invalidateDeviceList();
+    },
   });
 
   // DELETE ONE
   const deleteMutation = useMutation({
-    mutationFn: (deviceId: string) => deviceService.deleteDevice(deviceId),
-    onSuccess: invalidateDeviceList,
-  });
-
-  // DELETE MANY
-  const deleteManyMutation = useMutation({
-    mutationFn: async (deviceIds: string[]) => {
-      await Promise.allSettled(deviceIds.map((id) => deviceService.deleteDevice(id)));
+    mutationFn: (dto: DeviceRequestDelete[]) => deviceService.deleteDevice(dto),
+    onSuccess: async (data: ApiResponse<void>) => {
+      await invalidateDeviceList();
+      notification.success(data.message);
     },
-    onSuccess: invalidateDeviceList,
   });
 
   return {
@@ -80,16 +102,7 @@ export const useDeviceMutations = () => {
     isDeleting: deleteMutation.isPending,
     deleteError: deleteMutation.error,
 
-    // Delete many
-    removeMany: deleteManyMutation.mutateAsync,
-    isDeletingMany: deleteManyMutation.isPending,
-    deleteManyError: deleteManyMutation.error,
-
     //
-    isMutating:
-      createMutation.isPending ||
-      updateMutation.isPending ||
-      deleteMutation.isPending ||
-      deleteManyMutation.isPending,
+    isMutating: createMutation.isPending || updateMutation.isPending || deleteMutation.isPending,
   };
 };

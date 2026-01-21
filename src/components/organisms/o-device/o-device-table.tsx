@@ -1,69 +1,41 @@
 import React from "react";
 import { useTranslation } from "react-i18next";
+import { useNavigate } from "react-router";
 
 import { getODeviceTableColumn } from "./o-device-column";
 import { ODeleteDeviceDialog } from "./o-device-delete-dialog";
 import { DeviceFilter } from "./o-device-filter";
 import { ODeviceToolbarActions } from "./o-device-toolbar-actions";
 
-import type { DeviceList } from "@/types";
+import type { DeviceFilterQuery, DeviceList } from "@/types";
 import type { ColumnDef } from "@tanstack/react-table";
 
-import { ATable, ATableSkeleton } from "@/components/atoms/a-table";
+import { ATable, type ATableRowAction } from "@/components/atoms/a-table";
 import { useTable } from "@/hooks";
-import { useDeviceListQuery } from "@/services/hooks/use-device";
+import { ROUTES } from "@/lib/configs";
 
-// mock options
-export const MAKER_OPTIONS = [
-  { label: "Mitsubishi Electric", value: "mitsubishi" },
-  { label: "Panasonic", value: "panasonic" },
-  { label: "Omron", value: "omron" },
-  { label: "Yokogawa", value: "yokogawa" },
-  { label: "Siemens", value: "siemens" },
-];
-export const PRODUCT_OPTIONS = [
-  { label: "FX3U-32MR", value: "fx3u-32mr" },
-  { label: "FP0R-C14", value: "fp0r-c14" },
-  { label: "CJ2M-CPU13", value: "cj2m-cpu13" },
-  { label: "CP1H-XA40DT1-D", value: "cp1h-xa40dt1-d" },
-  { label: "Q06UDVCPU", value: "q06udvcpu" },
-];
-
-export const ODeviceTable = () => {
+interface ODeviceTableProps {
+  filter: DeviceFilterQuery;
+  setFilter: (filter: DeviceFilterQuery) => void;
+  data: DeviceList[];
+  isLoading?: boolean;
+}
+export const ODeviceTable = ({ filter, setFilter, data, isLoading }: ODeviceTableProps) => {
   const { t } = useTranslation("device");
-
-  /** filter state */
+  const navigate = useNavigate();
   const [showFilter, setShowFilter] = React.useState(false);
-  const [makers, setMakers] = React.useState<string[]>([]);
-  const [products, setProducts] = React.useState<string[]>([]);
 
-  const [makerName, setMakerName] = React.useState("");
-  const [deviceProductName, setDeviceProductName] = React.useState("");
-  const { data = [], isLoading } = useDeviceListQuery();
-  const [openDelete, setOpenDelete] = React.useState(false);
-
-  /**
-   * Filter data based on query params.
-   */
-  const filteredData = React.useMemo(() => {
-    return data.filter((item) => {
-      const matchMaker =
-        !makerName || item.makerName?.toLowerCase().includes(makerName.toLowerCase());
-
-      const matchProduct =
-        !deviceProductName ||
-        item.deviceProductName?.toLowerCase().includes(deviceProductName.toLowerCase());
-
-      return matchMaker && matchProduct;
-    });
-  }, [data, makerName, deviceProductName]);
-  const columns = React.useMemo<ColumnDef<DeviceList>[]>(() => getODeviceTableColumn({ t }), [t]);
+  const [rowsAction, setRowsAction] = React.useState<ATableRowAction<DeviceList> | null>(null);
+  const columns = React.useMemo<ColumnDef<DeviceList>[]>(
+    () => getODeviceTableColumn({ t, setRowsAction }),
+    [t],
+  );
 
   const { table } = useTable<DeviceList>({
-    data: filteredData,
+    data: data,
     columns,
     pageCount: 1,
-    getRowId: (row) => row.deviceId,
+    getRowId: (row) => String(row.deviceId),
     shallow: false,
     clearOnDefault: true,
     defaultColumn: {
@@ -71,61 +43,39 @@ export const ODeviceTable = () => {
       maxSize: 800,
     },
   });
-
-  if (isLoading) {
-    return <ATableSkeleton columnCount={6} filterCount={0} withPagination={false} />;
-  }
-  const selectedRows = table.getFilteredSelectedRowModel().rows.length;
-  const handleToggleDeleteDialog = (open: boolean) => {
-    setOpenDelete(open);
-  };
-
   // get selected devices
-  const selectedDevices = table.getFilteredSelectedRowModel().rows.map((row) => row.original);
 
-  // reset filter handlers
-  const handleResetFilter = () => {
-    setMakers([]);
-    setProducts([]);
-    setMakerName("");
-    setDeviceProductName("");
+  const handleNavigateCreate = () => {
+    navigate(ROUTES.DASHBOARD.UTILITY.DEVICE_EDIT);
   };
 
-  // apply filter handlers
-  const handleApplyFilter = () => {
-    setMakerName(makers[0] ?? "");
-    setDeviceProductName(products[0] ?? "");
-  };
   return (
     <>
-      <ATable table={table} withPagination={false}>
+      <ATable table={table} withPagination={false} isLoading={isLoading}>
         <ODeviceToolbarActions
           table={table}
-          selectedRows={selectedRows}
-          showFilter={showFilter}
-          onToggleFilter={() => setShowFilter((prev) => !prev)}
-          onClickDelete={() => handleToggleDeleteDialog(true)}
+          openFilter={showFilter}
+          onOpenFilter={setShowFilter}
+          filter={filter}
+          setFilter={setFilter}
+          onClickCreate={handleNavigateCreate}
+          isLoading={isLoading}
+          setRowsAction={setRowsAction}
         />
 
         <DeviceFilter
           open={showFilter}
           onOpenChange={setShowFilter}
-          makerOptions={MAKER_OPTIONS}
-          productOptions={PRODUCT_OPTIONS}
-          makerValue={makers}
-          productValue={products}
-          onMakerChange={setMakers}
-          onProductChange={setProducts}
-          onReset={handleResetFilter}
-          onApply={handleApplyFilter}
+          filter={filter}
+          onFilter={setFilter}
         />
       </ATable>
 
       <ODeleteDeviceDialog
-        open={openDelete}
-        onOpenChange={handleToggleDeleteDialog}
-        devices={selectedDevices}
+        open={rowsAction?.variant === "delete"}
+        devices={rowsAction?.rows.map((row) => row?.original) ?? []}
         onSuccess={() => table.toggleAllRowsSelected(false)}
+        onOpenChange={() => setRowsAction(null)}
       />
     </>
   );

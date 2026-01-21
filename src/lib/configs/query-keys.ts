@@ -1,4 +1,4 @@
-import type { CyclePatternRequest, PointInfoListRequest } from "@/types";
+import type { CyclePatternRequest, DeviceFilterQuery, PointInfoListRequest } from "@/types";
 
 /**
  * Centralized query key definitions.
@@ -71,6 +71,7 @@ export const QUERY_KEYS = {
     GET_LIST: ["unit", "lists"] as const,
   },
   DEVICE: {
-    LIST: ["device", "list"] as const,
+    MAKER_LIST: ["device", "maker", "list"] as const,
+    LIST: (payload?: DeviceFilterQuery) => ["device", "list", { ...payload }] as const,
   },
 } as const;

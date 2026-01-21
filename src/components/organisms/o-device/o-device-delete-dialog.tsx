@@ -1,3 +1,5 @@
+// import { ODeleteDeviceRestrictedDialog } from "./o-device-delete-restricted-dialog";
+
 import type { DeviceList } from "@/types";
 import type { Row } from "@tanstack/react-table";
 
@@ -16,21 +18,52 @@ export const ODeleteDeviceDialog = ({
   onOpenChange,
   onSuccess,
 }: ODeleteDeviceDialogProps) => {
-  const { removeMany, isDeleting } = useDeviceMutations();
+  const { remove, isDeleting } = useDeviceMutations();
+  // const [openRestricted, setOpenRestricted] = React.useState(false);
+  // const [restrictedMessage, setRestrictedMessage] = React.useState<string>("");
+  // const handleDeleteDevice = async () => {
+  //   try {
+  //     const dto = devices.map((device) => ({
+  //       deviceId: Number(device.deviceId),
+  //       updateTime: String(device.updateDate),
+  //     }));
+
+  //     await remove(dto);
+
+  //     onSuccess?.();
+  //     onOpenChange?.(false);
+  //   } catch (error: any) {
+  //     onOpenChange?.(false);
+  //     setRestrictedMessage(error.response.data.message);
+  //     setOpenRestricted(true);
+  //   }
+  // };
 
   const handleDeleteDevice = async () => {
-    const deviceIds = devices.map((device) => device.deviceId);
-    await removeMany(deviceIds);
+    const dto = devices.map((device) => ({
+      deviceId: Number(device.deviceId),
+      updateTime: String(device.updateDate),
+    }));
+
+    await remove(dto);
+
     onSuccess?.();
     onOpenChange?.(false);
   };
 
   return (
-    <MConfirmDeleteDialog
-      open={open}
-      onOpenChange={onOpenChange}
-      onDelete={handleDeleteDevice}
-      isLoading={isDeleting}
-    />
+    <>
+      <MConfirmDeleteDialog
+        open={open}
+        onOpenChange={onOpenChange}
+        onDelete={handleDeleteDevice}
+        isLoading={isDeleting}
+      />
+      {/* <ODeleteDeviceRestrictedDialog
+        open={openRestricted}
+        onOpenChange={setOpenRestricted}
+        title={restrictedMessage}
+      /> */}
+    </>
   );
 };
