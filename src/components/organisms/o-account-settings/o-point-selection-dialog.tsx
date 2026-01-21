@@ -58,20 +58,20 @@ export const OPointSelectionDialog = ({
     {
       id: "managementGraph",
       labelKey: "functionSettings.managementGraph",
-      showUnit: true,
+      showUnit: false,
       points: managementGraphQuery.data || [],
+    },
+    {
+      id: "simpleGraph",
+      labelKey: "functionSettings.officialDemand",
+      showUnit: false,
+      points: officialDemandQuery.data || [],
     },
     {
       id: "trendGraph",
       labelKey: "functionSettings.trendGraph",
-      showUnit: true,
+      showUnit: false,
       points: trendGraphQuery.data || [],
-    },
-    {
-      id: "officialDemand",
-      labelKey: "functionSettings.officialDemand",
-      showUnit: true,
-      points: officialDemandQuery.data || [],
     },
   ];
 
@@ -155,32 +155,36 @@ export const OPointSelectionDialog = ({
         <APageLoading />
       ) : (
         /* Grid layout for sections */
-        <div className="grid grid-cols-3 gap-4">
-          {/* First row: 2 sections */}
-          {sections.slice(0, 2).map((section) => (
-            <PointSection
-              key={section.id}
-              section={section}
-              selectedPoints={selectedPoints[section.id] || []}
-              onCheckboxChange={(pointId, checked) =>
-                handleCheckboxChange(section.id, pointId, checked)
-              }
-              t={t}
-            />
-          ))}
-          <div /> {/* Empty cell for grid alignment */}
-          {/* Second row: 3 sections */}
-          {sections.slice(2).map((section) => (
-            <PointSection
-              key={section.id}
-              section={section}
-              selectedPoints={selectedPoints[section.id] || []}
-              onCheckboxChange={(pointId, checked) =>
-                handleCheckboxChange(section.id, pointId, checked)
-              }
-              t={t}
-            />
-          ))}
+        <div className="flex flex-col gap-6">
+          {/* First two sections: Each takes full width */}
+          <div className="flex flex-col-2 gap-6">
+            {sections.slice(0, 2).map((section) => (
+              <PointSection
+                key={section.id}
+                section={section}
+                selectedPoints={selectedPoints[section.id] || []}
+                onCheckboxChange={(pointId, checked) =>
+                  handleCheckboxChange(section.id, pointId, checked)
+                }
+                t={t}
+              />
+            ))}
+          </div>
+
+          {/* Remaining sections: Grid with max 3 columns */}
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+            {sections.slice(2).map((section) => (
+              <PointSection
+                key={section.id}
+                section={section}
+                selectedPoints={selectedPoints[section.id] || []}
+                onCheckboxChange={(pointId, checked) =>
+                  handleCheckboxChange(section.id, pointId, checked)
+                }
+                t={t}
+              />
+            ))}
+          </div>
         </div>
       )}
     </ADialog>
@@ -199,7 +203,7 @@ const PointSection = ({ section, selectedPoints, onCheckboxChange, t }: PointSec
   const hasPoints = section.points.length > 0;
 
   return (
-    <div className="flex flex-col gap-2">
+    <div className="flex flex-col gap-2 w-full">
       {/* Header Title - Outside the table container */}
       <Subtitle1 className="text-foreground font-medium">{t(section.labelKey)}</Subtitle1>
 
@@ -221,7 +225,7 @@ const PointSection = ({ section, selectedPoints, onCheckboxChange, t }: PointSec
             {t("pointSelection.pointName", "ポイント名称")}
           </Body2>
           {section.showUnit && (
-            <Body2 className="text-foreground font-medium text-right">
+            <Body2 className="text-foreground font-medium">
               {t("pointSelection.unit", "単位")}
             </Body2>
           )}
@@ -253,7 +257,7 @@ const PointSection = ({ section, selectedPoints, onCheckboxChange, t }: PointSec
                   <Body2 className="text-foreground">{point.pointId}</Body2>
                   <Body2 className="text-foreground truncate">{point.pointName}</Body2>
                   {section.showUnit && point.unitName && (
-                    <Body2 className="text-foreground text-right">{point.unitName}</Body2>
+                    <Body2 className="text-foreground">{point.unitName}</Body2>
                   )}
                 </div>
               ))}

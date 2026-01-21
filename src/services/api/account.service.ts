@@ -91,7 +91,7 @@ export const accountService = {
    * Post favorite point config
    */
   async postSimpleGraphPointConfig(
-    payload: SimpleGraphPointConfigRequest,
+    payload: SimpleGraphPointConfigRequest[],
   ): Promise<ApiResponse<SimpleGraphPointConfig[]>> {
     return await post<SimpleGraphPointConfig[]>(
       API_ENDPOINTS.ACCOUNT.POST_SIMPLE_GRAPH_POINT,

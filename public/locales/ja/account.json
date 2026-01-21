@@ -79,7 +79,7 @@
     "managementGraph": "管理グラフ",
     "simpleGraph": "簡易グラフ",
     "trendGraph": "トレンドグラフ",
-    "officialDemand": "官庁向けデマンド",
+    "officialDemand": "簡易グラフ",
     "noPointsSelected": "ポイントが選択されていません"
   },
   "pointSelection": {

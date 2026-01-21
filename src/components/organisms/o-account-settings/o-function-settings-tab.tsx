@@ -25,7 +25,13 @@ import {
   usePostSimpleGraphPointConfig,
 } from "@/services/hooks/use-config-account";
 import { useAuthStore } from "@/stores";
-import { type FavoritePointConfig, MenuId, SECTION_TO_MENU_ID } from "@/types";
+import {
+  type FavoritePointConfig,
+  type FavoritePointConfigRequest,
+  MenuId,
+  SECTION_TO_MENU_ID,
+  type SimpleGraphPointConfigRequest,
+} from "@/types";
 
 interface SectionData {
   id: string;
@@ -68,12 +74,12 @@ export const OFunctionSettingsTab = () => {
       points: managementGraphQuery.data?.filter((p) => p.isFavorite) || [],
     },
     {
-      id: "trendGraph",
-      points: trendGraphQuery.data?.filter((p) => p.isFavorite) || [],
+      id: "simpleGraph",
+      points: officialDemandQuery.data?.filter((p) => p.isFavorite) || [],
     },
     {
-      id: "officialDemand",
-      points: officialDemandQuery.data?.filter((p) => p.isFavorite) || [],
+      id: "trendGraph",
+      points: trendGraphQuery.data?.filter((p) => p.isFavorite) || [],
     },
   ];
 
@@ -88,36 +94,37 @@ export const OFunctionSettingsTab = () => {
     simpleGraphQuery.isLoading;
 
   const handleConfirmSelection = async (selectedPoints: Record<string, string[]>) => {
-    // For each section, batch the favorite points and post
-    for (const [sectionId, pointIds] of Object.entries(selectedPoints)) {
+    // Collect all points from all sections into a single batch request
+    const allRequests = Object.entries(selectedPoints).flatMap(([sectionId, pointIds]) => {
       const menuId = SECTION_TO_MENU_ID[sectionId];
-      if (!menuId || pointIds.length === 0) continue;
+      if (!menuId) return [];
 
-      // Build array of requests for this section
-      const requests = pointIds
+      return pointIds
         .map((pointIdStr) => {
           const pointId = parseInt(pointIdStr, 10);
           if (isNaN(pointId)) return null;
-          return { pointId, menuItemId: menuId };
+          return { pointId, menuItemId: menuId as string };
         })
-        .filter((req) => req !== null);
+        .filter((req): req is FavoritePointConfigRequest => req !== null);
+    });
 
-      if (requests.length > 0) {
-        postFavoritePointConfig.mutate(requests);
-      }
+    if (allRequests.length > 0) {
+      postFavoritePointConfig.mutate(allRequests);
     }
   };
 
   const handleSimpleGraphConfirm = (selectedPoints: string[]) => {
-    // Post each selected point for simple graph
-    for (const pointIdStr of selectedPoints) {
-      const pointId = parseInt(pointIdStr, 10);
-      if (!isNaN(pointId)) {
-        postSimpleGraphPointConfig.mutate({
-          pointId,
-          menuItemId: MenuId.TREND,
-        });
-      }
+    // Batch all selected points for simple graph into one request
+    const requests = selectedPoints
+      .map((pointIdStr) => {
+        const pointId = parseInt(pointIdStr, 10);
+        if (isNaN(pointId)) return null;
+        return { pointId, menuItemId: MenuId.TREND as string };
+      })
+      .filter((req): req is SimpleGraphPointConfigRequest => req !== null);
+
+    if (requests.length > 0) {
+      postSimpleGraphPointConfig.mutate(requests);
     }
   };
 
