@@ -88,7 +88,7 @@
     "unit": "Unit",
     "noPoints": "No points available.",
     "cancel": "Cancel",
-    "confirm": "Set"
+    "confirm": "Save"
   },
   "validation": {
     "usernameRequired": "User name is required.",

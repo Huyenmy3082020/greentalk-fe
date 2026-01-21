@@ -29,7 +29,7 @@
     },
     "validation": {
       "requiredCurrentPassword": "現在パスワードは必須です。",
-      "passwordMaxLength": "パスワードの長さが最大値32を超えています。",
+      "passwordMaxLength": "現在のパスワードの長さが最大値32を超えています。",
       "passwordInvalidChars": "現在のパスワードに禁則文字を含んでいます。",
       "requiredNewPassword": "新しいパスワードは必須です。",
       "newPasswordMaxLength": "新しいパスワードの長さが最大値32を超えています。",

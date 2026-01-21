@@ -24,12 +24,14 @@ interface PointSelectionDialogProps {
   open: boolean;
   onOpenChange: (open: boolean) => void;
   onConfirm?: (selectedPoints: Record<string, string[]>) => void;
+  initialSelectedPoints?: Record<string, string[]>;
 }
 
 export const OPointSelectionDialog = ({
   open,
   onOpenChange,
   onConfirm,
+  initialSelectedPoints,
 }: PointSelectionDialogProps) => {
   const { t } = useTranslation("account");
   const [selectedPoints, setSelectedPoints] = useState<Record<string, string[]>>({});
@@ -82,19 +84,25 @@ export const OPointSelectionDialog = ({
     trendGraphQuery.isLoading ||
     officialDemandQuery.isLoading;
 
-  // Sync selectedPoints with isFavorite from API when dialog opens
+  // Sync selectedPoints with initialSelectedPoints or isFavorite from API when dialog opens
   useEffect(() => {
     if (open && !isLoading) {
-      const initialSelected: Record<string, string[]> = {};
-      sections.forEach((section) => {
-        initialSelected[section.id] = section.points
-          .filter((p) => p.isFavorite)
-          .map((p) => String(p.pointId));
-      });
-      setSelectedPoints(initialSelected);
+      if (initialSelectedPoints && Object.keys(initialSelectedPoints).length > 0) {
+        // Use initialSelectedPoints from parent if provided
+        setSelectedPoints(initialSelectedPoints);
+      } else {
+        // Fallback to API data
+        const initialSelected: Record<string, string[]> = {};
+        sections.forEach((section) => {
+          initialSelected[section.id] = section.points
+            .filter((p) => p.isFavorite)
+            .map((p) => String(p.pointId));
+        });
+        setSelectedPoints(initialSelected);
+      }
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [open, isLoading]);
+  }, [open, isLoading, initialSelectedPoints]);
 
   const handleCheckboxChange = (sectionId: string, pointId: string, checked: boolean) => {
     setSelectedPoints((prev) => {

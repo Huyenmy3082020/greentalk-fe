@@ -5,7 +5,6 @@ import { AFieldLabel } from "../a-field/a-field-label";
 
 import type { AInputProps } from "./a-input.types";
 
-import { INPUT_CONSTANTS } from "@/lib/constants/input";
 import { cn } from "@/lib/utils";
 
 export const inputVariants = cva(
@@ -59,7 +58,7 @@ export const AInput = React.forwardRef<HTMLInputElement, AInputProps>(
       label,
       classNames,
       required,
-      maxLength = INPUT_CONSTANTS.DEFAULT_SEARCH_MAX_LENGTH,
+      maxLength,
       onKeyDown,
       onChange,
       ...props

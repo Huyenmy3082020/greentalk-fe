@@ -6,10 +6,8 @@ import { useTranslation } from "react-i18next";
 import { accountSettingsSchema, type AccountSettingsFormData } from "./o-account-settings-schema";
 import { OAlarmSettingsTab } from "./o-alarm-settings-tab";
 import { OChangePasswordDialog } from "./o-change-password-dialog";
-import { OFunctionSettingsTab } from "./o-function-settings-tab";
+import { OFunctionSettingsTab, type FunctionSettingsState } from "./o-function-settings-tab";
 import OInformationSettingsTab from "./o-information-settings-tab";
-
-import type { EmailPointConfig } from "@/types";
 
 import { AButton } from "@/components/atoms/a-button";
 import { APageLoading } from "@/components/atoms/a-loading";
@@ -19,8 +17,17 @@ import { useChangeInformation } from "@/services/hooks/use-change-information";
 import {
   useGetEmailPointConfig,
   usePostEmailPointConfig,
+  usePostFavoritePointConfig,
+  usePostSimpleGraphPointConfig,
 } from "@/services/hooks/use-config-account";
 import { useGetProfile } from "@/services/hooks/use-get-profile";
+import {
+  MenuId,
+  SECTION_TO_MENU_ID,
+  type EmailPointConfig,
+  type FavoritePointConfigRequest,
+  type SimpleGraphPointConfigRequest,
+} from "@/types";
 
 export const OAccountSettingsForm = () => {
   const { t } = useTranslation("account");
@@ -32,6 +39,18 @@ export const OAccountSettingsForm = () => {
   const { data: emailPointConfig, isLoading: isLoadingEmailConfig } = useGetEmailPointConfig();
   const { mutate: updateEmailPointConfig, isPending: isUpdatingEmailConfig } =
     usePostEmailPointConfig();
+  const { mutate: postFavoritePointConfig, isPending: isPostingFavoriteConfig } =
+    usePostFavoritePointConfig();
+  const { mutate: postSimpleGraphPointConfig, isPending: isPostingSimpleGraphConfig } =
+    usePostSimpleGraphPointConfig();
+
+  // State for function settings (pending selections from dialogs)
+  const [functionSettingsState, setFunctionSettingsState] = React.useState<FunctionSettingsState>({
+    favoritePoints: {},
+    simpleGraphPoints: [],
+    isFavoritePointsDirty: false,
+    isSimpleGraphPointsDirty: false,
+  });
 
   // Create memoized schema for i18n support
   const schema = useMemo(() => accountSettingsSchema(t), [t]);
@@ -45,9 +64,9 @@ export const OAccountSettingsForm = () => {
       menuItemId: 0,
       popupEnabled: true,
       emailConfigs: [
-        { email: "", startTime: 8, endTime: 15, daysOfWeek: [] },
-        { email: "", startTime: 8, endTime: 15, daysOfWeek: [] },
-        { email: "", startTime: 8, endTime: 15, daysOfWeek: [] },
+        { email: "", startTime: 0, endTime: 0, daysOfWeek: [] },
+        { email: "", startTime: 0, endTime: 0, daysOfWeek: [] },
+        { email: "", startTime: 0, endTime: 0, daysOfWeek: [] },
       ],
     },
   });
@@ -68,7 +87,7 @@ export const OAccountSettingsForm = () => {
   React.useEffect(() => {
     if (emailPointConfig && emailPointConfig.emailAlertConfigList.length > 0) {
       // Always create 3 email configs (UI requirement)
-      const emptyConfig = { email: "", startTime: 8, endTime: 15, daysOfWeek: [] };
+      const emptyConfig = { email: "", startTime: 0, endTime: 0, daysOfWeek: [] };
       const transformedConfigs = [emptyConfig, emptyConfig, emptyConfig].map((defaultItem, idx) => {
         const apiItem = emailPointConfig.emailAlertConfigList[idx];
         if (!apiItem) return defaultItem; // Keep empty if no API data for this position
@@ -139,17 +158,56 @@ export const OAccountSettingsForm = () => {
         break;
       }
 
-      case "functionSettings":
-        // TODO: Implement function settings API call
-        // Will be added later
+      case "functionSettings": {
+        // Only send favorite point config if it was modified
+        if (functionSettingsState.isFavoritePointsDirty) {
+          const allFavoriteRequests = Object.entries(functionSettingsState.favoritePoints).flatMap(
+            ([sectionId, pointIds]) => {
+              const menuId = SECTION_TO_MENU_ID[sectionId];
+              if (!menuId) return [];
+
+              return pointIds
+                .map((pointIdStr) => {
+                  const pointId = parseInt(pointIdStr, 10);
+                  if (isNaN(pointId)) return null;
+                  return { pointId, menuItemId: menuId as string };
+                })
+                .filter((req): req is FavoritePointConfigRequest => req !== null);
+            },
+          );
+
+          if (allFavoriteRequests.length > 0) {
+            postFavoritePointConfig(allFavoriteRequests);
+          }
+        }
+
+        // Only send simple graph point config if it was modified
+        if (functionSettingsState.isSimpleGraphPointsDirty) {
+          const simpleGraphRequests = functionSettingsState.simpleGraphPoints
+            .map((pointIdStr) => {
+              const pointId = parseInt(pointIdStr, 10);
+              if (isNaN(pointId)) return null;
+              return { pointId, menuItemId: MenuId.TREND as string };
+            })
+            .filter((req): req is SimpleGraphPointConfigRequest => req !== null);
+
+          if (simpleGraphRequests.length > 0) {
+            postSimpleGraphPointConfig(simpleGraphRequests);
+          }
+        }
         break;
+      }
 
       default:
         break;
     }
   });
 
-  const isSubmitting = changeInformationMutation.isPending || isUpdatingEmailConfig;
+  const isSubmitting =
+    changeInformationMutation.isPending ||
+    isUpdatingEmailConfig ||
+    isPostingFavoriteConfig ||
+    isPostingSimpleGraphConfig;
 
   const tabs = [
     {
@@ -171,7 +229,7 @@ export const OAccountSettingsForm = () => {
     {
       value: "functionSettings",
       label: t("tabs.functionSettings"),
-      content: <OFunctionSettingsTab />,
+      content: <OFunctionSettingsTab onStateChange={setFunctionSettingsState} />,
     },
   ];
 

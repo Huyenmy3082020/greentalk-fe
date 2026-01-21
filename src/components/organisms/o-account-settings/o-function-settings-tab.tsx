@@ -21,27 +21,41 @@ import { UserRole } from "@/lib/constants/role";
 import {
   useGetFavoritePointConfig,
   useGetSimpleGraphPointConfig,
-  usePostFavoritePointConfig,
-  usePostSimpleGraphPointConfig,
 } from "@/services/hooks/use-config-account";
 import { useAuthStore } from "@/stores";
-import {
-  type FavoritePointConfig,
-  type FavoritePointConfigRequest,
-  MenuId,
-  SECTION_TO_MENU_ID,
-  type SimpleGraphPointConfigRequest,
-} from "@/types";
+import { type FavoritePointConfig, MenuId } from "@/types";
 
 interface SectionData {
   id: string;
   points: FavoritePointConfig[];
 }
 
-export const OFunctionSettingsTab = () => {
+// Local state type for pending selections
+export interface FunctionSettingsState {
+  favoritePoints: Record<string, string[]>;
+  simpleGraphPoints: string[];
+  // Dirty flags to track which dialog was modified
+  isFavoritePointsDirty: boolean;
+  isSimpleGraphPointsDirty: boolean;
+}
+
+interface OFunctionSettingsTabProps {
+  onStateChange?: (state: FunctionSettingsState) => void;
+}
+
+export const OFunctionSettingsTab = ({ onStateChange }: OFunctionSettingsTabProps) => {
   const { t } = useTranslation("account");
   const [isDialogOpen, setIsDialogOpen] = React.useState(false);
   const [isSimpleGraphDialogOpen, setIsSimpleGraphDialogOpen] = React.useState(false);
+
+  // Local state for pending selections (will be synced from API initially)
+  const [localFavoritePoints, setLocalFavoritePoints] = React.useState<Record<string, string[]>>(
+    {},
+  );
+  const [localSimpleGraphPoints, setLocalSimpleGraphPoints] = React.useState<string[]>([]);
+  // Dirty flags to track which dialog was modified
+  const [isFavoritePointsDirty, setIsFavoritePointsDirty] = React.useState(false);
+  const [isSimpleGraphPointsDirty, setIsSimpleGraphPointsDirty] = React.useState(false);
 
   // Get current user for role-based access control
   const user = useAuthStore((s) => s.user);
@@ -55,36 +69,6 @@ export const OFunctionSettingsTab = () => {
   const officialDemandQuery = useGetFavoritePointConfig(MenuId.OFFICIAL_DEMAND);
   const simpleGraphQuery = useGetSimpleGraphPointConfig();
 
-  // Mutations
-  const postFavoritePointConfig = usePostFavoritePointConfig();
-  const postSimpleGraphPointConfig = usePostSimpleGraphPointConfig();
-
-  // Build sections data from queries
-  const sections: SectionData[] = [
-    {
-      id: "demandGraph30min",
-      points: demandGraph30minQuery.data?.filter((p) => p.isFavorite) || [],
-    },
-    {
-      id: "demandGraph60min",
-      points: demandGraph60minQuery.data?.filter((p) => p.isFavorite) || [],
-    },
-    {
-      id: "managementGraph",
-      points: managementGraphQuery.data?.filter((p) => p.isFavorite) || [],
-    },
-    {
-      id: "simpleGraph",
-      points: officialDemandQuery.data?.filter((p) => p.isFavorite) || [],
-    },
-    {
-      id: "trendGraph",
-      points: trendGraphQuery.data?.filter((p) => p.isFavorite) || [],
-    },
-  ];
-
-  const simpleGraphPoints = simpleGraphQuery.data?.filter((p) => p.isFavorite) || [];
-
   const isLoading =
     demandGraph30minQuery.isLoading ||
     demandGraph60minQuery.isLoading ||
@@ -93,39 +77,99 @@ export const OFunctionSettingsTab = () => {
     officialDemandQuery.isLoading ||
     simpleGraphQuery.isLoading;
 
-  const handleConfirmSelection = async (selectedPoints: Record<string, string[]>) => {
-    // Collect all points from all sections into a single batch request
-    const allRequests = Object.entries(selectedPoints).flatMap(([sectionId, pointIds]) => {
-      const menuId = SECTION_TO_MENU_ID[sectionId];
-      if (!menuId) return [];
-
-      return pointIds
-        .map((pointIdStr) => {
-          const pointId = parseInt(pointIdStr, 10);
-          if (isNaN(pointId)) return null;
-          return { pointId, menuItemId: menuId as string };
-        })
-        .filter((req): req is FavoritePointConfigRequest => req !== null);
-    });
-
-    if (allRequests.length > 0) {
-      postFavoritePointConfig.mutate(allRequests);
-    }
+  // Query data maps for looking up point names
+  const queryDataMap: Record<string, FavoritePointConfig[]> = {
+    demandGraph30min: demandGraph30minQuery.data || [],
+    demandGraph60min: demandGraph60minQuery.data || [],
+    managementGraph: managementGraphQuery.data || [],
+    simpleGraph: officialDemandQuery.data || [],
+    trendGraph: trendGraphQuery.data || [],
   };
 
-  const handleSimpleGraphConfirm = (selectedPoints: string[]) => {
-    // Batch all selected points for simple graph into one request
-    const requests = selectedPoints
-      .map((pointIdStr) => {
-        const pointId = parseInt(pointIdStr, 10);
-        if (isNaN(pointId)) return null;
-        return { pointId, menuItemId: MenuId.TREND as string };
-      })
-      .filter((req): req is SimpleGraphPointConfigRequest => req !== null);
+  // Initialize local state from API data when loaded
+  React.useEffect(() => {
+    if (!isLoading) {
+      const initialFavorites: Record<string, string[]> = {};
+      Object.entries(queryDataMap).forEach(([sectionId, points]) => {
+        initialFavorites[sectionId] = points
+          .filter((p) => p.isFavorite)
+          .map((p) => String(p.pointId));
+      });
+      setLocalFavoritePoints(initialFavorites);
 
-    if (requests.length > 0) {
-      postSimpleGraphPointConfig.mutate(requests);
+      const initialSimpleGraph = (simpleGraphQuery.data || [])
+        .filter((p) => p.isFavorite)
+        .map((p) => String(p.pointId));
+      setLocalSimpleGraphPoints(initialSimpleGraph);
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [isLoading]);
+
+  // Notify parent component when local state changes
+  React.useEffect(() => {
+    onStateChange?.({
+      favoritePoints: localFavoritePoints,
+      simpleGraphPoints: localSimpleGraphPoints,
+      isFavoritePointsDirty,
+      isSimpleGraphPointsDirty,
+    });
+  }, [
+    localFavoritePoints,
+    localSimpleGraphPoints,
+    isFavoritePointsDirty,
+    isSimpleGraphPointsDirty,
+    onStateChange,
+  ]);
+
+  // Build sections data from local state (display points by looking up from API data)
+  const sections: SectionData[] = [
+    {
+      id: "demandGraph30min",
+      points: (demandGraph30minQuery.data || []).filter((p) =>
+        localFavoritePoints.demandGraph30min?.includes(String(p.pointId)),
+      ),
+    },
+    {
+      id: "demandGraph60min",
+      points: (demandGraph60minQuery.data || []).filter((p) =>
+        localFavoritePoints.demandGraph60min?.includes(String(p.pointId)),
+      ),
+    },
+    {
+      id: "managementGraph",
+      points: (managementGraphQuery.data || []).filter((p) =>
+        localFavoritePoints.managementGraph?.includes(String(p.pointId)),
+      ),
+    },
+    {
+      id: "simpleGraph",
+      points: (officialDemandQuery.data || []).filter((p) =>
+        localFavoritePoints.simpleGraph?.includes(String(p.pointId)),
+      ),
+    },
+    {
+      id: "trendGraph",
+      points: (trendGraphQuery.data || []).filter((p) =>
+        localFavoritePoints.trendGraph?.includes(String(p.pointId)),
+      ),
+    },
+  ];
+
+  // Simple graph points from local state
+  const simpleGraphPoints = (simpleGraphQuery.data || []).filter((p) =>
+    localSimpleGraphPoints.includes(String(p.pointId)),
+  );
+
+  // Handler for favorite point selection dialog - updates local state only
+  const handleConfirmSelection = (selectedPoints: Record<string, string[]>) => {
+    setLocalFavoritePoints(selectedPoints);
+    setIsFavoritePointsDirty(true);
+  };
+
+  // Handler for simple graph selection dialog - updates local state only
+  const handleSimpleGraphConfirm = (selectedPoints: string[]) => {
+    setLocalSimpleGraphPoints(selectedPoints);
+    setIsSimpleGraphPointsDirty(true);
   };
 
   if (isLoading) {
@@ -248,6 +292,7 @@ export const OFunctionSettingsTab = () => {
         open={isDialogOpen}
         onOpenChange={setIsDialogOpen}
         onConfirm={handleConfirmSelection}
+        initialSelectedPoints={localFavoritePoints}
       />
 
       {/* Simple Graph Edit Dialog */}
@@ -255,6 +300,7 @@ export const OFunctionSettingsTab = () => {
         open={isSimpleGraphDialogOpen}
         onOpenChange={setIsSimpleGraphDialogOpen}
         onConfirm={handleSimpleGraphConfirm}
+        initialSelectedPoints={localSimpleGraphPoints}
       />
     </div>
   );
