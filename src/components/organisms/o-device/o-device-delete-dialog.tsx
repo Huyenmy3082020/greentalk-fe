@@ -1,5 +1,3 @@
-import React from "react";
-
 // import { ODeleteDeviceRestrictedDialog } from "./o-device-delete-restricted-dialog";
 
 import type { DeviceList } from "@/types";
