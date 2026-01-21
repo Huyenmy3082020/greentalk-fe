@@ -1,6 +1,6 @@
 import React from "react";
 
-import { ODeleteDeviceRestrictedDialog } from "./o-device-delete-restricted-dialog";
+// import { ODeleteDeviceRestrictedDialog } from "./o-device-delete-restricted-dialog";
 
 import type { DeviceList } from "@/types";
 import type { Row } from "@tanstack/react-table";
@@ -21,24 +21,36 @@ export const ODeleteDeviceDialog = ({
   onSuccess,
 }: ODeleteDeviceDialogProps) => {
   const { remove, isDeleting } = useDeviceMutations();
-  const [openRestricted, setOpenRestricted] = React.useState(false);
-  const [restrictedMessage, setRestrictedMessage] = React.useState<string>("");
+  // const [openRestricted, setOpenRestricted] = React.useState(false);
+  // const [restrictedMessage, setRestrictedMessage] = React.useState<string>("");
+  // const handleDeleteDevice = async () => {
+  //   try {
+  //     const dto = devices.map((device) => ({
+  //       deviceId: Number(device.deviceId),
+  //       updateTime: String(device.updateDate),
+  //     }));
+
+  //     await remove(dto);
+
+  //     onSuccess?.();
+  //     onOpenChange?.(false);
+  //   } catch (error: any) {
+  //     onOpenChange?.(false);
+  //     setRestrictedMessage(error.response.data.message);
+  //     setOpenRestricted(true);
+  //   }
+  // };
+
   const handleDeleteDevice = async () => {
-    try {
-      const dto = devices.map((device) => ({
-        deviceId: Number(device.deviceId),
-        updateTime: String(device.updateDate),
-      }));
+    const dto = devices.map((device) => ({
+      deviceId: Number(device.deviceId),
+      updateTime: String(device.updateDate),
+    }));
 
-      await remove(dto);
+    await remove(dto);
 
-      onSuccess?.();
-      onOpenChange?.(false);
-    } catch (error: any) {
-      onOpenChange?.(false);
-      setRestrictedMessage(error.response.data.message);
-      setOpenRestricted(true);
-    }
+    onSuccess?.();
+    onOpenChange?.(false);
   };
 
   return (
@@ -49,11 +61,11 @@ export const ODeleteDeviceDialog = ({
         onDelete={handleDeleteDevice}
         isLoading={isDeleting}
       />
-      <ODeleteDeviceRestrictedDialog
+      {/* <ODeleteDeviceRestrictedDialog
         open={openRestricted}
         onOpenChange={setOpenRestricted}
         title={restrictedMessage}
-      />
+      /> */}
     </>
   );
 };
