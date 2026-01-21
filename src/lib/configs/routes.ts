@@ -501,6 +501,7 @@ export const dashboardRouteConfig: RouteConfig[] = [
         menuId: 999,
         path: ROUTES.DASHBOARD.UTILITY.DEVICE_LIST,
         title: "sidebar.utility.deviceSettings",
+        breadcrumbTitle: "breadcrumb.deviceList",
         showInSidebar: true,
         component: DeviceSettingsPage,
         children: [

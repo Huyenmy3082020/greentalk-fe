@@ -102,6 +102,9 @@
       "cyclePatternBreadcum": "Danh sách mẫu chu kỳ"
     }
   },
+  "breadcrumb": {
+    "deviceList": "Danh sách thiết bị"
+  },
   "header": {
     "logout": "Đăng xuất"
   },

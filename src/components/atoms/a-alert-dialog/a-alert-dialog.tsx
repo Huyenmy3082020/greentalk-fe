@@ -41,28 +41,34 @@ export const AAlertDialog = ({
 }: AAlertDialogProps) => {
   const { t } = useTranslation("common");
   const hasDescription = Boolean(description);
-
+  const showCancel = cancelText !== undefined;
   return (
     <AlertDialog {...props}>
       {children && <AlertDialogTrigger asChild>{children}</AlertDialogTrigger>}
+
       <AlertDialogContent>
         <AlertDialogHeader>
           <H6>{title}</H6>
+
           {hasDescription && (
             <Content1 className="text-secondary-foreground">{description}</Content1>
           )}
         </AlertDialogHeader>
+
         <AlertDialogFooter>
-          <AlertDialogCancel
-            {...cancelButtonProps}
-            className={cn(
-              "min-w-[120px] cursor-pointer border-gray-600 text-gray-600",
-              cancelButtonProps?.className,
-            )}
-            onClick={onCancel}
-          >
-            {cancelText ?? t("button.cancel")}
-          </AlertDialogCancel>
+          {showCancel && (
+            <AlertDialogCancel
+              {...cancelButtonProps}
+              className={cn(
+                "min-w-[120px] cursor-pointer border-gray-600 text-gray-600",
+                cancelButtonProps?.className,
+              )}
+              onClick={onCancel}
+            >
+              {cancelText ?? t("button.cancel")}
+            </AlertDialogCancel>
+          )}
+
           <AlertDialogAction
             {...actionButtonProps}
             className={cn(

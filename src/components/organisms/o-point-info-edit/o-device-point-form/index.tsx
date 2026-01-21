@@ -28,7 +28,7 @@ export const DevicePointForm = ({ form }: Props) => {
 
   const deviceOptions = devices.map((device) => ({
     ...device,
-    value: device.deviceId,
+    value: String(device.deviceId),
     label: device.deviceName,
   }));
 

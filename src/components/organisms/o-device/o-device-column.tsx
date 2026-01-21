@@ -1,12 +1,13 @@
-import { SquarePenIcon } from "lucide-react";
+import { SquarePenIcon, Trash2Icon } from "lucide-react";
 import { Link } from "react-router";
 
 import type { DeviceList } from "@/types";
 import type { ColumnDef } from "@tanstack/react-table";
 import type { TFunction } from "i18next";
 
+import { AButton } from "@/components/atoms/a-button";
 import { ACheckbox } from "@/components/atoms/a-checkbox";
-import { ATableColumnHeader } from "@/components/atoms/a-table";
+import { ATableColumnHeader, type ATableRowAction } from "@/components/atoms/a-table";
 import { Body2 } from "@/components/atoms/a-typography";
 import { ROUTES } from "@/lib/configs";
 import { TABLE_CONFIG } from "@/lib/configs/table";
@@ -14,9 +15,13 @@ import { serializeUrl } from "@/lib/search-params";
 
 interface GetODeviceTableColumnProps {
   t: TFunction;
+  setRowsAction: (rowsAction: ATableRowAction<DeviceList>) => void;
 }
 
-export function getODeviceTableColumn({ t }: GetODeviceTableColumnProps): ColumnDef<DeviceList>[] {
+export function getODeviceTableColumn({
+  t,
+  setRowsAction,
+}: GetODeviceTableColumnProps): ColumnDef<DeviceList>[] {
   return [
     {
       id: "select",
@@ -46,7 +51,7 @@ export function getODeviceTableColumn({ t }: GetODeviceTableColumnProps): Column
 
     {
       accessorKey: "deviceId",
-      minSize: 200,
+      minSize: 120,
       header: ({ column }) => <ATableColumnHeader column={column} label={t("deviceId")} />,
       cell: ({ row }) => <Body2>{row.original.deviceId || TABLE_CONFIG.cellEmpty}</Body2>,
     },
@@ -62,7 +67,7 @@ export function getODeviceTableColumn({ t }: GetODeviceTableColumnProps): Column
             <Body2 className="truncate">{deviceName}</Body2>
             <Link
               to={serializeUrl(ROUTES.DASHBOARD.UTILITY.DEVICE_EDIT, {
-                did: deviceId,
+                did: String(deviceId),
               })}
             >
               <SquarePenIcon className="size-5 text-primary" />
@@ -73,10 +78,10 @@ export function getODeviceTableColumn({ t }: GetODeviceTableColumnProps): Column
     },
 
     {
-      accessorKey: "makerName",
-      minSize: 200,
+      accessorKey: "deviceMakerName",
+      minSize: 160,
       header: ({ column }) => <ATableColumnHeader column={column} label={t("makerName")} />,
-      cell: ({ row }) => <Body2>{row.original.makerName || TABLE_CONFIG.cellEmpty}</Body2>,
+      cell: ({ row }) => <Body2>{row.original.deviceMakerName || TABLE_CONFIG.cellEmpty}</Body2>,
     },
 
     {
@@ -88,13 +93,21 @@ export function getODeviceTableColumn({ t }: GetODeviceTableColumnProps): Column
 
     {
       accessorKey: "deviceSetting",
-      minSize: 300,
+      minSize: 400,
       enableSorting: false,
       header: ({ column }) => <ATableColumnHeader column={column} label={t("deviceSetting")} />,
       cell: ({ row }) => (
-        <Body2 className="whitespace-pre-line">
-          {row.original.deviceSetting || TABLE_CONFIG.cellEmpty}
-        </Body2>
+        <>
+          <Body2 className="whitespace-pre-line">
+            {row.original.deviceSetting1 || TABLE_CONFIG.cellEmpty}
+          </Body2>
+          <Body2 className="whitespace-pre-line">
+            {row.original.deviceSetting2 || TABLE_CONFIG.cellEmpty}
+          </Body2>
+          <Body2 className="whitespace-pre-line">
+            {row.original.deviceSetting3 || TABLE_CONFIG.cellEmpty}
+          </Body2>
+        </>
       ),
     },
 
@@ -107,16 +120,40 @@ export function getODeviceTableColumn({ t }: GetODeviceTableColumnProps): Column
 
     {
       accessorKey: "deviceSettingSize",
-      minSize: 220,
+      maxSize: 200,
       header: ({ column }) => <ATableColumnHeader column={column} label={t("deviceSettingSize")} />,
       cell: ({ row }) => <Body2>{row.original.deviceSettingSize}</Body2>,
     },
 
     {
       accessorKey: "pointSettingSize",
-      minSize: 140,
+      maxSize: 200,
       header: ({ column }) => <ATableColumnHeader column={column} label={t("pointSettingSize")} />,
       cell: ({ row }) => <Body2>{row.original.pointSettingSize}</Body2>,
+    },
+    {
+      id: "actions",
+      accessorKey: "actions",
+      header: () => null,
+      enableColumnFilter: false,
+      enableHiding: false,
+      maxSize: 64,
+      cell: ({ row }) => {
+        return (
+          <div className="flex items-center justify-end">
+            <AButton
+              variant="ghost"
+              size="icon-sm"
+              onClick={(e) => {
+                e.stopPropagation();
+                setRowsAction({ rows: [row], variant: "delete" });
+              }}
+            >
+              <Trash2Icon className="size-5 text-red-500" />
+            </AButton>
+          </div>
+        );
+      },
     },
   ];
 }

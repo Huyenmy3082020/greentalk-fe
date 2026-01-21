@@ -1,42 +1,92 @@
+import { useQueryClient } from "@tanstack/react-query";
 import { PlusIcon } from "lucide-react";
+import * as React from "react";
 import { useTranslation } from "react-i18next";
 
-import type { DeviceList } from "@/types";
+import type { ATableRowAction } from "@/components/atoms/a-table";
+import type { DeviceFilterQuery, DeviceList } from "@/types";
 import type { Table } from "@tanstack/react-table";
 
 import { AButton, AButtonDeleteRows, AButtonFilter } from "@/components/atoms/a-button";
-import { ATableToolbar } from "@/components/atoms/a-table";
+import { MInputSearch } from "@/components/molecules/m-input-search";
+import { QUERY_KEYS } from "@/lib/configs";
 
 interface ODeviceToolbarActionsProps {
   table: Table<DeviceList>;
-  selectedRows: number;
-  showFilter: boolean;
-  onToggleFilter: () => void;
-  onClickDelete: () => void;
+  openFilter: boolean;
+  filter: DeviceFilterQuery;
+  setFilter: (filter: DeviceFilterQuery) => void;
+  onOpenFilter: React.Dispatch<React.SetStateAction<boolean>>;
   onClickCreate?: () => void;
+  onClickDelete?: () => void;
+  setRowsAction: (rowsAction: ATableRowAction<DeviceList>) => void;
+  isLoading?: boolean;
 }
 
 export const ODeviceToolbarActions = ({
   table,
-  selectedRows,
-  showFilter,
-  onToggleFilter,
-  onClickDelete,
+  filter,
+  openFilter,
+  onOpenFilter,
+  setFilter,
   onClickCreate,
+  setRowsAction,
 }: ODeviceToolbarActionsProps) => {
+  const queryClient = useQueryClient();
   const { t } = useTranslation("device");
 
+  const [isFetchingDeviceList, setIsFetchingDeviceList] = React.useState(false);
+
+  const selectedRows = table.getFilteredSelectedRowModel().rows;
+
+  const handleToggleDeleteDialog = () => {
+    setRowsAction({ variant: "delete", rows: selectedRows });
+  };
+  /**
+   * Handle filter device list
+   * @description If keyword is empty, refetch list
+   */
+  const handleFilter = async (value: string) => {
+    setIsFetchingDeviceList(true);
+
+    const newFilter = { ...filter, deviceName: value };
+    setFilter(newFilter);
+
+    await queryClient.refetchQueries({
+      queryKey: QUERY_KEYS.DEVICE.LIST(newFilter),
+    });
+
+    setIsFetchingDeviceList(false);
+  };
+
   return (
-    <ATableToolbar table={table} className="flex items-center gap-2">
-      {selectedRows > 0 && (
-        <AButtonDeleteRows selectedRows={selectedRows} onDelete={onClickDelete} />
-      )}
+    <div className="flex flex-1 flex-wrap items-center justify-between p-1 gap-4">
+      {/*  Search input – LEFT */}
+      <MInputSearch
+        placeholder={t("deviceName")}
+        value={filter.deviceName}
+        onSearch={(value) => handleFilter(value as string)}
+        className="w-40 lg:w-56"
+        maxLength={20}
+        disabled={isFetchingDeviceList}
+        isLoading={isFetchingDeviceList}
+      />
 
-      <AButtonFilter open={showFilter} onClick={onToggleFilter} />
+      {/*  Actions – RIGHT */}
+      <div className="flex items-center gap-2">
+        <AButtonDeleteRows
+          selectedRows={selectedRows.length}
+          disabled={selectedRows.length === 0}
+          onDelete={handleToggleDeleteDialog}
+          onClearSelectedRows={() => table.toggleAllRowsSelected(false)}
+        />
 
-      <AButton iconLeft={<PlusIcon />} onClick={onClickCreate}>
-        {t("newRegistration")}
-      </AButton>
-    </ATableToolbar>
+        <AButtonFilter open={openFilter} onClick={() => onOpenFilter(!openFilter)} />
+
+        <AButton iconLeft={<PlusIcon />} onClick={onClickCreate}>
+          {t("newRegistration")}
+        </AButton>
+      </div>
+    </div>
   );
 };

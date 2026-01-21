@@ -1,5 +1,7 @@
+import type { ApiListData } from "./api.types";
+
 export type Device = {
-  deviceId: string;
+  deviceId: number;
   deviceName: string;
   deviceMakerName: string;
   deviceProductName: string;
@@ -16,18 +18,26 @@ export type DeviceData = {
   deviceDecimalNumber: number;
 };
 export type DeviceList = {
-  deviceId: string;
+  deviceId: number;
   deviceName: string;
-  makerName: string;
+  updateDate: string;
   deviceProductName: string;
-  deviceSetting?: string;
+  deviceModelNumber: string;
+  deviceMakerName: string;
+  deviceSetting1?: string;
+  deviceSetting2?: string;
+  deviceSetting3?: string;
   deviceParentName?: string;
-  deviceSettingSize: number;
-  pointSettingSize: number;
+  deviceSettingSize: string;
+  pointSettingSize: string;
 };
+export interface DeviceFilterQuery {
+  deviceName: string;
+  deviceMakerId: number[];
+}
 
 export type UpsertDevice = {
-  deviceId?: string;
+  deviceId?: number;
 
   deviceName: string;
 
@@ -56,3 +66,16 @@ export type UpsertDevice = {
   acquisitionMonth?: number;
   acquisitionDay?: number;
 };
+export type DeviceMaker = {
+  deviceMakerId: number;
+  companyName: string;
+  notes?: string | null;
+  registTime: string;
+  updateTime: string;
+};
+export type DeviceRequestDelete = {
+  deviceId: number;
+  updateTime: string;
+};
+export type DeviceListResponse = ApiListData<DeviceList>;
+export type DeviceMakerListResponse = ApiListData<DeviceMaker>;

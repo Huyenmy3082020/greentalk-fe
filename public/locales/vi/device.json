@@ -2,10 +2,13 @@
   "deviceName": "Tên thiết bị",
   "deviceId": "ID thiết bị",
   "makerName": "Nhà sản xuất",
-  "deviceProductName": "Tên sản phẩm",
-  "deviceParentName": "Thiết bị cha",
-  "newRegistration": "Đăng ký mới",
-  "deviceSetting": "Cài đặt thiết bị",
-  "deviceSettingSize": "Kích thước cài đặt thiết bị",
-  "pointSettingSize": "Kích thước cài đặt điểm"
+  "deviceProductName": "Tên sản phẩm (Mã Model)",
+  "deviceParentName": "Tên thiết bị cha",
+  "newRegistration": "Tạo mới",
+  "deviceSetting": "Hạng mục thiết lập",
+  "deviceSettingSize": "Số thiết bị cài đặt",
+  "pointSettingSize": "Số điểm cài đặt",
+  "deviceDeleteRestrictedDialog": {
+    "description": "Hãy hủy đăng ký thiết bị phụ trước rồi sau đó xóa lại."
+  }
 }

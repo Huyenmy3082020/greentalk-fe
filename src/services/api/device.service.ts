@@ -1,4 +1,14 @@
-import type { DeviceList, UpsertDevice } from "@/types";
+import queryString from "query-string";
+
+import type {
+  ApiResponse,
+  DeviceFilterQuery,
+  DeviceList,
+  DeviceListResponse,
+  DeviceMakerListResponse,
+  DeviceRequestDelete,
+  UpsertDevice,
+} from "@/types";
 
 import { API_ENDPOINTS } from "@/lib/configs";
 import { del, get, post, put } from "@/services/axios";
@@ -7,10 +17,12 @@ export const deviceService = {
   /**
    * Get device list
    */
-  async getListDevice(): Promise<DeviceList[]> {
-    const response = await get<DeviceList[]>(API_ENDPOINTS.DEVICE.LIST);
+  async getListDevice(filter?: DeviceFilterQuery): Promise<DeviceListResponse> {
+    const queryParams = filter ? queryString.stringify(filter) : "";
+    const response = await get<DeviceListResponse>(`${API_ENDPOINTS.DEVICE.LIST}?${queryParams}`);
     return response.data;
   },
+
   /**
    * Create device
    */
@@ -33,8 +45,14 @@ export const deviceService = {
   /**
    * Delete device
    */
-  async deleteDevice(deviceId: string): Promise<void> {
-    const response = await del<void>(API_ENDPOINTS.DEVICE.DELETE(deviceId));
+  async deleteDevice(dto: DeviceRequestDelete[]): Promise<ApiResponse<void>> {
+    return await del<void>(API_ENDPOINTS.DEVICE.DELETE, { data: dto });
+  },
+  /**
+   * Get device maker list
+   */
+  async getListDeviceMaker(): Promise<DeviceMakerListResponse> {
+    const response = await get<DeviceMakerListResponse>(API_ENDPOINTS.DEVICE.MAKER_LIST);
     return response.data;
   },
 };
