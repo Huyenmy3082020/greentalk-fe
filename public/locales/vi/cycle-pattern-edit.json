@@ -37,9 +37,11 @@
     "minuteWithValue": "{{value}} phút"
   },
   "validation": {
+    "nameMaxLength": "Tên mẫu chu kỳ không được vượt quá 20 ký tự",
+    "nameInvalidChars": "Tên mẫu chu kỳ chứa các ký tự bị cấm",
     "nameRequired": "Tên mẫu chu kỳ chưa được nhập",
-    "nameMaxLength": "Tên mẫu chu kỳ không được vượt quá 16 ký tự",
     "noteMaxLength": "Mô tả mẫu chu kỳ không được vượt quá 50 ký tự",
+    "noteInvalidChars": "Mô tả mẫu chu kỳ chứa các ký tự bị cấm",
     "totalTimeInvalid": "Tổng thời gian giám sát phải là 30 hoặc 60 phút"
   }
 }

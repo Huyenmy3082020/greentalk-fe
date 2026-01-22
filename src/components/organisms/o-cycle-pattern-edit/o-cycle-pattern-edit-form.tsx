@@ -65,6 +65,7 @@ export const OCyclePatternEditForm = () => {
       note: "",
       cycleSurveillanceTimes: [],
     },
+    mode: "onChange",
   });
 
   /**
