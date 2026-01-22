@@ -2,6 +2,7 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 
 import { cyclePatternService } from "../api";
 
+import type { ApiResponse } from "@/types";
 import type {
   CyclePatternEditPayload,
   CyclePatternListResponse,
@@ -84,8 +85,9 @@ export const useCyclePatternMutations = () => {
   // DELETE mutation
   const deleteMutation = useMutation({
     mutationFn: (cyclePatternId: string) => cyclePatternService.deleteCyclePattern(cyclePatternId),
-    onSuccess: async () => {
+    onSuccess: async (data: ApiResponse<void>) => {
       await invalidateCyclePatternList();
+      notification.success(data?.message);
     },
   });
 
