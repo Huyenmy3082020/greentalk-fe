@@ -15,13 +15,14 @@ import { serializeUrl } from "@/lib/search-params";
 interface GetCyclePatternTableColumnProps {
   t: TFunction;
   setRowsAction: (rowsAction: ATableRowAction<CyclePattern>) => void;
+  isAdmin: boolean;
 }
-
 export function getCyclePatternTableColumn({
   t,
   setRowsAction,
+  isAdmin,
 }: GetCyclePatternTableColumnProps): ColumnDef<CyclePattern>[] {
-  return [
+  const columns: ColumnDef<CyclePattern>[] = [
     {
       id: "cyclePatternId",
       accessorKey: "cyclePatternId",
@@ -71,29 +72,31 @@ export function getCyclePatternTableColumn({
       enableColumnFilter: true,
       enableHiding: false,
     },
-    {
+  ];
+
+  if (isAdmin) {
+    columns.push({
       id: "actions",
-      accessorKey: "actions",
       header: () => null,
       enableColumnFilter: false,
       enableHiding: false,
       maxSize: 4,
-      cell: ({ row }) => {
-        return (
-          <div className="flex items-center justify-end">
-            <AButton
-              variant="ghost"
-              size="icon-sm"
-              onClick={(e) => {
-                e.stopPropagation();
-                setRowsAction({ rows: [row], variant: "delete" });
-              }}
-            >
-              <Trash2Icon className="size-5 text-red-500" />
-            </AButton>
-          </div>
-        );
-      },
-    },
-  ];
+      cell: ({ row }) => (
+        <div className="flex items-center justify-end">
+          <AButton
+            variant="ghost"
+            size="icon-sm"
+            onClick={(e) => {
+              e.stopPropagation();
+              setRowsAction({ rows: [row], variant: "delete" });
+            }}
+          >
+            <Trash2Icon className="size-5 text-red-500" />
+          </AButton>
+        </div>
+      ),
+    });
+  }
+
+  return columns;
 }
