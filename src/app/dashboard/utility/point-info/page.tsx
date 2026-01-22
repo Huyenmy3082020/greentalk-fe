@@ -34,6 +34,7 @@ export default function PointInfoPage() {
         <Body1>
           {t("lastUpdate")}: {formatDateTime(lastUpdate)}
         </Body1>
+
         <OPointInfoStatistics
           pointLength={statistics.pointLength}
           demandPointLength={statistics.demandPointLength}

@@ -69,7 +69,7 @@ export const OSimpleGraphEditDialog = ({
       open={open}
       onOpenChange={onOpenChange}
       title={t("functionSettings.simpleGraph", "簡易グラフ")}
-      className="w-full max-w-[720px]"
+      className="w-full md:w-[720px] md:max-w-[720px]"
       onCancel={handleCancel}
       onConfirm={handleConfirm}
       cancelText={t("pointSelection.cancel", "中止")}
@@ -104,7 +104,7 @@ export const OSimpleGraphEditDialog = ({
         /* Table Container */
         <div className="flex flex-col border border-gray-200 rounded-lg overflow-hidden bg-white">
           {/* Table header */}
-          <div className="grid grid-cols-[48px_120px_1fr] items-center px-4 py-3 bg-[#F2F2F2] border-b border-gray-200">
+          <div className="grid grid-cols-[48px_120px_1fr] items-center px-4 py-3 bg-[#F2F2F2] border-b border-gray-200 mx-4 mt-4 rounded-lg">
             <div className="flex items-center justify-center">
               {/* Empty for checkbox alignment */}
             </div>

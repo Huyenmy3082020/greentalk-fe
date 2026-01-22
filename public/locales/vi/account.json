@@ -72,7 +72,7 @@
   },
   "functionSettings": {
     "favoritePointSelection": "Chọn Điểm Yêu Thích",
-    "simpleGraphPointSelection": "Chọn Điểm Biểu Đồ Đơn Giản",
+    "simpleGraphPointSelection": "Chọn Điểm Biểu Đồ Giản Lược",
     "select": "Chọn",
     "demandGraph30min": "Biểu Đồ Nhu Cầu 30 phút",
     "demandGraph60min": "Biểu Đồ Nhu Cầu 60 phút",
@@ -95,7 +95,7 @@
     "usernameMaxLength": "Tên người dùng không vượt quá 24 ký tự.",
     "usernameInvalidChars": "Tên người dùng chứa ký tự không hợp lệ.",
     "emailInvalid": "Vui lòng nhập địa chỉ email hợp lệ.",
-    "emailMaxLength": "Địa chỉ email không vượt quá 255 ký tự."
+    "emailMaxLength": "Địa chỉ email không vượt quá 256 ký tự."
   },
   "noProfile": "Không tìm thấy hồ sơ"
 }

@@ -41,9 +41,13 @@ export interface FunctionSettingsState {
 
 interface OFunctionSettingsTabProps {
   onStateChange?: (state: FunctionSettingsState) => void;
+  initialState?: FunctionSettingsState;
 }
 
-export const OFunctionSettingsTab = ({ onStateChange }: OFunctionSettingsTabProps) => {
+export const OFunctionSettingsTab = ({
+  onStateChange,
+  initialState,
+}: OFunctionSettingsTabProps) => {
   const { t } = useTranslation("account");
   const [isDialogOpen, setIsDialogOpen] = React.useState(false);
   const [isSimpleGraphDialogOpen, setIsSimpleGraphDialogOpen] = React.useState(false);
@@ -86,21 +90,39 @@ export const OFunctionSettingsTab = ({ onStateChange }: OFunctionSettingsTabProp
     trendGraph: trendGraphQuery.data || [],
   };
 
-  // Initialize local state from API data when loaded
+  // Initialize local state from parent's initialState or API data when loaded
   React.useEffect(() => {
     if (!isLoading) {
-      const initialFavorites: Record<string, string[]> = {};
-      Object.entries(queryDataMap).forEach(([sectionId, points]) => {
-        initialFavorites[sectionId] = points
+      // If parent has state with data, use it (preserves edits when switching tabs)
+      const hasParentFavoriteState =
+        initialState?.favoritePoints && Object.keys(initialState.favoritePoints).length > 0;
+      const hasParentSimpleGraphState =
+        initialState?.simpleGraphPoints && initialState.simpleGraphPoints.length > 0;
+
+      if (hasParentFavoriteState) {
+        setLocalFavoritePoints(initialState.favoritePoints);
+        setIsFavoritePointsDirty(initialState.isFavoritePointsDirty);
+      } else {
+        // Initialize from API data (first load)
+        const initialFavorites: Record<string, string[]> = {};
+        Object.entries(queryDataMap).forEach(([sectionId, points]) => {
+          initialFavorites[sectionId] = points
+            .filter((p) => p.isFavorite)
+            .map((p) => String(p.pointId));
+        });
+        setLocalFavoritePoints(initialFavorites);
+      }
+
+      if (hasParentSimpleGraphState) {
+        setLocalSimpleGraphPoints(initialState.simpleGraphPoints);
+        setIsSimpleGraphPointsDirty(initialState.isSimpleGraphPointsDirty);
+      } else {
+        // Initialize from API data (first load)
+        const initialSimpleGraph = (simpleGraphQuery.data || [])
           .filter((p) => p.isFavorite)
           .map((p) => String(p.pointId));
-      });
-      setLocalFavoritePoints(initialFavorites);
-
-      const initialSimpleGraph = (simpleGraphQuery.data || [])
-        .filter((p) => p.isFavorite)
-        .map((p) => String(p.pointId));
-      setLocalSimpleGraphPoints(initialSimpleGraph);
+        setLocalSimpleGraphPoints(initialSimpleGraph);
+      }
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [isLoading]);
@@ -142,7 +164,7 @@ export const OFunctionSettingsTab = ({ onStateChange }: OFunctionSettingsTabProp
       ),
     },
     {
-      id: "simpleGraph",
+      id: "officialDemand",
       points: (officialDemandQuery.data || []).filter((p) =>
         localFavoritePoints.simpleGraph?.includes(String(p.pointId)),
       ),

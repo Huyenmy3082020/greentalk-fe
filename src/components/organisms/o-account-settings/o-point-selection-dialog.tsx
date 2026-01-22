@@ -64,7 +64,7 @@ export const OPointSelectionDialog = ({
       points: managementGraphQuery.data || [],
     },
     {
-      id: "simpleGraph",
+      id: "officialDemand",
       labelKey: "functionSettings.officialDemand",
       showUnit: false,
       points: officialDemandQuery.data || [],

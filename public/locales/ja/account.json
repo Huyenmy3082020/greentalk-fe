@@ -95,7 +95,7 @@
     "usernameMaxLength": "ユーザ名称の長さが最大値24を超えています。",
     "usernameInvalidChars": "ユーザ名称に禁則文字を含んでいます。",
     "emailInvalid": "メールアドレスの形式が正しくありません。",
-    "emailMaxLength": "メールアドレスは 255 文字以内で入力してください。"
+    "emailMaxLength": "メールアドレスは 256 文字以内で入力してください。"
   },
   "noProfile": "プロフィールが見つかりません"
 }

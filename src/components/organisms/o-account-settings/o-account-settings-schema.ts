@@ -11,7 +11,7 @@ const emailAlarmConfigSchema = (t: TFunction) =>
   z.object({
     email: z
       .string()
-      .max(255, { message: t("validation.emailMaxLength", { ns: "account" }) })
+      .max(256, { message: t("validation.emailMaxLength", { ns: "account" }) })
       .refine((val) => val === "" || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val), {
         message: t("validation.emailInvalid", { ns: "account" }),
       }),

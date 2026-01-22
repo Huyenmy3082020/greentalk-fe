@@ -79,7 +79,7 @@
     "managementGraph": "Management Graph",
     "simpleGraph": "Simple Graph",
     "trendGraph": "Trend Graph",
-    "officialDemand": "Official Demand",
+    "officialDemand": "Simple Graph",
     "noPointsSelected": "No points selected"
   },
   "pointSelection": {
@@ -96,7 +96,7 @@
     "usernameInvalidChars": "Username contains prohibited characters.",
     "emailRequired": "Email address is required.",
     "emailInvalid": "Please enter a valid email address.",
-    "emailMaxLength": "Email address must not exceed 255 characters."
+    "emailMaxLength": "Email address must not exceed 256 characters."
   },
   "noProfile": "No profile found"
 }
