@@ -1,19 +1,19 @@
 {
   "title": "Account Settings",
   "tabs": {
-    "basicInfo": "Basic Information",
-    "managementSettings": "Management Settings",
-    "functionSettings": "Function Settings"
+    "basicInfo": "Account Information",
+    "managementSettings": "Alert Setting",
+    "functionSettings": "Functions Setting"
   },
   "fields": {
     "userId": "User ID",
     "userName": "User Name",
     "userType": "User Type",
     "password": "Password",
-    "initialScreen": "Initial Screen After Login"
+    "initialScreen": "Choose The First Screen After Login"
   },
   "buttons": {
-    "register": "Register",
+    "register": "Registration",
     "change": "Change"
   },
   "changePassword": {
@@ -21,7 +21,7 @@
     "fields": {
       "currentPassword": "Current Password",
       "newPassword": "New Password",
-      "confirmNewPassword": "New password (confirmation)"
+      "confirmNewPassword": "New Password (Confirmation)"
     },
     "buttons": {
       "cancel": "Cancel",
@@ -41,7 +41,7 @@
     }
   },
   "alarmSettings": {
-    "popupToggle": "Alarm Popup Notification",
+    "popupToggle": "Turn On Alert Popup",
     "emailSection": {
       "title1": "Email Address 1",
       "title2": "Email Address 2",
@@ -50,7 +50,7 @@
       "emailPlaceholder": "example@email.com",
       "startTime": "Start Time",
       "endTime": "End Time",
-      "days": "Days of Week"
+      "days": "Sent Date"
     }
   },
   "days": {
@@ -71,8 +71,8 @@
     "list": "List"
   },
   "functionSettings": {
-    "favoritePointSelection": "Favorite Point Selection",
-    "simpleGraphPointSelection": "Simple Graph Point Selection",
+    "favoritePointSelection": "Favorite Points Setting",
+    "simpleGraphPointSelection": "Simple Graph Points Setting",
     "select": "Select",
     "demandGraph30min": "Demand Graph 30min",
     "demandGraph60min": "Demand Graph 60min",
@@ -80,23 +80,23 @@
     "simpleGraph": "Simple Graph",
     "trendGraph": "Trend Graph",
     "officialDemand": "Simple Graph",
-    "noPointsSelected": "No points selected"
+    "noPointsSelected": "No Points Selected"
   },
   "pointSelection": {
     "pointId": "Point ID",
     "pointName": "Point Name",
     "unit": "Unit",
-    "noPoints": "No points available.",
+    "noPoints": "No Points Available.",
     "cancel": "Cancel",
     "confirm": "Save"
   },
   "validation": {
-    "usernameRequired": "User name is required.",
-    "usernameMaxLength": "Username must not exceed 24 characters.",
-    "usernameInvalidChars": "Username contains prohibited characters.",
-    "emailRequired": "Email address is required.",
-    "emailInvalid": "Please enter a valid email address.",
-    "emailMaxLength": "Email address must not exceed 256 characters."
+    "usernameRequired": "User Name Is Required.",
+    "usernameMaxLength": "Username Must Not Exceed 24 Characters.",
+    "usernameInvalidChars": "Username Contains Prohibited Characters.",
+    "emailRequired": "Email Address Is Required.",
+    "emailInvalid": "Please Enter A Valid Email Address.",
+    "emailMaxLength": "Email Address Must Not Exceed 256 Characters."
   },
-  "noProfile": "No profile found"
+  "noProfile": "No Profile Found"
 }

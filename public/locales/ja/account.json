@@ -2,7 +2,7 @@
   "title": "アカウント編集",
   "tabs": {
     "basicInfo": "基本情報",
-    "managementSettings": "管理設定情報",
+    "managementSettings": "警報設定情報",
     "functionSettings": "機能設定情報"
   },
   "fields": {
@@ -10,7 +10,7 @@
     "userName": "ユーザー名称",
     "userType": "ユーザー種別",
     "password": "パスワード",
-    "initialScreen": "ログイン後 初期画面選択"
+    "initialScreen": "ログイン後初期画面選択"
   },
   "buttons": {
     "register": "登録",

@@ -10,7 +10,7 @@ import { OSimpleGraphEditDialog } from "./o-simple-graph-edit-dialog";
 import { ABadge } from "@/components/atoms/a-badge";
 import { AButton } from "@/components/atoms/a-button";
 import { APageLoading } from "@/components/atoms/a-loading";
-import { Subtitle1 } from "@/components/atoms/a-typography";
+import { Content1, Subtitle1 } from "@/components/atoms/a-typography";
 import {
   Accordion,
   AccordionContent,
@@ -227,9 +227,9 @@ export const OFunctionSettingsTab = ({
         {sections.map((section) => (
           <AccordionItem key={section.id} value={section.id} className="border-b border-gray-200">
             <AccordionTrigger className="py-3 hover:no-underline">
-              <Subtitle1 className="text-foreground">
+              <Content1 className="text-foreground font-normal">
                 {t(`functionSettings.${section.id}`)}
-              </Subtitle1>
+              </Content1>
             </AccordionTrigger>
             <AccordionContent className="pb-4">
               {section.points.length > 0 ? (
@@ -280,9 +280,9 @@ export const OFunctionSettingsTab = ({
           <Accordion type="multiple" className="w-full">
             <AccordionItem value="simpleGraphSelection" className="border-b border-gray-200">
               <AccordionTrigger className="py-3 hover:no-underline">
-                <Subtitle1 className="text-foreground">
+                <Content1 className="text-foreground font-normal">
                   {t("functionSettings.simpleGraph")}
-                </Subtitle1>
+                </Content1>
               </AccordionTrigger>
               <AccordionContent className="pb-4">
                 {simpleGraphPoints.length > 0 ? (
