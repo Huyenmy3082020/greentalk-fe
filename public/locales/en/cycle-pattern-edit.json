@@ -37,9 +37,11 @@
     "minuteWithValue": "{{value}} min"
   },
   "validation": {
-    "nameRequired": "The cycle pattern name has not been entered",
-    "nameMaxLength": "Cycle pattern name must be 16 characters or less",
+    "nameMaxLength": "Cycle pattern name must be 20 characters or less",
+    "nameInvalidChars": "Cycle pattern name contains prohibited characters",
+    "nameRequired": "Cycle pattern name has not been entered",
     "noteMaxLength": "Cycle pattern description must be 50 characters or less",
+    "noteInvalidChars": "Cycle pattern description contains prohibited characters",
     "totalTimeInvalid": "Set the total surveillance time for the cycle pattern information to 30 or 60 minutes"
   }
 }

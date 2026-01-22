@@ -2,6 +2,8 @@ import z from "zod";
 
 import type { TFunction } from "i18next";
 
+import { PROHIBITED_CHARS_REGEX } from "@/lib/constants";
+
 export const cyclePatternItemSchema = z.object({
   cycleSurveillanceOrder: z.coerce.number(),
   cycleSurveillanceTime: z.coerce.number(),
@@ -9,12 +11,23 @@ export const cyclePatternItemSchema = z.object({
 
 export const cyclePatternEditSchema = (t: TFunction) =>
   z.object({
-    cyclePatternId: z.number().int().optional(), // >= 0 = update mode
+    cyclePatternId: z.number().int().optional(), // update mode
+
     cyclePatternName: z
       .string({ error: t("validation.nameRequired") })
       .min(1, t("validation.nameRequired"))
-      .max(16, t("validation.nameMaxLength")),
-    note: z.string().max(50, t("validation.noteMaxLength")).optional(),
+      .max(20, t("validation.nameMaxLength"))
+      .refine((val) => !PROHIBITED_CHARS_REGEX.test(val), {
+        message: t("validation.nameInvalidChars"),
+      }),
+    note: z
+      .string()
+      .max(50, t("validation.noteMaxLength"))
+      .refine((val) => !PROHIBITED_CHARS_REGEX.test(val), {
+        message: t("validation.noteInvalidChars"),
+      })
+      .optional(),
+
     cycleSurveillanceTimes: z
       .array(cyclePatternItemSchema)
       .refine((items) => {

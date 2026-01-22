@@ -37,7 +37,6 @@ export const OCyclePatternEditRegistration = ({ form, isUpdate }: Props) => {
                       placeholder={t("form.id.placeholder")}
                       value={field.value}
                       onChange={field.onChange}
-                      maxLength={16}
                     />
                     {fieldState.invalid && <AFieldError errors={[fieldState.error]} />}
                   </AField>
@@ -57,7 +56,6 @@ export const OCyclePatternEditRegistration = ({ form, isUpdate }: Props) => {
                     value={field.value}
                     onChange={field.onChange}
                     aria-invalid={fieldState.invalid}
-                    maxLength={16}
                   />
                   {fieldState.invalid && <AFieldError errors={[fieldState.error]} />}
                 </AField>
@@ -77,7 +75,6 @@ export const OCyclePatternEditRegistration = ({ form, isUpdate }: Props) => {
                     className="resize-none"
                     value={field.value}
                     onChange={field.onChange}
-                    maxLength={50}
                   />
                   {fieldState.invalid && <AFieldError errors={[fieldState.error]} />}
                 </AField>
