@@ -647,6 +647,7 @@ export const dashboardRouteConfig: RouteConfig[] = [
         menuId: 999,
         path: ROUTES.DASHBOARD.UTILITY.CYCLE_PATTERN_LIST,
         title: "sidebar.utility.cyclePatternList",
+        breadcrumbTitle: "breadcrumb.utility.cyclePatternList",
         showInSidebar: true,
         component: CyclePatternListPage,
         children: [

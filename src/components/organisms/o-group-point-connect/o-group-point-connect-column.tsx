@@ -22,7 +22,6 @@ export function getPointConnectColumns({
   const isRegister = mode === "register";
 
   return [
-    /* ===== Point ID ===== */
     {
       accessorKey: "pointId",
       minSize: 120,
@@ -30,7 +29,6 @@ export function getPointConnectColumns({
       cell: ({ row }) => <Body2>{row.original.pointId}</Body2>,
     },
 
-    /* ===== Point Name ===== */
     {
       accessorKey: "pointName",
       minSize: 240,
@@ -38,7 +36,6 @@ export function getPointConnectColumns({
       cell: ({ row }) => <Body2>{row.original.pointName}</Body2>,
     },
 
-    /* ===== Data Type ===== */
     {
       accessorKey: "dataType",
       minSize: 180,
@@ -46,7 +43,6 @@ export function getPointConnectColumns({
       cell: ({ row }) => <Body2>{row.original.dataType}</Body2>,
     },
 
-    /* ===== Unit ===== */
     {
       accessorKey: "unit",
       minSize: 120,
@@ -54,7 +50,6 @@ export function getPointConnectColumns({
       cell: ({ row }) => <Body2>{row.original.unit}</Body2>,
     },
 
-    /* ===== Action (+ / -) ===== */
     {
       id: "action",
       header: () => null,
