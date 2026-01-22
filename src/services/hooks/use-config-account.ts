@@ -83,7 +83,7 @@ export const usePostSimpleGraphPointConfig = () => {
   return useMutation<
     ApiResponse<SimpleGraphPointConfig[]>,
     AxiosError<ApiResponse<null>>,
-    SimpleGraphPointConfigRequest
+    SimpleGraphPointConfigRequest[]
   >({
     mutationFn: (payload) => accountService.postSimpleGraphPointConfig(payload),
     onSuccess: (data) => {

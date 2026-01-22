@@ -24,12 +24,14 @@ interface PointSelectionDialogProps {
   open: boolean;
   onOpenChange: (open: boolean) => void;
   onConfirm?: (selectedPoints: Record<string, string[]>) => void;
+  initialSelectedPoints?: Record<string, string[]>;
 }
 
 export const OPointSelectionDialog = ({
   open,
   onOpenChange,
   onConfirm,
+  initialSelectedPoints,
 }: PointSelectionDialogProps) => {
   const { t } = useTranslation("account");
   const [selectedPoints, setSelectedPoints] = useState<Record<string, string[]>>({});
@@ -58,20 +60,20 @@ export const OPointSelectionDialog = ({
     {
       id: "managementGraph",
       labelKey: "functionSettings.managementGraph",
-      showUnit: true,
+      showUnit: false,
       points: managementGraphQuery.data || [],
-    },
-    {
-      id: "trendGraph",
-      labelKey: "functionSettings.trendGraph",
-      showUnit: true,
-      points: trendGraphQuery.data || [],
     },
     {
       id: "officialDemand",
       labelKey: "functionSettings.officialDemand",
-      showUnit: true,
+      showUnit: false,
       points: officialDemandQuery.data || [],
+    },
+    {
+      id: "trendGraph",
+      labelKey: "functionSettings.trendGraph",
+      showUnit: false,
+      points: trendGraphQuery.data || [],
     },
   ];
 
@@ -82,19 +84,25 @@ export const OPointSelectionDialog = ({
     trendGraphQuery.isLoading ||
     officialDemandQuery.isLoading;
 
-  // Sync selectedPoints with isFavorite from API when dialog opens
+  // Sync selectedPoints with initialSelectedPoints or isFavorite from API when dialog opens
   useEffect(() => {
     if (open && !isLoading) {
-      const initialSelected: Record<string, string[]> = {};
-      sections.forEach((section) => {
-        initialSelected[section.id] = section.points
-          .filter((p) => p.isFavorite)
-          .map((p) => String(p.pointId));
-      });
-      setSelectedPoints(initialSelected);
+      if (initialSelectedPoints && Object.keys(initialSelectedPoints).length > 0) {
+        // Use initialSelectedPoints from parent if provided
+        setSelectedPoints(initialSelectedPoints);
+      } else {
+        // Fallback to API data
+        const initialSelected: Record<string, string[]> = {};
+        sections.forEach((section) => {
+          initialSelected[section.id] = section.points
+            .filter((p) => p.isFavorite)
+            .map((p) => String(p.pointId));
+        });
+        setSelectedPoints(initialSelected);
+      }
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [open, isLoading]);
+  }, [open, isLoading, initialSelectedPoints]);
 
   const handleCheckboxChange = (sectionId: string, pointId: string, checked: boolean) => {
     setSelectedPoints((prev) => {
@@ -155,32 +163,36 @@ export const OPointSelectionDialog = ({
         <APageLoading />
       ) : (
         /* Grid layout for sections */
-        <div className="grid grid-cols-3 gap-4">
-          {/* First row: 2 sections */}
-          {sections.slice(0, 2).map((section) => (
-            <PointSection
-              key={section.id}
-              section={section}
-              selectedPoints={selectedPoints[section.id] || []}
-              onCheckboxChange={(pointId, checked) =>
-                handleCheckboxChange(section.id, pointId, checked)
-              }
-              t={t}
-            />
-          ))}
-          <div /> {/* Empty cell for grid alignment */}
-          {/* Second row: 3 sections */}
-          {sections.slice(2).map((section) => (
-            <PointSection
-              key={section.id}
-              section={section}
-              selectedPoints={selectedPoints[section.id] || []}
-              onCheckboxChange={(pointId, checked) =>
-                handleCheckboxChange(section.id, pointId, checked)
-              }
-              t={t}
-            />
-          ))}
+        <div className="flex flex-col gap-6">
+          {/* First two sections: Each takes full width */}
+          <div className="flex flex-col-2 gap-6">
+            {sections.slice(0, 2).map((section) => (
+              <PointSection
+                key={section.id}
+                section={section}
+                selectedPoints={selectedPoints[section.id] || []}
+                onCheckboxChange={(pointId, checked) =>
+                  handleCheckboxChange(section.id, pointId, checked)
+                }
+                t={t}
+              />
+            ))}
+          </div>
+
+          {/* Remaining sections: Grid with max 3 columns */}
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+            {sections.slice(2).map((section) => (
+              <PointSection
+                key={section.id}
+                section={section}
+                selectedPoints={selectedPoints[section.id] || []}
+                onCheckboxChange={(pointId, checked) =>
+                  handleCheckboxChange(section.id, pointId, checked)
+                }
+                t={t}
+              />
+            ))}
+          </div>
         </div>
       )}
     </ADialog>
@@ -199,7 +211,7 @@ const PointSection = ({ section, selectedPoints, onCheckboxChange, t }: PointSec
   const hasPoints = section.points.length > 0;
 
   return (
-    <div className="flex flex-col gap-2">
+    <div className="flex flex-col gap-2 w-full">
       {/* Header Title - Outside the table container */}
       <Subtitle1 className="text-foreground font-medium">{t(section.labelKey)}</Subtitle1>
 
@@ -221,7 +233,7 @@ const PointSection = ({ section, selectedPoints, onCheckboxChange, t }: PointSec
             {t("pointSelection.pointName", "ポイント名称")}
           </Body2>
           {section.showUnit && (
-            <Body2 className="text-foreground font-medium text-right">
+            <Body2 className="text-foreground font-medium">
               {t("pointSelection.unit", "単位")}
             </Body2>
           )}
@@ -253,7 +265,7 @@ const PointSection = ({ section, selectedPoints, onCheckboxChange, t }: PointSec
                   <Body2 className="text-foreground">{point.pointId}</Body2>
                   <Body2 className="text-foreground truncate">{point.pointName}</Body2>
                   {section.showUnit && point.unitName && (
-                    <Body2 className="text-foreground text-right">{point.unitName}</Body2>
+                    <Body2 className="text-foreground">{point.unitName}</Body2>
                   )}
                 </div>
               ))}

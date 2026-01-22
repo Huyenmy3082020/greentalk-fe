@@ -26,9 +26,9 @@
   },
   "sidebar": {
     "simpleGraph": {
-      "root": "Biểu đồ đơn giản",
-      "simpleDemand": "Nhu cầu đơn giản",
-      "simpleDemandNoLogin": "Nhu cầu đơn giản (Không cần đăng nhập)"
+      "root": "Biểu đồ giản lược",
+      "simpleDemand": "Biểu đồ giản lược",
+      "simpleDemandNoLogin": "Biểu đồ giản lược (Không cần đăng nhập)"
     },
     "demandGraph": {
       "root": "Biểu đồ nhu cầu",

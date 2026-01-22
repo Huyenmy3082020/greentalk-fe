@@ -1,6 +1,6 @@
 export const DATE_FORMATS = {
-  DISPLAY: "dd/MM/yyyy",
-  DISPLAY_WITH_TIME: "dd/MM/yyyy HH:mm",
+  DISPLAY: "yyyy/MM/dd",
+  DISPLAY_WITH_TIME: "yyyy/MM/dd HH:mm:ss",
   API: "yyyy-MM-dd",
   API_WITH_TIME: "yyyy-MM-dd'T'HH:mm:ss",
 } as const;

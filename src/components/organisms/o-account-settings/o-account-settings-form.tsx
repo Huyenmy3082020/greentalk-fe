@@ -6,21 +6,29 @@ import { useTranslation } from "react-i18next";
 import { accountSettingsSchema, type AccountSettingsFormData } from "./o-account-settings-schema";
 import { OAlarmSettingsTab } from "./o-alarm-settings-tab";
 import { OChangePasswordDialog } from "./o-change-password-dialog";
-import { OFunctionSettingsTab } from "./o-function-settings-tab";
+import { OFunctionSettingsTab, type FunctionSettingsState } from "./o-function-settings-tab";
 import OInformationSettingsTab from "./o-information-settings-tab";
-
-import type { EmailPointConfig } from "@/types";
 
 import { AButton } from "@/components/atoms/a-button";
 import { APageLoading } from "@/components/atoms/a-loading";
 import { ATabs } from "@/components/atoms/a-tabs";
 import { useI18nForm } from "@/hooks";
+// import { notification } from "@/lib/notification";
 import { useChangeInformation } from "@/services/hooks/use-change-information";
 import {
   useGetEmailPointConfig,
   usePostEmailPointConfig,
+  usePostFavoritePointConfig,
+  usePostSimpleGraphPointConfig,
 } from "@/services/hooks/use-config-account";
 import { useGetProfile } from "@/services/hooks/use-get-profile";
+import {
+  MenuId,
+  SECTION_TO_MENU_ID,
+  type EmailPointConfig,
+  type FavoritePointConfigRequest,
+  type SimpleGraphPointConfigRequest,
+} from "@/types";
 
 export const OAccountSettingsForm = () => {
   const { t } = useTranslation("account");
@@ -30,8 +38,20 @@ export const OAccountSettingsForm = () => {
   const { data: profile, isLoading: isLoadingProfile } = useGetProfile();
   const changeInformationMutation = useChangeInformation();
   const { data: emailPointConfig, isLoading: isLoadingEmailConfig } = useGetEmailPointConfig();
-  const { mutate: updateEmailPointConfig, isPending: isUpdatingEmailConfig } =
+  const { mutateAsync: updateEmailPointConfigAsync, isPending: isUpdatingEmailConfig } =
     usePostEmailPointConfig();
+  const { mutateAsync: postFavoritePointConfigAsync, isPending: isPostingFavoriteConfig } =
+    usePostFavoritePointConfig();
+  const { mutateAsync: postSimpleGraphPointConfigAsync, isPending: isPostingSimpleGraphConfig } =
+    usePostSimpleGraphPointConfig();
+
+  // State for function settings (pending selections from dialogs)
+  const [functionSettingsState, setFunctionSettingsState] = React.useState<FunctionSettingsState>({
+    favoritePoints: {},
+    simpleGraphPoints: [],
+    isFavoritePointsDirty: false,
+    isSimpleGraphPointsDirty: false,
+  });
 
   // Create memoized schema for i18n support
   const schema = useMemo(() => accountSettingsSchema(t), [t]);
@@ -45,9 +65,9 @@ export const OAccountSettingsForm = () => {
       menuItemId: 0,
       popupEnabled: true,
       emailConfigs: [
-        { email: "", startTime: 8, endTime: 15, daysOfWeek: [] },
-        { email: "", startTime: 8, endTime: 15, daysOfWeek: [] },
-        { email: "", startTime: 8, endTime: 15, daysOfWeek: [] },
+        { email: "", startTime: 0, endTime: 0, daysOfWeek: [] },
+        { email: "", startTime: 0, endTime: 0, daysOfWeek: [] },
+        { email: "", startTime: 0, endTime: 0, daysOfWeek: [] },
       ],
     },
   });
@@ -68,7 +88,7 @@ export const OAccountSettingsForm = () => {
   React.useEffect(() => {
     if (emailPointConfig && emailPointConfig.emailAlertConfigList.length > 0) {
       // Always create 3 email configs (UI requirement)
-      const emptyConfig = { email: "", startTime: 8, endTime: 15, daysOfWeek: [] };
+      const emptyConfig = { email: "", startTime: 0, endTime: 0, daysOfWeek: [] };
       const transformedConfigs = [emptyConfig, emptyConfig, emptyConfig].map((defaultItem, idx) => {
         const apiItem = emailPointConfig.emailAlertConfigList[idx];
         if (!apiItem) return defaultItem; // Keep empty if no API data for this position
@@ -102,54 +122,113 @@ export const OAccountSettingsForm = () => {
     return <div>{t("noProfile")}</div>;
   }
 
-  const handleSubmit = form.handleSubmit((data) => {
-    switch (activeTab) {
-      case "basicInfo":
-        // Update basic information (username and initial screen)
-        changeInformationMutation.mutate({
-          username: data.username,
-          menuItemId: data.menuItemId,
-        });
-        break;
-
-      case "managementSettings": {
-        // Transform form data to API payload for email alarm settings
-        const emailPayload: EmailPointConfig = {
-          userPopupEffective: data.popupEnabled,
-          emailAlertConfigList: data.emailConfigs.map((config) => ({
-            emailAddress: config.email,
-            fromSendTime: config.startTime,
-            toSendTime: config.endTime,
-            useDay: {
-              MONDAY: config.daysOfWeek.includes(1),
-              TUESDAY: config.daysOfWeek.includes(2),
-              WEDNESDAY: config.daysOfWeek.includes(3),
-              THURSDAY: config.daysOfWeek.includes(4),
-              FRIDAY: config.daysOfWeek.includes(5),
-              SATURDAY: config.daysOfWeek.includes(6),
-              SUNDAY: config.daysOfWeek.includes(0),
-            },
-            // useHoliday: "0",
-            // useHolidayFlg: "0",
-            // holidayGroupId: "1",
-          })),
-        };
-
-        updateEmailPointConfig(emailPayload);
-        break;
-      }
-
-      case "functionSettings":
-        // TODO: Implement function settings API call
-        // Will be added later
-        break;
-
-      default:
-        break;
-    }
+  // Handler for basicInfo tab
+  const handleBasicInfoSubmit = form.handleSubmit(async (data) => {
+    await changeInformationMutation.mutateAsync({
+      username: data.username,
+      menuItemId: data.menuItemId,
+    });
+    form.resetField("username", { defaultValue: data.username });
+    form.resetField("menuItemId", { defaultValue: data.menuItemId });
   });
 
-  const isSubmitting = changeInformationMutation.isPending || isUpdatingEmailConfig;
+  // Handler for managementSettings tab
+  const handleManagementSettingsSubmit = form.handleSubmit(async (data) => {
+    const emailPayload: EmailPointConfig = {
+      userPopupEffective: data.popupEnabled,
+      emailAlertConfigList: data.emailConfigs.map((config) => ({
+        emailAddress: config.email,
+        fromSendTime: config.startTime,
+        toSendTime: config.endTime,
+        useDay: {
+          MONDAY: config.daysOfWeek.includes(1),
+          TUESDAY: config.daysOfWeek.includes(2),
+          WEDNESDAY: config.daysOfWeek.includes(3),
+          THURSDAY: config.daysOfWeek.includes(4),
+          FRIDAY: config.daysOfWeek.includes(5),
+          SATURDAY: config.daysOfWeek.includes(6),
+          SUNDAY: config.daysOfWeek.includes(0),
+        },
+      })),
+    };
+    await updateEmailPointConfigAsync(emailPayload);
+    form.resetField("popupEnabled", { defaultValue: data.popupEnabled });
+    form.resetField("emailConfigs", { defaultValue: data.emailConfigs });
+  });
+
+  // Handler for functionSettings tab
+  const handleFunctionSettingsSubmit = async () => {
+    // Always call favorite points API if dirty (even if empty array - user wants to clear)
+    if (functionSettingsState.isFavoritePointsDirty) {
+      const allFavoriteRequests = Object.entries(functionSettingsState.favoritePoints).flatMap(
+        ([sectionId, pointIds]) => {
+          const menuId = SECTION_TO_MENU_ID[sectionId];
+          if (!menuId) return [];
+
+          return pointIds
+            .map((pointIdStr) => {
+              const pointId = parseInt(pointIdStr, 10);
+              if (isNaN(pointId)) return null;
+              return { pointId, menuItemId: menuId as string };
+            })
+            .filter((req): req is FavoritePointConfigRequest => req !== null);
+        },
+      );
+
+      await postFavoritePointConfigAsync(allFavoriteRequests);
+      // Reset only the favorite dirty flag after successful save
+      setFunctionSettingsState((prev) => ({
+        ...prev,
+        isFavoritePointsDirty: false,
+      }));
+    }
+
+    // Always call simple graph API if dirty (even if empty array - user wants to clear)
+    if (functionSettingsState.isSimpleGraphPointsDirty) {
+      const simpleGraphRequests = functionSettingsState.simpleGraphPoints
+        .map((pointIdStr) => {
+          const pointId = parseInt(pointIdStr, 10);
+          if (isNaN(pointId)) return null;
+          return { pointId, menuItemId: MenuId.TREND as string };
+        })
+        .filter((req): req is SimpleGraphPointConfigRequest => req !== null);
+
+      await postSimpleGraphPointConfigAsync(simpleGraphRequests);
+      // Reset only the simple graph dirty flag after successful save
+      setFunctionSettingsState((prev) => ({
+        ...prev,
+        isSimpleGraphPointsDirty: false,
+      }));
+    }
+  };
+
+  // Get submit handler and loading state based on active tab
+  const getSubmitConfig = () => {
+    switch (activeTab) {
+      case "basicInfo":
+        return {
+          handler: handleBasicInfoSubmit,
+          isLoading: changeInformationMutation.isPending,
+        };
+      case "managementSettings":
+        return {
+          handler: handleManagementSettingsSubmit,
+          isLoading: isUpdatingEmailConfig,
+        };
+      case "functionSettings":
+        return {
+          handler: handleFunctionSettingsSubmit,
+          isLoading: isPostingFavoriteConfig || isPostingSimpleGraphConfig,
+        };
+      default:
+        return {
+          handler: handleBasicInfoSubmit,
+          isLoading: false,
+        };
+    }
+  };
+
+  const { handler: activeHandler, isLoading: isSubmitting } = getSubmitConfig();
 
   const tabs = [
     {
@@ -171,7 +250,12 @@ export const OAccountSettingsForm = () => {
     {
       value: "functionSettings",
       label: t("tabs.functionSettings"),
-      content: <OFunctionSettingsTab />,
+      content: (
+        <OFunctionSettingsTab
+          onStateChange={setFunctionSettingsState}
+          initialState={functionSettingsState}
+        />
+      ),
     },
   ];
 
@@ -187,7 +271,7 @@ export const OAccountSettingsForm = () => {
             <AButton
               type="submit"
               className="bg-primary hover:bg-primary/90 text-primary-foreground px-12 h-10"
-              onClick={handleSubmit}
+              onClick={activeHandler}
               loading={isSubmitting}
             >
               {t("buttons.register")}

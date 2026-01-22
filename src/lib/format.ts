@@ -1,3 +1,7 @@
+import { format, isValid } from "date-fns";
+
+import { DATE_FORMATS } from "./configs/date-format";
+
 export function formatDate(
   date: Date | string | number | undefined,
   opts: Intl.DateTimeFormatOptions = {},
@@ -16,19 +20,30 @@ export function formatDate(
   }
 }
 
-export function formatDateTime(date: Date | string | number | undefined) {
+export function formatDateTime(
+  date: Date | string | number | undefined,
+  formatStr: string = DATE_FORMATS.DISPLAY_WITH_TIME,
+) {
   if (!date) return "";
 
   try {
-    const d = new Date(date);
-    const year = d.getFullYear();
-    const month = String(d.getMonth() + 1).padStart(2, "0");
-    const day = String(d.getDate()).padStart(2, "0");
-    const hours = String(d.getHours()).padStart(2, "0");
-    const minutes = String(d.getMinutes()).padStart(2, "0");
-    const seconds = String(d.getSeconds()).padStart(2, "0");
+    let d = new Date(date);
 
-    return `${year}-${month}-${day} ${hours}:${minutes}:${seconds}`;
+    // Fallback for Safari/Mobile browsers
+    if (!isValid(d) && typeof date === "string") {
+      // Attempt to convert "yyyy/MM/dd HH:mm:ss" to ISO "yyyy-MM-ddTHH:mm:ss"
+      // This handles the user's specific case: "2026/01/22 11:26:33.766"
+      const isoLike = date.trim().replace(/\//g, "-").replace(" ", "T");
+      d = new Date(isoLike);
+
+      // If still invalid, try the slash fallback (standard Safari preferance for simple dates)
+      if (!isValid(d)) {
+        d = new Date(date.replace(/-/g, "/"));
+      }
+    }
+
+    if (!isValid(d)) return "";
+    return format(d, formatStr);
   } catch {
     return "";
   }

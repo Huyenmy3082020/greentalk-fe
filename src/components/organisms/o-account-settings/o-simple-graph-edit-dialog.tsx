@@ -15,26 +15,34 @@ interface SimpleGraphEditDialogProps {
   open: boolean;
   onOpenChange: (open: boolean) => void;
   onConfirm?: (selectedPoints: string[]) => void;
+  initialSelectedPoints?: string[];
 }
 
 export const OSimpleGraphEditDialog = ({
   open,
   onOpenChange,
   onConfirm,
+  initialSelectedPoints,
 }: SimpleGraphEditDialogProps) => {
   const { t } = useTranslation("account");
   const [selectedPoints, setSelectedPoints] = React.useState<string[]>([]);
 
   const { data: points = [], isLoading } = useGetSimpleGraphPointConfig();
 
-  // Initialize selected points from API data
+  // Initialize selected points from props or API data
   useEffect(() => {
     if (open && !isLoading) {
-      const initialSelected = points.filter((p) => p.isFavorite).map((p) => String(p.pointId));
-      setSelectedPoints(initialSelected);
+      if (initialSelectedPoints && initialSelectedPoints.length > 0) {
+        // Use initialSelectedPoints from parent if provided
+        setSelectedPoints(initialSelectedPoints);
+      } else {
+        // Fallback to API data
+        const initialSelected = points.filter((p) => p.isFavorite).map((p) => String(p.pointId));
+        setSelectedPoints(initialSelected);
+      }
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [open, isLoading]);
+  }, [open, isLoading, initialSelectedPoints]);
 
   const handleCheckboxChange = (pointId: string, checked: boolean) => {
     setSelectedPoints((prev) => {
@@ -61,7 +69,7 @@ export const OSimpleGraphEditDialog = ({
       open={open}
       onOpenChange={onOpenChange}
       title={t("functionSettings.simpleGraph", "簡易グラフ")}
-      className="w-full max-w-[720px]"
+      className="w-full md:w-[720px] md:max-w-[720px]"
       onCancel={handleCancel}
       onConfirm={handleConfirm}
       cancelText={t("pointSelection.cancel", "中止")}
@@ -96,7 +104,7 @@ export const OSimpleGraphEditDialog = ({
         /* Table Container */
         <div className="flex flex-col border border-gray-200 rounded-lg overflow-hidden bg-white">
           {/* Table header */}
-          <div className="grid grid-cols-[48px_120px_1fr] items-center px-4 py-3 bg-[#F2F2F2] border-b border-gray-200">
+          <div className="grid grid-cols-[48px_120px_1fr] items-center px-4 py-3 bg-[#F2F2F2] border-b border-gray-200 mx-4 mt-4 rounded-lg">
             <div className="flex items-center justify-center">
               {/* Empty for checkbox alignment */}
             </div>

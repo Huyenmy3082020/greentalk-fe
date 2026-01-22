@@ -1,31 +1,31 @@
 {
-  "title": "Chỉnh Sửa Tài Khoản",
+  "title": "Chỉnh sửa tài khoản",
   "tabs": {
-    "basicInfo": "Thông Tin Cơ Bản",
-    "managementSettings": "Cài Đặt Quản Lý",
-    "functionSettings": "Cài Đặt Chức Năng"
+    "basicInfo": "Thông tin cơ bản",
+    "managementSettings": "Cấu hình cảnh báo",
+    "functionSettings": "Cấu hình chức năng"
   },
   "fields": {
-    "userId": "ID Người Dùng",
-    "userName": "Tên Người Dùng",
-    "userType": "Loại Người Dùng",
-    "password": "Mật Khẩu",
-    "initialScreen": "Chọn Màn Hình Khởi Động Sau Đăng Nhập"
+    "userId": "ID người dùng",
+    "userName": "Tên người dùng",
+    "userType": "Loại người dùng",
+    "password": "Mật khẩu",
+    "initialScreen": "Chọn màn hình đầu tiên sau đăng nhập"
   },
   "buttons": {
-    "register": "Đăng Ký",
-    "change": "Thay Đổi"
+    "register": "Đăng ký",
+    "change": "Thay đổi"
   },
   "changePassword": {
-    "title": "Đổi Mật Khẩu",
+    "title": "Đổi mật khẩu",
     "fields": {
-      "currentPassword": "Mật Khẩu Hiện Tại",
-      "newPassword": "Mật Khẩu Mới",
+      "currentPassword": "Mật khẩu hiện tại",
+      "newPassword": "Mật khẩu mới",
       "confirmNewPassword": "Mật khẩu mới (xác nhận lại)"
     },
     "buttons": {
       "cancel": "Hủy",
-      "set": "Thiết Lập"
+      "set": "Thiết lập"
     },
     "validation": {
       "requiredCurrentPassword": "Mật khẩu hiện tại là bắt buộc.",
@@ -41,16 +41,16 @@
     }
   },
   "alarmSettings": {
-    "popupToggle": "Thông Báo Popup",
+    "popupToggle": "Bật popup cảnh báo",
     "emailSection": {
-      "title1": "Địa Chỉ Email 1",
-      "title2": "Địa Chỉ Email 2",
-      "title3": "Địa Chỉ Email 3",
-      "emailLabel": "Địa Chỉ Email",
+      "title1": "Địa chỉ email 1",
+      "title2": "Địa chỉ email 2",
+      "title3": "Địa chỉ email 3",
+      "emailLabel": "Địa chỉ email",
       "emailPlaceholder": "example@email.com",
-      "startTime": "Giờ Bắt Đầu",
-      "endTime": "Giờ Kết Thúc",
-      "days": "Ngày Trong Tuần"
+      "startTime": "Giờ bắt đầu",
+      "endTime": "Giờ kết thúc",
+      "days": "Ngày gửi"
     }
   },
   "days": {
@@ -63,28 +63,28 @@
     "saturday": "Thứ bảy"
   },
   "initialScreenOptions": {
-    "accountSettings": "Cài Đặt Tài Khoản",
-    "trendGraph": "Biểu Đồ Xu Hướng",
-    "simpleGraph": "Biểu Đồ Đơn Giản",
-    "demandGraph": "Biểu Đồ Nhu Cầu",
-    "managementGraph": "Biểu Đồ Quản Lý",
-    "list": "Danh Sách"
+    "accountSettings": "Cài đặt tài khoản",
+    "trendGraph": "Biểu đồ xu hướng",
+    "simpleGraph": "Biểu đồ đơn giản",
+    "demandGraph": "Biểu đồ nhu cầu",
+    "managementGraph": "Biểu đồ quản lý",
+    "list": "Danh sách"
   },
   "functionSettings": {
-    "favoritePointSelection": "Chọn Điểm Yêu Thích",
-    "simpleGraphPointSelection": "Chọn Điểm Biểu Đồ Đơn Giản",
+    "favoritePointSelection": "Chọn điểm yêu thích",
+    "simpleGraphPointSelection": "Chọn điểm cho biểu đồ giản lược",
     "select": "Chọn",
-    "demandGraph30min": "Biểu Đồ Nhu Cầu 30 phút",
-    "demandGraph60min": "Biểu Đồ Nhu Cầu 60 phút",
-    "managementGraph": "Biểu Đồ Quản Lý",
-    "simpleGraph": "Biểu Đồ Đơn Giản",
-    "trendGraph": "Biểu Đồ Xu Hướng",
-    "officialDemand": "Nhu Cầu Chính Thức",
+    "demandGraph30min": "Biểu đồ nhu cầu 30 phút",
+    "demandGraph60min": "Biểu đồ nhu cầu 60 phút",
+    "managementGraph": "Biểu đồ quản lý",
+    "simpleGraph": "Biểu đồ giản lược",
+    "trendGraph": "Biểu đồ xu hướng",
+    "officialDemand": "Biểu đồ giản lược",
     "noPointsSelected": "Chưa chọn điểm nào"
   },
   "pointSelection": {
-    "pointId": "ID Điểm",
-    "pointName": "Tên Điểm",
+    "pointId": "ID điểm",
+    "pointName": "Tên điểm",
     "unit": "Đơn vị",
     "noPoints": "Không có điểm nào.",
     "cancel": "Hủy",
@@ -95,7 +95,7 @@
     "usernameMaxLength": "Tên người dùng không vượt quá 24 ký tự.",
     "usernameInvalidChars": "Tên người dùng chứa ký tự không hợp lệ.",
     "emailInvalid": "Vui lòng nhập địa chỉ email hợp lệ.",
-    "emailMaxLength": "Địa chỉ email không vượt quá 255 ký tự."
+    "emailMaxLength": "Địa chỉ email không vượt quá 256 ký tự."
   },
   "noProfile": "Không tìm thấy hồ sơ"
 }
