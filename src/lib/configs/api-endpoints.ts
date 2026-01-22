@@ -36,8 +36,8 @@ export const API_ENDPOINTS = {
     GET_LIST: "/point-control/list",
   },
   USER: {
-    GET_LIST: "/user/list",
-    DELETE: (userId: string) => `/user/delete/${userId}`,
+    GET_LIST: "/user/search",
+    DELETE: "/user/delete",
   },
   CYCLE_PATTERN: {
     GET_LIST: "/cycle-pattern/search",

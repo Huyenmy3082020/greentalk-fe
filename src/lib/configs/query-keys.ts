@@ -1,4 +1,9 @@
-import type { CyclePatternRequest, DeviceFilterQuery, PointInfoListRequest } from "@/types";
+import type {
+  CyclePatternRequest,
+  DeviceFilterQuery,
+  PointInfoListRequest,
+  UserFilter,
+} from "@/types";
 
 /**
  * Centralized query key definitions.
@@ -54,7 +59,7 @@ export const QUERY_KEYS = {
     GET_LIST: ["point-control", "lists"] as const,
   },
   USER: {
-    LIST: ["user", "list"] as const,
+    LIST: (filter?: UserFilter) => ["user", "list", { ...filter }] as const,
   },
   CYCLE_PATTERN: {
     GET_LIST: (payload?: CyclePatternRequest) =>

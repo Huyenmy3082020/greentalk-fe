@@ -5,7 +5,7 @@ export { useGetProfile } from "./use-get-profile";
 export { useChangeInformation } from "./use-change-information";
 export { useChangePassword } from "./use-change-password";
 export { usePointControlListInfo } from "./use-point-control";
-export { useListUser } from "./use-list-user";
+export { useListUserQuery } from "./use-list-user";
 export { useCyclePatternQuery, useCyclePatternMutations } from "./use-cycle-pattern";
 export { usePointGroupQuery } from "./use-point-group";
 export { useDataTypeQuery } from "./use-data-type";

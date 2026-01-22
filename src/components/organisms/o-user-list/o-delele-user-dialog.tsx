@@ -1,9 +1,7 @@
-import { useTranslation } from "react-i18next";
-
-import type { User } from "@/types";
+import type { User, UserDeleteRequest } from "@/types";
 import type { Row } from "@tanstack/react-table";
 
-import { AAlertDialog } from "@/components/atoms/a-alert-dialog";
+import { MConfirmDeleteDialog } from "@/components/molecules/m-dialog";
 import { useUserMutations } from "@/services/hooks/use-list-user";
 
 interface ODeleteUserDialogProps {
@@ -19,26 +17,24 @@ export const ODeleteUserDialog = ({
   onOpenChange,
   onSuccess,
 }: ODeleteUserDialogProps) => {
-  const { t } = useTranslation("user");
-  const { removeMany, isDeleting } = useUserMutations();
+  const { remove, isDeleting } = useUserMutations();
 
   const handleDeleteUser = async () => {
-    await removeMany(users.map((u) => u.userId));
+    const dto: UserDeleteRequest = {
+      userIdList: users.map((user) => String(user.userId)),
+    };
+
+    await remove(dto);
     onSuccess?.();
     onOpenChange?.(false);
   };
 
   return (
-    <AAlertDialog
+    <MConfirmDeleteDialog
       open={open}
       onOpenChange={onOpenChange}
-      title={t("confirmDelete.title")}
-      cancelText={t("confirmDelete.cancel")}
-      actionText={t("confirmDelete.confirm")}
-      description={t("confirmDelete.message")}
-      actionButtonProps={{ disabled: isDeleting }}
-      onAction={handleDeleteUser}
-      variant="destructive"
+      onDelete={handleDeleteUser}
+      isLoading={isDeleting}
     />
   );
 };
