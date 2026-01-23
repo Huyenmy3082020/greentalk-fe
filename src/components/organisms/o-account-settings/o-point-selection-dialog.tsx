@@ -111,7 +111,18 @@ export const OPointSelectionDialog = ({
   };
 
   const handleCancel = () => {
-    setSelectedPoints({});
+    if (initialSelectedPoints) {
+      setSelectedPoints(initialSelectedPoints);
+    } else {
+      // Fallback to defaults from sectionsData if no initial state passed
+      const initialSelected: Record<string, string[]> = {};
+      sections.forEach((section) => {
+        initialSelected[section.id] = section.points
+          .filter((p) => p.isFavorite)
+          .map((p) => String(p.pointId));
+      });
+      setSelectedPoints(initialSelected);
+    }
   };
 
   return (
