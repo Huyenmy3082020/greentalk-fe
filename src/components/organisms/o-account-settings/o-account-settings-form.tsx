@@ -160,54 +160,45 @@ export const OAccountSettingsForm = () => {
 
   // Handler for functionSettings tab
   const handleFunctionSettingsSubmit = async () => {
+    // Always collect all data and call API on every button click
     let allRequests: PointConfigRequest[] = [];
 
-    // Collect favorite points requests if dirty
-    if (functionSettingsState.isFavoritePointsDirty) {
-      const favoriteRequests = Object.entries(functionSettingsState.favoritePoints).flatMap(
-        ([sectionId, pointIds]) => {
-          const menuId = SECTION_TO_MENU_ID[sectionId];
-          if (!menuId) return [];
+    // Collect all favorite points requests
+    const favoriteRequests = Object.entries(functionSettingsState.favoritePoints).flatMap(
+      ([sectionId, pointIds]) => {
+        const menuId = SECTION_TO_MENU_ID[sectionId];
+        if (!menuId) return [];
 
-          return pointIds
-            .map((pointIdStr) => {
-              const pointId = parseInt(pointIdStr, 10);
-              if (isNaN(pointId)) return null;
-              return { pointId, menuItemId: menuId as string };
-            })
-            .filter((req): req is PointConfigRequest => req !== null);
-        },
-      );
-      allRequests = [...allRequests, ...favoriteRequests];
-    }
+        return pointIds
+          .map((pointIdStr) => {
+            const pointId = parseInt(pointIdStr, 10);
+            if (isNaN(pointId)) return null;
+            return { pointId, menuItemId: menuId as string };
+          })
+          .filter((req): req is PointConfigRequest => req !== null);
+      },
+    );
+    allRequests = [...allRequests, ...favoriteRequests];
 
-    // Collect simple graph requests if dirty
-    if (functionSettingsState.isSimpleGraphPointsDirty) {
-      const simpleGraphRequests = functionSettingsState.simpleGraphPoints
-        .map((pointIdStr) => {
-          const pointId = parseInt(pointIdStr, 10);
-          if (isNaN(pointId)) return null;
-          return { pointId, menuItemId: MenuId.SIMPLE_GRAPH as string };
-        })
-        .filter((req): req is PointConfigRequest => req !== null);
-      allRequests = [...allRequests, ...simpleGraphRequests];
-    }
+    // Collect all simple graph requests
+    const simpleGraphRequests = functionSettingsState.simpleGraphPoints
+      .map((pointIdStr) => {
+        const pointId = parseInt(pointIdStr, 10);
+        if (isNaN(pointId)) return null;
+        return { pointId, menuItemId: MenuId.SIMPLE_GRAPH as string };
+      })
+      .filter((req): req is PointConfigRequest => req !== null);
+    allRequests = [...allRequests, ...simpleGraphRequests];
 
-    // Call API if there are any changes (or if we need to clear everything)
-    // Note: The logic implies we only call API if at least one section is dirty.
-    if (
-      functionSettingsState.isFavoritePointsDirty ||
-      functionSettingsState.isSimpleGraphPointsDirty
-    ) {
-      await postPointConfigAsync(allRequests);
+    // Always call API (even with empty array to clear all points if needed)
+    await postPointConfigAsync(allRequests);
 
-      // Reset dirty flags
-      setFunctionSettingsState((prev) => ({
-        ...prev,
-        isFavoritePointsDirty: false,
-        isSimpleGraphPointsDirty: false,
-      }));
-    }
+    // Reset dirty flags after successful API call
+    setFunctionSettingsState((prev) => ({
+      ...prev,
+      isFavoritePointsDirty: false,
+      isSimpleGraphPointsDirty: false,
+    }));
   };
 
   // Get submit handler and loading state based on active tab
