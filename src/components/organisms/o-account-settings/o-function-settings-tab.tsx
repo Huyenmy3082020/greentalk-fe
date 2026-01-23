@@ -34,9 +34,6 @@ interface SectionData {
 export interface FunctionSettingsState {
   favoritePoints: Record<string, string[]>;
   simpleGraphPoints: string[];
-  // Dirty flags to track which dialog was modified
-  isFavoritePointsDirty: boolean;
-  isSimpleGraphPointsDirty: boolean;
 }
 
 interface OFunctionSettingsTabProps {
@@ -57,9 +54,6 @@ export const OFunctionSettingsTab = ({
     {},
   );
   const [localSimpleGraphPoints, setLocalSimpleGraphPoints] = React.useState<string[]>([]);
-  // Dirty flags to track which dialog was modified
-  const [isFavoritePointsDirty, setIsFavoritePointsDirty] = React.useState(false);
-  const [isSimpleGraphPointsDirty, setIsSimpleGraphPointsDirty] = React.useState(false);
 
   // Get current user for role-based access control
   const user = useAuthStore((s) => s.user);
@@ -101,7 +95,6 @@ export const OFunctionSettingsTab = ({
 
       if (hasParentFavoriteState) {
         setLocalFavoritePoints(initialState.favoritePoints);
-        setIsFavoritePointsDirty(initialState.isFavoritePointsDirty);
       } else {
         // Initialize from API data (first load)
         const initialFavorites: Record<string, string[]> = {};
@@ -115,7 +108,6 @@ export const OFunctionSettingsTab = ({
 
       if (hasParentSimpleGraphState) {
         setLocalSimpleGraphPoints(initialState.simpleGraphPoints);
-        setIsSimpleGraphPointsDirty(initialState.isSimpleGraphPointsDirty);
       } else {
         // Initialize from API data (first load)
         const initialSimpleGraph = (simpleGraphQuery.data || [])
@@ -132,16 +124,8 @@ export const OFunctionSettingsTab = ({
     onStateChange?.({
       favoritePoints: localFavoritePoints,
       simpleGraphPoints: localSimpleGraphPoints,
-      isFavoritePointsDirty,
-      isSimpleGraphPointsDirty,
     });
-  }, [
-    localFavoritePoints,
-    localSimpleGraphPoints,
-    isFavoritePointsDirty,
-    isSimpleGraphPointsDirty,
-    onStateChange,
-  ]);
+  }, [localFavoritePoints, localSimpleGraphPoints, onStateChange]);
 
   // Build sections data from local state (display points by looking up from API data)
   const sections: SectionData[] = [
@@ -185,13 +169,11 @@ export const OFunctionSettingsTab = ({
   // Handler for favorite point selection dialog - updates local state only
   const handleConfirmSelection = (selectedPoints: Record<string, string[]>) => {
     setLocalFavoritePoints(selectedPoints);
-    setIsFavoritePointsDirty(true);
   };
 
   // Handler for simple graph selection dialog - updates local state only
   const handleSimpleGraphConfirm = (selectedPoints: string[]) => {
     setLocalSimpleGraphPoints(selectedPoints);
-    setIsSimpleGraphPointsDirty(true);
   };
 
   if (isLoading) {

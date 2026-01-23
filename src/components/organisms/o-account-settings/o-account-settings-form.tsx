@@ -51,8 +51,6 @@ export const OAccountSettingsForm = () => {
   const [functionSettingsState, setFunctionSettingsState] = React.useState<FunctionSettingsState>({
     favoritePoints: {},
     simpleGraphPoints: [],
-    isFavoritePointsDirty: false,
-    isSimpleGraphPointsDirty: false,
   });
 
   // Create memoized schema for i18n support
@@ -192,13 +190,6 @@ export const OAccountSettingsForm = () => {
 
     // Always call API (even with empty array to clear all points if needed)
     await postPointConfigAsync(allRequests);
-
-    // Reset dirty flags after successful API call
-    setFunctionSettingsState((prev) => ({
-      ...prev,
-      isFavoritePointsDirty: false,
-      isSimpleGraphPointsDirty: false,
-    }));
   };
 
   // Get submit handler and loading state based on active tab
