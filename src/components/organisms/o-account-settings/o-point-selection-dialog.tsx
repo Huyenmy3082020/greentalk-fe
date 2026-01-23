@@ -3,6 +3,8 @@
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 
+import type { FavoritePointConfig } from "@/types";
+
 import { AButton } from "@/components/atoms/a-button";
 import { ADialog } from "@/components/atoms/a-dialog";
 import { APageLoading } from "@/components/atoms/a-loading";
@@ -10,8 +12,6 @@ import { Body2, ButtonText, Subtitle1 } from "@/components/atoms/a-typography";
 import { Checkbox } from "@/components/ui/checkbox";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { cn } from "@/lib/utils";
-import { useGetFavoritePointConfig } from "@/services/hooks/use-config-account";
-import { type FavoritePointConfig, MenuId } from "@/types";
 
 interface GraphSection {
   id: string;
@@ -25,6 +25,8 @@ interface PointSelectionDialogProps {
   onOpenChange: (open: boolean) => void;
   onConfirm?: (selectedPoints: Record<string, string[]>) => void;
   initialSelectedPoints?: Record<string, string[]>;
+  sectionsData: Record<string, FavoritePointConfig[]>;
+  isLoading?: boolean;
 }
 
 export const OPointSelectionDialog = ({
@@ -32,62 +34,51 @@ export const OPointSelectionDialog = ({
   onOpenChange,
   onConfirm,
   initialSelectedPoints,
+  sectionsData,
+  isLoading = false,
 }: PointSelectionDialogProps) => {
   const { t } = useTranslation("account");
   const [selectedPoints, setSelectedPoints] = useState<Record<string, string[]>>({});
 
-  // Fetch data using React Query hooks
-  const demandGraph30minQuery = useGetFavoritePointConfig(MenuId.DEMAND_30);
-  const demandGraph60minQuery = useGetFavoritePointConfig(MenuId.DEMAND_60);
-  const managementGraphQuery = useGetFavoritePointConfig(MenuId.PERFORMANCE);
-  const trendGraphQuery = useGetFavoritePointConfig(MenuId.TREND);
-  const officialDemandQuery = useGetFavoritePointConfig(MenuId.OFFICIAL_DEMAND);
-
   // Build sections from query results
+  // Build sections from props data
   const sections: GraphSection[] = [
     {
       id: "demandGraph30min",
       labelKey: "functionSettings.demandGraph30min",
       showUnit: true,
-      points: demandGraph30minQuery.data || [],
+      points: sectionsData.demandGraph30min || [],
     },
     {
       id: "demandGraph60min",
       labelKey: "functionSettings.demandGraph60min",
       showUnit: true,
-      points: demandGraph60minQuery.data || [],
+      points: sectionsData.demandGraph60min || [],
     },
     {
       id: "managementGraph",
       labelKey: "functionSettings.managementGraph",
       showUnit: false,
-      points: managementGraphQuery.data || [],
+      points: sectionsData.managementGraph || [],
     },
     {
       id: "officialDemand",
       labelKey: "functionSettings.officialDemand",
       showUnit: false,
-      points: officialDemandQuery.data || [],
+      points: sectionsData.officialDemand || [],
     },
     {
       id: "trendGraph",
       labelKey: "functionSettings.trendGraph",
       showUnit: false,
-      points: trendGraphQuery.data || [],
+      points: sectionsData.trendGraph || [],
     },
   ];
-
-  const isLoading =
-    demandGraph30minQuery.isLoading ||
-    demandGraph60minQuery.isLoading ||
-    managementGraphQuery.isLoading ||
-    trendGraphQuery.isLoading ||
-    officialDemandQuery.isLoading;
 
   // Sync selectedPoints with initialSelectedPoints or isFavorite from API when dialog opens
   useEffect(() => {
     if (open && !isLoading) {
-      if (initialSelectedPoints && Object.keys(initialSelectedPoints).length > 0) {
+      if (initialSelectedPoints) {
         // Use initialSelectedPoints from parent if provided
         setSelectedPoints(initialSelectedPoints);
       } else {

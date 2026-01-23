@@ -3,19 +3,22 @@
 import React, { useEffect } from "react";
 import { useTranslation } from "react-i18next";
 
+import type { FavoritePointConfig } from "@/types";
+
 import { AButton } from "@/components/atoms/a-button";
 import { ADialog } from "@/components/atoms/a-dialog";
 import { APageLoading } from "@/components/atoms/a-loading";
 import { Body2, ButtonText } from "@/components/atoms/a-typography";
 import { Checkbox } from "@/components/ui/checkbox";
 import { ScrollArea } from "@/components/ui/scroll-area";
-import { useGetSimpleGraphPointConfig } from "@/services/hooks/use-config-account";
 
 interface SimpleGraphEditDialogProps {
   open: boolean;
   onOpenChange: (open: boolean) => void;
   onConfirm?: (selectedPoints: string[]) => void;
   initialSelectedPoints?: string[];
+  points: FavoritePointConfig[];
+  isLoading?: boolean;
 }
 
 export const OSimpleGraphEditDialog = ({
@@ -23,20 +26,20 @@ export const OSimpleGraphEditDialog = ({
   onOpenChange,
   onConfirm,
   initialSelectedPoints,
+  points,
+  isLoading = false,
 }: SimpleGraphEditDialogProps) => {
   const { t } = useTranslation("account");
   const [selectedPoints, setSelectedPoints] = React.useState<string[]>([]);
 
-  const { data: points = [], isLoading } = useGetSimpleGraphPointConfig();
-
-  // Initialize selected points from props or API data
+  // Initialize selected points from props
   useEffect(() => {
     if (open && !isLoading) {
-      if (initialSelectedPoints && initialSelectedPoints.length > 0) {
-        // Use initialSelectedPoints from parent if provided
+      if (initialSelectedPoints) {
+        // Use initialSelectedPoints from parent if provided (even if empty)
         setSelectedPoints(initialSelectedPoints);
       } else {
-        // Fallback to API data
+        // Fallback to points data from parent
         const initialSelected = points.filter((p) => p.isFavorite).map((p) => String(p.pointId));
         setSelectedPoints(initialSelected);
       }

@@ -12,9 +12,13 @@ const emailAlarmConfigSchema = (t: TFunction) =>
     email: z
       .string()
       .max(256, { message: t("validation.emailMaxLength", { ns: "account" }) })
-      .refine((val) => val === "" || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val), {
-        message: t("validation.emailInvalid", { ns: "account" }),
-      }),
+      .refine(
+        (val) =>
+          val === "" || /^[a-z0-9][-a-z0-9._']{0,62}[a-z0-9]@[a-z0-9.-]+\.[a-z]{2,}$/.test(val),
+        {
+          message: t("validation.emailInvalid", { ns: "account" }),
+        },
+      ),
     startTime: z.number(),
     endTime: z.number(),
     daysOfWeek: z.array(z.number().min(0).max(6)),

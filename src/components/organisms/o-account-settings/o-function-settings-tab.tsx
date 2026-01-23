@@ -86,7 +86,7 @@ export const OFunctionSettingsTab = ({
     demandGraph30min: demandGraph30minQuery.data || [],
     demandGraph60min: demandGraph60minQuery.data || [],
     managementGraph: managementGraphQuery.data || [],
-    simpleGraph: officialDemandQuery.data || [],
+    officialDemand: officialDemandQuery.data || [],
     trendGraph: trendGraphQuery.data || [],
   };
 
@@ -166,7 +166,7 @@ export const OFunctionSettingsTab = ({
     {
       id: "officialDemand",
       points: (officialDemandQuery.data || []).filter((p) =>
-        localFavoritePoints.simpleGraph?.includes(String(p.pointId)),
+        localFavoritePoints.officialDemand?.includes(String(p.pointId)),
       ),
     },
     {
@@ -315,6 +315,8 @@ export const OFunctionSettingsTab = ({
         onOpenChange={setIsDialogOpen}
         onConfirm={handleConfirmSelection}
         initialSelectedPoints={localFavoritePoints}
+        sectionsData={queryDataMap}
+        isLoading={isLoading}
       />
 
       {/* Simple Graph Edit Dialog */}
@@ -323,6 +325,8 @@ export const OFunctionSettingsTab = ({
         onOpenChange={setIsSimpleGraphDialogOpen}
         onConfirm={handleSimpleGraphConfirm}
         initialSelectedPoints={localSimpleGraphPoints}
+        points={simpleGraphQuery.data || []}
+        isLoading={simpleGraphQuery.isLoading}
       />
     </div>
   );

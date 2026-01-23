@@ -5,10 +5,12 @@ import type {
   ChangePasswordRequest,
   EmailPointConfig,
   FavoritePointConfig,
-  FavoritePointConfigRequest,
+  // FavoritePointConfigRequest,
+  PointConfig,
+  PointConfigRequest,
   Profile,
   SimpleGraphPointConfig,
-  SimpleGraphPointConfigRequest,
+  // SimpleGraphPointConfigRequest,
 } from "@/types";
 
 import { API_ENDPOINTS } from "@/lib/configs";
@@ -65,16 +67,8 @@ export const accountService = {
     return response.data;
   },
 
-  /**
-   * Post favorite point config (batch)
-   */
-  async postFavoritePointConfig(
-    payload: FavoritePointConfigRequest[],
-  ): Promise<ApiResponse<FavoritePointConfig[]>> {
-    return await post<FavoritePointConfig[]>(
-      API_ENDPOINTS.ACCOUNT.POST_FAVORITE_POINT_CONFIG,
-      payload,
-    );
+  async postPointConfig(payload: PointConfigRequest[]): Promise<ApiResponse<PointConfig[]>> {
+    return await post<PointConfig[]>(API_ENDPOINTS.ACCOUNT.POST_POINT_CONFIG, payload);
   },
 
   /**
@@ -85,17 +79,5 @@ export const accountService = {
       API_ENDPOINTS.ACCOUNT.GET_SIMPLE_GRAPH_POINT,
     );
     return response.data;
-  },
-
-  /**
-   * Post favorite point config
-   */
-  async postSimpleGraphPointConfig(
-    payload: SimpleGraphPointConfigRequest[],
-  ): Promise<ApiResponse<SimpleGraphPointConfig[]>> {
-    return await post<SimpleGraphPointConfig[]>(
-      API_ENDPOINTS.ACCOUNT.POST_SIMPLE_GRAPH_POINT,
-      payload,
-    );
   },
 };
