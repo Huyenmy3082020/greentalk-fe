@@ -62,9 +62,13 @@ export const OSimpleGraphEditDialog = ({
   };
 
   const handleCancel = () => {
-    // Reset to current favorites or empty
-    const initialSelected = points.filter((p) => p.isFavorite).map((p) => String(p.pointId));
-    setSelectedPoints(initialSelected);
+    // Reset to initial state passed from parent
+    if (initialSelectedPoints) {
+      setSelectedPoints(initialSelectedPoints);
+    } else {
+      const initialSelected = points.filter((p) => p.isFavorite).map((p) => String(p.pointId));
+      setSelectedPoints(initialSelected);
+    }
   };
 
   return (
