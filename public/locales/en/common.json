@@ -103,7 +103,10 @@
     }
   },
   "breadcrumb": {
-    "deviceList": "Device List"
+    "deviceList": "Device List",
+    "userList": "User list",
+    "userCreate": "User Create",
+    "userUpdate": "User Update"
   },
   "header": {
     "logout": "Logout"

@@ -1,6 +1,8 @@
+import queryString from "query-string";
+
 import { del, get } from "../axios";
 
-import type { User } from "@/types";
+import type { ApiResponse, UserDeleteRequest, UserFilter, UserResponse } from "@/types";
 
 import { API_ENDPOINTS } from "@/lib/configs";
 
@@ -8,15 +10,15 @@ export const userService = {
   /**
    * user get list
    */
-  async getListUser(): Promise<User[]> {
-    const response = await get<User[]>(API_ENDPOINTS.USER.GET_LIST);
+  async getListUser(filter: UserFilter): Promise<UserResponse> {
+    const queryParams = filter ? queryString.stringify(filter) : "";
+    const response = await get<UserResponse>(`${API_ENDPOINTS.USER.GET_LIST}?${queryParams}`);
     return response.data;
   },
   /**
    * user delete
    */
-  async deleteUser(userId: string): Promise<void> {
-    const response = await del<void>(API_ENDPOINTS.USER.DELETE(userId));
-    return response.data;
+  async deleteUser(dto: UserDeleteRequest): Promise<ApiResponse<void>> {
+    return await del<void>(API_ENDPOINTS.USER.DELETE, { data: dto });
   },
 };

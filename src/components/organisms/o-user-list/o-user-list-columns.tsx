@@ -56,10 +56,6 @@ export function getOUserListColumns({ t }: GetOUserListColumnProps): ColumnDef<U
       accessorKey: "userName",
       size: 260,
       minSize: 260,
-      meta: {
-        label: "user:userName",
-        variant: "text",
-      },
       header: ({ column }) => <ATableColumnHeader column={column} label={t("userName")} />,
       cell: ({ row }) => {
         const { userName, userId } = row.original;
@@ -87,7 +83,7 @@ export function getOUserListColumns({ t }: GetOUserListColumnProps): ColumnDef<U
       size: 260,
       minSize: 260,
       header: ({ column }) => <ATableColumnHeader column={column} label={t("mailAddress")} />,
-      cell: ({ row }) => row.original.mailAddress ?? TABLE_CONFIG.cellEmpty,
+      cell: ({ row }) => row.original.userMailAddress ?? TABLE_CONFIG.cellEmpty,
       enableColumnFilter: false,
       enableHiding: false,
     },
@@ -98,7 +94,7 @@ export function getOUserListColumns({ t }: GetOUserListColumnProps): ColumnDef<U
       minSize: 140,
       header: ({ column }) => <ATableColumnHeader column={column} label={t("alertPopup")} />,
       cell: ({ row }) => {
-        const enabled = row.original.alertPopup;
+        const enabled = row.original.userPopupEffective;
 
         return (
           <div className="flex">

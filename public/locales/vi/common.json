@@ -103,7 +103,10 @@
     }
   },
   "breadcrumb": {
-    "deviceList": "Danh sách thiết bị"
+    "deviceList": "Danh sách thiết bị",
+    "userList": "Danh sách người dùng",
+    "userCreate": "Tạo người dùng",
+    "userUpdate": "Cập nhật người dùng"
   },
   "header": {
     "logout": "Đăng xuất"

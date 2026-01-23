@@ -103,7 +103,10 @@
     }
   },
   "breadcrumb": {
-    "deviceList": "デバイス一覧"
+    "deviceList": "デバイス一覧",
+    "userList": "ユーザ一覧",
+    "userCreate": "ユーザ作成",
+    "userUpdate": "ユーザ更新"
   },
   "header": {
     "logout": "ログアウト"

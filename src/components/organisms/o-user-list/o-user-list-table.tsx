@@ -1,31 +1,37 @@
-import { PlusIcon } from "lucide-react";
 import React from "react";
 import { useTranslation } from "react-i18next";
+import { useNavigate } from "react-router";
 
 import { ODeleteUserDialog } from "./o-delele-user-dialog";
+import { OUserToorbarAction } from "./o-user-list-action";
 import { getOUserListColumns } from "./o-user-list-columns";
 
-import type { User } from "@/types";
+import type { User, UserFilter } from "@/types";
 import type { ColumnDef } from "@tanstack/react-table";
 
-import { AButtonDeleteRows, AButton } from "@/components/atoms/a-button";
-import { ATable, ATableToolbar, ATableSkeleton } from "@/components/atoms/a-table";
+import { ATable, type ATableRowAction } from "@/components/atoms/a-table";
 import { useTable } from "@/hooks";
-import { useListUser } from "@/services/hooks";
+import { ROUTES } from "@/lib/configs";
 
-export const OUserListTable = () => {
+interface OUserListTableProps {
+  data: User[];
+  filter: UserFilter;
+  setFilter: (filter: UserFilter) => void;
+  isLoading: boolean;
+}
+
+export const OUserListTable = ({ data, filter, setFilter, isLoading }: OUserListTableProps) => {
   const { t } = useTranslation("user");
-
-  const { data, isLoading } = useListUser();
+  const navigate = useNavigate();
+  const [rowsAction, setRowsAction] = React.useState<ATableRowAction<User> | null>(null);
 
   const columns = React.useMemo<ColumnDef<User>[]>(() => getOUserListColumns({ t }), [t]);
-  const [openDelete, setOpenDelete] = React.useState(false);
 
   const { table } = useTable<User>({
-    data: data ?? [],
+    data: data,
     columns,
     pageCount: 1,
-    getRowId: (row) => row.userId,
+    getRowId: (row) => String(row.userId),
     shallow: false,
     clearOnDefault: true,
     defaultColumn: {
@@ -33,42 +39,31 @@ export const OUserListTable = () => {
       maxSize: 800,
     },
   });
-  const selectedRows = table.getFilteredSelectedRowModel().rows.length;
 
   const selectedUsers = table.getFilteredSelectedRowModel().rows.map((row) => row.original);
+  const selectedRows = table.getFilteredSelectedRowModel().rows;
 
-  if (isLoading) {
-    return <ATableSkeleton columnCount={4} filterCount={1} withPagination={false} />;
-  }
-
-  const handleNavigateCreatePage = () => {
-    // Navigation logic to create user page
+  const handleToggleDeleteDialog = () => {
+    setRowsAction({ variant: "delete", rows: selectedRows });
   };
-  const handleToggleDeleteDialog = (open: boolean) => {
-    setOpenDelete(open);
+  const handleNavigateCreate = () => {
+    navigate(ROUTES.DASHBOARD.UTILITY.USER_EDIT);
   };
-
   return (
-    <ATable table={table} withPagination={false}>
-      <ATableToolbar table={table} className="flex items-center gap-2">
-        {/* Delete Button - Only show when items are selected */}
-        {selectedRows > 0 && (
-          <AButtonDeleteRows
-            selectedRows={selectedRows}
-            onDelete={() => handleToggleDeleteDialog(true)}
-          />
-        )}
-
-        <AButton iconLeft={<PlusIcon />} onClick={handleNavigateCreatePage}>
-          {t("newRegistration")}
-        </AButton>
-      </ATableToolbar>
+    <ATable table={table} withPagination={false} isLoading={isLoading}>
+      <OUserToorbarAction
+        table={table}
+        filter={filter}
+        setFilter={setFilter}
+        onClickDelete={handleToggleDeleteDialog}
+        onClickCreate={handleNavigateCreate}
+      />
 
       <ODeleteUserDialog
-        open={openDelete}
+        open={rowsAction?.variant === "delete"}
         users={selectedUsers}
         onSuccess={() => table.toggleAllRowsSelected(false)}
-        onOpenChange={() => handleToggleDeleteDialog(false)}
+        onOpenChange={() => setRowsAction(null)}
       />
     </ATable>
   );
