@@ -56,7 +56,12 @@ export const useCyclePatternMutations = () => {
       exact: false,
     });
   };
-
+  const invalidateCyclePatternDetail = async (cyclePatternId: string) => {
+    await queryClient.invalidateQueries({
+      queryKey: QUERY_KEYS.CYCLE_PATTERN.GET_DETAIL(cyclePatternId),
+      exact: false,
+    });
+  };
   // CREATE mutation
   const createMutation = useMutation({
     mutationFn: (payload: CyclePatternEditPayload) =>
@@ -78,6 +83,7 @@ export const useCyclePatternMutations = () => {
     }) => cyclePatternService.updateCyclePattern(cyclePatternId, payload),
     onSuccess: async (data) => {
       await invalidateCyclePatternList();
+      await invalidateCyclePatternDetail(String(data.data.cyclePatternId));
       notification.success(data?.message);
     },
   });
