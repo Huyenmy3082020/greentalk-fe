@@ -18,16 +18,16 @@ import { useChangeInformation } from "@/services/hooks/use-change-information";
 import {
   useGetEmailPointConfig,
   usePostEmailPointConfig,
-  usePostFavoritePointConfig,
-  usePostSimpleGraphPointConfig,
+  usePostPointConfig,
+  // usePostFavoritePointConfig,
+  // usePostSimpleGraphPointConfig,
 } from "@/services/hooks/use-config-account";
 import { useGetProfile } from "@/services/hooks/use-get-profile";
 import {
   MenuId,
   SECTION_TO_MENU_ID,
   type EmailPointConfig,
-  type FavoritePointConfigRequest,
-  type SimpleGraphPointConfigRequest,
+  type PointConfigRequest,
 } from "@/types";
 
 export const OAccountSettingsForm = () => {
@@ -40,10 +40,12 @@ export const OAccountSettingsForm = () => {
   const { data: emailPointConfig, isLoading: isLoadingEmailConfig } = useGetEmailPointConfig();
   const { mutateAsync: updateEmailPointConfigAsync, isPending: isUpdatingEmailConfig } =
     usePostEmailPointConfig();
-  const { mutateAsync: postFavoritePointConfigAsync, isPending: isPostingFavoriteConfig } =
-    usePostFavoritePointConfig();
-  const { mutateAsync: postSimpleGraphPointConfigAsync, isPending: isPostingSimpleGraphConfig } =
-    usePostSimpleGraphPointConfig();
+  // const { mutateAsync: postFavoritePointConfigAsync, isPending: isPostingFavoriteConfig } =
+  //   usePostFavoritePointConfig();
+  // const { mutateAsync: postSimpleGraphPointConfigAsync, isPending: isPostingSimpleGraphConfig } =
+  //   usePostSimpleGraphPointConfig();
+  const { mutateAsync: postPointConfigAsync, isPending: isPostingPointConfig } =
+    usePostPointConfig();
 
   // State for function settings (pending selections from dialogs)
   const [functionSettingsState, setFunctionSettingsState] = React.useState<FunctionSettingsState>({
@@ -158,9 +160,11 @@ export const OAccountSettingsForm = () => {
 
   // Handler for functionSettings tab
   const handleFunctionSettingsSubmit = async () => {
-    // Always call favorite points API if dirty (even if empty array - user wants to clear)
+    let allRequests: PointConfigRequest[] = [];
+
+    // Collect favorite points requests if dirty
     if (functionSettingsState.isFavoritePointsDirty) {
-      const allFavoriteRequests = Object.entries(functionSettingsState.favoritePoints).flatMap(
+      const favoriteRequests = Object.entries(functionSettingsState.favoritePoints).flatMap(
         ([sectionId, pointIds]) => {
           const menuId = SECTION_TO_MENU_ID[sectionId];
           if (!menuId) return [];
@@ -171,32 +175,36 @@ export const OAccountSettingsForm = () => {
               if (isNaN(pointId)) return null;
               return { pointId, menuItemId: menuId as string };
             })
-            .filter((req): req is FavoritePointConfigRequest => req !== null);
+            .filter((req): req is PointConfigRequest => req !== null);
         },
       );
-
-      await postFavoritePointConfigAsync(allFavoriteRequests);
-      // Reset only the favorite dirty flag after successful save
-      setFunctionSettingsState((prev) => ({
-        ...prev,
-        isFavoritePointsDirty: false,
-      }));
+      allRequests = [...allRequests, ...favoriteRequests];
     }
 
-    // Always call simple graph API if dirty (even if empty array - user wants to clear)
+    // Collect simple graph requests if dirty
     if (functionSettingsState.isSimpleGraphPointsDirty) {
       const simpleGraphRequests = functionSettingsState.simpleGraphPoints
         .map((pointIdStr) => {
           const pointId = parseInt(pointIdStr, 10);
           if (isNaN(pointId)) return null;
-          return { pointId, menuItemId: MenuId.TREND as string };
+          return { pointId, menuItemId: MenuId.SIMPLE_GRAPH as string };
         })
-        .filter((req): req is SimpleGraphPointConfigRequest => req !== null);
+        .filter((req): req is PointConfigRequest => req !== null);
+      allRequests = [...allRequests, ...simpleGraphRequests];
+    }
 
-      await postSimpleGraphPointConfigAsync(simpleGraphRequests);
-      // Reset only the simple graph dirty flag after successful save
+    // Call API if there are any changes (or if we need to clear everything)
+    // Note: The logic implies we only call API if at least one section is dirty.
+    if (
+      functionSettingsState.isFavoritePointsDirty ||
+      functionSettingsState.isSimpleGraphPointsDirty
+    ) {
+      await postPointConfigAsync(allRequests);
+
+      // Reset dirty flags
       setFunctionSettingsState((prev) => ({
         ...prev,
+        isFavoritePointsDirty: false,
         isSimpleGraphPointsDirty: false,
       }));
     }
@@ -218,7 +226,7 @@ export const OAccountSettingsForm = () => {
       case "functionSettings":
         return {
           handler: handleFunctionSettingsSubmit,
-          isLoading: isPostingFavoriteConfig || isPostingSimpleGraphConfig,
+          isLoading: isPostingPointConfig,
         };
       default:
         return {

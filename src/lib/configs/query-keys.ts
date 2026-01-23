@@ -45,6 +45,7 @@ export const QUERY_KEYS = {
     FAVORITE_POINT_CONFIG: (demandType: string) =>
       ["account", "favorite-point-config", demandType] as const,
     SIMPLE_GRAPH_POINT_CONFIG: ["account", "simple-graph-point-config"] as const,
+    POINT_CONFIG: ["account", "point-config"] as const,
   },
   LIST: {
     POINTS: ["list", "points"] as const,

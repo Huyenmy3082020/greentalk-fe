@@ -6,9 +6,11 @@ import type {
   ApiResponse,
   EmailPointConfig,
   FavoritePointConfig,
-  FavoritePointConfigRequest,
+  // FavoritePointConfigRequest,
+  PointConfig,
+  PointConfigRequest,
   SimpleGraphPointConfig,
-  SimpleGraphPointConfigRequest,
+  // SimpleGraphPointConfigRequest,
 } from "@/types";
 import type { AxiosError } from "axios";
 
@@ -50,25 +52,6 @@ export const useGetFavoritePointConfig = (demandType: string) => {
   });
 };
 
-export const usePostFavoritePointConfig = () => {
-  const queryClient = useQueryClient();
-
-  return useMutation<
-    ApiResponse<FavoritePointConfig[]>,
-    AxiosError<ApiResponse<null>>,
-    FavoritePointConfigRequest[]
-  >({
-    mutationFn: (payload) => accountService.postFavoritePointConfig(payload),
-    onSuccess: (data) => {
-      notification.success(data.message);
-      // Invalidate all favorite point config queries
-      queryClient.invalidateQueries({
-        queryKey: ["account", "favorite-point-config"],
-      });
-    },
-  });
-};
-
 // Simple Graph Point Config
 export const useGetSimpleGraphPointConfig = () => {
   return useQuery<SimpleGraphPointConfig[]>({
@@ -77,19 +60,19 @@ export const useGetSimpleGraphPointConfig = () => {
   });
 };
 
-export const usePostSimpleGraphPointConfig = () => {
+export const usePostPointConfig = () => {
   const queryClient = useQueryClient();
 
   return useMutation<
-    ApiResponse<SimpleGraphPointConfig[]>,
+    ApiResponse<PointConfig[]>,
     AxiosError<ApiResponse<null>>,
-    SimpleGraphPointConfigRequest[]
+    PointConfigRequest[]
   >({
-    mutationFn: (payload) => accountService.postSimpleGraphPointConfig(payload),
+    mutationFn: (payload) => accountService.postPointConfig(payload),
     onSuccess: (data) => {
       notification.success(data.message);
       queryClient.invalidateQueries({
-        queryKey: QUERY_KEYS.ACCOUNT.SIMPLE_GRAPH_POINT_CONFIG,
+        queryKey: QUERY_KEYS.ACCOUNT.POINT_CONFIG,
       });
     },
   });

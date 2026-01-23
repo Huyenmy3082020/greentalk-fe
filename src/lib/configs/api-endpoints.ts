@@ -12,8 +12,7 @@ export const API_ENDPOINTS = {
     POST_EMAIL_CONFIG: "/account/me/email-alert-config",
     GET_EMAIL_CONFIG: "/account/me/email-alert-config",
     GET_SIMPLE_GRAPH_POINT: "/account/simple-graph-point-config",
-    POST_SIMPLE_GRAPH_POINT: "/account/simple-graph-point-config",
-    POST_FAVORITE_POINT_CONFIG: "/account/favorite-point-config",
+    POST_POINT_CONFIG: "/account/point-config",
     GET_FAVORITE_POINT_CONFIG: "/account/favorite-point-config",
   },
   POINT: {

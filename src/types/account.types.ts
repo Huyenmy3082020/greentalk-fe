@@ -54,6 +54,8 @@ export interface FavoritePointConfig {
 }
 export type SimpleGraphPointConfig = FavoritePointConfig;
 
+export type PointConfig = FavoritePointConfig;
+
 export interface SimpleGraphPointConfigRequest {
   pointId: number;
   menuItemId: string;
@@ -65,6 +67,7 @@ export const MenuId = {
   TREND: "3010",
   PERFORMANCE: "4010",
   OFFICIAL_DEMAND: "1010",
+  SIMPLE_GRAPH: "1050",
 } as const;
 
 export type MenuId = (typeof MenuId)[keyof typeof MenuId];
@@ -76,6 +79,9 @@ export const SECTION_TO_MENU_ID: Record<string, MenuId> = {
   trendGraph: MenuId.TREND,
   managementGraph: MenuId.PERFORMANCE,
   officialDemand: MenuId.OFFICIAL_DEMAND,
+  simpleGraph: MenuId.SIMPLE_GRAPH,
 };
 
 export type FavoritePointConfigRequest = SimpleGraphPointConfigRequest;
+
+export type PointConfigRequest = SimpleGraphPointConfigRequest;
