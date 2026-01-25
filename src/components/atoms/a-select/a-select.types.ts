@@ -26,7 +26,7 @@ export type ASelectVariant = VariantProps<typeof selectVariants>["variant"];
  * Supports flat and grouped options, optional label, and
  * controlled/uncontrolled value handling.
  */
-export type ASelectProps<T = unknown> = {
+export type ASelectProps<T extends object> = {
   /** Name used to associate the select with its label. */
   name?: string;
   /** Id used to associate the select trigger with its label. */
@@ -48,9 +48,9 @@ export type ASelectProps<T = unknown> = {
   /** Whether the select is disabled. */
   disabled?: boolean;
   /** Controlled value of the select. */
-  value?: string;
+  value?: string | number | undefined | null;
   /** Initial value for uncontrolled mode. */
-  defaultValue?: string;
+  defaultValue?: string | number | undefined | null;
   /** Called when the selected value changes. */
   onChange?: (value: string, option?: ASelectOption<T>) => void;
   /** Visual style variant of the select. */
@@ -60,6 +60,7 @@ export type ASelectProps<T = unknown> = {
     wrapper?: string;
     item?: string;
   };
+  autoFillValue?: boolean;
 } & React.RefAttributes<HTMLButtonElement>;
 
 /**

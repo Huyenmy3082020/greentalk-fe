@@ -13,6 +13,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
+import { valueToString } from "@/lib/helpers";
 import { cn } from "@/lib/utils";
 
 export const selectVariants = cva(
@@ -71,11 +72,21 @@ export const ASelect = React.forwardRef(
       variant,
       classNames,
       onChange,
+      autoFillValue,
       ...props
-    }: ASelectProps<T>,
+    }: ASelectProps<T extends object ? T : never>,
     ref: React.Ref<HTMLButtonElement>,
   ) => {
     const hasItems = options && options.length > 0;
+
+    React.useEffect(() => {
+      const hasValue = value !== undefined && value !== null && value !== "";
+      const hasDefaultValue =
+        defaultValue !== undefined && defaultValue !== null && defaultValue !== "";
+      if (autoFillValue && !hasValue && !hasDefaultValue && options && options.length > 0) {
+        onChange?.(options[0].value, options[0]);
+      }
+    }, [autoFillValue, options, onChange, value, defaultValue]);
     return (
       <div
         className={cn(
@@ -119,12 +130,14 @@ export const ASelect = React.forwardRef(
         )}
         <Select
           name={name}
-          value={value}
-          defaultValue={defaultValue}
-          onValueChange={(value) => {
-            const currentOption = options?.find((option) => option.value === value);
+          value={valueToString(value)}
+          defaultValue={valueToString(defaultValue)}
+          onValueChange={(stringValue) => {
+            const currentOption = options?.find(
+              (option) => valueToString(option.value) === stringValue,
+            );
             if (currentOption) {
-              onChange?.(value, currentOption);
+              onChange?.(currentOption.value, currentOption);
             }
           }}
         >
@@ -145,7 +158,9 @@ export const ASelect = React.forwardRef(
       </div>
     );
   },
-) as <T>(props: ASelectProps<T> & { ref?: React.Ref<HTMLButtonElement> }) => React.ReactElement;
+) as <T extends object>(
+  props: ASelectProps<T> & { ref?: React.Ref<HTMLButtonElement> },
+) => React.ReactElement;
 
 /**
  * ASelectMenu
@@ -160,8 +175,8 @@ const ASelectMenu = ({ options, className }: ASelectMenuProps) => {
         .map((option) => (
           <SelectItem
             data-slot={`select-item-${option.value}`}
-            key={option.value}
-            value={option.value}
+            key={valueToString(option.value)}
+            value={valueToString(option.value)}
             disabled={option.disabled}
             className={cn(className)}
           >

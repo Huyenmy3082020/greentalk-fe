@@ -1,6 +1,6 @@
 import { redirect } from "react-router";
 
-import { isPathAllowed } from "./routes-helper";
+import { isPathAllowed } from "../helpers";
 
 import type { Profile } from "@/types";
 

@@ -1,6 +1,5 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
-import type { ATableConfig } from "@/lib/configs/table";
-import type { FilterItemSchema } from "@/lib/table-parsers";
+import type { ATableConfig, FilterTableSchema } from "@/lib/configs/table";
 import type { ColumnSort, Row, RowData } from "@tanstack/react-table";
 
 /**
@@ -116,7 +115,7 @@ export interface ExtendedColumnSort<TData> extends Omit<ColumnSort, "id"> {
  *   - text/number/date/boolean/select: string
  *   - multiSelect/dateRange/isBetween: string[]
  */
-export interface ExtendedColumnFilter<TData> extends FilterItemSchema {
+export interface ExtendedColumnFilter<TData> extends FilterTableSchema {
   id: Extract<keyof TData, string>;
 }
 

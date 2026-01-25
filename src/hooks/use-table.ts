@@ -32,7 +32,7 @@ import { useDebounceCallback } from "usehooks-ts";
 
 import type { ExtendedColumnSort, QueryKeys } from "@/components/atoms/a-table";
 
-import { getSortingStateParser } from "@/lib/table-parsers";
+import { getSortingStateParser } from "@/lib/helpers";
 
 const PAGE_KEY = "page";
 const PER_PAGE_KEY = "perPage";

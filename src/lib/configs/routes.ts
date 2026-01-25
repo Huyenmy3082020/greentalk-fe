@@ -93,6 +93,7 @@ const PointControlDetailPage = lazy(
 );
 
 export const ROUTES = {
+  NOT_FOUND: "/404",
   // Authentication
   AUTH: {
     ROOT: "/auth",
@@ -501,7 +502,6 @@ export const dashboardRouteConfig: RouteConfig[] = [
         menuId: 999,
         path: ROUTES.DASHBOARD.UTILITY.DEVICE_LIST,
         title: "sidebar.utility.deviceSettings",
-        breadcrumbTitle: "breadcrumb.deviceList",
         showInSidebar: true,
         component: DeviceSettingsPage,
         children: [
@@ -520,6 +520,7 @@ export const dashboardRouteConfig: RouteConfig[] = [
         menuId: 999,
         path: ROUTES.DASHBOARD.UTILITY.POINT_INFO,
         title: "sidebar.utility.pointSettings",
+        breadcrumbTitle: "breadcrumb.utility.pointInfoList",
         showInSidebar: true,
         component: PointsInfoPage,
         children: [
@@ -530,6 +531,12 @@ export const dashboardRouteConfig: RouteConfig[] = [
             title: "sidebar.utility.pointInfoEdit",
             showInSidebar: true,
             component: PointInfoEditPage,
+            getBreadcrumbTitle: ({ search }) => {
+              const pid = getSearchParamValue(search, "pid");
+              return pid !== null && pid !== ""
+                ? "breadcrumb.utility.pointInfoUpdate"
+                : "breadcrumb.utility.pointInfoRegister";
+            },
           },
           {
             id: 99922,
@@ -623,7 +630,6 @@ export const dashboardRouteConfig: RouteConfig[] = [
         menuId: 999,
         path: ROUTES.DASHBOARD.UTILITY.CYCLE_PATTERN_LIST,
         title: "sidebar.utility.cyclePatternList",
-        breadcrumbTitle: "sidebar.utility.cyclePatternBreadcum",
         showInSidebar: true,
         component: CyclePatternListPage,
         children: [
@@ -634,8 +640,8 @@ export const dashboardRouteConfig: RouteConfig[] = [
             getBreadcrumbTitle: ({ search }) => {
               const cid = getSearchParamValue(search, "cid");
               return cid !== null && cid !== ""
-                ? "sidebar.utility.cyclePatternEdit"
-                : "sidebar.utility.cyclePatternCreate";
+                ? "breadcrumb.utility.cyclePatternEdit"
+                : "breadcrumb.utility.cyclePatternCreate";
             },
             showInSidebar: false,
             component: CyclePatternEditPage,

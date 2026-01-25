@@ -1,6 +1,6 @@
 import type { ASelectProps } from "@/components/atoms/a-select";
 
-export type MSelectMinuteProps = {
+export type MSelectMinuteProps<T extends object> = {
   /**
    * Minute range used to generate options.
    *
@@ -10,6 +10,6 @@ export type MSelectMinuteProps = {
   minuteRange?: [number, number];
   /** Interval step (in minutes) between options. Defaults to `1`. */
   step?: number;
-} & ASelectProps;
+} & ASelectProps<T>;
 
-export type MSelectRangeMinuteProps = {} & MSelectMinuteProps;
+export type MSelectRangeMinuteProps<T extends object> = {} & MSelectMinuteProps<T>;
