@@ -40,9 +40,6 @@ export const Example1_DirectArray = () => (
       },
       // No select needed - safeArrayAccess handles it
     }}
-    onChange={(value, option) => {
-      console.log("Selected:", value, option);
-    }}
     placeholder="Select a user..."
   />
 );
@@ -67,9 +64,6 @@ export const Example2_DataWrapper = () => (
       },
       select: (response) => response.data,
       // Or use helper: select: createSelectFn.data<UserOption>(),
-    }}
-    onChange={(value, option) => {
-      console.log("Selected:", value, option);
     }}
   />
 );
@@ -125,9 +119,6 @@ export const Example4_ItemsWrapper = () => (
       select: (response) => response.items,
       // Or use helper: select: createSelectFn.items<UserOption>(),
     }}
-    onChange={(value, option) => {
-      console.log("Selected:", value, option);
-    }}
   />
 );
 
@@ -151,9 +142,6 @@ export const Example5_ResultsWrapper = () => (
       },
       select: (response) => response.results,
       // Or use helper: select: createSelectFn.results<UserOption>(),
-    }}
-    onChange={(value, option) => {
-      console.log("Selected:", value, option);
     }}
   />
 );
@@ -187,9 +175,6 @@ export const Example6_TransformData = () => (
           label: user.name,
           email: user.email,
         })),
-    }}
-    onChange={(value, option) => {
-      console.log("Selected user email:", option?.email);
     }}
   />
 );

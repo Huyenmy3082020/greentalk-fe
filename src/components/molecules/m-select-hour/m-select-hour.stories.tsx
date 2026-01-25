@@ -20,7 +20,7 @@ export default meta;
 type Story = StoryObj<typeof MSelectHour>;
 
 export const Default24h: Story = {
-  render: (args: MSelectHourProps) => <MSelectHour {...args} />,
+  render: (args: MSelectHourProps<object>) => <MSelectHour {...args} />,
   args: {
     formatHour: 24,
     stepMinute: 30,
@@ -28,7 +28,7 @@ export const Default24h: Story = {
 };
 
 export const Format12h: Story = {
-  render: (args: MSelectHourProps) => <MSelectHour {...args} />,
+  render: (args: MSelectHourProps<object>) => <MSelectHour {...args} />,
   args: {
     formatHour: 12,
     stepMinute: 15,
