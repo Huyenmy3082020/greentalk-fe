@@ -1,7 +1,6 @@
 import { SquarePenIcon, Trash2Icon } from "lucide-react";
 import { Link } from "react-router";
 
-import type { PointInfo } from "@/types";
 import type { ColumnDef } from "@tanstack/react-table";
 import type { TFunction } from "i18next";
 
@@ -12,13 +11,19 @@ import { Body2 } from "@/components/atoms/a-typography";
 import { ROUTES } from "@/lib/configs";
 import { TABLE_CONFIG } from "@/lib/configs/table";
 import { serializeUrl } from "@/lib/search-params";
+import { type PointInfo } from "@/types";
 
 interface Props {
   t: TFunction;
+  onPrefetchDetail: (pointId: string) => void;
   setRowsAction: (rowsAction: ATableRowAction<PointInfo>) => void;
 }
 
-export function getOPointInfoTableColumn({ t, setRowsAction }: Props): ColumnDef<PointInfo>[] {
+export function getOPointInfoTableColumn({
+  t,
+  onPrefetchDetail,
+  setRowsAction,
+}: Props): ColumnDef<PointInfo>[] {
   return [
     {
       id: "select",
@@ -66,13 +71,16 @@ export function getOPointInfoTableColumn({ t, setRowsAction }: Props): ColumnDef
             <span className="truncate" title={pointName}>
               {pointName}
             </span>
-            <Link
-              to={serializeUrl(ROUTES.DASHBOARD.UTILITY.POINT_INFO_EDIT, {
-                pid: String(pointId),
-              })}
-            >
-              <SquarePenIcon className="size-5 text-primary" />
-            </Link>
+            {pointId && (
+              <Link
+                to={serializeUrl(ROUTES.DASHBOARD.UTILITY.POINT_INFO_EDIT, {
+                  pid: String(pointId),
+                })}
+                onMouseEnter={() => onPrefetchDetail(String(pointId))}
+              >
+                <SquarePenIcon className="size-5 text-primary" />
+              </Link>
+            )}
           </div>
         );
       },
@@ -104,9 +112,9 @@ export function getOPointInfoTableColumn({ t, setRowsAction }: Props): ColumnDef
       header: ({ column }) => <ATableColumnHeader column={column} label={t("device")} />,
       enableColumnFilter: true,
       enableHiding: false,
-      cell: ({ cell }) => {
-        const deviceTypeName = cell.getValue<PointInfo["deviceTypeName"]>();
-        const parts = deviceTypeName.split(/<br\s*\/?>/i);
+      cell: ({ row }) => {
+        const deviceTypeName = row.original.deviceTypeName ?? TABLE_CONFIG.cellEmpty;
+        const parts = deviceTypeName?.split(/<br\s*\/?>/i);
         return (
           <div className="flex flex-col">
             {parts.map((part, index) => (

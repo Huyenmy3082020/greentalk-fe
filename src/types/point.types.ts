@@ -3,19 +3,6 @@ export type PointType = {
   pointTypeName: string;
 };
 
-export type PointStatusType = "0" | "1" | "2" | "3"; // 0: Device, 1: Soft, 2: PLC, 3: IEEE
-
-export interface AlertConfig {
-  eventMessages: string[];
-}
-
-export type OperationStatus =
-  | "正常" // Normal
-  | "異常" // Error
-  | "通信異常" // Communication error
-  | "Do:ON"
-  | "Do:OFF";
-
 export type Point = {
   pointId: string;
   pointName: string;
@@ -51,4 +38,25 @@ export type FilterPoint = {
   status: string;
   pointType: Point["pointType"][];
   alert: string[];
+};
+
+export type PulsePoint = {
+  pointId: number;
+  unitId: number;
+  pulseValueMax: number;
+  pointSignificantDigits: string;
+  roundingId: number;
+  dataRequestInterval: number;
+  dataCalculationInterval: number;
+  pointName: string;
+};
+
+export type AnalogPoint = {
+  pointId: number;
+  pointSignificantDigits: string;
+  unitId: number;
+  roundingId: number;
+  dataRequestInterval: number;
+  dataCalculationInterval: number;
+  pointName: string;
 };

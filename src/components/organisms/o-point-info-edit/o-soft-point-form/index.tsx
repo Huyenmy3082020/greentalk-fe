@@ -2,265 +2,365 @@ import React from "react";
 import { Controller, type UseFormReturn } from "react-hook-form";
 import { useTranslation } from "react-i18next";
 
-import { CalculationSettings } from "./calculation-settings";
-
-import type { PointInfoEditFormData } from "../o-point-info-edit-schema";
-import type { DataType, PointType, Unit } from "@/types";
+import { OSoftPointDynamic } from "./o-soft-point-dyamic";
+import { OSoftPointFixed } from "./o-soft-point-fixed";
+import { OSoftPointStartingTime } from "./o-soft-point-starting-time";
 
 import { AField, AFieldError } from "@/components/atoms/a-field";
 import { AInput } from "@/components/atoms/a-input";
 import { ASelect, type ASelectOption } from "@/components/atoms/a-select";
 import { Body1 } from "@/components/atoms/a-typography";
-import { Card, CardContent } from "@/components/ui/card";
+import { MSelectAsync } from "@/components/molecules/m-select-async";
 import { FieldGroup } from "@/components/ui/field";
-import { useDataTypeQuery, usePointTypeListQuery, useUnitListQuery } from "@/services/hooks";
+import { QUERY_KEYS } from "@/lib/configs";
+import { FUNCTION_VARIABLE_COUNT_DYNAMIC } from "@/lib/constants";
+import { dataTypeService, unitService } from "@/services/api";
+import { useFunctionTypeListQuery } from "@/services/hooks";
+import {
+  SoftPointType,
+  SoftPointTypeLabel,
+  type DataType,
+  type DataTypeOption,
+  type FunctionType,
+  type PointInfo,
+  type Unit,
+} from "@/types";
 
 interface Props {
-  form: UseFormReturn<PointInfoEditFormData>;
+  form: UseFormReturn<PointInfo>;
+  isEditing: boolean;
 }
-export const SoftPointForm = ({ form }: Props) => {
+export const SoftPointForm = ({ form, isEditing }: Props) => {
   const { t } = useTranslation("point-info-edit");
+  const functionVariableCount = form.watch("functionVariableCount");
+  const dataTypeNumber = form.watch("dataTypeNumber");
+  const functionType = form.watch("functionType");
+  const samplingFlag = form.watch("samplingFlag");
 
-  /**
-   * Get data type list
-   * @description: Data type list is used to display the data type options in the select component
-   * @param {Function} onSuccess - The success callback function, the data type list will be set to the form
-   * @returns {DataType[]} Data type list
-   * @returns {boolean} Data type loading
-   */
-  const { data: dataTypeList, isLoading: isDataTypeLoading } = useDataTypeQuery({
-    onSuccess: React.useCallback(
-      (data: DataType[]) => {
-        form.setValue("dataTypeNumber", data[0]?.dataTypeNumber);
-      },
-      [form],
-    ),
+  const { data: functionTypeList } = useFunctionTypeListQuery({
+    params: {
+      dataTypeNumber,
+    },
+    options: {
+      enabled: !isNaN(dataTypeNumber),
+    },
   });
 
-  const dataTypeOptions = dataTypeList?.map((dataType) => ({
-    ...dataType,
-    value: String(dataType.dataTypeNumber),
-    label: dataType.dataTypeName,
-  }));
+  const functionTypeOptions = React.useMemo(() => {
+    if (!functionTypeList || functionTypeList?.length === 0) return [];
+    return functionTypeList?.map((functionType) => ({
+      ...functionType,
+      value: String(functionType.functionType),
+      label: functionType.functionName,
+    }));
+  }, [functionTypeList]);
 
-  const { data: pointTypeList, isLoading: isPointTypeLoading } = usePointTypeListQuery({
-    onSuccess: React.useCallback(
-      (data: PointType[]) => {
-        form.setValue("pointType", data[0]?.pointTypeId);
-      },
-      [form],
-    ),
-  });
+  const pointTypeOptions = [
+    {
+      value: String(SoftPointType.AI),
+      label: SoftPointTypeLabel[SoftPointType.AI],
+    },
+    {
+      value: String(SoftPointType.PI),
+      label: SoftPointTypeLabel[SoftPointType.PI],
+    },
+  ];
 
-  const pointTypeOptions = pointTypeList?.map((pointType: PointType) => ({
-    ...pointType,
-    value: String(pointType.pointTypeId),
-    label: pointType.pointTypeName,
-  }));
+  const calcIntervalOptions = [
+    {
+      value: "15",
+      label: t("timeUnitWithValue.secondWithValue", { value: 15, ns: "common" }),
+    },
+    {
+      value: "30",
+      label: t("timeUnitWithValue.secondWithValue", { value: 30, ns: "common" }),
+    },
+    {
+      value: "60",
+      label: t("timeUnitWithValue.minuteWithValue", { value: 1, ns: "common" }),
+    },
+    {
+      value: "300",
+      label: t("timeUnitWithValue.minuteWithValue", { value: 5, ns: "common" }),
+    },
+    {
+      value: "600",
+      label: t("timeUnitWithValue.minuteWithValue", { value: 10, ns: "common" }),
+    },
+  ];
 
-  /**
-   * Get unit list
-   * @description: Unit list is used to display the unit options in the select component
-   * @param {Function} onSuccess - The success callback function, the unit list will be set to the form
-   * @returns {Unit[]} Unit list
-   * @returns {boolean} Unit loading
-   */
-  const { data: unitList, isLoading: isUnitLoading } = useUnitListQuery({
-    onSuccess: React.useCallback(
-      (data: Unit[]) => {
-        form.setValue("unitName", data[0]?.unitName);
-        form.setValue("unitId", data[0]?.unitId);
-      },
-      [form],
-    ),
-  });
+  const handleFunctionTypeChange = React.useCallback(
+    (value: string, option?: ASelectOption<FunctionType>) => {
+      if (option) {
+        form.setValue("functionType", Number(value));
+        form.setValue("functionVariableCount", option.functionVariableCount);
+        form.setValue("functionVariableNumber", option.functionVariableCount);
+        if (option.functionVariableCount !== FUNCTION_VARIABLE_COUNT_DYNAMIC) {
+          form.setValue("pointType", Number(SoftPointType.AI));
+        }
+      }
+    },
+    [form],
+  );
 
-  const unitOptions = unitList?.map((unit: Unit) => ({
-    ...unit,
-    value: String(unit.unitId),
-    label: unit.unitName,
-  }));
+  React.useEffect(() => {
+    if (isEditing && functionType && functionTypeOptions.length > 0) {
+      const selectedOption = functionTypeOptions.find((opt) => opt?.functionType === functionType);
+      if (selectedOption) {
+        handleFunctionTypeChange(
+          String(functionType),
+          selectedOption as ASelectOption<FunctionType>,
+        );
+      }
+    }
+  }, [functionType, functionTypeOptions, isEditing, handleFunctionTypeChange]);
+
+  console.log("calcInterval", form.watch("calcInterval"));
 
   return (
-    <Card className="py-4">
-      <CardContent className="px-4 space-y-6">
-        {/* Section 1 */}
-        <FieldGroup className="gap-4">
-          <div className="grid grid-cols-3 gap-4">
-            <Controller
-              name="dataTypeNumber"
-              control={form.control}
-              render={({ field, fieldState }) => (
-                <AField data-invalid={fieldState.invalid}>
-                  <ASelect
-                    required
-                    id="dataTypeNumber"
-                    label={t("fields.dataType")}
-                    value={String(field?.value)}
-                    aria-invalid={fieldState.invalid}
-                    onChange={(value: string) => {
-                      field.onChange(Number(value));
-                    }}
-                    options={dataTypeOptions}
-                    disabled={isDataTypeLoading}
-                  />
-                </AField>
-              )}
-            />
-            <Controller
-              name="pointType"
-              control={form.control}
-              render={({ field, fieldState }) => (
-                <AField data-invalid={fieldState.invalid}>
-                  <ASelect
-                    required
-                    id="pointType"
-                    label={t("fields.pointTypeLabel")}
-                    value={String(field.value)}
-                    aria-invalid={fieldState.invalid}
-                    onChange={(value: string, option?: ASelectOption<PointType>) => {
-                      field.onChange(Number(value));
-                      if (option) {
-                        form.setValue("pointType", option.pointTypeId);
-                      }
-                    }}
-                    options={pointTypeOptions}
-                    disabled={isPointTypeLoading}
-                  />
-                </AField>
-              )}
-            />
-            <Controller
-              name="unitId"
-              control={form.control}
-              render={({ field, fieldState }) => (
-                <AField data-invalid={fieldState.invalid}>
-                  <ASelect
-                    required
-                    id="unitId"
-                    label={t("fields.unit")}
-                    value={String(field.value)}
-                    aria-invalid={fieldState.invalid}
-                    onChange={(value: string, option?: ASelectOption<Unit>) => {
-                      field.onChange(Number(value));
-                      if (option) {
-                        form.setValue("unitName", option.unitName);
-                      }
-                    }}
-                    options={unitOptions}
-                    disabled={isUnitLoading}
-                  />
-                </AField>
-              )}
-            />
-          </div>
-        </FieldGroup>
-        {/* Section 2 */}
-        <FieldGroup className="flex-row items-center">
-          <Body1>{t("fields.displaySettings")}</Body1>
-          <div className="grid grid-cols-2 gap-4 w-max">
-            <Controller
-              name="softIntegerNumber"
-              control={form.control}
-              render={({ field, fieldState }) => (
-                <AField data-invalid={fieldState.invalid} className="gap-1 w-[110px]">
-                  <AInput
-                    required
-                    id="softIntegerNumber"
-                    label={t("fields.integer")}
-                    value={field.value}
-                    onChange={field.onChange}
-                    aria-invalid={fieldState.invalid}
-                  />
-                  {fieldState.error && <AFieldError>{fieldState.error.message}</AFieldError>}
-                </AField>
-              )}
-            />
-            <Controller
-              name="softDecimalNumber"
-              control={form.control}
-              render={({ field, fieldState }) => (
+    <div className="space-y-6">
+      {/* Section 1 */}
+      <FieldGroup className="gap-4">
+        <div className="grid grid-cols-3 gap-4">
+          <Controller
+            name="dataTypeNumber"
+            control={form.control}
+            render={({ field, fieldState }) => (
+              <AField data-invalid={fieldState.invalid}>
+                <MSelectAsync<DataTypeOption, DataType[]>
+                  required
+                  id="dataTypeNumber"
+                  label={t("fields.dataType")}
+                  value={field.value}
+                  aria-invalid={fieldState.invalid}
+                  autoSelectFirstOption
+                  onChange={(value: string) => {
+                    field.onChange(Number(value));
+                    form.setValue("functionType", null);
+                    form.setValue("functionVariables", []);
+                    form.setValue("calcPoints", [
+                      {
+                        pointId: null,
+                        sign: "1",
+                        coefficient: "0",
+                      },
+                    ]);
+                  }}
+                  queryOptions={{
+                    queryKey: QUERY_KEYS.DATA_TYPE.GET_LIST as unknown as string[],
+                    queryFn: () => dataTypeService.getDataTypeList(),
+                    select: (data: DataType[]) =>
+                      data.map((dataType) => ({
+                        ...dataType,
+                        value: String(dataType.dataTypeNumber),
+                        label: dataType.dataTypeName,
+                      })),
+                  }}
+                  disabled={isEditing}
+                />
+              </AField>
+            )}
+          />
+          <Controller
+            name="pointType"
+            control={form.control}
+            defaultValue={SoftPointType.AI}
+            render={({ field, fieldState }) => (
+              <AField data-invalid={fieldState.invalid}>
+                <ASelect
+                  required
+                  id="pointType"
+                  label={t("fields.pointTypeLabel")}
+                  value={field.value}
+                  aria-invalid={fieldState.invalid}
+                  onChange={(value: string) => {
+                    field.onChange(Number(value));
+                    form.setValue("calcPoints", [
+                      {
+                        pointId: null,
+                        sign: "1",
+                        coefficient: "0",
+                      },
+                    ]);
+                  }}
+                  options={pointTypeOptions}
+                  disabled={functionVariableCount !== FUNCTION_VARIABLE_COUNT_DYNAMIC || isEditing}
+                />
+              </AField>
+            )}
+          />
+          <Controller
+            name="unitId"
+            control={form.control}
+            render={({ field, fieldState }) => (
+              <AField data-invalid={fieldState.invalid}>
+                <MSelectAsync<Unit, Unit[]>
+                  required
+                  id="unitId"
+                  label={t("fields.unit")}
+                  value={field?.value}
+                  aria-invalid={fieldState.invalid}
+                  autoSelectFirstOption
+                  onChange={(value: string, option?: ASelectOption<Unit>) => {
+                    field.onChange(Number(value));
+                    if (option) {
+                      form.setValue("unitName", option.unitName);
+                    }
+                  }}
+                  queryOptions={{
+                    queryKey: QUERY_KEYS.UNIT.GET_LIST as unknown as string[],
+                    queryFn: () => unitService.getUnitList(),
+                    select: (data: Unit[]) =>
+                      data.map((unit) => ({
+                        ...unit,
+                        value: String(unit.unitId),
+                        label: unit.unitName,
+                      })),
+                  }}
+                />
+              </AField>
+            )}
+          />
+        </div>
+      </FieldGroup>
+      {/* Section 2 */}
+      <FieldGroup className="flex-row items-center">
+        <Body1>{t("fields.displaySettings")}</Body1>
+        <div className="grid grid-cols-2 gap-4 w-max">
+          <Controller
+            name="softIntegerNumber"
+            control={form.control}
+            render={({ field, fieldState }) => (
+              <AField data-invalid={fieldState.invalid} className="gap-1 w-[110px]">
+                <AInput
+                  type="number"
+                  required
+                  id="softIntegerNumber"
+                  label={t("fields.integer")}
+                  value={field?.value}
+                  onChange={(e: React.ChangeEvent<HTMLInputElement>) => {
+                    const value = e.target.value;
+                    field.onChange(value);
+                  }}
+                  aria-invalid={fieldState.invalid}
+                />
+                {fieldState.error && <AFieldError>{fieldState.error.message}</AFieldError>}
+              </AField>
+            )}
+          />
+          <Controller
+            name="softDecimalNumber"
+            control={form.control}
+            render={({ field, fieldState }) => {
+              return (
                 <AField data-invalid={fieldState.invalid} className="gap-1  w-[110px]">
                   <AInput
+                    type="number"
                     required
+                    name={field?.name}
                     id="softDecimalNumber"
                     label={t("fields.decimal")}
-                    value={field.value}
-                    onChange={field.onChange}
-                    aria-invalid={fieldState.invalid}
-                  />
-                  {fieldState.error && <AFieldError>{fieldState.error.message}</AFieldError>}
-                </AField>
-              )}
-            />
-          </div>
-        </FieldGroup>
-        {/* Section 3 */}
-        <FieldGroup>
-          <div className="grid grid-cols-2 gap-2">
-            <Controller
-              name="functionType"
-              control={form.control}
-              render={({ field, fieldState }) => (
-                <AField data-invalid={fieldState.invalid}>
-                  <ASelect
-                    required
-                    id="functionType"
-                    label={t("fields.calcSettings")}
-                    value={field.value}
-                    aria-invalid={fieldState.invalid}
-                    onChange={field.onChange}
-                    options={[]}
-                    classNames={{
-                      wrapper: "mt-2.5",
+                    value={field?.value}
+                    onChange={(e: React.ChangeEvent<HTMLInputElement>) => {
+                      const value = e.target.value;
+                      field.onChange(value);
                     }}
-                  />
-                </AField>
-              )}
-            />
-            <CalculationSettings form={form} />
-          </div>
-        </FieldGroup>
-        {/* Section 4 */}
-        <FieldGroup>
-          <div className="grid grid-cols-2 gap-4">
-            <Controller
-              name="calcOrder"
-              control={form.control}
-              render={({ field, fieldState }) => (
-                <AField data-invalid={fieldState.invalid} className="gap-1">
-                  <AInput
-                    required
-                    id="calcOrder"
-                    label={t("fields.calcOrder")}
-                    value={field.value}
-                    onChange={field.onChange}
                     aria-invalid={fieldState.invalid}
                   />
+
                   {fieldState.error && <AFieldError>{fieldState.error.message}</AFieldError>}
                 </AField>
-              )}
-            />
-            <Controller
-              name="calcInterval"
-              control={form.control}
-              render={({ field, fieldState }) => (
-                <AField data-invalid={fieldState.invalid}>
-                  <ASelect
-                    required
-                    id="calcInterval"
-                    label={t("fields.calcInterval")}
-                    value={field.value}
-                    aria-invalid={fieldState.invalid}
-                    onChange={field.onChange}
-                    options={[]}
-                  />
-                </AField>
-              )}
-            />
-          </div>
-        </FieldGroup>
-      </CardContent>
-    </Card>
+              );
+            }}
+          />
+        </div>
+      </FieldGroup>
+      {/* Section 3 */}
+      <FieldGroup>
+        <div className="grid grid-cols-1 @4xl:grid-cols-2 gap-2">
+          <Controller
+            name="functionType"
+            control={form.control}
+            render={({ field, fieldState }) => (
+              <AField data-invalid={fieldState.invalid}>
+                <ASelect
+                  required
+                  id="functionType"
+                  label={t("fields.calcSettings")}
+                  name={field.name}
+                  autoFillValue
+                  value={field?.value}
+                  aria-invalid={fieldState.invalid}
+                  onChange={handleFunctionTypeChange}
+                  options={functionTypeOptions}
+                />
+              </AField>
+            )}
+          />
+          {functionVariableCount !== FUNCTION_VARIABLE_COUNT_DYNAMIC ? (
+            <OSoftPointDynamic form={form} />
+          ) : (
+            <OSoftPointFixed form={form} />
+          )}
+        </div>
+      </FieldGroup>
+      {/* Section 4 */}
+      <FieldGroup>
+        <div className="grid grid-cols-2 gap-4">
+          <Controller
+            name="calcOrder"
+            control={form.control}
+            render={({ field, fieldState }) => (
+              <AField data-invalid={fieldState.invalid} className="gap-1">
+                <AInput
+                  type="number"
+                  required
+                  id="calcOrder"
+                  label={t("fields.calcOrder")}
+                  name={field.name}
+                  value={field.value}
+                  onChange={field.onChange}
+                  aria-invalid={fieldState.invalid}
+                />
+                {fieldState.error && <AFieldError>{fieldState.error.message}</AFieldError>}
+              </AField>
+            )}
+          />
+          <Controller
+            name="calcInterval"
+            control={form.control}
+            render={({ field, fieldState }) => (
+              <AField data-invalid={fieldState.invalid}>
+                <ASelect
+                  required
+                  id="calcInterval"
+                  label={t("fields.calcInterval")}
+                  name={field.name}
+                  value={field.value}
+                  aria-invalid={fieldState.invalid}
+                  onChange={(value: string) => {
+                    field.onChange(value);
+                    if (samplingFlag === "1") {
+                      const intervalValue = Number(value);
+
+                      if (intervalValue <= 60) {
+                        form.setValue("startingMinute", undefined);
+                        form.setValue("startingSecond", "0");
+                      } else {
+                        form.setValue("startingMinute", "0");
+                        form.setValue("startingSecond", "0");
+                      }
+                    }
+                  }}
+                  options={calcIntervalOptions}
+                  disabled={isEditing}
+                />
+              </AField>
+            )}
+          />
+        </div>
+      </FieldGroup>
+      <OSoftPointStartingTime form={form} />
+    </div>
   );
 };

@@ -1,0 +1,115 @@
+import React from "react";
+import { Controller, type UseFormReturn } from "react-hook-form";
+import { useTranslation } from "react-i18next";
+
+import type { PointInfo } from "@/types";
+
+import { ABadge } from "@/components/atoms/a-badge";
+import { AField, AFieldError } from "@/components/atoms/a-field";
+import { AInput } from "@/components/atoms/a-input";
+import { Body1 } from "@/components/atoms/a-typography";
+import { FieldGroup } from "@/components/ui/field";
+import { useDeviceDataBaseListQuery } from "@/services/hooks";
+
+interface OPointInfoCommonProps {
+  form: UseFormReturn<PointInfo>;
+}
+export const OPointInfoCommon = ({ form }: OPointInfoCommonProps) => {
+  const { t } = useTranslation("point-info-edit");
+
+  const unitName = form.watch("unitName");
+  const deviceId = form.watch("deviceId");
+  const deviceDataId = form.watch("deviceDataId");
+  const deviceInfoId = form.watch("deviceInfoId");
+
+  const { data: deviceDataBase, isLoading: isDeviceDataBaseLoading } = useDeviceDataBaseListQuery({
+    params: {
+      deviceId,
+      deviceDataId,
+      deviceInfoId,
+    },
+    options: {
+      enabled: !!deviceId && !!deviceInfoId && !!deviceDataId,
+    },
+  });
+
+  React.useEffect(() => {
+    if (deviceDataBase) {
+      form.setValue("unitName", deviceDataBase.unitName);
+      form.setValue("unitId", deviceDataBase.unitId);
+      if (deviceDataBase.pointSignificantDigits) {
+        const [integer, decimal] = deviceDataBase.pointSignificantDigits.split(",");
+        form.setValue("deviceIntegerNumber", integer);
+        form.setValue("deviceDecimalNumber", decimal);
+      }
+    }
+  }, [deviceDataBase, form]);
+
+  return (
+    <div className="space-y-4">
+      <div className="flex gap-2 h-8">
+        <Body1 className="w-[120px] self-center">{t("fields.unit")}:</Body1>
+        {unitName && (
+          <ABadge
+            id="unitName"
+            variant="outline"
+            className="border-primary bg-green-100 rounded-[4px] text-primary px-2 py-1"
+          >
+            {unitName}
+          </ABadge>
+        )}
+      </div>
+      <FieldGroup className="flex-row flex-wrap items-center gap-x-8 gap-y-4">
+        <Body1>{t("fields.displaySettings")}</Body1>
+        <div className="grid grid-cols-2 gap-4 w-max">
+          <Controller
+            name="deviceIntegerNumber"
+            control={form.control}
+            render={({ field, fieldState }) => (
+              <AField data-invalid={fieldState.invalid} className="gap-1 w-[110px]">
+                <AInput
+                  required
+                  type="number"
+                  name={field?.name}
+                  id="deviceIntegerNumber"
+                  label={t("fields.integer")}
+                  value={field.value}
+                  onChange={(e: React.ChangeEvent<HTMLInputElement>) => {
+                    const value = e.target.value;
+                    field.onChange(value);
+                  }}
+                  aria-invalid={fieldState.invalid}
+                  disabled={isDeviceDataBaseLoading}
+                />
+                {fieldState.error && <AFieldError>{fieldState.error.message}</AFieldError>}
+              </AField>
+            )}
+          />
+          <Controller
+            name="deviceDecimalNumber"
+            control={form.control}
+            render={({ field, fieldState }) => (
+              <AField data-invalid={fieldState.invalid} className="gap-1 w-[110px]">
+                <AInput
+                  type="number"
+                  required
+                  name={field?.name}
+                  id="deviceDecimalNumber"
+                  label={t("fields.decimal")}
+                  value={field.value}
+                  onChange={(e: React.ChangeEvent<HTMLInputElement>) => {
+                    const value = e.target.value;
+                    field.onChange(value);
+                  }}
+                  aria-invalid={fieldState.invalid}
+                  disabled={isDeviceDataBaseLoading}
+                />
+                {fieldState.error && <AFieldError>{fieldState.error.message}</AFieldError>}
+              </AField>
+            )}
+          />
+        </div>
+      </FieldGroup>
+    </div>
+  );
+};

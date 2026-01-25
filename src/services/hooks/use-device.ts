@@ -9,7 +9,6 @@ import type {
   DeviceListResponse,
   DeviceRequestDelete,
   ApiListData,
-  DeviceData,
   DeviceDataBase,
   DeviceDataBaseParams,
   DeviceDataParams,
@@ -62,13 +61,19 @@ export const useDeviceMakerListQuery = () => {
 interface DeviceInfoListQueryProps {
   isUpdate: boolean;
   onSuccess?: (data: DeviceInfo[]) => void;
+  options?: Omit<UseQueryOptions<ApiListData<DeviceInfo>>, "queryKey" | "queryFn">;
 }
-export const useDeviceInfoListQuery = ({ isUpdate, onSuccess }: DeviceInfoListQueryProps) => {
+export const useDeviceInfoListQuery = ({
+  isUpdate,
+  onSuccess,
+  options,
+}: DeviceInfoListQueryProps) => {
   const query = useQuery<ApiListData<DeviceInfo>>({
     queryKey: QUERY_KEYS.DEVICE.GET_INFO_LIST(isUpdate),
     queryFn: () => deviceService.getDeviceInfoList(isUpdate),
     staleTime: 5 * 60 * 1000,
     retry: false,
+    ...options,
   });
 
   React.useEffect(() => {
@@ -78,6 +83,7 @@ export const useDeviceInfoListQuery = ({ isUpdate, onSuccess }: DeviceInfoListQu
   }, [query.data, onSuccess]);
 
   return {
+    query,
     data: query?.data?.content ?? [],
     isLoading: query.isLoading,
     isError: query.isError,
@@ -88,27 +94,22 @@ export const useDeviceInfoListQuery = ({ isUpdate, onSuccess }: DeviceInfoListQu
 
 interface DeviceDataListQueryProps {
   params: DeviceDataParams;
-  onSuccess?: (data: DeviceData[]) => void;
+  options?: Omit<UseQueryOptions<DeviceDataResponse>, "queryKey" | "queryFn">;
 }
-export const useDeviceDataListQuery = (
-  { params, onSuccess }: DeviceDataListQueryProps,
-  options?: Omit<UseQueryOptions<DeviceDataResponse>, "queryKey" | "queryFn">,
-) => {
-  const query = useQuery<DeviceDataResponse>({
-    queryKey: QUERY_KEYS.DEVICE.GET_DATA_LIST(params),
-    queryFn: () => deviceService.getDeviceDataList(params),
-    staleTime: 5 * 60 * 1000,
-    retry: false,
-    ...options,
-  });
-
-  React.useEffect(() => {
-    if (query.data?.deviceData && query.data?.deviceData?.length > 0) {
-      onSuccess?.(query.data?.deviceData);
-    }
-  }, [query.data, onSuccess]);
+export const useDeviceDataListQuery = ({ params, options }: DeviceDataListQueryProps) => {
+  const queryOptions = React.useMemo(() => {
+    return {
+      queryKey: QUERY_KEYS.DEVICE.GET_DATA_LIST(params),
+      queryFn: () => deviceService.getDeviceDataList(params),
+      staleTime: 5 * 60 * 1000,
+      retry: false,
+      ...options,
+    };
+  }, [params, options]);
+  const query = useQuery<DeviceDataResponse>(queryOptions);
 
   return {
+    options: queryOptions,
     data: query.data?.deviceData ?? [],
     status: query.data?.status ?? [],
     isLoading: query.isLoading,
@@ -120,30 +121,19 @@ export const useDeviceDataListQuery = (
 
 interface DeviceDataBaseListQueryProps {
   params: DeviceDataBaseParams;
-  onSuccess?: (data: DeviceDataBase) => void;
   options?: Omit<UseQueryOptions<DeviceDataBase>, "queryKey" | "queryFn">;
 }
-export const useDeviceDataBaseListQuery = ({
-  params,
-  onSuccess,
-  options,
-}: DeviceDataBaseListQueryProps) => {
+export const useDeviceDataBaseListQuery = ({ params, options }: DeviceDataBaseListQueryProps) => {
   const query = useQuery<DeviceDataBase>({
     queryKey: QUERY_KEYS.DEVICE.GET_DATA_BASE_LIST(params),
     queryFn: () => deviceService.getDeviceDataBaseList(params),
-    staleTime: 5 * 60 * 1000,
+    staleTime: 5 * 60 * 1000, // 5 minutes
     retry: false,
     ...options,
   });
 
-  React.useEffect(() => {
-    if (query.data) {
-      onSuccess?.(query.data);
-    }
-  }, [query.data, onSuccess]);
-
   return {
-    data: query.data ?? [],
+    data: query.data,
     isLoading: query.isLoading,
     isError: query.isError,
     error: query.error,

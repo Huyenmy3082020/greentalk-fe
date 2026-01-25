@@ -5,8 +5,8 @@ import type { MSelectHourProps } from "./m-select-hour.types";
 import { ASelect } from "@/components/atoms/a-select";
 import { cn } from "@/lib/utils";
 
-export const MSelectHour = React.forwardRef<HTMLButtonElement, MSelectHourProps>(
-  (
+export const MSelectHour = React.forwardRef(
+  <T extends object>(
     {
       label,
       value,
@@ -17,8 +17,8 @@ export const MSelectHour = React.forwardRef<HTMLButtonElement, MSelectHourProps>
       className,
       classNames,
       ...props
-    },
-    ref,
+    }: MSelectHourProps<T>,
+    ref: React.Ref<HTMLButtonElement>,
   ) => {
     const [selectedValue, setSelectedValue] = React.useState(value || defaultValue);
 

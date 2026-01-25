@@ -1,3 +1,5 @@
+import { z } from "zod";
+
 export type ATableConfig = typeof TABLE_CONFIG;
 
 const LABEL_IS_EMPTY = "Is empty";
@@ -84,3 +86,19 @@ export const TABLE_CONFIG = {
   joinOperators: ["and", "or"] as const,
   cellEmpty: "ー",
 };
+
+export const sortingTableSchema = z.object({
+  id: z.string(),
+  desc: z.boolean(),
+});
+
+export const filterTableSchema = z.object({
+  id: z.string(),
+  value: z.union([z.string(), z.array(z.string())]),
+  variant: z.enum(TABLE_CONFIG.filterVariants),
+  operator: z.enum(TABLE_CONFIG.operators),
+  filterId: z.string(),
+});
+
+export type SortingTableSchema = z.infer<typeof sortingTableSchema>;
+export type FilterTableSchema = z.infer<typeof filterTableSchema>;

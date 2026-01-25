@@ -27,7 +27,7 @@ export const deviceService = {
   async getListDevice(filter?: DeviceFilterQuery): Promise<DeviceListResponse> {
     const queryParams = filter ? queryString.stringify(filter) : "";
     const response = await get<DeviceListResponse>(`${API_ENDPOINTS.DEVICE.LIST}?${queryParams}`);
-    return response.data
+    return response.data;
   },
   /**
    * Get device maker list

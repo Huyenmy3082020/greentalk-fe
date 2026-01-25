@@ -1,4 +1,6 @@
 import type { ApiListData } from "./api.types";
+import type { PointTypeFields } from "./point-info.types";
+import type { ASelectOption } from "@/components/atoms/a-select";
 
 export type Device = {
   deviceId: number;
@@ -33,21 +35,11 @@ export type DeviceInfo = {
   deviceParentName: string;
 };
 
-export type DeviceData = {
+export interface DeviceData extends PointTypeFields {
   deviceInfoId: number;
   deviceDataId: number;
   deviceDataName: string;
-  pointTypeDi1: string;
-  pointTypeDi2: string;
-  pointTypeIdi1: string;
-  pointTypeIdi2: string;
-  pointTypeIdi3: string;
-  pointTypeDo: string;
-  pointTypeAi: string;
-  pointTypeAo: string;
-  pointTypeAiEnum: string;
-  pointTypeAoEnum: string;
-  pointTypePi: string;
+  pointsType: string;
   dataTypeNumber: number;
   unitId: number;
   pointSignificantDigits: string | null;
@@ -55,7 +47,14 @@ export type DeviceData = {
   notes: string;
   registTime: string;
   updateTime: string;
-};
+  status: number;
+  bit: string;
+}
+
+export interface DeviceDataOption extends ASelectOption<DeviceData> {
+  _bitString: string;
+  _status: number;
+}
 
 export type DeviceDataParams = {
   deviceInfoId: number;
@@ -93,7 +92,7 @@ export type DeviceDataBase = {
 export type DeviceDataBaseParams = {
   deviceId: number;
   deviceInfoId: number;
-  deviceDataId: number;
+  deviceDataId?: number;
 };
 export interface DeviceFilterQuery {
   deviceName: string;

@@ -12,7 +12,7 @@ import type { PointInfoListRequest } from "@/types";
 import { Body1 } from "@/components/atoms/a-typography";
 import { OPointInfoStatistics, OPointInfoTable } from "@/components/organisms/o-point-info";
 import { formatDateTime } from "@/lib/format";
-import { usePointInfoQuery } from "@/services/hooks";
+import { usePointInfoListQuery } from "@/services/hooks";
 
 export default function PointInfoPage() {
   const { t } = useTranslation("point-info");
@@ -24,7 +24,7 @@ export default function PointInfoPage() {
     unitIds: parseAsArrayOf(parseAsInteger, ";").withDefault([]),
   });
 
-  const { data, statistics, lastUpdate, isLoading } = usePointInfoQuery(
+  const { data, statistics, lastUpdate, isLoading } = usePointInfoListQuery(
     filter as PointInfoListRequest,
   );
 

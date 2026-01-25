@@ -14,3 +14,4 @@ export * from "./data-type.types";
 export * from "./unit.types";
 export * from "./point.types";
 export * from "./device.types";
+export * from "./function-type.types";
