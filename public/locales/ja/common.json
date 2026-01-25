@@ -95,18 +95,23 @@
       "controlListDetail": "制御詳細",
       "userUpdate": "ユーザ更新",
       "cyclePatternList": "サイクルパターン設定",
-      "cyclePatternEdit": "サイクルパターン編集",
-      "cyclePatternCreate": "サイクルパターン設定",
       "deviceEdit": "デバイス編集",
-      "pointGroupEdit": "ポイントグループ編集",
-      "cyclePatternBreadcum": "サイクルパターン一覧"
+      "pointGroupEdit": "ポイントグループ編集"
     }
   },
   "breadcrumb": {
     "deviceList": "デバイス一覧",
     "userList": "ユーザ一覧",
     "userCreate": "ユーザ作成",
-    "userUpdate": "ユーザ更新"
+    "userUpdate": "ユーザ更新",
+    "utility": {
+      "pointInfoList": "ポイント一覧",
+      "pointInfoRegister": "ポイント登録",
+      "pointInfoUpdate": "更新完了画面",
+      "cyclePatternList": "サイクルパターン一覧",
+      "cyclePatternCreate": "サイクルパターン登録",
+      "cyclePatternEdit": "サイクルパターン編集"
+    }
   },
   "header": {
     "logout": "ログアウト"

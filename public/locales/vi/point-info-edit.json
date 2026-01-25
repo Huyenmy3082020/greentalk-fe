@@ -26,10 +26,31 @@
     "calcInterval": "Khoảng thời gian tính toán",
     "pointNameCalc": "Tên điểm",
     "sign": "Dấu",
-    "coefficient": "Hệ số"
+    "coefficient": "Hệ số",
+    "全体の消費電力量": "Tổng điện năng tiêu thụ",
+    "IT機器の消費電力量": "Điện năng tiêu thụ của thiết bị IT",
+    "乾球温度[℃]": "Nhiệt độ khô(°C)",
+    "湿度[%]": "Độ ẩm(%)",
+    "minute": "Phút",
+    "second": "Giây"
   },
   "validation": {
     "pointNameRequired": "Tên điểm là bắt buộc.",
-    "pointNameMaxLength": "Tên điểm không được vượt quá 20 ký tự."
+    "pointNameMaxLength": "Tên điểm không được vượt quá 20 ký tự.",
+    "integerNumberRequired": "Giá trị số nguyên là bắt buộc.",
+    "decimalNumberRequired": "Giá trị số thập phân là bắt buộc.",
+    "integerNumberMin": "Giá trị số nguyên phải lớn hơn 0.",
+    "decimalNumberMin": "Giá trị số thập phân phải lớn hơn 0 hoặc bằng 0.",
+    "integerNumberMax": "Giá trị số nguyên không được lớn hơn 9.",
+    "decimalNumberMax": "Giá trị số thập phân không được lớn hơn 9.",
+    "integerNumberInteger": "Giá trị phải là số nguyên.",
+    "decimalNumberInteger": "Giá trị phải là số nguyên.",
+    "coefficientRequired": "Hệ số là bắt buộc.",
+    "coefficientInteger": "Hệ số phải là số nguyên.",
+    "coefficientMin": "Hệ số phải lớn hơn hoặc bằng 0.",
+    "calcOrderRequired": "Thứ tự tính toán là bắt buộc.",
+    "calcOrderInteger": "Thứ tự tính toán phải là số nguyên.",
+    "calcOrderMax": "Thứ tự tính toán không được vượt quá 6 chữ số.",
+    "calcOrderMin": "Thứ tự tính toán phải lớn hơn 0."
   }
 }

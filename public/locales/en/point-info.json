@@ -27,5 +27,5 @@
   "deviceEquipment": "Device Equipment",
   "deviceData": "Device Data",
   "displaySettings": "Display Settings",
-  "backToList": "Back to List"
+  "pointSignificantDigits": "Integer {{integer}} digits, decimal {{decimal}} digits"
 }

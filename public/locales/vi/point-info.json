@@ -27,5 +27,6 @@
   "deviceEquipment": "Thiết bị",
   "deviceData": "Dữ liệu thiết bị",
   "displaySettings": "Cài đặt hiển thị",
-  "backToList": "Quay lại danh sách"
+  "backToList": "Quay lại danh sách",
+  "pointSignificantDigits": "Số nguyên {{integer}} chữ số, số thập phân {{decimal}} chữ số"
 }
