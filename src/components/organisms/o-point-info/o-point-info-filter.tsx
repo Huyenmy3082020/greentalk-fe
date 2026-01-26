@@ -6,8 +6,7 @@ import type { PointInfoListRequest } from "@/types";
 import { AMultiSelect, type AMultiSelectOption } from "@/components/atoms/a-multi-select";
 import { ASelect, type ASelectOption } from "@/components/atoms/a-select";
 import { MCardFilter } from "@/components/molecules/m-card-filter";
-import { usePointGroupQuery, useUnitQuery } from "@/services/hooks";
-import { usePointTypeQuery } from "@/services/hooks/use-point";
+import { usePointGroupQuery, useUnitListQuery, usePointTypeListQuery } from "@/services/hooks";
 
 interface Props {
   open?: boolean;
@@ -21,8 +20,8 @@ export const OPointInfoFilter = ({ filter, open, onFilter, onRest, onOpenChange 
   const { t } = useTranslation("point-info");
 
   const { data: pointGroups } = usePointGroupQuery();
-  const { data: pointTypes } = usePointTypeQuery();
-  const { data: units } = useUnitQuery();
+  const { data: pointTypes } = usePointTypeListQuery({});
+  const { data: units } = useUnitListQuery({});
 
   const [filterPoint, setFilterPoint] = React.useState<PointInfoListRequest>(filter);
 

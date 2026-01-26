@@ -26,9 +26,31 @@
     "calcInterval": "Calculation Interval",
     "pointNameCalc": "Point Name",
     "sign": "Sign",
-    "coefficient": "Coefficient"
+    "coefficient": "Coefficient",
+    "全体の消費電力量": "Total power consumption",
+    "IT機器の消費電力量": "IT equipment power consumption",
+    "乾球温度[℃]": "Dry-bulb temperature (°C)",
+    "湿度[%]": "Humidity (%)",
+    "minute": "Minute",
+    "second": "Second"
   },
   "validation": {
-    "pointNameRequired": "Point name is required."
+    "pointNameRequired": "Point name is required.",
+    "pointNameMaxLength": "Point name must be less than 20 characters.",
+    "integerNumberRequired": "An integer value is required.",
+    "integerNumberMin": "An integer value must be greater than 0.",
+    "decimalNumberRequired": "A decimal value is required.",
+    "decimalNumberMin": "A decimal value must be greater than 0 or equal to 0.",
+    "integerNumberMax": "An integer value must be less than 9.",
+    "decimalNumberMax": "A decimal value must be less than 9.",
+    "integerNumberInteger": "The value must be an integer.",
+    "decimalNumberInteger": "The value must be an integer.",
+    "coefficientRequired": "Coefficient is required.",
+    "coefficientInteger": "Coefficient must be an integer.",
+    "coefficientMin": "Make sure the coefficient is 0 or more.",
+    "calcOrderRequired": "Calculation order is required.",
+    "calcOrderInteger": "Calculation order must be an integer.",
+    "calcOrderMax": "The calculation order cannot exceed 6 digits.",
+    "calcOrderMin": "The calculation order must be greater than 0."
   }
 }

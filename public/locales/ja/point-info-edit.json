@@ -26,9 +26,31 @@
     "calcInterval": "計算間隔",
     "pointNameCalc": "ポイント名称",
     "sign": "符号",
-    "coefficient": "係数"
+    "coefficient": "係数",
+    "全体の消費電力量": "全体の消費電力量",
+    "IT機器の消費電力量": "IT機器の消費電力量",
+    "乾球温度[℃]": "乾球温度[℃]",
+    "湿度[%]": "湿度[%]",
+    "minute": "分",
+    "second": "秒"
   },
   "validation": {
-    "pointNameRequired": "ポイント名称は必須です。"
+    "pointNameRequired": "ポイント名称は必須です。",
+    "pointNameMaxLength": "ポイント名称は20文字以内にしてください。",
+    "integerNumberRequired": "整数は必須です。",
+    "integerNumberMin": "整数は1以上にしてください。",
+    "decimalNumberRequired": "小数は必須です。",
+    "decimalNumberMin": "小数は0以上にしてください。",
+    "integerNumberMax": "整数は9より大きくないです。",
+    "decimalNumberMax": "小数は9より大きくないです。",
+    "integerNumberInteger": "値は整数にしてください。",
+    "decimalNumberInteger": "値は整数にしてください。",
+    "coefficientRequired": "係数は必須です。",
+    "coefficientInteger": "係数は整数にしてください。",
+    "coefficientMin": "係数は0以上にしてください。",
+    "calcOrderRequired": "計算順序は必須です。",
+    "calcOrderInteger": "計算順序は整数にしてください。",
+    "calcOrderMax": "計算順序は6以下にしてください。",
+    "calcOrderMin": "計算順序は1以上にしてください。"
   }
 }

@@ -28,5 +28,5 @@
   "deviceEquipment": "デバイス機器",
   "deviceData": "デバイスデータ",
   "displaySettings": "表示設定",
-  "backToList": "一覧へ戻る"
+  "pointSignificantDigits": "整数{{integer}}桁 小数{{decimal}}桁"
 }

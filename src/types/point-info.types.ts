@@ -1,17 +1,136 @@
 import type { ApiListData } from "./api.types";
-import type { PointStatusType } from "./point.types";
+import type {
+  pointInfoEditSchema,
+  pointStatusType0Schema,
+  pointStatusType1Schema,
+  pointStatusType2Schema,
+  pointStatusType3Schema,
+} from "@/components/organisms/o-point-info-edit/o-point-info-edit.schema";
+import type z from "zod";
 
-export type PointInfo = {
+export const PointInfoEditMode = {
+  CREATE: "CREATE",
+  EDIT: "EDIT",
+} as const;
+export type PointInfoEditModeType = (typeof PointInfoEditMode)[keyof typeof PointInfoEditMode];
+/**
+ * Point Status Types - Loại nguồn dữ liệu của point
+ */
+export const PointInfoStatus = {
+  DEVICE: 0, // Device point - dữ liệu từ thiết bị vật lý
+  SOFT: 1, // Soft point - dữ liệu tính toán từ các point khác
+  PLC: 2, // PLC point - dữ liệu từ PLC
+  IEEE: 3, // IEEE point - dữ liệu theo chuẩn IEEE
+} as const;
+
+export type PointInfoStatusType = (typeof PointInfoStatus)[keyof typeof PointInfoStatus];
+
+/**
+ * Point Categories
+ */
+export const PointInfoCategory = {
+  DIGITAL: "DIGITAL", // Di1, Di2, Do
+  INTERRUPT: "INTERRUPT", // iDi1, iDi2, iDi3
+  ANALOG: "ANALOG", // Ai, Pi
+  OUTPUT: "OUTPUT", // Ao, AoEnum
+  ENUM: "ENUM", // AiEnum
+} as const;
+export type PointInfoCategoryType = (typeof PointInfoCategory)[keyof typeof PointInfoCategory];
+
+/**
+ * Point Signal Types
+ */
+export const PointInfoSignal = {
+  DI1: 1, // Digital Input 1
+  DI2: 2, // Digital Input 2
+  IDI1: 3, // Interrupt Digital Input 1
+  IDI2: 4, // Interrupt Digital Input 2
+  IDI3: 5, // Interrupt Digital Input 3
+  DO: 6, // Digital Output
+  AI: 7, // Analog Input
+  AO: 8, // Analog Output
+  AI_ENUM: 9, // Analog Input Enum
+  AO_ENUM: 10, // Analog Output Enum
+  PI: 11, // Pulse Input
+} as const;
+export type PointInfoSignalType = (typeof PointInfoSignal)[keyof typeof PointInfoSignal];
+/**
+ * Display Modes for Analog/Pulse Points (Status bit)
+ */
+export const PointInfoDisplayMode = {
+  COMMON: 0, // Hiển thị vùng Common
+  SCALE: 1, // Hiển thị vùng Scale
+  PULSE: 2, // Hiển thị vùng Pulse
+} as const;
+export type PointInfoDisplayModeType =
+  (typeof PointInfoDisplayMode)[keyof typeof PointInfoDisplayMode];
+
+/**
+ * Unit Name Source - Nguồn lấy unitName
+ */
+export const PointInfoUnitSource = {
+  API: "API", // Lấy từ API selectCtValue
+  FORM: "FORM", // Lấy từ form data (input#unitName)
+  NONE: "NONE", // Không hiển thị unit
+} as const;
+
+export type PointInfoUnitSourceType =
+  (typeof PointInfoUnitSource)[keyof typeof PointInfoUnitSource];
+
+export interface PointInfoDisplayAreasType {
+  // Vùng chọn device (device select, maker, product) - cho Device points
+  devicePointArea: boolean;
+  // Vùng chọn soft point (data type, function type) - cho Soft points
+  softPointArea: boolean;
+  // Vùng chọn PLC point - cho PLC points
+  plcPointArea: boolean;
+  // Vùng hiển thị point type (badge hiển thị loại point)
+  pointTypeArea: boolean;
+  // Vùng hiển thị cài đặt chung (integer/decimal numbers)
+  commonArea: boolean;
+  // Vùng hiển thị cài đặt scale (scale integer/decimal, scale unit)
+  scaleArea: boolean;
+  // Vùng hiển thị cài đặt pulse (pulse integer/decimal, pulse unit, pulse max)
+  pulseArea: boolean;
+  // Vùng hiển thị cảnh báo (alert/event messages) - cho Interrupt points
+  alertArea: boolean;
+  // Vùng hiển thị thuộc tính digital (nếu có)
+  digitalAttributeArea: boolean;
+}
+
+export interface PointInfoProperties {
   pointId: number;
+  pointTypeDi1: string;
+  pointTypeDi2: string;
+  pointTypeIdi1: string;
+  pointTypeIdi2: string;
+  pointTypeIdi3: string;
+  pointTypeDo: string;
+  pointTypeAi: string;
+  pointTypeAo: string;
+  pointTypeAiEnum: string;
+  pointTypeAoEnum: string;
+  pointTypePi: string;
   pointName: string;
-  pointType: string;
-  unitName: string;
-  deviceTypeName: string;
-  surveillanceSetting: string;
-  calcPriority: string;
-  pointUpdateDate: number;
-  surveillanceUpdateDate: number;
-};
+  pointDummy: string;
+  dataTypeNumber: number;
+  registTime: string;
+  updateTime: string;
+}
+
+export interface PointTypeFields {
+  pointTypeDi1: string; // "0" | "1"
+  pointTypeDi2: string; // "0" | "1"
+  pointTypeIdi1: string; // "0" | "1"
+  pointTypeIdi2: string; // "0" | "1"
+  pointTypeIdi3: string; // "0" | "1"
+  pointTypeDo: string; // "0" | "1"
+  pointTypeAi: string; // "0" | "1"
+  pointTypeAo: string; // "0" | "1"
+  pointTypeAiEnum: string; // "0" | "1"
+  pointTypeAoEnum: string; // "0" | "1"
+  pointTypePi: string; // "0" | "1"
+}
 
 export type PointInfoListStatistics = {
   lastUpdate: string;
@@ -30,71 +149,20 @@ export type PointInfoListRequest = {
   unitIds: number[];
 };
 
-export interface PointInfoUpsertPayload {
-  name: string;
-  type: string;
-  unit: string;
-  device: string;
-  demand: string;
-  groupId: string;
-}
+export type PointInfo = z.infer<ReturnType<typeof pointInfoEditSchema>>;
+export type PointInfoDevice = z.infer<ReturnType<typeof pointStatusType0Schema>>;
+export type PointInfoSoft = z.infer<ReturnType<typeof pointStatusType1Schema>>;
+export type PointInfoPlc = z.infer<ReturnType<typeof pointStatusType2Schema>>;
+export type PointInfoIeee = z.infer<ReturnType<typeof pointStatusType3Schema>>;
 
-export interface BasePointInfo {
-  pointId?: string; // Trống nếu là tạo mới
-  pointName: string; // Tên điểm (đã bổ sung)
-  pointStatusType: PointStatusType; //
-  unitId: string; //
-  unitName?: string; // Tên đơn vị hiển thị
-  updateFlag: "0" | "1"; // Cờ phân biệt Create/Update
+export const SoftPointType = {
+  AI: 0,
+  PI: 1,
+} as const;
 
-  // Các thông số hiển thị số thực
-  deviceIntegerNumber: number; //
-  deviceDecimalNumber: number; //
+export const SoftPointTypeLabel = {
+  [SoftPointType.AI]: "Ai",
+  [SoftPointType.PI]: "Pi",
+} as const;
 
-  // Trường bổ sung từ logic UI
-  calcOrder?: number; // Thứ tự tính toán (đã bổ sung từ textboxCheck)
-}
-
-// 1. Loại Point từ Thiết bị (Device)
-export interface DevicePointInfo extends BasePointInfo {
-  pointStatusType: "0"; //
-  deviceId: string; //
-  deviceInfoId: string; //
-  deviceDataId: string; //
-  pointSignalType: string; // DI, DO, AI, PI...
-
-  // Cấu hình Xung/Tỷ lệ (Bổ sung từ logic hiển thị pulseArea)
-  pulseRate?: number; // Tỷ lệ xung
-  pulseMaxValueCheck?: boolean; // Checkbox có dùng giá trị Max không
-  pulseMaxValue?: number; // Giá trị xung cực đại
-}
-
-export interface CalcPointInfo {
-  pointId: string; // ID của point thành phần
-  sign: "1" | "-1"; // Dấu của hệ số
-  coefficient: number; // Giá trị hệ số
-}
-
-// 2. Loại Point tính toán (Soft Point)
-export interface SoftPointInfo extends BasePointInfo {
-  pointStatusType: "1"; //
-  dataTypeNumber: string; //
-  functionType: string; //
-  functionVariableNumber: number; //
-  pointType: string; // Loại point kết quả
-  calcInterval: string; // Chu kỳ tính toán
-  samplingFlag: boolean; // Cờ lấy mẫu
-  startingMinute?: string; //
-  startingSecond?: string; //
-  calcPoints: CalcPointInfo[]; //
-}
-
-// 3. Loại Point từ PLC hoặc IEEE
-export interface PlcIeeePointInfo extends BasePointInfo {
-  pointStatusType: "2" | "3"; //
-  plcPointType: string; //
-  eventMessages: string[]; // Danh sách tin nhắn cảnh báo
-}
-
-// Type tổng hợp
-export type PointInfoDetail = DevicePointInfo | SoftPointInfo | PlcIeeePointInfo;
+export type SoftPointTypeType = (typeof SoftPointType)[keyof typeof SoftPointType];

@@ -1,8 +1,8 @@
 import type { ASelectProps } from "@/components/atoms/a-select";
 
-export type MSelectHourProps = {
+export type MSelectHourProps<T extends object> = {
   formatHour?: 24 | 12;
   stepMinute?: number;
-} & ASelectProps;
+} & ASelectProps<T>;
 
-export type MSelectRangeHourProps = {} & MSelectHourProps;
+export type MSelectRangeHourProps<T extends object> = {} & MSelectHourProps<T>;

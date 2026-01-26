@@ -95,18 +95,23 @@
       "controlListDetail": "Control List Detail",
       "userUpdate": "User Update",
       "cyclePatternList": "Cycle Pattern Settings",
-      "cyclePatternEdit": "Cycle Pattern Edit",
-      "cyclePatternCreate": "Cycle Pattern Create",
       "deviceEdit": "Device Edit",
-      "pointGroupEdit": "Point Group Edit",
-      "cyclePatternBreadcum": "Cycle Pattern List"
+      "pointGroupEdit": "Point Group Edit"
     }
   },
   "breadcrumb": {
     "deviceList": "Device List",
     "userList": "User list",
     "userCreate": "User Create",
-    "userUpdate": "User Update"
+    "userUpdate": "User Update",
+    "utility": {
+      "pointInfoList": "Point List",
+      "pointInfoRegister": "Point Register",
+      "pointInfoUpdate": "Point Update",
+      "cyclePatternList": "Cycle Pattern List",
+      "cyclePatternCreate": "Cycle Pattern Create",
+      "cyclePatternEdit": "Cycle Pattern Edit"
+    }
   },
   "header": {
     "logout": "Logout"

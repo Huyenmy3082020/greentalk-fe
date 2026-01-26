@@ -95,18 +95,23 @@
       "controlListDetail": "Chi tiết danh sách điều khiển",
       "userUpdate": "Cập nhật người dùng",
       "cyclePatternList": "Cài đặt mẫu chu kỳ",
-      "cyclePatternEdit": "Chỉnh sửa mẫu chu kỳ",
-      "cyclePatternCreate": "Tạo mẫu chu kỳ",
       "deviceEdit": "Chỉnh sửa thiết bị",
-      "pointGroupEdit": "Chỉnh sửa nhóm điểm",
-      "cyclePatternBreadcum": "Danh sách mẫu chu kỳ"
+      "pointGroupEdit": "Chỉnh sửa nhóm điểm"
     }
   },
   "breadcrumb": {
     "deviceList": "Danh sách thiết bị",
     "userList": "Danh sách người dùng",
     "userCreate": "Tạo người dùng",
-    "userUpdate": "Cập nhật người dùng"
+    "userUpdate": "Cập nhật người dùng",
+    "utility": {
+      "pointInfoList": "Danh sách điểm",
+      "pointInfoRegister": "Đăng ký điểm",
+      "pointInfoUpdate": "Cập nhật điểm",
+      "cyclePatternList": "Danh sách mẫu chu kỳ",
+      "cyclePatternCreate": "Tạo mẫu chu kỳ",
+      "cyclePatternEdit": "Chỉnh sửa mẫu chu kỳ"
+    }
   },
   "header": {
     "logout": "Đăng xuất"

@@ -1,23 +1,69 @@
-import { useTranslation } from "react-i18next";
-import { Link } from "react-router";
+import { useQueryStates } from "nuqs";
+import { useNavigate } from "react-router";
 
-import { AButton } from "@/components/atoms/a-button";
+import type { PointInfo } from "@/types";
+
+import { APageLoading } from "@/components/atoms/a-loading";
 import { OPointInfoEditForm } from "@/components/organisms/o-point-info-edit";
+import { transformPointInfoCreate } from "@/components/organisms/o-point-info-edit/o-point-info-edit.helper";
 import { ROUTES } from "@/lib/configs";
+import { notification } from "@/lib/notification";
+import { searchParams } from "@/lib/search-params";
+import { usePointInfoDetailQuery, usePointInfoMutations } from "@/services/hooks";
 
 export default function PointInfoEditPage() {
-  const { t } = useTranslation("point-info-edit");
+  const navigate = useNavigate();
+  const [params] = useQueryStates(searchParams);
+
+  const { data: pointInfoDetail, isLoading } = usePointInfoDetailQuery({
+    pointInfoId: params.pid,
+  });
+
+  const { create, update, isMutating } = usePointInfoMutations();
+
+  const handleCreate = async (data: PointInfo) => {
+    const transformedData = transformPointInfoCreate(data);
+    await create(transformedData, {
+      onSuccess: ({ data: pointInfo, message }) => {
+        notification.success(message);
+        navigate(ROUTES.DASHBOARD.UTILITY.POINT_INFO_EDIT_COMPLETE, {
+          state: {
+            pointInfo,
+          },
+        });
+      },
+    });
+  };
+
+  const handleUpdate = async (data: PointInfo) => {
+    await update(data, {
+      onSuccess: ({ data: pointInfo, message }) => {
+        notification.success(message);
+        navigate(ROUTES.DASHBOARD.UTILITY.POINT_INFO_EDIT_COMPLETE, {
+          state: {
+            pointInfo,
+          },
+        });
+      },
+    });
+  };
+
+  const handleSubmit = async (data: PointInfo) => {
+    if (params.pid) {
+      await handleUpdate(data);
+    } else {
+      await handleCreate(data);
+    }
+  };
+
+  if (params.pid && isLoading && !pointInfoDetail) {
+    return <APageLoading />;
+  }
   return (
-    <div className="space-y-6">
-      <OPointInfoEditForm />
-      <div className="flex justify-end gap-4">
-        <AButton type="button" variant="outline" className="min-w-[154px]" size="lg">
-          <Link to={ROUTES.DASHBOARD.UTILITY.POINT_INFO}>{t("buttons.backToList")}</Link>
-        </AButton>
-        <AButton type="submit" form="point-info-edit-form" className="min-w-[154px]" size="lg">
-          {t("buttons.register")}
-        </AButton>
-      </div>
-    </div>
+    <OPointInfoEditForm
+      pointInfo={pointInfoDetail}
+      onSubmit={handleSubmit}
+      isLoading={isMutating}
+    />
   );
 }

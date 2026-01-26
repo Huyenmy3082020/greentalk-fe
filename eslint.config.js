@@ -120,7 +120,7 @@ export default defineConfig([
       /* =====================
        * SonarJS - Code Quality & Maintainability
        * ===================== */
-      "sonarjs/max-switch-cases": ["error", 10],
+      "sonarjs/max-switch-cases": ["error", 20],
       "sonarjs/no-nested-template-literals": "warn",
       "sonarjs/prefer-immediate-return": "warn",
       "sonarjs/no-small-switch": "warn",

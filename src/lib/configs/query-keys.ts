@@ -1,6 +1,10 @@
 import type {
-  CyclePatternRequest,
   DeviceFilterQuery,
+  CyclePatternRequest,
+  DeviceDataBaseParams,
+  DeviceDataParams,
+  FunctionTypeParams,
+  FunctionVariablesParams,
   PointInfoListRequest,
   UserFilter,
 } from "@/types";
@@ -52,9 +56,14 @@ export const QUERY_KEYS = {
   },
   POINT: {
     GET_POINT_TYPE_LIST: ["point", "point-type-list"] as const,
+    GET_PULSE_POINT_PROPERTIES: ["point", "pulse-point-properties"] as const,
+    GET_ANALOG_POINT_PROPERTIES: ["point", "analog-point-properties"] as const,
+    GET_POINT_PROPERTIES: (dataTypeNumber: number, functionVariableNumber?: number) =>
+      ["point", "point-properties", dataTypeNumber, functionVariableNumber] as const,
   },
   POINT_INFO: {
     GET_LIST: (payload?: PointInfoListRequest) => ["point-info", "lists", { ...payload }] as const,
+    GET_DETAIL: (pointInfoId: string) => ["point-info", "detail", pointInfoId] as const,
   },
   POINT_CONTROL: {
     GET_LIST: ["point-control", "lists"] as const,
@@ -77,7 +86,16 @@ export const QUERY_KEYS = {
     GET_LIST: ["unit", "lists"] as const,
   },
   DEVICE: {
-    MAKER_LIST: ["device", "maker", "list"] as const,
     LIST: (payload?: DeviceFilterQuery) => ["device", "list", { ...payload }] as const,
+    GET_MAKER_LIST: ["device", "maker-list"] as const,
+    GET_INFO_LIST: (isUpdate: boolean) => ["device", "info-list", { isUpdate }] as const,
+    GET_DATA_LIST: (params: DeviceDataParams) => ["device", "data-list", { ...params }] as const,
+    GET_DATA_BASE_LIST: (params: DeviceDataBaseParams) =>
+      ["device", "data-base-list", { ...params }] as const,
+  },
+  FUNCTION_TYPE: {
+    GET_LIST: (params: FunctionTypeParams) => ["function-type", "list", { ...params }] as const,
+    GET_VARIABLES_LIST: (params: FunctionVariablesParams) =>
+      ["function-type", "variables-list", { ...params }] as const,
   },
 } as const;

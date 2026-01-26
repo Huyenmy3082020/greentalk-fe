@@ -58,9 +58,8 @@ import {
 } from "@/components/ui/select";
 import { TABLE_CONFIG } from "@/lib/configs/table";
 import { formatDate } from "@/lib/format";
-import { getDefaultFilterOperator, getFilterOperators } from "@/lib/helpers";
+import { getDefaultFilterOperator, getFilterOperators, getFiltersStateParser } from "@/lib/helpers";
 import { generateId } from "@/lib/id";
-import { getFiltersStateParser } from "@/lib/table-parsers";
 import { cn } from "@/lib/utils";
 
 const DEBOUNCE_MS = 300;

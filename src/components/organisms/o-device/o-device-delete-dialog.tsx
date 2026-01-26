@@ -1,6 +1,6 @@
 // import { ODeleteDeviceRestrictedDialog } from "./o-device-delete-restricted-dialog";
 
-import type { DeviceList } from "@/types";
+import type { Device } from "@/types";
 import type { Row } from "@tanstack/react-table";
 
 import { MConfirmDeleteDialog } from "@/components/molecules/m-dialog";
@@ -9,7 +9,7 @@ import { useDeviceMutations } from "@/services/hooks";
 interface ODeleteDeviceDialogProps {
   open?: boolean;
   onOpenChange?: (open: boolean) => void;
-  devices: Row<DeviceList>["original"][];
+  devices: Row<Device>["original"][];
   onSuccess?: () => void;
 }
 export const ODeleteDeviceDialog = ({

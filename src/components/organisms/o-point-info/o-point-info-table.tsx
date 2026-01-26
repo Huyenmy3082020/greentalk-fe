@@ -1,5 +1,6 @@
 "use client";
 
+import { useQueryClient } from "@tanstack/react-query";
 import * as React from "react";
 import { useTranslation } from "react-i18next";
 
@@ -13,6 +14,8 @@ import type { ColumnDef } from "@tanstack/react-table";
 
 import { ATable, type ATableRowAction } from "@/components/atoms/a-table";
 import { useTable } from "@/hooks";
+import { QUERY_KEYS } from "@/lib/configs/query-keys";
+import { pointInfoService } from "@/services/api";
 
 interface OPointInfoTableProps {
   data: PointInfo[];
@@ -21,14 +24,25 @@ interface OPointInfoTableProps {
   setFilter: (filter: PointInfoListRequest) => void;
 }
 export const OPointInfoTable = ({ data, isLoading, filter, setFilter }: OPointInfoTableProps) => {
+  const queryClient = useQueryClient();
   const { t } = useTranslation("point-info");
 
   const [openFilter, setOpenFilter] = React.useState<boolean>(false);
   const [rowsAction, setRowsAction] = React.useState<ATableRowAction<PointInfo> | null>(null);
 
+  const handlePrefetchDetail = React.useCallback(
+    (pointId: string) => {
+      queryClient.prefetchQuery({
+        queryKey: QUERY_KEYS.POINT_INFO.GET_DETAIL(pointId),
+        queryFn: () => pointInfoService.getPointInfoDetail(pointId),
+      });
+    },
+    [queryClient],
+  );
+
   const columns = React.useMemo<ColumnDef<PointInfo>[]>(
-    () => getOPointInfoTableColumn({ t, setRowsAction }),
-    [t],
+    () => getOPointInfoTableColumn({ t, setRowsAction, onPrefetchDetail: handlePrefetchDetail }),
+    [t, handlePrefetchDetail],
   );
 
   /**

@@ -75,7 +75,7 @@ export const MEmailAlarmConfig = ({ title, control, index }: MEmailAlarmConfigPr
               <MSelectHour
                 label={t("alarmSettings.emailSection.startTime")}
                 value={`${String(field.value).padStart(2, "0")}:00`}
-                onChange={(value) => {
+                onChange={(value: string) => {
                   const hour = parseInt(value.split(":")[0], 10);
                   field.onChange(hour);
                 }}
@@ -96,7 +96,7 @@ export const MEmailAlarmConfig = ({ title, control, index }: MEmailAlarmConfigPr
               <MSelectHour
                 label={t("alarmSettings.emailSection.endTime")}
                 value={`${String(field.value).padStart(2, "0")}:00`}
-                onChange={(value) => {
+                onChange={(value: string) => {
                   const hour = parseInt(value.split(":")[0], 10);
                   field.onChange(hour);
                 }}

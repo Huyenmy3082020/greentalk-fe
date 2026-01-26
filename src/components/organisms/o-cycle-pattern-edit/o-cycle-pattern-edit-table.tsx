@@ -121,7 +121,7 @@ export const OCyclePatternEditTable = ({ form }: Props) => {
             id="monitoring-time"
             label={t("information.monitoringTime.label")}
             value={minutes}
-            onChange={(value) => setMinutes(value)}
+            onChange={(value: string) => setMinutes(value)}
             className="w-full"
             minuteRange={[2, 60]}
           />

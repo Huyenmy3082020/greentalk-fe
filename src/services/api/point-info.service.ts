@@ -1,12 +1,6 @@
 import queryString from "query-string";
 
-import type {
-  ApiResponse,
-  PointInfo,
-  PointInfoListRequest,
-  PointInfoListResponse,
-  PointInfoUpsertPayload,
-} from "@/types";
+import type { ApiResponse, PointInfo, PointInfoListRequest, PointInfoListResponse } from "@/types";
 
 import { API_ENDPOINTS } from "@/lib/configs";
 import { del, get, post, put } from "@/services/axios";
@@ -25,29 +19,21 @@ export const pointInfoService = {
   /**
    * Get point info detail
    */
-  async getPointInfoDetail(pointInfoId: number): Promise<PointInfo> {
-    const response = await get<PointInfo>(API_ENDPOINTS.POINT_INFO.DETAIL(String(pointInfoId)));
+  async getPointInfoDetail(pointInfoId: string): Promise<PointInfo> {
+    const response = await get<PointInfo>(API_ENDPOINTS.POINT_INFO.DETAIL(pointInfoId));
     return response.data;
   },
   /**
    * Create point info
    */
-  async createPointInfo(payload: PointInfoUpsertPayload): Promise<PointInfo> {
-    const response = await post<PointInfo, PointInfoUpsertPayload>(
-      API_ENDPOINTS.POINT_INFO.CREATE,
-      payload,
-    );
-    return response.data;
+  async createPointInfo(payload: PointInfo): Promise<ApiResponse<PointInfo>> {
+    return await post<PointInfo, PointInfo>(API_ENDPOINTS.POINT_INFO.CREATE, payload);
   },
   /**
    * Update point info
    */
-  async updatePointInfo(pointInfoId: number, payload: PointInfoUpsertPayload): Promise<PointInfo> {
-    const response = await put<PointInfo, PointInfoUpsertPayload>(
-      API_ENDPOINTS.POINT_INFO.UPDATE(String(pointInfoId)),
-      payload,
-    );
-    return response.data;
+  async updatePointInfo(payload: PointInfo): Promise<ApiResponse<PointInfo>> {
+    return await put<PointInfo, PointInfo>(API_ENDPOINTS.POINT_INFO.UPDATE, payload);
   },
   /**
    * Delete point info

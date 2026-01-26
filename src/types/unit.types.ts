@@ -1,4 +1,4 @@
 export type Unit = {
-  unitId: string;
+  unitId: number;
   unitName: string;
 };

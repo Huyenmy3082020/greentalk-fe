@@ -24,7 +24,21 @@ export type AInputProps = {
   };
   /** Marks the field as required and shows a visual marker next to the label. */
   required?: boolean;
-} & React.InputHTMLAttributes<HTMLInputElement> & {
-    /** Size variant of the input. */
-    variant?: AInputVariant;
+  /** Size variant of the input. */
+  variant?: AInputVariant;
+} & React.InputHTMLAttributes<HTMLInputElement>;
+
+export interface InputNumberProps extends Omit<
+  React.InputHTMLAttributes<HTMLInputElement>,
+  "type" | "onChange"
+> {
+  onChange?: (value: string) => void;
+  id?: string;
+  label?: string;
+  classNames?: {
+    wrapper?: string;
+    label?: string;
   };
+  required?: boolean;
+  variant?: AInputVariant;
+}

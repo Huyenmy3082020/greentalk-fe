@@ -1,135 +1,86 @@
 import React from "react";
-import { Controller } from "react-hook-form";
 import { useTranslation } from "react-i18next";
+import { useNavigate } from "react-router";
 
-import { DevicePointForm } from "./o-device-point-form";
-import { pointInfoEditSchema, type PointInfoEditFormData } from "./o-point-info-edit-schema";
+import { OPointInfoBasic } from "./o-point-info-basic";
+import { OPointInfoCommon } from "./o-point-info-common";
+import { OPointInfoDevice } from "./o-point-info-device";
+import {
+  getDefaultDeivcePoint,
+  getDisplayAreas,
+  transformPointInfoDetail,
+} from "./o-point-info-edit.helper";
+import { pointInfoEditSchema } from "./o-point-info-edit.schema";
+import { OPointInfoType } from "./o-point-info-type";
 import { SoftPointForm } from "./o-soft-point-form";
 
-import { AField, AFieldError } from "@/components/atoms/a-field";
-import { AInput } from "@/components/atoms/a-input";
-import { ARadioGroup } from "@/components/atoms/a-radio-group";
-import { ASelect } from "@/components/atoms/a-select";
-import { Subtitle1 } from "@/components/atoms/a-typography";
+import { AButton } from "@/components/atoms/a-button";
 import { Card, CardContent } from "@/components/ui/card";
-import { FieldGroup } from "@/components/ui/field";
 import { useI18nForm } from "@/hooks";
+import { ROUTES } from "@/lib/configs";
+import { type PointInfo } from "@/types";
 
-export const OPointInfoEditForm = () => {
+interface Props {
+  pointInfo?: PointInfo;
+  onSubmit: (data: PointInfo) => void;
+  isLoading?: boolean;
+}
+export const OPointInfoEditForm = ({ pointInfo, onSubmit, isLoading }: Props) => {
+  const isEditing = !!pointInfo?.pointId;
+  const navigate = useNavigate();
   const { t } = useTranslation("point-info-edit");
-  const schema = React.useMemo(() => pointInfoEditSchema(t), [t]);
 
-  const form = useI18nForm<PointInfoEditFormData>({
-    schema,
-    defaultValues: {
-      // Base
-      pointName: "",
-      pointStatusType: "0",
-      pointStatus: "0",
-      //
-      deviceId: "2",
-      deviceDataId: "1",
-      deviceIntegerNumber: 5,
-      deviceDecimalNumber: 1,
-    },
+  const form = useI18nForm<PointInfo>({
+    schema: pointInfoEditSchema(t),
+    defaultValues: transformPointInfoDetail(pointInfo) || (getDefaultDeivcePoint() as PointInfo),
+    mode: "onChange",
   });
-
-  console.log("errors", form.formState.errors);
-  const onSubmit = (data: PointInfoEditFormData) => {
-    console.log("data", data);
-  };
-
   const pointStatusType = form.watch("pointStatusType");
+  const pointsTypeBits = form.watch("pointsTypeBits");
+
+  const displayAreas = React.useMemo(() => {
+    return getDisplayAreas(pointsTypeBits, pointStatusType);
+  }, [pointsTypeBits, pointStatusType]);
+
+  console.log("form", { errors: form.formState.errors, values: form.getValues() });
 
   return (
-    <form id="point-info-edit-form" onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
-      <Card className="py-4 ">
-        <CardContent className="px-4">
-          <FieldGroup className="gap-4">
-            <Controller
-              name="pointStatusType"
-              control={form.control}
-              render={({ field, fieldState }) => (
-                <AField data-invalid={fieldState.invalid}>
-                  <ASelect
-                    required
-                    id="pointStatusType"
-                    label={t("fields.pointType")}
-                    value={field.value}
-                    aria-invalid={fieldState.invalid}
-                    onChange={field.onChange}
-                    options={[
-                      {
-                        value: "0",
-                        label: t("fields.devicePoint"),
-                      },
-                      {
-                        value: "1",
-                        label: t("fields.softPoint"),
-                      },
-                    ]}
-                  />
-                </AField>
-              )}
-            />
-            <div className="grid grid-cols-2 gap-12">
-              <Controller
-                name="pointName"
-                control={form.control}
-                render={({ field, fieldState }) => (
-                  <AField data-invalid={fieldState.invalid} className="gap-1">
-                    <AInput
-                      required
-                      id="pointName"
-                      label={t("fields.pointName")}
-                      value={field.value}
-                      onChange={field.onChange}
-                      aria-invalid={fieldState.invalid}
-                    />
-                    {fieldState.error && <AFieldError>{fieldState.error.message}</AFieldError>}
-                  </AField>
-                )}
-              />
-              <Controller
-                name="pointStatus"
-                control={form.control}
-                render={({ field, fieldState }) => (
-                  <AField data-invalid={fieldState.invalid} className="gap-2.5">
-                    <Subtitle1>{t("fields.pointStatus")}:</Subtitle1>
-                    <ARadioGroup
-                      className="grid-cols-2 gap-[26px] w-max!"
-                      value={field.value}
-                      onValueChange={field.onChange}
-                      items={[
-                        {
-                          id: "0",
-                          value: "0",
-                          label: t("fields.pointStatusNormal"),
-                        },
-                        {
-                          id: "1",
-                          value: "1",
-                          label: t("fields.pointStatusDetached"),
-                        },
-                      ]}
-                    />
-                  </AField>
-                )}
-              />
-            </div>
-          </FieldGroup>
-        </CardContent>
-      </Card>
-      {/**
-       * Render UI by pointStatusType field
-       * pointStatusType = "0" | "1"
-       * */}
-      <React.Activity mode={pointStatusType === "0" ? "visible" : "hidden"}>
-        <DevicePointForm form={form} />
-      </React.Activity>
-      <React.Activity mode={pointStatusType === "1" ? "visible" : "hidden"}>
-        <SoftPointForm form={form} />
-      </React.Activity>
-    </form>
+    <div className="space-y-6">
+      <form id="point-info-edit-form" onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
+        <OPointInfoBasic form={form} isEditing={isEditing} />
+        <Card className="py-4">
+          <CardContent className="px-4">
+            {displayAreas.devicePointArea && <OPointInfoDevice form={form} isEditing={isEditing} />}
+            {displayAreas.pointTypeArea && <OPointInfoType form={form} />}
+            {displayAreas.commonArea && <OPointInfoCommon form={form} />}
+            {displayAreas.softPointArea && <SoftPointForm form={form} isEditing={isEditing} />}
+          </CardContent>
+        </Card>
+      </form>
+      <div className="flex justify-between sm:justify-end gap-4">
+        <AButton
+          type="button"
+          variant="outline"
+          className="min-w-[154px]"
+          size="lg"
+          disabled={isLoading}
+          onClick={() => navigate(ROUTES.DASHBOARD.UTILITY.POINT_INFO)}
+        >
+          {t("buttons.backToList")}
+        </AButton>
+        <AButton
+          type="submit"
+          form="point-info-edit-form"
+          className="min-w-[154px]"
+          size="lg"
+          loading={isLoading}
+          onClick={form.handleSubmit(onSubmit)}
+        >
+          {isEditing
+            ? t("button.update", { ns: "common" })
+            : t("button.register", { ns: "common" })}
+        </AButton>
+      </div>
+    </div>
   );
 };

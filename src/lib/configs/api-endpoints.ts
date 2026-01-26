@@ -17,6 +17,9 @@ export const API_ENDPOINTS = {
   },
   POINT: {
     GET_POINT_TYPE_LIST: "/point/get-point-type-list",
+    PULSE_POINT_PROPERTIES: "/point/pulse-point-properties",
+    ANALOG_POINT_PROPERTIES: "/point/analog-point-properties",
+    POINT_PROPERTIES: "/point/point-properties",
   },
   LIST: {
     GET: "/list/list",
@@ -26,10 +29,10 @@ export const API_ENDPOINTS = {
   },
   POINT_INFO: {
     GET_LIST: "/point/search",
-    DETAIL: (id: string) => `/point-info/detail/${id}`,
-    CREATE: "/point-info/create",
+    DETAIL: (id: string) => `/point/detail/${id}`,
+    CREATE: "/point/register",
     DELETE: `/point/delete`,
-    UPDATE: (id: string) => `/point-info/update/${id}`,
+    UPDATE: `/point/update`,
   },
   POINT_CONTROL: {
     GET_LIST: "/point-control/list",
@@ -57,9 +60,17 @@ export const API_ENDPOINTS = {
   },
   DEVICE: {
     LIST: "/devices/search",
-    DELETE: "devices/delete",
+    GET_MAKER_LIST: "/devices/device-maker",
+    GET_INFO_LIST: "/devices/device-info",
+    GET_DATA_LIST: "/devices/device-data",
+    GET_DATA_BASE_LIST: "/devices/device-data-base",
+    DELETE: `/devices/delete`,
     CREATE: "/device/create",
     UPDATE: (id: string) => `/device/update/${id}`,
     MAKER_LIST: "/devices/device-maker",
+  },
+  FUNCTION_TYPE: {
+    GET_LIST: "/function-type/get-function-type-list",
+    GET_VARIABLES_LIST: "/function-type/function-variables",
   },
 } as const;

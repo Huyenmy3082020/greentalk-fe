@@ -5,7 +5,7 @@ import NotFound from "@/app/not-found";
 import { DashboardLayout, RootLayout } from "@/layouts";
 import { ROUTES } from "@/lib/configs";
 import { dashboardRoutes, authRoutes, DEFAULT_ROUTE, popupRoutes } from "@/lib/configs/routes";
-import { protectedRouteLoader, authRouteLoader } from "@/lib/helpers/routes-loaders";
+import { protectedRouteLoader, authRouteLoader } from "@/lib/loaders";
 
 const router = createBrowserRouter([
   {
@@ -49,7 +49,7 @@ const router = createBrowserRouter([
         ],
       },
       {
-        path: "*",
+        path: ROUTES.NOT_FOUND,
         Component: NotFound,
         handle: {
           seo: {
@@ -58,6 +58,10 @@ const router = createBrowserRouter([
             robots: { index: false, follow: false },
           },
         },
+      },
+      {
+        path: "*",
+        loader: () => redirect(ROUTES.NOT_FOUND),
       },
     ],
   },

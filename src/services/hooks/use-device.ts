@@ -1,4 +1,5 @@
-import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { useMutation, useQuery, useQueryClient, type UseQueryOptions } from "@tanstack/react-query";
+import React from "react";
 
 import { deviceService } from "../api";
 
@@ -6,8 +7,14 @@ import type {
   ApiResponse,
   DeviceFilterQuery,
   DeviceListResponse,
-  DeviceMakerListResponse,
   DeviceRequestDelete,
+  ApiListData,
+  DeviceDataBase,
+  DeviceDataBaseParams,
+  DeviceDataParams,
+  DeviceDataResponse,
+  DeviceInfo,
+  DeviceMaker,
   UpsertDevice,
 } from "@/types";
 
@@ -36,21 +43,107 @@ export const useDeviceListQuery = (filter?: DeviceFilterQuery) => {
 };
 
 export const useDeviceMakerListQuery = () => {
-  const query = useQuery<DeviceMakerListResponse>({
-    queryKey: QUERY_KEYS.DEVICE.MAKER_LIST,
-    queryFn: () => deviceService.getListDeviceMaker(),
+  const query = useQuery<DeviceMaker[]>({
+    queryKey: QUERY_KEYS.DEVICE.GET_MAKER_LIST,
+    queryFn: () => deviceService.getDeviceMakerList(),
     staleTime: 5 * 60 * 1000,
     retry: false,
   });
-
   return {
-    data: query.data?.content ?? [],
-    isLoading: query.isLoading || query.isFetching,
+    data: query.data ?? [],
+    isLoading: query.isLoading,
     isError: query.isError,
     error: query.error,
     refetch: query.refetch,
   };
 };
+
+interface DeviceInfoListQueryProps {
+  isUpdate: boolean;
+  onSuccess?: (data: DeviceInfo[]) => void;
+  options?: Omit<UseQueryOptions<ApiListData<DeviceInfo>>, "queryKey" | "queryFn">;
+}
+export const useDeviceInfoListQuery = ({
+  isUpdate,
+  onSuccess,
+  options,
+}: DeviceInfoListQueryProps) => {
+  const query = useQuery<ApiListData<DeviceInfo>>({
+    queryKey: QUERY_KEYS.DEVICE.GET_INFO_LIST(isUpdate),
+    queryFn: () => deviceService.getDeviceInfoList(isUpdate),
+    staleTime: 5 * 60 * 1000,
+    retry: false,
+    ...options,
+  });
+
+  React.useEffect(() => {
+    if (query.data?.content && query.data?.content?.length > 0) {
+      onSuccess?.(query.data?.content);
+    }
+  }, [query.data, onSuccess]);
+
+  return {
+    query,
+    data: query?.data?.content ?? [],
+    isLoading: query.isLoading,
+    isError: query.isError,
+    error: query.error,
+    refetch: query.refetch,
+  };
+};
+
+interface DeviceDataListQueryProps {
+  params: DeviceDataParams;
+  options?: Omit<UseQueryOptions<DeviceDataResponse>, "queryKey" | "queryFn">;
+}
+export const useDeviceDataListQuery = ({ params, options }: DeviceDataListQueryProps) => {
+  const queryOptions = React.useMemo(() => {
+    return {
+      queryKey: QUERY_KEYS.DEVICE.GET_DATA_LIST(params),
+      queryFn: () => deviceService.getDeviceDataList(params),
+      staleTime: 5 * 60 * 1000,
+      retry: false,
+      ...options,
+    };
+  }, [params, options]);
+  const query = useQuery<DeviceDataResponse>(queryOptions);
+
+  return {
+    options: queryOptions,
+    data: query.data?.deviceData ?? [],
+    status: query.data?.status ?? [],
+    isLoading: query.isLoading,
+    isError: query.isError,
+    error: query.error,
+    refetch: query.refetch,
+  };
+};
+
+interface DeviceDataBaseListQueryProps {
+  params: DeviceDataBaseParams;
+  options?: Omit<UseQueryOptions<DeviceDataBase>, "queryKey" | "queryFn">;
+}
+export const useDeviceDataBaseListQuery = ({ params, options }: DeviceDataBaseListQueryProps) => {
+  const query = useQuery<DeviceDataBase>({
+    queryKey: QUERY_KEYS.DEVICE.GET_DATA_BASE_LIST(params),
+    queryFn: () => deviceService.getDeviceDataBaseList(params),
+    staleTime: 5 * 60 * 1000, // 5 minutes
+    retry: false,
+    ...options,
+  });
+
+  return {
+    data: query.data,
+    isLoading: query.isLoading,
+    isError: query.isError,
+    error: query.error,
+    refetch: query.refetch,
+  };
+};
+
+/**
+ * Device mutations
+ */
 export const useDeviceMutations = () => {
   const queryClient = useQueryClient();
 
