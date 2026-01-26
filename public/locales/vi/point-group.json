@@ -5,5 +5,53 @@
   "groupId": "Mã nhóm",
   "groupName": "Tên nhóm",
   "groupKind": "Loại nhóm",
-  "notes": "Ghi chú"
+  "notes": "Ghi chú",
+  "fields": {
+    "groupType": "Loại nhóm",
+    "mainGroup": "Nhóm chính",
+    "subGroup": "Nhóm phụ",
+    "groupName": "Tên nhóm",
+    "groupDescription": "Mô tả nhóm",
+    "parentGroup": "Nhóm cha",
+    "groupDescriptionPlaceholder": "Mô tả nhóm",
+    "groupNamePlaceholder": "Tên nhóm",
+    "mainGroupIdPlaceholder": "Nhóm chính",
+    "parentGroupIdPlaceholder": "Nhóm mặc định"
+  },
+  "actions": {
+    "cancel": "Hủy",
+    "submit": "Gửi",
+    "relationSetting": "Cài đặt mối quan hệ"
+  },
+  "information": {
+    "title": "Thông tin nhóm",
+    "description": "Hiển thị các nhóm con và điểm hiện đang được đăng ký trong nhóm này."
+  },
+  "table": {
+    "groupId": "ID nhóm",
+    "pointId": "ID điểm",
+    "pointName": "Tên điểm",
+    "empty": "Không có dữ liệu",
+    "unit": "Đơn vị",
+    "dataType": "Loại dữ liệu"
+  },
+
+  "title": "Thông tin nhóm",
+  "pointRegistrationTitle": "Thông tin đăng ký điểm",
+  "labels": {
+    "pointGroupSelect": "Chọn nhóm điểm",
+    "descriptionPointGroupRegister": "Số điểm hiện đang được đăng ký trong nhóm này: Số điểm đã đăng ký: ",
+    "pointGroupRegister": "Đăng ký nhóm điểm"
+  },
+  "validation": {
+    "groupNameRequired": "Tên nhóm không được để trống",
+    "groupDescriptionRequired": "Mô tả nhóm không được để trống",
+    "groupTypeRequired": "Loại nhóm không được để trống",
+    "parentGroupRequired": "Nhóm cha không được để trống",
+    "groupDescriptionMaxLength": "Mô tả nhóm không được vượt quá 50 ký tự",
+    "groupNameMaxLength": "Tên nhóm không được vượt quá 20 ký tự",
+    "groupDescriptionLineOver": "Mô tả nhóm không được vượt quá 10 dòng",
+    "groupDescriptionProhibition": "Mô tả nhóm không được chứa ký tự cấm",
+    "groupNameProhibition": "Tên nhóm không được chứa ký tự cấm"
+  }
 }

@@ -5,5 +5,53 @@
   "groupId": "Group ID",
   "groupName": "Group Name",
   "groupKind": "Group Kind",
-  "notes": "Notes"
+  "notes": "Notes",
+  "fields": {
+    "groupType": "Group Type",
+    "mainGroup": "Main Group",
+    "subGroup": "Sub Group",
+    "groupName": "Group Name",
+    "groupDescription": "Group Description",
+    "parentGroup": "Parent Group",
+    "groupDescriptionPlaceholder": "Group Description Placeholder",
+    "groupNamePlaceholder": "Group Name",
+    "mainGroupIdPlaceholder": "Main Group",
+    "parentGroupIdPlaceholder": "Default Group"
+  },
+  "actions": {
+    "cancel": "Cancel",
+    "submit": "Submit",
+    "relationSetting": "Relation Setting"
+  },
+  "table": {
+    "groupId": "Group ID",
+    "pointId": "Point ID",
+    "pointName": "Point Name",
+    "empty": "No data",
+    "unit": "Unit",
+    "dataType": "Data Type"
+  },
+  "information": {
+    "title": "Point Group Information",
+    "description": "Displays the subgroups and points currently registered in this group.",
+    "empty": "No data"
+  },
+  "title": "Point Group Information",
+  "pointRegistrationTitle": "Point Registration Information",
+  "labels": {
+    "pointGroupSelect": "Point Group Select",
+    "descriptionPointGroupRegister": "Points currently registered in this group: Number of points registered: ",
+    "pointGroupRegister": "Point Group Register"
+  },
+  "validation": {
+    "groupNameRequired": "Group name is required",
+    "groupDescriptionRequired": "Group description is required",
+    "groupTypeRequired": "Group type is required",
+    "parentGroupRequired": "Parent group is required",
+    "groupDescriptionMaxLength": "Group description must be less than 50 characters",
+    "groupNameMaxLength": "Group name must be less than 20 characters",
+    "groupDescriptionLineOver": "Group description must be less than 10 lines",
+    "groupDescriptionProhibition": "Group description cannot contain special characters",
+    "groupNameProhibition": "Group name cannot contain special characters"
+  }
 }

@@ -91,6 +91,9 @@ const CyclePatternEditPage = lazy(() => import("@/app/dashboard/utility/cycle-pa
 const PointControlDetailPage = lazy(
   () => import("@/app/dashboard/utility/point-control-list/detail"),
 );
+const PointGroupConnectPage = lazy(
+  () => import("@/app/dashboard/utility/point-group-settings/connect"),
+);
 
 export const ROUTES = {
   NOT_FOUND: "/404",
@@ -189,7 +192,8 @@ export const ROUTES = {
       POINT_INFO_EDIT: "/utility/pointInfoList/pointInfoEdit",
       POINT_INFO_EDIT_COMPLETE: "/utility/pointInfoList/pointInfoEditComplete",
       POINT_GROUP_LIST: "/utility/pointGroupList",
-      POINT_GROUP_EDIT: "/utility/pointGroupEdit",
+      POINT_GROUP_EDIT: "/utility/pointGroupList/pointGroupEdit",
+      POINT_GROUP_CONNECT: "/utility/pointGroupList/pointGroupConnect",
       USER_LIST: "/utility/userList",
       USER_EDIT: "/utility/userList/userEdit",
       MONITORING_SETTINGS: "/utility/surveillanceInfoList",
@@ -561,9 +565,22 @@ export const dashboardRouteConfig: RouteConfig[] = [
             id: 99931,
             menuId: 999,
             path: ROUTES.DASHBOARD.UTILITY.POINT_GROUP_EDIT,
-            title: "sidebar.utility.pointGroupEdit",
-            showInSidebar: true,
+            getBreadcrumbTitle: ({ search }) => {
+              const gid = getSearchParamValue(search, "gid");
+              return gid !== null && gid !== ""
+                ? "sidebar.utility.pointGroupEdit"
+                : "sidebar.utility.pointGroupCreate";
+            },
+            showInSidebar: false,
             component: PointGroupSettingsEditPage,
+          },
+          {
+            id: 99932,
+            menuId: 999,
+            path: ROUTES.DASHBOARD.UTILITY.POINT_GROUP_CONNECT,
+            title: "sidebar.utility.pointGroupConnect",
+            showInSidebar: true,
+            component: PointGroupConnectPage,
           },
         ],
       },
@@ -630,6 +647,7 @@ export const dashboardRouteConfig: RouteConfig[] = [
         menuId: 999,
         path: ROUTES.DASHBOARD.UTILITY.CYCLE_PATTERN_LIST,
         title: "sidebar.utility.cyclePatternList",
+        breadcrumbTitle: "breadcrumb.utility.cyclePatternList",
         showInSidebar: true,
         component: CyclePatternListPage,
         children: [

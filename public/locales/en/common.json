@@ -96,7 +96,8 @@
       "userUpdate": "User Update",
       "cyclePatternList": "Cycle Pattern Settings",
       "deviceEdit": "Device Edit",
-      "pointGroupEdit": "Point Group Edit"
+      "pointGroupEdit": "Point Group Edit",
+      "pointGroupConnect": "Point Group Connect"
     }
   },
   "breadcrumb": {

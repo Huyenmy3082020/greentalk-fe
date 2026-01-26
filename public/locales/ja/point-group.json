@@ -5,5 +5,53 @@
   "groupId": "グループID",
   "groupName": "グループ名",
   "groupKind": "グループ種別",
-  "notes": "備考"
+  "notes": "備考",
+  "fields": {
+    "groupType": "グループ種類",
+    "mainGroup": "メイングループ名",
+    "subGroup": "サブグループ",
+    "groupName": "グループ名",
+    "groupDescription": "グループ説明",
+    "parentGroup": "親グループ名",
+    "groupDescriptionPlaceholder": "グループ説明",
+    "groupNamePlaceholder": "テスト用",
+    "mainGroupIdPlaceholder": "デフォルトグループ",
+    "parentGroupIdPlaceholder": "デフォルトグループ"
+  },
+  "actions": {
+    "cancel": "中止",
+    "submit": "送信",
+    "relationSetting": "関連付け設定"
+  },
+  "table": {
+    "groupId": "グループID",
+    "pointId": "ポイントID",
+    "pointName": "名称",
+    "empty": "データがありません",
+    "unit": "単位",
+    "dataType": "種別"
+  },
+  "information": {
+    "title": "ポイントグループ情報",
+    "description": "ポイントグループ情報の編集を行います。",
+    "empty": "データがありません"
+  },
+  "title": "ポイントグループ編集",
+  "pointRegistrationTitle": "ポイント登録情報",
+  "labels": {
+    "pointGroupSelect": "ポイントグループ選択",
+    "descriptionPointGroupRegister": "このグループに現在登録されているポイント ポイント登録数：",
+    "pointGroupRegister": "ポイントグループ登録"
+  },
+  "validation": {
+    "groupNameRequired": "グループ名を入力してください",
+    "groupDescriptionRequired": "グループ説明を入力してください",
+    "groupTypeRequired": "グループ種類を選択してください",
+    "parentGroupRequired": "親グループを選択してください",
+    "groupDescriptionMaxLength": "グループ説明は50文字以内で入力してください",
+    "groupNameMaxLength": "グループ名は20文字以内で入力してください",
+    "groupDescriptionLineOver": "グループ説明は10行以内で入力してください",
+    "groupDescriptionProhibition": "グループ説明に禁止文字が含まれています",
+    "groupNameProhibition": "グループ名に禁止文字が含まれています"
+  }
 }
