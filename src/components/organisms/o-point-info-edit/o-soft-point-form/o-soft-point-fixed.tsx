@@ -40,14 +40,9 @@ export const OSoftPointFixed = ({ form }: Props) => {
     },
   });
 
-  const handleChange = (
-    value: string,
-    index: number,
-    option?: ASelectOption<PointInfoProperties>,
-  ) => {
+  const handleChange = (_: string, index: number, option?: ASelectOption<PointInfoProperties>) => {
     if (option) {
-      form.setValue(`functionVariables.${index}.functionVariableValue`, Number(value));
-      form.setValue(`calcPoints.${index}.pointId`, String(option.pointId));
+      form.setValue(`calcPoints.${index}.pointId`, option.pointId);
       form.setValue(`calcPoints.${index}.sign`, "1");
       form.setValue(`calcPoints.${index}.coefficient`, "0");
     }
@@ -64,13 +59,13 @@ export const OSoftPointFixed = ({ form }: Props) => {
         return (
           <Controller
             key={functionVariable.functionVariableNumber}
-            name={`functionVariables.${index}.functionVariableValue`}
+            name={`calcPoints.${index}.pointId`}
             control={form.control}
             render={({ field, fieldState }) => (
               <AField data-invalid={fieldState.invalid}>
                 <ASelect
                   required
-                  id={`functionVariables.${index}.functionVariableValue`}
+                  id={`calcPoints.${index}.pointId`}
                   label={t(`fields.${functionVariable.functionVariableName}`)}
                   placeholder={t(`fields.${functionVariable.functionVariableName}`)}
                   name={field.name}

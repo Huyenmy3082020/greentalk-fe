@@ -22,9 +22,12 @@ export const OPointInfoBasic = ({ form, isEditing }: OPointInfoBasicProps) => {
 
   const handleTypeChange = (type: PointInfoStatusType) => {
     const data = getDefaultPoinInfo(type);
+    const pointName = form.getValues("pointName");
+    const pointStatus = form.getValues("pointStatus");
     form.reset({
-      ...form.getValues(),
       ...data,
+      pointName,
+      pointStatus,
     } as PointInfo);
   };
   return (

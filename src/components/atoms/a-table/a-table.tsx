@@ -86,7 +86,7 @@ export function ATable<TData>({
       <div className="shrink-0">{children}</div>
       <div
         className={cn(
-          "relative h-full flex-1 min-h-fit sm:min-h-0 overflow-hidden rounded-2xl p-4 bg-white shadow-sm",
+          "relative h-full flex-1 min-h-fit sm:min-h-0 3xl:min-h-[500px] overflow-hidden rounded-2xl p-4 bg-white shadow-sm",
           "**:data-[slot=table-container]:pb-4 **:data-[slot=table-container]:overflow-y-auto **:data-[slot=table-container]:h-full",
           classNames?.container,
         )}
@@ -146,7 +146,7 @@ export function ATable<TData>({
           </TableBody>
         </Table>
         {isLoading && (
-          <div className="absolute inset-0 flex items-center justify-center bg-white/50">
+          <div className="absolute inset-0 flex items-center justify-center bg-white/50 z-20">
             <ALoading className="size-6" />
           </div>
         )}

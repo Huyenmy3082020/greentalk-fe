@@ -28,10 +28,20 @@ interface Props {
 export const SoftPointForm = ({ form, isEditing }: Props) => {
   const { t } = useTranslation("point-info-edit");
 
-  const [functionVariableCount, dataTypeNumber, functionType, samplingFlag, unitId] = useWatch({
-    control: form.control,
-    name: ["functionVariableCount", "dataTypeNumber", "functionType", "samplingFlag", "unitId"],
-  });
+  const [functionVariableCount, dataTypeNumber, functionType, samplingFlag, unitId, pointType] =
+    useWatch({
+      control: form.control,
+      name: [
+        "functionVariableCount",
+        "dataTypeNumber",
+        "functionType",
+        "samplingFlag",
+        "unitId",
+        "pointType",
+      ],
+    });
+
+  console.log("calcPoints", form.watch("calcPoints"));
 
   const { data: dataTypeList, isLoading: isDataTypeLoading } = useDataTypeQuery({});
   const { data: functionTypeList, isLoading: isFunctionTypeLoading } = useFunctionTypeListQuery({
@@ -101,7 +111,6 @@ export const SoftPointForm = ({ form, isEditing }: Props) => {
     (value: string) => {
       form.setValue("dataTypeNumber", Number(value));
       form.setValue("functionType", null);
-      form.setValue("functionVariables", []);
     },
     [form],
   );
@@ -159,6 +168,18 @@ export const SoftPointForm = ({ form, isEditing }: Props) => {
       }
     }
   }, [functionType, functionTypeOptions, isEditing, handleFunctionTypeChange]);
+
+  React.useEffect(() => {
+    if (!isEditing) {
+      form.setValue("calcPoints", [
+        {
+          pointId: null,
+          sign: "1",
+          coefficient: "0",
+        },
+      ]);
+    }
+  }, [form, isEditing, pointType, dataTypeNumber, functionVariableCount]);
 
   return (
     <div className="space-y-6">
@@ -300,7 +321,7 @@ export const SoftPointForm = ({ form, isEditing }: Props) => {
                   aria-invalid={fieldState.invalid}
                   onChange={handleFunctionTypeChange}
                   options={functionTypeOptions}
-                  disabled={isFunctionTypeLoading}
+                  disabled={isFunctionTypeLoading || isDataTypeLoading}
                 />
               </AField>
             )}

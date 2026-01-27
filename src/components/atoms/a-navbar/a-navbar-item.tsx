@@ -58,8 +58,7 @@ export function NavItem({ route }: NavItemProps) {
               {Icon && (
                 <Icon
                   className={cn("size-6! transition-colors", {
-                    "text-primary [&_path]:stroke-current [&_rect]:fill-current [&_circle]:stroke-current":
-                      isActive,
+                    "text-primary": isActive,
                   })}
                 />
               )}

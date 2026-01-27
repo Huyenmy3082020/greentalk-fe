@@ -64,6 +64,8 @@ const axiosInstance = axios.create({
     "Content-Type": "application/json",
     "Accept-Language": getAcceptLanguage(),
   },
+  xsrfCookieName: "XSRF-TOKEN",
+  xsrfHeaderName: "X-XSRF-TOKEN",
   withCredentials: true,
 });
 

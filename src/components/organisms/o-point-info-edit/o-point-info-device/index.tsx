@@ -18,9 +18,23 @@ interface Props {
 export const OPointInfoDevice = ({ form, isEditing }: Props) => {
   const { t } = useTranslation("point-info-edit");
 
-  const [deviceId, deviceInfoId, deviceMakerName, deviceProductName, deviceDataId] = useWatch({
+  const [
+    deviceId,
+    deviceInfoId,
+    deviceMakerName,
+    deviceProductName,
+    deviceDataId,
+    deviceModelNumber,
+  ] = useWatch({
     control: form.control,
-    name: ["deviceId", "deviceInfoId", "deviceMakerName", "deviceProductName", "deviceDataId"],
+    name: [
+      "deviceId",
+      "deviceInfoId",
+      "deviceMakerName",
+      "deviceProductName",
+      "deviceDataId",
+      "deviceModelNumber",
+    ],
   });
 
   const { data: deviceInfoList, isLoading: isDeviceInfoLoading } = useDeviceInfoListQuery({
@@ -68,6 +82,7 @@ export const OPointInfoDevice = ({ form, isEditing }: Props) => {
         form.setValue("deviceInfoId", option.deviceInfoId);
         form.setValue("deviceMakerName", option.deviceMakerName);
         form.setValue("deviceProductName", option.deviceProductName);
+        form.setValue("deviceModelNumber", option.deviceModelNumber);
       }
     },
     [form],
@@ -153,7 +168,7 @@ export const OPointInfoDevice = ({ form, isEditing }: Props) => {
         </div>
         <div className="flex gap-2">
           <Body1 className="min-w-[150px]">{t("fields.deviceEquipment")}:</Body1>
-          <Body1 className="text-secondary-foreground">{deviceProductName}</Body1>
+          <Body1 className="text-secondary-foreground">{`${deviceProductName}(${deviceModelNumber})`}</Body1>
         </div>
       </div>
       <FieldGroup className="gap-4">

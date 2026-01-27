@@ -11,6 +11,20 @@
  * - All dashboard routes are prefixed with /dashboard/
  */
 
+import {
+  AlignEndHorizontalIcon,
+  ChartBarIcon,
+  ChartColumnIcon,
+  ChartPieIcon,
+  ComponentIcon,
+  FileTextIcon,
+  LayoutGridIcon,
+  LayoutListIcon,
+  LucideSunMedium,
+  Settings2Icon,
+  TriangleAlertIcon,
+  UserCogIcon,
+} from "lucide-react";
 import { lazy } from "react";
 
 import { generateRoutes } from "../helpers/routes-helper";
@@ -18,20 +32,6 @@ import { generateRoutes } from "../helpers/routes-helper";
 import type { RouteConfig } from "@/types";
 import type { RouteObject } from "react-router";
 
-import {
-  AccountSettingIcon,
-  ControlIcon,
-  DemandGrapIcon,
-  GraphicIcon,
-  ListIcon,
-  ManagementGrapIcon,
-  ReportIcon,
-  SimpleGrapIcon,
-  SolarViewIcon,
-  TrendGrapIcon,
-  UtilitiesIcon,
-  WarningIcon,
-} from "@/components/atoms/a-icon";
 import { getSearchParamValue } from "@/lib/search-params";
 
 // Placeholder component for routes without implementation
@@ -215,7 +215,7 @@ export const dashboardRouteConfig: RouteConfig[] = [
     id: 10,
     path: ROUTES.DASHBOARD.SIMPLE_GRAPH.ROOT,
     title: "sidebar.simpleGraph.root",
-    icon: SimpleGrapIcon,
+    icon: ChartColumnIcon,
     showInSidebar: true,
     children: [
       {
@@ -240,7 +240,7 @@ export const dashboardRouteConfig: RouteConfig[] = [
     id: 20,
     path: ROUTES.DASHBOARD.DEMAND_GRAPH.ROOT,
     title: "sidebar.demandGraph.root",
-    icon: DemandGrapIcon,
+    icon: ChartBarIcon,
     showInSidebar: true,
     children: [
       {
@@ -265,7 +265,7 @@ export const dashboardRouteConfig: RouteConfig[] = [
     id: 30,
     path: ROUTES.DASHBOARD.TREND_GRAPH.ROOT,
     title: "sidebar.trendGraph.root",
-    icon: TrendGrapIcon,
+    icon: ChartPieIcon,
     showInSidebar: true,
     children: [
       {
@@ -282,7 +282,7 @@ export const dashboardRouteConfig: RouteConfig[] = [
     id: 40,
     path: ROUTES.DASHBOARD.MANAGEMENT_GRAPH.ROOT,
     title: "sidebar.managementGraph.root",
-    icon: ManagementGrapIcon,
+    icon: AlignEndHorizontalIcon,
     showInSidebar: true,
     children: [
       {
@@ -307,7 +307,7 @@ export const dashboardRouteConfig: RouteConfig[] = [
     id: 50,
     path: ROUTES.DASHBOARD.LIST.ROOT,
     title: "sidebar.list.root",
-    icon: ListIcon,
+    icon: LayoutListIcon,
     showInSidebar: true,
     children: [
       {
@@ -334,7 +334,7 @@ export const dashboardRouteConfig: RouteConfig[] = [
     id: 60,
     path: ROUTES.DASHBOARD.ALARM.ROOT,
     title: "sidebar.alarm.root",
-    icon: WarningIcon,
+    icon: TriangleAlertIcon,
     showInSidebar: true,
     children: [
       {
@@ -360,7 +360,7 @@ export const dashboardRouteConfig: RouteConfig[] = [
     id: 70,
     path: ROUTES.DASHBOARD.REPORTS.ROOT,
     title: "sidebar.reports.root",
-    icon: ReportIcon,
+    icon: FileTextIcon,
     showInSidebar: true,
     children: [
       {
@@ -394,7 +394,7 @@ export const dashboardRouteConfig: RouteConfig[] = [
     id: 90,
     path: ROUTES.DASHBOARD.GRAPHIC.ROOT,
     title: "sidebar.graphic.root",
-    icon: GraphicIcon,
+    icon: ComponentIcon,
     showInSidebar: true,
     children: [
       {
@@ -444,7 +444,7 @@ export const dashboardRouteConfig: RouteConfig[] = [
     id: 100,
     path: ROUTES.DASHBOARD.CONTROL.ROOT,
     title: "sidebar.control.root",
-    icon: ControlIcon,
+    icon: Settings2Icon,
     showInSidebar: true,
     children: [
       {
@@ -462,7 +462,7 @@ export const dashboardRouteConfig: RouteConfig[] = [
     id: 110,
     path: ROUTES.DASHBOARD.SOLAR_VIEW_R.ROOT,
     title: "sidebar.solarViewR.root",
-    icon: SolarViewIcon,
+    icon: LucideSunMedium,
     showInSidebar: true,
     children: [
       {
@@ -480,7 +480,7 @@ export const dashboardRouteConfig: RouteConfig[] = [
     id: 998,
     path: ROUTES.DASHBOARD.ACCOUNT.ROOT,
     title: "sidebar.account.root",
-    icon: AccountSettingIcon,
+    icon: UserCogIcon,
     showInSidebar: true,
     children: [
       {
@@ -498,7 +498,7 @@ export const dashboardRouteConfig: RouteConfig[] = [
     id: 999,
     path: ROUTES.DASHBOARD.UTILITY.ROOT,
     title: "sidebar.utility.root",
-    icon: UtilitiesIcon,
+    icon: LayoutGridIcon,
     showInSidebar: true,
     children: [
       {
