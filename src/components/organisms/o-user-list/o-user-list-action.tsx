@@ -6,7 +6,7 @@ import type { User, UserFilter } from "@/types";
 import type { Table } from "@tanstack/react-table";
 
 import { AButtonDeleteRows } from "@/components/atoms/a-button";
-import { MButtonCreate } from "@/components/molecules/m-button-create";
+import { MButtonCreate } from "@/components/atoms/a-button-create";
 import { MInputSearch } from "@/components/molecules/m-input-search";
 import { QUERY_KEYS } from "@/lib/configs";
 

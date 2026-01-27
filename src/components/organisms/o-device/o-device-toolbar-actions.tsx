@@ -7,7 +7,7 @@ import type { DeviceFilterQuery, Device } from "@/types";
 import type { Table } from "@tanstack/react-table";
 
 import { AButtonDeleteRows, AButtonFilter } from "@/components/atoms/a-button";
-import { MButtonCreate } from "@/components/molecules/m-button-create";
+import { MButtonCreate } from "@/components/atoms/a-button-create";
 import { MInputSearch } from "@/components/molecules/m-input-search";
 import { QUERY_KEYS } from "@/lib/configs";
 

@@ -47,7 +47,7 @@
       "title2": "Email Address 2",
       "title3": "Email Address 3",
       "emailLabel": "Email Address",
-      "emailPlaceholder": "Example@email.com",
+      "emailPlaceholder": "example@email.com",
       "startTime": "Start Time",
       "endTime": "End Time",
       "days": "Sent Date"

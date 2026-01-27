@@ -2,7 +2,7 @@ import { PlusIcon } from "lucide-react";
 import React from "react";
 import { useTranslation } from "react-i18next";
 
-import type { MButtonCreateProps } from "./m-button-create.types";
+import type { MButtonCreateProps } from "./a-button-create.types";
 
 import { AButton } from "@/components/atoms/a-button";
 

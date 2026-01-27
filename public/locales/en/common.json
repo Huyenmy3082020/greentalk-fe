@@ -102,17 +102,16 @@
     }
   },
   "breadcrumb": {
-    "deviceList": "Device List",
-    "userList": "User List",
-    "userCreate": "User Create",
-    "userUpdate": "User Update",
     "utility": {
       "pointInfoList": "Point List",
-      "pointInfoRegister": "Point Register",
-      "pointInfoUpdate": "Point Update",
+      "pointInfoRegister": "Point Registration",
+      "pointInfoUpdate": "Point Update Completion",
       "cyclePatternList": "Cycle Pattern List",
-      "cyclePatternCreate": "Cycle Pattern Create",
-      "cyclePatternEdit": "Cycle Pattern Edit"
+      "cyclePatternCreate": "Cycle Pattern Registration",
+      "cyclePatternEdit": "Cycle Pattern Update",
+      "userCreate": "User Registration",
+      "userUpdate": "User Update",
+      "userList": "User List"
     }
   },
   "header": {

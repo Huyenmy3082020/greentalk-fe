@@ -5,8 +5,8 @@ import type { PointGroupList } from "@/types";
 import type { Table } from "@tanstack/react-table";
 
 import { AButton } from "@/components/atoms/a-button";
+import { MButtonCreate } from "@/components/atoms/a-button-create";
 import { ASelect } from "@/components/atoms/a-select";
-import { MButtonCreate } from "@/components/molecules/m-button-create";
 
 const POINT_TYPE_OPTIONS = [
   { label: "Analog", value: "ANALOG" },
