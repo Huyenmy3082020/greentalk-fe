@@ -7,7 +7,7 @@ import { PointInfoStatus } from "@/types";
 
 const calcItemSchema = (t: TFunction) =>
   z.object({
-    pointId: z.string().nullable(),
+    pointId: z.number().nullable(),
     sign: z.enum(["1", "-1"]),
     pointName: z.string().optional(),
     coefficient: zNumberFromInput({
@@ -33,6 +33,7 @@ export const basePointFields = (t: TFunction) =>
     unitId: z.coerce.number().nullable(),
     deviceTypeName: z.string().optional(),
     calcPriority: z.string().optional(),
+    updateDate: z.number().optional(),
   });
 
 export const pointStatusType0Schema = (t: TFunction) =>
@@ -43,10 +44,11 @@ export const pointStatusType0Schema = (t: TFunction) =>
     deviceInfoId: z.coerce.number(),
     deviceMakerName: z.string(),
     deviceProductName: z.string(),
+    deviceModelNumber: z.string(),
     deviceDataId: z.coerce.number().optional(),
     deviceDataName: z.string().optional(),
-    pointTypeName: z.string(), // Tên hiển thị từ API (ví dụ: "Ai", "Di1", "Ai/Pi")
-    pointsTypeBits: z.string().optional(), // Chuỗi 12 bit được build (ví dụ: "000000100001")
+    pointTypeName: z.string(),
+    pointsTypeBits: z.string().optional(),
     pointSignificantDigits: z.string().nullable(),
     deviceIntegerNumber: zNumberFromInput({
       requiredMessage: t("validation.integerNumberRequired"),
@@ -100,27 +102,7 @@ export const pointStatusType1Schema = (t: TFunction) =>
     calcInterval: z.coerce.number().int(),
     startingMinute: z.coerce.string().optional(),
     startingSecond: z.coerce.string().optional(),
-    calcPoint: z.array(z.string()).default([]),
-    sign: z.array(z.enum(["1", "-1"])).default([]),
-    coefficient: z
-      .array(
-        zNumberFromInput({
-          requiredMessage: t("validation.integerNumberRequired"),
-          typeMessage: t("validation.coefficientInteger"),
-          intMessage: t("validation.coefficientInteger"),
-          min: 0,
-          minMessage: t("validation.coefficientMin"),
-        }),
-      )
-      .default([]),
     calcPoints: z.array(calcItemSchema(t)).default([]),
-    functionVariables: z
-      .array(
-        z.object({
-          functionVariableValue: z.coerce.number().int(),
-        }),
-      )
-      .default([]),
     functionVariableCount: z.coerce.number().int(),
     functionVariableNumber: z.coerce.number().int(),
     samplingFlag: z.string().optional(),

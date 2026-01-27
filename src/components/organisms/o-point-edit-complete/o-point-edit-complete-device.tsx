@@ -11,7 +11,6 @@ interface Props {
 }
 export const OPointEditCompleteDevice = ({ data }: Props) => {
   const { t } = useTranslation("point-info-edit");
-  console.log("data", data);
   return (
     <>
       <div className="flex items-start gap-2">
@@ -27,7 +26,7 @@ export const OPointEditCompleteDevice = ({ data }: Props) => {
       <Separator className="bg-gray-200" />
       <div className="flex items-start gap-2">
         <Subtitle1 className="w-[180px]">{t("fields.device")}</Subtitle1>
-        <Content1 className="text-secondary-foreground">{data?.deviceProductName}</Content1>
+        <Content1 className="text-secondary-foreground">{`${data?.deviceProductName}(${data?.deviceModelNumber})`}</Content1>
       </div>
       <Separator className="bg-gray-200" />
       <div className="flex items-start gap-2">

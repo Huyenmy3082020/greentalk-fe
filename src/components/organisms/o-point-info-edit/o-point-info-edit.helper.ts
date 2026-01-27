@@ -16,8 +16,6 @@ import {
   type PointInfoUnitSourceType,
   SoftPointType,
   type PointInfoSoft,
-  type PointInfoPlc,
-  type PointInfoIeee,
   type PointInfoDevice,
   type PointInfo,
 } from "@/types";
@@ -538,63 +536,6 @@ export function getPointTypeLabel(
   return signalType ? POINT_SIGNAL_LABEL[signalType] : "";
 }
 
-export const getDefaultDeivcePoint = (): Partial<PointInfoDevice> => ({
-  pointStatusType: PointInfoStatus.DEVICE,
-  deviceId: undefined,
-  deviceInfoId: undefined,
-  deviceMakerName: "",
-  deviceProductName: "",
-  deviceDataId: undefined,
-  pointTypeName: "",
-  pointsTypeBits: undefined,
-  pointType: undefined,
-  pointName: "",
-  pointStatus: 0,
-  unitName: "",
-  unitId: null,
-  pointSignificantDigits: null,
-  deviceIntegerNumber: "0",
-  deviceDecimalNumber: "0",
-});
-
-export const getDefaultSoftPoint = (): Partial<PointInfoSoft> => ({
-  pointStatusType: PointInfoStatus.SOFT,
-  pointName: "",
-  pointStatus: 0,
-  dataTypeNumber: 0,
-  pointType: SoftPointType.AI,
-  softIntegerNumber: "6",
-  softDecimalNumber: "4",
-  functionType: null,
-  calcInterval: 60,
-  calcPoints: [
-    {
-      pointId: null,
-      sign: "1",
-      coefficient: "0",
-    },
-  ],
-  calcPoint: [],
-  sign: [],
-  coefficient: [],
-  unitId: null,
-  unitName: "",
-  functionVariableCount: -1,
-  functionVariableNumber: -1,
-  functionVariables: [],
-  samplingFlag: "0",
-  startingMinute: "0",
-  startingSecond: "0",
-});
-
-export const getDefaultPlcPoint = (): Partial<PointInfoPlc> => ({
-  pointStatusType: PointInfoStatus.PLC,
-});
-
-export const getDefaultIeeePoint = (): Partial<PointInfoIeee> => ({
-  pointStatusType: PointInfoStatus.IEEE,
-});
-
 export const getDefaultPoinInfo = (pointStatusType: PointInfoStatusType): Partial<PointInfo> => {
   const data: Record<PointInfoStatusType, Partial<PointInfo>> = {
     [PointInfoStatus.DEVICE]: {
@@ -632,14 +573,10 @@ export const getDefaultPoinInfo = (pointStatusType: PointInfoStatusType): Partia
           coefficient: "0",
         },
       ],
-      calcPoint: [],
-      sign: [],
-      coefficient: [],
       unitId: null,
       unitName: "",
       functionVariableCount: -1,
       functionVariableNumber: -1,
-      functionVariables: [],
       samplingFlag: "0",
       startingMinute: "0",
       startingSecond: "0",
@@ -661,15 +598,6 @@ export const getDefaultPoinInfo = (pointStatusType: PointInfoStatusType): Partia
  * @returns Point info
  */
 export const transformPointInfoCreate = (pointInfo: PointInfo): PointInfo => {
-  if (pointInfo.pointStatusType === PointInfoStatus.SOFT) {
-    const data = pointInfo as PointInfoSoft;
-    data?.calcPoints?.forEach((calcPoint, index) => {
-      data.sign[index] = (calcPoint.sign ?? "1") as "1" | "-1";
-      data.coefficient[index] = String(calcPoint.coefficient ?? "0");
-      data.calcPoint[index] = calcPoint.pointId ?? "";
-    });
-    return data;
-  }
   return pointInfo;
 };
 
@@ -695,20 +623,8 @@ export const transformPointInfoDetail = (pointInfo?: PointInfo): PointInfo | und
       ...pointInfo,
     };
 
-    const calcPoints = data.calcPoint?.map((point, index) => ({
-      pointId: point ?? null,
-      sign: data.sign?.[index] === "-1" ? "-1" : ("1" as "1" | "-1"),
-      coefficient: data.coefficient?.[index] ?? "0",
-    }));
-
-    const functionVariables = calcPoints?.map((calcPoint) => ({
-      functionVariableValue: Number(calcPoint?.pointId),
-    }));
-
     return {
       ...data,
-      calcPoints,
-      functionVariables,
     };
   }
 

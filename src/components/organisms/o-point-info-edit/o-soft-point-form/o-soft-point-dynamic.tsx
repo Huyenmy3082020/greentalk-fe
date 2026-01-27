@@ -19,7 +19,7 @@ interface Props {
   form: UseFormReturn<PointInfo>;
   isEditing?: boolean;
 }
-export const OSoftPointDynamic = ({ form, isEditing }: Props) => {
+export const OSoftPointDynamic = ({ form }: Props) => {
   const { t } = useTranslation("point-info-edit");
   const { fields, append, remove } = useFieldArray({
     control: form.control,
@@ -29,18 +29,18 @@ export const OSoftPointDynamic = ({ form, isEditing }: Props) => {
       maxLength: 20,
     },
   });
-  const [pointType, dataTypeNumber] = useWatch({
+  const [pointType] = useWatch({
     control: form.control,
-    name: ["pointType", "dataTypeNumber"],
+    name: ["pointType"],
   });
 
-  const { data: pulsePointList } = usePulsePointListQuery({
+  const { data: pulsePointList, isLoading: isPushPointLoading } = usePulsePointListQuery({
     options: {
       enabled: pointType === SoftPointType.PI,
     },
   });
 
-  const { data: analogPointList } = useAnalogPointListQuery({
+  const { data: analogPointList, isLoading: isAnalogPointLoading } = useAnalogPointListQuery({
     options: {
       enabled: pointType === SoftPointType.AI,
     },
@@ -74,18 +74,6 @@ export const OSoftPointDynamic = ({ form, isEditing }: Props) => {
     remove(index);
   };
 
-  React.useEffect(() => {
-    if (!isEditing) {
-      form.setValue("calcPoints", [
-        {
-          pointId: null,
-          sign: "1",
-          coefficient: "0",
-        },
-      ]);
-    }
-  }, [form, isEditing, pointType, dataTypeNumber]);
-
   return (
     <FieldGroup className={cn("border-l px-2")}>
       <AScrollArea
@@ -112,8 +100,11 @@ export const OSoftPointDynamic = ({ form, isEditing }: Props) => {
                             autoFillValue
                             value={field?.value}
                             aria-invalid={fieldState.invalid}
-                            onChange={field.onChange}
+                            onChange={(value: string) => {
+                              field.onChange(Number(value));
+                            }}
                             options={pulsePointOptions}
+                            disabled={isPushPointLoading}
                           />
                         ) : (
                           <ASelect
@@ -125,8 +116,11 @@ export const OSoftPointDynamic = ({ form, isEditing }: Props) => {
                             autoFillValue
                             value={field?.value}
                             aria-invalid={fieldState.invalid}
-                            onChange={field.onChange}
+                            onChange={(value: string) => {
+                              field.onChange(Number(value));
+                            }}
                             options={analogPointOptions}
+                            disabled={isAnalogPointLoading}
                           />
                         )}
                       </AField>
