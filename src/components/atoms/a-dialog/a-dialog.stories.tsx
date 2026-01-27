@@ -17,7 +17,6 @@ const meta: Meta<typeof ADialog> = {
     title: { control: "text" },
     open: { control: "boolean" },
     showCloseButton: { control: "boolean" },
-    hideFooter: { control: "boolean" },
     isLoading: { control: "boolean" },
     cancelText: { control: "text" },
     confirmText: { control: "text" },

@@ -355,7 +355,6 @@ export const dashboardRouteConfig: RouteConfig[] = [
       },
     ],
   },
-
   {
     id: 70,
     path: ROUTES.DASHBOARD.REPORTS.ROOT,

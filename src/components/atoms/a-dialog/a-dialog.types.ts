@@ -30,8 +30,6 @@ export type ADialogProps = {
   onConfirm?: () => void;
   /** Whether the dialog is in a loading state. */
   isLoading?: boolean;
-  /** Whether to hide the footer buttons. */
-  hideFooter?: boolean;
   /** Custom footer content. If provided, overrides the default buttons. */
   footer?: React.ReactNode;
 };

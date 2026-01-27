@@ -1,0 +1,10 @@
+{
+  "title": "Point Selection",
+  "favoritePoints": "Favorite Points",
+  "selectedPoints": "Selected Points",
+  "selectionFinished": "Finish Selection",
+  "group": "Group",
+  "pointId": "ID",
+  "pointName": "Name",
+  "unitName": "Unit"
+}
