@@ -164,7 +164,7 @@ export const ASelect = React.forwardRef(
             {...props}
           >
             <SelectValue placeholder={placeholder} />
-            {clearable && value && (
+            {clearable && !!value && (
               <AButton
                 variant="ghost"
                 size="sm"
