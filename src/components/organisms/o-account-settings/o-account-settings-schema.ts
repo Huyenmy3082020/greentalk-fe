@@ -7,7 +7,10 @@ import { PROHIBITED_CHARS_REGEX } from "@/lib/constants";
 /**
  * Email alarm config validation schema
  */
-const emailAlarmConfigSchema = (t: TFunction) =>
+/**
+ * Email alarm config validation schema
+ */
+export const emailAlarmConfigSchema = (t: TFunction) =>
   z.object({
     email: z
       .string()
@@ -24,25 +27,29 @@ const emailAlarmConfigSchema = (t: TFunction) =>
     daysOfWeek: z.array(z.number().min(0).max(6)),
   });
 
+export const alarmSettingsSchema = (t: TFunction) =>
+  z.object({
+    popupEnabled: z.boolean(),
+    emailConfigs: z.array(emailAlarmConfigSchema(t)),
+  });
+
 /**
  * Account settings form schema for all tabs
  */
 export const accountSettingsSchema = (t: TFunction) =>
-  z.object({
-    // Basic Info Tab
-    username: z
-      .string()
-      .min(1, { message: t("validation.usernameRequired", { ns: "account" }) })
-      .max(24, { message: t("validation.usernameMaxLength", { ns: "account" }) })
-      .refine((val) => !PROHIBITED_CHARS_REGEX.test(val), {
-        message: t("validation.usernameInvalidChars", { ns: "account" }),
-      }),
-    menuItemId: z.coerce.number(),
-
-    // Alarm Settings Tab
-    popupEnabled: z.boolean(),
-    emailConfigs: z.array(emailAlarmConfigSchema(t)),
-  });
+  z
+    .object({
+      // Basic Info Tab
+      username: z
+        .string()
+        .min(1, { message: t("validation.usernameRequired", { ns: "account" }) })
+        .max(24, { message: t("validation.usernameMaxLength", { ns: "account" }) })
+        .refine((val) => !PROHIBITED_CHARS_REGEX.test(val), {
+          message: t("validation.usernameInvalidChars", { ns: "account" }),
+        }),
+      menuItemId: z.coerce.number(),
+    })
+    .merge(alarmSettingsSchema(t));
 
 /**
  * Change password form schema
@@ -100,3 +107,4 @@ export const changePasswordSchema = (t: TFunction) =>
 
 export type ChangePasswordFormData = z.infer<ReturnType<typeof changePasswordSchema>>;
 export type AccountSettingsFormData = z.infer<ReturnType<typeof accountSettingsSchema>>;
+export type AlarmSettingsFormData = z.infer<ReturnType<typeof alarmSettingsSchema>>;

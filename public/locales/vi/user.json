@@ -10,5 +10,55 @@
     "cancel": "Hủy",
     "confirm": "Xác nhận",
     "message": "Bạn có chắc chắn muốn xóa người dùng đã chọn không? Hành động này không thể hoàn tác."
+  },
+  "fields": {
+    "userId": "ID người dùng",
+    "userName": "Tên người dùng",
+    "password": "Mật khẩu",
+    "userType": "Loại người dùng"
+  },
+  "sections": {
+    "userInfo": "Thông tin người dùng",
+    "selectableGroups": "Nhóm có thể chọn",
+    "selectableMenus": "Menu có thể chọn"
+  },
+  "tabs": {
+    "basicSettings": "Thiết lập cơ bản",
+    "alarmSettings": "Thông tin thiết lập cảnh báo",
+    "alarmSettingsPlaceholder": "Nội dung thông tin thiết lập cảnh báo sẽ được hiển thị ở đây"
+  },
+  "buttons": {
+    "cancel": "Hủy",
+    "register": "Đăng ký"
+  },
+  "validation": {
+    "userIdRequired": "Vui lòng nhập ID người dùng",
+    "userIdMaxLength": "ID người dùng tối đa 64 ký tự",
+    "userIdInvalid": "Vui lòng nhập định dạng email hợp lệ",
+    "userNameRequired": "Vui lòng nhập tên người dùng",
+    "userNameMaxLength": "Tên người dùng tối đa 64 ký tự",
+    "userNameInvalidChars": "Tên người dùng chứa ký tự không hợp lệ",
+    "passwordRequired": "Vui lòng nhập mật khẩu",
+    "passwordMaxLength": "Mật khẩu tối đa 32 ký tự",
+    "passwordInvalidChars": "Mật khẩu chứa ký tự không hợp lệ",
+    "userTypeRequired": "Vui lòng chọn loại người dùng"
+  },
+  "mock": {
+    "groups": {
+      "default": "Nhóm mặc định (Chính)",
+      "subDefault": "Nhóm mặc định phụ",
+      "test1": "Nhóm kiểm tra 1",
+      "test2": "Nhóm kiểm tra 2",
+      "test3": "Nhóm kiểm tra 3"
+    },
+    "menus": {
+      "reports": "Báo cáo Ngày/Tháng/Năm",
+      "alarmHistory": "Lịch sử cảnh báo",
+      "realtimeGraph": "Biểu đồ quản lý thời gian thực",
+      "demand30": "Biểu đồ nhu cầu (30 phút)",
+      "demand60": "Biểu đồ nhu cầu (60 phút)",
+      "trend": "Biểu đồ xu hướng",
+      "simple": "Biểu đồ đơn giản"
+    }
   }
 }

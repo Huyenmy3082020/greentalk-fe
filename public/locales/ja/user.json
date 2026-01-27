@@ -10,5 +10,55 @@
     "cancel": "キャンセル",
     "confirm": "確認",
     "message": "選択したユーザーを削除してもよろしいですか？この操作は元に戻せません。"
+  },
+  "fields": {
+    "userId": "ユーザーID",
+    "userName": "ユーザー名",
+    "password": "パスワード",
+    "userType": "ユーザー種別"
+  },
+  "sections": {
+    "userInfo": "ユーザー情報",
+    "selectableGroups": "選択可能グループ",
+    "selectableMenus": "選択可能メニュー"
+  },
+  "tabs": {
+    "basicSettings": "基本設定",
+    "alarmSettings": "警報設定情報",
+    "alarmSettingsPlaceholder": "警報設定情報の内容はここに表示されます"
+  },
+  "buttons": {
+    "cancel": "中止",
+    "register": "登録"
+  },
+  "validation": {
+    "userIdRequired": "ユーザーIDを入力してください",
+    "userIdMaxLength": "ユーザーIDは最大64文字までです",
+    "userIdInvalid": "有効なメールアドレス形式で入力してください",
+    "userNameRequired": "ユーザー名を入力してください",
+    "userNameMaxLength": "ユーザー名は最大64文字までです",
+    "userNameInvalidChars": "ユーザー名に使用できない文字が含まれています",
+    "passwordRequired": "パスワードを入力してください",
+    "passwordMaxLength": "パスワードは最大32文字までです",
+    "passwordInvalidChars": "パスワードに使用できない文字が含まれています",
+    "userTypeRequired": "ユーザー種別を選択してください"
+  },
+  "mock": {
+    "groups": {
+      "default": "デフォルトグループ（メイン）",
+      "subDefault": "サブデフォルトグループ",
+      "test1": "テストグループ1",
+      "test2": "テストグループ2",
+      "test3": "テストグループ3"
+    },
+    "menus": {
+      "reports": "日報/月報/年報",
+      "alarmHistory": "警報履歴",
+      "realtimeGraph": "リアルタイム管理グラフ",
+      "demand30": "デマンドグラフ（30分）",
+      "demand60": "デマンドグラフ（60分）",
+      "trend": "トレンドグラフ",
+      "simple": "簡易グラフ"
+    }
   }
 }

@@ -5,7 +5,7 @@ import { useTranslation } from "react-i18next";
 
 import { MSelectHour } from "../m-select-hour";
 
-import type { AccountSettingsFormData } from "@/components/organisms/o-account-settings/o-account-settings-schema";
+import type { AlarmSettingsFormData } from "@/components/organisms/o-account-settings/o-account-settings-schema";
 
 import { AField, AFieldError } from "@/components/atoms/a-field";
 import { AInput } from "@/components/atoms/a-input";
@@ -13,13 +13,17 @@ import { AMultiSelect } from "@/components/atoms/a-multi-select";
 import { Subtitle1 } from "@/components/atoms/a-typography";
 import { cn } from "@/lib/utils";
 
-interface MEmailAlarmConfigProps {
+interface MEmailAlarmConfigProps<T extends AlarmSettingsFormData> {
   title: string;
-  control: Control<AccountSettingsFormData>;
+  control: Control<T>;
   index: number;
 }
 
-export const MEmailAlarmConfig = ({ title, control, index }: MEmailAlarmConfigProps) => {
+export const MEmailAlarmConfig = <T extends AlarmSettingsFormData>({
+  title,
+  control,
+  index,
+}: MEmailAlarmConfigProps<T>) => {
   const { t } = useTranslation("account");
 
   const dayOptions = React.useMemo(
@@ -46,7 +50,7 @@ export const MEmailAlarmConfig = ({ title, control, index }: MEmailAlarmConfigPr
       {/* Email Address */}
       <Controller
         control={control}
-        name={`emailConfigs.${index}.email`}
+        name={`emailConfigs.${index}.email` as any}
         render={({ field, fieldState }) => (
           <div className="flex flex-col">
             <AField data-invalid={fieldState.invalid} className="gap-1">
@@ -70,7 +74,7 @@ export const MEmailAlarmConfig = ({ title, control, index }: MEmailAlarmConfigPr
         <div className="flex gap-2 items-end">
           <Controller
             control={control}
-            name={`emailConfigs.${index}.startTime`}
+            name={`emailConfigs.${index}.startTime` as any}
             render={({ field }) => (
               <MSelectHour
                 label={t("alarmSettings.emailSection.startTime")}
@@ -91,7 +95,7 @@ export const MEmailAlarmConfig = ({ title, control, index }: MEmailAlarmConfigPr
           </span>
           <Controller
             control={control}
-            name={`emailConfigs.${index}.endTime`}
+            name={`emailConfigs.${index}.endTime` as any}
             render={({ field }) => (
               <MSelectHour
                 label={t("alarmSettings.emailSection.endTime")}
@@ -112,11 +116,11 @@ export const MEmailAlarmConfig = ({ title, control, index }: MEmailAlarmConfigPr
         <div className="flex-1">
           <Controller
             control={control}
-            name={`emailConfigs.${index}.daysOfWeek`}
+            name={`emailConfigs.${index}.daysOfWeek` as any}
             render={({ field }) => (
               <AMultiSelect
                 label={t("alarmSettings.emailSection.days")}
-                selected={field.value?.map(String) || []}
+                selected={((field.value as number[]) || []).map(String)}
                 onChange={(values) => field.onChange(values.map((v) => parseInt(v, 10)))}
                 showSearch={false}
                 options={dayOptions}
