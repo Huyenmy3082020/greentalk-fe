@@ -2,7 +2,7 @@
 // import { get, post } from "../axios";
 import { post } from "../axios";
 
-import type { AlarmConfirmBody, AlarmFilterQuery, AlarmListResponse } from "@/types";
+import type { AlarmFilterQuery, AlarmListResponse, UpdateAlarmConfirmBody } from "@/types";
 
 import { API_ENDPOINTS } from "@/lib/configs";
 export const mockAlarmListResponse: AlarmListResponse = {
@@ -118,11 +118,7 @@ export const alarmService = {
     return Promise.resolve(mockAlarmListResponse);
   },
 
-  async confirmAlarm(body: AlarmConfirmBody): Promise<void> {
-    await post<void>(API_ENDPOINTS.ALARM.CONFIRM, body);
-  },
-
-  async cancelConfirmAlarm(body: AlarmConfirmBody): Promise<void> {
-    await post<void>(API_ENDPOINTS.ALARM.CANCEL_CONFIRM, body);
+  async updateConfirmAlarm(body: UpdateAlarmConfirmBody): Promise<void> {
+    await post<void>(API_ENDPOINTS.ALARM.UPDATE_CONFIRM, body);
   },
 };

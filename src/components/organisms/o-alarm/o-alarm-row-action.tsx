@@ -7,14 +7,9 @@ import type { Alarm } from "@/types/alarm.type";
 
 interface OAlarmRowActionProps {
   alarm: Alarm;
-  onConfirm?: (alarm: Alarm) => void;
-  onCancelConfirm?: (alarm: Alarm) => void;
+  onUpdate?: (alarm: Alarm) => void;
 }
-export const OAlarmRowAction: React.FC<OAlarmRowActionProps> = ({
-  alarm,
-  onConfirm,
-  onCancelConfirm,
-}) => {
+export const OAlarmRowAction: React.FC<OAlarmRowActionProps> = ({ alarm, onUpdate }) => {
   const popupType = alarm.alertConfirmed;
   const { t } = useTranslation("alarm");
 
@@ -39,7 +34,7 @@ export const OAlarmRowAction: React.FC<OAlarmRowActionProps> = ({
         {popupType === 1 && (
           <DropdownMenu.Item
             className="flex cursor-pointer items-center gap-2 rounded px-3 py-2 text-sm hover:bg-muted"
-            onClick={() => onConfirm?.(alarm)}
+            onClick={() => onUpdate?.(alarm)}
           >
             <Check className="size-4 text-primary" />
             {t("confirm")}
@@ -49,10 +44,10 @@ export const OAlarmRowAction: React.FC<OAlarmRowActionProps> = ({
         {popupType === 0 && (
           <DropdownMenu.Item
             className="flex cursor-pointer items-center gap-2 rounded px-3 py-2 text-sm hover:bg-muted"
-            onClick={() => onCancelConfirm?.(alarm)}
+            onClick={() => onUpdate?.(alarm)}
           >
             <CornerUpLeft className="size-4" />
-            {t("cancelConfirm")}
+            {t("cancel")}
           </DropdownMenu.Item>
         )}
       </DropdownMenu.Content>

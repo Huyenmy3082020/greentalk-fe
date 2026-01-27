@@ -3,7 +3,7 @@ import { parseAsArrayOf, parseAsString, useQueryStates, type UseQueryStatesKeysM
 import type { AlarmFilterQuery } from "@/types";
 
 import { OAlarmTable } from "@/components/organisms/o-alarm/o-alarm-table";
-import { useAlarmListQuery } from "@/services/hooks/use-alarm.type";
+import { useAlarmListQuery } from "@/services/hooks";
 
 export default function AlarmHistoryPage() {
   const [filter, setFilter] = useQueryStates<UseQueryStatesKeysMap<AlarmFilterQuery>>({
@@ -11,7 +11,7 @@ export default function AlarmHistoryPage() {
     pointName: parseAsString.withDefault(""),
     group: parseAsString.withDefault(""),
     alertLevel: parseAsArrayOf(parseAsString, ";").withDefault([]),
-    confirmed: parseAsArrayOf(parseAsString, ";").withDefault([]),
+    confirmed: parseAsString.withDefault(""),
   });
   const { data, isLoading } = useAlarmListQuery(filter as AlarmFilterQuery);
   return (

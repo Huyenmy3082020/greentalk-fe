@@ -76,11 +76,6 @@ export const API_ENDPOINTS = {
   },
   ALARM: {
     GET_LIST: "/alarm/search",
-    GET_DETAIL: (alarmId: string) => `/alarm/detail/${alarmId}`,
-    DELETE: (alarmId: string) => `/alarm/delete/${alarmId}`,
-    CREATE: "/alarm/create",
-    UPDATE: (alarmId: string) => `/alarm/update/${alarmId}`,
-    CONFIRM: "/alarm/confirm",
-    CANCEL_CONFIRM: "/alarm/cancel-confirm",
+    UPDATE_CONFIRM: "/alarm/update-confirm",
   },
 } as const;

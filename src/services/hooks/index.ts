@@ -30,3 +30,4 @@ export {
 } from "./use-device";
 
 export { useFunctionTypeListQuery, useFunctionVariablesListQuery } from "./use-function-type";
+export { useAlarmListQuery, useAlarmMutations } from "./use-alarm";

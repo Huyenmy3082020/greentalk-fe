@@ -10,14 +10,12 @@ import { TABLE_CONFIG } from "@/lib/configs/table";
 
 interface GetOAlarmListTableColumnProps {
   t: TFunction;
-  onConfirm: (alarm: Alarm) => void;
-  onCancelConfirm: (alarm: Alarm) => void;
+  onUpdate: (alarm: Alarm) => void;
 }
 
 export function getOAlarmListTableColumn({
   t,
-  onConfirm,
-  onCancelConfirm,
+  onUpdate,
 }: GetOAlarmListTableColumnProps): ColumnDef<Alarm>[] {
   return [
     {
@@ -79,11 +77,7 @@ export function getOAlarmListTableColumn({
       cell: ({ row }) => {
         return (
           <div className="flex justify-end pr-1">
-            <OAlarmRowAction
-              alarm={row.original}
-              onConfirm={onConfirm}
-              onCancelConfirm={onCancelConfirm}
-            />
+            <OAlarmRowAction alarm={row.original} onUpdate={onUpdate} />
           </div>
         );
       },

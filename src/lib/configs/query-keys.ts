@@ -102,11 +102,6 @@ export const QUERY_KEYS = {
   },
   ALARM: {
     GET_LIST: (filter?: AlarmFilterQuery) => ["alarm", "lists", { ...filter }] as const,
-    GET_DETAIL: (alarmId: string) => ["alarm", "detail", alarmId] as const,
-    CREATE: ["alarm", "create"] as const,
-    UPDATE: (alarmId: string) => ["alarm", "update", alarmId] as const,
-    DELETE: (alarmId: string) => ["alarm", "delete", alarmId] as const,
     CONFIRM: ["alarm", "confirm"] as const,
-    CANCEL_CONFIRM: ["alarm", "cancel-confirm"] as const,
   },
 } as const;

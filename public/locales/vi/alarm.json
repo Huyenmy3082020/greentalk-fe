@@ -12,10 +12,16 @@
   "endDate": "Ngày kết thúc",
   "search": "Tìm kiếm",
   "export": "Xuất",
-  "confirmed": "Xác nhận",
   "surveillanceType": "Loại giám sát",
   "level": "Cấp độ",
-  "cancelConfirm": "Xác nhận hủy",
+  "group": "Nhóm",
+  "confirmTitle": "Xác nhận cảnh báo",
+  "confirmDescription": "Bạn có chắc chắn muốn xác nhận cảnh báo đã chọn không?",
   "confirm": "Xác nhận",
-  "group": "Nhóm"
+
+  "unconfirmTitle": "Huỷ xác nhận",
+  "unconfirmDescription": "Trạng thái đã xác nhận sẽ bị huỷ và quay về trạng thái chưa xác nhận. Bạn có chắc chắn không?",
+  "unconfirm": "Huỷ xác nhận",
+
+  "cancel": "Huỷ"
 }

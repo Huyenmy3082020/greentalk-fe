@@ -2,9 +2,9 @@ import React from "react";
 import { useTranslation } from "react-i18next";
 
 import { getOAlarmListTableColumn } from "./o-alarm-column";
-import { OAlarmConfirmDialog } from "./o-alarm-delete-dialog";
+import { OAlarmConfirmDialog } from "./o-alarm-confirm-dialog";
 import { OAlarmFilter } from "./o-alarm-filter";
-import { OAlarmToolbarAction } from "./o-alarm-toorbar-action";
+import { OAlarmToolbarActions } from "./o-alarm-toorbar-actions";
 
 import type { Alarm, AlarmFilterQuery } from "@/types/alarm.type";
 import type { ColumnDef } from "@tanstack/react-table";
@@ -39,8 +39,7 @@ export const OAlarmTable = ({ data, isLoading, filter, setFilter }: OAlarmTableP
     () =>
       getOAlarmListTableColumn({
         t,
-        onConfirm: onClickConfirm,
-        onCancelConfirm: onClickConfirm,
+        onUpdate: onClickConfirm,
       }),
     [t],
   );
@@ -70,7 +69,7 @@ export const OAlarmTable = ({ data, isLoading, filter, setFilter }: OAlarmTableP
         })}
         isLoading={isLoading}
       >
-        <OAlarmToolbarAction openFilter={openFilter} onOpenFilter={setOpenFilter} />
+        <OAlarmToolbarActions openFilter={openFilter} onOpenFilter={setOpenFilter} />
         <OAlarmFilter
           open={openFilter}
           onOpenChange={setOpenFilter}
@@ -82,7 +81,6 @@ export const OAlarmTable = ({ data, isLoading, filter, setFilter }: OAlarmTableP
         open={openConfirm}
         onOpenChange={setOpenConfirm}
         alarm={selectedAlarm}
-        mode={selectedAlarm?.alertConfirmed}
         onSuccess={() => {
           setOpenConfirm(false);
           setSelectedAlarm(null);

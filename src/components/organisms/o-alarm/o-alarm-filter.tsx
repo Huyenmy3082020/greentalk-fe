@@ -65,8 +65,17 @@ export const OAlarmFilter: React.FC<AlarmFilterProps> = ({
       pointName: "",
       group: "",
       alertLevel: [],
-      confirmed: [],
+      confirmed: "",
     });
+  };
+  const updateDraftFilter = <K extends keyof AlarmFilterQuery>(
+    key: K,
+    value: AlarmFilterQuery[K],
+  ) => {
+    setDraftFilter((prev) => ({
+      ...prev,
+      [key]: value,
+    }));
   };
 
   return (
@@ -82,7 +91,7 @@ export const OAlarmFilter: React.FC<AlarmFilterProps> = ({
         label={t("group")}
         placeholder={t("group")}
         value={draftFilter.group}
-        onChange={(value) => setDraftFilter((prev) => ({ ...prev, group: value }))}
+        onChange={(value) => updateDraftFilter("group", value)}
         options={pointGroupOptions}
         classNames={{
           label: "bg-card",
@@ -91,26 +100,21 @@ export const OAlarmFilter: React.FC<AlarmFilterProps> = ({
       <AMultiSelect
         id="alertLevel"
         label={t("level")}
+        placeholder={t("level")}
         options={alertLevelOptions}
         selected={draftFilter.alertLevel}
-        onChange={(selected) =>
-          setDraftFilter({
-            ...draftFilter,
-            alertLevel: selected,
-          })
-        }
+        onChange={(selected) => updateDraftFilter("alertLevel", selected)}
       />
-      <AMultiSelect
+      <ASelect
         id="confirmed"
         label={t("confirmed")}
+        placeholder={t("confirmed")}
         options={confirmedOptions}
-        selected={draftFilter.confirmed}
-        onChange={(selected) =>
-          setDraftFilter({
-            ...draftFilter,
-            confirmed: selected,
-          })
-        }
+        value={draftFilter.confirmed}
+        onChange={(value) => updateDraftFilter("confirmed", value)}
+        classNames={{
+          label: "bg-card",
+        }}
       />
     </MCardFilter>
   );

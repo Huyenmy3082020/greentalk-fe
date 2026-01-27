@@ -8,14 +8,22 @@
     "pointName": "Point Name",
     "confirmUser": "Confirm User"
   },
+
   "startDate": "Start Date",
   "endDate": "End Date",
   "search": "Search",
   "export": "Export",
-  "confirmed": "Confirmed",
   "surveillanceType": "Surveillance Type",
   "level": "Level",
-  "cancelConfirm": "Cancel Confirm",
+  "group": "Group",
+
+  "confirmTitle": "Confirm alarm",
+  "confirmDescription": "Are you sure you want to confirm the selected alarm?",
   "confirm": "Confirm",
-  "group": "Group"
+
+  "unconfirmTitle": "Cancel confirmation",
+  "unconfirmDescription": "The confirmed status will be canceled and reverted to an unconfirmed state. Are you sure?",
+  "unconfirm": "Cancel confirmation",
+
+  "cancel": "Cancel"
 }

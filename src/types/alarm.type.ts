@@ -40,11 +40,11 @@ export type AlarmFilterQuery = {
   pointName: string;
   group: string;
   alertLevel: string[];
-  confirmed: string[];
+  confirmed: string;
 };
 
-export type AlarmConfirmBody = {
-  eventIdList: string[];
+export type UpdateAlarmConfirmBody = {
+  eventId: string;
 };
 
 export type AlarmListResponse = ApiListData<Alarm>;

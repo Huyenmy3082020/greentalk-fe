@@ -5,11 +5,11 @@ import { useTranslation } from "react-i18next";
 import { AButton, AButtonFilter } from "@/components/atoms/a-button";
 import { ADatePicker } from "@/components/atoms/a-date-picker";
 
-interface OAlarmToolbarActionProps {
+interface OAlarmToolbarActionsProps {
   openFilter: boolean;
   onOpenFilter: React.Dispatch<React.SetStateAction<boolean>>;
 }
-export const OAlarmToolbarAction = ({ openFilter, onOpenFilter }: OAlarmToolbarActionProps) => {
+export const OAlarmToolbarActions = ({ openFilter, onOpenFilter }: OAlarmToolbarActionsProps) => {
   const { t } = useTranslation("alarm");
   return (
     <div className="flex w-full items-end gap-4 p-1">

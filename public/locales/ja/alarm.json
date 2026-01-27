@@ -12,10 +12,16 @@
   "endDate": "終了日",
   "search": "検索",
   "export": "保存",
-  "confirmed": "確認",
   "surveillanceType": "監視種別",
   "level": "警報レベル",
-  "cancelConfirm": "確認処理取消",
-  "confirm": "確認処理",
-  "group": "グループ"
+  "group": "グループ",
+  "confirmTitle": "アラームを確認しますか？",
+  "confirmDescription": "選択したアラームを確認済みにしてもよろしいですか？",
+  "confirm": "確認",
+
+  "unconfirmTitle": "確認を解除しますか？",
+  "unconfirmDescription": "確認済みの状態が解除され、未確認状態に戻ります。よろしいですか？",
+  "unconfirm": "確認解除",
+
+  "cancel": "キャンセル"
 }
