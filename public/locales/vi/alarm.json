@@ -1,0 +1,21 @@
+{
+  "alarm": {
+    "outbreakTime": "Thời gian phát sinh",
+    "restorationTime": "Thời gian phục hồi",
+    "checkTime": "Thời gian kiểm tra",
+    "level": "Cấp độ",
+    "message": "Thông báo",
+    "pointName": "Điểm giám sát",
+    "confirmUser": "Người xác nhận"
+  },
+  "startDate": "Ngày bắt đầu",
+  "endDate": "Ngày kết thúc",
+  "search": "Tìm kiếm",
+  "export": "Xuất",
+  "confirmed": "Xác nhận",
+  "surveillanceType": "Loại giám sát",
+  "level": "Cấp độ",
+  "cancelConfirm": "Xác nhận hủy",
+  "confirm": "Xác nhận",
+  "group": "Nhóm"
+}

@@ -1,6 +1,6 @@
 import type {
-  DeviceFilterQuery,
   CyclePatternRequest,
+  DeviceFilterQuery,
   DeviceDataBaseParams,
   DeviceDataParams,
   FunctionTypeParams,
@@ -8,6 +8,7 @@ import type {
   PointInfoListRequest,
   UserFilter,
 } from "@/types";
+import type { AlarmFilterQuery } from "@/types/alarm.type";
 
 /**
  * Centralized query key definitions.
@@ -98,5 +99,14 @@ export const QUERY_KEYS = {
     GET_LIST: (params: FunctionTypeParams) => ["function-type", "list", { ...params }] as const,
     GET_VARIABLES_LIST: (params: FunctionVariablesParams) =>
       ["function-type", "variables-list", { ...params }] as const,
+  },
+  ALARM: {
+    GET_LIST: (filter?: AlarmFilterQuery) => ["alarm", "lists", { ...filter }] as const,
+    GET_DETAIL: (alarmId: string) => ["alarm", "detail", alarmId] as const,
+    CREATE: ["alarm", "create"] as const,
+    UPDATE: (alarmId: string) => ["alarm", "update", alarmId] as const,
+    DELETE: (alarmId: string) => ["alarm", "delete", alarmId] as const,
+    CONFIRM: ["alarm", "confirm"] as const,
+    CANCEL_CONFIRM: ["alarm", "cancel-confirm"] as const,
   },
 } as const;

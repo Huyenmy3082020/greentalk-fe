@@ -1,0 +1,21 @@
+{
+  "alarm": {
+    "outbreakTime": "Outbreak Time",
+    "restorationTime": "Restoration Time",
+    "checkTime": "Check Time",
+    "level": "Level",
+    "message": "Message",
+    "pointName": "Point Name",
+    "confirmUser": "Confirm User"
+  },
+  "startDate": "Start Date",
+  "endDate": "End Date",
+  "search": "Search",
+  "export": "Export",
+  "confirmed": "Confirmed",
+  "surveillanceType": "Surveillance Type",
+  "level": "Level",
+  "cancelConfirm": "Cancel Confirm",
+  "confirm": "Confirm",
+  "group": "Group"
+}
