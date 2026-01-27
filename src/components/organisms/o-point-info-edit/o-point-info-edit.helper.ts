@@ -69,7 +69,7 @@ export function buildPointsTypeBitString(fields: PointTypeFields, status: number
 }
 
 /**
- * Helper function: Lấy pointsType bit string từ DeviceData và status array
+ * Helper function: Lấy pointTypeName bit string từ DeviceData và status array
  *
  * @param deviceData - Device data object
  * @param statusValue - Status value từ status array (0, 1, hoặc 2)
@@ -95,7 +95,7 @@ export function getPointsTypeBitString(deviceData: DeviceData, statusValue: numb
 }
 
 /**
- * Parse pointsType bit string để lấy signal type và display mode
+ * Parse pointTypeName bit string để lấy signal type và display mode
  *
  * @param pointsTypeBits - Chuỗi 12 bit (ví dụ: "000000100001")
  * @returns Object chứa signalType, displayMode, và category
@@ -166,7 +166,7 @@ export function parsePointsType(pointsTypeBits: string): {
  */
 
 /**
- * Xác định các vùng cần hiển thị dựa trên pointsType bit string và pointStatusType
+ * Xác định các vùng cần hiển thị dựa trên pointTypeName bit string và pointStatusType
  *
  * RULES theo pointStatusType:
  * ----------------------------
@@ -545,7 +545,7 @@ export const getDefaultDeivcePoint = (): Partial<PointInfoDevice> => ({
   deviceMakerName: "",
   deviceProductName: "",
   deviceDataId: undefined,
-  pointsType: "",
+  pointTypeName: "",
   pointsTypeBits: undefined,
   pointType: undefined,
   pointName: "",
@@ -579,8 +579,8 @@ export const getDefaultSoftPoint = (): Partial<PointInfoSoft> => ({
   coefficient: [],
   unitId: null,
   unitName: "",
-  functionVariableCount: 0,
-  functionVariableNumber: 0,
+  functionVariableCount: -1,
+  functionVariableNumber: -1,
   functionVariables: [],
   samplingFlag: "0",
   startingMinute: "0",
@@ -595,21 +595,82 @@ export const getDefaultIeeePoint = (): Partial<PointInfoIeee> => ({
   pointStatusType: PointInfoStatus.IEEE,
 });
 
+export const getDefaultPoinInfo = (pointStatusType: PointInfoStatusType): Partial<PointInfo> => {
+  const data: Record<PointInfoStatusType, Partial<PointInfo>> = {
+    [PointInfoStatus.DEVICE]: {
+      pointStatusType: PointInfoStatus.DEVICE,
+      deviceId: undefined,
+      deviceInfoId: undefined,
+      deviceMakerName: "",
+      deviceProductName: "",
+      deviceDataId: undefined,
+      pointTypeName: "",
+      pointsTypeBits: undefined,
+      pointType: undefined,
+      pointName: "",
+      pointStatus: 0,
+      unitName: "",
+      unitId: null,
+      pointSignificantDigits: null,
+      deviceIntegerNumber: "0",
+      deviceDecimalNumber: "0",
+    },
+    [PointInfoStatus.SOFT]: {
+      pointStatusType: PointInfoStatus.SOFT,
+      pointName: "",
+      pointStatus: 0,
+      dataTypeNumber: 0,
+      pointType: SoftPointType.AI,
+      softIntegerNumber: "6",
+      softDecimalNumber: "4",
+      functionType: null,
+      calcInterval: 60,
+      calcPoints: [
+        {
+          pointId: null,
+          sign: "1",
+          coefficient: "0",
+        },
+      ],
+      calcPoint: [],
+      sign: [],
+      coefficient: [],
+      unitId: null,
+      unitName: "",
+      functionVariableCount: -1,
+      functionVariableNumber: -1,
+      functionVariables: [],
+      samplingFlag: "0",
+      startingMinute: "0",
+      startingSecond: "0",
+    },
+    [PointInfoStatus.PLC]: {
+      pointStatusType: PointInfoStatus.PLC,
+    },
+    [PointInfoStatus.IEEE]: {
+      pointStatusType: PointInfoStatus.IEEE,
+    },
+  };
+
+  return data[pointStatusType];
+};
+
 /**
  * Transform point info create
  * @param pointInfo - Point info
  * @returns Point info
  */
 export const transformPointInfoCreate = (pointInfo: PointInfo): PointInfo => {
-  const data = pointInfo;
-
-  data.calcPoints.forEach((calcPoint, index) => {
-    data.sign[index] = (calcPoint.sign ?? "1") as "1" | "-1";
-    data.coefficient[index] = String(calcPoint.coefficient ?? "0");
-    data.calcPoint[index] = calcPoint.pointId ?? "";
-  });
-
-  return data;
+  if (pointInfo.pointStatusType === PointInfoStatus.SOFT) {
+    const data = pointInfo as PointInfoSoft;
+    data?.calcPoints?.forEach((calcPoint, index) => {
+      data.sign[index] = (calcPoint.sign ?? "1") as "1" | "-1";
+      data.coefficient[index] = String(calcPoint.coefficient ?? "0");
+      data.calcPoint[index] = calcPoint.pointId ?? "";
+    });
+    return data;
+  }
+  return pointInfo;
 };
 
 /**
@@ -619,19 +680,37 @@ export const transformPointInfoCreate = (pointInfo: PointInfo): PointInfo => {
  */
 export const transformPointInfoDetail = (pointInfo?: PointInfo): PointInfo | undefined => {
   if (!pointInfo) return undefined;
-  const data = { ...pointInfo };
 
-  const calcPoints = data.calcPoint.map((_, index) => ({
-    pointId: data.calcPoint[index] ?? null,
-    sign: data.sign[index] === "-1" ? "-1" : ("1" as "1" | "-1"),
-    coefficient: data.coefficient[index] ?? "0",
-  }));
-  const functionVariables = calcPoints.map((calcPoint) => ({
-    functionVariableValue: Number(calcPoint.pointId),
-  }));
-  return {
-    ...data,
-    calcPoints,
-    functionVariables,
-  };
+  if (pointInfo.pointStatusType === PointInfoStatus.DEVICE) {
+    const data: PointInfoDevice = {
+      ...getDefaultPoinInfo(pointInfo.pointStatusType),
+      ...pointInfo,
+    };
+    return data;
+  }
+
+  if (pointInfo.pointStatusType === PointInfoStatus.SOFT) {
+    const data: PointInfoSoft = {
+      ...getDefaultPoinInfo(pointInfo.pointStatusType),
+      ...pointInfo,
+    };
+
+    const calcPoints = data.calcPoint?.map((point, index) => ({
+      pointId: point ?? null,
+      sign: data.sign?.[index] === "-1" ? "-1" : ("1" as "1" | "-1"),
+      coefficient: data.coefficient?.[index] ?? "0",
+    }));
+
+    const functionVariables = calcPoints?.map((calcPoint) => ({
+      functionVariableValue: Number(calcPoint?.pointId),
+    }));
+
+    return {
+      ...data,
+      calcPoints,
+      functionVariables,
+    };
+  }
+
+  return pointInfo;
 };

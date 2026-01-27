@@ -60,14 +60,9 @@ export const useDeviceMakerListQuery = () => {
 
 interface DeviceInfoListQueryProps {
   isUpdate: boolean;
-  onSuccess?: (data: DeviceInfo[]) => void;
   options?: Omit<UseQueryOptions<ApiListData<DeviceInfo>>, "queryKey" | "queryFn">;
 }
-export const useDeviceInfoListQuery = ({
-  isUpdate,
-  onSuccess,
-  options,
-}: DeviceInfoListQueryProps) => {
+export const useDeviceInfoListQuery = ({ isUpdate, options }: DeviceInfoListQueryProps) => {
   const query = useQuery<ApiListData<DeviceInfo>>({
     queryKey: QUERY_KEYS.DEVICE.GET_INFO_LIST(isUpdate),
     queryFn: () => deviceService.getDeviceInfoList(isUpdate),
@@ -75,12 +70,6 @@ export const useDeviceInfoListQuery = ({
     retry: false,
     ...options,
   });
-
-  React.useEffect(() => {
-    if (query.data?.content && query.data?.content?.length > 0) {
-      onSuccess?.(query.data?.content);
-    }
-  }, [query.data, onSuccess]);
 
   return {
     query,

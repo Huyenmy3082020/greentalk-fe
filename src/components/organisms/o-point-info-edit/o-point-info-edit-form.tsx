@@ -1,4 +1,5 @@
 import React from "react";
+import { useWatch } from "react-hook-form";
 import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router";
 
@@ -6,7 +7,7 @@ import { OPointInfoBasic } from "./o-point-info-basic";
 import { OPointInfoCommon } from "./o-point-info-common";
 import { OPointInfoDevice } from "./o-point-info-device";
 import {
-  getDefaultDeivcePoint,
+  getDefaultPoinInfo,
   getDisplayAreas,
   transformPointInfoDetail,
 } from "./o-point-info-edit.helper";
@@ -18,7 +19,7 @@ import { AButton } from "@/components/atoms/a-button";
 import { Card, CardContent } from "@/components/ui/card";
 import { useI18nForm } from "@/hooks";
 import { ROUTES } from "@/lib/configs";
-import { type PointInfo } from "@/types";
+import { PointInfoStatus, type PointInfo } from "@/types";
 
 interface Props {
   pointInfo?: PointInfo;
@@ -32,17 +33,20 @@ export const OPointInfoEditForm = ({ pointInfo, onSubmit, isLoading }: Props) =>
 
   const form = useI18nForm<PointInfo>({
     schema: pointInfoEditSchema(t),
-    defaultValues: transformPointInfoDetail(pointInfo) || (getDefaultDeivcePoint() as PointInfo),
+    defaultValues:
+      transformPointInfoDetail(pointInfo) ||
+      (getDefaultPoinInfo(PointInfoStatus.DEVICE) as PointInfo),
     mode: "onChange",
   });
-  const pointStatusType = form.watch("pointStatusType");
-  const pointsTypeBits = form.watch("pointsTypeBits");
+
+  const [pointStatusType, pointsTypeBits] = useWatch({
+    control: form.control,
+    name: ["pointStatusType", "pointsTypeBits"],
+  });
 
   const displayAreas = React.useMemo(() => {
     return getDisplayAreas(pointsTypeBits, pointStatusType);
   }, [pointsTypeBits, pointStatusType]);
-
-  console.log("form", { errors: form.formState.errors, values: form.getValues() });
 
   return (
     <div className="space-y-6">

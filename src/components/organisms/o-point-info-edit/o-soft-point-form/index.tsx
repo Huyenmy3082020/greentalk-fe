@@ -1,8 +1,8 @@
 import React from "react";
-import { Controller, type UseFormReturn } from "react-hook-form";
+import { Controller, useWatch, type UseFormReturn } from "react-hook-form";
 import { useTranslation } from "react-i18next";
 
-import { OSoftPointDynamic } from "./o-soft-point-dyamic";
+import { OSoftPointDynamic } from "./o-soft-point-dynamic";
 import { OSoftPointFixed } from "./o-soft-point-fixed";
 import { OSoftPointStartingTime } from "./o-soft-point-starting-time";
 
@@ -10,17 +10,12 @@ import { AField, AFieldError } from "@/components/atoms/a-field";
 import { AInput } from "@/components/atoms/a-input";
 import { ASelect, type ASelectOption } from "@/components/atoms/a-select";
 import { Body1 } from "@/components/atoms/a-typography";
-import { MSelectAsync } from "@/components/molecules/m-select-async";
 import { FieldGroup } from "@/components/ui/field";
-import { QUERY_KEYS } from "@/lib/configs";
 import { FUNCTION_VARIABLE_COUNT_DYNAMIC } from "@/lib/constants";
-import { dataTypeService, unitService } from "@/services/api";
-import { useFunctionTypeListQuery } from "@/services/hooks";
+import { useDataTypeQuery, useFunctionTypeListQuery, useUnitListQuery } from "@/services/hooks";
 import {
   SoftPointType,
-  SoftPointTypeLabel,
-  type DataType,
-  type DataTypeOption,
+  SoftPointTypeOptions,
   type FunctionType,
   type PointInfo,
   type Unit,
@@ -32,12 +27,14 @@ interface Props {
 }
 export const SoftPointForm = ({ form, isEditing }: Props) => {
   const { t } = useTranslation("point-info-edit");
-  const functionVariableCount = form.watch("functionVariableCount");
-  const dataTypeNumber = form.watch("dataTypeNumber");
-  const functionType = form.watch("functionType");
-  const samplingFlag = form.watch("samplingFlag");
 
-  const { data: functionTypeList } = useFunctionTypeListQuery({
+  const [functionVariableCount, dataTypeNumber, functionType, samplingFlag, unitId] = useWatch({
+    control: form.control,
+    name: ["functionVariableCount", "dataTypeNumber", "functionType", "samplingFlag", "unitId"],
+  });
+
+  const { data: dataTypeList, isLoading: isDataTypeLoading } = useDataTypeQuery({});
+  const { data: functionTypeList, isLoading: isFunctionTypeLoading } = useFunctionTypeListQuery({
     params: {
       dataTypeNumber,
     },
@@ -45,6 +42,18 @@ export const SoftPointForm = ({ form, isEditing }: Props) => {
       enabled: !isNaN(dataTypeNumber),
     },
   });
+
+  const { data: unitList, isLoading: isUnitLoading } = useUnitListQuery({});
+
+  const dataTypeOptions = React.useMemo(
+    () =>
+      dataTypeList.map((dataType) => ({
+        ...dataType,
+        value: String(dataType.dataTypeNumber),
+        label: dataType.dataTypeName,
+      })),
+    [dataTypeList],
+  );
 
   const functionTypeOptions = React.useMemo(() => {
     if (!functionTypeList || functionTypeList?.length === 0) return [];
@@ -55,16 +64,15 @@ export const SoftPointForm = ({ form, isEditing }: Props) => {
     }));
   }, [functionTypeList]);
 
-  const pointTypeOptions = [
-    {
-      value: String(SoftPointType.AI),
-      label: SoftPointTypeLabel[SoftPointType.AI],
-    },
-    {
-      value: String(SoftPointType.PI),
-      label: SoftPointTypeLabel[SoftPointType.PI],
-    },
-  ];
+  const unitOptions = React.useMemo(
+    () =>
+      unitList.map((unit) => ({
+        ...unit,
+        value: String(unit.unitId),
+        label: unit.unitName,
+      })),
+    [unitList],
+  );
 
   const calcIntervalOptions = [
     {
@@ -89,6 +97,15 @@ export const SoftPointForm = ({ form, isEditing }: Props) => {
     },
   ];
 
+  const handleDataTypeChange = React.useCallback(
+    (value: string) => {
+      form.setValue("dataTypeNumber", Number(value));
+      form.setValue("functionType", null);
+      form.setValue("functionVariables", []);
+    },
+    [form],
+  );
+
   const handleFunctionTypeChange = React.useCallback(
     (value: string, option?: ASelectOption<FunctionType>) => {
       if (option) {
@@ -103,19 +120,45 @@ export const SoftPointForm = ({ form, isEditing }: Props) => {
     [form],
   );
 
+  const handleUnitChange = React.useCallback(
+    (value: string, option?: ASelectOption<Unit>) => {
+      form.setValue("unitId", Number(value));
+      if (option) {
+        form.setValue("unitName", option.unitName);
+      }
+    },
+    [form],
+  );
+
+  React.useEffect(() => {
+    if (isEditing && unitId && unitOptions.length > 0) {
+      const selectedOption = unitOptions.find((opt) => opt?.unitId === unitId);
+      if (selectedOption) {
+        handleUnitChange(String(selectedOption.unitId), selectedOption as ASelectOption<Unit>);
+      }
+    }
+  }, [unitId, unitOptions, isEditing, handleUnitChange]);
+
+  React.useEffect(() => {
+    if (isEditing && dataTypeNumber && dataTypeOptions.length > 0) {
+      const selectedOption = dataTypeOptions.find((opt) => opt?.dataTypeNumber === dataTypeNumber);
+      if (selectedOption) {
+        handleDataTypeChange(String(selectedOption.dataTypeNumber));
+      }
+    }
+  }, [dataTypeNumber, dataTypeOptions, isEditing, handleDataTypeChange]);
+
   React.useEffect(() => {
     if (isEditing && functionType && functionTypeOptions.length > 0) {
       const selectedOption = functionTypeOptions.find((opt) => opt?.functionType === functionType);
       if (selectedOption) {
         handleFunctionTypeChange(
-          String(functionType),
+          String(selectedOption.functionType),
           selectedOption as ASelectOption<FunctionType>,
         );
       }
     }
   }, [functionType, functionTypeOptions, isEditing, handleFunctionTypeChange]);
-
-  console.log("calcInterval", form.watch("calcInterval"));
 
   return (
     <div className="space-y-6">
@@ -127,36 +170,17 @@ export const SoftPointForm = ({ form, isEditing }: Props) => {
             control={form.control}
             render={({ field, fieldState }) => (
               <AField data-invalid={fieldState.invalid}>
-                <MSelectAsync<DataTypeOption, DataType[]>
+                <ASelect
                   required
                   id="dataTypeNumber"
                   label={t("fields.dataType")}
+                  placeholder={t("fields.dataType")}
                   value={field.value}
                   aria-invalid={fieldState.invalid}
-                  autoSelectFirstOption
-                  onChange={(value: string) => {
-                    field.onChange(Number(value));
-                    form.setValue("functionType", null);
-                    form.setValue("functionVariables", []);
-                    form.setValue("calcPoints", [
-                      {
-                        pointId: null,
-                        sign: "1",
-                        coefficient: "0",
-                      },
-                    ]);
-                  }}
-                  queryOptions={{
-                    queryKey: QUERY_KEYS.DATA_TYPE.GET_LIST as unknown as string[],
-                    queryFn: () => dataTypeService.getDataTypeList(),
-                    select: (data: DataType[]) =>
-                      data.map((dataType) => ({
-                        ...dataType,
-                        value: String(dataType.dataTypeNumber),
-                        label: dataType.dataTypeName,
-                      })),
-                  }}
-                  disabled={isEditing}
+                  autoFillValue
+                  onChange={handleDataTypeChange}
+                  options={dataTypeOptions}
+                  disabled={isEditing || isDataTypeLoading}
                 />
               </AField>
             )}
@@ -171,19 +195,13 @@ export const SoftPointForm = ({ form, isEditing }: Props) => {
                   required
                   id="pointType"
                   label={t("fields.pointTypeLabel")}
+                  placeholder={t("fields.pointTypeLabel")}
                   value={field.value}
                   aria-invalid={fieldState.invalid}
                   onChange={(value: string) => {
                     field.onChange(Number(value));
-                    form.setValue("calcPoints", [
-                      {
-                        pointId: null,
-                        sign: "1",
-                        coefficient: "0",
-                      },
-                    ]);
                   }}
-                  options={pointTypeOptions}
+                  options={SoftPointTypeOptions}
                   disabled={functionVariableCount !== FUNCTION_VARIABLE_COUNT_DYNAMIC || isEditing}
                 />
               </AField>
@@ -194,29 +212,17 @@ export const SoftPointForm = ({ form, isEditing }: Props) => {
             control={form.control}
             render={({ field, fieldState }) => (
               <AField data-invalid={fieldState.invalid}>
-                <MSelectAsync<Unit, Unit[]>
+                <ASelect
                   required
                   id="unitId"
                   label={t("fields.unit")}
+                  placeholder={t("fields.unit")}
                   value={field?.value}
                   aria-invalid={fieldState.invalid}
-                  autoSelectFirstOption
-                  onChange={(value: string, option?: ASelectOption<Unit>) => {
-                    field.onChange(Number(value));
-                    if (option) {
-                      form.setValue("unitName", option.unitName);
-                    }
-                  }}
-                  queryOptions={{
-                    queryKey: QUERY_KEYS.UNIT.GET_LIST as unknown as string[],
-                    queryFn: () => unitService.getUnitList(),
-                    select: (data: Unit[]) =>
-                      data.map((unit) => ({
-                        ...unit,
-                        value: String(unit.unitId),
-                        label: unit.unitName,
-                      })),
-                  }}
+                  autoFillValue
+                  onChange={handleUnitChange}
+                  options={unitOptions}
+                  disabled={isUnitLoading}
                 />
               </AField>
             )}
@@ -287,20 +293,22 @@ export const SoftPointForm = ({ form, isEditing }: Props) => {
                   required
                   id="functionType"
                   label={t("fields.calcSettings")}
+                  placeholder={t("fields.calcSettings")}
                   name={field.name}
                   autoFillValue
                   value={field?.value}
                   aria-invalid={fieldState.invalid}
                   onChange={handleFunctionTypeChange}
                   options={functionTypeOptions}
+                  disabled={isFunctionTypeLoading}
                 />
               </AField>
             )}
           />
           {functionVariableCount !== FUNCTION_VARIABLE_COUNT_DYNAMIC ? (
-            <OSoftPointDynamic form={form} />
-          ) : (
             <OSoftPointFixed form={form} />
+          ) : (
+            <OSoftPointDynamic form={form} isEditing={isEditing} />
           )}
         </div>
       </FieldGroup>
@@ -317,6 +325,7 @@ export const SoftPointForm = ({ form, isEditing }: Props) => {
                   required
                   id="calcOrder"
                   label={t("fields.calcOrder")}
+                  placeholder={t("fields.calcOrder")}
                   name={field.name}
                   value={field.value}
                   onChange={field.onChange}
@@ -335,6 +344,7 @@ export const SoftPointForm = ({ form, isEditing }: Props) => {
                   required
                   id="calcInterval"
                   label={t("fields.calcInterval")}
+                  placeholder={t("fields.calcInterval")}
                   name={field.name}
                   value={field.value}
                   aria-invalid={fieldState.invalid}

@@ -42,6 +42,7 @@ export default defineConfig(({ mode }) => {
   return {
     plugins,
     server: {
+      host: true,
       port: 3000,
       proxy: {
         [env.VITE_API_URL]: {

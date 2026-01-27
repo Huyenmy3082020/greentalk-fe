@@ -4,6 +4,7 @@
     "register": "登録"
   },
   "fields": {
+    "pointId": "ポイントID",
     "pointType": "ポイントタイプ",
     "devicePoint": "デバイスポイント",
     "softPoint": "ソフトポイント",
@@ -12,16 +13,19 @@
     "pointStatusNormal": "正常状態",
     "pointStatusDetached": "離脱状態",
     "deviceName": "デバイス名称",
+    "deviceMaker": "デバイスメーカー",
     "device": "デバイス",
     "deviceEquipment": "デバイス機器(型番)",
     "deviceData": "デバイスデータ",
     "pointTypeLabel": "ポイント種別",
     "unit": "単位",
+    "type": "ポイント種別",
     "displaySettings": "表示設定",
     "integer": "整数",
     "decimal": "小数",
     "dataType": "データタイプ",
     "calcSettings": "計算設定",
+    "total": "合算",
     "calcOrder": "計算順序",
     "calcInterval": "計算間隔",
     "pointNameCalc": "ポイント名称",
@@ -32,7 +36,9 @@
     "乾球温度[℃]": "乾球温度[℃]",
     "湿度[%]": "湿度[%]",
     "minute": "分",
-    "second": "秒"
+    "second": "秒",
+    "pointSignificantDigits": "整数{{integer}}桁 小数{{decimal}}桁",
+    "calculationSourcePoint": "計算元ポイント"
   },
   "validation": {
     "pointNameRequired": "ポイント名称は必須です。",

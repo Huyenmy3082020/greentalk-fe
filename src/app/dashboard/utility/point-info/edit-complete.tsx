@@ -2,20 +2,22 @@ import React from "react";
 import { useTranslation } from "react-i18next";
 import { useLocation, useNavigate, type Location } from "react-router";
 
-import { ABadge } from "@/components/atoms/a-badge";
 import { AButton } from "@/components/atoms/a-button";
 import { Content1, Subtitle1 } from "@/components/atoms/a-typography";
+import {
+  OPointEditCompleteDevice,
+  OPointEditCompleteSoft,
+} from "@/components/organisms/o-point-edit-complete";
 import { Card } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
 import { ROUTES } from "@/lib/configs";
 import { PointInfoStatus, type PointInfo } from "@/types";
 
 export default function PointInfoEditCompletePage() {
-  const { t } = useTranslation("point-info");
+  const { t } = useTranslation("point-info-edit");
   const navigate = useNavigate();
-  const { t: tEdit } = useTranslation("point-info-edit");
-  const location: Location<{ pointInfo: PointInfo }> = useLocation();
-  const { pointInfo: pointData } = location.state;
+  const location: Location<{ pointInfo?: PointInfo | null }> = useLocation();
+  const pointData = location?.state?.pointInfo;
 
   React.useEffect(() => {
     if (!pointData) {
@@ -27,86 +29,32 @@ export default function PointInfoEditCompletePage() {
       <Card className="flex flex-col gap-2 rounded-2xl border-0 bg-white p-4">
         {/* Basic Information */}
         <div className="flex items-center gap-2">
-          <Subtitle1 className="w-[180px]">{t("pointId")}</Subtitle1>
+          <Subtitle1 className="w-[180px]">{t("fields.pointId")}</Subtitle1>
           <Content1 className="text-secondary-foreground">{pointData?.pointId}</Content1>
         </div>
         <Separator className="bg-gray-200" />
         <div className="flex items-start gap-2">
-          <Subtitle1 className="w-[180px]">{t("pointName")}</Subtitle1>
+          <Subtitle1 className="w-[180px]">{t("fields.pointName")}</Subtitle1>
           <Content1 className="text-secondary-foreground">{pointData?.pointName}</Content1>
         </div>
         <Separator className="bg-gray-200" />
         <div className="flex items-start gap-2">
-          <Subtitle1 className="w-[180px]">{t("pointStatus")}</Subtitle1>
+          <Subtitle1 className="w-[180px]">{t("fields.pointStatus")}</Subtitle1>
           <Content1 className="text-secondary-foreground">
             {pointData?.pointStatus === 0
-              ? tEdit("fields.pointStatusNormal")
-              : tEdit("fields.pointStatusDetached")}
+              ? t("fields.pointStatusNormal")
+              : t("fields.pointStatusDetached")}
           </Content1>
         </div>
         <Separator className="bg-gray-200" />
 
         {pointData?.pointStatusType === PointInfoStatus.DEVICE && (
-          <>
-            <div className="flex items-start gap-2">
-              <Subtitle1 className="w-[180px]">{t("deviceName")}</Subtitle1>
-              <Content1 className="text-secondary-foreground">{pointData?.deviceName}</Content1>
-            </div>
-            <Separator className="bg-gray-200" />
-            <div className="flex items-start gap-2">
-              <Subtitle1 className="w-[180px]">{t("deviceMaker")}</Subtitle1>
-              <Content1 className="text-secondary-foreground">
-                {pointData?.deviceMakerName}
-              </Content1>
-            </div>
-            <Separator className="bg-gray-200" />
-            <div className="flex items-start gap-2">
-              <Subtitle1 className="w-[180px]">{t("deviceEquipment")}</Subtitle1>
-              <Content1 className="text-secondary-foreground">
-                {pointData?.deviceProductName}
-              </Content1>
-            </div>
-            <Separator className="bg-gray-200" />
-            <div className="flex items-start gap-2">
-              <Subtitle1 className="w-[180px]">{t("deviceData")}</Subtitle1>
-              <Content1 className="text-secondary-foreground">{pointData?.deviceDataName}</Content1>
-            </div>
-            <Separator className="bg-gray-200" />
-            <div className="flex items-start gap-2">
-              <Subtitle1 className="w-[180px]">{t("type")}</Subtitle1>
-              <ABadge
-                id="unitName"
-                variant="outline"
-                className="border-primary bg-green-100 rounded-[4px] text-primary px-2 py-1"
-              >
-                {pointData?.pointsType}
-              </ABadge>
-            </div>
-            <Separator className="bg-gray-200" />
-            <div className="flex items-start gap-2">
-              <Subtitle1 className="w-[180px]">{t("unit")}</Subtitle1>
-              <ABadge
-                id="unitName"
-                variant="outline"
-                className="border-primary bg-green-100 rounded-[4px] text-primary px-2 py-1"
-              >
-                {pointData?.unitName}
-              </ABadge>
-            </div>
-            <Separator className="bg-gray-200" />
-            <div className="flex items-start gap-2">
-              <Subtitle1 className="w-[180px]">{t("displaySettings")}</Subtitle1>
-              <Content1 className="text-secondary-foreground">
-                {t("pointSignificantDigits", {
-                  integer: pointData?.deviceIntegerNumber,
-                  decimal: pointData?.deviceDecimalNumber,
-                })}
-              </Content1>
-            </div>
-          </>
+          <OPointEditCompleteDevice data={pointData} />
+        )}
+        {pointData?.pointStatusType === PointInfoStatus.SOFT && (
+          <OPointEditCompleteSoft data={pointData} />
         )}
       </Card>
-
       {/* Back Button */}
       <div className="flex gap-4 mt-6">
         <AButton

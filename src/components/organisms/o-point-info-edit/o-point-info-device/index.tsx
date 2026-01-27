@@ -1,5 +1,5 @@
 import React from "react";
-import { Controller, type UseFormReturn } from "react-hook-form";
+import { Controller, useWatch, type UseFormReturn } from "react-hook-form";
 import { useTranslation } from "react-i18next";
 
 import { getPointsTypeBitString, parsePointsType } from "../o-point-info-edit.helper";
@@ -7,12 +7,9 @@ import { getPointsTypeBitString, parsePointsType } from "../o-point-info-edit.he
 import { AField } from "@/components/atoms/a-field";
 import { ASelect, type ASelectOption } from "@/components/atoms/a-select";
 import { Body1 } from "@/components/atoms/a-typography";
-import { MSelectAsync } from "@/components/molecules/m-select-async";
 import { FieldGroup } from "@/components/ui/field";
-import { QUERY_KEYS } from "@/lib/configs";
-import { deviceService } from "@/services/api";
-import { useDeviceDataListQuery } from "@/services/hooks/use-device";
-import { type ApiListData, type DeviceData, type DeviceInfo, type PointInfo } from "@/types";
+import { useDeviceDataListQuery, useDeviceInfoListQuery } from "@/services/hooks/use-device";
+import { type DeviceData, type DeviceInfo, type PointInfo } from "@/types";
 
 interface Props {
   form: UseFormReturn<PointInfo>;
@@ -21,10 +18,14 @@ interface Props {
 export const OPointInfoDevice = ({ form, isEditing }: Props) => {
   const { t } = useTranslation("point-info-edit");
 
-  const deviceInfoId = form.watch("deviceInfoId");
-  const deviceMakerName = form.watch("deviceMakerName");
-  const deviceProductName = form.watch("deviceProductName");
-  const deviceDataId = form.watch("deviceDataId");
+  const [deviceId, deviceInfoId, deviceMakerName, deviceProductName, deviceDataId] = useWatch({
+    control: form.control,
+    name: ["deviceId", "deviceInfoId", "deviceMakerName", "deviceProductName", "deviceDataId"],
+  });
+
+  const { data: deviceInfoList, isLoading: isDeviceInfoLoading } = useDeviceInfoListQuery({
+    isUpdate: isEditing,
+  });
 
   const deviceDataQuery = useDeviceDataListQuery({
     params: {
@@ -35,7 +36,17 @@ export const OPointInfoDevice = ({ form, isEditing }: Props) => {
     },
   });
 
-  const deviceDataList = React.useMemo(() => {
+  const deviceInfOptions = React.useMemo(
+    () =>
+      deviceInfoList.map((deviceInfo) => ({
+        ...deviceInfo,
+        value: String(deviceInfo.deviceId),
+        label: deviceInfo.deviceName,
+      })),
+    [deviceInfoList],
+  );
+
+  const deviceDataOptions = React.useMemo(() => {
     if (!deviceDataQuery.data || deviceDataQuery.data.length === 0) return [];
     return deviceDataQuery.data.map((deviceData, index) => ({
       ...deviceData,
@@ -53,6 +64,7 @@ export const OPointInfoDevice = ({ form, isEditing }: Props) => {
       form.setValue("pointsTypeBits", undefined);
 
       if (option) {
+        form.setValue("deviceName", option.deviceName);
         form.setValue("deviceInfoId", option.deviceInfoId);
         form.setValue("deviceMakerName", option.deviceMakerName);
         form.setValue("deviceProductName", option.deviceProductName);
@@ -64,9 +76,13 @@ export const OPointInfoDevice = ({ form, isEditing }: Props) => {
   const handleDeviceDataChange = React.useCallback(
     (value: string, option?: ASelectOption<DeviceData>) => {
       form.setValue("deviceDataId", Number(value));
-
+      form.setValue("unitName", null);
+      form.setValue("unitId", 0);
+      form.setValue("deviceIntegerNumber", "");
+      form.setValue("deviceDecimalNumber", "");
       if (option) {
-        form.setValue("pointsType", option.pointsType);
+        form.setValue("deviceDataName", option.deviceDataName);
+        form.setValue("pointTypeName", option.pointTypeName);
         form.setValue("pointSignificantDigits", option.pointSignificantDigits);
 
         const bitString = option.bit || getPointsTypeBitString(option, option.status || 0);
@@ -82,13 +98,28 @@ export const OPointInfoDevice = ({ form, isEditing }: Props) => {
   );
 
   React.useEffect(() => {
-    if (isEditing && deviceDataId && deviceDataList.length > 0) {
-      const selectedOption = deviceDataList.find((opt) => opt.deviceDataId === deviceDataId);
+    if (isEditing && deviceDataId && deviceDataOptions.length > 0) {
+      const selectedOption = deviceDataOptions.find((opt) => opt.deviceDataId === deviceDataId);
       if (selectedOption) {
-        handleDeviceDataChange(String(deviceDataId), selectedOption as ASelectOption<DeviceData>);
+        handleDeviceDataChange(
+          String(selectedOption.deviceDataId),
+          selectedOption as ASelectOption<DeviceData>,
+        );
       }
     }
-  }, [isEditing, deviceDataId, deviceDataList, handleDeviceDataChange]);
+  }, [isEditing, deviceDataId, deviceDataOptions, handleDeviceDataChange]);
+
+  React.useEffect(() => {
+    if (isEditing && deviceId && deviceInfOptions.length > 0) {
+      const selectedOption = deviceInfOptions.find((opt) => opt.deviceId === deviceId);
+      if (selectedOption) {
+        handleDeviceChange(
+          String(selectedOption.deviceId),
+          selectedOption as ASelectOption<DeviceInfo>,
+        );
+      }
+    }
+  }, [isEditing, deviceId, deviceInfOptions, handleDeviceChange]);
 
   return (
     <div className="space-y-4 mb-4">
@@ -98,26 +129,18 @@ export const OPointInfoDevice = ({ form, isEditing }: Props) => {
           control={form.control}
           render={({ field, fieldState }) => (
             <AField data-invalid={fieldState.invalid}>
-              <MSelectAsync<DeviceInfo, ApiListData<DeviceInfo>>
+              <ASelect
                 required
                 id="deviceId"
                 name={field.name}
                 label={t("fields.deviceName")}
+                placeholder={t("fields.deviceName")}
                 value={field?.value}
-                autoSelectFirstOption
+                autoFillValue
                 aria-invalid={fieldState.invalid}
                 onChange={handleDeviceChange}
-                queryOptions={{
-                  queryKey: QUERY_KEYS.DEVICE.GET_INFO_LIST(false) as unknown as string[],
-                  queryFn: () => deviceService.getDeviceInfoList(false),
-                  select: (data: ApiListData<DeviceInfo>) =>
-                    data.content.map((deviceInfo) => ({
-                      ...deviceInfo,
-                      value: String(deviceInfo.deviceId),
-                      label: deviceInfo.deviceName,
-                    })),
-                }}
-                disabled={isEditing}
+                options={deviceInfOptions}
+                disabled={isEditing || isDeviceInfoLoading}
               />
             </AField>
           )}
@@ -126,11 +149,11 @@ export const OPointInfoDevice = ({ form, isEditing }: Props) => {
       <div className="space-y-2">
         <div className="flex gap-2">
           <Body1 className="min-w-[150px]">{t("fields.device")}:</Body1>
-          <Body1>{deviceMakerName}</Body1>
+          <Body1 className="text-secondary-foreground">{deviceMakerName}</Body1>
         </div>
         <div className="flex gap-2">
           <Body1 className="min-w-[150px]">{t("fields.deviceEquipment")}:</Body1>
-          <Body1>{deviceProductName}</Body1>
+          <Body1 className="text-secondary-foreground">{deviceProductName}</Body1>
         </div>
       </div>
       <FieldGroup className="gap-4">
@@ -144,12 +167,13 @@ export const OPointInfoDevice = ({ form, isEditing }: Props) => {
                 id="deviceDataId"
                 name={field.name}
                 label={t("fields.deviceData")}
-                value={field?.value ?? undefined}
+                placeholder={t("fields.deviceData")}
+                value={field?.value}
                 autoFillValue
                 aria-invalid={fieldState.invalid}
                 onChange={handleDeviceDataChange}
-                options={deviceDataList}
-                disabled={isEditing}
+                options={deviceDataOptions}
+                disabled={isEditing || deviceDataQuery.isLoading}
               />
             </AField>
           )}

@@ -1,4 +1,5 @@
 import type { ApiListData } from "./api.types";
+import type { ASelectOption } from "@/components/atoms/a-select";
 import type {
   pointInfoEditSchema,
   pointStatusType0Schema,
@@ -76,6 +77,27 @@ export const PointInfoUnitSource = {
 
 export type PointInfoUnitSourceType =
   (typeof PointInfoUnitSource)[keyof typeof PointInfoUnitSource];
+
+export const PoinInfoSign = {
+  ADD: "1",
+  SUB: "-1",
+} as const;
+
+export const PoinInfoSignLabel = {
+  [PoinInfoSign.ADD]: "+",
+  [PoinInfoSign.SUB]: "-",
+} as const;
+
+export const PoinInfoSignOption: ASelectOption[] = [
+  {
+    value: PoinInfoSign.ADD,
+    label: PoinInfoSignLabel[PoinInfoSign.ADD],
+  },
+  {
+    value: PoinInfoSign.SUB,
+    label: PoinInfoSignLabel[PoinInfoSign.SUB],
+  },
+] as const;
 
 export interface PointInfoDisplayAreasType {
   // Vùng chọn device (device select, maker, product) - cho Device points
@@ -164,5 +186,16 @@ export const SoftPointTypeLabel = {
   [SoftPointType.AI]: "Ai",
   [SoftPointType.PI]: "Pi",
 } as const;
+
+export const SoftPointTypeOptions: ASelectOption[] = [
+  {
+    value: String(SoftPointType.AI),
+    label: SoftPointTypeLabel[SoftPointType.AI],
+  },
+  {
+    value: String(SoftPointType.PI),
+    label: SoftPointTypeLabel[SoftPointType.PI],
+  },
+] as const;
 
 export type SoftPointTypeType = (typeof SoftPointType)[keyof typeof SoftPointType];
