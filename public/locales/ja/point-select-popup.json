@@ -1,0 +1,10 @@
+{
+  "title": "ポイント選択",
+  "favoritePoints": "お気に入りポイント",
+  "selectedPoints": "選択済みポイント",
+  "selectionFinished": "選択終了",
+  "group": "グループ",
+  "pointId": "ID",
+  "pointName": "名称",
+  "unitName": "単位"
+}

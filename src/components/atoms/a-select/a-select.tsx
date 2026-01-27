@@ -1,7 +1,9 @@
 import { cva } from "class-variance-authority";
+import { X } from "lucide-react";
 import React, { Fragment } from "react";
 import { useTranslation } from "react-i18next";
 
+import { AButton } from "../a-button";
 import { AFieldLabel } from "../a-field";
 
 import type { ASelectEmptyProps, ASelectMenuProps, ASelectProps } from "./a-select.types";
@@ -73,11 +75,18 @@ export const ASelect = React.forwardRef(
       classNames,
       onChange,
       autoFillValue,
+      clearable = true,
       ...props
     }: ASelectProps<T extends object ? T : never>,
     ref: React.Ref<HTMLButtonElement>,
   ) => {
     const hasItems = options && options.length > 0;
+
+    const handleClear = (e: React.MouseEvent<HTMLButtonElement>) => {
+      e.stopPropagation();
+      e.preventDefault();
+      onChange?.("");
+    };
 
     React.useEffect(() => {
       const hasValue = value !== undefined && value !== null && value !== "";
@@ -145,10 +154,30 @@ export const ASelect = React.forwardRef(
             id={id}
             ref={ref}
             disabled={disabled}
-            className={cn(selectVariants({ size, variant }), className)}
+            className={cn(
+              selectVariants({ size, variant }),
+              {
+                "[&>svg]:hidden": clearable && !!value,
+              },
+              className,
+            )}
             {...props}
           >
             <SelectValue placeholder={placeholder} />
+            {clearable && value && (
+              <AButton
+                variant="ghost"
+                size="sm"
+                className="h-auto p-1!"
+                onPointerDown={(e) => {
+                  e.stopPropagation();
+                  e.preventDefault();
+                }}
+                onClick={handleClear}
+              >
+                <X className="size-4" />
+              </AButton>
+            )}
           </SelectTrigger>
           <SelectContent>
             {!hasItems && <ASelectEmpty emptyText={emptyText} />}

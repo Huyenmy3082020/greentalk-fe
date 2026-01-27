@@ -1,7 +1,7 @@
 import { useTranslation } from "react-i18next";
 
 import { AButton } from "../a-button";
-import { ButtonText, Subtitle1 } from "../a-typography";
+import { ButtonText, H6 } from "../a-typography";
 
 import type { ADialogProps } from "./a-dialog.types";
 
@@ -29,7 +29,6 @@ export const ADialog = ({
   onCancel,
   onConfirm,
   isLoading,
-  hideFooter = false,
   footer,
 }: ADialogProps) => {
   const { t } = useTranslation("common");
@@ -52,7 +51,7 @@ export const ADialog = ({
         {/* Header */}
         {title && (
           <DialogHeader>
-            <Subtitle1 className="text-foreground font-semibold">{title}</Subtitle1>
+            <H6 className="text-foreground font-semibold">{title}</H6>
           </DialogHeader>
         )}
 
@@ -60,38 +59,33 @@ export const ADialog = ({
         {children}
 
         {/* Footer */}
-        {!hideFooter && (
+        {!footer ? (
           <DialogFooter className="gap-3">
-            {footer ? (
-              footer
-            ) : (
-              <>
-                <AButton
-                  type="button"
-                  variant="outline"
-                  className="min-w-[90px] h-10 border-gray-400 text-gray-400 hover:bg-transparent hover:text-gray-500"
-                  onClick={handleCancel}
-                  disabled={isLoading}
-                >
-                  <ButtonText className="text-current">
-                    {cancelText ?? t("button.cancel")}
-                  </ButtonText>
-                </AButton>
-
-                <AButton
-                  type="button"
-                  variant="default"
-                  className="min-w-[90px] h-10"
-                  onClick={handleConfirm}
-                  loading={isLoading}
-                >
-                  <ButtonText className="text-white">
-                    {confirmText ?? t("button.confirm")}
-                  </ButtonText>
-                </AButton>
-              </>
+            {cancelText && (
+              <AButton
+                type="button"
+                variant="outline"
+                className="min-w-[90px] h-10 border-gray-400 text-gray-400 hover:bg-transparent hover:text-gray-500"
+                onClick={handleCancel}
+                disabled={isLoading}
+              >
+                <ButtonText className="text-current">{cancelText ?? t("button.cancel")}</ButtonText>
+              </AButton>
+            )}
+            {confirmText && (
+              <AButton
+                type="button"
+                variant="default"
+                className="min-w-[90px] h-10"
+                onClick={handleConfirm}
+                loading={isLoading}
+              >
+                <ButtonText className="text-white">{confirmText ?? t("button.confirm")}</ButtonText>
+              </AButton>
             )}
           </DialogFooter>
+        ) : (
+          footer
         )}
       </DialogContent>
     </Dialog>

@@ -22,6 +22,7 @@ i18n
       "cycle-pattern-edit",
       "point-group",
       "alarm",
+      "point-select-popup",
     ],
     defaultNS: "common",
     backend: {

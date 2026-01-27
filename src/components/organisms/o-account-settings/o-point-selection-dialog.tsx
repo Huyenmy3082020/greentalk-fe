@@ -134,7 +134,6 @@ export const OPointSelectionDialog = ({
       onConfirm={handleConfirm}
       cancelText={t("pointSelection.cancel", "中止")}
       confirmText={t("pointSelection.confirm", "設定")}
-      hideFooter={false}
       footer={
         <div className="flex justify-end gap-4">
           <AButton
