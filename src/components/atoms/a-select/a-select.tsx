@@ -75,7 +75,7 @@ export const ASelect = React.forwardRef(
       classNames,
       onChange,
       autoFillValue,
-      clearable = true,
+      clearable = false,
       ...props
     }: ASelectProps<T extends object ? T : never>,
     ref: React.Ref<HTMLButtonElement>,
