@@ -4,6 +4,7 @@
     "register": "Register"
   },
   "fields": {
+    "pointId": "Point ID",
     "pointType": "Point Type",
     "devicePoint": "Device Point",
     "softPoint": "Soft Point",
@@ -12,16 +13,19 @@
     "pointStatusNormal": "Normal Status",
     "pointStatusDetached": "Detached Status",
     "deviceName": "Device Name",
+    "deviceMaker": "Device Manufacturer",
     "device": "Device",
     "deviceEquipment": "Device Equipment (Model Number)",
     "deviceData": "Device Data",
     "pointTypeLabel": "Point Type",
     "unit": "Unit",
+    "type": "Point Type",
     "displaySettings": "Display Settings",
     "integer": "Integer",
     "decimal": "Decimal",
     "dataType": "Data Type",
     "calcSettings": "Calculation Settings",
+    "total": "Total",
     "calcOrder": "Calculation Order",
     "calcInterval": "Calculation Interval",
     "pointNameCalc": "Point Name",
@@ -32,7 +36,9 @@
     "乾球温度[℃]": "Dry-bulb temperature (°C)",
     "湿度[%]": "Humidity (%)",
     "minute": "Minute",
-    "second": "Second"
+    "second": "Second",
+    "pointSignificantDigits": "Integer {{integer}} digits, decimal {{decimal}} digits",
+    "calculationSourcePoint": "Calculation source point"
   },
   "validation": {
     "pointNameRequired": "Point name is required.",
