@@ -91,6 +91,7 @@ export const OPointInfoFilter = ({ filter, open, onFilter, onRest, onOpenChange 
         value={filterPoint.group}
         onChange={(value) => setFilterPoint((prev) => ({ ...prev, group: value }))}
         options={pointGroupOptions}
+        clearable
         classNames={{
           label: "bg-card",
         }}
