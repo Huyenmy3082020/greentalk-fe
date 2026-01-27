@@ -4,7 +4,6 @@
   "mailAddress": "メールアドレス",
   "alertPopup": "アラートポップアップ",
   "initialize": "初期化",
-  "newRegistration": "新規登録",
   "confirmDelete": {
     "title": "タイトル",
     "cancel": "キャンセル",

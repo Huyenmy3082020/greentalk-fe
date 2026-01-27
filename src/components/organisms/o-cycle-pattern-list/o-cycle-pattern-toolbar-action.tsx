@@ -1,5 +1,4 @@
 import { useQueryClient } from "@tanstack/react-query";
-import { PlusIcon } from "lucide-react";
 import React from "react";
 import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router";
@@ -7,8 +6,8 @@ import { useNavigate } from "react-router";
 import type { CyclePattern, CyclePatternRequest } from "@/types";
 import type { Table } from "@tanstack/react-table";
 
-import { AButton } from "@/components/atoms/a-button";
 import { ATableToolbar } from "@/components/atoms/a-table";
+import { MButtonCreate } from "@/components/molecules/m-button-create";
 import { MInputSearch } from "@/components/molecules/m-input-search";
 import { QUERY_KEYS, ROUTES } from "@/lib/configs";
 
@@ -65,9 +64,7 @@ export const OCyclePatternToolbarAction = ({
 
       <div className="flex items-center gap-2">
         <ATableToolbar table={table} className="flex items-center gap-2">
-          <AButton iconLeft={<PlusIcon />} onClick={handleNavigateCreatePage}>
-            {t("newRegistration")}
-          </AButton>
+          <MButtonCreate onClick={handleNavigateCreatePage} />
         </ATableToolbar>
       </div>
     </div>

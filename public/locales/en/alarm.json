@@ -17,13 +17,13 @@
   "level": "Level",
   "group": "Group",
 
-  "confirmTitle": "Confirm alarm",
-  "confirmDescription": "Are you sure you want to confirm the selected alarm?",
+  "confirmTitle": "Confirm Alarm",
+  "confirmDescription": "Are You Sure You Want To Confirm The Selected Alarm?",
   "confirm": "Confirm",
 
-  "unconfirmTitle": "Cancel confirmation",
-  "unconfirmDescription": "The confirmed status will be canceled and reverted to an unconfirmed state. Are you sure?",
-  "unconfirm": "Cancel confirmation",
+  "unconfirmTitle": "Cancel Confirmation",
+  "unconfirmDescription": "The Confirmed Status Will Be Canceled And Reverted To An Unconfirmed State. Are You Sure?",
+  "unconfirm": "Cancel Confirmation",
 
   "cancel": "Cancel"
 }

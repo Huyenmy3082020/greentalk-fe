@@ -1,12 +1,12 @@
 import { useQueryClient } from "@tanstack/react-query";
-import { PlusIcon } from "lucide-react";
 import * as React from "react";
 import { useTranslation } from "react-i18next";
 
 import type { User, UserFilter } from "@/types";
 import type { Table } from "@tanstack/react-table";
 
-import { AButton, AButtonDeleteRows } from "@/components/atoms/a-button";
+import { AButtonDeleteRows } from "@/components/atoms/a-button";
+import { MButtonCreate } from "@/components/molecules/m-button-create";
 import { MInputSearch } from "@/components/molecules/m-input-search";
 import { QUERY_KEYS } from "@/lib/configs";
 
@@ -72,9 +72,7 @@ export const OUserToorbarAction = ({
           onClearSelectedRows={() => table.toggleAllRowsSelected(false)}
         />
 
-        <AButton iconLeft={<PlusIcon />} onClick={onClickCreate}>
-          {t("newRegistration")}
-        </AButton>
+        <MButtonCreate onClick={onClickCreate} />
       </div>
     </div>
   );

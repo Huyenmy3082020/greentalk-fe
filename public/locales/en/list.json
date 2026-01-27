@@ -30,7 +30,7 @@
       "group": "Group"
     },
     "recentChanges": {
-      "title": "Value changes in the last 10 minutes"
+      "title": "Value Changes In The Last 10 Minutes"
     },
     "statusInfo": {
       "title": "Status Information",
@@ -68,6 +68,6 @@
       "dailyDifferenceValue": "Daily Difference",
       "measuredOrSetValue": "Measured/Set Value"
     },
-    "backToList": "Back to List"
+    "backToList": "Back To List"
   }
 }
