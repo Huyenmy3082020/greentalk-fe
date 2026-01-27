@@ -1,12 +1,7 @@
 import { Controller, type UseFormReturn } from "react-hook-form";
 import { useTranslation } from "react-i18next";
 
-import {
-  getDefaultDeivcePoint,
-  getDefaultSoftPoint,
-  getDefaultPlcPoint,
-  getDefaultIeeePoint,
-} from "../o-point-info-edit.helper";
+import { getDefaultPoinInfo } from "../o-point-info-edit.helper";
 
 import { AField, AFieldError } from "@/components/atoms/a-field";
 import { AInput } from "@/components/atoms/a-input";
@@ -15,7 +10,7 @@ import { ASelect } from "@/components/atoms/a-select";
 import { Subtitle1 } from "@/components/atoms/a-typography";
 import { Card, CardContent } from "@/components/ui/card";
 import { FieldGroup } from "@/components/ui/field";
-import { PointInfoStatus, type PointInfo } from "@/types";
+import { PointInfoStatus, type PointInfo, type PointInfoStatusType } from "@/types";
 
 interface OPointInfoBasicProps {
   form: UseFormReturn<PointInfo>;
@@ -25,17 +20,8 @@ interface OPointInfoBasicProps {
 export const OPointInfoBasic = ({ form, isEditing }: OPointInfoBasicProps) => {
   const { t } = useTranslation("point-info-edit");
 
-  const handleTypeChange = (type: string) => {
-    let data: Partial<PointInfo> = {};
-    if (type === String(PointInfoStatus.DEVICE)) {
-      data = getDefaultDeivcePoint();
-    } else if (type === String(PointInfoStatus.SOFT)) {
-      data = getDefaultSoftPoint();
-    } else if (type === String(PointInfoStatus.PLC)) {
-      data = getDefaultPlcPoint();
-    } else if (type === String(PointInfoStatus.IEEE)) {
-      data = getDefaultIeeePoint();
-    }
+  const handleTypeChange = (type: PointInfoStatusType) => {
+    const data = getDefaultPoinInfo(type);
     form.reset({
       ...form.getValues(),
       ...data,
@@ -45,6 +31,27 @@ export const OPointInfoBasic = ({ form, isEditing }: OPointInfoBasicProps) => {
     <Card className="py-4 ">
       <CardContent className="px-4">
         <FieldGroup className="gap-4">
+          {isEditing && (
+            <Controller
+              name="pointId"
+              control={form.control}
+              render={({ field, fieldState }) => (
+                <AField data-invalid={fieldState.invalid}>
+                  <AInput
+                    required
+                    id="pointId"
+                    name={field.name}
+                    label={t("fields.pointId")}
+                    placeholder={t("fields.pointId")}
+                    value={field.value}
+                    aria-invalid={fieldState.invalid}
+                    onChange={field.onChange}
+                    disabled
+                  />
+                </AField>
+              )}
+            />
+          )}
           <Controller
             name="pointStatusType"
             control={form.control}
@@ -55,11 +62,13 @@ export const OPointInfoBasic = ({ form, isEditing }: OPointInfoBasicProps) => {
                   name={field.name}
                   id="pointStatusType"
                   label={t("fields.pointType")}
+                  placeholder={t("fields.pointType")}
                   value={field.value}
                   aria-invalid={fieldState.invalid}
                   onChange={(value: string) => {
-                    field.onChange(Number(value));
-                    if (!isEditing) handleTypeChange(value);
+                    const nValue = Number(value);
+                    field.onChange(Number(nValue));
+                    if (!isEditing) handleTypeChange(Number(nValue) as PointInfoStatusType);
                   }}
                   disabled={isEditing}
                   options={[
@@ -87,6 +96,7 @@ export const OPointInfoBasic = ({ form, isEditing }: OPointInfoBasicProps) => {
                     id="pointName"
                     name={field.name}
                     label={t("fields.pointName")}
+                    placeholder={t("fields.pointName")}
                     value={field.value}
                     onChange={field.onChange}
                     aria-invalid={fieldState.invalid}
@@ -102,7 +112,7 @@ export const OPointInfoBasic = ({ form, isEditing }: OPointInfoBasicProps) => {
                 <AField data-invalid={fieldState.invalid} className="gap-2.5">
                   <Subtitle1>{t("fields.pointStatus")}:</Subtitle1>
                   <ARadioGroup
-                    className="flex flex-wrap gap-[26px]"
+                    className="flex flex-wrap gap-x-[26px]"
                     name={field.name}
                     value={String(field.value)}
                     onValueChange={(value: string) => {

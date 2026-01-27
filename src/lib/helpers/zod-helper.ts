@@ -9,8 +9,8 @@ export const zNumberFromInput = ({
   maxMessage,
   intMessage,
 }: {
-  requiredMessage: string;
-  typeMessage: string;
+  requiredMessage?: string;
+  typeMessage?: string;
   min?: number;
   max?: number;
   minMessage?: string;

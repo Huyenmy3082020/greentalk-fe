@@ -9,6 +9,7 @@ const calcItemSchema = (t: TFunction) =>
   z.object({
     pointId: z.string().nullable(),
     sign: z.enum(["1", "-1"]),
+    pointName: z.string().optional(),
     coefficient: zNumberFromInput({
       requiredMessage: t("validation.integerNumberRequired"),
       typeMessage: t("validation.coefficientInteger"),
@@ -27,31 +28,11 @@ export const basePointFields = (t: TFunction) =>
       .max(20, { error: t("validation.pointNameMaxLength") }),
     pointStatus: z.coerce.number(),
     pointType: z.coerce.number(),
+    pointTypeName: z.string().optional(),
     unitName: z.string().nullable(),
     unitId: z.coerce.number().nullable(),
     deviceTypeName: z.string().optional(),
     calcPriority: z.string().optional(),
-    calcPoint: z.array(z.string()).default([]),
-    sign: z.array(z.enum(["1", "-1"])).default([]),
-    coefficient: z
-      .array(
-        zNumberFromInput({
-          requiredMessage: t("validation.integerNumberRequired"),
-          typeMessage: t("validation.coefficientInteger"),
-          intMessage: t("validation.coefficientInteger"),
-          min: 0,
-          minMessage: t("validation.coefficientMin"),
-        }),
-      )
-      .default([]),
-    calcPoints: z.array(calcItemSchema(t)).default([]),
-    functionVariables: z
-      .array(
-        z.object({
-          functionVariableValue: z.coerce.number().int(),
-        }),
-      )
-      .default([]),
   });
 
 export const pointStatusType0Schema = (t: TFunction) =>
@@ -64,7 +45,7 @@ export const pointStatusType0Schema = (t: TFunction) =>
     deviceProductName: z.string(),
     deviceDataId: z.coerce.number().optional(),
     deviceDataName: z.string().optional(),
-    pointsType: z.string(), // Tên hiển thị từ API (ví dụ: "Ai", "Di1", "Ai/Pi")
+    pointTypeName: z.string(), // Tên hiển thị từ API (ví dụ: "Ai", "Di1", "Ai/Pi")
     pointsTypeBits: z.string().optional(), // Chuỗi 12 bit được build (ví dụ: "000000100001")
     pointSignificantDigits: z.string().nullable(),
     deviceIntegerNumber: zNumberFromInput({
@@ -91,6 +72,7 @@ export const pointStatusType1Schema = (t: TFunction) =>
   basePointFields(t).extend({
     pointStatusType: z.literal(PointInfoStatus.SOFT),
     dataTypeNumber: z.coerce.number(),
+    dataTypeName: z.string().optional(),
     softIntegerNumber: zNumberFromInput({
       requiredMessage: t("validation.integerNumberRequired"),
       typeMessage: t("validation.integerNumberInteger"),
@@ -118,9 +100,27 @@ export const pointStatusType1Schema = (t: TFunction) =>
     calcInterval: z.coerce.number().int(),
     startingMinute: z.coerce.string().optional(),
     startingSecond: z.coerce.string().optional(),
-    calcPoint: z.array(z.string()),
-    sign: z.array(z.string()),
-    coefficient: z.array(z.string()),
+    calcPoint: z.array(z.string()).default([]),
+    sign: z.array(z.enum(["1", "-1"])).default([]),
+    coefficient: z
+      .array(
+        zNumberFromInput({
+          requiredMessage: t("validation.integerNumberRequired"),
+          typeMessage: t("validation.coefficientInteger"),
+          intMessage: t("validation.coefficientInteger"),
+          min: 0,
+          minMessage: t("validation.coefficientMin"),
+        }),
+      )
+      .default([]),
+    calcPoints: z.array(calcItemSchema(t)).default([]),
+    functionVariables: z
+      .array(
+        z.object({
+          functionVariableValue: z.coerce.number().int(),
+        }),
+      )
+      .default([]),
     functionVariableCount: z.coerce.number().int(),
     functionVariableNumber: z.coerce.number().int(),
     samplingFlag: z.string().optional(),

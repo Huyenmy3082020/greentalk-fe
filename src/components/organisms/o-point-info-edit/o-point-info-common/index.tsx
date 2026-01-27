@@ -1,5 +1,5 @@
 import React from "react";
-import { Controller, type UseFormReturn } from "react-hook-form";
+import { Controller, useWatch, type UseFormReturn } from "react-hook-form";
 import { useTranslation } from "react-i18next";
 
 import type { PointInfo } from "@/types";
@@ -17,10 +17,10 @@ interface OPointInfoCommonProps {
 export const OPointInfoCommon = ({ form }: OPointInfoCommonProps) => {
   const { t } = useTranslation("point-info-edit");
 
-  const unitName = form.watch("unitName");
-  const deviceId = form.watch("deviceId");
-  const deviceDataId = form.watch("deviceDataId");
-  const deviceInfoId = form.watch("deviceInfoId");
+  const [unitName, deviceId, deviceDataId, deviceInfoId] = useWatch({
+    control: form.control,
+    name: ["unitName", "deviceId", "deviceDataId", "deviceInfoId"],
+  });
 
   const { data: deviceDataBase, isLoading: isDeviceDataBaseLoading } = useDeviceDataBaseListQuery({
     params: {
@@ -73,7 +73,7 @@ export const OPointInfoCommon = ({ form }: OPointInfoCommonProps) => {
                   name={field?.name}
                   id="deviceIntegerNumber"
                   label={t("fields.integer")}
-                  value={field.value}
+                  value={field?.value}
                   onChange={(e: React.ChangeEvent<HTMLInputElement>) => {
                     const value = e.target.value;
                     field.onChange(value);

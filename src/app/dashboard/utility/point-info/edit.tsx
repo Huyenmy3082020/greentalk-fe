@@ -25,6 +25,7 @@ export default function PointInfoEditPage() {
     const transformedData = transformPointInfoCreate(data);
     await create(transformedData, {
       onSuccess: ({ data: pointInfo, message }) => {
+        console.log("complete", pointInfo);
         notification.success(message);
         navigate(ROUTES.DASHBOARD.UTILITY.POINT_INFO_EDIT_COMPLETE, {
           state: {

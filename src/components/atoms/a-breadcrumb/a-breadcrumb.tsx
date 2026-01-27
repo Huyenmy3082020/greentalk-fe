@@ -29,7 +29,7 @@ export const ABreadcrumb = ({ items }: ABreadcrumbProps) => {
             <React.Fragment key={item.path}>
               <BreadcrumbItem>
                 {isClickable ? (
-                  <BreadcrumbLink asChild>
+                  <BreadcrumbLink asChild className="underline">
                     <Link to={item.path} className="text-gray-400 hover:text-gray-700">
                       {t(item.title)}
                     </Link>

@@ -94,7 +94,7 @@ export function getOPointInfoTableColumn({
       header: ({ column }) => <ATableColumnHeader column={column} label={t("type")} />,
       enableColumnFilter: true,
       enableHiding: false,
-      cell: ({ cell }) => cell.getValue<PointInfo["pointType"]>() ?? TABLE_CONFIG.cellEmpty,
+      cell: ({ cell }) => cell.getValue<PointInfo["pointTypeName"]>() ?? TABLE_CONFIG.cellEmpty,
       maxSize: 160,
     },
     {

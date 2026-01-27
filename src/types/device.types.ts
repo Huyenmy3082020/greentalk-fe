@@ -39,7 +39,7 @@ export interface DeviceData extends PointTypeFields {
   deviceInfoId: number;
   deviceDataId: number;
   deviceDataName: string;
-  pointsType: string;
+  pointTypeName: string;
   dataTypeNumber: number;
   unitId: number;
   pointSignificantDigits: string | null;
@@ -75,7 +75,7 @@ export type DeviceDataBase = {
   registTime: string;
   updateTime: string;
   unitName: string;
-  pointsType: string;
+  pointTypeName: string;
   pointTypeDi1: string;
   pointTypeDi2: string;
   pointTypeIdi1: string;
