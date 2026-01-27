@@ -1,0 +1,27 @@
+{
+  "alarm": {
+    "outbreakTime": "Thời gian phát sinh",
+    "restorationTime": "Thời gian phục hồi",
+    "checkTime": "Thời gian kiểm tra",
+    "level": "Cấp độ",
+    "message": "Thông báo",
+    "pointName": "Điểm giám sát",
+    "confirmUser": "Người xác nhận"
+  },
+  "startDate": "Ngày bắt đầu",
+  "endDate": "Ngày kết thúc",
+  "search": "Tìm kiếm",
+  "export": "Xuất",
+  "surveillanceType": "Loại giám sát",
+  "level": "Cấp độ",
+  "group": "Nhóm",
+  "confirmTitle": "Xác nhận cảnh báo",
+  "confirmDescription": "Bạn có chắc chắn muốn xác nhận cảnh báo đã chọn không?",
+  "confirm": "Xác nhận",
+
+  "unconfirmTitle": "Huỷ xác nhận",
+  "unconfirmDescription": "Trạng thái đã xác nhận sẽ bị huỷ và quay về trạng thái chưa xác nhận. Bạn có chắc chắn không?",
+  "unconfirm": "Huỷ xác nhận",
+
+  "cancel": "Huỷ"
+}

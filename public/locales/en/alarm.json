@@ -1,0 +1,29 @@
+{
+  "alarm": {
+    "outbreakTime": "Outbreak Time",
+    "restorationTime": "Restoration Time",
+    "checkTime": "Check Time",
+    "level": "Level",
+    "message": "Message",
+    "pointName": "Point Name",
+    "confirmUser": "Confirm User"
+  },
+
+  "startDate": "Start Date",
+  "endDate": "End Date",
+  "search": "Search",
+  "export": "Export",
+  "surveillanceType": "Surveillance Type",
+  "level": "Level",
+  "group": "Group",
+
+  "confirmTitle": "Confirm alarm",
+  "confirmDescription": "Are you sure you want to confirm the selected alarm?",
+  "confirm": "Confirm",
+
+  "unconfirmTitle": "Cancel confirmation",
+  "unconfirmDescription": "The confirmed status will be canceled and reverted to an unconfirmed state. Are you sure?",
+  "unconfirm": "Cancel confirmation",
+
+  "cancel": "Cancel"
+}

@@ -74,4 +74,8 @@ export const API_ENDPOINTS = {
     GET_LIST: "/function-type/get-function-type-list",
     GET_VARIABLES_LIST: "/function-type/function-variables",
   },
+  ALARM: {
+    GET_LIST: "/alarm/search",
+    UPDATE_CONFIRM: "/alarm/update-confirm",
+  },
 } as const;

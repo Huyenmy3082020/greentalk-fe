@@ -1,0 +1,47 @@
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+
+import { alarmService } from "../api";
+
+import type {
+  AlarmFilterQuery,
+  AlarmListResponse,
+  UpdateAlarmConfirmBody,
+} from "@/types/alarm.type";
+
+import { QUERY_KEYS } from "@/lib/configs";
+
+export const useAlarmListQuery = (filter: AlarmFilterQuery) => {
+  const query = useQuery<AlarmListResponse>({
+    queryKey: QUERY_KEYS.ALARM.GET_LIST(filter),
+    queryFn: () => alarmService.getListAlarm(filter),
+    staleTime: 5 * 60 * 1000,
+  });
+
+  return {
+    data: query.data?.content ?? [],
+    isLoading: query.isLoading || query.isFetching || query.isPending,
+    isError: query.isError,
+    error: query.error,
+    refetch: query.refetch,
+  };
+};
+export const useAlarmMutations = () => {
+  const queryClient = useQueryClient();
+  const invalidateAlarmList = async () => {
+    await queryClient.invalidateQueries({
+      queryKey: QUERY_KEYS.ALARM.GET_LIST(),
+      exact: false,
+    });
+  };
+  const updateConfirmMutation = useMutation({
+    mutationFn: (body: UpdateAlarmConfirmBody) => alarmService.updateConfirmAlarm(body),
+    onSuccess: async () => {
+      await invalidateAlarmList();
+    },
+  });
+
+  return {
+    updateConfirmAlarm: updateConfirmMutation.mutateAsync,
+    isLoading: updateConfirmMutation.isPending,
+  };
+};

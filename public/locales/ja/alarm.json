@@ -1,0 +1,27 @@
+{
+  "alarm": {
+    "outbreakTime": "発生日時",
+    "restorationTime": "復旧日時",
+    "checkTime": "確認日時",
+    "level": "警報レベル",
+    "message": "警報内容",
+    "pointName": "監視点名",
+    "confirmUser": "確認者"
+  },
+  "startDate": "開始日時",
+  "endDate": "終了日",
+  "search": "検索",
+  "export": "保存",
+  "surveillanceType": "監視種別",
+  "level": "警報レベル",
+  "group": "グループ",
+  "confirmTitle": "アラームを確認しますか？",
+  "confirmDescription": "選択したアラームを確認済みにしてもよろしいですか？",
+  "confirm": "確認",
+
+  "unconfirmTitle": "確認を解除しますか？",
+  "unconfirmDescription": "確認済みの状態が解除され、未確認状態に戻ります。よろしいですか？",
+  "unconfirm": "確認解除",
+
+  "cancel": "キャンセル"
+}

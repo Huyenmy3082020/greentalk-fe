@@ -14,8 +14,8 @@ import type {
   DeviceDataParams,
   DeviceDataResponse,
   DeviceInfo,
-  DeviceMaker,
   UpsertDevice,
+  DeviceMakerListResponse,
 } from "@/types";
 
 import { QUERY_KEYS } from "@/lib/configs";
@@ -43,14 +43,14 @@ export const useDeviceListQuery = (filter?: DeviceFilterQuery) => {
 };
 
 export const useDeviceMakerListQuery = () => {
-  const query = useQuery<DeviceMaker[]>({
+  const query = useQuery<DeviceMakerListResponse>({
     queryKey: QUERY_KEYS.DEVICE.GET_MAKER_LIST,
     queryFn: () => deviceService.getDeviceMakerList(),
     staleTime: 5 * 60 * 1000,
     retry: false,
   });
   return {
-    data: query.data ?? [],
+    data: query?.data?.content ?? [],
     isLoading: query.isLoading,
     isError: query.isError,
     error: query.error,

@@ -8,7 +8,6 @@ import type {
   DeviceRequestDelete,
   DeviceInfo,
   Device,
-  DeviceMaker,
   UpsertDevice,
   DeviceDataBase,
   ApiListData,
@@ -32,8 +31,8 @@ export const deviceService = {
   /**
    * Get device maker list
    */
-  async getDeviceMakerList(): Promise<DeviceMaker[]> {
-    const response = await get<DeviceMaker[]>(API_ENDPOINTS.DEVICE.GET_MAKER_LIST);
+  async getDeviceMakerList(): Promise<DeviceMakerListResponse> {
+    const response = await get<DeviceMakerListResponse>(API_ENDPOINTS.DEVICE.GET_MAKER_LIST);
     return response.data;
   },
   /**

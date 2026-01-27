@@ -1,4 +1,4 @@
-import { flexRender, type Table as TanstackTable } from "@tanstack/react-table";
+import { flexRender, type Table as TanstackTable, type Row } from "@tanstack/react-table";
 import { useTranslation } from "react-i18next";
 
 import { ALoading } from "../a-loading";
@@ -50,6 +50,10 @@ interface ATableProps<TData> extends React.ComponentProps<"div"> {
    * Default: "No results".
    */
   noDataText?: string;
+  getRowClassName?: (row: Row<TData>) => string;
+
+  /** ADD: style cho toàn bộ row (dùng alertColor HEX/RGB) */
+  getRowStyle?: (row: Row<TData>) => React.CSSProperties;
 
   classNames?: {
     wrapper?: string;
@@ -65,6 +69,8 @@ export function ATable<TData>({
   className,
   isLoading = false,
   noDataText,
+  getRowClassName,
+  getRowStyle,
   classNames,
 }: ATableProps<TData>) {
   const { t } = useTranslation("common");
@@ -84,6 +90,7 @@ export function ATable<TData>({
       )}
     >
       <div className="shrink-0">{children}</div>
+
       <div
         className={cn(
           "relative h-full flex-1 min-h-fit sm:min-h-0 3xl:min-h-[500px] overflow-hidden rounded-2xl p-4 bg-white shadow-sm",
@@ -116,10 +123,16 @@ export function ATable<TData>({
               </TableRow>
             ))}
           </TableHeader>
+
           <TableBody>
             {table.getRowModel().rows?.length ? (
               table.getRowModel().rows.map((row) => (
-                <TableRow key={row.id} data-state={row.getIsSelected() && "selected"}>
+                <TableRow
+                  key={row.id}
+                  data-state={row.getIsSelected() && "selected"}
+                  className={cn("border-none", getRowClassName?.(row))}
+                  style={getRowStyle?.(row)}
+                >
                   {row.getVisibleCells().map((cell) => (
                     <TableCell
                       key={cell.id}
@@ -145,12 +158,14 @@ export function ATable<TData>({
             )}
           </TableBody>
         </Table>
+
         {isLoading && (
           <div className="absolute inset-0 flex items-center justify-center bg-white/50 z-20">
             <ALoading className="size-6" />
           </div>
         )}
       </div>
+
       <div className="flex flex-col gap-2.5">
         {withPagination && <ATablePagination table={table} />}
         {actionBar && table.getFilteredSelectedRowModel().rows.length > 0 && actionBar}
