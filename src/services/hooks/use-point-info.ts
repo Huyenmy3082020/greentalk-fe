@@ -21,7 +21,7 @@ export const usePointInfoListQuery = (payload?: PointInfoListRequest) => {
   });
 
   return {
-    lastUpdate: listQuery.data?.lastUpdate ?? new Date(),
+    lastUpdate: listQuery.data?.lastUpdate,
     statistics: {
       pointLength: listQuery.data?.pointLength ?? 0,
       demandPointLength: listQuery.data?.demandPointLength ?? 0,

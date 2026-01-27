@@ -1,21 +1,26 @@
-import { Circle, SquarePenIcon, X } from "lucide-react";
+import { Circle, SquarePenIcon, Trash2Icon, X } from "lucide-react";
 import { Link } from "react-router";
 
 import type { User } from "@/types";
 import type { ColumnDef } from "@tanstack/react-table";
 import type { TFunction } from "i18next";
 
+import { AButton } from "@/components/atoms/a-button";
 import { ACheckbox } from "@/components/atoms/a-checkbox";
-import { ATableColumnHeader } from "@/components/atoms/a-table";
+import { ATableColumnHeader, type ATableRowAction } from "@/components/atoms/a-table";
 import { ROUTES } from "@/lib/configs";
 import { TABLE_CONFIG } from "@/lib/configs/table";
 import { serializeUrl } from "@/lib/search-params";
 
 interface GetOUserListColumnProps {
   t: TFunction;
+  setRowsAction: (rowsAction: ATableRowAction<User>) => void;
 }
 
-export function getOUserListColumns({ t }: GetOUserListColumnProps): ColumnDef<User>[] {
+export function getOUserListColumns({
+  t,
+  setRowsAction,
+}: GetOUserListColumnProps): ColumnDef<User>[] {
   return [
     {
       id: "select",
@@ -108,6 +113,30 @@ export function getOUserListColumns({ t }: GetOUserListColumnProps): ColumnDef<U
       },
       enableColumnFilter: false,
       enableHiding: false,
+    },
+    {
+      id: "actions",
+      accessorKey: "actions",
+      header: () => null,
+      enableColumnFilter: false,
+      enableHiding: false,
+      maxSize: 64,
+      cell: ({ row }) => {
+        return (
+          <div className="flex items-center justify-end">
+            <AButton
+              variant="ghost"
+              size="icon-sm"
+              onClick={(e) => {
+                e.stopPropagation();
+                setRowsAction({ rows: [row], variant: "delete" });
+              }}
+            >
+              <Trash2Icon className="size-5 text-red-500" />
+            </AButton>
+          </div>
+        );
+      },
     },
   ];
 }

@@ -10,5 +10,55 @@
     "cancel": "Cancel",
     "confirm": "Confirm",
     "message": "Are you sure you want to delete the selected user(s)? This action cannot be undone."
+  },
+  "fields": {
+    "userId": "User ID",
+    "userName": "User Name",
+    "password": "Password",
+    "userType": "User Type"
+  },
+  "sections": {
+    "userInfo": "User Info",
+    "selectableGroups": "Selectable Groups",
+    "selectableMenus": "Selectable Menus"
+  },
+  "tabs": {
+    "basicSettings": "Basic Settings",
+    "alarmSettings": "Alarm Settings Info",
+    "alarmSettingsPlaceholder": "Alarm settings content will be displayed here"
+  },
+  "buttons": {
+    "cancel": "Cancel",
+    "register": "Register"
+  },
+  "validation": {
+    "userIdRequired": "User ID is required",
+    "userIdMaxLength": "User ID must be at most 64 characters",
+    "userIdInvalid": "Please enter a valid email address",
+    "userNameRequired": "User Name is required",
+    "userNameMaxLength": "User Name must be at most 64 characters",
+    "userNameInvalidChars": "User Name contains invalid characters",
+    "passwordRequired": "Password is required",
+    "passwordMaxLength": "Password must be at most 32 characters",
+    "passwordInvalidChars": "Password contains invalid characters",
+    "userTypeRequired": "User Type is required"
+  },
+  "mock": {
+    "groups": {
+      "default": "Default Group (Main)",
+      "subDefault": "Sub-Default Group",
+      "test1": "Test Group 1",
+      "test2": "Test Group 2",
+      "test3": "Test Group 3"
+    },
+    "menus": {
+      "reports": "Daily/Monthly/Yearly Report",
+      "alarmHistory": "Alarm History",
+      "realtimeGraph": "Real-time Management Graph",
+      "demand30": "Demand Graph (30 min)",
+      "demand60": "Demand Graph (60 min)",
+      "trend": "Trend Graph",
+      "simple": "Simple Graph"
+    }
   }
 }

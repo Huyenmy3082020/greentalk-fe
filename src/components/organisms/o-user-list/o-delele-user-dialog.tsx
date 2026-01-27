@@ -1,5 +1,4 @@
 import type { User, UserDeleteRequest } from "@/types";
-import type { Row } from "@tanstack/react-table";
 
 import { MConfirmDeleteDialog } from "@/components/molecules/m-dialog";
 import { useUserMutations } from "@/services/hooks/use-list-user";
@@ -7,7 +6,7 @@ import { useUserMutations } from "@/services/hooks/use-list-user";
 interface ODeleteUserDialogProps {
   open?: boolean;
   onOpenChange?: (open: boolean) => void;
-  users: Row<User>["original"][];
+  users: User[];
   onSuccess?: () => void;
 }
 

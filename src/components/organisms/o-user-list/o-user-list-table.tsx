@@ -25,7 +25,10 @@ export const OUserListTable = ({ data, filter, setFilter, isLoading }: OUserList
   const navigate = useNavigate();
   const [rowsAction, setRowsAction] = React.useState<ATableRowAction<User> | null>(null);
 
-  const columns = React.useMemo<ColumnDef<User>[]>(() => getOUserListColumns({ t }), [t]);
+  const columns = React.useMemo<ColumnDef<User>[]>(
+    () => getOUserListColumns({ t, setRowsAction }),
+    [t],
+  );
 
   const { table } = useTable<User>({
     data: data,
@@ -40,8 +43,8 @@ export const OUserListTable = ({ data, filter, setFilter, isLoading }: OUserList
     },
   });
 
-  const selectedUsers = table.getFilteredSelectedRowModel().rows.map((row) => row.original);
   const selectedRows = table.getFilteredSelectedRowModel().rows;
+  const usersToDelete = rowsAction?.rows?.map((row) => row.original) ?? [];
 
   const handleToggleDeleteDialog = () => {
     setRowsAction({ variant: "delete", rows: selectedRows });
@@ -61,7 +64,7 @@ export const OUserListTable = ({ data, filter, setFilter, isLoading }: OUserList
 
       <ODeleteUserDialog
         open={rowsAction?.variant === "delete"}
-        users={selectedUsers}
+        users={usersToDelete}
         onSuccess={() => table.toggleAllRowsSelected(false)}
         onOpenChange={() => setRowsAction(null)}
       />
