@@ -1,7 +1,7 @@
 {
   "buttons": {
     "backToList": "Back To List",
-    "register": "Register"
+    "register": "Registration"
   },
   "fields": {
     "pointId": "Point ID",
@@ -41,23 +41,23 @@
     "calculationSourcePoint": "Calculation Source Point"
   },
   "validation": {
-    "pointNameRequired": "Point Name Is Required.",
-    "pointNameMaxLength": "Point Name Must Be Less Than 20 Characters.",
+    "pointNameRequired": "Point name is required.",
+    "pointNameMaxLength": "Point name must be less than 20 characters.",
     "integerNumberRequired": "Display setting: an integer value is required.",
-    "integerNumberMin": "An Integer Value Must Be Greater Than 0.",
+    "integerNumberMin": "An integer value must be greater than 0.",
     "decimalNumberRequired": "Display setting: a decimal value is required.",
-    "decimalNumberMin": "A Decimal Value Must Be Greater Than 0 Or Equal To 0.",
-    "integerNumberMax": "An Integer Value Must Be Less Than 9.",
-    "decimalNumberMax": "A Decimal Value Must Be Less Than 9.",
-    "integerNumberInteger": "The Value Must Be An Integer.",
-    "decimalNumberInteger": "The Value Must Be An Integer.",
-    "coefficientRequired": "Coefficient Is Required.",
-    "coefficientInteger": "Coefficient Must Be An Integer.",
-    "coefficientMin": "Make Sure The Coefficient Is 0 Or More.",
-    "calcOrderRequired": "Calculation Order Is Required.",
-    "calcOrderInteger": "Calculation Order Must Be An Integer.",
-    "calcOrderMax": "The Calculation Order Cannot Exceed 6 Digits.",
-    "calcOrderMin": "The Calculation Order Must Be Greater Than 0.",
-    "nameInvalidChars": "Point names contain a prohibition character."
+    "decimalNumberMin": "A decimal value must be greater than or equal to 0.",
+    "integerNumberMax": "An integer value must be less than 9.",
+    "decimalNumberMax": "A decimal value must be less than 9.",
+    "integerNumberInteger": "The value must be an integer.",
+    "decimalNumberInteger": "The value must be an integer.",
+    "coefficientRequired": "Coefficient is required.",
+    "coefficientInteger": "Coefficient must be an integer.",
+    "coefficientMin": "Make sure the coefficient is 0 or more.",
+    "calcOrderRequired": "Calculation order is required.",
+    "calcOrderInteger": "Calculation order must be an integer.",
+    "calcOrderMax": "The calculation order cannot exceed 6 digits.",
+    "calcOrderMin": "The calculation order must be greater than 0.",
+    "nameInvalidChars": "Point name contains prohibited characters."
   }
 }

@@ -28,16 +28,16 @@
       "set": "Set"
     },
     "validation": {
-      "requiredCurrentPassword": "Current Password Is Required.",
-      "passwordMaxLength": "Current Password Must Not Exceed 32 Characters.",
-      "passwordInvalidChars": "Current Password Contains Prohibited Characters.",
-      "requiredNewPassword": "New Password Is Required.",
-      "newPasswordMaxLength": "New Password Must Not Exceed 32 Characters.",
-      "newPasswordInvalidChars": "New Password Contains Prohibited Characters.",
-      "requiredConfirmNewPassword": "New Password (Confirmation) Is Required.",
-      "passwordMismatch": "The New Password And Confirmation Password Do Not Match.",
-      "confirmNewPasswordMaxLength": "Confirm Password Must Not Exceed 32 Characters.",
-      "confirmNewPasswordInvalidChars": "Confirm Password Contains Prohibited Characters."
+      "requiredCurrentPassword": "Current password is required.",
+      "passwordMaxLength": "Current password must not exceed 32 characters.",
+      "passwordInvalidChars": "Current password contains prohibited characters.",
+      "requiredNewPassword": "New password is required.",
+      "newPasswordMaxLength": "New password must not exceed 32 characters.",
+      "newPasswordInvalidChars": "New password contains prohibited characters.",
+      "requiredConfirmNewPassword": "New password (confirmation) is required.",
+      "passwordMismatch": "New password and confirmation password do not match.",
+      "confirmNewPasswordMaxLength": "Confirm password must not exceed 32 characters.",
+      "confirmNewPasswordInvalidChars": "Confirm password contains prohibited characters."
     }
   },
   "alarmSettings": {
@@ -91,12 +91,12 @@
     "confirm": "Save"
   },
   "validation": {
-    "usernameRequired": "User Name Is Required.",
-    "usernameMaxLength": "Username Must Not Exceed 24 Characters.",
-    "usernameInvalidChars": "Username Contains Prohibited Characters.",
-    "emailRequired": "Email Address Is Required.",
-    "emailInvalid": "Please Enter A Valid Email Address.",
-    "emailMaxLength": "Email Address Must Not Exceed 256 Characters."
+    "usernameRequired": "User name is required.",
+    "usernameMaxLength": "Username must not exceed 24 characters.",
+    "usernameInvalidChars": "Username contains prohibited characters.",
+    "emailRequired": "Email address is required.",
+    "emailInvalid": "Please enter a valid email address.",
+    "emailMaxLength": "Email address must not exceed 256 characters."
   },
   "noProfile": "No Profile Found"
 }

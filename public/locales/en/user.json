@@ -28,19 +28,19 @@
   },
   "buttons": {
     "cancel": "Cancel",
-    "register": "Register"
+    "register": "Registration"
   },
   "validation": {
-    "userIdRequired": "User ID Is Required",
-    "userIdMaxLength": "User ID Must Be At Most 64 Characters",
-    "userIdInvalid": "Please Enter A Valid Email Address",
-    "userNameRequired": "User Name Is Required",
-    "userNameMaxLength": "User Name Must Be At Most 64 Characters",
-    "userNameInvalidChars": "User Name Contains Invalid Characters",
-    "passwordRequired": "Password Is Required",
-    "passwordMaxLength": "Password Must Be At Most 32 Characters",
-    "passwordInvalidChars": "Password Contains Invalid Characters",
-    "userTypeRequired": "User Type Is Required"
+    "userIdRequired": "User ID is required",
+    "userIdMaxLength": "User ID must be at most 64 characters",
+    "userIdInvalid": "Please Enter A valid email address",
+    "userNameRequired": "User name is required",
+    "userNameMaxLength": "User name must be at most 64 characters",
+    "userNameInvalidChars": "User name contains invalid characters",
+    "passwordRequired": "Password is required",
+    "passwordMaxLength": "Password must be at most 32 characters",
+    "passwordInvalidChars": "Password contains invalid characters",
+    "userTypeRequired": "User Type is required"
   },
   "mock": {
     "groups": {

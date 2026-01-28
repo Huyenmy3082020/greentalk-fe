@@ -2,7 +2,7 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 
 import { cyclePatternService } from "../api";
 
-import type { ApiResponse } from "@/types";
+import type { ApiResponse, AppError } from "@/types";
 import type {
   CyclePatternEditPayload,
   CyclePatternListResponse,
@@ -10,6 +10,7 @@ import type {
 } from "@/types/cycle-pattern.types";
 
 import { QUERY_KEYS } from "@/lib/configs";
+import { handleError } from "@/lib/error-handler";
 import { notification } from "@/lib/notification";
 
 export const useCyclePatternQuery = (payload?: CyclePatternRequest) => {
@@ -85,6 +86,9 @@ export const useCyclePatternMutations = () => {
       await invalidateCyclePatternList();
       await invalidateCyclePatternDetail(String(data.data.cyclePatternId));
       notification.success(data?.message);
+    },
+    onError: (error: AppError) => {
+      handleError(error, true);
     },
   });
 
