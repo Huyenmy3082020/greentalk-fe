@@ -43,8 +43,8 @@
   "validation": {
     "pointNameRequired": "Tên điểm là bắt buộc.",
     "pointNameMaxLength": "Tên điểm không được vượt quá 20 ký tự.",
-    "integerNumberRequired": "Giá trị số nguyên là bắt buộc.",
-    "decimalNumberRequired": "Giá trị số thập phân là bắt buộc.",
+    "integerNumberRequired": "Thiết lập hiển thị: giá trị số nguyên là bắt buộc.",
+    "decimalNumberRequired": "Thiết lập hiển thị: giá trị số thập phân là bắt buộc.",
     "integerNumberMin": "Giá trị số nguyên phải lớn hơn 0.",
     "decimalNumberMin": "Giá trị số thập phân phải lớn hơn 0 hoặc bằng 0.",
     "integerNumberMax": "Giá trị số nguyên không được lớn hơn 9.",
@@ -57,6 +57,7 @@
     "calcOrderRequired": "Thứ tự tính toán là bắt buộc.",
     "calcOrderInteger": "Thứ tự tính toán phải là số nguyên.",
     "calcOrderMax": "Thứ tự tính toán không được vượt quá 6 chữ số.",
-    "calcOrderMin": "Thứ tự tính toán phải lớn hơn 0."
+    "calcOrderMin": "Thứ tự tính toán phải lớn hơn 0.",
+    "nameInvalidChars": "Tên điểm chứa ký tự cấm"
   }
 }

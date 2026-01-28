@@ -7,9 +7,10 @@ import axios, {
 
 import type { ApiResponse } from "@/types";
 
-import { API_ENDPOINTS, ENV } from "@/lib/configs";
-import { handleAuthError, handleError } from "@/lib/error-handler";
+import { API_ENDPOINTS, ENV, ROUTES } from "@/lib/configs";
+import { handleError } from "@/lib/error-handler";
 import i18n from "@/lib/i18n";
+import { router } from "@/providers/router";
 
 /** Extended config để track retry status */
 interface CustomAxiosRequestConfig extends InternalAxiosRequestConfig {
@@ -57,6 +58,8 @@ const processQueue = (error: AxiosError | null): void => {
 /** Get current language to send with requests; fallback to i18n fallbackLng */
 const getAcceptLanguage = () => i18n.resolvedLanguage ?? i18n.language ?? "ja";
 
+axios.defaults.xsrfCookieName = "XSRF-TOKEN";
+axios.defaults.xsrfHeaderName = "X-XSRF-TOKEN";
 const axiosInstance = axios.create({
   baseURL: ENV.VITE_API_URL,
   timeout: 5000,
@@ -89,8 +92,8 @@ axiosInstance.interceptors.response.use(
   async (error) => {
     // Network error (timeout, connection refused, etc.)
     if (!error.response) {
-      handleError(error, true);
-      return Promise.reject(error);
+      const appError = handleError(error, false);
+      return Promise.reject(appError);
     }
 
     const originalRequest = error.config as CustomAxiosRequestConfig;
@@ -101,8 +104,7 @@ axiosInstance.interceptors.response.use(
 
     // If the refresh-token endpoint itself fails with 401, we cannot recover.
     if (statusCode === 401 && isRefreshEndpoint) {
-      const appError = handleError(error, false);
-      handleAuthError(appError);
+      router.navigate(ROUTES.FORBIDDEN, { replace: true });
       return Promise.reject(error);
     }
 
@@ -149,10 +151,7 @@ axiosInstance.interceptors.response.use(
       } catch (refreshError) {
         // Refresh failed - reject all requests in queue
         processQueue(refreshError as AxiosError);
-
-        const refreshAppError = handleError(refreshError, false);
-        handleAuthError(refreshAppError);
-
+        router.navigate(ROUTES.FORBIDDEN, { replace: true });
         return Promise.reject(refreshError);
       } finally {
         // Reset refresh status
@@ -160,20 +159,15 @@ axiosInstance.interceptors.response.use(
       }
     }
 
-    // ----------------------------------------
-    // Handle 403 Forbidden
-    // ----------------------------------------
     if (statusCode === 403) {
-      const appError = handleError(error, true);
-      handleAuthError(appError); // Show toast + redirect
+      router.navigate(ROUTES.FORBIDDEN, { replace: true });
       return Promise.reject(error);
     }
 
-    // ----------------------------------------
-    // Handle other errors (400, 404, 422, etc.)
-    // ----------------------------------------
-    // Don't show the toast automatically, let the component handle it itself
-    handleError(error, true);
+    if (statusCode >= 500) {
+      router.navigate(ROUTES.SYSTEN_ERROR, { replace: true });
+      return Promise.reject(error);
+    }
     return Promise.reject(error);
   },
 );

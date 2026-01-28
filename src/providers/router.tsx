@@ -1,13 +1,15 @@
 import { createBrowserRouter, redirect, RouterProvider as ReactRouterProvider } from "react-router";
 
 import ErrorBoundary from "@/app/error-boundary";
+import Forbidden from "@/app/forbidden";
 import NotFound from "@/app/not-found";
+import SystemError from "@/app/system-error";
 import { DashboardLayout, RootLayout } from "@/layouts";
 import { ROUTES } from "@/lib/configs";
 import { dashboardRoutes, authRoutes, DEFAULT_ROUTE, popupRoutes } from "@/lib/configs/routes";
 import { protectedRouteLoader, authRouteLoader } from "@/lib/loaders";
 
-const router = createBrowserRouter([
+export const router = createBrowserRouter([
   {
     Component: RootLayout,
     ErrorBoundary,
@@ -49,6 +51,10 @@ const router = createBrowserRouter([
         ],
       },
       {
+        path: "*",
+        loader: () => redirect(ROUTES.NOT_FOUND),
+      },
+      {
         path: ROUTES.NOT_FOUND,
         Component: NotFound,
         handle: {
@@ -60,8 +66,12 @@ const router = createBrowserRouter([
         },
       },
       {
-        path: "*",
-        loader: () => redirect(ROUTES.NOT_FOUND),
+        path: ROUTES.FORBIDDEN,
+        Component: Forbidden,
+      },
+      {
+        path: ROUTES.SYSTEN_ERROR,
+        Component: SystemError,
       },
     ],
   },

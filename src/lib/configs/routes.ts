@@ -41,7 +41,7 @@ const PlaceholderPage = lazy(() => Promise.resolve({ default: () => null }));
  * Lazy load pages
  */
 const LoginPage = lazy(() => import("@/app/auth/login/page"));
-const SimpleGraphPage = lazy(() => import("@/app/dashboard/simple-graph/simple-demand/page"));
+const OfficialDemandPage = lazy(() => import("@/app/dashboard/simple-graph/official-demand/page"));
 const DemandGraph30Page = lazy(() => import("@/app/dashboard/demand-graph/30-minutes/page"));
 const DemandGraph60Page = lazy(() => import("@/app/dashboard/demand-graph/60-minutes/page"));
 const TrendGraphPage = lazy(() => import("@/app/dashboard/trend-graph/view/page"));
@@ -97,6 +97,8 @@ const PointGroupConnectPage = lazy(
 
 export const ROUTES = {
   NOT_FOUND: "/404",
+  FORBIDDEN: "/403",
+  SYSTEN_ERROR: "/500",
   // Authentication
   AUTH: {
     ROOT: "/auth",
@@ -224,7 +226,7 @@ export const dashboardRouteConfig: RouteConfig[] = [
         path: ROUTES.DASHBOARD.SIMPLE_GRAPH.SIMPLE_DEMAND,
         title: "sidebar.simpleGraph.simpleDemand",
         showInSidebar: true,
-        component: SimpleGraphPage,
+        component: OfficialDemandPage,
       },
       {
         id: 1050,
