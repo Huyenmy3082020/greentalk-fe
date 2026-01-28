@@ -2,11 +2,11 @@ import { PlusIcon } from "lucide-react";
 import React from "react";
 import { useTranslation } from "react-i18next";
 
-import type { MButtonCreateProps } from "./a-button-create.types";
+import type { AButtonCreateProps } from "./a-button.types";
 
 import { AButton } from "@/components/atoms/a-button";
 
-export const MButtonCreate = React.forwardRef<HTMLButtonElement, MButtonCreateProps>(
+export const AButtonCreate = React.forwardRef<HTMLButtonElement, AButtonCreateProps>(
   ({ children, ...props }, ref) => {
     const { t } = useTranslation("common");
 
@@ -18,4 +18,4 @@ export const MButtonCreate = React.forwardRef<HTMLButtonElement, MButtonCreatePr
   },
 );
 
-MButtonCreate.displayName = "MButtonCreate";
+AButtonCreate.displayName = "AButtonCreate";

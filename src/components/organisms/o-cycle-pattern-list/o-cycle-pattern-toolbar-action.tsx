@@ -6,7 +6,7 @@ import { useNavigate } from "react-router";
 import type { CyclePattern, CyclePatternRequest } from "@/types";
 import type { Table } from "@tanstack/react-table";
 
-import { MButtonCreate } from "@/components/atoms/a-button-create";
+import { AButtonCreate } from "@/components/atoms/a-button";
 import { ATableToolbar } from "@/components/atoms/a-table";
 import { MInputSearch } from "@/components/molecules/m-input-search";
 import { QUERY_KEYS, ROUTES } from "@/lib/configs";
@@ -64,7 +64,7 @@ export const OCyclePatternToolbarAction = ({
 
       <div className="flex items-center gap-2">
         <ATableToolbar table={table} className="flex items-center gap-2">
-          <MButtonCreate onClick={handleNavigateCreatePage} />
+          <AButtonCreate onClick={handleNavigateCreatePage} />
         </ATableToolbar>
       </div>
     </div>

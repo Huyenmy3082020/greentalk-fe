@@ -6,8 +6,7 @@ import type { ATableRowAction } from "@/components/atoms/a-table";
 import type { DeviceFilterQuery, Device } from "@/types";
 import type { Table } from "@tanstack/react-table";
 
-import { AButtonDeleteRows, AButtonFilter } from "@/components/atoms/a-button";
-import { MButtonCreate } from "@/components/atoms/a-button-create";
+import { AButtonDeleteRows, AButtonFilter, AButtonCreate } from "@/components/atoms/a-button";
 import { MInputSearch } from "@/components/molecules/m-input-search";
 import { QUERY_KEYS } from "@/lib/configs";
 
@@ -82,7 +81,7 @@ export const ODeviceToolbarActions = ({
         />
 
         <AButtonFilter open={openFilter} onClick={() => onOpenFilter(!openFilter)} />
-        <MButtonCreate onClick={onClickCreate} />
+        <AButtonCreate onClick={onClickCreate} />
       </div>
     </div>
   );

@@ -7,8 +7,7 @@ import type { ATableRowAction } from "@/components/atoms/a-table";
 import type { PointInfo, PointInfoListRequest } from "@/types";
 import type { Table } from "@tanstack/react-table";
 
-import { AButtonDeleteRows, AButtonFilter } from "@/components/atoms/a-button";
-import { MButtonCreate } from "@/components/atoms/a-button-create";
+import { AButtonDeleteRows, AButtonFilter, AButtonCreate } from "@/components/atoms/a-button";
 import { MInputSearch } from "@/components/molecules/m-input-search";
 import { QUERY_KEYS, ROUTES } from "@/lib/configs";
 
@@ -87,7 +86,7 @@ export const OPointInfoToolbarActions = ({
         <AButtonFilter open={openFilter} onClick={() => onOpenFilter(!openFilter)} />
 
         {/* Add New Button */}
-        <MButtonCreate onClick={handleNavigateCreatePage} />
+        <AButtonCreate onClick={handleNavigateCreatePage} />
       </div>
     </div>
   );

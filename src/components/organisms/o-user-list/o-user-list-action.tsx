@@ -5,8 +5,7 @@ import { useTranslation } from "react-i18next";
 import type { User, UserFilter } from "@/types";
 import type { Table } from "@tanstack/react-table";
 
-import { AButtonDeleteRows } from "@/components/atoms/a-button";
-import { MButtonCreate } from "@/components/atoms/a-button-create";
+import { AButtonDeleteRows, AButtonCreate } from "@/components/atoms/a-button";
 import { MInputSearch } from "@/components/molecules/m-input-search";
 import { QUERY_KEYS } from "@/lib/configs";
 
@@ -72,7 +71,7 @@ export const OUserToorbarAction = ({
           onClearSelectedRows={() => table.toggleAllRowsSelected(false)}
         />
 
-        <MButtonCreate onClick={onClickCreate} />
+        <AButtonCreate onClick={onClickCreate} />
       </div>
     </div>
   );

@@ -4,8 +4,7 @@ import { useTranslation } from "react-i18next";
 import type { PointGroupList } from "@/types";
 import type { Table } from "@tanstack/react-table";
 
-import { AButton } from "@/components/atoms/a-button";
-import { MButtonCreate } from "@/components/atoms/a-button-create";
+import { AButton, AButtonCreate } from "@/components/atoms/a-button";
 import { ASelect } from "@/components/atoms/a-select";
 
 const POINT_TYPE_OPTIONS = [
@@ -54,7 +53,7 @@ export const OPointGroupToolbarActions = ({
         </AButton>
       </div>
 
-      <MButtonCreate onClick={onClickCreate} />
+      <AButtonCreate onClick={onClickCreate} />
     </div>
   );
 };

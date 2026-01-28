@@ -55,3 +55,5 @@ export type AButtonDeleteRowProps = {
   /** Callback fired when the delete button is clicked. */
   onDelete?: () => void;
 } & AButtonProps;
+
+export type AButtonCreateProps = {} & AButtonProps;
