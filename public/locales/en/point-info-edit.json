@@ -43,9 +43,9 @@
   "validation": {
     "pointNameRequired": "Point Name Is Required.",
     "pointNameMaxLength": "Point Name Must Be Less Than 20 Characters.",
-    "integerNumberRequired": "An Integer Value Is Required.",
+    "integerNumberRequired": "Display setting: an integer value is required.",
     "integerNumberMin": "An Integer Value Must Be Greater Than 0.",
-    "decimalNumberRequired": "A Decimal Value Is Required.",
+    "decimalNumberRequired": "Display setting: a decimal value is required.",
     "decimalNumberMin": "A Decimal Value Must Be Greater Than 0 Or Equal To 0.",
     "integerNumberMax": "An Integer Value Must Be Less Than 9.",
     "decimalNumberMax": "A Decimal Value Must Be Less Than 9.",
@@ -57,6 +57,7 @@
     "calcOrderRequired": "Calculation Order Is Required.",
     "calcOrderInteger": "Calculation Order Must Be An Integer.",
     "calcOrderMax": "The Calculation Order Cannot Exceed 6 Digits.",
-    "calcOrderMin": "The Calculation Order Must Be Greater Than 0."
+    "calcOrderMin": "The Calculation Order Must Be Greater Than 0.",
+    "nameInvalidChars": "Point names contain a prohibition character."
   }
 }

@@ -1,6 +1,5 @@
 import axios, { type AxiosError } from "axios";
 
-import { ROUTES, STORAGE_KEYS } from "./configs";
 import { ERROR_CODES } from "./constants";
 import i18n from "./i18n";
 import { notification } from "./notification";
@@ -42,15 +41,6 @@ export const handleAxiosError = (error: AxiosError): AppError => {
         statusCode: 401,
         timestamp: new Date().toISOString(),
       };
-    case 403:
-      return {
-        code: ERROR_CODES.FORBIDDEN as ErrorCode,
-        message:
-          (data as { message?: string })?.message ||
-          i18n.t("errorHandle.forbidden", { ns: "common" }),
-        statusCode: 403,
-        timestamp: new Date().toISOString(),
-      };
     case 404:
       return {
         code: ERROR_CODES.NOT_FOUND as ErrorCode,
@@ -78,17 +68,6 @@ export const handleAxiosError = (error: AxiosError): AppError => {
           i18n.t("errorHandle.validationError", { ns: "common" }),
         statusCode: 422,
         details: data,
-        timestamp: new Date().toISOString(),
-      };
-    case 500:
-    case 502:
-    case 503:
-      return {
-        code: ERROR_CODES.INTERNAL_SERVER_ERROR as ErrorCode,
-        message:
-          (data as { message?: string })?.message ||
-          i18n.t("errorHandle.serverError", { ns: "common" }),
-        statusCode: status,
         timestamp: new Date().toISOString(),
       };
     default:
@@ -151,17 +130,4 @@ export const handleError = (error: unknown, showToast = true): AppError => {
   }
 
   return appError;
-};
-
-/**
- * Handle auth errors and redirect to login
- */
-export const handleAuthError = (error: AppError): void => {
-  if (
-    error.code === (ERROR_CODES.UNAUTHORIZED as ErrorCode) ||
-    error.code === (ERROR_CODES.TOKEN_EXPIRED as ErrorCode)
-  ) {
-    localStorage.removeItem(STORAGE_KEYS.AUTH_STORAGE);
-    window.location.href = ROUTES.AUTH.LOGIN;
-  }
 };

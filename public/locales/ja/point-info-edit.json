@@ -43,9 +43,9 @@
   "validation": {
     "pointNameRequired": "ポイント名称は必須です。",
     "pointNameMaxLength": "ポイント名称は20文字以内にしてください。",
-    "integerNumberRequired": "整数は必須です。",
+    "integerNumberRequired": "表示設定 整数は必須です。",
+    "decimalNumberRequired": "表示設定 小数は必須です。",
     "integerNumberMin": "整数は1以上にしてください。",
-    "decimalNumberRequired": "小数は必須です。",
     "decimalNumberMin": "小数は0以上にしてください。",
     "integerNumberMax": "整数は9より大きくないです。",
     "decimalNumberMax": "小数は9より大きくないです。",
@@ -57,6 +57,7 @@
     "calcOrderRequired": "計算順序は必須です。",
     "calcOrderInteger": "計算順序は整数にしてください。",
     "calcOrderMax": "計算順序は6以下にしてください。",
-    "calcOrderMin": "計算順序は1以上にしてください。"
+    "calcOrderMin": "計算順序は1以上にしてください。",
+    "nameInvalidChars": "ポイント名に使用禁止文字が含まれています。"
   }
 }

@@ -2,6 +2,7 @@ import { z } from "zod";
 
 import type { TFunction } from "i18next";
 
+import { PROHIBITED_CHARS_REGEX } from "@/lib/constants";
 import { zNumberFromInput } from "@/lib/helpers";
 import { PointInfoStatus } from "@/types";
 
@@ -25,7 +26,11 @@ export const basePointFields = (t: TFunction) =>
     pointName: z
       .string()
       .min(1, { error: t("validation.pointNameRequired") })
-      .max(20, { error: t("validation.pointNameMaxLength") }),
+      .max(20, { error: t("validation.pointNameMaxLength") })
+      .refine((val) => !PROHIBITED_CHARS_REGEX.test(val), {
+        message: t("validation.nameInvalidChars"),
+      }),
+
     pointStatus: z.coerce.number(),
     pointType: z.coerce.number(),
     pointTypeName: z.string().optional(),

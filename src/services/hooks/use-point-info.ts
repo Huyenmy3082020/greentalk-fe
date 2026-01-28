@@ -7,9 +7,16 @@ import {
   type UseQueryOptions,
 } from "@tanstack/react-query";
 
-import type { ApiResponse, PointInfo, PointInfoListRequest, PointInfoListResponse } from "@/types";
+import type {
+  ApiResponse,
+  AppError,
+  PointInfo,
+  PointInfoListRequest,
+  PointInfoListResponse,
+} from "@/types";
 
 import { QUERY_KEYS } from "@/lib/configs/query-keys";
+import { handleError } from "@/lib/error-handler";
 import { notification } from "@/lib/notification";
 import { pointInfoService } from "@/services/api";
 
@@ -90,6 +97,9 @@ export const usePointInfoMutations = () => {
     onSuccess: async (data: ApiResponse<void>) => {
       await invalidatePointInfoList();
       notification.success(data.message);
+    },
+    onError: (error: AppError) => {
+      handleError(error, true);
     },
   });
 
