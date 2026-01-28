@@ -2,11 +2,10 @@
   "cyclePatternName": "Cycle Pattern Name",
   "note": "Notes",
   "cyclePatternId": "ID",
-  "newRegistration": "New registration",
   "confirmDelete": {
     "title": "Title",
     "cancel": "Cancel",
     "confirm": "Confirm",
-    "message": "Are you sure you want to delete the selected cycle pattern(s)? This action cannot be undone."
+    "message": "Are You Sure You Want To Delete The Selected Cycle Pattern(s)? This Action Cannot Be Undone."
   }
 }

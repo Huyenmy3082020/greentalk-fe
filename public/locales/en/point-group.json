@@ -1,7 +1,6 @@
 {
   "pointGroup": "Point Group",
   "search": "Search",
-  "newRegistration": "New Registration",
   "groupId": "Group ID",
   "groupName": "Group Name",
   "groupKind": "Group Kind",
@@ -27,31 +26,31 @@
     "groupId": "Group ID",
     "pointId": "Point ID",
     "pointName": "Point Name",
-    "empty": "No data",
+    "empty": "No Data",
     "unit": "Unit",
     "dataType": "Data Type"
   },
   "information": {
     "title": "Point Group Information",
-    "description": "Displays the subgroups and points currently registered in this group.",
-    "empty": "No data"
+    "description": "Displays The Subgroups And Points Currently Registered In This Group.",
+    "empty": "No Data"
   },
   "title": "Point Group Information",
   "pointRegistrationTitle": "Point Registration Information",
   "labels": {
     "pointGroupSelect": "Point Group Select",
-    "descriptionPointGroupRegister": "Points currently registered in this group: Number of points registered: ",
+    "descriptionPointGroupRegister": "Points Currently Registered In This Group: Number Of Points Registered: ",
     "pointGroupRegister": "Point Group Register"
   },
   "validation": {
-    "groupNameRequired": "Group name is required",
-    "groupDescriptionRequired": "Group description is required",
-    "groupTypeRequired": "Group type is required",
-    "parentGroupRequired": "Parent group is required",
-    "groupDescriptionMaxLength": "Group description must be less than 50 characters",
-    "groupNameMaxLength": "Group name must be less than 20 characters",
-    "groupDescriptionLineOver": "Group description must be less than 10 lines",
-    "groupDescriptionProhibition": "Group description cannot contain special characters",
-    "groupNameProhibition": "Group name cannot contain special characters"
+    "groupNameRequired": "Group Name Is Required",
+    "groupDescriptionRequired": "Group Description Is Required",
+    "groupTypeRequired": "Group Type Is Required",
+    "parentGroupRequired": "Parent Group Is Required",
+    "groupDescriptionMaxLength": "Group Description Must Be Less Than 50 Characters",
+    "groupNameMaxLength": "Group Name Must Be Less Than 20 Characters",
+    "groupDescriptionLineOver": "Group Description Must Be Less Than 10 Lines",
+    "groupDescriptionProhibition": "Group Description Cannot Contain Special Characters",
+    "groupNameProhibition": "Group Name Cannot Contain Special Characters"
   }
 }

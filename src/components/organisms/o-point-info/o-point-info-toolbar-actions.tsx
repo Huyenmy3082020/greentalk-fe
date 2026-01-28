@@ -1,5 +1,4 @@
 import { useQueryClient } from "@tanstack/react-query";
-import { PlusIcon } from "lucide-react";
 import * as React from "react";
 import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router";
@@ -8,7 +7,7 @@ import type { ATableRowAction } from "@/components/atoms/a-table";
 import type { PointInfo, PointInfoListRequest } from "@/types";
 import type { Table } from "@tanstack/react-table";
 
-import { AButton, AButtonDeleteRows, AButtonFilter } from "@/components/atoms/a-button";
+import { AButtonDeleteRows, AButtonFilter, AButtonCreate } from "@/components/atoms/a-button";
 import { MInputSearch } from "@/components/molecules/m-input-search";
 import { QUERY_KEYS, ROUTES } from "@/lib/configs";
 
@@ -87,9 +86,7 @@ export const OPointInfoToolbarActions = ({
         <AButtonFilter open={openFilter} onClick={() => onOpenFilter(!openFilter)} />
 
         {/* Add New Button */}
-        <AButton iconLeft={<PlusIcon />} onClick={handleNavigateCreatePage}>
-          {t("newRegistration")}
-        </AButton>
+        <AButtonCreate onClick={handleNavigateCreatePage} />
       </div>
     </div>
   );

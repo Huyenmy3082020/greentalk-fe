@@ -10,13 +10,14 @@
     "reset": "Reset",
     "apply": "Apply",
     "deleteCount": "Delete ({{count}})",
-    "backToList": "Back to List",
+    "backToList": "Back To List",
     "register": "Register",
     "renew": "Renew",
-    "update": "Update"
+    "update": "Update",
+    "newRegistration": "New Registration"
   },
   "empty": {
-    "select": "No options yet."
+    "select": "No Options Yet."
   },
   "select": {
     "startHour": "Start Hour",
@@ -101,17 +102,16 @@
     }
   },
   "breadcrumb": {
-    "deviceList": "Device List",
-    "userList": "User list",
-    "userCreate": "User Create",
-    "userUpdate": "User Update",
     "utility": {
       "pointInfoList": "Point List",
-      "pointInfoRegister": "Point Register",
-      "pointInfoUpdate": "Point Update",
+      "pointInfoRegister": "Point Registration",
+      "pointInfoUpdate": "Point Update Completion",
       "cyclePatternList": "Cycle Pattern List",
-      "cyclePatternCreate": "Cycle Pattern Create",
-      "cyclePatternEdit": "Cycle Pattern Edit"
+      "cyclePatternCreate": "Cycle Pattern Registration",
+      "cyclePatternEdit": "Cycle Pattern Update",
+      "userCreate": "User Registration",
+      "userUpdate": "User Update",
+      "userList": "User List"
     }
   },
   "header": {
@@ -119,30 +119,36 @@
   },
   "notFound": {
     "noPage": "Page Not Found",
-    "noUrl": "The page you are looking for does not exist.",
-    "goDashboard": "Go to Dashboard",
-    "goLogin": "Go to Login"
+    "noUrl": "The Page You Are Looking For Does Not Exist.",
+    "goDashboard": "Go To Dashboard",
+    "goLogin": "Go To Login"
+  },
+  "sessionError": {
+    "title": "Session Time Out",
+    "description": "Your Page Session Was Not Issued Correctly Or Has Expired.",
+    "description1": "Click The 'Back To Login' Button And Log In Again.",
+    "backToLogin": "Back To Login"
   },
   "errorBoundary": {
     "routeErrorLabel": "Route Error",
     "unexpectedLabel": "Unexpected Error",
-    "errorTitle": "An error occurred",
-    "tryAgain": "Please try again or check the console for details."
+    "errorTitle": "An Error Occurred",
+    "tryAgain": "Please Try Again Or Check The Console For Details."
   },
   "errorHandle": {
-    "timeoutError": "Request timeout. Please try again.",
-    "networkError": "Network error. Please check your connection.",
-    "unauthorized": "Unauthorized access",
-    "forbidden": "Access forbidden",
-    "notFound": "Resource not found",
-    "badRequest": "Bad request",
-    "validationError": "Validation error",
-    "serverError": "Server error. Please try again later.",
-    "unknownError": "An unexpected error occurred"
+    "timeoutError": "Request Timeout. Please Try Again.",
+    "networkError": "Network Error. Please Check Your Connection.",
+    "unauthorized": "Unauthorized Access",
+    "forbidden": "Access Forbidden",
+    "notFound": "Resource Not Found",
+    "badRequest": "Bad Request",
+    "validationError": "Validation Error",
+    "serverError": "Server Error. Please Try Again Later.",
+    "unknownError": "An Unexpected Error Occurred"
   },
   "table": {
     "common": {
-      "noResults": "No results.",
+      "noResults": "No Results.",
       "reset": "Reset",
       "clear": "Clear",
       "filter": "Filter",
@@ -151,39 +157,39 @@
       "view": "View",
       "where": "Where",
       "from": "From",
-      "and": "and",
-      "or": "or",
-      "to": "to",
-      "searchFields": "Search fields...",
-      "searchOptions": "Search options...",
-      "searchColumns": "Search columns...",
-      "noFieldsFound": "No fields found.",
-      "noOptionsFound": "No options found.",
-      "noColumnsFound": "No columns found.",
-      "clearFilters": "Clear filters",
-      "addFilter": "Add filter",
-      "addSort": "Add sort",
-      "resetFilters": "Reset filters",
-      "resetSorting": "Reset sorting",
-      "selectField": "Select field",
-      "selectOption": "Select option...",
-      "selectOptions": "Select options...",
-      "pickDate": "Pick a date",
-      "pickDateEllipsis": "Pick date...",
-      "typeToAddFilter": "Type to add filter...",
-      "filterBy": "Filter by \"{{value}}\"",
-      "selectedCount": "{{count}} selected",
+      "and": "And",
+      "or": "Or",
+      "to": "To",
+      "searchFields": "Search Fields...",
+      "searchOptions": "Search Options...",
+      "searchColumns": "Search Columns...",
+      "noFieldsFound": "No Fields Found.",
+      "noOptionsFound": "No Options Found.",
+      "noColumnsFound": "No Columns Found.",
+      "clearFilters": "Clear Filters",
+      "addFilter": "Add Filter",
+      "addSort": "Add Sort",
+      "resetFilters": "Reset Filters",
+      "resetSorting": "Reset Sorting",
+      "selectField": "Select Field",
+      "selectOption": "Select Option...",
+      "selectOptions": "Select Options...",
+      "pickDate": "Pick A Date",
+      "pickDateEllipsis": "Pick Date...",
+      "typeToAddFilter": "Type To Add Filter...",
+      "filterBy": "Filter By \"{{value}}\"",
+      "selectedCount": "{{count}} Selected",
       "true": "True",
       "false": "False"
     },
     "pagination": {
-      "rowsPerPage": "Rows per page",
-      "pageOf": "Page {{page}} of {{pageCount}}",
-      "selectedOfTotal": "{{selected}} of {{total}} row(s) selected.",
-      "goToFirstPage": "Go to first page",
-      "goToPreviousPage": "Go to previous page",
-      "goToNextPage": "Go to next page",
-      "goToLastPage": "Go to last page"
+      "rowsPerPage": "Rows Per Page",
+      "pageOf": "Page {{page}} Of {{pageCount}}",
+      "selectedOfTotal": "{{selected}} Of {{total}} Row(s) Selected.",
+      "goToFirstPage": "Go To First Page",
+      "goToPreviousPage": "Go To Previous Page",
+      "goToNextPage": "Go To Next Page",
+      "goToLastPage": "Go To Last Page"
     },
     "columnHeader": {
       "asc": "Asc",
@@ -192,64 +198,64 @@
       "hide": "Hide"
     },
     "viewOptions": {
-      "toggleColumns": "Toggle columns"
+      "toggleColumns": "Toggle Columns"
     },
     "sortPanel": {
-      "sortBy": "Sort by",
-      "noSortingApplied": "No sorting applied",
-      "modifySorting": "Modify sorting to organize your rows.",
-      "addSorting": "Add sorting to organize your rows."
+      "sortBy": "Sort By",
+      "noSortingApplied": "No Sorting Applied",
+      "modifySorting": "Modify Sorting To Organize Your Rows.",
+      "addSorting": "Add Sorting To Organize Your Rows."
     },
     "filterPanel": {
       "filters": "Filters",
-      "noFiltersApplied": "No filters applied",
-      "modifyFilters": "Modify filters to refine your rows.",
-      "addFilters": "Add filters to refine your rows."
+      "noFiltersApplied": "No Filters Applied",
+      "modifyFilters": "Modify Filters To Refine Your Rows.",
+      "addFilters": "Add Filters To Refine Your Rows."
     },
     "dateFilter": {
-      "selectDate": "Select date",
-      "selectDateRange": "Select date range"
+      "selectDate": "Select Date",
+      "selectDateRange": "Select Date Range"
     },
     "aria": {
-      "selectJoinOperator": "Select join operator",
-      "clearFilter": "Clear {{title}} filter",
-      "minimumValueSuffix": "minimum value",
-      "maximumValueSuffix": "maximum value",
-      "sliderSuffix": "slider"
+      "selectJoinOperator": "Select Join Operator",
+      "clearFilter": "Clear {{title}} Filter",
+      "minimumValueSuffix": "Minimum Value",
+      "maximumValueSuffix": "Maximum Value",
+      "sliderSuffix": "Slider"
     }
   },
   "multiSelect": {
-    "placeholder": "Select options",
-    "other": "+{{count}} others",
-    "noResults": "No results.",
+    "placeholder": "Select Options",
+    "other": "+{{count}} Others",
+    "noResults": "No Results.",
     "search": "Search..."
   },
   "initialize": "Initialize",
   "confirmDelete": {
-    "title": "Are you sure you want to delete the selected data?",
-    "message": "This action cannot be undone. The deleted data will be permanently removed from the server."
+    "title": "Are You Sure You Want To Delete The Selected Data?",
+    "message": "This Action Cannot Be Undone. The Deleted Data Will Be Permanently Removed From The Server."
   },
   "timeUnit": {
-    "second": "second",
-    "minute": "minute",
-    "hour": "hour",
-    "day": "day",
-    "week": "week",
-    "month": "month",
-    "year": "year"
+    "second": "Second",
+    "minute": "Minute",
+    "hour": "Hour",
+    "day": "Day",
+    "week": "Week",
+    "month": "Month",
+    "year": "Year"
   },
   "timeUnitWithValue": {
-    "secondWithValue": "{{value}} seconds",
-    "minuteWithValue": "{{value}} minutes",
-    "hourWithValue": "{{value}} hours",
-    "dayWithValue": "{{value}} days",
-    "weekWithValue": "{{value}} weeks",
-    "monthWithValue": "{{value}} months",
-    "yearWithValue": "{{value}} years"
+    "secondWithValue": "{{value}} Seconds",
+    "minuteWithValue": "{{value}} Minutes",
+    "hourWithValue": "{{value}} Hours",
+    "dayWithValue": "{{value}} Days",
+    "weekWithValue": "{{value}} Weeks",
+    "monthWithValue": "{{value}} Months",
+    "yearWithValue": "{{value}} Years"
   },
   "datePicker": {
-    "selectDate": "Select date",
-    "selectDateRange": "Select date range"
+    "selectDate": "Select Date",
+    "selectDateRange": "Select Date Range"
   },
   "roles": {
     "administrator": "Administrator",

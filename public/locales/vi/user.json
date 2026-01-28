@@ -4,7 +4,6 @@
   "mailAddress": "Địa chỉ email",
   "alertPopup": "Cửa sổ thông báo",
   "initialize": "Khởi tạo",
-  "newRegistration": "Đăng ký mới",
   "confirmDelete": {
     "title": "Tiêu đề",
     "cancel": "Hủy",

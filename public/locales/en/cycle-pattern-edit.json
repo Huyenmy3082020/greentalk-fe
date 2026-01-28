@@ -1,26 +1,26 @@
 {
   "form": {
-    "title": "Cycle pattern registration",
-    "updateTitle": "Cycle pattern update",
+    "title": "Cycle Pattern Registration",
+    "updateTitle": "Cycle Pattern Update",
     "id": {
       "label": "ID",
       "placeholder": "ID"
     },
     "name": {
-      "label": "Cycle pattern name",
-      "placeholder": "Cycle pattern name"
+      "label": "Cycle Pattern Name",
+      "placeholder": "Cycle Pattern Name"
     },
     "description": {
-      "label": "Cycle pattern description",
-      "placeholder": "Cycle pattern description"
+      "label": "Cycle Pattern Description",
+      "placeholder": "Cycle Pattern Description"
     }
   },
   "information": {
-    "title": "Cycle pattern information",
+    "title": "Cycle Pattern Information",
     "monitoringTime": {
-      "label": "Surveillance time"
+      "label": "Surveillance Time"
     },
-    "totalMonitoringTime": "Total surveillance time"
+    "totalMonitoringTime": "Total Surveillance Time"
   },
   "actions": {
     "add": "Add",
@@ -29,19 +29,19 @@
   "table": {
     "columns": {
       "order": "Order",
-      "monitoringTime": "Surveillance time"
+      "monitoringTime": "Surveillance Time"
     },
-    "empty": "No cycle pattern information."
+    "empty": "No Cycle Pattern Information."
   },
   "unit": {
-    "minuteWithValue": "{{value}} min"
+    "minuteWithValue": "{{value}} Min"
   },
   "validation": {
-    "nameMaxLength": "Cycle pattern name must be 20 characters or less",
-    "nameInvalidChars": "Cycle pattern name contains prohibited characters",
-    "nameRequired": "Cycle pattern name has not been entered",
-    "noteMaxLength": "Cycle pattern description must be 50 characters or less",
-    "noteInvalidChars": "Cycle pattern description contains prohibited characters",
-    "totalTimeInvalid": "Set the total surveillance time for the cycle pattern information to 30 or 60 minutes"
+    "nameMaxLength": "Cycle Pattern Name Must Be 20 Characters Or Less",
+    "nameInvalidChars": "Cycle Pattern Name Contains Prohibited Characters",
+    "nameRequired": "Cycle Pattern Name Has Not Been Entered",
+    "noteMaxLength": "Cycle Pattern Description Must Be 50 Characters Or Less",
+    "noteInvalidChars": "Cycle Pattern Description Contains Prohibited Characters",
+    "totalTimeInvalid": "Set The Total Surveillance Time For The Cycle Pattern Information To 30 Or 60 Minutes"
   }
 }

@@ -13,7 +13,8 @@
     "backToList": "一覧へ戻る",
     "register": "登録",
     "renew": "更新",
-    "update": "更新"
+    "update": "更新",
+    "newRegistration": "新規登録"
   },
   "empty": {
     "select": "オプションがまだありません。"

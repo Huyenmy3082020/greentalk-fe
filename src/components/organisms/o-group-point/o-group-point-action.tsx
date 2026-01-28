@@ -1,11 +1,10 @@
-import { PlusIcon } from "lucide-react";
 import React from "react";
 import { useTranslation } from "react-i18next";
 
 import type { PointGroupList } from "@/types";
 import type { Table } from "@tanstack/react-table";
 
-import { AButton } from "@/components/atoms/a-button";
+import { AButton, AButtonCreate } from "@/components/atoms/a-button";
 import { ASelect } from "@/components/atoms/a-select";
 
 const POINT_TYPE_OPTIONS = [
@@ -54,9 +53,7 @@ export const OPointGroupToolbarActions = ({
         </AButton>
       </div>
 
-      <AButton iconLeft={<PlusIcon />} onClick={onClickCreate}>
-        {t("newRegistration")}
-      </AButton>
+      <AButtonCreate onClick={onClickCreate} />
     </div>
   );
 };

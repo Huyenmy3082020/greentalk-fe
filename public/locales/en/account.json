@@ -28,16 +28,16 @@
       "set": "Set"
     },
     "validation": {
-      "requiredCurrentPassword": "Current password is required.",
-      "passwordMaxLength": "Current password must not exceed 32 characters.",
-      "passwordInvalidChars": "Current password contains prohibited characters.",
-      "requiredNewPassword": "New password is required.",
-      "newPasswordMaxLength": "New password must not exceed 32 characters.",
-      "newPasswordInvalidChars": "New password contains prohibited characters.",
-      "requiredConfirmNewPassword": "New password (confirmation) is required.",
-      "passwordMismatch": "The new password and confirmation password do not match.",
-      "confirmNewPasswordMaxLength": "Confirm password must not exceed 32 characters.",
-      "confirmNewPasswordInvalidChars": "Confirm password contains prohibited characters."
+      "requiredCurrentPassword": "Current Password Is Required.",
+      "passwordMaxLength": "Current Password Must Not Exceed 32 Characters.",
+      "passwordInvalidChars": "Current Password Contains Prohibited Characters.",
+      "requiredNewPassword": "New Password Is Required.",
+      "newPasswordMaxLength": "New Password Must Not Exceed 32 Characters.",
+      "newPasswordInvalidChars": "New Password Contains Prohibited Characters.",
+      "requiredConfirmNewPassword": "New Password (Confirmation) Is Required.",
+      "passwordMismatch": "The New Password And Confirmation Password Do Not Match.",
+      "confirmNewPasswordMaxLength": "Confirm Password Must Not Exceed 32 Characters.",
+      "confirmNewPasswordInvalidChars": "Confirm Password Contains Prohibited Characters."
     }
   },
   "alarmSettings": {

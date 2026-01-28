@@ -588,7 +588,7 @@ export const dashboardRouteConfig: RouteConfig[] = [
         menuId: 999,
         path: ROUTES.DASHBOARD.UTILITY.USER_LIST,
         title: "sidebar.utility.userSettings",
-        breadcrumbTitle: "breadcrumb.userList",
+        breadcrumbTitle: "breadcrumb.utility.userList",
         showInSidebar: true,
         component: UserListPage,
         children: [
@@ -598,7 +598,9 @@ export const dashboardRouteConfig: RouteConfig[] = [
             path: ROUTES.DASHBOARD.UTILITY.USER_EDIT,
             getBreadcrumbTitle: ({ search }) => {
               const uid = getSearchParamValue(search, "uid");
-              return uid !== null && uid !== "" ? "breadcrumb.userCreate" : "breadcrumb.userUpdate";
+              return uid !== null && uid !== ""
+                ? "breadcrumb.utility.userCreate"
+                : "breadcrumb.utility.userUpdate";
             },
             title: "sidebar.utility.userUpdate",
             showInSidebar: true,

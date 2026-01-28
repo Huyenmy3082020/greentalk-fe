@@ -1,5 +1,4 @@
 import { useQueryClient } from "@tanstack/react-query";
-import { PlusIcon } from "lucide-react";
 import * as React from "react";
 import { useTranslation } from "react-i18next";
 
@@ -7,7 +6,7 @@ import type { ATableRowAction } from "@/components/atoms/a-table";
 import type { DeviceFilterQuery, Device } from "@/types";
 import type { Table } from "@tanstack/react-table";
 
-import { AButton, AButtonDeleteRows, AButtonFilter } from "@/components/atoms/a-button";
+import { AButtonDeleteRows, AButtonFilter, AButtonCreate } from "@/components/atoms/a-button";
 import { MInputSearch } from "@/components/molecules/m-input-search";
 import { QUERY_KEYS } from "@/lib/configs";
 
@@ -82,10 +81,7 @@ export const ODeviceToolbarActions = ({
         />
 
         <AButtonFilter open={openFilter} onClick={() => onOpenFilter(!openFilter)} />
-
-        <AButton iconLeft={<PlusIcon />} onClick={onClickCreate}>
-          {t("newRegistration")}
-        </AButton>
+        <AButtonCreate onClick={onClickCreate} />
       </div>
     </div>
   );

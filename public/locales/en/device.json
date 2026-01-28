@@ -4,11 +4,10 @@
   "makerName": "Manufacturer",
   "deviceProductName": "Device Product Name (Model Number)",
   "deviceParentName": "Father Device Name",
-  "newRegistration": "New Registration",
   "deviceSetting": "Setting Items",
   "deviceSettingSize": "Device Setting Amount",
   "pointSettingSize": "Point Setting Amount",
   "deviceDeleteRestrictedDialog": {
-    "description": "Please unregister the child device before attempting to delete it again."
+    "description": "Please Unregister The Child Device Before Attempting To Delete It Again."
   }
 }
