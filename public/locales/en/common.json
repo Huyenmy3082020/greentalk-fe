@@ -123,6 +123,12 @@
     "goDashboard": "Go To Dashboard",
     "goLogin": "Go To Login"
   },
+  "systemError": {
+    "title": "System Error",
+    "description": "A System Error Has Occurred.",
+    "description1": "Please Contact The System Administrator.",
+    "backToLogin": "Back To Login"
+  },
   "sessionError": {
     "title": "Session Time Out",
     "description": "Your Page Session Was Not Issued Correctly Or Has Expired.",

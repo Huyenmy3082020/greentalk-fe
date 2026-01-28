@@ -130,6 +130,12 @@
     "errorTitle": "Đã có lỗi xảy ra",
     "tryAgain": "Vui lòng thử lại hoặc kiểm tra console để biết chi tiết."
   },
+  "systemError": {
+    "title": "Lỗi hệ thống",
+    "description": "Đã xảy ra lỗi hệ thống.",
+    "description1": "Vui lòng liên hệ với quản trị viên hệ thống của bạn.",
+    "backToLogin": "Quay lại trang đăng nhập"
+  },
   "errorHandle": {
     "timeoutError": "Yêu cầu đã hết thời gian. Vui lòng thử lại.",
     "networkError": "Lỗi mạng. Vui lòng kiểm tra kết nối của bạn.",

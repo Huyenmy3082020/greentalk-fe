@@ -104,6 +104,8 @@ export const ROUTES = {
     ROOT: "/auth",
     LOGIN: "/auth/login",
   },
+  //System Error
+  SYSTEM_ERROR: "/system/error",
   // Dashboard
   DASHBOARD: {
     ROOT: "/",
