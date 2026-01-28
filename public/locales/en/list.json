@@ -1,24 +1,26 @@
 {
+  "search": "Search",
+  "filter": "Filter",
+  "reset": "Reset",
   "pointName": "Point Name",
   "pointType": "Type",
-  "pointStatus": "Operating Status",
-  "subPointStatus": "(Status Devices)",
-  "pulseValue": "Metered Value",
-  "subPulseValue": "(Metering Devices)",
-  "analogValue": "Measured/Set Value",
-  "subAnalogValue": "(Measurement Devices)",
+  "pointStatus": "Operational Status",
+  "subPointStatus": "(Device)",
+  "pulseValue": "Quantitative Value",
+  "subPulseValue": "(Quantitive Equipment)",
+  "analogValue": "Observed Value",
+  "subAnalogValue": "(Observing Equipment)",
   "operationLock": "Operation Lock",
-  "subOperationLock": "(DO/AO Devices)",
-  "pointSecession": "Device Disconnection",
-  "alert": "Alarm",
-  "lastUpdate": "Last Data Update Time",
-  "filter": "Filter",
+  "subOperationLock": "(Do/Ao Device)",
+  "pointSecession": "Device Removal",
+  "alert": "Alert",
+  "lastUpdate": "Last Update",
   "communicationError": "Error",
   "filterCollapsible": {
     "group": "Group",
-    "status": "Status Devices",
-    "type": "Point Type",
-    "alarm": "Alarm"
+    "pointStatusList": "Operational Status (Device)",
+    "typeList": "Type",
+    "alertList": "Alert"
   },
   "detail": {
     "basicInfo": {
@@ -69,5 +71,55 @@
       "measuredOrSetValue": "Measured/Set Value"
     },
     "backToList": "Back To List"
+  },
+  "lock": {
+    "locking": "Locking"
+  },
+  "secession": {
+    "disconnected": "Disconnected",
+    "connected": "Connected"
+  },
+  "alerts": {
+    "noAlert": "No Alert",
+    "none": "None",
+    "normal": "Normal",
+    "abnormal": "Abnormal",
+    "alarm": "Alarm",
+    "idi00": "Normal",
+    "idi0null": "Abnormal",
+    "idi10": "Alarm",
+    "idi1null": "Abnormal",
+    "idi11": "Alarm",
+    "idi0null1": "Abnormal",
+    "al100": "Notice",
+    "al200": "Attention",
+    "al300": "Alert",
+    "al400": "Severe Alarm"
+  },
+  "pointsStatus": {
+    "normal": "Normal",
+    "communicationError": "Communication Error",
+    "startingUp": "Starting Up",
+    "abnormal": "Abnormal",
+    "off": "OFF",
+    "onl": "ONL"
+  },
+  "noType": "Unknown",
+  "alertSelect": {
+    "noAlert": "No Alert",
+    "normal": "Normal",
+    "abnormal": "Abnormal",
+    "alarm": "Alarm",
+    "idi00": "Normal / Normal",
+    "idi0null": "Normal / Abnormal",
+    "idi10": "Alarm / Normal",
+    "idi1null": "Alarm / Abnormal",
+    "idi11": "Alarm / Alarm",
+    "idi0null1": "Normal / Normal / Alarm",
+    "idi001": "Normal / Abnormal / Alarm",
+    "al100": "Notice",
+    "al200": "Attention",
+    "al300": "Alert",
+    "al400": "Severe Alarm"
   }
 }

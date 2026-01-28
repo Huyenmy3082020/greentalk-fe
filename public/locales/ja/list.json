@@ -5,21 +5,23 @@
   "subPointStatus": "(状態系機器)",
   "pulseValue": "計量値",
   "subPulseValue": "(計量系機器)",
-  "analogValue": "計測値/設定値",
+  "analogValue": "計測値／設定値",
   "subAnalogValue": "(計測系機器)",
   "operationLock": "操作ロック",
-  "subOperationLock": "(Do/Ao機器)",
+  "subOperationLock": "(Do／Ao機器)",
   "pointSecession": "機器離脱",
   "alert": "警報",
   "lastUpdate": "最新データ取得日時",
   "filter": "フィルター",
+  "search": "ポイント名称",
   "communicationError": "通信異常",
   "filterCollapsible": {
-    "group": "グループ",
-    "status": "動作状態 (状態系機器)",
-    "type": "種類",
-    "alarm": "警報"
+    "group": "テストグループ",
+    "pointStatusList": "正常",
+    "typeList": "種類",
+    "alertList": "警報"
   },
+
   "detail": {
     "basicInfo": {
       "title": "基本情報",
@@ -69,5 +71,55 @@
       "measuredOrSetValue": "計測値／設定値"
     },
     "backToList": "一覧へ戻る"
-  }
+  },
+  "lock": {
+    "locking": "ロック中"
+  },
+  "secession": {
+    "disconnected": "離脱",
+    "connected": "接続"
+  },
+  "pointsStatus": {
+    "normal": "正常",
+    "communicationError": "通信異常",
+    "startingUp": "起動中",
+    "abnormal": "異常",
+    "off": "オフ",
+    "onl": "オン"
+  },
+  "alerts": {
+    "noAlert": "警報なし",
+    "none": "なし",
+    "normal": "正常",
+    "abnormal": "異常",
+    "alarm": "正常／正常",
+    "idi00": "正常／異常",
+    "idi0null": "正常／異常",
+    "idi10": "警報／正常",
+    "idi1null": "警報／異常",
+    "idi11": "警報／警報",
+    "idi0null1": "正常／異常／警報",
+    "al100": "軽注意報発生中",
+    "al200": "重注意報発生中",
+    "al300": "軽警報発生中",
+    "al400": "重警報発生中"
+  },
+  "alertSelect": {
+    "noAlert": "警報なし",
+    "normal": "正常",
+    "abnormal": "異常",
+    "alarm": "警報",
+    "idi00": "正常／正常",
+    "idi0null": "正常／異常",
+    "idi10": "警報／正常",
+    "idi1null": "警報／異常",
+    "idi11": "警報／警報",
+    "idi0null1": "正常／正常／警報",
+    "idi001": "正常／異常／警報",
+    "al100": "軽注意報発生中",
+    "al200": "重注意報発生中",
+    "al300": "軽警報発生中",
+    "al400": "重警報発生中"
+  },
+  "noType": "不明"
 }
