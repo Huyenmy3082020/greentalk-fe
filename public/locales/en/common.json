@@ -11,7 +11,7 @@
     "apply": "Apply",
     "deleteCount": "Delete ({{count}})",
     "backToList": "Back To List",
-    "register": "Register",
+    "register": "Registration",
     "renew": "Renew",
     "update": "Update",
     "newRegistration": "New Registration"
@@ -87,7 +87,7 @@
       "deviceSettings": "Device Settings",
       "pointSettings": "Point Settings",
       "pointInfoEdit": "Point Update",
-      "pointInfoEditComplete": "Point Update",
+      "pointInfoEditComplete": "Point Update Completion",
       "pointGroupSettings": "Point Group Settings",
       "userSettings": "User Settings",
       "monitoringSettings": "Monitoring Settings",
@@ -105,7 +105,7 @@
     "utility": {
       "pointInfoList": "Point List",
       "pointInfoRegister": "Point Registration",
-      "pointInfoUpdate": "Point Update Completion",
+      "pointInfoUpdate": "Point Update",
       "cyclePatternList": "Cycle Pattern List",
       "cyclePatternCreate": "Cycle Pattern Registration",
       "cyclePatternEdit": "Cycle Pattern Update",
@@ -237,7 +237,7 @@
   },
   "timeUnit": {
     "second": "Second",
-    "minute": "Minute",
+    "minute": "Min",
     "hour": "Hour",
     "day": "Day",
     "week": "Week",

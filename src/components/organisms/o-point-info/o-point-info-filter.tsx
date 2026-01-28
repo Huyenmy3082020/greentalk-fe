@@ -28,8 +28,8 @@ export const OPointInfoFilter = ({ filter, open, onFilter, onRest, onOpenChange 
   const pointGroupOptions: ASelectOption[] = React.useMemo(() => {
     return (
       pointGroups?.map((item) => ({
-        value: item.id.toString(),
-        label: item.name,
+        value: item?.id?.toString() || "",
+        label: item?.name || "ー",
       })) ?? []
     );
   }, [pointGroups]);
@@ -37,8 +37,8 @@ export const OPointInfoFilter = ({ filter, open, onFilter, onRest, onOpenChange 
   const pointTypeOptions: AMultiSelectOption[] = React.useMemo(() => {
     return (
       pointTypes?.map((item) => ({
-        value: item.pointTypeId.toString(),
-        label: item.pointTypeName,
+        value: item?.pointTypeId?.toString() || "",
+        label: item?.pointTypeName || "ー",
       })) ?? []
     );
   }, [pointTypes]);
@@ -46,8 +46,8 @@ export const OPointInfoFilter = ({ filter, open, onFilter, onRest, onOpenChange 
   const unitOptions: AMultiSelectOption[] = React.useMemo(() => {
     return (
       units?.map((item) => ({
-        value: item.unitId.toString(),
-        label: item.unitName,
+        value: item?.unitId?.toString() || "",
+        label: item?.unitName || "ー",
       })) ?? []
     );
   }, [units]);

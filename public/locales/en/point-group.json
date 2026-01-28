@@ -43,14 +43,14 @@
     "pointGroupRegister": "Point Group Register"
   },
   "validation": {
-    "groupNameRequired": "Group Name Is Required",
-    "groupDescriptionRequired": "Group Description Is Required",
-    "groupTypeRequired": "Group Type Is Required",
-    "parentGroupRequired": "Parent Group Is Required",
-    "groupDescriptionMaxLength": "Group Description Must Be Less Than 50 Characters",
-    "groupNameMaxLength": "Group Name Must Be Less Than 20 Characters",
-    "groupDescriptionLineOver": "Group Description Must Be Less Than 10 Lines",
-    "groupDescriptionProhibition": "Group Description Cannot Contain Special Characters",
-    "groupNameProhibition": "Group Name Cannot Contain Special Characters"
+    "groupNameRequired": "Group name is required",
+    "groupDescriptionRequired": "Group description is required",
+    "groupTypeRequired": "Group type is required",
+    "parentGroupRequired": "Parent group is required",
+    "groupDescriptionMaxLength": "Group description must be less than 50 characters",
+    "groupNameMaxLength": "Group name must be less than 20 characters",
+    "groupDescriptionLineOver": "Group description must be less than 10 lines",
+    "groupDescriptionProhibition": "Group description cannot contain special characters",
+    "groupNameProhibition": "Group name cannot contain special characters"
   }
 }
