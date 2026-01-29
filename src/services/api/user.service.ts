@@ -54,7 +54,7 @@ export const userService = {
    * Update email config for user
    */
   async updateEmailConfig(id: string, payload: EmailPointConfig): Promise<ApiResponse<void>> {
-    return await put<void>(API_ENDPOINTS.ACCOUNT.UPDATE_EMAIL_CONFIG(id), payload);
+    return await post<void>(API_ENDPOINTS.ACCOUNT.UPDATE_EMAIL_CONFIG(id), payload);
   },
   /**
    * Get email config detail for user

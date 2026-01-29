@@ -234,28 +234,30 @@ export const OUserEdit = () => {
           value={activeTab}
           onChange={setActiveTab}
           className="w-full flex-1 gap-0 overflow-hidden"
-          actionSlot={
-            <div className="flex items-center gap-3">
-              <AButton
-                type="button"
-                variant="outline"
-                className={cn("px-8 h-10", "border-gray-300 hover:bg-gray-100")}
-                onClick={handleCancel}
-              >
-                {tUser("buttons.cancel")}
-              </AButton>
-              <AButton
-                type="button"
-                className="bg-primary hover:bg-primary/90 text-primary-foreground px-8 h-10"
-                onClick={handleSubmit}
-                loading={isSubmitting}
-                disabled={isSubmitting}
-              >
-                {tUser("buttons.register")}
-              </AButton>
-            </div>
-          }
         />
+
+        {/* Action buttons footer */}
+        <div className="sticky bottom-0 bg-white border-t border-gray-200 px-6 py-4">
+          <div className="flex items-center justify-end gap-3">
+            <AButton
+              type="button"
+              variant="outline"
+              className={cn("px-8 h-10", "border-gray-300 hover:bg-gray-100")}
+              onClick={handleCancel}
+            >
+              {tUser("buttons.cancel")}
+            </AButton>
+            <AButton
+              type="button"
+              className="bg-primary hover:bg-primary/90 text-primary-foreground px-8 h-10"
+              onClick={handleSubmit}
+              loading={isSubmitting}
+              disabled={isSubmitting}
+            >
+              {tUser("buttons.register")}
+            </AButton>
+          </div>
+        </div>
       </div>
     </div>
   );
