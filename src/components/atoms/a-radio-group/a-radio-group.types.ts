@@ -5,7 +5,7 @@ import type { HTMLAttributes } from "react";
 export type ARadioGroupVariant = VariantProps<typeof radioGroupVariants>["variant"];
 export type ARadioGroupSize = VariantProps<typeof radioGroupItemVariants>["size"];
 
-export type RadioItem = {
+export type ARadioItem = {
   id: string;
   label: string;
   value: string;
@@ -33,7 +33,7 @@ export type ARadioGroupProps = {
   /** Additional className. */
   className?: string;
   /** Item list in radio group */
-  items?: RadioItem[];
+  items?: ARadioItem[];
 } & Omit<
   HTMLAttributes<HTMLDivElement>,
   "onChange" | "dir" | "value" | "defaultValue" | "disabled"

@@ -32,4 +32,7 @@ export type ADialogProps = {
   isLoading?: boolean;
   /** Custom footer content. If provided, overrides the default buttons. */
   footer?: React.ReactNode;
+  classNames?: {
+    trigger?: string;
+  };
 };
