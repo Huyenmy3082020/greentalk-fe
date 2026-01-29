@@ -41,8 +41,6 @@ export const SoftPointForm = ({ form, isEditing }: Props) => {
       ],
     });
 
-  console.log("calcPoints", form.watch("calcPoints"));
-
   const { data: dataTypeList, isLoading: isDataTypeLoading } = useDataTypeQuery({});
   const { data: functionTypeList, isLoading: isFunctionTypeLoading } = useFunctionTypeListQuery({
     params: {
@@ -78,8 +76,8 @@ export const SoftPointForm = ({ form, isEditing }: Props) => {
     () =>
       unitList.map((unit) => ({
         ...unit,
-        value: String(unit.unitId),
-        label: unit.unitName,
+        value: String(unit?.unitId ?? ""),
+        label: unit?.unitName ?? "ー",
       })),
     [unitList],
   );
@@ -251,8 +249,8 @@ export const SoftPointForm = ({ form, isEditing }: Props) => {
         </div>
       </FieldGroup>
       {/* Section 2 */}
-      <FieldGroup className="flex-row items-center">
-        <Body1>{t("fields.displaySettings")}</Body1>
+      <FieldGroup className="flex-row items-start">
+        <Body1 className="mt-[15px]">{t("fields.displaySettings")}</Body1>
         <div className="grid grid-cols-2 gap-4 w-max">
           <Controller
             name="softIntegerNumber"

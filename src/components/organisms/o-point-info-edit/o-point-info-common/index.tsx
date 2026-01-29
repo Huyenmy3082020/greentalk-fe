@@ -59,8 +59,8 @@ export const OPointInfoCommon = ({ form }: OPointInfoCommonProps) => {
           </ABadge>
         )}
       </div>
-      <FieldGroup className="flex-row flex-wrap items-center gap-x-8 gap-y-4">
-        <Body1>{t("fields.displaySettings")}</Body1>
+      <FieldGroup className="flex-row flex-wrap items-start gap-x-8 gap-y-4">
+        <Body1 className="mt-[15px]">{t("fields.displaySettings")}</Body1>
         <div className="grid grid-cols-2 gap-4 w-max">
           <Controller
             name="deviceIntegerNumber"
