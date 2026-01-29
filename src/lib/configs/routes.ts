@@ -143,9 +143,9 @@ export const ROUTES = {
 
     // Alarm
     ALARM: {
-      ROOT: "/alert",
-      HISTORY: "alert",
-      POPUP: "/alert/alertPopup",
+      ROOT: "/alarm",
+      HISTORY: "/alarm/alert",
+      POPUP: "/alarm/alertPopup",
     },
 
     // Reports
