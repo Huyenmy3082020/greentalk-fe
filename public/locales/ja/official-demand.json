@@ -1,0 +1,27 @@
+{
+  "actual": {
+    "title": "[{{pointName}}]{{date}}のデマンド実績",
+    "comparisonDate": "比較日時選択"
+  },
+  "anticipation": {
+    "title": "[{{pointName}}] {{from}}〜{{to}} のデマンド予測状況",
+    "time": "{{year}}年{{month}}月{{day}}日{{hour}}:{{minute}}現在"
+  },
+  "cautionMessage": {
+    "0": "警報、ネットワーク異常は\n発生していません",
+    "1": "電力デマンド警報レベル１発生中\n必要のない電気の使用は控えましょう",
+    "2": "電力デマンド警報レベル２発生中\n必要のない電気の使用は控えましょう",
+    "3": "電力デマンド警報レベル３発生中\n必要のない電気の使用は控えましょう",
+    "4": "電力デマンド警報レベル４発生中\n必要のない電気の使用は控えましょう",
+    "5": "ネットワーク異常発生中\nデータが取得できません",
+    "7": "デマンド予測が行われていない\n可能性があります",
+    "10": "現在の時間は監視されていません"
+  },
+  "stats": {
+    "utilizationRate": "使用率",
+    "predictedDemandValue": "予想デマンド値",
+    "targetDemandValue": "目標デマンド値",
+    "currentInstantaneousPower": "現在の瞬時電力",
+    "currentDemandValue": "現在のデマンド値"
+  }
+}

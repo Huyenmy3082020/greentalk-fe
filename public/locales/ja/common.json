@@ -14,7 +14,8 @@
     "register": "登録",
     "renew": "更新",
     "update": "更新",
-    "newRegistration": "新規登録"
+    "newRegistration": "新規登録",
+    "pointSelection": "ポイント選択"
   },
   "empty": {
     "select": "オプションがまだありません。"
@@ -103,6 +104,9 @@
     }
   },
   "breadcrumb": {
+    "simpleGraph": {
+      "simpleDemand": "デマンドグラフ簡易AP"
+    },
     "utility": {
       "deviceList": "デバイス一覧",
       "userList": "ユーザ一ー覧",

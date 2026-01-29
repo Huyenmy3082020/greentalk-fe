@@ -16,3 +16,4 @@ export * from "./point.types";
 export * from "./device.types";
 export * from "./function-type.types";
 export * from "./alarm.type";
+export * from "./official-demand.types";

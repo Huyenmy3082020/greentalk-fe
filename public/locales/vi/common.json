@@ -14,7 +14,8 @@
     "register": "Đăng ký",
     "renew": "Gia hạn",
     "update": "Cập nhật",
-    "newRegistration": "Tạo mới"
+    "newRegistration": "Tạo mới",
+    "pointSelection": "Lựa chọn điểm"
   },
   "empty": {
     "select": "Chưa có lựa chọn."
@@ -102,6 +103,9 @@
     }
   },
   "breadcrumb": {
+    "simpleGraph": {
+      "simpleDemand": "Biểu đồ nhu cầu đơn giản"
+    },
     "utility": {
       "deviceList": "Danh sách thiết bị",
       "userList": "Danh sách người dùng",
