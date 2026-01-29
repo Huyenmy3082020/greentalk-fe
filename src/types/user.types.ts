@@ -13,7 +13,7 @@ export interface UserRequest {
   userId: string;
   userName: string;
   userType: number;
-  userPasswd: string;
+  userPasswd?: string;
   menuItemIds: number[];
   groupIds: number[];
 }

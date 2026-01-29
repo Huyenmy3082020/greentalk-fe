@@ -10,7 +10,7 @@ import { OAlarmSettingsTab } from "../o-account-settings/o-alarm-settings-tab";
 import { OUserEditBasicTab } from "./o-user-edit-basic-tab";
 import { userSchema, type UserFormData } from "./o-user-schema";
 
-import type { EmailPointConfig, UserRequest } from "@/types";
+import type { EmailPointConfig } from "@/types";
 
 import { AButton } from "@/components/atoms/a-button";
 import { ATabs } from "@/components/atoms/a-tabs";
@@ -135,15 +135,28 @@ export const OUserEdit = () => {
 
   /**
    * Build UserRequest payload from form data
+   * @param data - Form data
+   * @param isUpdate - If true, excludes userPasswd from payload
    */
-  const buildUserPayload = (data: UserFormData): UserRequest => ({
-    userId: data.userId,
-    userName: data.userName,
-    userType: Number(data.userType),
-    userPasswd: data.password,
-    menuItemIds: data.menuItemId,
-    groupIds: data.selectedGroups.map(Number),
-  });
+  const buildUserPayload = (data: UserFormData, isUpdate = false) => {
+    const basePayload = {
+      userId: data.userId,
+      userName: data.userName,
+      userType: Number(data.userType),
+      menuItemIds: data.menuItemId,
+      groupIds: data.selectedGroups.map(Number),
+    };
+
+    // Include password only for create requests
+    if (isUpdate) {
+      return basePayload;
+    }
+
+    return {
+      ...basePayload,
+      userPasswd: data.password,
+    };
+  };
 
   /**
    * Transform form email configs to API EmailPointConfig format
@@ -175,13 +188,15 @@ export const OUserEdit = () => {
    */
   const handleSubmit = form.handleSubmit(async (data) => {
     try {
-      const userPayload = buildUserPayload(data);
-
       if (activeTab === "basicSettings") {
         // Case 1 & 2: Basic tab - create or update user
         if (isUpdateMode && uid) {
+          // Build payload without password for update
+          const userPayload = buildUserPayload(data, true);
           await updateUser({ dto: userPayload, id: uid });
         } else {
+          // Build payload with password for create
+          const userPayload = buildUserPayload(data, false);
           await createUser(userPayload);
         }
       } else if (activeTab === "alarmSettings") {
@@ -195,8 +210,7 @@ export const OUserEdit = () => {
           });
         } else {
           // Case 3: Create user with alarm settings
-          // For new user, we first create the user, then the email config
-          // will be associated after user creation
+          const userPayload = buildUserPayload(data, false);
           await createUser(userPayload);
         }
       }
