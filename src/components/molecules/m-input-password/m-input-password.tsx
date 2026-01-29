@@ -22,7 +22,7 @@ export const MInputPassword = React.forwardRef<HTMLInputElement, MInputPasswordP
     return (
       <div className="relative">
         <AInput ref={ref} type={inputType} className={cn("pr-9", className)} {...props} />
-        {disabledEyes ? null : (
+        {!disabledEyes && (
           <AButton
             variant="ghost"
             type="button"
