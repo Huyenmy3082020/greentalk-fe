@@ -24,17 +24,6 @@ export function getOUserListColumns({
   return [
     {
       id: "select",
-      header: ({ table }) => (
-        <ACheckbox
-          checked={
-            table.getIsAllPageRowsSelected() ||
-            (table.getIsSomePageRowsSelected() && "indeterminate")
-          }
-          onCheckedChange={(value) => table.toggleAllPageRowsSelected(!!value)}
-          aria-label="Select all"
-          className="translate-y-0.5 size-5 border-[1.5px]"
-        />
-      ),
       cell: ({ row }) => (
         <ACheckbox
           checked={row.getIsSelected()}
@@ -55,13 +44,6 @@ export function getOUserListColumns({
       header: ({ column }) => <ATableColumnHeader column={column} label={t("userId")} />,
       enableColumnFilter: false,
       enableHiding: false,
-    },
-
-    {
-      accessorKey: "userName",
-      size: 260,
-      minSize: 260,
-      header: ({ column }) => <ATableColumnHeader column={column} label={t("userName")} />,
       cell: ({ row }) => {
         const { userName, userId } = row.original;
 
@@ -79,6 +61,13 @@ export function getOUserListColumns({
           </div>
         );
       },
+    },
+
+    {
+      accessorKey: "userName",
+      size: 260,
+      minSize: 260,
+      header: ({ column }) => <ATableColumnHeader column={column} label={t("userName")} />,
       enableColumnFilter: true,
       enableHiding: false,
     },
@@ -99,15 +88,11 @@ export function getOUserListColumns({
       minSize: 140,
       header: ({ column }) => <ATableColumnHeader column={column} label={t("alertPopup")} />,
       cell: ({ row }) => {
-        const enabled = row.original.userPopupEffective;
+        const enabled = row.original.userPopupEffective === "1";
 
         return (
           <div className="flex">
-            {enabled ? (
-              <Circle className="size-4 text-primary" />
-            ) : (
-              <X className="size-4 text-muted-foreground" />
-            )}
+            {enabled ? <Circle className="size-4" /> : <X className="size-4" />}
           </div>
         );
       },

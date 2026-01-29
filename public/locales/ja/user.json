@@ -1,8 +1,8 @@
 {
   "userId": "ユーザーID",
-  "userName": "ユーザー名",
+  "userName": "ユーザー名称",
   "mailAddress": "メールアドレス",
-  "alertPopup": "アラートポップアップ",
+  "alertPopup": "警報ポップアップ",
   "initialize": "初期化",
   "confirmDelete": {
     "title": "タイトル",
@@ -12,7 +12,7 @@
   },
   "fields": {
     "userId": "ユーザーID",
-    "userName": "ユーザー名",
+    "userName": "ユーザー名称",
     "password": "パスワード",
     "userType": "ユーザー種別"
   },
