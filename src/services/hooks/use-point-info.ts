@@ -83,18 +83,28 @@ export const usePointInfoMutations = () => {
     onSuccess: async () => {
       await invalidatePointInfoList();
     },
+    onError: (error: AppError) => {
+      handleError(error, true);
+    },
   });
 
   const updateMutation = useMutation({
     mutationFn: (payload: PointInfo) => pointInfoService.updatePointInfo(payload),
-    onSuccess: async () => {
+    onSuccess: async ({ data }) => {
       await invalidatePointInfoList();
+      queryClient.invalidateQueries({
+        queryKey: QUERY_KEYS.POINT_INFO.GET_DETAIL(String(data?.pointId)),
+      });
+    },
+    onError: (error: AppError) => {
+      handleError(error, true);
     },
   });
 
   const deleteMutation = useMutation({
     mutationFn: (pointInfoIds: string[]) => pointInfoService.deletePointInfo(pointInfoIds),
     onSuccess: async (data: ApiResponse<void>) => {
+      notification.success(data?.message);
       await invalidatePointInfoList();
       notification.success(data.message);
     },
@@ -112,7 +122,7 @@ export const usePointInfoMutations = () => {
     // Update
     update: (
       payload: PointInfo,
-      options?: Omit<MutateOptions<ApiResponse<PointInfo>, Error, PointInfo>, "mutationFn">,
+      options?: Omit<MutateOptions<ApiResponse<PointInfo>, AppError, PointInfo>, "mutationFn">,
     ) => updateMutation.mutateAsync(payload, { ...options }),
     isUpdating: updateMutation.isPending,
     updateError: updateMutation.error,

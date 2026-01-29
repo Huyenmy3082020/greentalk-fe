@@ -48,7 +48,7 @@
     "decimalNumberRequired": "Display setting: a decimal value is required.",
     "decimalNumberMin": "A decimal value must be greater than or equal to 0.",
     "integerNumberMax": "An integer value must be less than 9.",
-    "decimalNumberMax": "A decimal value must be less than 9.",
+    "decimalNumberMax": "Please enter a decimal value between 0 and 4.",
     "integerNumberInteger": "The value must be an integer.",
     "decimalNumberInteger": "The value must be an integer.",
     "coefficientRequired": "Coefficient is required.",
