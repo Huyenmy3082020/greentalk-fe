@@ -1,12 +1,13 @@
 import { useTranslation } from "react-i18next";
+import { useLocation } from "react-router";
 
 import { ALogo } from "@/components/atoms/a-logo";
 import { ALogoCompany } from "@/components/atoms/a-logo/a-logo-company";
-import { H1, Subtitle1 } from "@/components/atoms/a-typography";
+import { H1, H6, Subtitle1 } from "@/components/atoms/a-typography";
 
 const SystemError = () => {
   const { t } = useTranslation("common");
-
+  const { state } = useLocation();
   return (
     <div className="flex min-h-screen flex-col bg-background text-foreground">
       {/* Header */}
@@ -19,9 +20,9 @@ const SystemError = () => {
           {t("systemError.title")}
         </H1>
 
-        <div className="space-y-1 text-center">
-          <Subtitle1 className="leading-7 font-normal">{t("systemError.description")}</Subtitle1>
-          <Subtitle1 className="leading-7 font-normal">{t("systemError.description1")}</Subtitle1>
+        <div className="space-y-6 text-center">
+          <H6 className="leading-7 font-normal">{t("systemError.description")}</H6>
+          <H6 className="leading-7 font-normal">{t("systemError.description1")}</H6>
         </div>
 
         <div className="w-full max-w-2xl rounded-md bg-background p-4 text-sm ">
@@ -35,9 +36,9 @@ const SystemError = () => {
               Exception
             </div>
 
-            <div className="rounded-md border border-border px-3 py-2 h-[200px] font-mono text-sm leading-6 whitespace-pre-wrap overflow-auto">
-              java.lang.NumberFormatException
-            </div>
+            <Subtitle1 className="h-[200px] overflow-auto rounded-md border border-border px-3 py-2 text-sm leading-6 whitespace-normal font-normal">
+              {state?.detail?.message}
+            </Subtitle1>
           </div>
         </div>
       </main>

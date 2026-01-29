@@ -98,14 +98,12 @@ const PointGroupConnectPage = lazy(
 export const ROUTES = {
   NOT_FOUND: "/404",
   FORBIDDEN: "/403",
-  SYSTEN_ERROR: "/500",
+  SYSTEM_ERROR: "/500",
   // Authentication
   AUTH: {
     ROOT: "/auth",
     LOGIN: "/auth/login",
   },
-  //System Error
-  SYSTEM_ERROR: "/system/error",
   // Dashboard
   DASHBOARD: {
     ROOT: "/",
