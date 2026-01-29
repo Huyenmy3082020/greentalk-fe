@@ -120,7 +120,7 @@ export const handleError = (error: unknown, showToast = true): AppError => {
     };
   }
 
-  if (showToast) {
+  if (showToast && appError.code !== ERROR_CODES.UNKNOWN_ERROR) {
     showErrorToast(appError);
   }
 

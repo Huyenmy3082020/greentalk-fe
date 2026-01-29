@@ -1,3 +1,53 @@
-export default function SystemError() {
-  return <div>SystemError</div>;
-}
+import { useTranslation } from "react-i18next";
+import { useLocation } from "react-router";
+
+import { ALogo } from "@/components/atoms/a-logo";
+import { ALogoCompany } from "@/components/atoms/a-logo/a-logo-company";
+import { H1, H6, Subtitle1 } from "@/components/atoms/a-typography";
+
+const SystemError = () => {
+  const { t } = useTranslation("common");
+  const { state } = useLocation();
+  return (
+    <div className="flex min-h-screen flex-col bg-background text-foreground">
+      {/* Header */}
+      <header className="flex h-[var(--header-height)] items-center pt-8 pl-8">
+        <ALogo size="sm" />
+      </header>
+
+      <main className="flex flex-1 flex-col items-center justify-center space-y-6">
+        <H1 className="text-center text-primary" style={{ fontSize: "64px", lineHeight: "1.2" }}>
+          {t("systemError.title")}
+        </H1>
+
+        <div className="space-y-6 text-center">
+          <H6 className="leading-7 font-normal">{t("systemError.description")}</H6>
+          <H6 className="leading-7 font-normal">{t("systemError.description1")}</H6>
+        </div>
+
+        <div className="w-full max-w-2xl rounded-md bg-background p-4 text-sm ">
+          <div className="mb-2 flex gap-4 pb-4">
+            <span className="font-semibold">エラーID</span>
+            <span className="text-muted-foreground">null</span>
+          </div>
+
+          <div className="relative w-full ">
+            <div className="absolute -top-2 left-3 bg-background px-1 text-xs text-muted-foreground">
+              Exception
+            </div>
+
+            <Subtitle1 className="h-[200px] overflow-auto rounded-md border border-border px-3 py-2 text-sm leading-6 whitespace-normal font-normal">
+              {state?.detail?.message}
+            </Subtitle1>
+          </div>
+        </div>
+      </main>
+
+      <footer className="flex h-16 items-center justify-center text-sm font-semibold tracking-widest">
+        <ALogoCompany />
+      </footer>
+    </div>
+  );
+};
+
+export default SystemError;

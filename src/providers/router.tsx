@@ -70,7 +70,7 @@ export const router = createBrowserRouter([
         Component: Forbidden,
       },
       {
-        path: ROUTES.SYSTEN_ERROR,
+        path: ROUTES.SYSTEM_ERROR,
         Component: SystemError,
       },
     ],
