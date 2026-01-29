@@ -99,6 +99,9 @@ export const useCyclePatternMutations = () => {
       await invalidateCyclePatternList();
       notification.success(data?.message);
     },
+    onError: (error: AppError) => {
+      handleError(error, true);
+    },
   });
 
   const deleteManyMutation = useMutation({

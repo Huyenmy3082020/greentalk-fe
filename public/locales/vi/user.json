@@ -22,13 +22,18 @@
     "selectableMenus": "Menu có thể chọn"
   },
   "tabs": {
-    "basicSettings": "Thiết lập cơ bản",
+    "basicSettings": "Thông tin cơ bản",
     "alarmSettings": "Thông tin thiết lập cảnh báo",
     "alarmSettingsPlaceholder": "Nội dung thông tin thiết lập cảnh báo sẽ được hiển thị ở đây"
   },
   "buttons": {
     "cancel": "Hủy",
-    "register": "Đăng ký"
+    "register": "Đăng ký",
+    "bulkSetting": "Chọn tất cả"
+  },
+  "caption": {
+    "registerUserBefore": "Đăng ký làm người dùng GreenTALK. Sau khi điền đầy đủ các trường bắt buộc (được đánh dấu ",
+    "registerUserAfter": "), hãy nhấn nút \"Đăng ký\"."
   },
   "validation": {
     "userIdRequired": "Vui lòng nhập ID người dùng",

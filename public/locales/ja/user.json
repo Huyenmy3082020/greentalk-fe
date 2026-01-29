@@ -28,7 +28,12 @@
   },
   "buttons": {
     "cancel": "中止",
-    "register": "登録"
+    "register": "登録",
+    "bulkSetting": "一括設定"
+  },
+  "caption": {
+    "registerUserBefore": "GreenTALKユーザーを登録します。 必須項目(",
+    "registerUserAfter": ")に記入後、「登録」ボタンを押してください。"
   },
   "validation": {
     "userIdRequired": "ユーザーIDを入力してください",

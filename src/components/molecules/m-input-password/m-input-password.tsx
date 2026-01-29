@@ -8,7 +8,7 @@ import { AInput } from "@/components/atoms/a-input";
 import { cn } from "@/lib/utils";
 
 export const MInputPassword = React.forwardRef<HTMLInputElement, MInputPasswordProps>(
-  ({ className, ...props }, ref) => {
+  ({ className, disabledEyes = false, ...props }, ref) => {
     const [showPassword, setShowPassword] = useState<boolean>(false);
 
     const inputType: React.HTMLInputTypeAttribute = showPassword ? "text" : "password";
@@ -22,17 +22,19 @@ export const MInputPassword = React.forwardRef<HTMLInputElement, MInputPasswordP
     return (
       <div className="relative">
         <AInput ref={ref} type={inputType} className={cn("pr-9", className)} {...props} />
-        <AButton
-          variant="ghost"
-          type="button"
-          size="icon"
-          onClick={handleShowPassword}
-          aria-pressed={showPassword}
-          aria-label="Password"
-          className="size-8 absolute right-2.5 top-1/2 translate-y-[calc(-50%+5px)] [&>svg:not([class*='size-'])]:size-5"
-        >
-          <Icon />
-        </AButton>
+        {disabledEyes ? null : (
+          <AButton
+            variant="ghost"
+            type="button"
+            size="icon"
+            onClick={handleShowPassword}
+            aria-pressed={showPassword}
+            aria-label="Password"
+            className="size-8 absolute right-2.5 top-1/2 translate-y-[calc(-50%+5px)] [&>svg:not([class*='size-'])]:size-5"
+          >
+            <Icon />
+          </AButton>
+        )}
       </div>
     );
   },

@@ -71,6 +71,10 @@ export const QUERY_KEYS = {
   },
   USER: {
     LIST: (filter?: UserFilter) => ["user", "list", { ...filter }] as const,
+    DETAIL: (id: string) => ["user", "detail", id] as const,
+    EMAIL_CONFIG: (id: string) => ["user", "email-config", id] as const,
+    MENU_ITEMS: (userType: number) => ["user", "menu-items", userType] as const,
+    USER_GROUPS: () => ["user", "user-groups"] as const,
   },
   CYCLE_PATTERN: {
     GET_LIST: (payload?: CyclePatternRequest) =>

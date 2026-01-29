@@ -22,21 +22,26 @@
     "selectableMenus": "Selectable Menus"
   },
   "tabs": {
-    "basicSettings": "Basic Settings",
+    "basicSettings": "Basic Information",
     "alarmSettings": "Alarm Settings Info",
     "alarmSettingsPlaceholder": "Alarm Settings Content Will Be Displayed Here"
   },
   "buttons": {
     "cancel": "Cancel",
-    "register": "Registration"
+    "register": "Registration",
+    "bulkSetting": "Bulk Setting"
+  },
+  "caption": {
+    "registerUserBefore": "Register as a GreenTALK user. After filling in the required fields (marked with ",
+    "registerUserAfter": "), press the \"Registration\" button."
   },
   "validation": {
-    "userIdRequired": "User ID is required",
-    "userIdMaxLength": "User ID must be at most 64 characters",
-    "userIdInvalid": "Please Enter A valid email address",
-    "userNameRequired": "User name is required",
-    "userNameMaxLength": "User name must be at most 64 characters",
-    "userNameInvalidChars": "User name contains invalid characters",
+    "userIdRequired": "ID is required",
+    "userIdMaxLength": "User ID must not exceed 16 characters",
+    "userIdInvalidChars": "User Id contains prohibited characters",
+    "userNameRequired": "Username is required",
+    "userNameMaxLength": "Username must not exceed 24 characters",
+    "userNameInvalidChars": "Username contains prohibited characters",
     "passwordRequired": "Password is required",
     "passwordMaxLength": "Password must be at most 32 characters",
     "passwordInvalidChars": "Password contains invalid characters",

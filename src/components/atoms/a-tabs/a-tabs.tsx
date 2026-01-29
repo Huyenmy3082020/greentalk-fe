@@ -32,8 +32,10 @@ export const ATabs = React.forwardRef<HTMLDivElement, ATabsProps>(
         onValueChange={onChange}
         className={cn("w-[400px]", className)}
       >
-        <div className={cn(actionSlot && "flex items-center justify-between gap-4")}>
-          <TabsList className={cn("h-10 bg-transparent p-0 border-0")}>
+        <div
+          className={cn(actionSlot && "flex items-center justify-between gap-4 sm:overflow-auto")}
+        >
+          <TabsList className={cn("h-10 bg-transparent p-0 border-0 sm:overflow-x-auto")}>
             {tabs.map(
               (tab, index) =>
                 !tab.hidden && (
@@ -43,6 +45,7 @@ export const ATabs = React.forwardRef<HTMLDivElement, ATabsProps>(
                     value={tab?.value}
                     disabled={tab.disabled}
                     className={cn(
+                      "sm:w-fit sm:flex-none", // flex-none overrides base flex-1, allowing content-based sizing
                       "cursor-pointer",
                       "inline-flex items-center justify-center gap-2",
                       "group rounded-none border-x-0 border-b-2 border-b-slate-200 min-w-[120px]",
