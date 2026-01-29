@@ -119,7 +119,24 @@ export const useUserMutations = () => {
    */
   const invalidateUserList = async () => {
     await queryClient.invalidateQueries({
-      queryKey: QUERY_KEYS.USER.LIST(),
+      queryKey: ["user", "list"],
+      exact: false,
+    });
+  };
+
+  /**
+   * Invalidate user detail cache
+   */
+  const invalidateUserDetail = async (id?: string) => {
+    if (id) {
+      await queryClient.invalidateQueries({
+        queryKey: QUERY_KEYS.USER.DETAIL(id),
+        exact: false,
+      });
+    }
+    // Also invalidate all user details
+    await queryClient.invalidateQueries({
+      queryKey: ["user", "detail"],
       exact: false,
     });
   };
@@ -143,8 +160,9 @@ export const useUserMutations = () => {
    */
   const updateUserMutation = useMutation({
     mutationFn: ({ dto, id }: { dto: UserRequest; id: string }) => userService.updateUser(dto, id),
-    onSuccess: async (data: ApiResponse<void>) => {
+    onSuccess: async (data: ApiResponse<void>, variables) => {
       await invalidateUserList();
+      await invalidateUserDetail(variables.id);
       notification.success(data.message);
     },
     onError: (error: AppError) => {
@@ -172,9 +190,14 @@ export const useUserMutations = () => {
   const updateEmailConfigMutation = useMutation({
     mutationFn: ({ id, payload }: { id: string; payload: EmailPointConfig }) =>
       userService.updateEmailConfig(id, payload),
-    onSuccess: async (data: ApiResponse<void>) => {
+    onSuccess: async (data: ApiResponse<void>, variables) => {
+      // Invalidate user list (for userPopupEffective field)
+      await invalidateUserList();
+      // Invalidate user detail
+      await invalidateUserDetail(variables.id);
+      // Invalidate email config
       await queryClient.invalidateQueries({
-        queryKey: QUERY_KEYS.USER.EMAIL_CONFIG(data.data as unknown as string),
+        queryKey: QUERY_KEYS.USER.EMAIL_CONFIG(variables.id),
         exact: false,
       });
       notification.success(data.message);

@@ -265,9 +265,9 @@
     "selectDateRange": "Chọn khoảng ngày"
   },
   "roles": {
-    "administrator": "Quyền quản trị viên",
-    "superUser": "Quyền siêu người dùng",
-    "user": "Quyền người dùng",
-    "simpleUser": "Quyền người dùng cơ bản"
+    "administrator": "Administrator",
+    "superUser": "Super User",
+    "user": "User",
+    "simpleUser": "Simple User"
   }
 }

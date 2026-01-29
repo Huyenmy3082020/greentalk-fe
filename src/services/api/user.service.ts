@@ -35,13 +35,13 @@ export const userService = {
    * user update
    */
   async updateUser(dto: UserRequest, id: string): Promise<ApiResponse<void>> {
-    return await put<void>(API_ENDPOINTS.USER.UPDATE(id), { data: dto });
+    return await put<void>(API_ENDPOINTS.USER.UPDATE(id), dto);
   },
   /**
    * user create
    */
   async createUser(dto: UserRequest): Promise<ApiResponse<void>> {
-    return await post<void>(API_ENDPOINTS.USER.CREATE, { data: dto });
+    return await post<void>(API_ENDPOINTS.USER.CREATE, dto);
   },
   /**
    * user detail
@@ -54,7 +54,7 @@ export const userService = {
    * Update email config for user
    */
   async updateEmailConfig(id: string, payload: EmailPointConfig): Promise<ApiResponse<void>> {
-    return await put<void>(API_ENDPOINTS.ACCOUNT.UPDATE_EMAIL_CONFIG(id), { data: payload });
+    return await put<void>(API_ENDPOINTS.ACCOUNT.UPDATE_EMAIL_CONFIG(id), payload);
   },
   /**
    * Get email config detail for user

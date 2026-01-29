@@ -266,9 +266,9 @@
     "selectDateRange": "期間を選択"
   },
   "roles": {
-    "administrator": "管理者権限",
-    "superUser": "スーパーユーザー権限",
-    "user": "ユーザ権限",
-    "simpleUser": "シンプルユーザ権限"
+    "administrator": "管理者",
+    "superUser": "スーパーユーザー",
+    "user": "ユーザー",
+    "simpleUser": "シンプルユーザー"
   }
 }

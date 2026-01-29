@@ -265,8 +265,8 @@
   },
   "roles": {
     "administrator": "Administrator",
-    "superUser": "SuperUser",
+    "superUser": "Super User",
     "user": "User",
-    "simpleUser": "SimpleUser"
+    "simpleUser": "Simple User"
   }
 }
