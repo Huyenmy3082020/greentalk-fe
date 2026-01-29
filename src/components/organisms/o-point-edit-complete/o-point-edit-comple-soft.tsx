@@ -21,7 +21,7 @@ export const OPointEditCompleteSoft = ({ data }: Props) => {
       <div className="flex items-start gap-2">
         <Subtitle1 className="w-[180px]">{t("fields.calcSettings")}</Subtitle1>
         <div>
-          <Subtitle1 className="text-secondary-foreground">{t("fields.total")}</Subtitle1>
+          <Subtitle1 className="text-secondary-foreground">{data?.functionName}</Subtitle1>
           <div className="grid grid-cols-6 gap-4 h-7 p-1">
             <Content1 className="text-black col-span-3">
               {t("fields.calculationSourcePoint")}
@@ -32,11 +32,11 @@ export const OPointEditCompleteSoft = ({ data }: Props) => {
           {data?.calcPoints?.map((point) => {
             return (
               <div className="grid grid-cols-6 gap-4 h-7 p-1">
-                <Content1 className="text-foreground col-span-3">{point.pointName}</Content1>
+                <Content1 className="text-foreground col-span-3">{point?.pointName}</Content1>
                 <Content1 className="text-foreground col-span-1">
-                  {PoinInfoSignLabel[point.sign]}
+                  {PoinInfoSignLabel[point?.sign] ?? ""}
                 </Content1>
-                <Content1 className="text-foreground col-span-2">{point.coefficient}</Content1>
+                <Content1 className="text-foreground col-span-2">{point?.coefficient}</Content1>
               </div>
             );
           })}
@@ -62,6 +62,17 @@ export const OPointEditCompleteSoft = ({ data }: Props) => {
                 ns: "common",
               })}
         </Content1>
+      </div>
+      <Separator className="bg-gray-200" />
+      <div className="flex items-start gap-2">
+        <Subtitle1 className="w-[180px]">{t("fields.type")}</Subtitle1>
+        <ABadge
+          id="pointTypeName"
+          variant="outline"
+          className="border-primary bg-green-100 rounded-[4px] text-primary px-2 py-1"
+        >
+          {data?.pointTypeName}
+        </ABadge>
       </div>
       <Separator className="bg-gray-200" />
       {data?.unitName && (

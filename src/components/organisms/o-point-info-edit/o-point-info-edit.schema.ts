@@ -99,6 +99,7 @@ export const pointStatusType1Schema = (t: TFunction) =>
       maxMessage: t("validation.decimalNumberMax"),
     }),
     functionType: z.coerce.number().nullable(),
+    functionName: z.string().optional(),
     calcOrder: z.coerce
       .number({ error: t("validation.calcOrderRequired") })
       .int({ message: t("validation.calcOrderInteger") })

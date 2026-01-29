@@ -15,7 +15,6 @@ export const OSoftPointStartingTime = ({ form }: Props) => {
   const { t } = useTranslation("point-info-edit");
   const samplingFlag = form.watch("samplingFlag");
   const calcInterval = form.watch("calcInterval");
-  console.log("samplingFlag", samplingFlag);
 
   const startingTimeConfig = React.useMemo(() => {
     if (samplingFlag !== "1") {

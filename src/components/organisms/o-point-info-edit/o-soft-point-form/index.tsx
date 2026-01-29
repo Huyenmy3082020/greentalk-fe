@@ -117,6 +117,7 @@ export const SoftPointForm = ({ form, isEditing }: Props) => {
     (value: string, option?: ASelectOption<FunctionType>) => {
       if (option) {
         form.setValue("functionType", Number(value));
+        form.setValue("functionName", option?.functionName);
         form.setValue("functionVariableCount", option.functionVariableCount);
         form.setValue("functionVariableNumber", option.functionVariableCount);
         if (option.functionVariableCount !== FUNCTION_VARIABLE_COUNT_DYNAMIC) {
