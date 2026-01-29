@@ -19,12 +19,14 @@ export const userSchema = (t: TFunction) =>
       userId: z
         .string()
         .min(1, { message: t("validation.userIdRequired", { ns: "user" }) })
-        .max(64, { message: t("validation.userIdMaxLength", { ns: "user" }) })
-        .email({ message: t("validation.userIdInvalid", { ns: "user" }) }),
+        .max(16, { message: t("validation.userIdMaxLength", { ns: "user" }) })
+        .refine((val) => !PROHIBITED_CHARS_REGEX.test(val), {
+          message: t("validation.userIdInvalidChars", { ns: "user" }),
+        }),
       userName: z
         .string()
         .min(1, { message: t("validation.userNameRequired", { ns: "user" }) })
-        .max(64, { message: t("validation.userNameMaxLength", { ns: "user" }) })
+        .max(24, { message: t("validation.userNameMaxLength", { ns: "user" }) })
         .refine((val) => !PROHIBITED_CHARS_REGEX.test(val), {
           message: t("validation.userNameInvalidChars", { ns: "user" }),
         }),

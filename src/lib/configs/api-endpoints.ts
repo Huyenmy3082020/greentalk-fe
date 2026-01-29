@@ -11,6 +11,8 @@ export const API_ENDPOINTS = {
     UPDATE_PASSWORD: "/account/me/password",
     POST_EMAIL_CONFIG: "/account/me/email-alert-config",
     GET_EMAIL_CONFIG: "/account/me/email-alert-config",
+    UPDATE_EMAIL_CONFIG: (id: string) => `/user/add-email-config/${id}`,
+    GET_EMAIL_CONFIG_DETAIL: (userId: string) => `/user/email-alert/${userId}`,
     GET_SIMPLE_GRAPH_POINT: "/account/simple-graph-point-config",
     POST_POINT_CONFIG: "/account/point-config",
     GET_FAVORITE_POINT_CONFIG: "/account/favorite-point-config",
@@ -39,7 +41,11 @@ export const API_ENDPOINTS = {
   },
   USER: {
     GET_LIST: "/user/search",
+    GET_DETAIL: (id: string) => `/user/detail/${id}`,
     DELETE: "/user/delete",
+    CREATE: "/user/create",
+    UPDATE: (id: string) => `/user/update/${id}`,
+    MENU: "/user/get-menu-items",
   },
   CYCLE_PATTERN: {
     GET_LIST: "/cycle-pattern/search",
@@ -52,6 +58,7 @@ export const API_ENDPOINTS = {
     GET_LIST: "/group-master/get-group-list",
     DELETE: (pointGroupId: string) => `/group-master/delete/${pointGroupId}`,
     GET_POINTS: "/group-master/get-group-points",
+    GET_ALL_POINT_GROUPS: "/user/get-groups",
   },
   DATA_TYPE: {
     GET_LIST: "/data-type/get-data-type-list",

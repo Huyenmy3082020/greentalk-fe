@@ -103,11 +103,11 @@
     }
   },
   "breadcrumb": {
-    "deviceList": "デバイス一覧",
-    "userList": "ユーザ一覧",
-    "userCreate": "ユーザ作成",
-    "userUpdate": "ユーザ更新",
     "utility": {
+      "deviceList": "デバイス一覧",
+      "userList": "ユーザ一覧",
+      "userCreate": "ユーザ作成",
+      "userUpdate": "ユーザ更新",
       "pointInfoList": "ポイント一覧",
       "pointInfoRegister": "ポイント登録",
       "pointInfoUpdate": "更新完了画面",
@@ -143,7 +143,6 @@
     "description1": "「ログイン画面へ戻る」ボタンをクリックし、再度ログインしてください。",
     "backToLogin": "ログイン画面へ戻る"
   },
-
   "errorHandle": {
     "timeoutError": "リクエストがタイムアウトしました。もう一度お試しください。",
     "networkError": "ネットワークエラーが発生しました。接続を確認してください。",
@@ -267,9 +266,9 @@
     "selectDateRange": "期間を選択"
   },
   "roles": {
-    "administrator": "管理者権限",
-    "superUser": "スーパーユーザー権限",
-    "user": "ユーザ権限",
-    "simpleUser": "シンプルユーザ権限"
+    "administrator": "管理者",
+    "superUser": "スーパーユーザー",
+    "user": "ユーザー",
+    "simpleUser": "シンプルユーザー"
   }
 }

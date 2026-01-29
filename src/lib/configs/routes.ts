@@ -601,8 +601,8 @@ export const dashboardRouteConfig: RouteConfig[] = [
             getBreadcrumbTitle: ({ search }) => {
               const uid = getSearchParamValue(search, "uid");
               return uid !== null && uid !== ""
-                ? "breadcrumb.utility.userCreate"
-                : "breadcrumb.utility.userUpdate";
+                ? "breadcrumb.utility.userUpdate"
+                : "breadcrumb.utility.userCreate";
             },
             title: "sidebar.utility.userUpdate",
             showInSidebar: true,

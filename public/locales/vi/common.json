@@ -102,11 +102,11 @@
     }
   },
   "breadcrumb": {
-    "deviceList": "Danh sách thiết bị",
-    "userList": "Danh sách người dùng",
-    "userCreate": "Tạo người dùng",
-    "userUpdate": "Cập nhật người dùng",
     "utility": {
+      "deviceList": "Danh sách thiết bị",
+      "userList": "Danh sách người dùng",
+      "userCreate": "Tạo người dùng",
+      "userUpdate": "Cập nhật người dùng",
       "pointInfoList": "Danh sách điểm",
       "pointInfoRegister": "Đăng ký điểm",
       "pointInfoUpdate": "Cập nhật điểm",
@@ -265,9 +265,9 @@
     "selectDateRange": "Chọn khoảng ngày"
   },
   "roles": {
-    "administrator": "Quyền quản trị viên",
-    "superUser": "Quyền siêu người dùng",
-    "user": "Quyền người dùng",
-    "simpleUser": "Quyền người dùng cơ bản"
+    "administrator": "Administrator",
+    "superUser": "Super User",
+    "user": "User",
+    "simpleUser": "Simple User"
   }
 }

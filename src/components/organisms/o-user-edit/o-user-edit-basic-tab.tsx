@@ -1,11 +1,12 @@
 "use client";
 
 import { Asterisk } from "lucide-react";
-import { useMemo } from "react";
+import { useEffect, useMemo } from "react";
 import { Controller, type UseFormReturn } from "react-hook-form";
 import { useTranslation } from "react-i18next";
 
 import type { UserFormData } from "./o-user-schema";
+import type { Menus, UserGroup } from "@/types";
 
 import { ACheckbox } from "@/components/atoms/a-checkbox";
 import { ACheckboxTree, type CheckboxTreeItem } from "@/components/atoms/a-checkbox-tree";
@@ -18,24 +19,38 @@ import { MInputPassword } from "@/components/molecules/m-input-password";
 import { Field, FieldError } from "@/components/ui/field";
 import { ROUTE_TITLE_KEY_BY_MENU_ITEM_ID } from "@/lib/configs/routes";
 import { UserRole, USER_ROLE_LABELS } from "@/lib/constants/role";
-import { useAuthStore } from "@/stores";
+import { useMenuItemsQuery, useUserGroupsQuery } from "@/services/hooks/use-list-user";
 
-// Mock data creators with nested structure
-const getMockGroups = (t: (key: string) => string): CheckboxTreeItem[] => [
-  {
-    id: "1",
-    label: t("mock.groups.default"),
-    children: [
-      { id: "1-1", label: t("mock.groups.subDefault") + "1" },
-      { id: "1-2", label: t("mock.groups.subDefault") + "2" },
-      { id: "1-3", label: t("mock.groups.subDefault") + "3" },
-      { id: "1-4", label: t("mock.groups.subDefault") + "4" },
-    ],
-  },
-  { id: "2", label: t("mock.groups.test1") },
-  { id: "3", label: t("mock.groups.test2") },
-  { id: "4", label: t("mock.groups.test3") },
-];
+/**
+ * Recursively map UserGroup to CheckboxTreeItem
+ * Handles nested subGroups structure from backend
+ */
+const mapUserGroupToTreeItem = (group: UserGroup): CheckboxTreeItem => {
+  return {
+    id: String(group.groupId),
+    label: group.groupName,
+    children:
+      group.subGroups && group.subGroups.length > 0
+        ? group.subGroups.map(mapUserGroupToTreeItem)
+        : undefined,
+  };
+};
+
+/**
+ * Map backend menu item to UI format
+ */
+const mapMenuItemToUI = (
+  item: Menus,
+  tCommon: (key: string) => string,
+  i18nExists: (key: string, options?: { ns: string }) => boolean,
+) => {
+  const titleKey = ROUTE_TITLE_KEY_BY_MENU_ITEM_ID[item.menuItemId];
+  return {
+    id: String(item.menuItemId),
+    name:
+      titleKey && i18nExists(titleKey, { ns: "common" }) ? tCommon(titleKey) : item.menuItemName,
+  };
+};
 
 // User type options for dropdown
 const getUserTypeOptions = (t: (key: string) => string) => [
@@ -47,30 +62,81 @@ const getUserTypeOptions = (t: (key: string) => string) => [
 
 interface OUserEditBasicTabProps {
   form: UseFormReturn<UserFormData>;
+  /**
+   * Mode of the form: 'create' for new user, 'update' for editing existing user
+   * This helps differentiate behavior for future update user flow
+   */
+  mode?: "create" | "update";
+  /**
+   * Initial data for update mode (to be used in future implementation)
+   */
+  initialData?: Partial<UserFormData>;
 }
 
-export const OUserEditBasicTab = ({ form }: OUserEditBasicTabProps) => {
+export const OUserEditBasicTab = ({ form, mode }: OUserEditBasicTabProps) => {
   const { t: tCommon, i18n } = useTranslation("common");
   const { t: tUser } = useTranslation("user");
-  const routes = useAuthStore((s) => s.routes);
+  const { data: groups } = useUserGroupsQuery();
 
-  const groups = useMemo(() => getMockGroups(tUser), [tUser]);
+  // Watch userType from form to trigger API refetch
+  const selectedUserType = form.watch("userType");
+  const userTypeNumber = selectedUserType ? Number(selectedUserType) : 0;
+
+  // Fetch menu items based on selected user type
+  const { data: menuItemsFromApi } = useMenuItemsQuery(userTypeNumber);
+
+  // Check if current user is super user
+  const isSuperUser = userTypeNumber === UserRole.SUPER_USER;
+
+  // Map backend menu items to UI format
   const menus = useMemo(() => {
-    return routes
-      ?.flatMap((menu) => menu.menuItemList)
-      .map((item) => ({
-        id: String(item.menuItemId),
-        name: (() => {
-          const titleKey = ROUTE_TITLE_KEY_BY_MENU_ITEM_ID[item.menuItemId];
-          if (!titleKey) return item.menuItemName;
-          return i18n.exists(titleKey, { ns: "common" }) ? tCommon(titleKey) : item.menuItemName;
-        })(),
-      }))
+    if (!menuItemsFromApi) return [];
+
+    // Handle both array and single object response
+    const menuArray = Array.isArray(menuItemsFromApi) ? menuItemsFromApi : [menuItemsFromApi];
+    return menuArray
+      .map((item) => mapMenuItemToUI(item, tCommon, i18n.exists.bind(i18n)))
       .sort((a, b) => Number(a.id) - Number(b.id));
-  }, [routes, tCommon, i18n]);
+  }, [menuItemsFromApi, tCommon, i18n]);
+
+  // Auto-select all menus for super user and sync menuItemId field
+  useEffect(() => {
+    if (isSuperUser && menus.length > 0) {
+      const allMenuIds = menus.map((m) => m.id);
+      form.setValue("selectedMenus", allMenuIds);
+      form.setValue("menuItemId", allMenuIds.map(Number));
+    }
+  }, [isSuperUser, menus, form]);
+
+  // Sync selectedMenus to menuItemId when selectedMenus changes (for non-super users)
+  useEffect(() => {
+    const subscription = form.watch((value, { name }) => {
+      if (name === "selectedMenus" && !isSuperUser) {
+        const selectedMenus = value.selectedMenus || [];
+        form.setValue("menuItemId", selectedMenus.map(Number));
+      }
+    });
+    return () => subscription.unsubscribe();
+  }, [form, isSuperUser]);
+
+  const treeData = useMemo(() => {
+    if (!groups || groups.length === 0) return [];
+    return groups.map(mapUserGroupToTreeItem);
+  }, [groups]);
+
+  // Sync groupId from form (populated by API) to selectedGroups for checkbox display
+  useEffect(() => {
+    const subscription = form.watch((value, { name }) => {
+      if (name === "groupId" && value.groupId && Array.isArray(value.groupId)) {
+        // When groupId is set from API, sync to selectedGroups
+        form.setValue("selectedGroups", value.groupId.map(String));
+      }
+    });
+    return () => subscription.unsubscribe();
+  }, [form]);
 
   return (
-    <div className="pt-4">
+    <div className="">
       <div className="grid grid-cols-2 gap-4 py-4">
         <div className="bg-white rounded-xl p-4 shadow-sm flex flex-col gap-6 h-full">
           {/* User Info Section */}
@@ -131,13 +197,13 @@ export const OUserEditBasicTab = ({ form }: OUserEditBasicTabProps) => {
                     <MInputPassword
                       {...field}
                       readOnly
+                      disabledEyes={mode === "update"}
+                      className="shadow-none focus-visible:ring-0 focus-visible:ring-offset-0 bg-transparent border-input hover:border-input focus:border-input"
                       value={field.value}
-                      onChange={field.onChange}
                       placeholder={tUser("fields.password")}
                       id={field.name}
                       aria-invalid={fieldState.invalid}
                       label={tUser("fields.password")}
-                      required
                     />
                     {fieldState.invalid && <FieldError errors={[fieldState.error]} />}
                   </Field>
@@ -197,7 +263,7 @@ export const OUserEditBasicTab = ({ form }: OUserEditBasicTabProps) => {
                     return ids;
                   };
 
-                  const allIds = getAllIds(groups);
+                  const allIds = getAllIds(treeData);
                   const isAllSelected =
                     allIds.length > 0 && allIds.every((id) => field.value?.includes(id));
 
@@ -213,7 +279,7 @@ export const OUserEditBasicTab = ({ form }: OUserEditBasicTabProps) => {
                       }}
                       className="text-sm text-primary hover:underline font-medium"
                     >
-                      一括設定
+                      {tUser("buttons.bulkSetting")}
                     </button>
                   );
                 }}
@@ -224,9 +290,9 @@ export const OUserEditBasicTab = ({ form }: OUserEditBasicTabProps) => {
               control={form.control}
               name="selectedGroups"
               render={({ field }) => (
-                <AScrollArea className="h-[200px] rounded-lg p-4">
+                <AScrollArea className="h-[200px] p-4">
                   <ACheckboxTree
-                    items={groups}
+                    items={treeData}
                     value={field.value || []}
                     onChange={field.onChange}
                   />
@@ -264,7 +330,7 @@ export const OUserEditBasicTab = ({ form }: OUserEditBasicTabProps) => {
                   }}
                   className="text-sm text-primary hover:underline font-medium"
                 >
-                  一括設定
+                  {tUser("buttons.bulkSetting")}
                 </button>
               );
             }}
@@ -275,7 +341,7 @@ export const OUserEditBasicTab = ({ form }: OUserEditBasicTabProps) => {
           control={form.control}
           name="selectedMenus"
           render={({ field }) => (
-            <AScrollArea className="h-[200px] rounded-lg p-4">
+            <AScrollArea className="h-[200px] p-4">
               <div className="flex flex-col gap-3">
                 {menus?.map((menu) => {
                   const checked = field.value?.includes(menu.id);
@@ -285,7 +351,9 @@ export const OUserEditBasicTab = ({ form }: OUserEditBasicTabProps) => {
                       id={`menu-${menu.id}`}
                       label={menu.name}
                       checked={checked}
+                      disabled={isSuperUser}
                       onCheckedChange={() => {
+                        if (isSuperUser) return; // Prevent changes for super user
                         const newValue = checked
                           ? field.value.filter((id: string) => id !== menu.id)
                           : [...(field.value || []), menu.id];
