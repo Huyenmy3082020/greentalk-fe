@@ -319,19 +319,23 @@ export const OUserEditBasicTab = ({ form, mode }: OUserEditBasicTabProps) => {
                 allMenuIds.length > 0 && allMenuIds.every((id) => field.value?.includes(id));
 
               return (
-                <button
-                  type="button"
-                  onClick={() => {
-                    if (isAllSelected) {
-                      field.onChange([]);
-                    } else {
-                      field.onChange(allMenuIds);
-                    }
-                  }}
-                  className="text-sm text-primary hover:underline font-medium"
-                >
-                  {tUser("buttons.bulkSetting")}
-                </button>
+                <>
+                  {!isSuperUser && (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        if (isAllSelected) {
+                          field.onChange([]);
+                        } else {
+                          field.onChange(allMenuIds);
+                        }
+                      }}
+                      className="text-sm text-primary hover:underline font-medium"
+                    >
+                      {tUser("buttons.bulkSetting")}
+                    </button>
+                  )}
+                </>
               );
             }}
           />
