@@ -1,8 +1,9 @@
 import type { MenuList } from "./common.types";
+import type { Role } from "@/lib/constants";
 
 export type Profile = {
   userId: string;
-  userType: number;
+  userType: Role;
   userTypeName: string;
   username: string;
   userPopupEffective: boolean;

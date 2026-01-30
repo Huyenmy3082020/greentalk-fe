@@ -11,9 +11,9 @@ import { AInput } from "@/components/atoms/a-input";
 import { ASelect, type ASelectOption } from "@/components/atoms/a-select";
 import { Body1 } from "@/components/atoms/a-typography";
 import { FieldGroup } from "@/components/ui/field";
-import { FUNCTION_VARIABLE_COUNT_DYNAMIC } from "@/lib/constants";
 import { useDataTypeQuery, useFunctionTypeListQuery, useUnitListQuery } from "@/services/hooks";
 import {
+  FunctionVariableCountDynamic,
   SoftPointType,
   SoftPointTypeOptions,
   type FunctionType,
@@ -120,7 +120,7 @@ export const SoftPointForm = ({ form, isEditing }: Props) => {
         form.setValue("functionName", option?.functionName);
         form.setValue("functionVariableCount", option.functionVariableCount);
         form.setValue("functionVariableNumber", option.functionVariableCount);
-        if (option.functionVariableCount !== FUNCTION_VARIABLE_COUNT_DYNAMIC) {
+        if (option.functionVariableCount !== FunctionVariableCountDynamic) {
           form.setValue("pointType", Number(SoftPointType.AI));
         }
       }
@@ -222,7 +222,7 @@ export const SoftPointForm = ({ form, isEditing }: Props) => {
                     field.onChange(Number(value));
                   }}
                   options={SoftPointTypeOptions}
-                  disabled={functionVariableCount !== FUNCTION_VARIABLE_COUNT_DYNAMIC || isEditing}
+                  disabled={functionVariableCount !== FunctionVariableCountDynamic || isEditing}
                 />
               </AField>
             )}
@@ -325,7 +325,7 @@ export const SoftPointForm = ({ form, isEditing }: Props) => {
               </AField>
             )}
           />
-          {functionVariableCount !== FUNCTION_VARIABLE_COUNT_DYNAMIC ? (
+          {functionVariableCount !== FunctionVariableCountDynamic ? (
             <OSoftPointFixed form={form} />
           ) : (
             <OSoftPointDynamic form={form} isEditing={isEditing} />

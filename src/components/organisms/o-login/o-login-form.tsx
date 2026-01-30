@@ -3,9 +3,8 @@
 import * as React from "react";
 import { Controller } from "react-hook-form";
 import { useTranslation } from "react-i18next";
-import * as z from "zod";
 
-import type { TFunction } from "i18next";
+import { loginSchema, type LoginFormData } from "./o-login-form.schema";
 
 import { AButton } from "@/components/atoms/a-button";
 import { ACheckbox } from "@/components/atoms/a-checkbox";
@@ -14,30 +13,8 @@ import { AInput } from "@/components/atoms/a-input";
 import { MInputPassword } from "@/components/molecules/m-input-password";
 import { FieldGroup } from "@/components/ui/field";
 import { useI18nForm } from "@/hooks";
-import { PROHIBITED_CHARS_REGEX } from "@/lib/constants";
 import { encryptKey } from "@/lib/helpers/encrypt-helper";
 import { useAuth } from "@/services/hooks";
-
-const loginSchema = (t: TFunction) =>
-  z.object({
-    id: z
-      .string({ error: t("validation.id.required") })
-      .min(1, { error: t("validation.id.min") })
-      .max(64, { error: t("validation.id.max") })
-      .refine((val) => !PROHIBITED_CHARS_REGEX.test(val), {
-        message: t("validation.id.prohibitedCharacters"),
-      }),
-    password: z
-      .string({ error: t("validation.password.required") })
-      .min(1, { error: t("validation.password.min") })
-      .max(64, { error: t("validation.password.max") })
-      .refine((val) => !PROHIBITED_CHARS_REGEX.test(val), {
-        message: t("validation.password.prohibitedCharacters"),
-      }),
-    rememberMe: z.boolean(),
-  });
-
-type LoginFormData = z.infer<ReturnType<typeof loginSchema>>;
 
 export const OLoginForm = () => {
   const { t } = useTranslation("auth");

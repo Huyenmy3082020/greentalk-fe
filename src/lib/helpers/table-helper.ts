@@ -102,7 +102,7 @@ export function getValidFilters<TData>(
   );
 }
 
-export const getSortingStateParser = <TData>(columnIds?: string[] | Set<string>) => {
+export function getSortingStateParser<TData>(columnIds?: string[] | Set<string>) {
   const validKeys = columnIds ? (columnIds instanceof Set ? columnIds : new Set(columnIds)) : null;
 
   return createParser({
@@ -127,7 +127,7 @@ export const getSortingStateParser = <TData>(columnIds?: string[] | Set<string>)
       a.length === b.length &&
       a.every((item, index) => item.id === b[index]?.id && item.desc === b[index]?.desc),
   });
-};
+}
 
 export const getFiltersStateParser = <TData>(columnIds?: string[] | Set<string>) => {
   const validKeys = columnIds ? (columnIds instanceof Set ? columnIds : new Set(columnIds)) : null;

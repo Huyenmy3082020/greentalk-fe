@@ -5,6 +5,7 @@ import type { ComponentType, LazyExoticComponent } from "react";
 export type Nullable<T> = T | null;
 export type Optional<T> = T | undefined;
 export type Maybe<T> = T | null | undefined;
+export type ValueOf<T> = T[keyof T];
 
 export type ID = string | number;
 
@@ -88,6 +89,11 @@ export interface RouteConfig {
    * If omitted, we will still use `title` as the default `titleKey`.
    */
   seo?: MetadataInput;
+
+  /**
+   * Optional no need to login
+   */
+  noLogin?: boolean;
 }
 
 export interface MenuItem {

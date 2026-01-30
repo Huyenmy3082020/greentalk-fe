@@ -10,7 +10,7 @@ import type { ColumnDef } from "@tanstack/react-table";
 
 import { ATable, type ATableRowAction } from "@/components/atoms/a-table";
 import { useTable } from "@/hooks";
-import { UserRole } from "@/lib/constants";
+import { ROLE } from "@/lib/constants";
 import { useAuth } from "@/services/hooks";
 interface OCyclePatternTableProps {
   data: CyclePattern[];
@@ -26,7 +26,7 @@ export const OCyclePatternListTable = ({
 }: OCyclePatternTableProps) => {
   const { t } = useTranslation("cycle-pattern");
   const { user } = useAuth();
-  const isAdmin = user?.userType === UserRole.ADMINISTRATOR;
+  const isAdmin = user?.userType === ROLE.ADMINISTRATOR;
 
   const [rowsAction, setRowsAction] = React.useState<ATableRowAction<CyclePattern> | null>(null);
   const columns = React.useMemo<ColumnDef<CyclePattern>[]>(

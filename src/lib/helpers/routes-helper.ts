@@ -185,15 +185,16 @@ export function getBreadcrumbs(pathname: string, search = ""): ABreadcrumbItem[]
  * @returns true if the path is allowed, false otherwise
  */
 export function isPathAllowed(path?: string, menuList?: MenuList[]): boolean {
-  if (!path || !menuList || menuList.length === 0) return false;
-  // Get allowed menu item IDs from menu list
-  const allowedMenuItemIds = getMenuItemIds(menuList);
-  const allowedMenuIds = getMenuIds(menuList);
+  if (!path || !menuList) return false;
 
   // Find the route config for this path
   const route = getRouteByPath(path);
-
   if (!route) return false;
+  if (route?.noLogin) return true;
+
+  // Get allowed menu item IDs from menu list
+  const allowedMenuItemIds = getMenuItemIds(menuList);
+  const allowedMenuIds = getMenuIds(menuList);
 
   const allowed = route.menuId
     ? allowedMenuIds.has(route.menuId)

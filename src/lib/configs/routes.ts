@@ -236,6 +236,7 @@ export const dashboardRouteConfig: RouteConfig[] = [
         title: "sidebar.simpleGraph.simpleDemandNoLogin",
         showInSidebar: false,
         component: PlaceholderPage,
+        noLogin: true,
       },
     ],
   },

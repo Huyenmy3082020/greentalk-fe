@@ -54,7 +54,25 @@ export const PointInfoSignal = {
   AO_ENUM: 10, // Analog Output Enum
   PI: 11, // Pulse Input
 } as const;
+
+export const PointInfoSignalLabel: Record<PointInfoSignalType, string> = {
+  [PointInfoSignal.DI1]: "Di1",
+  [PointInfoSignal.DI2]: "Di2",
+  [PointInfoSignal.IDI1]: "iDi1",
+  [PointInfoSignal.IDI2]: "iDi2",
+  [PointInfoSignal.IDI3]: "iDi3",
+  [PointInfoSignal.DO]: "Do",
+  [PointInfoSignal.AI]: "Ai",
+  [PointInfoSignal.AO]: "Ao",
+  [PointInfoSignal.AI_ENUM]: "Ai Enum",
+  [PointInfoSignal.AO_ENUM]: "Ao Enum",
+  [PointInfoSignal.PI]: "Pi",
+};
+
 export type PointInfoSignalType = (typeof PointInfoSignal)[keyof typeof PointInfoSignal];
+
+export const FunctionVariableCountDynamic = -1;
+
 /**
  * Display Modes for Analog/Pulse Points (Status bit)
  */

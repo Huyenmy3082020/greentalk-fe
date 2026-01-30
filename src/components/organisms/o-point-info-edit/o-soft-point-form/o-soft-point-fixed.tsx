@@ -1,14 +1,12 @@
 import { Controller, useWatch, type UseFormReturn } from "react-hook-form";
 import { useTranslation } from "react-i18next";
 
-import type { PointInfo, PointInfoProperties } from "@/types";
-
 import { AField } from "@/components/atoms/a-field";
 import { ASelect, type ASelectOption } from "@/components/atoms/a-select";
 import { FieldGroup } from "@/components/ui/field";
-import { FUNCTION_VARIABLE_COUNT_DYNAMIC } from "@/lib/constants";
 import { useFunctionVariablesListQuery } from "@/services/hooks";
 import { usePointPropertiesListQueries } from "@/services/hooks/use-point";
+import { FunctionVariableCountDynamic, type PointInfo, type PointInfoProperties } from "@/types";
 
 interface Props {
   form: UseFormReturn<PointInfo>;
@@ -29,7 +27,7 @@ export const OSoftPointFixed = ({ form }: Props) => {
       enabled:
         !isNaN(dataTypeNumber) &&
         !!functionType &&
-        functionVariableCount !== FUNCTION_VARIABLE_COUNT_DYNAMIC,
+        functionVariableCount !== FunctionVariableCountDynamic,
     },
   });
 
