@@ -37,6 +37,7 @@ export const ADialog = ({
   isLoading,
   footer,
   classNames,
+  trigger,
 }: ADialogProps) => {
   const { t } = useTranslation("common");
 
@@ -51,9 +52,12 @@ export const ADialog = ({
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogTrigger asChild className={classNames?.trigger}>
-        <AButton>{t("button.pointSelection")}</AButton>
-      </DialogTrigger>
+      {trigger && (
+        <DialogTrigger asChild className={classNames?.trigger}>
+          {trigger}
+        </DialogTrigger>
+      )}
+
       <DialogContent
         className={cn("rounded-2xl p-6 gap-6", className)}
         showCloseButton={showCloseButton}

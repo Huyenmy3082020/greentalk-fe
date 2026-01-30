@@ -35,4 +35,5 @@ export type ADialogProps = {
   classNames?: {
     trigger?: string;
   };
+  trigger?: React.ReactNode;
 };

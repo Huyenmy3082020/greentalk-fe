@@ -17,6 +17,7 @@ export default {
         "ci", //CI configuration
         "build", //build system
         "revert", // Revert commit
+        "hotfix",
       ],
     ],
     "type-empty": [2, "never"],
