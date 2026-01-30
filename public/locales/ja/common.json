@@ -105,7 +105,7 @@
   "breadcrumb": {
     "utility": {
       "deviceList": "デバイス一覧",
-      "userList": "ユーザ一覧",
+      "userList": "ユーザ一ー覧",
       "userCreate": "ユーザ作成",
       "userUpdate": "ユーザ更新",
       "pointInfoList": "ポイント一覧",
@@ -156,7 +156,7 @@
   },
   "table": {
     "common": {
-      "noResults": "結果がありません。",
+      "noResults": "データがありません。",
       "reset": "リセット",
       "clear": "クリア",
       "filter": "フィルター",

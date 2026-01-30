@@ -7,7 +7,7 @@ export interface User {
   userId: string;
   userName: string;
   userMailAddress: string;
-  userPopupEffective: boolean;
+  userPopupEffective: string;
 }
 export interface UserRequest {
   userId: string;
