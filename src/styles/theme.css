@@ -324,6 +324,9 @@
    * --alarm-4
    * Color for alarm level 4.
    */
+  --alarm-1: oklch(0.922 0.1819 101.53);
+  --alarm-2: oklch(0.8124 0.170378 76.3908);
+  --alarm-3: oklch(0.738 0.1834 54.69);
   --alarm-4: oklch(0.6476 0.2328 34.01);
 }
 

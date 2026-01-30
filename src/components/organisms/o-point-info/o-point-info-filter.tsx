@@ -6,6 +6,7 @@ import type { PointInfoListRequest } from "@/types";
 import { AMultiSelect, type AMultiSelectOption } from "@/components/atoms/a-multi-select";
 import { ASelect, type ASelectOption } from "@/components/atoms/a-select";
 import { MCardFilter } from "@/components/molecules/m-card-filter";
+import { EMPTY_DATA } from "@/lib/configs";
 import { usePointGroupQuery, useUnitListQuery, usePointTypeListQuery } from "@/services/hooks";
 
 interface Props {
@@ -26,19 +27,21 @@ export const OPointInfoFilter = ({ filter, open, onFilter, onRest, onOpenChange 
   const [filterPoint, setFilterPoint] = React.useState<PointInfoListRequest>(filter);
 
   const pointGroupOptions: ASelectOption[] = React.useMemo(() => {
+    if (!pointGroups || pointGroups?.length === 0) return [];
     return (
       pointGroups?.map((item) => ({
         value: item?.id?.toString() || "",
-        label: item?.name || "ー",
+        label: item?.name || EMPTY_DATA,
       })) ?? []
     );
   }, [pointGroups]);
 
   const pointTypeOptions: AMultiSelectOption[] = React.useMemo(() => {
+    if (!pointTypes || pointTypes?.length === 0) return [];
     return (
       pointTypes?.map((item) => ({
         value: item?.pointTypeId?.toString() || "",
-        label: item?.pointTypeName || "ー",
+        label: item?.pointTypeName || EMPTY_DATA,
       })) ?? []
     );
   }, [pointTypes]);
@@ -47,7 +50,7 @@ export const OPointInfoFilter = ({ filter, open, onFilter, onRest, onOpenChange 
     return (
       units?.map((item) => ({
         value: item?.unitId?.toString() || "",
-        label: item?.unitName || "ー",
+        label: item?.unitName || EMPTY_DATA,
       })) ?? []
     );
   }, [units]);

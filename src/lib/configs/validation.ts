@@ -4,3 +4,5 @@ export const VALIDATION = {
   MIN_USERNAME_LENGTH: 3,
   MAX_USERNAME_LENGTH: 50,
 } as const;
+
+export const EMPTY_DATA = "ー";

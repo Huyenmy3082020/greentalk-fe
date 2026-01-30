@@ -1,6 +1,6 @@
 import { ARadioGroup } from "./a-radio-group";
 
-import type { RadioItem } from "./a-radio-group.types";
+import type { ARadioItem } from "./a-radio-group.types";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 
 const meta: Meta<typeof ARadioGroup> = {
@@ -27,7 +27,7 @@ const meta: Meta<typeof ARadioGroup> = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-const items: RadioItem[] = [
+const items: ARadioItem[] = [
   {
     id: "option1",
     label: "Option 1",

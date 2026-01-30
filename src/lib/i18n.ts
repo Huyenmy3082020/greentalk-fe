@@ -23,6 +23,7 @@ i18n
       "point-group",
       "alarm",
       "point-select-popup",
+      "official-demand",
     ],
     defaultNS: "common",
     backend: {

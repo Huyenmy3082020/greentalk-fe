@@ -5,7 +5,13 @@ import { ButtonText, H6 } from "../a-typography";
 
 import type { ADialogProps } from "./a-dialog.types";
 
-import { Dialog, DialogContent, DialogFooter, DialogHeader } from "@/components/ui/dialog";
+import {
+  Dialog,
+  DialogContent,
+  DialogFooter,
+  DialogHeader,
+  DialogTrigger,
+} from "@/components/ui/dialog";
 import { cn } from "@/lib/utils";
 
 /**
@@ -30,6 +36,7 @@ export const ADialog = ({
   onConfirm,
   isLoading,
   footer,
+  classNames,
 }: ADialogProps) => {
   const { t } = useTranslation("common");
 
@@ -44,6 +51,9 @@ export const ADialog = ({
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
+      <DialogTrigger asChild className={classNames?.trigger}>
+        <AButton>{t("button.pointSelection")}</AButton>
+      </DialogTrigger>
       <DialogContent
         className={cn("rounded-2xl p-6 gap-6", className)}
         showCloseButton={showCloseButton}

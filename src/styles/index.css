@@ -97,6 +97,9 @@
   --color-sidebar-ring: var(--sidebar-ring);
 
   /* Alarm colors */
+  --color-alarm-1: var(--alarm-1);
+  --color-alarm-2: var(--alarm-2);
+  --color-alarm-3: var(--alarm-3);
   --color-alarm-4: var(--alarm-4);
 
   /* ============================================

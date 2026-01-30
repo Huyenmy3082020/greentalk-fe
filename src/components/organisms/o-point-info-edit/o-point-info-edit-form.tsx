@@ -52,7 +52,7 @@ export const OPointInfoEditForm = ({ pointInfo, onSubmit, isLoading }: Props) =>
     <div className="space-y-6">
       <form id="point-info-edit-form" onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
         <OPointInfoBasic form={form} isEditing={isEditing} />
-        <Card className="py-4">
+        <Card className="py-4 border-none">
           <CardContent className="px-4">
             {displayAreas.devicePointArea && <OPointInfoDevice form={form} isEditing={isEditing} />}
             {displayAreas.pointTypeArea && <OPointInfoType form={form} />}

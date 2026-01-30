@@ -1,0 +1,27 @@
+{
+  "actual": {
+    "title": "[{{pointName}}] Demand Actuals ({{date}})",
+    "comparisonDate": "Comparison date and time selection"
+  },
+  "anticipation": {
+    "title": "[{{pointName}}] Demand Forecast Status ({{from}}–{{to}})",
+    "time": "As of {{hour}}:{{minute}}, {{month}}/{{day}}/{{year}}"
+  },
+  "cautionMessage": {
+    "0": "No alerts or network issues\nhave been detected",
+    "1": "Power demand warning level 1 is active\nPlease refrain from using unnecessary electrical equipment",
+    "2": "Power demand warning level 2 is active\nPlease refrain from using unnecessary electrical equipment",
+    "3": "Power demand warning level 3 is active\nPlease refrain from using unnecessary electrical equipment",
+    "4": "Power demand warning level 4 is active\nPlease refrain from using unnecessary electrical equipment",
+    "5": "A network error is currently occurring\nUnable to retrieve data",
+    "7": "Power demand forecasting\nmay not be performed",
+    "10": "The current time period is not under monitoring"
+  },
+  "stats": {
+    "utilizationRate": "Utilization rate",
+    "predictedDemandValue": "Predicted demand value",
+    "targetDemandValue": "Target demand value",
+    "currentInstantaneousPower": "Current instantaneous power",
+    "currentDemandValue": "Current demand value"
+  }
+}

@@ -6,8 +6,14 @@ import { MPointUnSelectedTable } from "./m-point-un-selected-table";
 import type { MPointSelectPopupProps } from "./types";
 
 import { ADialog } from "@/components/atoms/a-dialog";
+import { cn } from "@/lib/utils";
 
-export const MPointSelectPopup = ({ open, onOpenChange }: MPointSelectPopupProps) => {
+export const MPointSelectPopup = ({
+  open,
+  className,
+  onOpenChange,
+  ...props
+}: MPointSelectPopupProps) => {
   const { t } = useTranslation("point-select-popup");
   return (
     <ADialog
@@ -15,7 +21,11 @@ export const MPointSelectPopup = ({ open, onOpenChange }: MPointSelectPopupProps
       title={t("title")}
       onOpenChange={onOpenChange}
       confirmText={t("selectionFinished")}
-      className="max-w-[calc(100%-32px)] sm:max-w-[min(90vw,1214px)] max-h-[calc(100vh-32px)] overflow-auto"
+      className={cn(
+        "max-w-[calc(100%-32px)] sm:max-w-[min(90vw,1214px)] max-h-[calc(100vh-32px)] overflow-auto",
+        className,
+      )}
+      {...props}
     >
       <div className="flex gap-4 max-sm:flex-col">
         <MPointSelectedTable />

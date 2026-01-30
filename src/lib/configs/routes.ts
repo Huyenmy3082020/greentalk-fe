@@ -225,6 +225,7 @@ export const dashboardRouteConfig: RouteConfig[] = [
         menuId: 10,
         path: ROUTES.DASHBOARD.SIMPLE_GRAPH.SIMPLE_DEMAND,
         title: "sidebar.simpleGraph.simpleDemand",
+        breadcrumbTitle: "breadcrumb.simpleGraph.simpleDemand",
         showInSidebar: true,
         component: OfficialDemandPage,
       },
