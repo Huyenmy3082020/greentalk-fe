@@ -5,6 +5,7 @@ import { MPointUnSelectedTable } from "./m-point-un-selected-table";
 
 import type { MPointSelectPopupProps } from "./types";
 
+import { AButton } from "@/components/atoms/a-button";
 import { ADialog } from "@/components/atoms/a-dialog";
 import { cn } from "@/lib/utils";
 
@@ -25,6 +26,7 @@ export const MPointSelectPopup = ({
         "max-w-[calc(100%-32px)] sm:max-w-[min(90vw,1214px)] max-h-[calc(100vh-32px)] overflow-auto",
         className,
       )}
+      trigger={<AButton>{t("button.pointSelection", { ns: "common" })}</AButton>}
       {...props}
     >
       <div className="flex gap-4 max-sm:flex-col">

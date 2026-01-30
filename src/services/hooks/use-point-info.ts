@@ -104,7 +104,6 @@ export const usePointInfoMutations = () => {
   const deleteMutation = useMutation({
     mutationFn: (pointInfoIds: string[]) => pointInfoService.deletePointInfo(pointInfoIds),
     onSuccess: async (data: ApiResponse<void>) => {
-      notification.success(data?.message);
       await invalidatePointInfoList();
       notification.success(data.message);
     },
