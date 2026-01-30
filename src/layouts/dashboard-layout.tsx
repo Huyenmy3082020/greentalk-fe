@@ -3,17 +3,21 @@ import { Outlet } from "react-router";
 import { MDashboardHeader, MPageHeader } from "@/components/molecules/m-header";
 import { MDashboardSidebar } from "@/components/molecules/m-sidebar";
 import { SidebarInset, SidebarProvider } from "@/components/ui/sidebar";
+import { usePermission } from "@/hooks/use-permission";
+import { PERMISSIONS } from "@/lib/constants";
 
 export function DashboardLayout() {
   const defaultOpen = document.cookie.includes("sidebar_state=true");
+
+  const canViewSidebar = usePermission(PERMISSIONS.DASHBOARD.SIDEBAR_VIEW);
   return (
     <SidebarProvider
       className="h-screen flex flex-col sm:overflow-hidden"
       defaultOpen={defaultOpen}
     >
-      <MDashboardHeader />
+      <MDashboardHeader canViewSidebar={canViewSidebar} />
       <div className="flex flex-1 min-h-0">
-        <MDashboardSidebar />
+        {canViewSidebar && <MDashboardSidebar />}
         <SidebarInset
           className="bg-background-secondary"
           style={

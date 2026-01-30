@@ -1,7 +1,6 @@
 import type { EmailPointConfig } from "./account.types";
 import type { ApiListData } from "./api.types";
 import type { MenuItem } from "./common.types";
-import type { UserRole } from "@/lib/constants/role";
 
 export interface User {
   userId: string;
@@ -33,6 +32,6 @@ export type UserFilter = {
 export type UserDeleteRequest = {
   userIdList: string[];
 };
-export type UserRole = (typeof UserRole)[keyof typeof UserRole];
+
 export type UserResponse = ApiListData<User>;
 export interface UserDetail extends Omit<UserRequest, "userPasswd">, EmailPointConfig {}

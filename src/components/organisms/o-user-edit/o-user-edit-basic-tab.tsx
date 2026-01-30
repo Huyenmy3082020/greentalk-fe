@@ -18,7 +18,7 @@ import { Subtitle1 } from "@/components/atoms/a-typography";
 import { MInputPassword } from "@/components/molecules/m-input-password";
 import { Field, FieldError } from "@/components/ui/field";
 import { ROUTE_TITLE_KEY_BY_MENU_ITEM_ID } from "@/lib/configs/routes";
-import { UserRole, USER_ROLE_LABELS } from "@/lib/constants/role";
+import { ROLE, USER_ROLE_LABELS } from "@/lib/constants/role";
 import { useMenuItemsQuery, useUserGroupsQuery } from "@/services/hooks/use-list-user";
 
 /**
@@ -54,10 +54,10 @@ const mapMenuItemToUI = (
 
 // User type options for dropdown
 const getUserTypeOptions = (t: (key: string) => string) => [
-  //   { value: String(UserRole.ADMINISTRATOR), label: t(USER_ROLE_LABELS[UserRole.ADMINISTRATOR]) },
-  { value: String(UserRole.SUPER_USER), label: t(USER_ROLE_LABELS[UserRole.SUPER_USER]) },
-  { value: String(UserRole.USER), label: t(USER_ROLE_LABELS[UserRole.USER]) },
-  //   { value: String(UserRole.SIMPLE_USER), label: t(USER_ROLE_LABELS[UserRole.SIMPLE_USER]) },
+  //   { value: String(ROLE.ADMINISTRATOR), label: t(USER_ROLE_LABELS[ROLE.ADMINISTRATOR]) },
+  { value: String(ROLE.SUPER_USER), label: t(USER_ROLE_LABELS[ROLE.SUPER_USER]) },
+  { value: String(ROLE.USER), label: t(USER_ROLE_LABELS[ROLE.USER]) },
+  //   { value: String(ROLE.SIMPLE_USER), label: t(USER_ROLE_LABELS[ROLE.SIMPLE_USER]) },
 ];
 
 interface OUserEditBasicTabProps {
@@ -86,7 +86,7 @@ export const OUserEditBasicTab = ({ form, mode }: OUserEditBasicTabProps) => {
   const { data: menuItemsFromApi } = useMenuItemsQuery(userTypeNumber);
 
   // Check if current user is super user
-  const isSuperUser = userTypeNumber === UserRole.SUPER_USER;
+  const isSuperUser = userTypeNumber === ROLE.SUPER_USER;
 
   // Map backend menu items to UI format
   const menus = useMemo(() => {

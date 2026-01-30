@@ -17,7 +17,7 @@ import { ATabs } from "@/components/atoms/a-tabs";
 import { Caption } from "@/components/atoms/a-typography";
 import { useI18nForm } from "@/hooks";
 import { ROUTES } from "@/lib/configs";
-import { UserRole } from "@/lib/constants/role";
+import { ROLE } from "@/lib/constants/role";
 import { getSearchParamValue } from "@/lib/search-params";
 import { cn } from "@/lib/utils";
 import {
@@ -66,7 +66,7 @@ export const OUserEdit = () => {
       userId: "",
       userName: "",
       password: "greentalk",
-      userType: String(UserRole.USER),
+      userType: String(ROLE.USER),
       selectedGroups: [],
       selectedMenus: [],
       menuItemId: [],

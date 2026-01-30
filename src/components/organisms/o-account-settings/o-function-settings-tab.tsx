@@ -17,7 +17,7 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
-import { UserRole } from "@/lib/constants/role";
+import { ROLE } from "@/lib/constants/role";
 import {
   useGetFavoritePointConfig,
   useGetSimpleGraphPointConfig,
@@ -57,7 +57,7 @@ export const OFunctionSettingsTab = ({
 
   // Get current user for role-based access control
   const user = useAuthStore((s) => s.user);
-  const isAdministrator = user?.userType === UserRole.ADMINISTRATOR;
+  const isAdministrator = user?.userType === ROLE.ADMINISTRATOR;
 
   // Fetch data using React Query hooks
   const demandGraph30minQuery = useGetFavoritePointConfig(MenuId.DEMAND_30);

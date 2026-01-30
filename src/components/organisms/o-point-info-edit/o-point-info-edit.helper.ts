@@ -1,5 +1,3 @@
-import { POINT_SIGNAL_LABEL } from "../../../lib/constants";
-
 import {
   PointInfoDisplayMode,
   PointInfoCategory,
@@ -18,6 +16,7 @@ import {
   type PointInfoSoft,
   type PointInfoDevice,
   type PointInfo,
+  PointInfoSignalLabel,
 } from "@/types";
 
 /**
@@ -533,7 +532,7 @@ export function getPointTypeLabel(
 
   const { signalType } = parsePointsType(pointsTypeBits);
 
-  return signalType ? POINT_SIGNAL_LABEL[signalType] : "";
+  return signalType ? PointInfoSignalLabel[signalType] : "";
 }
 
 export const getDefaultPoinInfo = (pointStatusType: PointInfoStatusType): Partial<PointInfo> => {
