@@ -45,11 +45,11 @@ export function getOUserListColumns({
       enableColumnFilter: false,
       enableHiding: false,
       cell: ({ row }) => {
-        const { userName, userId } = row.original;
+        const { userId } = row.original;
 
         return (
           <div className="flex items-center justify-between">
-            <span>{userName ?? TABLE_CONFIG.cellEmpty}</span>
+            <span>{userId ?? TABLE_CONFIG.cellEmpty}</span>
 
             <Link
               to={serializeUrl(ROUTES.DASHBOARD.UTILITY.USER_EDIT, {
@@ -73,17 +73,17 @@ export function getOUserListColumns({
     },
 
     {
-      accessorKey: "mailAddress",
+      accessorKey: "userMailAddress",
       size: 260,
       minSize: 260,
       header: ({ column }) => <ATableColumnHeader column={column} label={t("mailAddress")} />,
       cell: ({ row }) => row.original.userMailAddress ?? TABLE_CONFIG.cellEmpty,
+      enableSorting: true,
       enableColumnFilter: false,
       enableHiding: false,
     },
-
     {
-      accessorKey: "alertPopup",
+      accessorKey: "userPopupEffective",
       size: 140,
       minSize: 140,
       header: ({ column }) => <ATableColumnHeader column={column} label={t("alertPopup")} />,
