@@ -1,11 +1,13 @@
+import type Highcharts from "highcharts";
+
 import {
-  ActualSeriesOrder,
-  OfficialDemandChartColor,
-  type ActualChartSeries,
-  type ActualData,
-  type AnticipationData,
-  type LegendVisibility,
-  type OfficialDemandStatus,
+  ODActualSeriesOrder,
+  ODChartColor,
+  type ODActualChartSeries,
+  type ODActualData,
+  type ODAnticipationData,
+  type ODActualLegendVisibility,
+  type ODStatus,
 } from "@/types";
 
 const getCautionStyleMap = (caution: number) => {
@@ -53,7 +55,7 @@ const getCautionMessage = (caution: number) => {
   }[caution];
 };
 
-export const getCautionStyle = (caution: number | null): OfficialDemandStatus => {
+export const getCautionStyle = (caution: number | null): ODStatus => {
   const value = caution ?? 0;
   return {
     caution: value,
@@ -62,7 +64,17 @@ export const getCautionStyle = (caution: number | null): OfficialDemandStatus =>
   };
 };
 
-export const getViewGraphAnticipation = (data: AnticipationData) => {
+export const getViewGraphAnticipation = (
+  data?: ODAnticipationData | null,
+): {
+  categories: string[];
+  series: Highcharts.SeriesOptionsType[];
+} => {
+  if (!data)
+    return {
+      categories: [],
+      series: [],
+    };
   const rate = parseFloat(data.rate) || 0;
 
   const rateData74: number[] = new Array(27).fill(0); // Array gives range 0-74%
@@ -123,103 +135,117 @@ export const getViewGraphAnticipation = (data: AnticipationData) => {
     }
   }
 
+  const series: Highcharts.SeriesOptionsType[] = [
+    {
+      type: "column",
+      name: "0-74%",
+      color: ODChartColor.percent74,
+      data: rateData74,
+    },
+    {
+      type: "column",
+      name: "75-84%",
+      color: ODChartColor.percent84,
+      data: rateData84,
+    },
+    {
+      type: "column",
+      name: "85-89%",
+      color: ODChartColor.percent89,
+      data: rateData89,
+    },
+    {
+      type: "column",
+      name: "90-94%",
+      color: ODChartColor.percent94,
+      data: rateData94,
+    },
+    {
+      type: "column",
+      name: "95-99%",
+      color: ODChartColor.percent95,
+      data: rateData95,
+    },
+  ];
+
   return {
     categories: rateXAxis,
-    series: [
-      {
-        name: "0-74%",
-        color: OfficialDemandChartColor.percent74,
-        data: rateData74,
-      },
-      {
-        name: "75-84%",
-        color: OfficialDemandChartColor.percent84,
-        data: rateData84,
-      },
-      {
-        name: "85-89%",
-        color: OfficialDemandChartColor.percent89,
-        data: rateData89,
-      },
-      {
-        name: "90-94%",
-        color: OfficialDemandChartColor.percent94,
-        data: rateData94,
-      },
-      {
-        name: "95-99%",
-        color: OfficialDemandChartColor.percent95,
-        data: rateData95,
-      },
-    ],
+    series,
   };
 };
 
 export const getActualChartSeries = (
-  data: ActualData,
-  legendVisibility: LegendVisibility,
+  data: ODActualData,
+  legendVisibility: ODActualLegendVisibility,
   labels: { today: string; target: string },
-): ActualChartSeries[] => {
-  const series: ActualChartSeries[] = [];
+): ODActualChartSeries[] => {
+  const series: ODActualChartSeries[] = [];
 
   // ===== SERIES 0: HÔM NAY (BAR) =====
   if (data.arrayValueActual0 && data.arrayValueActual0.length > 0) {
     series.push({
-      index: ActualSeriesOrder.today,
-      type: "bar",
+      id: ODActualSeriesOrder.today,
+      type: "column",
       name: labels.today,
-      color: OfficialDemandChartColor.actualToday,
+      color: ODChartColor.actualToday,
       data: data?.arrayValueActual0 ?? [],
-      visible: legendVisibility[ActualSeriesOrder.today] ?? true,
-      marker: {
-        radius: 16,
-      },
+      visible: legendVisibility[ODActualSeriesOrder.today] ?? true,
+      marker: {},
     });
   }
 
   // ===== SERIES 1: MỤC TIÊU (LINE) =====
   if (data.arrayDesiredValueActual && data.arrayDesiredValueActual.length > 0) {
     series.push({
-      index: ActualSeriesOrder.target,
+      id: ODActualSeriesOrder.target,
       type: "line",
       name: labels.target,
-      color: OfficialDemandChartColor.actualTarget,
+      color: ODChartColor.actualTarget,
       data: data.arrayDesiredValueActual,
-      visible: legendVisibility[ActualSeriesOrder.target] ?? true,
+      visible: legendVisibility[ODActualSeriesOrder.target] ?? true,
+      marker: {
+        symbol: "circle",
+        lineWidth: 2,
+        lineColor: ODChartColor.actualTarget,
+        fillColor: ODChartColor.actualTarget,
+        height: 8,
+        width: 8,
+        enabled: true,
+      },
     });
   }
 
   // ===== SERIES 2-6: NGÀY SO SÁNH (LINES) =====
   const comparisons = [
     {
-      index: ActualSeriesOrder.compare_1,
+      id: ODActualSeriesOrder.compare_1,
       data: data.arrayValueActual1,
       name: data.actualSelectedDate1,
-      color: OfficialDemandChartColor.actualCompare1,
+      color: ODChartColor.actualCompare1,
     },
     {
-      index: ActualSeriesOrder.compare_2,
+      id: ODActualSeriesOrder.compare_2,
       data: data.arrayValueActual2,
       name: data.actualSelectedDate2,
-      color: OfficialDemandChartColor.actualCompare2,
+      color: ODChartColor.actualCompare2,
     },
     {
-      index: ActualSeriesOrder.compare_3,
+      id: ODActualSeriesOrder.compare_3,
       data: data.arrayValueActual3,
       name: data.actualSelectedDate3,
-      color: OfficialDemandChartColor.actualCompare3,
+      color: ODChartColor.actualCompare3,
     },
     {
-      index: ActualSeriesOrder.compare_4,
+      id: ODActualSeriesOrder.compare_4,
       data: data.arrayValueActual4,
       name: data.actualSelectedDate4,
-      color: OfficialDemandChartColor.actualCompare4,
+      color: ODChartColor.actualCompare4,
     },
     {
-      index: ActualSeriesOrder.compare_5,
+      id: ODActualSeriesOrder.compare_5,
       data: data.arrayValueActual5,
       name: data.actualSelectedDate5,
-      color: OfficialDemandChartColor.actualCompare5,
+      color: ODChartColor.actualCompare5,
     },
   ];
 
@@ -227,12 +253,12 @@ export const getActualChartSeries = (
     // Chỉ thêm nếu có dữ liệu và có tên
     if (comparison.data && comparison.data.length > 0 && comparison.name) {
       series.push({
-        index: comparison.index,
+        id: comparison?.id,
         type: "line",
         name: comparison.name,
         color: comparison.color,
         data: comparison.data,
-        visible: legendVisibility[comparison.index] ?? true,
+        visible: legendVisibility[comparison.id] ?? true,
         marker: {
           symbol: "circle",
           lineWidth: 2,
@@ -240,6 +266,7 @@ export const getActualChartSeries = (
           fillColor: comparison.color,
           height: 8,
           width: 8,
+          enabled: true,
         },
       });
     }
@@ -248,14 +275,14 @@ export const getActualChartSeries = (
   return series;
 };
 
-export const getDefaultLegendVisibility = (): LegendVisibility => ({
-  [ActualSeriesOrder.today]: true,
-  [ActualSeriesOrder.target]: true,
-  [ActualSeriesOrder.compare_1]: true,
-  [ActualSeriesOrder.compare_2]: true,
-  [ActualSeriesOrder.compare_3]: true,
-  [ActualSeriesOrder.compare_4]: true,
-  [ActualSeriesOrder.compare_5]: true,
+export const getDefaultLegendVisibility = (): ODActualLegendVisibility => ({
+  [ODActualSeriesOrder.today]: true,
+  [ODActualSeriesOrder.target]: true,
+  [ODActualSeriesOrder.compare_1]: true,
+  [ODActualSeriesOrder.compare_2]: true,
+  [ODActualSeriesOrder.compare_3]: true,
+  [ODActualSeriesOrder.compare_4]: true,
+  [ODActualSeriesOrder.compare_5]: true,
 });
 
 export const getDefaultAnticipationOptions = (): Highcharts.Options => ({

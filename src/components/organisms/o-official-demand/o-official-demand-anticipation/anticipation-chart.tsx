@@ -7,92 +7,27 @@ import {
   getViewGraphAnticipation,
 } from "../o-official-demand.helper";
 
-import type { AnticipationData } from "@/types";
+import { getAnticipationChartOptions } from "./anticipation-chart.options";
+
+import type { ODAnticipationData } from "@/types";
 
 interface AnticipationChartProps {
-  data: AnticipationData | null;
+  data: ODAnticipationData | null;
 }
 
 export function AnticipationChart({ data }: AnticipationChartProps) {
   const chartRef = React.useRef<HighchartsReact.RefObject>(null);
 
+  const chartData = React.useMemo(() => getViewGraphAnticipation(data), [data]);
   const options = React.useMemo(() => {
     if (!data) {
       return getDefaultAnticipationOptions();
     }
-
-    const chartData = getViewGraphAnticipation(data);
-    return {
-      credits: { enabled: false },
-      chart: {
-        type: "column",
-        height: 300,
-        marginLeft: 0,
-        marginRight: 0,
-        spacing: [0, 0, 0, 0],
-      },
-      title: { text: "" },
-      legend: { enabled: false },
-      xAxis: {
-        categories: chartData.categories,
-        lineWidth: 0,
-        tickWidth: 0,
-        labels: {
-          style: {
-            fontSize: "12px",
-            color: "var(--secondary-foreground)",
-          },
-          rotation: 0,
-          autoRotation: false,
-          step: 1,
-        },
-      },
-      yAxis: {
-        visible: false,
-        endOnTick: false,
-        maxPadding: 0,
-      },
-      tooltip: { enabled: false },
-      plotOptions: {
-        series: {
-          enableMouseTracking: false,
-        },
-        column: {
-          pointWidth: 20,
-          pointPadding: 0.25, // 10px
-          borderWidth: 0,
-          stacking: "normal",
-        },
-      },
-      series: chartData.series.map((s) => ({
-        type: "column",
-        name: s.name,
-        color: s.color,
-        data: s.data,
-        showInLegend: false,
-      })),
-      responsive: {
-        rules: [
-          {
-            condition: {
-              maxWidth: 500,
-            },
-            chartOptions: {
-              chart: {
-                height: 300,
-              },
-              plotOptions: {
-                column: {
-                  pointPadding: 0,
-                  pointWidth: 30,
-                },
-              },
-            },
-          },
-        ],
-      },
-    };
-  }, [data]);
+    return getAnticipationChartOptions({
+      series: chartData?.series,
+      categories: chartData.categories,
+    });
+  }, [data, chartData]);
 
   React.useEffect(() => {
     if (chartRef?.current?.chart) {

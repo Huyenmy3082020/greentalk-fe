@@ -1,14 +1,14 @@
 import React from "react";
 import { useTranslation } from "react-i18next";
 
-import type { AnticipationData } from "@/types";
+import type { ODAnticipationData } from "@/types";
 
 import { Body2, H5, Subtitle2 } from "@/components/atoms/a-typography";
 import { Separator } from "@/components/ui/separator";
 import { EMPTY_DATA } from "@/lib/configs";
 
 interface StatsPanelProps {
-  data: AnticipationData | null;
+  data: ODAnticipationData | null;
 }
 
 export function StatsPanel({ data }: StatsPanelProps) {

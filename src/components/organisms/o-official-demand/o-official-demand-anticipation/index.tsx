@@ -3,13 +3,13 @@ import { useTranslation } from "react-i18next";
 import { AnticipationChart } from "./anticipation-chart";
 import { StatsPanel } from "./stats-panel";
 
-import type { AnticipationData } from "@/types";
+import type { ODAnticipationData } from "@/types";
 
 import { H6 } from "@/components/atoms/a-typography";
 import { Card, CardContent } from "@/components/ui/card";
 
 interface Props {
-  anticipationData: AnticipationData | null;
+  anticipationData: ODAnticipationData | null;
 }
 export const OfficialDemandAnticipation = ({ anticipationData }: Props) => {
   const { t } = useTranslation("official-demand");

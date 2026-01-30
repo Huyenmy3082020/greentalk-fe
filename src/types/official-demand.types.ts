@@ -1,4 +1,4 @@
-export interface OfficialDemandStatus {
+export interface ODStatus {
   caution: number;
   message: string;
   background: string;
@@ -7,7 +7,7 @@ export interface OfficialDemandStatus {
   color: string;
 }
 
-export interface AnticipationData {
+export interface ODAnticipationData {
   pointId: number;
   pointName: string;
 
@@ -36,7 +36,7 @@ export interface AnticipationData {
   curMinute: string; // "56"
 }
 
-export interface ActualData {
+export interface ODActualData {
   pointId: number;
   pointName: string;
   nameActual: string;
@@ -63,17 +63,17 @@ export interface ActualData {
   arrayActualHH: string[];
 }
 
-export interface LegendVisibility {
+export interface ODActualLegendVisibility {
   [seriesIndex: number]: boolean;
 }
 
-export interface ActualChartSeries {
-  index: number;
-  type: "bar" | "line";
+export interface ODActualChartSeries {
+  id: number;
+  type: "bar" | "line" | "column";
   name: string;
   color: string;
   data: number[];
-  visible: boolean;
+  visible?: boolean;
   marker?: {
     symbol?: string;
     fillColor?: string;
@@ -82,20 +82,9 @@ export interface ActualChartSeries {
     height?: number;
     width?: number;
     radius?: number;
+    enabled?: boolean;
   };
 }
-
-export const CHART_COLORS = {
-  // Actual Chart Colors
-  actualToday: "#1f77b4", // Blue - Hôm nay
-  actualTarget: "#e377c2", // Pink - Mục tiêu
-  actualCompare1: "#ff7f0e", // Orange
-  actualCompare2: "#2ca02c", // Green
-  actualCompare3: "#d62728", // Red
-  actualCompare4: "#9467bd", // Purple
-  actualCompare5: "#8c564b", // Brown
-} as const;
-
 export interface PowerUsageData {
   pointName: string;
   unit: string;
@@ -120,7 +109,7 @@ export interface ElectricSeries {
   color: string;
 }
 
-export const OfficialDemandChartColor = {
+export const ODChartColor = {
   graph1: "#1f77b4",
   graph2: "#ff7f0e",
   graph3: "#2ca02c",
@@ -144,7 +133,7 @@ export const OfficialDemandChartColor = {
   percent95: "var(--color-alarm-4)",
 };
 
-export const ActualSeriesOrder = {
+export const ODActualSeriesOrder = {
   today: 0,
   target: 1,
   compare_1: 2,
@@ -154,5 +143,5 @@ export const ActualSeriesOrder = {
   compare_5: 6,
 } as const;
 
-export type ActualSeriesOrderType = typeof ActualSeriesOrder;
-export type OfficialDemandChartColorsType = typeof OfficialDemandChartColor;
+export type ODActualSeriesOrderType = typeof ODActualSeriesOrder;
+export type ODChartColorsType = typeof ODChartColor;

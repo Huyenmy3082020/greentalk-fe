@@ -1,15 +1,14 @@
-import React from "react";
 import { useTranslation } from "react-i18next";
 
 import { ActualChart } from "./actual-chart";
 
-import type { ActualData } from "@/types";
+import type { ODActualData } from "@/types";
 
 import { AButton } from "@/components/atoms/a-button";
 import { Card, CardAction, CardContent, CardHeader } from "@/components/ui/card";
 
 interface Props {
-  actualData: ActualData | null;
+  actualData: ODActualData | null;
 }
 export const OfficialDemandActual = ({ actualData }: Props) => {
   const { t } = useTranslation("official-demand");

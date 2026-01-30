@@ -99,9 +99,6 @@ export const usePointInfoMutations = () => {
     onError: (error: AppError) => {
       handleError(error, true);
     },
-    onError: (error: AppError) => {
-      handleError(error, true);
-    },
   });
 
   const deleteMutation = useMutation({

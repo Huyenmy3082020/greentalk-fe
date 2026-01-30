@@ -8,18 +8,20 @@ import {
   getDefaultLegendVisibility,
 } from "../o-official-demand.helper";
 
-import type { ActualData, LegendVisibility } from "@/types";
+import { getActualChartOptions } from "./actual-chart-options";
+
+import type { ODActualData, ODActualLegendVisibility } from "@/types";
 
 interface Props {
-  data: ActualData | null;
+  data: ODActualData | null;
 }
 export const ActualChart = ({ data }: Props) => {
-  const [legendVisibility, setLegendVisibility] = React.useState<LegendVisibility>(
+  const chartRef = React.useRef<HighchartsReact.RefObject>(null);
+
+  const [legendVisibility, setLegendVisibility] = React.useState<ODActualLegendVisibility>(
     getDefaultLegendVisibility(),
   );
 
-  // Chart ref để access Highcharts instance
-  const chartRef = React.useRef<HighchartsReact.RefObject>(null);
   const chartLabels = React.useMemo(
     () => ({
       today: "今日",
@@ -28,12 +30,19 @@ export const ActualChart = ({ data }: Props) => {
     [],
   );
 
-  React.useEffect(() => {
-    if (data) {
-      // Reset về default khi có data mới
-      setLegendVisibility(getDefaultLegendVisibility());
-    }
-  }, [data]);
+  const highchartsSeries = React.useMemo((): Highcharts.SeriesOptionsType[] => {
+    if (!data) return [];
+    const series = getActualChartSeries(data, legendVisibility, chartLabels);
+    return series.map((s, index) => ({
+      type: s.type,
+      name: s.name,
+      color: s.color,
+      data: s.data,
+      visible: s.visible,
+      index: index,
+      marker: { ...s.marker },
+    }));
+  }, [data, chartLabels, legendVisibility]);
 
   const handleLegendItemClick = React.useCallback((seriesIndex: number): boolean => {
     setLegendVisibility((prev) => {
@@ -48,161 +57,27 @@ export const ActualChart = ({ data }: Props) => {
     if (!data) {
       return getDefaultActualOptions();
     }
-    const chartSeries = getActualChartSeries(data, legendVisibility, chartLabels);
-    const highchartsSeries: Highcharts.SeriesOptionsType[] = chartSeries.map((s) => ({
-      type: s.type,
-      name: s.name,
-      color: s.color,
-      data: s.data,
-      visible: s.visible,
-      custom: { originalIndex: s.index },
-      marker: { ...s.marker },
-    }));
-
-    return {
-      chart: {
-        height: 384,
-        marginTop: 64,
-        marginRight: 0,
-        marginLeft: 74,
-        animation: false,
-      },
-      credits: {
-        enabled: false,
-      },
-      title: {
-        text: "",
-      },
-      legend: {
-        enabled: true,
-        borderRadius: 0,
-        borderWidth: 0,
-        floating: true,
-        layout: "horizontal",
-        align: "right",
-        verticalAlign: "top",
-        x: 0,
-        y: 0,
-        shadow: false,
-        itemStyle: {
-          fontSize: "12px",
-          color: "var(--secondary-foreground)",
-        },
-      },
-      xAxis: {
-        categories: data.arrayActualHH,
-        crosshair: true,
-        lineColor: "var(--color-gray-200)",
-        gridLineWidth: 0,
-        labels: {
-          style: {
-            fontSize: "12px",
-            color: "var(--secondary-foreground)",
-          },
-          step: 2,
-        },
-      },
-      yAxis: {
-        min: 0,
-        lineColor: "#000000",
-        lineWidth: 0,
-        title: {
-          text: data?.unitActual ?? "",
-          style: {
-            fontSize: "11px",
-          },
-          align: "high",
-          x: 30,
-          y: -20,
-          rotation: 0,
-        },
-        labels: {
-          formatter: function () {
-            return this.value + "";
-          },
-          style: {
-            fontSize: "12px",
-            color: "var(--secondary-foreground)",
-          },
-        },
-      },
-      tooltip: {
-        borderRadius: 0,
-        crosshairs: true,
-        shared: true,
-        backgroundColor: "#FFFFFF",
-        borderColor: "#000000",
-        borderWidth: 1,
-        style: {
-          fontSize: "11px",
-        },
-        formatter: function () {
-          let tooltip = `<b>${this.x}</b>時<br/>`;
-          this.points?.forEach((point) => {
-            tooltip += `
-              <span style="color:${point.color}">●</span>
-              ${point.series.name}:
-              <b>${point.y}${data.unitActual}</b><br/>
-            `;
-          });
-
-          return tooltip;
-        },
-      },
-      plotOptions: {
-        column: {
-          stacking: undefined,
-          pointWidth: 30,
-          pointPadding: 0.15, // 10px
-          borderWidth: 0,
-        },
-        series: {
-          animation: false,
-          events: {
-            legendItemClick: function () {
-              const seriesIndex = (this.options as any).custom?.originalIndex ?? this.index;
-              return handleLegendItemClick(seriesIndex);
-            },
-          },
-        },
-      },
+    return getActualChartOptions({
+      data,
       series: highchartsSeries,
-      responsive: {
-        rules: [
-          {
-            condition: {
-              maxWidth: 600,
-            },
-            chartOptions: {
-              chart: {
-                height: 384,
-              },
-              legend: {
-                align: "center",
-                verticalAlign: "bottom",
-                layout: "horizontal",
-                floating: false,
-              },
-              xAxis: {
-                labels: {
-                  step: 2,
-                  rotation: -45,
-                },
-              },
-            },
-          },
-        ],
-      },
-    };
-  }, [data, legendVisibility, chartLabels, handleLegendItemClick]);
+      onLegendItemClick: handleLegendItemClick,
+    });
+  }, [data, highchartsSeries, handleLegendItemClick]);
 
   React.useEffect(() => {
-    if (chartRef?.current?.chart) {
-      chartRef.current.chart.reflow();
+    if (data) {
+      setLegendVisibility(getDefaultLegendVisibility());
     }
+  }, [data]);
+
+  React.useEffect(() => {
+    const chart = chartRef.current?.chart;
+    if (!chart) return;
+    chart.reflow();
   }, []);
+
   return (
-    <div className="actual-chart-wrapper">
+    <div className="h-fulll">
       <HighchartsReact highcharts={Highcharts} options={chartOptions} ref={chartRef} />
     </div>
   );

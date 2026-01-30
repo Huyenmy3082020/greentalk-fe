@@ -1,10 +1,10 @@
 import { useState, useEffect, useCallback } from "react";
 
 import {
-  OfficialDemandChartColor,
-  type ActualData,
-  type AnticipationData,
-  type OfficialDemandChartColorsType,
+  ODChartColor,
+  type ODActualData,
+  type ODAnticipationData,
+  type ODChartColorsType,
   type PointInfo,
   type PowerUsageData,
 } from "@/types";
@@ -16,7 +16,7 @@ const mockPoints: Partial<PointInfo>[] = [
   { pointId: 3, pointName: "積算電力量2" },
 ];
 
-const generateMockActualData = (): ActualData => {
+const generateMockActualData = (): ODActualData => {
   return {
     pointName: "積算電力量",
     actualSelectedDate1: "2026-01-28",
@@ -30,10 +30,10 @@ const generateMockActualData = (): ActualData => {
     ],
 
     arrayValueActual0: [
-      99999.9, 99999.9, 99999.9, 99999.9, 99999.9, 99999.9, 99999.9, 99999.9, 99999.9, 99999.9,
-      99999.9, 99999.9, 99999.9, 99999.9, 99999.9, 99999.9, 99999.9, 99999.9, 99999.9, 99999.9,
-      99999.9, 99999.9, 99999.9, 99999.9, 99999.9, 99999.9, 99999.9, 99999.9, 99999.9, 99999.9,
-      99999.9, 99999.9, 99999.9,
+      9999.9, 99999.9, 99999.9, 9999.9, 999.9, 99999.9, 99999.9, 99999.9, 9999.9, 99999.9, 99999.9,
+      99999.9, 99999.9, 9999.9, 99999.9, 99999.9, 99999.9, 9999.9, 99999.9, 99999.9, 9999.9,
+      99999.9, 99999.9, 99999.9, 9999.9, 999.9, 999.9, 99999.9, 9999.9, 99999.9, 99999.9, 99999.9,
+      99999.9,
     ],
 
     actualDate: "1月29日",
@@ -96,7 +96,7 @@ const generateMockActualData = (): ActualData => {
     actualCount: 2,
 
     arrayDesiredValueActual: [
-      700, 700, 700, 700, 700, 700, 700, 700, 700, 700, 700, 700, 700, 700, 700, 700, 700, 700,
+      200, 200, 300, 700, 600, 700, 700, 500, 600, 700, 80, 500, 700, 700, 700, 102, 400, 700,
     ],
   };
 };
@@ -139,11 +139,11 @@ const generateMockPowerUsageData = (): PowerUsageData => {
 export function useOfficialDemandData() {
   const [selectedPoint, setSelectedPoint] = useState<string>(String(mockPoints[0]?.pointId));
   const [points] = useState<Partial<PointInfo>[]>(mockPoints);
-  const [anticipationData, setAnticipationData] = useState<AnticipationData | null>(null);
-  const [actualData, setActualData] = useState<ActualData | null>(null);
+  const [anticipationData, setAnticipationData] = useState<ODAnticipationData | null>(null);
+  const [actualData, setActualData] = useState<ODActualData | null>(null);
   const [powerUsageData, setPowerUsageData] = useState<PowerUsageData | null>(null);
   const [isLoading, setIsLoading] = useState(true);
-  const [colors] = useState<OfficialDemandChartColorsType>(OfficialDemandChartColor);
+  const [colors] = useState<ODChartColorsType>(ODChartColor);
 
   const loadData = useCallback(() => {
     setIsLoading(true);
