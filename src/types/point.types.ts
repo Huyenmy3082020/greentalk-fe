@@ -54,7 +54,7 @@ export interface PointSecession {
   pointSecession: number | null;
   color: string;
 }
-export const PointTypes = {
+export const PointType = {
   PI: "Pi",
   AI: "Ai",
   AO: "Ao",
@@ -65,12 +65,12 @@ export const PointTypes = {
   AO_ENUM: "Ao (Enum)",
 };
 
-export interface AlertInfo {
+export interface PointAlertInfo {
   alert: number | null;
   fontColor: string;
   backColor: string;
 }
-export type PointTypes = (typeof PointTypes)[keyof typeof PointTypes];
+export type PointTypes = (typeof PointType)[keyof typeof PointType];
 
 export interface PointListPage {
   pointId: number;
@@ -93,7 +93,7 @@ export interface PointListPage {
   pointSecession: PointSecession;
 
   // Alert
-  alert: AlertInfo;
+  alert: PointAlertInfo;
   alertColor: string | null;
   pointDummy: string;
 

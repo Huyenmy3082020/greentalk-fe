@@ -1,7 +1,7 @@
 import { SquarePenIcon } from "lucide-react";
 import { Link } from "react-router";
 
-import { renderCellDisplay } from "./o-render-cellplay";
+import { PointRenderCellDisplay } from "./o-point-render-display";
 
 import type { PointListPage } from "@/types";
 import type { ColumnDef } from "@tanstack/react-table";
@@ -13,21 +13,26 @@ import { Body2 } from "@/components/atoms/a-typography";
 import {
   canShowAnalogControlIcon,
   canShowDoControlIcon,
-  mapAlertLevelI18n,
+  mapPointAlertLevelI18n,
   mapPointLockI18n,
   mapPointSecessionI18n,
   mapPointStatusI18n,
-} from "@/components/organisms/o-point-list/list-helper";
+} from "@/components/organisms/o-point-list/o-point-list-helper";
 import { ROUTES } from "@/lib/configs";
 import { TABLE_CONFIG } from "@/lib/configs/table";
 import { serializeUrl } from "@/lib/search-params";
 
 interface Props {
   t: TFunction;
-  user: any;
+  canViewIndividual: boolean;
+  canViewPointDetail: boolean;
 }
 
-export function getOPointListTableColumn({ t, user }: Props): ColumnDef<PointListPage>[] {
+export function getOPointListTableColumn({
+  t,
+  canViewIndividual,
+  canViewPointDetail,
+}: Props): ColumnDef<PointListPage>[] {
   return [
     {
       id: "pointName",
@@ -65,7 +70,7 @@ export function getOPointListTableColumn({ t, user }: Props): ColumnDef<PointLis
         const point = row.original;
         const pointType = point.pointType;
         const pointId = point.pointId;
-        const isIcon = canShowDoControlIcon(point, user);
+        const isIcon = canShowDoControlIcon(point, canViewIndividual);
 
         return (
           <div className="flex justify-between items-center gap-2">
@@ -96,7 +101,7 @@ export function getOPointListTableColumn({ t, user }: Props): ColumnDef<PointLis
         const display = mapPointStatusI18n(row?.original, t);
         const isDash = display.text === TABLE_CONFIG.cellEmpty;
 
-        return renderCellDisplay({
+        return PointRenderCellDisplay({
           text: display.text || TABLE_CONFIG.cellEmpty,
           color: isDash ? undefined : (display.color ?? row?.original?.pointStatus?.color),
           backColor: isDash ? undefined : (display.backColor ?? row.original.pointStatus.backColor),
@@ -139,7 +144,7 @@ export function getOPointListTableColumn({ t, user }: Props): ColumnDef<PointLis
         const analogValue = row?.original?.analogValue;
 
         const pointId = row?.original?.pointId;
-        const showIcon = canShowAnalogControlIcon(row.original, user);
+        const showIcon = canShowAnalogControlIcon(row.original, canViewPointDetail);
         return (
           <div className="flex justify-between items-center gap-2 ">
             <Body2>{analogValue ?? TABLE_CONFIG.cellEmpty}</Body2>
@@ -165,7 +170,7 @@ export function getOPointListTableColumn({ t, user }: Props): ColumnDef<PointLis
       enableColumnFilter: true,
       enableHiding: false,
       cell: ({ row }) =>
-        renderCellDisplay({
+        PointRenderCellDisplay({
           text: mapPointLockI18n(row.original, t),
           color: row?.original?.operationLock?.color,
         }),
@@ -178,7 +183,7 @@ export function getOPointListTableColumn({ t, user }: Props): ColumnDef<PointLis
       accessorKey: "pointSecession",
       header: ({ column }) => <ATableColumnHeader column={column} label={t("pointSecession")} />,
       cell: ({ row }) =>
-        renderCellDisplay({
+        PointRenderCellDisplay({
           text: mapPointSecessionI18n(row.original, t),
           color: row?.original?.pointSecession?.color,
         }),
@@ -191,8 +196,8 @@ export function getOPointListTableColumn({ t, user }: Props): ColumnDef<PointLis
       enableHiding: false,
       header: ({ column }) => <ATableColumnHeader column={column} label={t("alert")} />,
       cell: ({ row }) =>
-        renderCellDisplay({
-          text: mapAlertLevelI18n(row?.original?.alert?.alert, t),
+        PointRenderCellDisplay({
+          text: mapPointAlertLevelI18n(row?.original?.alert?.alert, t),
           color: row?.original?.alert?.fontColor,
         }),
       maxSize: 140,

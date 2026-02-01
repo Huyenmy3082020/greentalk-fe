@@ -1,16 +1,16 @@
+import { MoreHorizontal } from "lucide-react";
+
 interface RenderCellProps {
   text: string;
   color?: string | null;
   backColor?: string | null;
 
-  /** NEW */
-  showAction?: boolean; // hiển thị icon "..."
-  onActionClick?: () => void; // click icon
-  align?: "left" | "center"; // căn giữa khi cần
+  showAction?: boolean;
+  onActionClick?: () => void;
+  align?: "left" | "center";
 }
-import { MoreHorizontal } from "lucide-react";
 
-export function renderCellDisplay({
+export function PointRenderCellDisplay({
   text,
   color,
   backColor,

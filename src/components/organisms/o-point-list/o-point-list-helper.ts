@@ -1,12 +1,11 @@
 import { TABLE_CONFIG } from "../../../lib/configs/table";
-import { UserRole } from "../../../lib/constants";
 
 import type { TFunction } from "i18next";
 
-import { PointTypes, type PointCellDisplay, type PointListPage } from "@/types";
+import { PointType, type PointCellDisplay, type PointListPage } from "@/types";
 
 export function mapPointLockI18n(point: PointListPage, t: TFunction): string {
-  if (point.pointType === PointTypes.PI) return TABLE_CONFIG.cellEmpty;
+  if (point.pointType === PointType.PI) return TABLE_CONFIG.cellEmpty;
 
   return point?.operationLock?.pointOperationLock === 1
     ? t("lock.locking")
@@ -21,7 +20,7 @@ export function mapPointSecessionI18n(point: PointListPage, t: TFunction): strin
   }
 }
 
-export function mapAlertLevelI18n(value: number | null, t: TFunction): string {
+export function mapPointAlertLevelI18n(value: number | null, t: TFunction): string {
   if (value === null) return t("alerts.noAlert");
 
   switch (value) {
@@ -79,7 +78,7 @@ export function mapAlertLevelI18n(value: number | null, t: TFunction): string {
 function isDigitalPoint(type?: string): boolean {
   if (!type) return false;
 
-  return type.includes("Di") || type.includes("iDi") || type.includes("Do");
+  return type.includes(PointType.DI) || type.includes(PointType.iDI) || type.includes(PointType.DO);
 }
 
 export function mapPointStatusI18n(point: PointListPage, t: TFunction): PointCellDisplay {
@@ -106,15 +105,17 @@ export function mapPointStatusI18n(point: PointListPage, t: TFunction): PointCel
 }
 
 // check can show do control icon
-export function canShowDoControlIcon(point: PointListPage, user: any): boolean {
-  if (!point.pointType?.includes("Do")) {
+//  - User is logged in as Admin or Super User
+// point_secession = 0 (not in secession state)
+//  digital_point_status_output != NULL (normal status)
+//  point_dummy = 0 (real point)
+//  point_lock = 0 (unlocked)
+export function canShowDoControlIcon(point: PointListPage, canViewIndividual: boolean): boolean {
+  if (!point.pointType?.includes(PointType.DO)) {
     return false;
   }
 
-  const hasPermission =
-    user?.user?.userType === UserRole.ADMINISTRATOR || user?.user?.userType === UserRole.SUPER_USER;
-
-  if (!hasPermission) {
+  if (!canViewIndividual) {
     return false;
   }
 
@@ -139,22 +140,28 @@ export function canShowDoControlIcon(point: PointListPage, user: any): boolean {
 
   return true;
 }
-
-export function canShowAnalogControlIcon(point: PointListPage, user: any): boolean {
+// For AO point: show additional control icon when conditions are met
+// {
+//   "role": "Admin | Super User",
+//   "point_secession": 0,   // not in secession state
+//   "point_status": 0,      // normal status
+//   "point_dummy": 0,       // real point
+//   "point_lock": 0         // unlocked
+// }
+export function canShowAnalogControlIcon(
+  point: PointListPage,
+  canViewPointDetail: boolean,
+): boolean {
   if (
-    point.pointType !== PointTypes.AI &&
-    point.pointType !== PointTypes.AO &&
-    point.pointType !== PointTypes.AI_ENUM &&
-    point.pointType !== PointTypes.AO_ENUM
+    point.pointType !== PointType.AI &&
+    point.pointType !== PointType.AO &&
+    point.pointType !== PointType.AI_ENUM &&
+    point.pointType !== PointType.AO_ENUM
   ) {
     return false;
   }
 
-  // check permission
-  const hasPermission =
-    user?.user?.userType === UserRole.ADMINISTRATOR || user?.user?.userType === UserRole.SUPER_USER;
-
-  if (!hasPermission) {
+  if (!canViewPointDetail) {
     return false;
   }
 
@@ -183,10 +190,6 @@ export function canShowAnalogControlIcon(point: PointListPage, user: any): boole
 
   return true;
 }
-const pickColor = (v?: string | null): string | undefined => {
-  if (!v) return undefined; // null, "", undefined
-  return v;
-};
 
 /**
  * Resolve digital point status
@@ -201,8 +204,6 @@ const pickColor = (v?: string | null): string | undefined => {
  * - ABNORMAL: i18n
  */
 function resolveDigitalPointStatus(point: PointListPage, t: TFunction): PointCellDisplay {
-  const type = point.pointType?.toLowerCase();
-
   const mapValueText = (v?: number | null) => {
     if (v === 3) return "ON";
     if (v === 4) return "OFF";
@@ -214,33 +215,33 @@ function resolveDigitalPointStatus(point: PointListPage, t: TFunction): PointCel
   let backColor: string | undefined;
 
   // ===== DI =====
-  if (type?.includes("di")) {
+  if (point.pointType?.includes(PointType.DI)) {
     const s = point.pointStatusDi1;
 
     parts.push(`DI: ${mapValueText(s?.value)}`);
 
-    if (!color) color = pickColor(s?.color);
-    if (!backColor) backColor = pickColor(s?.backColor);
+    if (!color) color = s?.color;
+    if (!backColor) backColor = s?.backColor || undefined;
   }
 
   // ===== iDI =====
-  if (type?.includes("idi")) {
+  if (point.pointType?.includes(PointType.iDI)) {
     const s = point.pointStatusDi2;
 
     parts.push(`iDI: ${mapValueText(s?.value)}`);
 
-    if (!color) color = pickColor(s?.color);
-    if (!backColor) backColor = pickColor(s?.backColor);
+    if (!color) color = s?.color;
+    if (!backColor) backColor = s?.backColor || undefined;
   }
 
   // ===== DO =====
-  if (type?.includes("do")) {
+  if (point.pointType?.includes(PointType.DO)) {
     const s = point.pointStatusDo;
 
     parts.push(`DO: ${mapValueText(s?.value)}`);
 
-    if (!color) color = pickColor(s?.color);
-    if (!backColor) backColor = pickColor(s?.backColor);
+    if (!color) color = s?.color;
+    if (!backColor) backColor = s?.backColor || undefined;
   }
 
   return {
@@ -251,22 +252,22 @@ function resolveDigitalPointStatus(point: PointListPage, t: TFunction): PointCel
 }
 
 export const getAlertOptions = (t: TFunction) => [
-  { label: t("alerts.normal"), value: "1" },
-  { label: t("alerts.abnormal"), value: "2" },
-  { label: t("alerts.alarm"), value: "3" },
+  { label: t("alertSelect.normal"), value: "1" },
+  { label: t("alertSelect.abnormal"), value: "2" },
+  { label: t("alertSelect.alarm"), value: "3" },
 
-  { label: t("alerts.idi00"), value: "4" },
-  { label: t("alerts.idi0null"), value: "5" },
-  { label: t("alerts.idi10"), value: "6" },
-  { label: t("alerts.idi1null"), value: "7" },
-  { label: t("alerts.idi11"), value: "8" },
-  { label: t("alerts.idi001"), value: "9" },
-  { label: t("alerts.idi0null1"), value: "10" },
+  { label: t("alertSelect.idi00"), value: "4" },
+  { label: t("alertSelect.idi0null"), value: "5" },
+  { label: t("alertSelect.idi10"), value: "6" },
+  { label: t("alertSelect.idi1null"), value: "7" },
+  { label: t("alertSelect.idi11"), value: "8" },
+  { label: t("alertSelect.idi001"), value: "9" },
+  { label: t("alertSelect.idi0null1"), value: "10" },
 
-  { label: t("alerts.al100"), value: "100" },
-  { label: t("alerts.al200"), value: "200" },
-  { label: t("alerts.al300"), value: "300" },
-  { label: t("alerts.al400"), value: "400" },
+  { label: t("alertSelect.al100"), value: "100" },
+  { label: t("alertSelect.al200"), value: "200" },
+  { label: t("alertSelect.al300"), value: "300" },
+  { label: t("alertSelect.al400"), value: "400" },
 ];
 
 export const getDigitalStatusOptions = (t: TFunction) => [

@@ -1,7 +1,7 @@
 import React, { useMemo } from "react";
 import { useTranslation } from "react-i18next";
 
-import { getAlertOptions, getDigitalStatusOptions } from "./list-helper";
+import { getAlertOptions, getDigitalStatusOptions } from "./o-point-list-helper";
 
 import type { FilterPoint } from "@/types";
 

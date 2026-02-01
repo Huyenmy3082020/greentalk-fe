@@ -10,7 +10,8 @@ import type { ColumnDef } from "@tanstack/react-table";
 
 import { ATable } from "@/components/atoms/a-table";
 import { useTable } from "@/hooks";
-import { useAuth } from "@/services/hooks";
+import { usePermission } from "@/hooks/use-permission";
+import { PERMISSIONS } from "@/lib/constants";
 
 type OPointListTableProps = {
   data: PointListPage[];
@@ -21,11 +22,12 @@ type OPointListTableProps = {
 
 export const OPointListTable = ({ data, isLoading, filter, setFilter }: OPointListTableProps) => {
   const { t } = useTranslation("list");
-  const user = useAuth();
+  const canViewIndividual = usePermission(PERMISSIONS.POINT.VIEW_INDIVIDUAL);
+  const canViewPointDetail = usePermission(PERMISSIONS.POINT.VIEW_DETAIL);
   // Get columns
   const columns = React.useMemo<ColumnDef<PointListPage>[]>(
-    () => getOPointListTableColumn({ t, user }),
-    [t, user],
+    () => getOPointListTableColumn({ t, canViewIndividual, canViewPointDetail }),
+    [t, canViewIndividual, canViewPointDetail],
   );
 
   // State
