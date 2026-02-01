@@ -27,6 +27,7 @@ export const ADropdown = React.forwardRef<HTMLButtonElement, ADropdownProps>(
       open,
       defaultOpen,
       asChild = true,
+      options,
       groups,
       contentProps = {
         align: "start",
@@ -37,6 +38,8 @@ export const ADropdown = React.forwardRef<HTMLButtonElement, ADropdownProps>(
     },
     ref,
   ) => {
+    // Convert options to groups format if provided
+    const finalGroups = options ? [{ items: options }] : groups;
     const renderGroups = (groups?: ADropdownGroup[]) => {
       if (!groups?.length) return null;
 
@@ -95,7 +98,7 @@ export const ADropdown = React.forwardRef<HTMLButtonElement, ADropdownProps>(
         <DropdownMenuTrigger asChild={asChild} ref={ref} {...props}>
           {children}
         </DropdownMenuTrigger>
-        <DropdownMenuContent {...contentProps}>{renderGroups(groups)}</DropdownMenuContent>
+        <DropdownMenuContent {...contentProps}>{renderGroups(finalGroups)}</DropdownMenuContent>
       </DropdownMenu>
     );
   },

@@ -8,7 +8,7 @@
     "pointName": "監視点名",
     "confirmUser": "確認者"
   },
-  "startDate": "開始日時",
+  "startDate": "開始日",
   "endDate": "終了日",
   "search": "検索",
   "export": "保存",
@@ -16,12 +16,15 @@
   "level": "警報レベル",
   "group": "グループ",
   "confirmTitle": "アラームを確認しますか？",
-  "confirmDescription": "選択したアラームを確認済みにしてもよろしいですか？",
   "confirm": "確認",
-
   "unconfirmTitle": "確認を解除しますか？",
-  "unconfirmDescription": "確認済みの状態が解除され、未確認状態に戻ります。よろしいですか？",
-  "unconfirm": "確認解除",
-
-  "cancel": "キャンセル"
+  "unconfirm": "確認処理取消",
+  "cancel": "キャンセル",
+  "undo": "取り消す",
+  "confirmDescription": "選択したデータを処理確認済みの状態に変更してよろしいですか？\n確認処理が完了しますか。",
+  "unconfirmDescription": "選択したデータを未確認の状態に戻してもよろしいですか？",
+  "confirmOptions": {
+    "unconfirmed": "未確認",
+    "confirmed": "確認"
+  }
 }

@@ -29,6 +29,7 @@ export type ADropdownProps = {
   modal?: boolean;
   asChild?: boolean;
   onOpenChange?: (open: boolean) => void;
+  options?: Array<ADropdownItem>;
   groups?: Array<ADropdownGroup>;
   contentProps?: ADropdownContentProps;
 } & React.RefAttributes<HTMLButtonElement>;

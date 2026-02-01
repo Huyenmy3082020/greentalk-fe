@@ -2,45 +2,36 @@ import type { ApiListData } from "./api.types";
 
 export type Alarm = {
   eventId: string;
-
-  lastUpdate: string;
-
+  lastUpdate: number;
   alertLevel: number;
-
   pointId: number;
-
   pointSignalType: number;
-
   eventTitle: string;
-
   eventMessage: string;
-
   alertOutbreakTime: string;
-
-  alertCheckTime: string | null;
-
-  alertRestorationTime: string | null;
-
-  userId: string | null;
-
+  alertCheckTime: string;
+  alertRestorationTime: string;
+  userId: string;
   alertConfirmed: number;
-
   surveillanceId: number;
-
   surveillanceType: number;
-
   alertTypeId: number;
-
   alertStatus: number;
-
-  alertColor: string | null;
+  alertColor: string;
+  alertLevelS: string;
+  pointName: string;
+  alertOutbreakTimeS: string;
+  alertRestorationTimeS: string;
+  alertCheckTimeS: string;
 };
 export type AlarmFilterQuery = {
-  startDate: string;
-  pointName: string;
-  group: string;
-  alertLevel: string[];
-  confirmed: string;
+  groupId: number | null;
+  levels: number[];
+  toAlertOutbreakTime: string;
+  fromAlertOutbreakTime: string;
+  confirm: number;
+  groupName: string;
+  confirmName: string;
 };
 
 export type UpdateAlarmConfirmBody = {

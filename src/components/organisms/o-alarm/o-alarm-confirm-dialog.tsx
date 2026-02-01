@@ -20,6 +20,7 @@ export const OAlarmConfirmDialog = ({
 }: OAlarmConfirmDialogProps) => {
   const { updateConfirmAlarm, isLoading } = useAlarmMutations();
   const { t } = useTranslation("alarm");
+  const { t: tCommon } = useTranslation("common");
 
   const isConfirmed = alarm?.alertConfirmed;
 
@@ -27,7 +28,7 @@ export const OAlarmConfirmDialog = ({
 
   const description = isConfirmed ? t("unconfirmDescription") : t("confirmDescription");
 
-  const actionText = isConfirmed ? t("unconfirm") : t("confirm");
+  const actionText = isConfirmed ? t("undo") : tCommon("button.confirm");
 
   const handleSubmit = async () => {
     if (!alarm) return;
@@ -50,6 +51,7 @@ export const OAlarmConfirmDialog = ({
       cancelText={t("cancel")}
       onAction={handleSubmit}
       isLoading={isLoading}
+      variant={"destructive"}
     />
   );
 };

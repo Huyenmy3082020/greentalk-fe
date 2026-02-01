@@ -1,4 +1,5 @@
-import type { DateRange } from "react-day-picker";
+import type { ACalendarProps } from "../a-calendar/a-calendar.types";
+import type { DateRange, Matcher } from "react-day-picker";
 
 export type ADatePickerProps = {
   /**
@@ -21,6 +22,18 @@ export type ADatePickerProps = {
    * Callback fired when the selected date changes.
    */
   onSelect: (date: Date | undefined) => void;
+  /**
+   * Disable specific dates (e.g., { after: new Date() } to disable future dates)
+   */
+  disabled?: Matcher | Matcher[];
+  /**
+   * Props to pass to the underlying calendar component.
+   */
+  calendarProps?: Omit<ACalendarProps, "selected" | "onSelect" | "disabled">;
+  /**
+   * Class name for custom styling
+   */
+  className?: string;
 };
 
 export type ADateRangePickerProps = {

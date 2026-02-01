@@ -22,7 +22,6 @@
     "typeList": "Phân loại",
     "alertList": "Cảnh báo"
   },
-
   "detail": {
     "basicInfo": {
       "title": "Thông tin cơ bản",
@@ -79,7 +78,6 @@
   "secession": {
     "disconnected": "Đang ngắt"
   },
-
   "pointsStatus": {
     "normal": "Bình thường",
     "communicationError": "Lỗi giao tiếp",

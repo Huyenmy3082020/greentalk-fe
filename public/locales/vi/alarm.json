@@ -12,16 +12,19 @@
   "endDate": "Ngày kết thúc",
   "search": "Tìm kiếm",
   "export": "Xuất",
-  "surveillanceType": "Loại giám sát",
-  "level": "Cấp độ",
-  "group": "Nhóm",
-  "confirmTitle": "Xác nhận cảnh báo",
-  "confirmDescription": "Bạn có chắc chắn muốn xác nhận cảnh báo đã chọn không?",
-  "confirm": "Xác nhận",
-
+  "cancel": "Huỷ",
+  "undo": "Hoàn tác",
+  "confirm": "Xác nhận xử lý",
   "unconfirmTitle": "Huỷ xác nhận",
-  "unconfirmDescription": "Trạng thái đã xác nhận sẽ bị huỷ và quay về trạng thái chưa xác nhận. Bạn có chắc chắn không?",
-  "unconfirm": "Huỷ xác nhận",
-
-  "cancel": "Huỷ"
+  "unconfirm": "Hoàn tác xử lý",
+  "group": "Nhóm",
+  "level": "Cấp độ",
+  "surveillanceType": "Loại giám sát",
+  "confirmTitle": "Xác nhận cảnh báo",
+  "confirmDescription": "Bạn có muốn thay đổi trạng thái dữ liệu đã chọn thành trạng thái đã xác nhận không?\nBạn có muốn hoàn tất quá trình xác nhận không?",
+  "unconfirmDescription": "Bạn có muốn trả lại trạng thái dữ liệu đã chọn về trạng thái chưa xác nhận không?",
+  "confirmOptions": {
+    "unconfirmed": "Chưa xác nhận",
+    "confirmed": "Đã xác nhận"
+  }
 }
