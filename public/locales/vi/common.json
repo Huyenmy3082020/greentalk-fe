@@ -155,7 +155,8 @@
     "title": "Phiên đăng nhập hết hạn",
     "description": "Phiên đăng nhập của bạn không được cấp đúng cách hoặc đã hết hạn.",
     "description1": "Hãy nhấp vào nút 'Quay lại màn hình đăng nhập' và đăng nhập lại.",
-    "backToLogin": "Quay lại màn hình đăng nhập"
+    "backToLogin": "Quay lại màn hình đăng nhập",
+    "errorId": "ID lỗi"
   },
   "table": {
     "common": {

@@ -1,13 +1,19 @@
 import { useTranslation } from "react-i18next";
-import { useLocation } from "react-router";
+import { useLocation, useNavigate } from "react-router";
 
+import { AButton } from "@/components/atoms/a-button";
 import { ALogo } from "@/components/atoms/a-logo";
 import { ALogoCompany } from "@/components/atoms/a-logo/a-logo-company";
 import { H1, H6, Subtitle1 } from "@/components/atoms/a-typography";
+import { ROUTES } from "@/lib/configs";
 
 const SystemError = () => {
   const { t } = useTranslation("common");
   const { state } = useLocation();
+  const navigate = useNavigate();
+  const handleBackToLogin = () => {
+    navigate(ROUTES.AUTH.LOGIN);
+  };
   return (
     <div className="flex min-h-screen flex-col bg-background text-foreground">
       {/* Header */}
@@ -27,8 +33,8 @@ const SystemError = () => {
 
         <div className="w-full max-w-2xl rounded-md bg-background p-4 text-sm ">
           <div className="mb-2 flex gap-4 pb-4">
-            <span className="font-semibold">エラーID</span>
-            <span className="text-muted-foreground">null</span>
+            <span className="font-semibold">{t("systemError.errorId")}</span>
+            <span className="text-muted-foreground"> {state?.detail?.error}</span>
           </div>
 
           <div className="relative w-full ">
@@ -41,6 +47,15 @@ const SystemError = () => {
             </Subtitle1>
           </div>
         </div>
+        <AButton
+          variant="default"
+          size="lg"
+          className="mt-2"
+          style={{ minWidth: "300px" }}
+          onClick={handleBackToLogin}
+        >
+          {t("sessionError.backToLogin")}
+        </AButton>
       </main>
 
       <footer className="flex h-16 items-center justify-center text-sm font-semibold tracking-widest">

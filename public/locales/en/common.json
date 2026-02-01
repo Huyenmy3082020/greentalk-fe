@@ -128,10 +128,11 @@
     "goLogin": "Go To Login"
   },
   "systemError": {
-    "title": "System Error",
+    "title": "System Error Occurred",
     "description": "A System Error Has Occurred.",
     "description1": "Please Contact The System Administrator.",
-    "backToLogin": "Back To Login"
+    "backToLogin": "Back To Login",
+    "errorId": "Error ID"
   },
   "sessionError": {
     "title": "Session Time Out",
