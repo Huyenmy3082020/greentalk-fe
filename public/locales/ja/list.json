@@ -16,8 +16,8 @@
   "search": "ポイント名称",
   "communicationError": "通信異常",
   "filterCollapsible": {
-    "group": "テストグループ",
-    "pointStatusList": "正常",
+    "group": "グループ",
+    "pointStatusList": "動作状態 (状態系機器)",
     "typeList": "種類",
     "alertList": "警報"
   },
