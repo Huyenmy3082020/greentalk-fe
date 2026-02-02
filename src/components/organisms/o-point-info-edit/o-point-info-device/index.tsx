@@ -91,10 +91,6 @@ export const OPointInfoDevice = ({ form, isEditing }: Props) => {
   const handleDeviceDataChange = React.useCallback(
     (value: string, option?: ASelectOption<DeviceData>) => {
       form.setValue("deviceDataId", Number(value));
-      form.setValue("unitName", null);
-      form.setValue("unitId", 0);
-      form.setValue("deviceIntegerNumber", "");
-      form.setValue("deviceDecimalNumber", "");
       if (option) {
         form.setValue("deviceDataName", option.deviceDataName);
         form.setValue("pointTypeName", option.pointTypeName);

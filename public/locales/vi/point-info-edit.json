@@ -48,15 +48,16 @@
     "decimalNumberMin": "Nhập giá trị từ 0 đến 4 chữ số thập phân",
     "integerNumberMax": "Vui lòng nhập một số nguyên từ 1 đến 9",
     "decimalNumberMax": "Nhập giá trị từ 0 đến 4 chữ số thập phân",
+    "integerNumberMaxLength": "Số nguyên không được vượt quá 1 ký tự.",
+    "decimalNumberMaxLength": "Số thập phân không được vượt quá 1 ký tự.",
     "integerNumberInteger": "Giá trị phải là số nguyên.",
     "decimalNumberInteger": "Giá trị phải là số nguyên.",
     "coefficientRequired": "Hệ số là bắt buộc.",
-    "coefficientInteger": "Hệ số phải là số nguyên.",
+    "coefficientInteger": "Hệ số không hợp lệ.",
     "coefficientMin": "Hệ số phải lớn hơn hoặc bằng 0.",
     "calcOrderRequired": "Thứ tự tính toán là bắt buộc.",
-    "calcOrderInteger": "Thứ tự tính toán phải là số nguyên.",
+    "calcOrderInteger": "Thứ tự tính toán chỉ được phép nhập số.",
     "calcOrderMax": "Thứ tự tính toán không được vượt quá 6 chữ số.",
-    "calcOrderMin": "Thứ tự tính toán phải lớn hơn 0.",
     "nameInvalidChars": "Tên điểm chứa ký tự cấm"
   }
 }

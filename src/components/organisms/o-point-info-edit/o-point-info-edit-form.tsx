@@ -56,7 +56,7 @@ export const OPointInfoEditForm = ({ pointInfo, onSubmit, isLoading }: Props) =>
           <CardContent className="px-4">
             {displayAreas.devicePointArea && <OPointInfoDevice form={form} isEditing={isEditing} />}
             {displayAreas.pointTypeArea && <OPointInfoType form={form} />}
-            {displayAreas.commonArea && <OPointInfoCommon form={form} />}
+            {displayAreas.commonArea && <OPointInfoCommon form={form} isEditing={isEditing} />}
             {displayAreas.softPointArea && <SoftPointForm form={form} isEditing={isEditing} />}
           </CardContent>
         </Card>

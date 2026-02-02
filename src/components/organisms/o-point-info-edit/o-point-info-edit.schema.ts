@@ -55,24 +55,49 @@ export const pointStatusType0Schema = (t: TFunction) =>
     pointTypeName: z.string(),
     pointsTypeBits: z.string().optional(),
     pointSignificantDigits: z.string().nullable(),
-    deviceIntegerNumber: zNumberFromInput({
-      requiredMessage: t("validation.integerNumberRequired"),
-      typeMessage: t("validation.integerNumberInteger"),
-      intMessage: t("validation.integerNumberInteger"),
-      min: 1,
-      max: 9,
-      minMessage: t("validation.integerNumberMin"),
-      maxMessage: t("validation.integerNumberMax"),
-    }),
-    deviceDecimalNumber: zNumberFromInput({
-      requiredMessage: t("validation.decimalNumberRequired"),
-      typeMessage: t("validation.decimalNumberInteger"),
-      intMessage: t("validation.decimalNumberInteger"),
-      min: 0,
-      max: 4,
-      minMessage: t("validation.decimalNumberMin"),
-      maxMessage: t("validation.decimalNumberMax"),
-    }),
+    deviceIntegerNumber: z.coerce
+      .string()
+      .trim()
+      .min(1, { error: t("validation.integerNumberRequired") })
+      .refine((v) => !Number.isNaN(Number(v)), {
+        error: t("validation.integerNumberInteger"),
+      })
+      .refine((v) => !/^0\d+/.test(v), {
+        error: t("validation.integerNumberMaxLength"),
+      })
+      .transform((v) => Number(v))
+      .refine((v) => Number.isInteger(v), {
+        error: t("validation.integerNumberInteger"),
+      })
+      .refine((v) => v >= 1, {
+        error: t("validation.integerNumberMax"),
+      })
+      .refine((v) => v <= 9, {
+        error: t("validation.integerNumberMax"),
+      })
+      .transform((v) => String(v)),
+
+    deviceDecimalNumber: z.coerce
+      .string()
+      .trim()
+      .min(1, { error: t("validation.decimalNumberRequired") })
+      .refine((v) => !Number.isNaN(Number(v)), {
+        error: t("validation.decimalNumberInteger"),
+      })
+      .refine((v) => !/^0\d+/.test(v), {
+        error: t("validation.decimalNumberMaxLength"),
+      })
+      .transform((v) => Number(v))
+      .refine((v) => Number.isInteger(v), {
+        error: t("validation.decimalNumberInteger"),
+      })
+      .refine((v) => v >= 0, {
+        error: t("validation.decimalNumberMin"),
+      })
+      .refine((v) => v <= 4, {
+        error: t("validation.decimalNumberMax"),
+      })
+      .transform((v) => String(v)),
   });
 
 export const pointStatusType1Schema = (t: TFunction) =>
@@ -80,31 +105,65 @@ export const pointStatusType1Schema = (t: TFunction) =>
     pointStatusType: z.literal(PointInfoStatus.SOFT),
     dataTypeNumber: z.coerce.number(),
     dataTypeName: z.string().optional(),
-    softIntegerNumber: zNumberFromInput({
-      requiredMessage: t("validation.integerNumberRequired"),
-      typeMessage: t("validation.integerNumberInteger"),
-      intMessage: t("validation.integerNumberInteger"),
-      min: 1,
-      max: 9,
-      minMessage: t("validation.integerNumberMin"),
-      maxMessage: t("validation.integerNumberMax"),
-    }),
-    softDecimalNumber: zNumberFromInput({
-      requiredMessage: t("validation.decimalNumberRequired"),
-      typeMessage: t("validation.decimalNumberInteger"),
-      intMessage: t("validation.decimalNumberInteger"),
-      min: 0,
-      max: 4,
-      minMessage: t("validation.decimalNumberMin"),
-      maxMessage: t("validation.decimalNumberMax"),
-    }),
+    softIntegerNumber: z.coerce
+      .string()
+      .trim()
+      .min(1, { error: t("validation.integerNumberRequired") })
+      .refine((v) => !Number.isNaN(Number(v)), {
+        error: t("validation.integerNumberInteger"),
+      })
+      .refine((v) => !/^0\d+/.test(v), {
+        error: t("validation.integerNumberMaxLength"),
+      })
+      .transform((v) => Number(v))
+      .refine((v) => Number.isInteger(v), {
+        error: t("validation.integerNumberInteger"),
+      })
+      .refine((v) => v >= 1, {
+        error: t("validation.integerNumberMax"),
+      })
+      .refine((v) => v <= 9, {
+        error: t("validation.integerNumberMax"),
+      })
+      .transform((v) => String(v)),
+    softDecimalNumber: z.coerce
+      .string()
+      .trim()
+      .min(1, { error: t("validation.decimalNumberRequired") })
+      .refine((v) => !Number.isNaN(Number(v)), {
+        error: t("validation.decimalNumberInteger"),
+      })
+      .refine((v) => !/^0\d+/.test(v), {
+        error: t("validation.decimalNumberMaxLength"),
+      })
+      .transform((v) => Number(v))
+      .refine((v) => Number.isInteger(v), {
+        error: t("validation.decimalNumberInteger"),
+      })
+      .refine((v) => v >= 0, {
+        error: t("validation.decimalNumberMin"),
+      })
+      .refine((v) => v <= 4, {
+        error: t("validation.decimalNumberMax"),
+      })
+      .transform((v) => String(v)),
     functionType: z.coerce.number().nullable(),
     functionName: z.string().optional(),
     calcOrder: z.coerce
-      .number({ error: t("validation.calcOrderRequired") })
-      .int({ message: t("validation.calcOrderInteger") })
-      .min(1, { message: t("validation.calcOrderMin") })
-      .max(999999, { message: t("validation.calcOrderMax") }),
+      .string()
+      .trim()
+      .min(1, { error: t("validation.calcOrderRequired") })
+      .refine((v) => !Number.isNaN(Number(v)), {
+        error: t("validation.calcOrderInteger"),
+      })
+      .transform((v) => Number(v))
+      .refine((v) => Number.isInteger(v), {
+        error: t("validation.calcOrderInteger"),
+      })
+      .refine((v) => v <= 999999, {
+        error: t("validation.calcOrderMax"),
+      })
+      .transform((v) => String(v)),
     calcInterval: z.coerce.number().int(),
     startingMinute: z.coerce.string().optional(),
     startingSecond: z.coerce.string().optional(),
