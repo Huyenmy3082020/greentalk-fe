@@ -70,12 +70,6 @@ export const ActualChart = ({ data }: Props) => {
     }
   }, [data]);
 
-  React.useEffect(() => {
-    const chart = chartRef.current?.chart;
-    if (!chart) return;
-    chart.reflow();
-  }, []);
-
   return (
     <div className="h-fulll">
       <HighchartsReact highcharts={Highcharts} options={chartOptions} ref={chartRef} />
