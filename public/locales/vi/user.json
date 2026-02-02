@@ -2,7 +2,7 @@
   "userId": "ID người dùng",
   "userName": "Tên người dùng",
   "mailAddress": "Địa chỉ email",
-  "alertPopup": "Thông báo",
+  "alertPopup": "Cảnh báo",
   "initialize": "Khởi tạo",
   "confirmDelete": {
     "title": "Tiêu đề",

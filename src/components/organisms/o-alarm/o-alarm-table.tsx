@@ -69,7 +69,12 @@ export const OAlarmTable = ({ data, isLoading, filter, setFilter }: OAlarmTableP
         })}
         isLoading={isLoading}
       >
-        <OAlarmToolbarActions openFilter={openFilter} onOpenFilter={setOpenFilter} />
+        <OAlarmToolbarActions
+          openFilter={openFilter}
+          onOpenFilter={setOpenFilter}
+          filter={filter}
+          onFilterChange={(partial) => setFilter({ ...filter, ...partial })}
+        />
         <OAlarmFilter
           open={openFilter}
           onOpenChange={setOpenFilter}

@@ -6,6 +6,7 @@ import type { AlarmFilterQuery } from "@/types";
 import { AMultiSelect } from "@/components/atoms/a-multi-select";
 import { ASelect, type ASelectOption } from "@/components/atoms/a-select";
 import { MCardFilter } from "@/components/molecules/m-card-filter";
+import { DEFAULT_ALARM_FILTER } from "@/components/organisms/o-alarm/alarm-filter-defaults";
 import { usePointGroupQuery } from "@/services/hooks";
 
 interface AlarmFilterProps {
@@ -22,7 +23,7 @@ export const OAlarmFilter: React.FC<AlarmFilterProps> = ({
   filter,
   onFilter,
 }) => {
-  const { t } = useTranslation("alarm");
+  const { t } = useTranslation(["alarm", "list"]);
 
   const [draftFilter, setDraftFilter] = React.useState<AlarmFilterQuery>(filter);
 
@@ -32,17 +33,23 @@ export const OAlarmFilter: React.FC<AlarmFilterProps> = ({
     }
   }, [open, filter]);
 
-  const alertLevelOptions: ASelectOption[] = [
-    { value: "1", label: "警報レベル 1" },
-    { value: "2", label: "警報レベル 2" },
-    { value: "3", label: "警報レベル 3" },
-    { value: "4", label: "警報レベル 4" },
-  ];
+  const alertLevelOptions: ASelectOption[] = React.useMemo(
+    () => [
+      { value: "100", label: t("list:detail.alarmSettings.alarmLevel1") },
+      { value: "200", label: t("list:detail.alarmSettings.alarmLevel2") },
+      { value: "300", label: t("list:detail.alarmSettings.alarmLevel3") },
+      { value: "400", label: t("list:detail.alarmSettings.alarmLevel4") },
+    ],
+    [t],
+  );
 
-  const confirmedOptions: ASelectOption[] = [
-    { value: "1", label: "未確認" },
-    { value: "2", label: "確認" },
-  ];
+  const confirmedOptions: ASelectOption[] = React.useMemo(
+    () => [
+      { value: "0", label: t("alarm:confirmOptions.unconfirmed") },
+      { value: "1", label: t("alarm:confirmOptions.confirmed") },
+    ],
+    [t],
+  );
 
   const groups = usePointGroupQuery();
 
@@ -53,30 +60,25 @@ export const OAlarmFilter: React.FC<AlarmFilterProps> = ({
         label: item.name,
       })) ?? []
     );
-  }, [groups]);
+  }, [groups?.data]);
 
-  const handleApply = () => {
+  const handleApply = React.useCallback(() => {
     onFilter(draftFilter);
-  };
+  }, [draftFilter, onFilter]);
 
-  const handleReset = () => {
-    setDraftFilter({
-      startDate: "",
-      pointName: "",
-      group: "",
-      alertLevel: [],
-      confirmed: "",
-    });
-  };
-  const updateDraftFilter = <K extends keyof AlarmFilterQuery>(
-    key: K,
-    value: AlarmFilterQuery[K],
-  ) => {
-    setDraftFilter((prev) => ({
-      ...prev,
-      [key]: value,
-    }));
-  };
+  const handleReset = React.useCallback(() => {
+    setDraftFilter(DEFAULT_ALARM_FILTER);
+  }, []);
+
+  const updateDraftFilter = React.useCallback(
+    <K extends keyof AlarmFilterQuery>(key: K, value: AlarmFilterQuery[K]) => {
+      setDraftFilter((prev) => ({
+        ...prev,
+        [key]: value,
+      }));
+    },
+    [],
+  );
 
   return (
     <MCardFilter
@@ -87,31 +89,45 @@ export const OAlarmFilter: React.FC<AlarmFilterProps> = ({
       classNames={{ content: "grid-cols-3" }}
     >
       <ASelect
-        id="group"
+        id="groupId"
         label={t("group")}
         placeholder={t("group")}
-        value={draftFilter.group}
-        onChange={(value) => updateDraftFilter("group", value)}
+        value={draftFilter.groupId?.toString() ?? ""}
+        onChange={(value) => {
+          updateDraftFilter("groupId", Number(value));
+          const selectedOption = pointGroupOptions.find((option) => option.value === value);
+          if (selectedOption) {
+            updateDraftFilter("groupName", selectedOption.label);
+          }
+        }}
         options={pointGroupOptions}
         classNames={{
           label: "bg-card",
         }}
       />
       <AMultiSelect
-        id="alertLevel"
+        id="levels"
         label={t("level")}
         placeholder={t("level")}
         options={alertLevelOptions}
-        selected={draftFilter.alertLevel}
-        onChange={(selected) => updateDraftFilter("alertLevel", selected)}
+        selected={draftFilter.levels.map(String)}
+        onChange={(selected) => updateDraftFilter("levels", selected.map(Number))}
       />
       <ASelect
-        id="confirmed"
+        id="confirm"
         label={t("confirmed")}
         placeholder={t("confirmed")}
         options={confirmedOptions}
-        value={draftFilter.confirmed}
-        onChange={(value) => updateDraftFilter("confirmed", value)}
+        value={draftFilter.confirm.toString()}
+        onChange={(value) => {
+          updateDraftFilter("confirm", Number(value));
+          updateDraftFilter(
+            "confirmName",
+            Number(value) === 0
+              ? t("alarm:confirmOptions.unconfirmed")
+              : t("alarm:confirmOptions.confirmed"),
+          );
+        }}
         classNames={{
           label: "bg-card",
         }}

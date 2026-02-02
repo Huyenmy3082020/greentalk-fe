@@ -8,7 +8,6 @@
     "pointName": "Point Name",
     "confirmUser": "Confirm User"
   },
-
   "startDate": "Start Date",
   "endDate": "End Date",
   "search": "Search",
@@ -16,14 +15,16 @@
   "surveillanceType": "Surveillance Type",
   "level": "Level",
   "group": "Group",
-
-  "confirmTitle": "Confirm Alarm",
-  "confirmDescription": "Are You Sure You Want To Confirm The Selected Alarm?",
-  "confirm": "Confirm",
-
-  "unconfirmTitle": "Cancel Confirmation",
-  "unconfirmDescription": "The Confirmed Status Will Be Canceled And Reverted To An Unconfirmed State. Are You Sure?",
-  "unconfirm": "Cancel Confirmation",
-
-  "cancel": "Cancel"
+  "confirmTitle": "Would you like to change the selected data to a confirmed status?",
+  "confirmDescription": "Complete the confirmation process?",
+  "confirm": "Recovery Confirmation",
+  "unconfirm": "Recovery Cancellation",
+  "unconfirmTitle": "Would you like to return the selected data to an unconfirmed status?",
+  "unconfirmDescription": "The confirmed status will be canceled and the data will return to an unconfirmed status.",
+  "cancel": "Cancel",
+  "undo": "Undo",
+  "confirmOptions": {
+    "unconfirmed": "Unconfirmed",
+    "confirmed": "Confirmed"
+  }
 }

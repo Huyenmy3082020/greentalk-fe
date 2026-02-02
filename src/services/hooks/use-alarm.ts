@@ -15,6 +15,8 @@ export const useAlarmListQuery = (filter: AlarmFilterQuery) => {
     queryKey: QUERY_KEYS.ALARM.GET_LIST(filter),
     queryFn: () => alarmService.getListAlarm(filter),
     staleTime: 5 * 60 * 1000,
+    enabled: !!filter,
+    retry: false,
   });
 
   return {
@@ -40,8 +42,17 @@ export const useAlarmMutations = () => {
     },
   });
 
+  const downloadAlarmMutation = useMutation({
+    mutationFn: (filter: AlarmFilterQuery) => alarmService.downloadAlarm(filter),
+  });
+
   return {
     updateConfirmAlarm: updateConfirmMutation.mutateAsync,
     isLoading: updateConfirmMutation.isPending,
+
+    downloadAlarm: downloadAlarmMutation.mutateAsync,
+    isLoadingDownload: downloadAlarmMutation.isPending,
+    isPendingDownload: downloadAlarmMutation.isPending,
+    isErrorDownload: downloadAlarmMutation.isError,
   };
 };
