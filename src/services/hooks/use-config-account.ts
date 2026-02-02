@@ -15,6 +15,7 @@ import type {
 import type { AxiosError } from "axios";
 
 import { QUERY_KEYS } from "@/lib/configs/query-keys";
+import { handleError } from "@/lib/error-handler";
 import { notification } from "@/lib/notification";
 
 // Email Point Config
@@ -41,8 +42,7 @@ export const usePostEmailPointConfig = () => {
       });
     },
     onError: (error) => {
-      const message = error.response?.data?.message || error.message || "Update failed";
-      notification.error(message);
+      handleError(error);
     },
   });
 };
@@ -80,8 +80,7 @@ export const usePostPointConfig = () => {
       });
     },
     onError: (error) => {
-      const message = error.response?.data?.message || error.message || "Update failed";
-      notification.error(message);
+      handleError(error);
     },
   });
 };
