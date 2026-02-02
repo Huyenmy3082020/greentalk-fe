@@ -138,7 +138,9 @@
     "title": "Lỗi hệ thống",
     "description": "Đã xảy ra lỗi hệ thống.",
     "description1": "Vui lòng liên hệ với quản trị viên hệ thống của bạn.",
-    "backToLogin": "Quay lại trang đăng nhập"
+    "backToLogin": "Quay lại trang đăng nhập",
+    "errorId": "ID lỗi",
+    "buttonGoBack": "Thử lại"
   },
   "errorHandle": {
     "timeoutError": "Yêu cầu đã hết thời gian. Vui lòng thử lại.",
@@ -155,8 +157,7 @@
     "title": "Phiên đăng nhập hết hạn",
     "description": "Phiên đăng nhập của bạn không được cấp đúng cách hoặc đã hết hạn.",
     "description1": "Hãy nhấp vào nút 'Quay lại màn hình đăng nhập' và đăng nhập lại.",
-    "backToLogin": "Quay lại màn hình đăng nhập",
-    "errorId": "ID lỗi"
+    "backToLogin": "Quay lại màn hình đăng nhập"
   },
   "table": {
     "common": {

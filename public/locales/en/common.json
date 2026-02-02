@@ -132,7 +132,8 @@
     "description": "A System Error Has Occurred.",
     "description1": "Please Contact The System Administrator.",
     "backToLogin": "Back To Login",
-    "errorId": "Error ID"
+    "errorId": "Error ID",
+    "buttonGoBack": "Go Back"
   },
   "sessionError": {
     "title": "Session Time Out",

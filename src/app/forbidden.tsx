@@ -13,7 +13,7 @@ const Forbidden = () => {
   const navigate = useNavigate();
   const { logout, isLoggingOut } = useAuth();
 
-  const handleBackToLogin = () => {
+  const handleBack = () => {
     navigate(ROUTES.AUTH.LOGIN);
     if (!isLoggingOut) {
       logout();
@@ -42,7 +42,7 @@ const Forbidden = () => {
           size="lg"
           className="mt-2"
           style={{ minWidth: "300px" }}
-          onClick={handleBackToLogin}
+          onClick={handleBack}
         >
           {t("sessionError.backToLogin")}
         </AButton>
