@@ -17,6 +17,7 @@
   "group": "グループ",
   "confirmTitle": "アラームを確認しますか？",
   "confirm": "確認",
+  "confirmLabel": "確認区分",
   "unconfirmTitle": "確認を解除しますか？",
   "unconfirm": "確認処理取消",
   "cancel": "キャンセル",

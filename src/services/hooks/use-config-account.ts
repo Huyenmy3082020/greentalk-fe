@@ -40,6 +40,10 @@ export const usePostEmailPointConfig = () => {
         queryKey: QUERY_KEYS.ACCOUNT.EMAIL_POINT_CONFIG,
       });
     },
+    onError: (error) => {
+      const message = error.response?.data?.message || error.message || "Update failed";
+      notification.error(message);
+    },
   });
 };
 
@@ -74,6 +78,10 @@ export const usePostPointConfig = () => {
       queryClient.invalidateQueries({
         queryKey: QUERY_KEYS.ACCOUNT.POINT_CONFIG,
       });
+    },
+    onError: (error) => {
+      const message = error.response?.data?.message || error.message || "Update failed";
+      notification.error(message);
     },
   });
 };

@@ -110,15 +110,16 @@ export const OAlarmFilter: React.FC<AlarmFilterProps> = ({
         label={t("level")}
         placeholder={t("level")}
         options={alertLevelOptions}
+        showSearch={false}
         selected={draftFilter.levels.map(String)}
         onChange={(selected) => updateDraftFilter("levels", selected.map(Number))}
       />
       <ASelect
         id="confirm"
-        label={t("confirmed")}
-        placeholder={t("confirmed")}
+        label={t("confirmLabel")}
+        placeholder={t("confirmLabel")}
         options={confirmedOptions}
-        value={draftFilter.confirm.toString()}
+        value={draftFilter.confirm?.toString() ?? ""}
         onChange={(value) => {
           updateDraftFilter("confirm", Number(value));
           updateDraftFilter(
