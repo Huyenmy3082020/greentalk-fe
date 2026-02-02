@@ -6,7 +6,7 @@ import type { AlarmFilterQuery } from "@/types";
 
 import { AButton, AButtonFilter } from "@/components/atoms/a-button";
 import { ADatePicker } from "@/components/atoms/a-date-picker";
-import { DEFAULT_ALARM_FILTER } from "@/lib/configs/alarm-filter-defaults";
+import { DEFAULT_ALARM_FILTER } from "@/components/organisms/o-alarm/alarm-filter-defaults";
 import { handleError } from "@/lib/error-handler";
 import { formatDateTime } from "@/lib/format";
 import { useAlarmMutations } from "@/services/hooks";

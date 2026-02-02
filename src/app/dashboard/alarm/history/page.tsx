@@ -2,8 +2,8 @@ import { parseAsArrayOf, parseAsInteger, parseAsString, useQueryStates } from "n
 
 import type { AlarmFilterQuery } from "@/types";
 
+import { DEFAULT_ALARM_FILTER } from "@/components/organisms/o-alarm/alarm-filter-defaults";
 import { OAlarmTable } from "@/components/organisms/o-alarm/o-alarm-table";
-import { DEFAULT_ALARM_FILTER } from "@/lib/configs/alarm-filter-defaults";
 import { useAlarmListQuery } from "@/services/hooks";
 
 export default function AlarmHistoryPage() {
