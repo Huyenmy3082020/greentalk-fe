@@ -12,7 +12,7 @@ export default function AlarmHistoryPage() {
     levels: parseAsArrayOf(parseAsInteger, ";").withDefault(DEFAULT_ALARM_FILTER.levels),
     toAlertOutbreakTime: parseAsString.withDefault(DEFAULT_ALARM_FILTER.toAlertOutbreakTime),
     fromAlertOutbreakTime: parseAsString.withDefault(DEFAULT_ALARM_FILTER.fromAlertOutbreakTime),
-    confirm: parseAsInteger.withDefault(DEFAULT_ALARM_FILTER.confirm),
+    confirm: parseAsInteger,
     groupName: parseAsString.withDefault(DEFAULT_ALARM_FILTER.groupName),
     confirmName: parseAsString.withDefault(DEFAULT_ALARM_FILTER.confirmName),
   });
