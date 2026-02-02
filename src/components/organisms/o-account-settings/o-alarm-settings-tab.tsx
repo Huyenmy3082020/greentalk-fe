@@ -31,17 +31,14 @@ export const OAlarmSettingsTab = <T extends AlarmSettingsFormData>({
           control={form.control}
           render={({ field }) => (
             <ASwitch
+              id="popupEnabled"
+              name={field.name}
               checked={field.value}
+              size="sm"
               onCheckedChange={field.onChange}
               className={`
-                h-5 w-[33px] border
-                data-[state=unchecked]:bg-white data-[state=unchecked]:border-input
-                data-[state=checked]:bg-white data-[state=checked]:border-primary
-                [&_[data-slot=switch-thumb]]:data-[state=unchecked]:bg-gray-300
-                [&_[data-slot=switch-thumb]]:data-[state=checked]:bg-primary
-                [&_[data-slot=switch-thumb]]:size-4
-                [&_[data-slot=switch-thumb]]:data-[state=checked]:translate-x-[13px]
-                [&_[data-slot=switch-thumb]]:data-[state=unchecked]:translate-x-[1px]
+                border border-primary bg-white
+
               `}
             />
           )}

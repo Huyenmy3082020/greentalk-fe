@@ -7,6 +7,9 @@
     "title": "[{{pointName}}] Demand Forecast Status ({{from}}–{{to}})",
     "time": "As of {{hour}}:{{minute}}, {{month}}/{{day}}/{{year}}"
   },
+  "power": {
+    "title": "[{{pointName}}] Power Usage Chart"
+  },
   "cautionMessage": {
     "0": "No alerts or network issues\nhave been detected",
     "1": "Power demand warning level 1 is active\nPlease refrain from using unnecessary electrical equipment",

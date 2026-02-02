@@ -85,22 +85,27 @@ export interface ODActualChartSeries {
     enabled?: boolean;
   };
 }
-export interface PowerUsageData {
+export interface ODPowerData {
+  pointId: number;
   pointName: string;
-  unit: string;
-  hourlyData: PowerUsageHourly[];
+  arrayPulseDataHourly: Array<{
+    pointId: number;
+    pulseValueHour: number;
+  }>;
+  arrayPulseDataHourlyDataDate: string[];
+  compensationData: number[];
+  unitElectric: string;
+  ngReason: string;
 }
 
-export interface PowerUsageHourly {
-  label: string; // e.g., "12-18 00時"
-  value: number; // power usage value
-  timestamp: Date;
+export interface ODPowerDataPoint {
+  timestamp: number; // Milliseconds
+  value: number;
 }
 
-export interface ElectricData {
-  pointName: string;
-  unit: string;
-  data: ElectricSeries[];
+export interface ODProcessedPowerData {
+  dataPoints: ODPowerDataPoint[];
+  lostTimestamps: number[];
 }
 
 export interface ElectricSeries {
@@ -117,6 +122,13 @@ export const ODChartColor = {
   graph5: "#9467bd",
   graph6: "#8c564b",
   graph7: "#e377c2",
+  color1: "#7CB5EC",
+  color2: "#90CAF9",
+  color3: "#64B5F6",
+  color4: "#42A5F5",
+  color5: "#2196F3",
+  color6: "#1E88E5",
+  color7: "#1976D2",
   // Actual Color
   actualToday: "var(--color-blue-500)",
   actualTarget: "#e377c2",

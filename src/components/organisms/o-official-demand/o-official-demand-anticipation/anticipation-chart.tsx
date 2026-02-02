@@ -29,12 +29,6 @@ export function AnticipationChart({ data }: AnticipationChartProps) {
     });
   }, [data, chartData]);
 
-  React.useEffect(() => {
-    if (chartRef?.current?.chart) {
-      chartRef.current.chart.reflow();
-    }
-  }, []);
-
   return (
     <div className="h-full">
       <HighchartsReact highcharts={Highcharts} options={options} ref={chartRef} />

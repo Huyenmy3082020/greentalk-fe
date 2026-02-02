@@ -27,7 +27,7 @@ const meta: Meta<typeof ASwitch> = {
   },
   args: {
     variant: "default",
-    size: "default",
+    size: "md",
   },
 };
 

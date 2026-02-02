@@ -3,6 +3,7 @@ import { useTranslation } from "react-i18next";
 import { OfficialDemandActual } from "./o-official-demand-actual";
 import { OfficialDemandAnticipation } from "./o-official-demand-anticipation";
 import { OfficialDemandHeader } from "./o-official-demand-header";
+import { OfficialDemandPower } from "./o-official-demand-power";
 import { useOfficialDemandData } from "./use-official-demand-data";
 
 import { H6 } from "@/components/atoms/a-typography";
@@ -15,7 +16,7 @@ import {
 
 export const OfficialDemand = () => {
   const { t } = useTranslation("official-demand");
-  const { points, selectedPoint, selectPoint, anticipationData, actualData } =
+  const { points, selectedPoint, selectPoint, anticipationData, actualData, powerData } =
     useOfficialDemandData();
   return (
     <div className="space-y-4">
@@ -25,7 +26,7 @@ export const OfficialDemand = () => {
         onSelectPoint={selectPoint}
       />
       <OfficialDemandAnticipation anticipationData={anticipationData} />
-      <Accordion defaultValue={"actual"} className="w-full" type="single">
+      <Accordion defaultValue={"powerUsage"} className="w-full" type="single">
         <AccordionItem value="actual">
           <AccordionTrigger>
             <H6>
@@ -40,8 +41,16 @@ export const OfficialDemand = () => {
           </AccordionContent>
         </AccordionItem>
         <AccordionItem value="powerUsage">
-          <AccordionTrigger>[積算電力量] 使用電力推移</AccordionTrigger>
-          <AccordionContent>{""}</AccordionContent>
+          <AccordionTrigger>
+            <H6>
+              {t("power.title", {
+                pointName: powerData?.pointName || "",
+              })}
+            </H6>
+          </AccordionTrigger>
+          <AccordionContent>
+            <OfficialDemandPower powerData={powerData} />
+          </AccordionContent>
         </AccordionItem>
       </Accordion>
     </div>

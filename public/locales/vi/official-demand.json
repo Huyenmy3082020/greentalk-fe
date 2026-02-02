@@ -7,6 +7,9 @@
     "title": "[{{pointName}}] Trạng thái dự báo nhu cầu từ {{from}} đến {{to}}",
     "time": "Tại thời điểm {{hour}}:{{minute}} ngày {{day}}/{{month}}/{{year}}"
   },
+  "power": {
+    "title": "[{{pointName}}] Biểu đồ sử dụng điện"
+  },
   "cautionMessage": {
     "0": "Không có cảnh báo hoặc sự cố mạng\nđược ghi nhận",
     "1": "Cảnh báo nhu cầu điện mức 1 đang xảy ra\nVui lòng hạn chế sử dụng các thiết bị điện không cần thiết",

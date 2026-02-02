@@ -6,7 +6,7 @@ import {
   type ODAnticipationData,
   type ODChartColorsType,
   type PointInfo,
-  type PowerUsageData,
+  type ODPowerData,
 } from "@/types";
 
 // Mock data for demonstration
@@ -101,47 +101,12 @@ const generateMockActualData = (): ODActualData => {
   };
 };
 
-const generateMockPowerUsageData = (): PowerUsageData => {
-  const hourlyData: PowerUsageData["hourlyData"] = [];
-  const now = new Date();
-
-  // Generate data for last 10 days (240 hours)
-  for (let dayOffset = 9; dayOffset >= 0; dayOffset--) {
-    for (let hour = 0; hour < 24; hour++) {
-      const date = new Date(now);
-      date.setDate(date.getDate() - dayOffset);
-      date.setHours(hour, 0, 0, 0);
-
-      const month = date.getMonth() + 1;
-      const day = date.getDate();
-      const label = `${month}-${String(day).padStart(2, "0")}\n${String(hour).padStart(2, "0")}時`;
-
-      // Generate realistic power consumption pattern
-      const baseValue = 30000 + Math.random() * 40000;
-      const timeMultiplier = hour >= 8 && hour <= 20 ? 1.5 : 0.7;
-      const value = Math.round(baseValue * timeMultiplier);
-
-      hourlyData.push({
-        label,
-        value,
-        timestamp: date,
-      });
-    }
-  }
-
-  return {
-    pointName: "積算電力量",
-    unit: "kWh",
-    hourlyData,
-  };
-};
-
 export function useOfficialDemandData() {
   const [selectedPoint, setSelectedPoint] = useState<string>(String(mockPoints[0]?.pointId));
   const [points] = useState<Partial<PointInfo>[]>(mockPoints);
   const [anticipationData, setAnticipationData] = useState<ODAnticipationData | null>(null);
   const [actualData, setActualData] = useState<ODActualData | null>(null);
-  const [powerUsageData, setPowerUsageData] = useState<PowerUsageData | null>(null);
+  const [powerData, setPowerData] = useState<ODPowerData | null>(null);
   const [isLoading, setIsLoading] = useState(true);
   const [colors] = useState<ODChartColorsType>(ODChartColor);
 
@@ -198,7 +163,32 @@ export function useOfficialDemandData() {
       });
 
       setActualData(generateMockActualData());
-      setPowerUsageData(generateMockPowerUsageData());
+      setPowerData({
+        pointId: 8,
+        pointName: "積算電力量",
+        arrayPulseDataHourly: Array(48)
+          .fill(null)
+          .map(() => ({
+            pointId: 8,
+            pulseValueHour: 95 + Math.random() * 30,
+          })),
+        arrayPulseDataHourlyDataDate: Array(48)
+          .fill(null)
+          .map((_, i) => {
+            const date = new Date(2026, 0, 27, 0, 0, 0); // Start: 2026-01-27 00:00
+            date.setHours(date.getHours() + i);
+            const year = date.getFullYear();
+            const month = String(date.getMonth() + 1).padStart(2, "0");
+            const day = String(date.getDate()).padStart(2, "0");
+            const hour = String(date.getHours()).padStart(2, "0");
+            return `${year}-${month}-${day} ${hour}:00`;
+          }),
+        compensationData: Array(48)
+          .fill(null)
+          .map(() => 100 + Math.random() * 50),
+        unitElectric: "kWh",
+        ngReason: "success",
+      });
       setIsLoading(false);
     }, 500);
   }, []);
@@ -223,7 +213,7 @@ export function useOfficialDemandData() {
     status,
     anticipationData,
     actualData,
-    powerUsageData,
+    powerData,
     isLoading,
     colors,
     refreshData: loadData,

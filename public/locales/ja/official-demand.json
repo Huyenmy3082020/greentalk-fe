@@ -7,6 +7,9 @@
     "title": "[{{pointName}}] {{from}}〜{{to}} のデマンド予測状況",
     "time": "{{year}}年{{month}}月{{day}}日{{hour}}:{{minute}}現在"
   },
+  "power": {
+    "title": "[{{pointName}}] 使用電力推移"
+  },
   "cautionMessage": {
     "0": "警報、ネットワーク異常は\n発生していません",
     "1": "電力デマンド警報レベル１発生中\n必要のない電気の使用は控えましょう",
