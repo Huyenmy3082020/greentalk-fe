@@ -259,7 +259,6 @@ export const SoftPointForm = ({ form, isEditing }: Props) => {
             render={({ field, fieldState }) => (
               <AField data-invalid={fieldState.invalid} className="gap-1 w-[110px]">
                 <AInput
-                  type="number"
                   required
                   id="softIntegerNumber"
                   label={t("fields.integer")}
