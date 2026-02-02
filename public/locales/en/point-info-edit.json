@@ -51,10 +51,10 @@
     "integerNumberInteger": "The value must be an integer.",
     "decimalNumberInteger": "The value must be an integer.",
     "coefficientRequired": "Coefficient is required.",
-    "coefficientInteger": "The coefficient is invalid.",
+    "coefficientInteger": "The value must be an integer.",
     "coefficientMin": "Make sure the coefficient is 0 or more.",
     "calcOrderRequired": "Calculation order is required.",
-    "calcOrderInteger": "Only numeric values are allowed for the computing order.",
+    "calcOrderInteger": "The value must be an integer.",
     "calcOrderMax": "The calculation order cannot exceed 6 digits.",
     "nameInvalidChars": "Point name contains prohibited characters."
   }

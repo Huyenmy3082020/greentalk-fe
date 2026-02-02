@@ -51,10 +51,10 @@
     "integerNumberInteger": "Giá trị phải là số nguyên.",
     "decimalNumberInteger": "Giá trị phải là số nguyên.",
     "coefficientRequired": "Hệ số là bắt buộc.",
-    "coefficientInteger": "Hệ số không hợp lệ.",
+    "coefficientInteger": "Giá trị phải là số nguyên.",
     "coefficientMin": "Hệ số phải lớn hơn hoặc bằng 0.",
     "calcOrderRequired": "Thứ tự tính toán là bắt buộc.",
-    "calcOrderInteger": "Thứ tự tính toán chỉ được phép nhập số.",
+    "calcOrderInteger": "Giá trị phải là số nguyên.",
     "calcOrderMax": "Thứ tự tính toán không được vượt quá 6 chữ số.",
     "nameInvalidChars": "Tên điểm chứa ký tự cấm"
   }

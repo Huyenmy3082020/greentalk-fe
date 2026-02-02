@@ -12,7 +12,7 @@ const calcItemSchema = (t: TFunction) =>
     sign: z.enum(["1", "-1"]),
     pointName: z.string().optional(),
     coefficient: zNumberFromInput({
-      requiredMessage: t("validation.integerNumberRequired"),
+      requiredMessage: t("validation.coefficientRequired"),
       typeMessage: t("validation.coefficientInteger"),
       intMessage: t("validation.coefficientInteger"),
       min: 0,
