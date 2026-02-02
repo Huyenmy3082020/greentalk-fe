@@ -22,6 +22,7 @@ const useSwitchContext = () => {
 // Define classes for variants
 export const switchVariants = cva(
   `
+    data-[state=unchecked]:border-gray-400 data-[state=checked]:border-primary
     relative peer inline-flex shrink-0 cursor-pointer items-center rounded-full transition-colors
     focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background
     disabled:cursor-not-allowed disabled:opacity-50 bg-slate-100
@@ -30,16 +31,6 @@ export const switchVariants = cva(
   `,
   {
     variants: {
-      variant: {
-        default:
-          "data-[state=checked]:bg-primary data-[state=unchecked]:bg-input dark:data-[state=unchecked]:bg-input/80",
-        success:
-          "data-[state=checked]:bg-green-600 data-[state=unchecked]:bg-input dark:data-[state=unchecked]:bg-input/80",
-        warning:
-          "data-[state=checked]:bg-yellow-600 data-[state=unchecked]:bg-input dark:data-[state=unchecked]:bg-input/80",
-        destructive:
-          "data-[state=checked]:bg-destructive data-[state=unchecked]:bg-input dark:data-[state=unchecked]:bg-input/80",
-      },
       shape: {
         pill: "rounded-full",
         square: "rounded-md",
@@ -52,7 +43,6 @@ export const switchVariants = cva(
       },
     },
     defaultVariants: {
-      variant: "default",
       shape: "pill",
       size: "md",
     },
@@ -60,7 +50,7 @@ export const switchVariants = cva(
 );
 
 export const switchThumbVariants = cva(
-  "pointer-events-none block bg-primary w-1/2 h-[calc(100%-4px)] shadow-lg ring-0 transition-transform start-0 data-[state=unchecked]:translate-x-[2px] data-[state=checked]:translate-x-[calc(100%-2px)] rtl:data-[state=unchecked]:-translate-x-[2px] rtl:data-[state=checked]:-translate-x-[calc(100%-2px)]",
+  "pointer-events-none block data-[state=unchecked]:bg-gray-400 data-[state=checked]:bg-primary w-1/2 h-[calc(100%-4px)] shadow-lg ring-0 transition-transform start-0 data-[state=unchecked]:translate-x-[2px] data-[state=checked]:translate-x-[calc(100%-2px)] rtl:data-[state=unchecked]:-translate-x-[2px] rtl:data-[state=checked]:-translate-x-[calc(100%-2px)]",
   {
     variants: {
       shape: {

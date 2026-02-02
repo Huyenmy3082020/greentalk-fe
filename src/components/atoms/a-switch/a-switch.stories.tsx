@@ -10,10 +10,6 @@ const meta: Meta<typeof ASwitch> = {
   },
   tags: ["autodocs"],
   argTypes: {
-    variant: {
-      control: "select",
-      options: ["default", "success", "warning", "destructive"],
-    },
     size: {
       control: "select",
       options: ["sm", "default", "lg"],
@@ -26,7 +22,6 @@ const meta: Meta<typeof ASwitch> = {
     },
   },
   args: {
-    variant: "default",
     size: "md",
   },
 };
@@ -43,24 +38,6 @@ export const Default: Story = {
 export const Checked: Story = {
   render: (args) => {
     return <ASwitch {...args} />;
-  },
-};
-
-export const Success: Story = {
-  render: (args) => {
-    return <ASwitch {...args} variant="success" />;
-  },
-};
-
-export const Warning: Story = {
-  render: (args) => {
-    return <ASwitch {...args} variant="warning" />;
-  },
-};
-
-export const Destructive: Story = {
-  render: (args) => {
-    return <ASwitch {...args} variant="destructive" />;
   },
 };
 

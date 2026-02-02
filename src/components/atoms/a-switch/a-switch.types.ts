@@ -4,7 +4,6 @@ import type { VariantProps } from "class-variance-authority";
 
 export type ASwitchShape = VariantProps<typeof switchVariants>["shape"];
 export type ASwitchSize = VariantProps<typeof switchVariants>["size"];
-export type ASwitchVariant = VariantProps<typeof switchVariants>["variant"];
 
 /**
  * Props for `ASwitch`.
@@ -13,8 +12,6 @@ export type ASwitchVariant = VariantProps<typeof switchVariants>["variant"];
  */
 export type ASwitchProps = {
   id?: string;
-  /** Visual style variant of the switch. */
-  variant?: ASwitchVariant;
   /** Shape variant of the switch. */
   shape?: ASwitchShape;
   /** Size variant of the switch. */
