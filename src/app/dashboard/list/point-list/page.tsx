@@ -1,5 +1,28 @@
+import { parseAsArrayOf, parseAsString, useQueryStates, type UseQueryStatesKeysMap } from "nuqs";
+
+import type { FilterPoint, PointListPage } from "@/types";
+
 import { OPointListTable } from "@/components/organisms/o-point-list";
+import { useListPointsQuery } from "@/services/hooks";
 
 export default function PointListPage() {
-  return <OPointListTable />;
+  // Query
+
+  const [filter, setFilter] = useQueryStates<UseQueryStatesKeysMap<FilterPoint>>({
+    keyword: parseAsString.withDefault(""),
+    groupId: parseAsString.withDefault(""),
+    typeList: parseAsArrayOf(parseAsString, ";").withDefault([]),
+    pointStatus: parseAsString.withDefault(""),
+    alertList: parseAsArrayOf(parseAsString, ";").withDefault([]),
+  });
+  const { data, isLoading } = useListPointsQuery(filter as FilterPoint);
+
+  return (
+    <OPointListTable
+      data={data}
+      isLoading={isLoading}
+      filter={filter as FilterPoint}
+      setFilter={setFilter}
+    />
+  );
 }

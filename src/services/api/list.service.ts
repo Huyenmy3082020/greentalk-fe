@@ -1,11 +1,15 @@
-import type { Point } from "@/types";
+import queryString from "query-string";
+
+import type { FilterPoint, PointListPageResponse } from "@/types";
 
 import { API_ENDPOINTS } from "@/lib/configs";
 import { get } from "@/services/axios";
 
 export const listService = {
-  async getPoints(): Promise<Point[]> {
-    const response = await get<Point[]>(API_ENDPOINTS.LIST.GET);
+  async getPoints(filter: FilterPoint): Promise<PointListPageResponse> {
+    const queryParams = filter ? queryString.stringify(filter) : "";
+
+    const response = await get<PointListPageResponse>(`${API_ENDPOINTS.LIST.GET}?${queryParams}`);
     return response.data;
   },
 };

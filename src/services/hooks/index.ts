@@ -1,5 +1,5 @@
 export { useAuth } from "./use-auth";
-export { useListPoints } from "./use-list-points";
+export { useListPointsQuery } from "./use-list-points";
 export {
   usePointInfoMutations,
   usePointInfoListQuery,

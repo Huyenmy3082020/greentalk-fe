@@ -24,7 +24,7 @@ export const API_ENDPOINTS = {
     POINT_PROPERTIES: "/point/point-properties",
   },
   LIST: {
-    GET: "/list/list",
+    GET: "/list/search",
     DETAIL: (id: string) => `/list/detail/${id}`,
     DELETE: (id: string) => `/list/delete/${id}`,
     UPDATE: (id: string) => `/list/delete/${id}`,

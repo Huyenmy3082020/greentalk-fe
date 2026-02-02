@@ -1,25 +1,28 @@
 {
+  "search": "Tìm kiếm",
+  "filter": "Lọc",
+  "reset": "Đặt lại",
   "pointName": "Tên điểm",
-  "pointType": "Loại",
+  "pointType": "Phân loại",
   "pointStatus": "Trạng thái hoạt động",
-  "subPointStatus": "(Thiết bị trạng thái)",
-  "pulseValue": "Giá trị đo",
-  "subPulseValue": "(Thiết bị đo xung)",
-  "analogValue": "Giá trị đo/giá trị cài đặt",
-  "subAnalogValue": "(Thiết bị đo analog)",
+  "subPointStatus": "(Thiết bị)",
+  "pulseValue": "Giá trị đo lường",
+  "subPulseValue": "(Thiết bị đo lường)",
+  "analogValue": "Giá trị đo đạc",
+  "subAnalogValue": "(Thiết bị đo đạc)",
   "operationLock": "Khóa thao tác",
-  "subOperationLock": "(Thiết bị DO/AO)",
-  "pointSecession": "Thiết bị bị tách",
+  "subOperationLock": "(Thiết bị Do/Ao)",
+  "pointSecession": "Tách thiết bị",
   "alert": "Cảnh báo",
-  "lastUpdate": "Thời điểm cập nhật dữ liệu",
-  "filter": "Bộ lọc",
+  "lastUpdate": "Lần cập nhật gần nhất",
   "communicationError": "Lỗi giao tiếp",
   "filterCollapsible": {
     "group": "Nhóm",
-    "status": "Trạng thái",
-    "type": "Loại",
-    "alarm": "Cảnh báo"
+    "pointStatusList": "Trạng thái hoạt động (Thiết bị)",
+    "typeList": "Phân loại",
+    "alertList": "Cảnh báo"
   },
+
   "detail": {
     "basicInfo": {
       "title": "Thông tin cơ bản",
@@ -69,5 +72,56 @@
       "measuredOrSetValue": "Giá trị đo đạc/Cài đặt"
     },
     "backToList": "Quay lại danh sách"
-  }
+  },
+  "lock": {
+    "locking": "Đang khóa"
+  },
+  "secession": {
+    "disconnected": "Đang ngắt"
+  },
+
+  "pointsStatus": {
+    "normal": "Bình thường",
+    "communicationError": "Lỗi giao tiếp",
+    "startingUp": "Đang khởi động",
+    "abnormal": "Bất thường",
+    "off": "Tắt",
+    "onl": "Bật"
+  },
+  "alerts": {
+    "noAlert": "Không có cảnh báo",
+    "none": "Không",
+    "normal": "Bình thường",
+    "abnormal": "Bất thường",
+    "alarm": "Cảnh báo",
+    "idi00": "Bình thường",
+    "idi0null": "Bất thường",
+    "idi10": "Cảnh báo",
+    "idi1null": "Bất thường",
+    "idi11": "Cảnh báo",
+    "idi0null1": "Bất thường",
+    "idi001": "Bất thường",
+    "al100": "Chú ý",
+    "al200": "Cần lưu ý",
+    "al300": "Cảnh báo nhẹ",
+    "al400": "Cảnh báo nghiêm trọng"
+  },
+  "alertSelect": {
+    "noAlert": "Không có cảnh báo",
+    "normal": "Bình thường",
+    "abnormal": "Bất thường",
+    "alarm": "Cảnh báo",
+    "idi00": "Bình thường / Bình thường",
+    "idi0null": "Bình thường / Bất thường",
+    "idi10": "Cảnh báo / Bình thường",
+    "idi1null": "Cảnh báo / Bất thường",
+    "idi11": "Cảnh báo / Cảnh báo",
+    "idi0null1": "Bình thường / Bình thường / Cảnh báo",
+    "idi001": "Bình thường / Bất thường / Cảnh báo",
+    "al100": "Chú ý",
+    "al200": "Cần lưu ý",
+    "al300": "Cảnh báo nhẹ",
+    "al400": "Cảnh báo nghiêm trọng"
+  },
+  "noType": "Không rõ"
 }

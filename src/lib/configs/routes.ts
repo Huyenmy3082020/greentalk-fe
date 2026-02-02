@@ -138,7 +138,7 @@ export const ROUTES = {
     LIST: {
       ROOT: "/list",
       POINT_LIST: "/list/pointList",
-      POINT_DETAIL: "/list/pointList/pointDetail/:pointId",
+      POINT_DETAIL: "/list/pointList/pointDetail",
     },
 
     // Alarm

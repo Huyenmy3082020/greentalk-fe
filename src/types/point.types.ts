@@ -1,43 +1,16 @@
+import type { ApiListData } from "./api.types";
+
 export type PointType = {
   pointTypeId: number;
   pointTypeName: string;
 };
 
-export type Point = {
-  pointId: string;
-  pointName: string;
-  pointType: string; // 'unknown' hoặc giá trị khác
-  groupId: string;
-
-  // Status information
-  pointStatus: [string, string]; // [text, color]
-  pointStatusDi1: [string, string]; // [text, color]
-  pointStatusDi2: [string, string]; // [text, color]
-  pointStatusDo: [string, string]; // [text, color]
-  statusControlSettingUrl: string | null;
-
-  // Values
-  pulseValue: string;
-  pulseDeviceValue: string;
-  analogValue: string;
-  analogControlSettingUrl: string | null;
-
-  // Lock and secession
-  operationLock: [string]; // Array với phần tử đầu là giá trị hiển thị
-  pointSecession: [string]; // Array với phần tử đầu là giá trị hiển thị
-
-  // Alert
-  alert: [string, string, string]; // [text, textColor, backgroundColor]
-
-  // Timestamp
-  lastUpdate: string;
-};
-
 export type FilterPoint = {
-  groupId: Point["groupId"];
-  status: string;
-  pointType: Point["pointType"][];
-  alert: string[];
+  keyword: string;
+  groupId: string;
+  typeList: string[];
+  pointStatus: string;
+  alertList: string[];
 };
 
 export type PulsePoint = {
@@ -60,3 +33,71 @@ export type AnalogPoint = {
   dataCalculationInterval: number;
   pointName: string;
 };
+
+export interface PointCellDisplay {
+  text?: string;
+  color?: string | null;
+  backColor?: string | null;
+}
+
+export interface PointStatusValue {
+  value: number | null;
+  color: string;
+  backColor: string | null;
+}
+export interface PointOperationLock {
+  pointOperationLock: number | null;
+  color: string;
+}
+
+export interface PointSecession {
+  pointSecession: number | null;
+  color: string;
+}
+export const PointType = {
+  PI: "Pi",
+  AI: "Ai",
+  AO: "Ao",
+  DI: "Di",
+  DO: "Do",
+  iDI: "iDi",
+  AI_ENUM: "Ai (Enum)",
+  AO_ENUM: "Ao (Enum)",
+};
+
+export interface PointAlertInfo {
+  alert: number | null;
+  fontColor: string;
+  backColor: string;
+}
+export type PointTypes = (typeof PointType)[keyof typeof PointType];
+
+export interface PointListPage {
+  pointId: number;
+  pointName: string;
+  pointType: string;
+
+  // Status
+  pointStatus: PointStatusValue;
+  pointStatusDi1: PointStatusValue;
+  pointStatusDi2: PointStatusValue;
+  pointStatusDo: PointStatusValue;
+
+  // Values
+  pulseValue: number | null;
+  pulseDeviceValue: string;
+  analogValue: number | null;
+
+  // Control / State
+  operationLock: PointOperationLock;
+  pointSecession: PointSecession;
+
+  // Alert
+  alert: PointAlertInfo;
+  alertColor: string | null;
+  pointDummy: string;
+
+  // Other
+  lastUpdate: string | null;
+}
+export type PointListPageResponse = ApiListData<PointListPage>;
