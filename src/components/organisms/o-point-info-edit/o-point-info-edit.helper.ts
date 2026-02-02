@@ -579,6 +579,7 @@ export const getDefaultPoinInfo = (pointStatusType: PointInfoStatusType): Partia
       samplingFlag: "0",
       startingMinute: "0",
       startingSecond: "0",
+      calcOrder: "",
     },
     [PointInfoStatus.PLC]: {
       pointStatusType: PointInfoStatus.PLC,

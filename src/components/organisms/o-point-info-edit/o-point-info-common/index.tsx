@@ -13,8 +13,9 @@ import { useDeviceDataBaseListQuery } from "@/services/hooks";
 
 interface OPointInfoCommonProps {
   form: UseFormReturn<PointInfo>;
+  isEditing?: boolean;
 }
-export const OPointInfoCommon = ({ form }: OPointInfoCommonProps) => {
+export const OPointInfoCommon = ({ form, isEditing }: OPointInfoCommonProps) => {
   const { t } = useTranslation("point-info-edit");
 
   const [unitName, deviceId, deviceDataId, deviceInfoId] = useWatch({
@@ -34,7 +35,7 @@ export const OPointInfoCommon = ({ form }: OPointInfoCommonProps) => {
   });
 
   React.useEffect(() => {
-    if (deviceDataBase) {
+    if (!isEditing && deviceDataBase) {
       form.setValue("unitName", deviceDataBase.unitName);
       form.setValue("unitId", deviceDataBase.unitId);
       if (deviceDataBase.pointSignificantDigits) {
@@ -43,7 +44,7 @@ export const OPointInfoCommon = ({ form }: OPointInfoCommonProps) => {
         form.setValue("deviceDecimalNumber", decimal);
       }
     }
-  }, [deviceDataBase, form]);
+  }, [deviceDataBase, form, isEditing]);
 
   return (
     <div className="space-y-4">
@@ -76,6 +77,7 @@ export const OPointInfoCommon = ({ form }: OPointInfoCommonProps) => {
                   value={field?.value}
                   onChange={(e: React.ChangeEvent<HTMLInputElement>) => {
                     const value = e.target.value;
+                    console.log("value", value);
                     field.onChange(value);
                   }}
                   aria-invalid={fieldState.invalid}

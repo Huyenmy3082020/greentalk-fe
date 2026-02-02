@@ -20,9 +20,9 @@ export const zNumberFromInput = ({
   z.coerce
     .string()
     .trim()
-    .min(1, { message: requiredMessage }) // required
+    .min(1, { message: requiredMessage })
     .refine((v) => !Number.isNaN(Number(v)), {
-      message: typeMessage, // sai type
+      message: typeMessage,
     })
     .transform((v) => Number(v))
     .refine((v) => Number.isInteger(v), {
