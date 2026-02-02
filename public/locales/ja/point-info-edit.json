@@ -48,8 +48,6 @@
     "decimalNumberMin": "小数は0から4までの値で入力してください。",
     "integerNumberMax": "整数は1から9までの値で入力してください。",
     "decimalNumberMax": "小数は0から4までの値で入力してください。",
-    "integerNumberMaxLength": "整数は1文字以内にしてください。",
-    "decimalNumberMaxLength": "小数は1文字以内にしてください。",
     "integerNumberInteger": "値は整数にしてください。",
     "decimalNumberInteger": "値は整数にしてください。",
     "coefficientRequired": "係数は必須です。",

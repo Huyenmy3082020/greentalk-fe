@@ -70,14 +70,12 @@ export const OPointInfoCommon = ({ form, isEditing }: OPointInfoCommonProps) => 
               <AField data-invalid={fieldState.invalid} className="gap-1 w-[110px]">
                 <AInput
                   required
-                  type="number"
                   name={field?.name}
                   id="deviceIntegerNumber"
                   label={t("fields.integer")}
                   value={field?.value}
                   onChange={(e: React.ChangeEvent<HTMLInputElement>) => {
                     const value = e.target.value;
-                    console.log("value", value);
                     field.onChange(value);
                   }}
                   aria-invalid={fieldState.invalid}
@@ -93,7 +91,6 @@ export const OPointInfoCommon = ({ form, isEditing }: OPointInfoCommonProps) => 
             render={({ field, fieldState }) => (
               <AField data-invalid={fieldState.invalid} className="gap-1 w-[110px]">
                 <AInput
-                  type="number"
                   required
                   name={field?.name}
                   id="deviceDecimalNumber"
