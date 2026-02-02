@@ -29,7 +29,7 @@ export type AlarmFilterQuery = {
   levels: number[];
   toAlertOutbreakTime: string;
   fromAlertOutbreakTime: string;
-  confirm: number;
+  confirm: number | null;
   groupName: string;
   confirmName: string;
 };

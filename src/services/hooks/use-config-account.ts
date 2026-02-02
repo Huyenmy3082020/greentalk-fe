@@ -15,6 +15,7 @@ import type {
 import type { AxiosError } from "axios";
 
 import { QUERY_KEYS } from "@/lib/configs/query-keys";
+import { handleError } from "@/lib/error-handler";
 import { notification } from "@/lib/notification";
 
 // Email Point Config
@@ -39,6 +40,9 @@ export const usePostEmailPointConfig = () => {
       queryClient.invalidateQueries({
         queryKey: QUERY_KEYS.ACCOUNT.EMAIL_POINT_CONFIG,
       });
+    },
+    onError: (error) => {
+      handleError(error);
     },
   });
 };
@@ -74,6 +78,9 @@ export const usePostPointConfig = () => {
       queryClient.invalidateQueries({
         queryKey: QUERY_KEYS.ACCOUNT.POINT_CONFIG,
       });
+    },
+    onError: (error) => {
+      handleError(error);
     },
   });
 };
