@@ -62,9 +62,6 @@ export const pointStatusType0Schema = (t: TFunction) =>
       .refine((v) => !Number.isNaN(Number(v)), {
         error: t("validation.integerNumberInteger"),
       })
-      .refine((v) => !/^0\d+/.test(v), {
-        error: t("validation.integerNumberMaxLength"),
-      })
       .transform((v) => Number(v))
       .refine((v) => Number.isInteger(v), {
         error: t("validation.integerNumberInteger"),
@@ -83,9 +80,6 @@ export const pointStatusType0Schema = (t: TFunction) =>
       .min(1, { error: t("validation.decimalNumberRequired") })
       .refine((v) => !Number.isNaN(Number(v)), {
         error: t("validation.decimalNumberInteger"),
-      })
-      .refine((v) => !/^0\d+/.test(v), {
-        error: t("validation.decimalNumberMaxLength"),
       })
       .transform((v) => Number(v))
       .refine((v) => Number.isInteger(v), {
@@ -112,9 +106,6 @@ export const pointStatusType1Schema = (t: TFunction) =>
       .refine((v) => !Number.isNaN(Number(v)), {
         error: t("validation.integerNumberInteger"),
       })
-      .refine((v) => !/^0\d+/.test(v), {
-        error: t("validation.integerNumberMaxLength"),
-      })
       .transform((v) => Number(v))
       .refine((v) => Number.isInteger(v), {
         error: t("validation.integerNumberInteger"),
@@ -132,9 +123,6 @@ export const pointStatusType1Schema = (t: TFunction) =>
       .min(1, { error: t("validation.decimalNumberRequired") })
       .refine((v) => !Number.isNaN(Number(v)), {
         error: t("validation.decimalNumberInteger"),
-      })
-      .refine((v) => !/^0\d+/.test(v), {
-        error: t("validation.decimalNumberMaxLength"),
       })
       .transform((v) => Number(v))
       .refine((v) => Number.isInteger(v), {

@@ -281,7 +281,6 @@ export const SoftPointForm = ({ form, isEditing }: Props) => {
               return (
                 <AField data-invalid={fieldState.invalid} className="gap-1  w-[110px]">
                   <AInput
-                    type="number"
                     required
                     name={field?.name}
                     id="softDecimalNumber"
@@ -341,7 +340,6 @@ export const SoftPointForm = ({ form, isEditing }: Props) => {
             render={({ field, fieldState }) => (
               <AField data-invalid={fieldState.invalid} className="gap-1">
                 <AInput
-                  type="number"
                   required
                   id="calcOrder"
                   label={t("fields.calcOrder")}
