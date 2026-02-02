@@ -164,7 +164,7 @@ axiosInstance.interceptors.response.use(
       return Promise.reject(error);
     }
 
-    if (statusCode === 500) {
+    if (statusCode >= 500) {
       router.navigate(ROUTES.SYSTEM_ERROR, {
         replace: true,
         state: {

@@ -21,7 +21,7 @@ export const OCyclePatternDeleteDialog = ({
   const handleDelete = async () => {
     const patternId = patterns?.rows[0]?.original?.cyclePatternId;
     if (!patternId) return;
-    await remove(patternId);
+    await remove(String(patternId));
     onSuccess?.();
     onOpenChange?.(false);
   };

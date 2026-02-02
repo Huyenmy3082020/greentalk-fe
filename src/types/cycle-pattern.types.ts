@@ -1,7 +1,7 @@
 import type { ApiListData } from "./api.types";
 
 export type CyclePattern = {
-  cyclePatternId: string;
+  cyclePatternId: number;
   cyclePatternName: string;
   note: string;
   cyclePatternTimeInfo: string;

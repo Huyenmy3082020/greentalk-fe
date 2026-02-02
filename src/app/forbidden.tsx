@@ -6,18 +6,13 @@ import { ALogo } from "@/components/atoms/a-logo";
 import { ALogoCompany } from "@/components/atoms/a-logo/a-logo-company";
 import { H1, Subtitle1 } from "@/components/atoms/a-typography";
 import { ROUTES } from "@/lib/configs";
-import { useAuth } from "@/services/hooks";
 
 const Forbidden = () => {
   const { t } = useTranslation("common");
   const navigate = useNavigate();
-  const { logout, isLoggingOut } = useAuth();
 
   const handleBack = () => {
     navigate(ROUTES.AUTH.LOGIN);
-    if (!isLoggingOut) {
-      logout();
-    }
   };
 
   return (

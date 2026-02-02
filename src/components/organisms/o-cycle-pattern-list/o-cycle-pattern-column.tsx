@@ -48,7 +48,7 @@ export function getCyclePatternTableColumn({
             <Body2 className="truncate">{cyclePatternName}</Body2>
             <Link
               to={serializeUrl(ROUTES.DASHBOARD.UTILITY.CYCLE_PATTERN_EDIT, {
-                cid: cyclePatternId,
+                cid: String(cyclePatternId),
               })}
             >
               <SquarePenIcon className="size-5 text-primary" />
