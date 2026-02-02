@@ -6,6 +6,7 @@ import type { ApiResponse, Profile } from "@/types";
 import type { AxiosError } from "axios";
 
 import { QUERY_KEYS } from "@/lib/configs";
+import { handleError } from "@/lib/error-handler";
 import { notification } from "@/lib/notification";
 
 interface UpdateInformationParams {
@@ -25,8 +26,7 @@ export const useChangeInformation = () => {
       notification.success(data.message);
     },
     onError: (error) => {
-      const message = error.response?.data?.message || error.message || "Update failed";
-      notification.error(message);
+      handleError(error);
     },
   });
 };
