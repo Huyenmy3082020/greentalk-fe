@@ -89,8 +89,6 @@ export const changePasswordSchema = (t: TFunction) =>
         }),
     })
     .superRefine(({ newPassword, confirmNewPassword }, ctx) => {
-      // Only validate password match if user has started typing in confirmNewPassword
-      // This improves UX by not showing mismatch error until user touches confirm field
       if (confirmNewPassword && newPassword !== confirmNewPassword) {
         const message = t("changePassword.validation.passwordMismatch", { ns: "account" });
         ctx.addIssue({

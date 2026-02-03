@@ -85,7 +85,7 @@ export function useMenuItemsQuery(userType: number) {
   const query = useQuery({
     queryKey: QUERY_KEYS.USER.MENU_ITEMS(userType), // Include userType in query key for proper cache invalidation
     queryFn: () => userService.getMenuItems(userType),
-    staleTime: 0, // Always fetch fresh data when userType changes
+    staleTime: 0,
     enabled: !!userType && userType > 0,
     retry: false,
   });

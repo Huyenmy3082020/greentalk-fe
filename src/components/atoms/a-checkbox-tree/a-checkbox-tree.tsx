@@ -36,7 +36,6 @@ const ACheckboxTreeItem: React.FC<ACheckboxTreeItemProps> = ({
     };
   }, [item, selectedIds, hasChildren]);
 
-  // In 'parentToChild' mode, don't show indeterminate state and don't auto-check parent
   const indeterminate = cascadeMode === "both" ? childrenState.someSelected && !isChecked : false;
   const isCheckedDisplay =
     cascadeMode === "both" ? isChecked || childrenState.allSelected : isChecked;
