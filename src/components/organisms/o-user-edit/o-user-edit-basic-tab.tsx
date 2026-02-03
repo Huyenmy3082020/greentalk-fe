@@ -99,16 +99,17 @@ export const OUserEditBasicTab = ({ form, mode }: OUserEditBasicTabProps) => {
       .sort((a, b) => Number(a.id) - Number(b.id));
   }, [menuItemsFromApi, tCommon, i18n]);
 
-  // Auto-select all menus for super user and sync menuItemId field
   useEffect(() => {
     if (isSuperUser && menus.length > 0) {
       const allMenuIds = menus.map((m) => m.id);
       form.setValue("selectedMenus", allMenuIds);
       form.setValue("menuItemId", allMenuIds.map(Number));
+    } else if (!isSuperUser && userTypeNumber > 0) {
+      form.setValue("selectedMenus", []);
+      form.setValue("menuItemId", []);
     }
-  }, [isSuperUser, menus, form]);
+  }, [isSuperUser, menus, form, userTypeNumber]);
 
-  // Sync selectedMenus to menuItemId when selectedMenus changes (for non-super users)
   useEffect(() => {
     const subscription = form.watch((value, { name }) => {
       if (name === "selectedMenus" && !isSuperUser) {
@@ -124,11 +125,9 @@ export const OUserEditBasicTab = ({ form, mode }: OUserEditBasicTabProps) => {
     return groups.map(mapUserGroupToTreeItem);
   }, [groups]);
 
-  // Sync groupId from form (populated by API) to selectedGroups for checkbox display
   useEffect(() => {
     const subscription = form.watch((value, { name }) => {
       if (name === "groupId" && value.groupId && Array.isArray(value.groupId)) {
-        // When groupId is set from API, sync to selectedGroups
         form.setValue("selectedGroups", value.groupId.map(String));
       }
     });
@@ -162,6 +161,8 @@ export const OUserEditBasicTab = ({ form, mode }: OUserEditBasicTabProps) => {
                         variant="lg"
                         classNames={{ wrapper: "pr-[1px]" }}
                         aria-invalid={fieldState.invalid}
+                        readOnly={mode === "update"}
+                        disabled={mode === "update"}
                       />
                       {fieldState.error && <AFieldError>{fieldState.error.message}</AFieldError>}
                     </AField>
@@ -295,6 +296,7 @@ export const OUserEditBasicTab = ({ form, mode }: OUserEditBasicTabProps) => {
                     items={treeData}
                     value={field.value || []}
                     onChange={field.onChange}
+                    cascadeMode="parentToChild"
                   />
                 </AScrollArea>
               )}

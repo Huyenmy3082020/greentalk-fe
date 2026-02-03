@@ -19,6 +19,7 @@ import type {
 } from "@/types";
 
 import { QUERY_KEYS } from "@/lib/configs";
+import { handleError } from "@/lib/error-handler";
 import { notification } from "@/lib/notification";
 
 interface UpdateDeviceVariables {
@@ -147,6 +148,9 @@ export const useDeviceMutations = () => {
   const createMutation = useMutation({
     mutationFn: (payload: UpsertDevice) => deviceService.createDevice(payload),
     onSuccess: invalidateDeviceList,
+    onError: (error) => {
+      handleError(error);
+    },
   });
 
   // UPDATE
@@ -156,6 +160,9 @@ export const useDeviceMutations = () => {
     onSuccess: async () => {
       await invalidateDeviceList();
     },
+    onError: (error) => {
+      handleError(error);
+    },
   });
 
   // DELETE ONE
@@ -164,6 +171,9 @@ export const useDeviceMutations = () => {
     onSuccess: async (data: ApiResponse<void>) => {
       await invalidateDeviceList();
       notification.success(data.message);
+    },
+    onError: (error) => {
+      handleError(error);
     },
   });
 

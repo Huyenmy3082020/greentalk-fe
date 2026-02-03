@@ -29,6 +29,13 @@ export interface ACheckboxTreeProps {
    * Disable all checkboxes
    */
   disabled?: boolean;
+
+  /**
+   * Selection cascade mode:
+   * - 'both': Selecting parent affects children AND selecting all children affects parent (default)
+   * - 'parentToChild': Only selecting parent affects children, children don't affect parent checkbox state
+   */
+  cascadeMode?: "both" | "parentToChild";
 }
 
 export interface ACheckboxTreeItemProps {
@@ -39,4 +46,5 @@ export interface ACheckboxTreeItemProps {
   onToggleExpand: (id: string) => void;
   onChangeSelection: (id: string, checked: boolean) => void;
   disabled?: boolean;
+  cascadeMode?: "both" | "parentToChild";
 }

@@ -21,7 +21,7 @@ export const userSchema = (t: TFunction) =>
         .min(1, { message: t("validation.userIdRequired", { ns: "user" }) })
         .max(16, { message: t("validation.userIdMaxLength", { ns: "user" }) })
         .refine((val) => !PROHIBITED_CHARS_REGEX.test(val), {
-          message: t("validation.userIdInvalidChars", { ns: "user" }),
+          message: t("validation.userIdInvalid", { ns: "user" }),
         }),
       userName: z
         .string()

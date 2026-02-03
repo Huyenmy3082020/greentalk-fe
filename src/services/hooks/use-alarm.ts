@@ -9,6 +9,7 @@ import type {
 } from "@/types/alarm.type";
 
 import { QUERY_KEYS } from "@/lib/configs";
+import { handleError } from "@/lib/error-handler";
 
 export const useAlarmListQuery = (filter: AlarmFilterQuery) => {
   const query = useQuery<AlarmListResponse>({
@@ -40,10 +41,16 @@ export const useAlarmMutations = () => {
     onSuccess: async () => {
       await invalidateAlarmList();
     },
+    onError: (error) => {
+      handleError(error);
+    },
   });
 
   const downloadAlarmMutation = useMutation({
     mutationFn: (filter: AlarmFilterQuery) => alarmService.downloadAlarm(filter),
+    onError: (error) => {
+      handleError(error);
+    },
   });
 
   return {
