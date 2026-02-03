@@ -275,7 +275,7 @@ export const OUserEdit = () => {
               loading={isSubmitting}
               disabled={isSubmitting}
             >
-              {isUpdateMode ? t("button.update") : tUser("buttons.register")}
+              {isUpdateMode ? tUser("buttons.update") : tUser("buttons.register")}
             </AButton>
           </div>
         </div>

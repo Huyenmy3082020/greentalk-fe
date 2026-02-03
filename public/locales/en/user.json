@@ -29,7 +29,8 @@
   "buttons": {
     "cancel": "Cancel",
     "register": "Registration",
-    "bulkSetting": "Bulk Setting"
+    "bulkSetting": "Bulk Setting",
+    "update": "Update"
   },
   "caption": {
     "registerUserBefore": "Register as a GreenTALK user. After filling in the required fields (marked with ",
@@ -39,14 +40,16 @@
   "validation": {
     "userIdRequired": "ID is required",
     "userIdMaxLength": "User ID must not exceed 16 characters",
-    "userIdInvalidChars": "User Id contains prohibited characters",
-    "userNameRequired": "Username is required",
+    "userIdInvalid": "User Id contains prohibited characters",
+    "userNameRequired": "Username is required.",
     "userNameMaxLength": "Username must not exceed 24 characters",
     "userNameInvalidChars": "Username contains prohibited characters",
-    "passwordRequired": "Password is required",
-    "passwordMaxLength": "Password must be at most 32 characters",
-    "passwordInvalidChars": "Password contains invalid characters",
-    "userTypeRequired": "User Type is required"
+
+    "passwordRequired": "Password is required.",
+    "passwordMaxLength": "Password must not exceed 32 characters.",
+    "passwordInvalidChars": "Password contains prohibited characters.",
+
+    "userTypeRequired": "User type is required."
   },
   "mock": {
     "groups": {
