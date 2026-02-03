@@ -2,23 +2,35 @@
   "title": "Cài đặt điều khiển cá nhân",
   "sections": {
     "controlPointInfo": {
-      "title": "Thông tin điểm điều khiển",
+      "title": "Thông tin điểm kiểm soát",
       "pointId": "ID điểm",
       "pointName": "Tên điểm"
     },
     "settingInfo": {
-      "title": "Thông tin cài đặt",
-      "currentValue": "Giá trị cài đặt hiện tại",
-      "afterControl": "Giá trị cài đặt sau điều khiển"
+      "title": "Thông tin cấu hình",
+      "currentValue": "Cài đặt hiện tại",
+      "afterControl": "Điểm cài đặt sau điều khiển"
     },
     "controlInfo": {
-      "title": "Thông tin điều khiển",
-      "controlResult": "Kết quả điều khiển",
+      "title": "Thông tin kiểm soát",
+      "controlResult": "Kết quả kiểm soát",
       "remarks": "Ghi chú"
     }
   },
   "buttons": {
     "close": "Đóng",
-    "executeControl": "Thực thi điều khiển"
+    "executeControl": "Thực thi"
+  },
+  "statusValue": {
+    "normal": "Bình thường",
+    "unusual": "Báo động",
+    "starting": "Khởi động",
+    "on": "Bật",
+    "off": "Tắt",
+    "abnormality": "Bất thường",
+    "unavailable": "Không thể thao tác",
+    "inspection": "Kiểm tra / rời hệ thống",
+    "lock": "Đang bị khoá",
+    "illegal": "Trạng thái lỗi"
   }
 }

@@ -20,5 +20,17 @@
   "buttons": {
     "close": "閉じる",
     "executeControl": "制御実行"
+  },
+  "statusValue": {
+    "normal": "正常",
+    "unusual": "通信異常",
+    "starting": "起動中",
+    "on": "ON",
+    "off": "OFF",
+    "abnormality": "異常",
+    "unavailable": "設定出来ません",
+    "inspection": "点検・離脱中",
+    "lock": "操作ロック中",
+    "illegal": "状態異常"
   }
 }

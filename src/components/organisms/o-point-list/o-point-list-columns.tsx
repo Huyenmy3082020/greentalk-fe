@@ -12,7 +12,6 @@ import { ATableColumnHeader } from "@/components/atoms/a-table";
 import { Body2 } from "@/components/atoms/a-typography";
 import {
   canShowAnalogControlIcon,
-  canShowDoControlIcon,
   mapPointAlertLevelI18n,
   mapPointLockI18n,
   mapPointSecessionI18n,
@@ -30,7 +29,6 @@ interface Props {
 
 export function getOPointListTableColumn({
   t,
-  canViewIndividual,
   canViewPointDetail,
 }: Props): ColumnDef<PointListPage>[] {
   return [
@@ -70,23 +68,21 @@ export function getOPointListTableColumn({
         const point = row.original;
         const pointType = point.pointType;
         const pointId = point.pointId;
-        const isIcon = canShowDoControlIcon(point, canViewIndividual);
+        // const isIcon = canShowDoControlIcon(point, canViewIndividual);
 
         return (
           <div className="flex justify-between items-center gap-2">
             <Body2>{pointType ?? TABLE_CONFIG.cellEmpty}</Body2>
-            {isIcon && (
-              <APopupWindow
-                variant="ghost"
-                className="hover:bg-transparent"
-                url={serializeUrl(ROUTES.DASHBOARD.CONTROL.SETTINGS_POPUP, {
-                  id: String(pointId),
-                  type: String(pointType),
-                })}
-              >
-                <SquarePenIcon className="size-5 text-primary" />
-              </APopupWindow>
-            )}
+            <APopupWindow
+              variant="ghost"
+              className="hover:bg-transparent"
+              url={serializeUrl(ROUTES.DASHBOARD.CONTROL.SETTINGS_POPUP, {
+                id: String(pointId),
+                type: String(pointType),
+              })}
+            >
+              <SquarePenIcon className="size-5 text-primary" />
+            </APopupWindow>
           </div>
         );
       },
