@@ -95,8 +95,8 @@
     "usernameMaxLength": "Username must not exceed 24 characters.",
     "usernameInvalidChars": "Username contains prohibited characters.",
     "emailRequired": "Email address is required.",
-    "emailInvalid": "Please enter a valid email address.",
-    "emailMaxLength": "Email address must not exceed 256 characters."
+    "emailInvalid": "Invalid email format",
+    "emailMaxLength": "The email address must be 256 characters or fewer"
   },
   "noProfile": "No Profile Found"
 }

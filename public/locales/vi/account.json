@@ -94,8 +94,8 @@
     "usernameRequired": "Tên người dùng là bắt buộc.",
     "usernameMaxLength": "Tên người dùng không vượt quá 24 ký tự.",
     "usernameInvalidChars": "Tên người dùng chứa ký tự không hợp lệ.",
-    "emailInvalid": "Vui lòng nhập địa chỉ email hợp lệ.",
-    "emailMaxLength": "Địa chỉ email không vượt quá 256 ký tự."
+    "emailInvalid": "Email không đúng định dạng",
+    "emailMaxLength": "Email không vượt quá 256 ký tự"
   },
   "noProfile": "Không tìm thấy hồ sơ"
 }

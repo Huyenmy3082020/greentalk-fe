@@ -29,20 +29,22 @@
   "buttons": {
     "cancel": "Hủy",
     "register": "Đăng ký",
-    "bulkSetting": "Chọn tất cả"
+    "bulkSetting": "Chọn tất cả",
+    "update": "Cập nhật"
   },
   "caption": {
     "registerUserBefore": "Đăng ký làm người dùng GreenTALK. Sau khi điền đầy đủ các trường bắt buộc (được đánh dấu ",
     "registerUserAfter": "), hãy nhấn nút \"Đăng ký\"."
   },
   "validation": {
-    "userIdRequired": "Vui lòng nhập ID người dùng",
-    "userIdMaxLength": "ID người dùng tối đa 64 ký tự",
-    "userIdInvalid": "Vui lòng nhập định dạng email hợp lệ",
-    "userNameRequired": "Vui lòng nhập tên người dùng",
-    "userNameMaxLength": "Tên người dùng tối đa 64 ký tự",
+    "userIdRequired": "ID là bắt buộc",
+    "userIdMaxLength": "ID người dùng không vượt quá 16 ký tự",
+    "userIdInvalid": "Mã người dùng chứa ký tự không hợp lệ",
+    "userNameRequired": "Tên người dùng là bắt buộc",
+    "userNameMaxLength": "Tên người dùng không vượt quá 24 ký tự",
     "userNameInvalidChars": "Tên người dùng chứa ký tự không hợp lệ",
-    "passwordRequired": "Vui lòng nhập mật khẩu",
+
+    "passwordRequired": "Mật khẩu là bắt buộc",
     "passwordMaxLength": "Mật khẩu tối đa 32 ký tự",
     "passwordInvalidChars": "Mật khẩu chứa ký tự không hợp lệ",
     "userTypeRequired": "Vui lòng chọn loại người dùng"

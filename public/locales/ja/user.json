@@ -29,23 +29,25 @@
   "buttons": {
     "cancel": "中止",
     "register": "登録",
-    "bulkSetting": "一括設定"
+    "bulkSetting": "一括設定",
+    "update": "更新"
   },
   "caption": {
     "registerUserBefore": "GreenTALKユーザーを登録します。 必須項目(",
     "registerUserAfter": ")に記入後、「登録」ボタンを押してください。"
   },
   "validation": {
-    "userIdRequired": "ユーザーIDを入力してください",
-    "userIdMaxLength": "ユーザーIDは最大64文字までです",
-    "userIdInvalid": "有効なメールアドレス形式で入力してください",
-    "userNameRequired": "ユーザー名を入力してください",
-    "userNameMaxLength": "ユーザー名は最大64文字までです",
-    "userNameInvalidChars": "ユーザー名に使用できない文字が含まれています",
-    "passwordRequired": "パスワードを入力してください",
-    "passwordMaxLength": "パスワードは最大32文字までです",
-    "passwordInvalidChars": "パスワードに使用できない文字が含まれています",
-    "userTypeRequired": "ユーザー種別を選択してください"
+    "userIdRequired": "IDは必須項目です。",
+    "userIdMaxLength": "ユーザーIDは16文字以内でなければなりません。",
+    "userIdInvalid": "ユーザIDに禁則文字が入力されています",
+    "userNameRequired": "ユーザ名称は必須です。",
+    "userNameMaxLength": "ユーザ名称の長さが最大値24を超えています。",
+    "userNameInvalidChars": "ユーザ名称に禁則文字を含んでいます",
+
+    "passwordRequired": "パスワードは必須です。",
+    "passwordMaxLength": "パスワードは32文字以内で入力してください。",
+    "passwordInvalidChars": "パスワードに使用できない文字が含まれています。",
+    "userTypeRequired": "ユーザー種別を選択してください。"
   },
   "mock": {
     "groups": {
