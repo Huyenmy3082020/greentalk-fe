@@ -41,7 +41,7 @@ export const OCyclePatternListTable = ({
     data,
     columns,
     pageCount: 1,
-    getRowId: (row) => row.cyclePatternId,
+    getRowId: (row) => String(row.cyclePatternId),
     shallow: false,
     clearOnDefault: true,
     defaultColumn: {

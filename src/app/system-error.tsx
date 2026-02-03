@@ -1,13 +1,18 @@
 import { useTranslation } from "react-i18next";
-import { useLocation } from "react-router";
+import { useLocation, useNavigate } from "react-router";
 
+import { AButton } from "@/components/atoms/a-button";
 import { ALogo } from "@/components/atoms/a-logo";
 import { ALogoCompany } from "@/components/atoms/a-logo/a-logo-company";
-import { H1, H6, Subtitle1 } from "@/components/atoms/a-typography";
+import { Content1, H1, H6, Subtitle1 } from "@/components/atoms/a-typography";
 
 const SystemError = () => {
   const { t } = useTranslation("common");
   const { state } = useLocation();
+  const navigate = useNavigate();
+  const handleBackToLogin = () => {
+    navigate(-1);
+  };
   return (
     <div className="flex min-h-screen flex-col bg-background text-foreground">
       {/* Header */}
@@ -27,8 +32,8 @@ const SystemError = () => {
 
         <div className="w-full max-w-2xl rounded-md bg-background p-4 text-sm ">
           <div className="mb-2 flex gap-4 pb-4">
-            <span className="font-semibold">エラーID</span>
-            <span className="text-muted-foreground">null</span>
+            <Subtitle1 className="font-semibold">{t("systemError.errorId")}</Subtitle1>
+            <Content1 className="text-muted-foreground pl-8"> {state?.error || "null"}</Content1>
           </div>
 
           <div className="relative w-full ">
@@ -37,10 +42,19 @@ const SystemError = () => {
             </div>
 
             <Subtitle1 className="h-[200px] overflow-auto rounded-md border border-border px-3 py-2 text-sm leading-6 whitespace-normal font-normal">
-              {state?.detail?.message}
+              {state?.message}
             </Subtitle1>
           </div>
         </div>
+        <AButton
+          variant="default"
+          size="lg"
+          className="mt-2"
+          style={{ minWidth: "300px" }}
+          onClick={handleBackToLogin}
+        >
+          {t("systemError.backToLogin")}
+        </AButton>
       </main>
 
       <footer className="flex h-16 items-center justify-center text-sm font-semibold tracking-widest">

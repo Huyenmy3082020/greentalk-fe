@@ -11,7 +11,7 @@ const Forbidden = () => {
   const { t } = useTranslation("common");
   const navigate = useNavigate();
 
-  const handleBackToLogin = () => {
+  const handleBack = () => {
     navigate(ROUTES.AUTH.LOGIN);
   };
 
@@ -37,7 +37,7 @@ const Forbidden = () => {
           size="lg"
           className="mt-2"
           style={{ minWidth: "300px" }}
-          onClick={handleBackToLogin}
+          onClick={handleBack}
         >
           {t("sessionError.backToLogin")}
         </AButton>

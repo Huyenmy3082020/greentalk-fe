@@ -168,7 +168,8 @@ axiosInstance.interceptors.response.use(
       router.navigate(ROUTES.SYSTEM_ERROR, {
         replace: true,
         state: {
-          detail: error.response?.data,
+          message: error.response?.data,
+          error: error.response?.error,
         },
       });
       return Promise.reject(error);

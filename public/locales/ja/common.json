@@ -127,7 +127,9 @@
     "title": "システムエラー発生",
     "description": "システムエラーが発生しました。",
     "description1": "システム管理者へお問い合わせください。",
-    "backToLogin": "ログインに戻る"
+    "backToLogin": "ログインに戻る",
+    "errorId": "エラーID",
+    "buttonGoBack": "画面へ戻る"
   },
   "notFound": {
     "noPage": "ページが見つかりません",
