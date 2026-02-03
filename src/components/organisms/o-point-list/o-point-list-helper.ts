@@ -15,9 +15,13 @@ export function mapPointLockI18n(point: PointListPage, t: TFunction): string {
 export function mapPointSecessionI18n(point: PointListPage, t: TFunction): string {
   if (point?.pointSecession?.pointSecession === 0) {
     return t("secession.disconnected");
-  } else {
-    return TABLE_CONFIG.cellEmpty;
   }
+
+  if (point?.pointSecession?.pointSecession === 1) {
+    return t("secession.connected");
+  }
+
+  return TABLE_CONFIG.cellEmpty;
 }
 
 export function mapPointAlertLevelI18n(value: number | null, t: TFunction): string {

@@ -58,14 +58,8 @@ export const OPointListFilter = ({
    * Reset filter selections (UI + URL state).
    * @param _unused - No params.
    */
+
   const handleReset = () => {
-    setFilterPoint({
-      keyword: "",
-      groupId: "",
-      typeList: [],
-      pointStatus: "",
-      alertList: [],
-    });
     onRest();
   };
 
