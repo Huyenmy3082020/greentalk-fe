@@ -198,6 +198,7 @@ export const OUserEdit = () => {
           // Build payload with password for create
           const userPayload = buildUserPayload(data, false);
           await createUser(userPayload);
+          // console.log("data", data);
         }
       } else if (activeTab === "alarmSettings") {
         // Case 3 & 4: Alarm tab
@@ -268,7 +269,7 @@ export const OUserEdit = () => {
               loading={isSubmitting}
               disabled={isSubmitting}
             >
-              {tUser("buttons.register")}
+              {isUpdateMode ? t("button.update") : tUser("buttons.register")}
             </AButton>
           </div>
         </div>

@@ -33,7 +33,8 @@
   },
   "caption": {
     "registerUserBefore": "Đăng ký làm người dùng GreenTALK. Sau khi điền đầy đủ các trường bắt buộc (được đánh dấu ",
-    "registerUserAfter": "), hãy nhấn nút \"Đăng ký\"."
+    "registerUserAfter": "), hãy nhấn nút \"Đăng ký\".",
+    "updateUserBefore": "Cập nhật thông tin người dùng GreenTALK. Sau khi thay đổi các thông tin cần thiết, hãy nhấn nút \"Cập nhật\"."
   },
   "validation": {
     "userIdRequired": "Vui lòng nhập ID người dùng",

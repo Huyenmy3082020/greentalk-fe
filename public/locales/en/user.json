@@ -33,7 +33,8 @@
   },
   "caption": {
     "registerUserBefore": "Register as a GreenTALK user. After filling in the required fields (marked with ",
-    "registerUserAfter": "), press the \"Registration\" button."
+    "registerUserAfter": "), press the \"Registration\" button.",
+    "updateUserBefore": "Update GreenTALK user. After changing the required information, press the \"Update\" button."
   },
   "validation": {
     "userIdRequired": "ID is required",

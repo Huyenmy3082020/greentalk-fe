@@ -99,14 +99,19 @@ export const OUserEditBasicTab = ({ form, mode }: OUserEditBasicTabProps) => {
       .sort((a, b) => Number(a.id) - Number(b.id));
   }, [menuItemsFromApi, tCommon, i18n]);
 
-  // Auto-select all menus for super user and sync menuItemId field
+  // Auto-select all menus for super user, reset to empty for regular user
   useEffect(() => {
     if (isSuperUser && menus.length > 0) {
+      // Super User: auto-select all menus
       const allMenuIds = menus.map((m) => m.id);
       form.setValue("selectedMenus", allMenuIds);
       form.setValue("menuItemId", allMenuIds.map(Number));
+    } else if (!isSuperUser && userTypeNumber > 0) {
+      // Regular User: reset to empty array so user can manually select
+      form.setValue("selectedMenus", []);
+      form.setValue("menuItemId", []);
     }
-  }, [isSuperUser, menus, form]);
+  }, [isSuperUser, menus, form, userTypeNumber]);
 
   // Sync selectedMenus to menuItemId when selectedMenus changes (for non-super users)
   useEffect(() => {
@@ -295,6 +300,7 @@ export const OUserEditBasicTab = ({ form, mode }: OUserEditBasicTabProps) => {
                     items={treeData}
                     value={field.value || []}
                     onChange={field.onChange}
+                    cascadeMode="parentToChild"
                   />
                 </AScrollArea>
               )}

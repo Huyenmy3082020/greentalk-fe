@@ -5,6 +5,7 @@ import { accountService } from "../api";
 import type { ApiResponse, ChangePasswordRequest } from "@/types";
 import type { AxiosError } from "axios";
 
+import { handleError } from "@/lib/error-handler";
 import { notification } from "@/lib/notification";
 
 export const useChangePassword = () => {
@@ -12,6 +13,9 @@ export const useChangePassword = () => {
     mutationFn: (payload: ChangePasswordRequest) => accountService.updatePassword(payload),
     onSuccess: ({ message }) => {
       notification.success(message);
+    },
+    onError: (error) => {
+      handleError(error);
     },
   });
 };

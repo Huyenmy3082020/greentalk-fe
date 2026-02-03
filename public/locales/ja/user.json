@@ -33,7 +33,8 @@
   },
   "caption": {
     "registerUserBefore": "GreenTALKユーザーを登録します。 必須項目(",
-    "registerUserAfter": ")に記入後、「登録」ボタンを押してください。"
+    "registerUserAfter": ")に記入後、「登録」ボタンを押してください。",
+    "updateUserBefore": "GreenTALKユーザーを更新します。 必要項目を変更後、「更新」ボタンを押してください。"
   },
   "validation": {
     "userIdRequired": "ユーザーIDを入力してください",

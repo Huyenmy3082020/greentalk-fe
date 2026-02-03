@@ -17,6 +17,7 @@ const ACheckboxTreeItem: React.FC<ACheckboxTreeItemProps> = ({
   onToggleExpand,
   onChangeSelection,
   disabled,
+  cascadeMode = "both",
 }) => {
   const hasChildren = item.children && item.children.length > 0;
   const isExpanded = expandedIds.has(item.id);
@@ -35,7 +36,10 @@ const ACheckboxTreeItem: React.FC<ACheckboxTreeItemProps> = ({
     };
   }, [item, selectedIds, hasChildren]);
 
-  const indeterminate = childrenState.someSelected && !isChecked;
+  // In 'parentToChild' mode, don't show indeterminate state and don't auto-check parent
+  const indeterminate = cascadeMode === "both" ? childrenState.someSelected && !isChecked : false;
+  const isCheckedDisplay =
+    cascadeMode === "both" ? isChecked || childrenState.allSelected : isChecked;
 
   return (
     <div>
@@ -44,7 +48,7 @@ const ACheckboxTreeItem: React.FC<ACheckboxTreeItemProps> = ({
         <ACheckbox
           id={`tree-item-${item.id}`}
           label={item.label}
-          checked={isChecked || childrenState.allSelected}
+          checked={isCheckedDisplay}
           // @ts-expect-error - indeterminate is a valid prop but not in the type
           indeterminate={indeterminate}
           disabled={disabled}
@@ -87,6 +91,7 @@ const ACheckboxTreeItem: React.FC<ACheckboxTreeItemProps> = ({
                 onToggleExpand={onToggleExpand}
                 onChangeSelection={onChangeSelection}
                 disabled={disabled}
+                cascadeMode={cascadeMode}
               />
             ))}
           </div>
@@ -122,6 +127,7 @@ export const ACheckboxTree: React.FC<ACheckboxTreeProps> = ({
   onChange,
   className,
   disabled,
+  cascadeMode = "both",
 }) => {
   // Manage expanded state
   const [expandedIds, setExpandedIds] = useState<Set<string>>(new Set());
@@ -183,6 +189,7 @@ export const ACheckboxTree: React.FC<ACheckboxTreeProps> = ({
           onToggleExpand={handleToggleExpand}
           onChangeSelection={handleChangeSelection}
           disabled={disabled}
+          cascadeMode={cascadeMode}
         />
       ))}
     </div>
