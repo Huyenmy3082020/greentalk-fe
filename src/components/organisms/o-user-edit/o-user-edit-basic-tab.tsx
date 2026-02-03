@@ -167,6 +167,8 @@ export const OUserEditBasicTab = ({ form, mode }: OUserEditBasicTabProps) => {
                         variant="lg"
                         classNames={{ wrapper: "pr-[1px]" }}
                         aria-invalid={fieldState.invalid}
+                        readOnly={mode === "update"}
+                        disabled={mode === "update"}
                       />
                       {fieldState.error && <AFieldError>{fieldState.error.message}</AFieldError>}
                     </AField>

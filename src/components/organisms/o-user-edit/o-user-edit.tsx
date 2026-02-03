@@ -239,9 +239,15 @@ export const OUserEdit = () => {
   return (
     <div className="h-screen bg-slate-50 overflow-auto">
       <Caption>
-        {tUser("caption.registerUserBefore")}
-        <Asterisk className="size-4 text-red-500 bg-inherit inline" />
-        {tUser("caption.registerUserAfter")}
+        {isUpdateMode ? (
+          <>{tUser("caption.updateUserBefore")}</>
+        ) : (
+          <>
+            {tUser("caption.registerUserBefore")}
+            <Asterisk className="size-4 text-red-500 bg-inherit inline" />
+            {tUser("caption.registerUserAfter")}
+          </>
+        )}
       </Caption>
       <div className="flex flex-col min-h-full">
         <ATabs
