@@ -1,9 +1,9 @@
-import type { buttonVariants } from "@/components/ui/button";
+import type { aButtonVariants } from "./a-button";
 import type { VariantProps } from "class-variance-authority";
 import type { ButtonHTMLAttributes } from "react";
 
-export type AButtonVariant = VariantProps<typeof buttonVariants>["variant"];
-export type AButtonSize = VariantProps<typeof buttonVariants>["size"];
+export type AButtonVariant = VariantProps<typeof aButtonVariants>["variant"];
+export type AButtonSize = VariantProps<typeof aButtonVariants>["size"];
 
 /**
  * Props for `AButton`.
@@ -26,6 +26,7 @@ export type AButtonProps = {
   variant?: AButtonVariant;
   /** Size variant of the button. */
   size?: AButtonSize;
+  asChild?: boolean;
 } & ButtonHTMLAttributes<HTMLButtonElement>;
 
 export type AButtonFilterProps = {

@@ -1,6 +1,6 @@
 import * as React from "react";
 
-import type { APopupWindowProps } from "./a-popup.types";
+import type { APopupWindowHandle, APopupWindowProps } from "./a-popup.types";
 
 import { AButton } from "@/components/atoms/a-button";
 import { cn } from "@/lib/utils";
@@ -28,7 +28,7 @@ const buildWindowFeatures = (
   ].join(",");
 };
 
-export const APopupWindow = React.forwardRef<HTMLButtonElement, APopupWindowProps>(
+export const APopupWindow = React.forwardRef<APopupWindowHandle, APopupWindowProps>(
   ({ url, windowName = "popup", windowOptions, children, onOpen, className, ...props }, ref) => {
     const handleClick = React.useCallback(() => {
       const defaults: Required<NonNullable<APopupWindowProps["windowOptions"]>> = {
@@ -65,11 +65,22 @@ export const APopupWindow = React.forwardRef<HTMLButtonElement, APopupWindowProp
       onOpen?.(popupWindow);
     }, [url, windowName, windowOptions, onOpen]);
 
+    React.useImperativeHandle(
+      ref,
+      () => ({
+        open: handleClick,
+      }),
+      [handleClick],
+    );
+
     return (
       <AButton
-        ref={ref}
         onClick={handleClick}
-        className={cn("hover:underline cursor-pointer text-left", className)}
+        className={cn(
+          "hover:underline cursor-pointer text-left",
+          !children ? "hidden" : "",
+          className,
+        )}
         {...props}
       >
         {children}

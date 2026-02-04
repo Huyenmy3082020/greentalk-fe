@@ -1,0 +1,25 @@
+{
+  "occurrenceTime": "Occurrence Time",
+  "originationPoint": "Origination Point",
+  "detail": "Detail",
+  "notYet": "Not Yet",
+  "acknowledge": "Acknowledge",
+  "recoveryTime": "Recovery Time",
+  "ok": "OK",
+  "event": {
+    "upperLimit": "Upper Limit Occurred",
+    "lowerLimit": "Lower Limit Occurred",
+    "warning1": "Minor Notice Raised",
+    "warning2": "Major Notice Raised",
+    "warning3": "Minor Alarm Raised",
+    "warning4": "Critical Alarm Raised"
+  },
+  "restore": {
+    "upperLimit": "Upper Limit Recovered",
+    "lowerLimit": "Lower Limit Recovered",
+    "warning1": "Minor Notice Cleared",
+    "warning2": "Major Notice Cleared",
+    "warning3": "Minor Alarm Cleared",
+    "warning4": "Critical Alarm Cleared"
+  }
+}

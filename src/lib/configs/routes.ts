@@ -52,6 +52,7 @@ const ManagementHistoryPage = lazy(() => import("@/app/dashboard/management-grap
 const PointListPage = lazy(() => import("@/app/dashboard/list/point-list/page"));
 const PointDetailPage = lazy(() => import("@/app/dashboard/list/point-list/detail"));
 const AlarmHistoryPage = lazy(() => import("@/app/dashboard/alarm/history/page"));
+const AlertPopupPage = lazy(() => import("@/app/dashboard/alarm/alert-popup/page"));
 const ReportsDailyPage = lazy(() => import("@/app/dashboard/reports/daily-monthly-yearly/page"));
 const ReportsRawDataPage = lazy(() => import("@/app/dashboard/reports/demand-data/page"));
 const ReportsDemandDataPage = lazy(() => import("@/app/dashboard/reports/demand-data/page"));
@@ -348,14 +349,6 @@ export const dashboardRouteConfig: RouteConfig[] = [
         title: "sidebar.alarm.history",
         showInSidebar: true,
         component: AlarmHistoryPage,
-      },
-      {
-        id: 6011,
-        menuId: 60,
-        path: ROUTES.DASHBOARD.ALARM.POPUP,
-        title: "sidebar.alarm.popup",
-        showInSidebar: false,
-        component: PlaceholderPage,
       },
     ],
   },
@@ -704,6 +697,14 @@ export const popupRouteConfig: RouteConfig[] = [
     title: "sidebar.control.settingsPopup",
     showInSidebar: false,
     component: ControlSettingsPopupPage,
+  },
+  {
+    id: 6011,
+    menuId: 60,
+    path: ROUTES.DASHBOARD.ALARM.POPUP,
+    title: "sidebar.alarm.popup",
+    showInSidebar: false,
+    component: AlertPopupPage,
   },
 ];
 

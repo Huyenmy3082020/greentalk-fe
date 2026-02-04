@@ -1,6 +1,14 @@
 import axiosInstance, { get, put } from "../axios";
 
-import type { AlarmFilterQuery, AlarmListResponse, UpdateAlarmConfirmBody } from "@/types";
+import type {
+  AlarmFilterQuery,
+  AlarmListResponse,
+  AlarmPopupSearchParams,
+  AlarmPopupSearchResponse,
+  AlarmPopupViewParams,
+  Alarm,
+  UpdateAlarmConfirmBody,
+} from "@/types";
 
 import { API_ENDPOINTS } from "@/lib/configs";
 
@@ -28,5 +36,28 @@ export const alarmService = {
       responseType: "blob",
     });
     return response.data;
+  },
+
+  /**
+   * Search Alarm Popup
+   */
+  async searchAlertPopup(params: AlarmPopupSearchParams): Promise<AlarmPopupSearchResponse> {
+    const response = await get<AlarmPopupSearchResponse>(API_ENDPOINTS.ALARM.SEARCH_POPUP, params);
+    return response.data;
+  },
+
+  /**
+   *  Display Alarm
+   */
+  async viewAlertPopup(params: AlarmPopupViewParams): Promise<Alarm> {
+    const response = await get<Alarm>(API_ENDPOINTS.ALARM.VIEW_POPUP, params);
+    return response.data;
+  },
+
+  /**
+   *
+   */
+  async confirmAlertPopup(params: AlarmPopupViewParams): Promise<void> {
+    await put<void>(API_ENDPOINTS.ALARM.CONFIRM_POPUP, params);
   },
 };
