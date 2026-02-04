@@ -91,7 +91,7 @@
       "pointInfoEditComplete": "ポイント更新",
       "pointGroupSettings": "ポイントグループ設定",
       "pointGroupCreate": "ポイントグループ設定",
-      "userSettings": "ユーザ設定",
+      "userSettings": "ユーザ一覧",
       "monitoringSettings": "監視設定",
       "monitoringControlSettings": "監視制御設定",
       "databaseConstruction": "データベース構築",
@@ -110,8 +110,8 @@
     "utility": {
       "deviceList": "デバイス一覧",
       "userList": "ユーザ一ー覧",
-      "userCreate": "ユーザ作成",
-      "userUpdate": "ユーザ更新",
+      "userCreate": "ユーザー登録",
+      "userUpdate": "ユーザー更新",
       "pointInfoList": "ポイント一覧",
       "pointInfoRegister": "ポイント登録",
       "pointInfoUpdate": "更新完了画面",
@@ -276,5 +276,8 @@
     "superUser": "スーパーユーザー",
     "user": "ユーザー",
     "simpleUser": "シンプルユーザー"
+  },
+  "checkboxTree": {
+    "sub": "サブ"
   }
 }

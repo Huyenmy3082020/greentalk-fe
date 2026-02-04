@@ -108,8 +108,8 @@
     },
     "utility": {
       "deviceList": "Danh sách thiết bị",
-      "userList": "Danh sách người dùng",
-      "userCreate": "Tạo người dùng",
+      "userList": "Cài đặt người dùng",
+      "userCreate": "Đăng ký người dùng",
       "userUpdate": "Cập nhật người dùng",
       "pointInfoList": "Danh sách điểm",
       "pointInfoRegister": "Đăng ký điểm",
@@ -275,5 +275,8 @@
     "superUser": "Super User",
     "user": "User",
     "simpleUser": "Simple User"
+  },
+  "checkboxTree": {
+    "sub": "Main"
   }
 }

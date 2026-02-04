@@ -2,6 +2,7 @@
 
 import { ChevronDown, ChevronUp } from "lucide-react";
 import React, { useMemo, useState } from "react";
+import { useTranslation } from "react-i18next";
 
 import type { ACheckboxTreeItemProps, ACheckboxTreeProps } from "./a-checkbox-tree.types";
 
@@ -19,6 +20,7 @@ const ACheckboxTreeItem: React.FC<ACheckboxTreeItemProps> = ({
   disabled,
   cascadeMode = "both",
 }) => {
+  const { t } = useTranslation("common");
   const hasChildren = item.children && item.children.length > 0;
   const isExpanded = expandedIds.has(item.id);
   const isChecked = selectedIds.includes(item.id);
@@ -75,7 +77,7 @@ const ACheckboxTreeItem: React.FC<ACheckboxTreeItemProps> = ({
         <div className="mt-2 ml-6 flex flex-col gap-1">
           {/* サブ label with horizontal line */}
           <div className="flex items-center gap-1">
-            <span className="text-sm text-muted-foreground">サブ</span>
+            <span className="text-sm text-muted-foreground">{t("checkboxTree.sub")}</span>
             <div className="flex-1 h-px bg-border" />
           </div>
 
