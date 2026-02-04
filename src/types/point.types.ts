@@ -6,10 +6,10 @@ export type PointType = {
 };
 
 export type FilterPoint = {
-  keyword: string;
-  groupId: string;
+  keyword?: string;
+  groupId: string | null;
   typeList: string[];
-  pointStatus: string;
+  pointStatus: string | null;
   alertList: string[];
 };
 
