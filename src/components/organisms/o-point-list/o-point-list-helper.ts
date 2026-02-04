@@ -13,11 +13,11 @@ export function mapPointLockI18n(point: PointListPage, t: TFunction): string {
 }
 
 export function mapPointSecessionI18n(point: PointListPage, t: TFunction): string {
-  if (point?.pointSecession?.pointSecession === 0) {
+  if (point?.pointSecession?.pointSecession === 1) {
     return t("secession.disconnected");
-  } else {
-    return TABLE_CONFIG.cellEmpty;
   }
+
+  return TABLE_CONFIG.cellEmpty;
 }
 
 export function mapPointAlertLevelI18n(value: number | null, t: TFunction): string {
@@ -228,7 +228,7 @@ function resolveDigitalPointStatus(point: PointListPage, t: TFunction): PointCel
   if (point.pointType?.includes(PointType.iDI)) {
     const s = point.pointStatusDi2;
 
-    parts.push(`iDI: ${mapValueText(s?.value)}`);
+    parts.push(`iDi: ${mapValueText(s?.value)}`);
 
     if (!color) color = s?.color;
     if (!backColor) backColor = s?.backColor || undefined;

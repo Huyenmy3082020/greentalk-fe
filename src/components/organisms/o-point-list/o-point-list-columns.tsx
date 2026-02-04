@@ -120,10 +120,12 @@ export function getOPointListTableColumn({
       ),
       cell: ({ row }) => {
         const pulseValue = row.original.pulseValue;
-
+        const subValue = row.original.pulseDeviceValue;
         return (
           <div>
             <Body2>{pulseValue ?? TABLE_CONFIG.cellEmpty}</Body2>
+
+            {subValue !== null && subValue !== "" && <Body2>({subValue})</Body2>}
           </div>
         );
       },
