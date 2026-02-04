@@ -2,7 +2,7 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 
 import { alarmService } from "../api";
 
-import type { AlarmPopupViewParams, AppError } from "@/types";
+import type { AlarmPopupViewParams, ApiResponse, AppError } from "@/types";
 
 import { QUERY_KEYS } from "@/lib/configs";
 import { formatDateTime } from "@/lib/format";
@@ -64,7 +64,7 @@ export const useAlarmPopupViewQuery = (eventId: string) => {
  * @returns
  */
 export const useAlarmPopupMutations = () => {
-  const confirmAlarmMutation = useMutation<void, AppError, AlarmPopupViewParams>({
+  const confirmAlarmMutation = useMutation<ApiResponse, AppError, AlarmPopupViewParams>({
     mutationFn: alarmService.confirmAlertPopup,
   });
 

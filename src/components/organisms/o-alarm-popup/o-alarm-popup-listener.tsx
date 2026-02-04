@@ -10,7 +10,7 @@ export const OAlarmPopupListener = () => {
   return (
     <React.Fragment>
       {/* Search Event */}
-      {data?.searchEveId.map((eventId, index) => (
+      {data?.searchEveId?.map((eventId, index) => (
         <OAlarmPopupPortal
           key={`${eventId}-${index}`}
           eventId={eventId}
@@ -18,7 +18,7 @@ export const OAlarmPopupListener = () => {
         />
       ))}
       {/* Restore Event */}
-      {data?.restoreEveId.map((eventId, index) => (
+      {data?.restoreEveId?.map((eventId, index) => (
         <OAlarmPopupPortal
           key={`${eventId}-${index}`}
           eventId={eventId}

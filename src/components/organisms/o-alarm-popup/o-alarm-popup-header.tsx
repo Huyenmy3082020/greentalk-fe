@@ -25,7 +25,7 @@ export const OAlarmPopupHeader = ({ alarm, status }: Props) => {
         style={{
           background: `
             linear-gradient(
-              163deg,
+              163.5deg,
               rgba(255,255,255,0.18) 0%,
               rgba(255,255,255,0.18) 50%,
               rgba(255,255,255,0) 50%

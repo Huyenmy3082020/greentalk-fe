@@ -8,6 +8,7 @@ import type {
   AlarmPopupViewParams,
   Alarm,
   UpdateAlarmConfirmBody,
+  ApiResponse,
 } from "@/types";
 
 import { API_ENDPOINTS } from "@/lib/configs";
@@ -57,7 +58,13 @@ export const alarmService = {
   /**
    *
    */
-  async confirmAlertPopup(params: AlarmPopupViewParams): Promise<void> {
-    await put<void>(API_ENDPOINTS.ALARM.CONFIRM_POPUP, params);
+  async confirmAlertPopup(params: AlarmPopupViewParams): Promise<ApiResponse> {
+    return await put<ApiResponse>(
+      API_ENDPOINTS.ALARM.CONFIRM_POPUP,
+      {},
+      {
+        params,
+      },
+    );
   },
 };

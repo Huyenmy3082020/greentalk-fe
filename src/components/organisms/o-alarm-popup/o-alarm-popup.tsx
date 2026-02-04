@@ -42,7 +42,7 @@ export const OAlarmPopup = () => {
       <div className="w-full h-full max-w-[510px]">
         <OAlarmPopupHeader data={data} alarm={alarmData} status={status} />
         <div className="px-8 pb-8 pt-6 h-full max-h-[calc(100%-154px)] space-y-8 bg-slate-50">
-          <div className="text-5xl font-bold text-center">{t(alarmData?.title ?? "")}</div>
+          <div className="text-4xl font-bold text-center">{t(alarmData?.title ?? "")}</div>
           <OAlarmPopupContent data={data} status={status} />
           <OAlarmPopupActions data={data} status={status} />
         </div>
