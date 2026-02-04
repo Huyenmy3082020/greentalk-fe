@@ -53,7 +53,7 @@ export const OPointListTable = ({ data, isLoading, filter, setFilter }: OPointLi
    */
   const handleResetFilter = () => {
     setFilter({
-      keyword: "",
+      ...filter,
       groupId: "",
       typeList: [],
       pointStatus: "",
@@ -84,7 +84,7 @@ export const OPointListTable = ({ data, isLoading, filter, setFilter }: OPointLi
         openFilter={openFilter}
         setOpenFilter={setOpenFilter}
       />
-      <div className="">
+      <div>
         <OPointListFilter
           filter={filter}
           onFilter={handleFilter}

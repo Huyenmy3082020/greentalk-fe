@@ -26,8 +26,8 @@ export const OPointListFilter = ({
 }: OPointListFilterProps) => {
   const { t } = useTranslation("list");
 
-  const [filterPoint, setFilterPoint] = React.useState<FilterPoint>(filter);
   const groups = usePointGroupQuery();
+  const [draftFilter, setDraftFilter] = React.useState<FilterPoint>(filter);
 
   const { data: pointTypes } = usePointTypeListQuery({});
   const pointTypeOptions: AMultiSelectOption[] = React.useMemo(() => {
@@ -51,7 +51,7 @@ export const OPointListFilter = ({
    * @param _unused - No params.
    */
   const handleApply = () => {
-    onFilter(filterPoint);
+    onFilter(draftFilter);
   };
 
   /**
@@ -60,12 +60,19 @@ export const OPointListFilter = ({
    */
 
   const handleReset = () => {
+    setDraftFilter({
+      keyword: "",
+      groupId: "",
+      typeList: [],
+      pointStatus: "",
+      alertList: [],
+    });
     onRest();
   };
 
   React.useEffect(() => {
     if (!open) return;
-    setFilterPoint(filter);
+    setDraftFilter(filter);
   }, [open, filter]);
   const ALERTS = useMemo(() => getAlertOptions(t), [t]);
   const STATUS = useMemo(() => getDigitalStatusOptions(t), [t]);
@@ -80,8 +87,8 @@ export const OPointListFilter = ({
         id="groupId"
         label={t("filterCollapsible.group")}
         placeholder={t("filterCollapsible.group")}
-        value={filterPoint.groupId}
-        onChange={(value) => setFilterPoint((prev) => ({ ...prev, groupId: value }))}
+        value={draftFilter.groupId}
+        onChange={(value) => setDraftFilter({ ...draftFilter, groupId: value })}
         options={pointGroupOptions}
         clearable
       />
@@ -89,8 +96,8 @@ export const OPointListFilter = ({
         id="pointStatusList"
         label={t("filterCollapsible.pointStatusList")}
         placeholder={t("filterCollapsible.pointStatusList")}
-        value={filterPoint.pointStatus}
-        onChange={(value) => setFilterPoint((prev) => ({ ...prev, pointStatus: value }))}
+        value={draftFilter.pointStatus}
+        onChange={(value) => setDraftFilter({ ...draftFilter, pointStatus: value })}
         options={STATUS}
         clearable
       />
@@ -98,10 +105,8 @@ export const OPointListFilter = ({
         id="pointType"
         label={t("filterCollapsible.typeList")}
         placeholder={t("filterCollapsible.typeList")}
-        onChange={(selected: string[]) =>
-          setFilterPoint((prev) => ({ ...prev, typeList: selected }))
-        }
-        selected={filterPoint.typeList}
+        onChange={(selected: string[]) => setDraftFilter({ ...draftFilter, typeList: selected })}
+        selected={draftFilter.typeList}
         options={pointTypeOptions}
         showSearch={false}
       />
@@ -110,15 +115,10 @@ export const OPointListFilter = ({
         label={t("filterCollapsible.alertList")}
         placeholder={t("filterCollapsible.alertList")}
         options={ALERTS}
-        selected={filterPoint.alertList}
+        selected={draftFilter.alertList}
         showSearch={false}
         classNames={{ label: "bg-card" }}
-        onChange={(selected: string[]) =>
-          setFilterPoint((prev) => ({
-            ...prev,
-            alertList: selected,
-          }))
-        }
+        onChange={(selected: string[]) => setDraftFilter({ ...draftFilter, alertList: selected })}
       />
     </MCardFilter>
   );

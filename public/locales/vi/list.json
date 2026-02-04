@@ -76,7 +76,8 @@
     "locking": "Đang khóa"
   },
   "secession": {
-    "disconnected": "Đang ngắt"
+    "disconnected": "Đang ngắt",
+    "connected": "Đang kết nối"
   },
   "pointsStatus": {
     "normal": "Bình thường",
