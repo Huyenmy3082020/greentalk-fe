@@ -15,3 +15,5 @@ export { VietNamIcon } from "./vietnam-icon";
 export { EnglishIcon } from "./english-icon";
 export { JapanIcon } from "./japan-icon";
 export { DotIcon } from "./dot-icon";
+export { AlarmCheckIcon } from "./alarm-check";
+export { AlarmWarningIcon } from "./alarm-warning";

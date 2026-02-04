@@ -1,0 +1,25 @@
+{
+  "occurrenceTime": "警報発生時刻",
+  "originationPoint": "警報発信ポイント",
+  "detail": "警報内容",
+  "notYet": "確認処理しない",
+  "acknowledge": "確認処理する",
+  "recoveryTime": "復旧時刻",
+  "ok": "OK",
+  "event": {
+    "upperLimit": "上限　発生",
+    "lowerLimit": "下限　発生",
+    "warning1": "軽注意報　発生",
+    "warning2": "重注意報　発生",
+    "warning3": "軽警報　発生",
+    "warning4": "重警報　発生"
+  },
+  "restore": {
+    "upperLimit": "上限　復旧",
+    "lowerLimit": "下限　復旧",
+    "warning1": "軽注意報　復旧",
+    "warning2": "重注意報　復旧",
+    "warning3": "軽警報　復旧",
+    "warning4": "重警報　復旧"
+  }
+}

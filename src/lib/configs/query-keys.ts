@@ -108,5 +108,7 @@ export const QUERY_KEYS = {
   ALARM: {
     GET_LIST: (filter?: AlarmFilterQuery) => ["alarm", "lists", { ...filter }] as const,
     CONFIRM: ["alarm", "confirm"] as const,
+    SEARCH_POPUP: ["alarm", "popup", "search"] as const,
+    SEARCH_VIEW: (eventId: string) => ["alarm", "popup", "view", eventId] as const,
   },
 } as const;

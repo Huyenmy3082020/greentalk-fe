@@ -1,0 +1,25 @@
+{
+  "occurrenceTime": "Thời gian phát sinh",
+  "originationPoint": "Điểm khởi phát",
+  "detail": "Nội dung cảnh báo",
+  "notYet": "Không xử lý",
+  "acknowledge": "Xử lý",
+  "recoveryTime": "Thời gian khôi phục",
+  "ok": "OK",
+  "event": {
+    "upperLimit": "Phát sinh vượt ngưỡng trên",
+    "lowerLimit": "Phát sinh vượt ngưỡng dưới",
+    "warning1": "Phát sinh chú ý (mức nhẹ)",
+    "warning2": "Phát sinh cần lưu ý (mức cao)",
+    "warning3": "Phát sinh cảnh báo nhẹ",
+    "warning4": "Phát sinh cảnh báo nghiêm trọng"
+  },
+  "restore": {
+    "upperLimit": "Khôi phục ngưỡng trên",
+    "lowerLimit": "Khôi phục ngưỡng dưới",
+    "warning1": "Phục hồi chú ý",
+    "warning2": "Phục hồi cần lưu ý",
+    "warning3": "Phục hồi cảnh báo nhẹ",
+    "warning4": "Phục hồi cảnh báo nghiêm trọng"
+  }
+}

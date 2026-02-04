@@ -39,3 +39,30 @@ export type UpdateAlarmConfirmBody = {
 };
 
 export type AlarmListResponse = ApiListData<Alarm>;
+
+export type AlarmPopupSearchParams = {
+  lastCheckTime: string;
+};
+
+export type AlarmPopupSearchResponse = {
+  searchEveId: string[];
+  checkAlert: string;
+  restoreEveId: string[];
+};
+
+export type AlarmPopupViewParams = {
+  eventId: string;
+};
+
+export const AlarmStatus = {
+  EVENT: "event",
+  RESTORE: "restore",
+} as const;
+
+export type AlarmStatusType = (typeof AlarmStatus)[keyof typeof AlarmStatus];
+
+export type AlarmInfo = {
+  title: string;
+  backgroundFrom: string;
+  backgroundTo: string;
+};

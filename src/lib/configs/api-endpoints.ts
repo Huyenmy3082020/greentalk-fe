@@ -85,5 +85,8 @@ export const API_ENDPOINTS = {
     GET_LIST: "/alert/search-history",
     UPDATE_CONFIRM: "/alert/confirm",
     DOWNLOAD: "/alert/download",
+    SEARCH_POPUP: "/alert-popup/search-alert",
+    VIEW_POPUP: "/alert-popup/view",
+    CONFIRM_POPUP: "/alert/confirm",
   },
 } as const;

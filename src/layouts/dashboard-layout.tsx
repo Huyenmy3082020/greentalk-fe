@@ -2,6 +2,7 @@ import { Outlet } from "react-router";
 
 import { MDashboardHeader, MPageHeader } from "@/components/molecules/m-header";
 import { MDashboardSidebar } from "@/components/molecules/m-sidebar";
+import { OAlarmPopupListener } from "@/components/organisms/o-alarm-popup";
 import { SidebarInset, SidebarProvider } from "@/components/ui/sidebar";
 import { usePermission } from "@/hooks/use-permission";
 import { PERMISSIONS } from "@/lib/constants";
@@ -29,6 +30,7 @@ export function DashboardLayout() {
           <div className="flex flex-1 flex-col min-h-0">
             <div className="@container/main flex flex-col gap-8 min-h-0 overflow-y-auto px-6 py-8 xl:group-data-[theme-content-layout=centered]/layout:container xl:group-data-[theme-content-layout=centered]/layout:mx-auto xl:group-data-[theme-content-layout=centered]/layout:mt-8">
               <MPageHeader />
+              <OAlarmPopupListener />
               <Outlet />
             </div>
           </div>

@@ -44,3 +44,7 @@ export type APopupWindowProps = {
   /** Callback fired when the popup window is opened. */
   onOpen?: (window: Window | null) => void;
 } & Omit<AButtonProps, "onClick">;
+
+export type APopupWindowHandle = {
+  open: () => void;
+};
