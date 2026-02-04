@@ -30,6 +30,7 @@
     "cancel": "Hủy",
     "register": "Đăng ký",
     "bulkSetting": "Chọn tất cả",
+    "deselectAll": "Xóa chọn",
     "update": "Cập nhật"
   },
   "caption": {
@@ -44,28 +45,9 @@
     "userNameRequired": "Tên người dùng là bắt buộc",
     "userNameMaxLength": "Tên người dùng không vượt quá 24 ký tự",
     "userNameInvalidChars": "Tên người dùng chứa ký tự không hợp lệ",
-
     "passwordRequired": "Mật khẩu là bắt buộc",
     "passwordMaxLength": "Mật khẩu tối đa 32 ký tự",
     "passwordInvalidChars": "Mật khẩu chứa ký tự không hợp lệ",
     "userTypeRequired": "Vui lòng chọn loại người dùng"
-  },
-  "mock": {
-    "groups": {
-      "default": "Nhóm mặc định (Chính)",
-      "subDefault": "Nhóm mặc định phụ",
-      "test1": "Nhóm kiểm tra 1",
-      "test2": "Nhóm kiểm tra 2",
-      "test3": "Nhóm kiểm tra 3"
-    },
-    "menus": {
-      "reports": "Báo cáo Ngày/Tháng/Năm",
-      "alarmHistory": "Lịch sử cảnh báo",
-      "realtimeGraph": "Biểu đồ quản lý thời gian thực",
-      "demand30": "Biểu đồ nhu cầu (30 phút)",
-      "demand60": "Biểu đồ nhu cầu (60 phút)",
-      "trend": "Biểu đồ xu hướng",
-      "simple": "Biểu đồ đơn giản"
-    }
   }
 }

@@ -41,7 +41,7 @@ export function getOUserListColumns({
       accessorKey: "userId",
       size: 120,
       minSize: 120,
-      header: ({ column }) => <ATableColumnHeader column={column} label={t("userId")} />,
+      header: ({ column }) => <ATableColumnHeader column={column} label={t("fields.userId")} />,
       enableColumnFilter: false,
       enableHiding: false,
       cell: ({ row }) => {

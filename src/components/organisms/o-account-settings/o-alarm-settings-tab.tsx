@@ -1,3 +1,4 @@
+import { Asterisk } from "lucide-react";
 import { Controller, useFieldArray, type FieldValues, type UseFormReturn } from "react-hook-form";
 import { useTranslation } from "react-i18next";
 
@@ -22,9 +23,10 @@ export const OAlarmSettingsTab = <T extends AlarmSettingsFormData>({
   });
 
   return (
-    <div className="py-8 flex flex-col gap-6">
+    <div className="py-6 flex flex-col gap-6">
       {/* Toggle row */}
       <div className="flex items-center gap-2">
+        <Asterisk className="size-4 text-red-500 bg-inherit" />
         <Body2 className="text-foreground">{t("alarmSettings.popupToggle")}</Body2>
         <Controller
           name={"popupEnabled" as any}
