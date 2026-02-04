@@ -53,7 +53,7 @@ const SystemError = () => {
           style={{ minWidth: "300px" }}
           onClick={handleBackToLogin}
         >
-          {t("systemError.backToLogin")}
+          {t("systemError.backToPagePrev")}
         </AButton>
       </main>
 

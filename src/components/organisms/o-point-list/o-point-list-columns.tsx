@@ -30,8 +30,8 @@ interface Props {
 
 export function getOPointListTableColumn({
   t,
-  canViewIndividual,
   canViewPointDetail,
+  canViewIndividual,
 }: Props): ColumnDef<PointListPage>[] {
   return [
     {

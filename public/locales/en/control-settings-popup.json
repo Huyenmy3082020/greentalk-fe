@@ -7,18 +7,30 @@
       "pointName": "Point Name"
     },
     "settingInfo": {
-      "title": "Setting Information",
-      "currentValue": "Current Setting Value",
-      "afterControl": "Setting Value After Control"
+      "title": "Configuration Information",
+      "currentValue": "Current Setting",
+      "afterControl": "Setpoint After Control"
     },
     "controlInfo": {
       "title": "Control Information",
-      "controlResult": "Control Result",
-      "remarks": "Remarks"
+      "controlResult": "Control Results",
+      "remarks": "Note"
     }
   },
   "buttons": {
     "close": "Close",
-    "executeControl": "Execute Control"
+    "executeControl": "Control Execution"
+  },
+  "statusValue": {
+    "normal": "Normal",
+    "unusual": "Abnormal",
+    "starting": "Starting",
+    "on": "ON",
+    "off": "OFF",
+    "abnormality": "Abnormality",
+    "unavailable": "Unavailable",
+    "inspection": "Inspection / Detached",
+    "lock": "Locked",
+    "illegal": "Illegal State"
   }
 }

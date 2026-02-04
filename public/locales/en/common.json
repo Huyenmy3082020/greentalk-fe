@@ -131,7 +131,7 @@
     "title": "System Error Occurred",
     "description": "A System Error Has Occurred.",
     "description1": "Please Contact The System Administrator.",
-    "backToLogin": "Back To Login",
+    "backToPagePrev": "Go Back",
     "errorId": "Error ID",
     "buttonGoBack": "Go Back"
   },

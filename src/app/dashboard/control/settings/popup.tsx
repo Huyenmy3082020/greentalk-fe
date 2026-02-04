@@ -1,29 +1,49 @@
 "use client";
 
-import React from "react";
+import { useQueryStates } from "nuqs";
+import React, { useMemo } from "react";
 import { useTranslation } from "react-i18next";
 
 import { AButton } from "@/components/atoms/a-button";
 import { ASelect } from "@/components/atoms/a-select";
 import { Content1, H2, H6, Subtitle1 } from "@/components/atoms/a-typography";
+import {
+  getSettingValueOptions,
+  mapSettingValueI18n,
+} from "@/components/organisms/o-point-list/o-point-control-invidual-helper";
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
+import { searchParams } from "@/lib/search-params";
+import {
+  useListControlIndividualMutations,
+  useListControlIndividualQuery,
+} from "@/services/hooks/use-list-points";
 
 export default function ControlSettingsPopupPage() {
   const { t } = useTranslation("control-settings-popup");
-  const [settingValue, setSettingValue] = React.useState("ON");
+  const [settingValue, setSettingValue] = React.useState("3");
 
-  const settingValueOptions = [
-    { value: "ON", label: "ON" },
-    { value: "OFF", label: "OFF" },
-  ];
+  const settingValueOptions = useMemo(() => getSettingValueOptions(t), [t]);
+  const [params] = useQueryStates(searchParams);
+
+  const { data } = useListControlIndividualQuery({
+    pointId: Number(params.id),
+  });
 
   const handleClose = () => {
     window.close();
   };
 
+  const { update, dataSuccess } = useListControlIndividualMutations();
   const handleExecute = () => {
-    // TODO: Handle execute control
+    update({
+      pointId: Number(params.id),
+      settingValue: String(settingValue),
+      pointType: data?.pointTypeName || "",
+      significantL: data?.significantL || "",
+      significantR: data?.significantR || "",
+      value: "",
+    });
   };
 
   return (
@@ -41,14 +61,18 @@ export default function ControlSettingsPopupPage() {
                 <Subtitle1 className="w-[140px]">
                   {t("sections.controlPointInfo.pointId")}
                 </Subtitle1>
-                <Content1 className="text-right text-secondary-foreground">1</Content1>
+                <Content1 className="text-right text-secondary-foreground">
+                  {data?.pointId}
+                </Content1>
               </div>
               <Separator className="bg-gray-200" />
               <div className="flex items-center gap-2">
                 <Subtitle1 className="w-[140px]">
                   {t("sections.controlPointInfo.pointName")}
                 </Subtitle1>
-                <Content1 className="text-right text-secondary-foreground">テストDo</Content1>
+                <Content1 className="text-right text-secondary-foreground">
+                  {data?.pointName}
+                </Content1>
               </div>
             </Card>
           </div>
@@ -61,7 +85,9 @@ export default function ControlSettingsPopupPage() {
                 <Subtitle1 className="w-[140px]">
                   {t("sections.settingInfo.currentValue")}
                 </Subtitle1>
-                <Content1 className="text-right text-secondary-foreground">ON</Content1>
+                <Content1 className="text-right text-secondary-foreground">
+                  {mapSettingValueI18n(data?.settingValueId ?? 0, t)}
+                </Content1>
               </div>
               <ASelect
                 label={t("sections.settingInfo.afterControl")}
@@ -80,10 +106,14 @@ export default function ControlSettingsPopupPage() {
           <div className="flex flex-col gap-2">
             <H6>{t("sections.controlInfo.title")}</H6>
             <Card className="flex flex-col gap-0 rounded-lg border-0 p-0">
-              <CardHeader className="grid grid-cols-2 grid-rows-1 gap-4 bg-gray-100 px-4 py-2.5 rounded-t-[4px]">
+              <CardHeader className="grid grid-cols-4 items-center gap-x-4 bg-gray-100 px-4 py-2.5 rounded-t-[4px]">
                 <Subtitle1>{t("sections.controlInfo.controlResult")}</Subtitle1>
+                <Content1>{dataSuccess?.pointResult}</Content1>
+
                 <Subtitle1>{t("sections.controlInfo.remarks")}</Subtitle1>
+                <Content1>{dataSuccess?.pointDetail}</Content1>
               </CardHeader>
+
               <CardContent className="grid grid-cols-2 px-4 py-3 bg-slate-50 rounded-b-[4px]">
                 <div />
               </CardContent>

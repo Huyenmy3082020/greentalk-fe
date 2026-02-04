@@ -8,6 +8,7 @@ import type {
   PointInfoListRequest,
   UserFilter,
   FilterPoint,
+  PointControlIndividualRequest,
 } from "@/types";
 import type { AlarmFilterQuery } from "@/types/alarm.type";
 
@@ -55,6 +56,8 @@ export const QUERY_KEYS = {
   },
   LIST: {
     POINTS: (filter?: FilterPoint) => ["list", "points", { ...filter }] as const,
+    CONTROL_INDIVIDUAL: (query?: PointControlIndividualRequest) =>
+      ["list", "control-individual", { ...query }] as const,
   },
   POINT: {
     GET_POINT_TYPE_LIST: ["point", "point-type-list"] as const,

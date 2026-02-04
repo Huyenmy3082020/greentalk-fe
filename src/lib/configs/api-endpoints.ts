@@ -27,7 +27,8 @@ export const API_ENDPOINTS = {
     GET: "/list/search",
     DETAIL: (id: string) => `/list/detail/${id}`,
     DELETE: (id: string) => `/list/delete/${id}`,
-    UPDATE: (id: string) => `/list/delete/${id}`,
+    UPDATE: "/list/update",
+    CONTROL_INDIVIDUAL: "/list/detail-for-update",
   },
   POINT_INFO: {
     GET_LIST: "/point/search",

@@ -100,4 +100,52 @@ export interface PointListPage {
   // Other
   lastUpdate: string | null;
 }
+export type AoEnumItem = {
+  selectValue: string;
+  selectName: string;
+};
+
+export type PointControlIndividual = {
+  pointId: string;
+  poitnIdForDisp: string;
+  pointTypeName: string;
+  pointName: string;
+
+  currentValueId: number;
+  currentValueName: string;
+
+  settingValueId: number;
+  settingValueName: string;
+
+  unitName: string;
+  result: string;
+  detail: string;
+
+  isCanControl: string;
+  significantL: string;
+  significantR: string;
+
+  aoEnumItems: AoEnumItem[];
+};
+export type PointControlIndividualRequest = {
+  pointId: number;
+};
+
+export type PointUpdateControlIndividualRequest = {
+  pointId: number;
+  pointType: string;
+  settingValue: string | null;
+  significantL: string | null;
+  significantR: string | null;
+  value: string | null;
+};
+
+export type PointUpdateControlIndividualResponse = {
+  controlResult: string;
+  pointResult: string;
+  pointDetail: string | null;
+  alertMessage: string | null;
+  reason: string | null;
+};
+
 export type PointListPageResponse = ApiListData<PointListPage>;

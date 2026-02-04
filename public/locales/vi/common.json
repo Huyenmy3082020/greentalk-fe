@@ -138,7 +138,7 @@
     "title": "Lỗi hệ thống",
     "description": "Đã xảy ra lỗi hệ thống.",
     "description1": "Vui lòng liên hệ với quản trị viên hệ thống của bạn.",
-    "backToLogin": "Quay lại trang đăng nhập",
+    "backToPagePrev": "Thử lại",
     "errorId": "ID lỗi",
     "buttonGoBack": "Thử lại"
   },

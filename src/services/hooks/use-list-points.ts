@@ -1,8 +1,14 @@
-import { useQuery } from "@tanstack/react-query";
+import { useMutation, useQuery } from "@tanstack/react-query";
 
-import type { FilterPoint } from "@/types";
+import type {
+  AppError,
+  FilterPoint,
+  PointControlIndividualRequest,
+  PointUpdateControlIndividualRequest,
+} from "@/types";
 
 import { QUERY_KEYS } from "@/lib/configs/query-keys";
+import { handleError } from "@/lib/error-handler";
 import { listService } from "@/services/api";
 
 export function useListPointsQuery(filter: FilterPoint) {
@@ -19,3 +25,35 @@ export function useListPointsQuery(filter: FilterPoint) {
     refetch: query.refetch,
   };
 }
+export function useListControlIndividualQuery(query: PointControlIndividualRequest) {
+  const result = useQuery({
+    queryKey: QUERY_KEYS.LIST.CONTROL_INDIVIDUAL(query),
+    queryFn: () => listService.getControlInvidual(query),
+    staleTime: 30_000,
+  });
+  return {
+    data: result.data,
+    isLoading: result.isLoading || result.isFetching,
+    isError: result.isError,
+    error: result.error,
+    refetch: result.refetch,
+  };
+}
+
+export const useListControlIndividualMutations = () => {
+  const updateMutation = useMutation({
+    mutationFn: (payload: PointUpdateControlIndividualRequest) =>
+      listService.updateControlInvidual(payload),
+
+    onError: (error: AppError) => {
+      handleError(error, true);
+    },
+  });
+
+  return {
+    update: updateMutation.mutateAsync,
+    dataSuccess: updateMutation.data,
+    isUpdating: updateMutation.isPending,
+    updateError: updateMutation.error,
+  };
+};
