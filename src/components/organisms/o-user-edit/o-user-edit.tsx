@@ -32,11 +32,18 @@ export const OUserEdit = () => {
   const { t: tAccount } = useTranslation("account");
   const { search } = useLocation();
   const navigate = useNavigate();
-  // Get uid from URL params - if exists, it's update mode; otherwise, create mode
   const uid = getSearchParamValue(search, "uid");
   const isUpdateMode = Boolean(uid);
 
   const [activeTab, setActiveTab] = React.useState("basicSettings");
+
+  // Track registration step for create mode
+  // Step 1: basicSettings (user not created yet)
+  // Step 2: alarmSettings (user created, now configuring email)
+  const [registrationStep, setRegistrationStep] = React.useState<1 | 2>(1);
+
+  // Store the created user ID for step 2
+  const [createdUserId, setCreatedUserId] = React.useState<string | null>(null);
 
   const schema = useMemo(() => userSchema(t), [t]);
 
@@ -49,11 +56,8 @@ export const OUserEdit = () => {
     isUpdatingUser,
     isUpdatingEmailConfig,
   } = useUserMutations();
-
-  // Fetch user detail if in update mode
   const { data: userDetail } = useUserDetailQuery(uid || "");
 
-  // Fetch email config separately
   const { data: emailConfig } = useEmailConfigQuery(uid || "");
 
   const isSubmitting = isCreatingUser || isUpdatingUser || isUpdatingEmailConfig;
@@ -104,7 +108,6 @@ export const OUserEdit = () => {
         };
       });
 
-      // Ensure 3 config slots
       while (emailConfigs.length < 3) {
         emailConfigs.push({ email: "", startTime: 0, endTime: 0, daysOfWeek: [] });
       }
@@ -112,7 +115,6 @@ export const OUserEdit = () => {
       form.reset({
         userId: userDetail.userId,
         userName: userDetail.userName,
-        // password: userDetail.userPasswd,
         password: "greentalk",
         userType: String(userDetail.userType),
         selectedGroups: (userDetail.groupIds || []).map(String),
@@ -180,48 +182,63 @@ export const OUserEdit = () => {
   });
 
   /**
-   * Handle form submission - always submits both basic and alarm settings
-   * CREATE mode: Create user then update email config
-   * UPDATE mode: Update user and email config in parallel
+   * Handle form submission
+   * CREATE MODE (2-step process):
+   *   Step 1: Basic tab -> createUser API -> auto switch to alarm tab
+   *   Step 2: Alarm tab -> updateEmailConfig API -> navigate to list
+   * UPDATE MODE:
+   *   Basic tab -> updateUser API -> navigate to list
+   *   Alarm tab -> updateEmailConfig API -> navigate to list
    */
   const handleSubmit = form.handleSubmit(async (data) => {
     try {
       if (isUpdateMode && uid) {
-        const userPayload = buildUserPayload(data, true);
-        const emailPayload = buildEmailConfigPayload(data);
-
-        await Promise.all([
-          updateUser({ dto: userPayload, id: uid }),
-          updateEmailConfig({ id: uid, payload: emailPayload }),
-        ]);
+        if (activeTab === "basicSettings") {
+          const userPayload = buildUserPayload(data, true);
+          await updateUser({ dto: userPayload, id: uid });
+        } else if (activeTab === "alarmSettings") {
+          const emailPayload = buildEmailConfigPayload(data);
+          await updateEmailConfig({ id: uid, payload: emailPayload });
+        }
+        navigate(ROUTES.DASHBOARD.UTILITY.USER_LIST);
       } else {
-        const userPayload = buildUserPayload(data, false);
-        await createUser(userPayload);
-
-        const emailPayload = buildEmailConfigPayload(data);
-        await updateEmailConfig({
-          id: data.userId,
-          payload: emailPayload,
-        });
+        if (registrationStep === 1 && activeTab === "basicSettings") {
+          const userPayload = buildUserPayload(data, false);
+          await createUser(userPayload);
+          setCreatedUserId(data.userId);
+          setRegistrationStep(2);
+          setActiveTab("alarmSettings");
+        } else if (registrationStep === 2 && activeTab === "alarmSettings") {
+          const emailPayload = buildEmailConfigPayload(data);
+          const userIdForEmailConfig = createdUserId || data.userId;
+          await updateEmailConfig({
+            id: userIdForEmailConfig,
+            payload: emailPayload,
+          });
+          navigate(ROUTES.DASHBOARD.UTILITY.USER_LIST);
+        }
       }
-
-      // Navigate back after successful submission
-      window.history.back();
     } catch (error) {
       console.log("error", error);
     }
   });
+
+  // Determine tab disabled states
+  const isBasicTabDisabled = !isUpdateMode && registrationStep === 2;
+  const isAlarmTabDisabled = !isUpdateMode && registrationStep === 1;
 
   const tabs = [
     {
       value: "basicSettings",
       label: tUser("tabs.basicSettings"),
       content: <OUserEditBasicTab form={form} mode={isUpdateMode ? "update" : "create"} />,
+      disabled: isBasicTabDisabled,
     },
     {
       value: "alarmSettings",
       label: tAccount("tabs.managementSettings"),
       content: <OAlarmSettingsTab form={form} />,
+      disabled: isAlarmTabDisabled,
     },
   ];
 
@@ -245,28 +262,27 @@ export const OUserEdit = () => {
           onChange={setActiveTab}
           className="w-full flex-1 gap-0 overflow-hidden"
         />
-
-        {/* Action buttons footer */}
-        <div className="sticky bottom-0 bg-white border-t border-gray-200 px-6 py-4">
-          <div className="flex items-center justify-end gap-3">
-            <AButton
-              type="button"
-              variant="outline"
-              className={cn("px-8 h-10", "border-gray-300 hover:bg-gray-100")}
-              onClick={handleCancel}
-            >
-              {t("button.cancel")}
-            </AButton>
-            <AButton
-              type="button"
-              className="bg-primary hover:bg-primary/90 text-primary-foreground px-8 h-10"
-              onClick={handleSubmit}
-              loading={isSubmitting}
-              disabled={isSubmitting}
-            >
-              {isUpdateMode ? tUser("buttons.update") : tUser("buttons.register")}
-            </AButton>
-          </div>
+      </div>
+      {/* Action buttons footer */}
+      <div className="bottom-0 px-6 py-4">
+        <div className="flex items-center justify-end gap-3">
+          <AButton
+            type="button"
+            variant="outline"
+            className={cn("px-8 h-10", "border-gray-300 hover:bg-gray-100")}
+            onClick={handleCancel}
+          >
+            {t("button.cancel")}
+          </AButton>
+          <AButton
+            type="button"
+            className="bg-primary hover:bg-primary/90 text-primary-foreground px-8 h-10"
+            onClick={handleSubmit}
+            loading={isSubmitting}
+            disabled={isSubmitting}
+          >
+            {isUpdateMode ? tUser("buttons.update") : tUser("buttons.register")}
+          </AButton>
         </div>
       </div>
     </div>

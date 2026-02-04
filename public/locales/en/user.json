@@ -30,6 +30,7 @@
     "cancel": "Cancel",
     "register": "Registration",
     "bulkSetting": "Bulk Setting",
+    "deselectAll": "Deselect",
     "update": "Update"
   },
   "caption": {
@@ -44,29 +45,9 @@
     "userNameRequired": "Username is required.",
     "userNameMaxLength": "Username must not exceed 24 characters",
     "userNameInvalidChars": "Username contains prohibited characters",
-
     "passwordRequired": "Password is required.",
     "passwordMaxLength": "Password must not exceed 32 characters.",
     "passwordInvalidChars": "Password contains prohibited characters.",
-
     "userTypeRequired": "User type is required."
-  },
-  "mock": {
-    "groups": {
-      "default": "Default Group (Main)",
-      "subDefault": "Sub-Default Group",
-      "test1": "Test Group 1",
-      "test2": "Test Group 2",
-      "test3": "Test Group 3"
-    },
-    "menus": {
-      "reports": "Daily/Monthly/Yearly Report",
-      "alarmHistory": "Alarm History",
-      "realtimeGraph": "Real-Time Management Graph",
-      "demand30": "Demand Graph (30 Min)",
-      "demand60": "Demand Graph (60 Min)",
-      "trend": "Trend Graph",
-      "simple": "Simple Graph"
-    }
   }
 }

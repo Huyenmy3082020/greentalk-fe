@@ -30,6 +30,7 @@
     "cancel": "中止",
     "register": "登録",
     "bulkSetting": "一括設定",
+    "deselectAll": "選択解除",
     "update": "更新"
   },
   "caption": {
@@ -44,28 +45,9 @@
     "userNameRequired": "ユーザ名称は必須です。",
     "userNameMaxLength": "ユーザ名称の長さが最大値24を超えています。",
     "userNameInvalidChars": "ユーザ名称に禁則文字を含んでいます",
-
     "passwordRequired": "パスワードは必須です。",
     "passwordMaxLength": "パスワードは32文字以内で入力してください。",
     "passwordInvalidChars": "パスワードに使用できない文字が含まれています。",
     "userTypeRequired": "ユーザー種別を選択してください。"
-  },
-  "mock": {
-    "groups": {
-      "default": "デフォルトグループ（メイン）",
-      "subDefault": "サブデフォルトグループ",
-      "test1": "テストグループ1",
-      "test2": "テストグループ2",
-      "test3": "テストグループ3"
-    },
-    "menus": {
-      "reports": "日報/月報/年報",
-      "alarmHistory": "警報履歴",
-      "realtimeGraph": "リアルタイム管理グラフ",
-      "demand30": "デマンドグラフ（30分）",
-      "demand60": "デマンドグラフ（60分）",
-      "trend": "トレンドグラフ",
-      "simple": "簡易グラフ"
-    }
   }
 }

@@ -1,7 +1,7 @@
 "use client";
 
 import { Asterisk } from "lucide-react";
-import { useEffect, useMemo } from "react";
+import { useEffect, useMemo, useRef } from "react";
 import { Controller, type UseFormReturn } from "react-hook-form";
 import { useTranslation } from "react-i18next";
 
@@ -99,15 +99,24 @@ export const OUserEditBasicTab = ({ form, mode }: OUserEditBasicTabProps) => {
       .sort((a, b) => Number(a.id) - Number(b.id));
   }, [menuItemsFromApi, tCommon, i18n]);
 
+  const prevUserTypeRef = useRef<number>(userTypeNumber);
+
   useEffect(() => {
+    const userTypeChanged = prevUserTypeRef.current !== userTypeNumber;
+
     if (isSuperUser && menus.length > 0) {
+      // Super User: always auto-select all menus
       const allMenuIds = menus.map((m) => m.id);
       form.setValue("selectedMenus", allMenuIds);
       form.setValue("menuItemId", allMenuIds.map(Number));
-    } else if (!isSuperUser && userTypeNumber > 0) {
+    } else if (!isSuperUser && userTypeNumber > 0 && userTypeChanged) {
+      // Only reset to empty when userType actually changes (not on i18n/tab switch)
       form.setValue("selectedMenus", []);
       form.setValue("menuItemId", []);
     }
+
+    // Update ref for next comparison
+    prevUserTypeRef.current = userTypeNumber;
   }, [isSuperUser, menus, form, userTypeNumber]);
 
   useEffect(() => {
@@ -205,6 +214,7 @@ export const OUserEditBasicTab = ({ form, mode }: OUserEditBasicTabProps) => {
                       id={field.name}
                       aria-invalid={fieldState.invalid}
                       label={tUser("fields.password")}
+                      disabled={mode === "update"}
                     />
                     {fieldState.invalid && <FieldError errors={[fieldState.error]} />}
                   </Field>
@@ -278,9 +288,11 @@ export const OUserEditBasicTab = ({ form, mode }: OUserEditBasicTabProps) => {
                           field.onChange(allIds);
                         }
                       }}
-                      className="text-sm text-primary hover:underline font-medium"
+                      className={`text-sm hover:underline font-medium ${
+                        isAllSelected ? "text-red-500" : "text-primary"
+                      }`}
                     >
-                      {tUser("buttons.bulkSetting")}
+                      {isAllSelected ? tUser("buttons.deselectAll") : tUser("buttons.bulkSetting")}
                     </button>
                   );
                 }}
@@ -332,9 +344,11 @@ export const OUserEditBasicTab = ({ form, mode }: OUserEditBasicTabProps) => {
                           field.onChange(allMenuIds);
                         }
                       }}
-                      className="text-sm text-primary hover:underline font-medium"
+                      className={`text-sm ${
+                        isAllSelected ? "text-red-500" : "text-primary"
+                      } hover:underline font-medium`}
                     >
-                      {tUser("buttons.bulkSetting")}
+                      {isAllSelected ? tUser("buttons.deselectAll") : tUser("buttons.bulkSetting")}
                     </button>
                   )}
                 </>

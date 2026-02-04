@@ -7,11 +7,7 @@ import type { TFunction } from "i18next";
 import { PROHIBITED_CHARS_REGEX } from "@/lib/constants";
 
 /**
- * Email alarm config validation schema
- */
-
-/**
- * Change password form schema
+ * User schema
  */
 export const userSchema = (t: TFunction) =>
   z
