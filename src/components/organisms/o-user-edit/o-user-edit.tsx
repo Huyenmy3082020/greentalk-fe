@@ -180,40 +180,29 @@ export const OUserEdit = () => {
   });
 
   /**
-   * Handle form submission with 4 cases:
-   * 1. Basic tab + Create (no uid) -> createUser API
-   * 2. Basic tab + Update (uid exists) -> updateUser API
-   * 3. Alarm tab + Create (no uid) -> createUser API (includes user data)
-   * 4. Alarm tab + Update (uid exists) -> updateEmailConfig API
+   * Handle form submission - always submits both basic and alarm settings
+   * CREATE mode: Create user then update email config
+   * UPDATE mode: Update user and email config in parallel
    */
   const handleSubmit = form.handleSubmit(async (data) => {
     try {
-      if (activeTab === "basicSettings") {
-        // Case 1 & 2: Basic tab - create or update user
-        if (isUpdateMode && uid) {
-          // Build payload without password for update
-          const userPayload = buildUserPayload(data, true);
-          await updateUser({ dto: userPayload, id: uid });
-        } else {
-          // Build payload with password for create
-          const userPayload = buildUserPayload(data, false);
-          await createUser(userPayload);
-          // console.log("data", data);
-        }
-      } else if (activeTab === "alarmSettings") {
-        // Case 3 & 4: Alarm tab
-        if (isUpdateMode && uid) {
-          // Case 4: Update email config for existing user
-          const emailPayload = buildEmailConfigPayload(data);
-          await updateEmailConfig({
-            id: uid,
-            payload: emailPayload,
-          });
-        } else {
-          // Case 3: Create user with alarm settings
-          const userPayload = buildUserPayload(data, false);
-          await createUser(userPayload);
-        }
+      if (isUpdateMode && uid) {
+        const userPayload = buildUserPayload(data, true);
+        const emailPayload = buildEmailConfigPayload(data);
+
+        await Promise.all([
+          updateUser({ dto: userPayload, id: uid }),
+          updateEmailConfig({ id: uid, payload: emailPayload }),
+        ]);
+      } else {
+        const userPayload = buildUserPayload(data, false);
+        await createUser(userPayload);
+
+        const emailPayload = buildEmailConfigPayload(data);
+        await updateEmailConfig({
+          id: data.userId,
+          payload: emailPayload,
+        });
       }
 
       // Navigate back after successful submission
@@ -266,7 +255,7 @@ export const OUserEdit = () => {
               className={cn("px-8 h-10", "border-gray-300 hover:bg-gray-100")}
               onClick={handleCancel}
             >
-              {tUser("buttons.cancel")}
+              {t("button.cancel")}
             </AButton>
             <AButton
               type="button"

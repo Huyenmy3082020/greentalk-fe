@@ -274,5 +274,8 @@
     "superUser": "Super User",
     "user": "User",
     "simpleUser": "Simple User"
+  },
+  "checkboxTree": {
+    "sub": "Sub"
   }
 }

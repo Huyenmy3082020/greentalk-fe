@@ -2,7 +2,7 @@
   "title": "Chỉnh sửa tài khoản",
   "tabs": {
     "basicInfo": "Thông tin cơ bản",
-    "managementSettings": "Cấu hình cảnh báo",
+    "managementSettings": "Cài đặt cảnh báo",
     "functionSettings": "Cấu hình chức năng"
   },
   "fields": {
@@ -24,7 +24,7 @@
       "confirmNewPassword": "Mật khẩu mới (xác nhận lại)"
     },
     "buttons": {
-      "cancel": "Hủy",
+      "cancel": "Thoát",
       "set": "Thiết lập"
     },
     "validation": {
