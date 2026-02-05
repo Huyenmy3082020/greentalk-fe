@@ -127,7 +127,7 @@ const OInformationSettingsTab = ({
               control={form.control}
               render={({ field }) => (
                 <AScrollArea
-                  className="h-[280px] border rounded-lg p-4"
+                  className="h-[377px] border rounded-lg p-4"
                   scrollToId={field.value.toString()}
                 >
                   <ARadioGroup

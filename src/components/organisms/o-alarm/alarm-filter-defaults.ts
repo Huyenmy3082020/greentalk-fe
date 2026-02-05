@@ -14,8 +14,8 @@ const sevenDaysAgo = currentTime - SEVEN_DAYS_MS;
 export const DEFAULT_ALARM_FILTER: AlarmFilterQuery = {
   groupId: null,
   levels: [],
-  toAlertOutbreakTime: formatDateTime(currentTime, "yyyy-MM-dd HH:mm:ss"),
-  fromAlertOutbreakTime: formatDateTime(sevenDaysAgo, "yyyy-MM-dd HH:mm:ss"),
+  toAlertOutbreakTime: formatDateTime(currentTime, "yyyy/MM/dd HH:mm:ss"),
+  fromAlertOutbreakTime: formatDateTime(sevenDaysAgo, "yyyy/MM/dd HH:mm:ss"),
   confirm: null,
   groupName: "",
   confirmName: "",

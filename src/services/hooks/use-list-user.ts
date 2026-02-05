@@ -5,7 +5,6 @@ import { userService } from "../api";
 import type {
   ApiResponse,
   AppError,
-  EmailPointConfig,
   UserDeleteRequest,
   UserFilter,
   UserRequest,
@@ -163,6 +162,10 @@ export const useUserMutations = () => {
     onSuccess: async (data: ApiResponse<void>, variables) => {
       await invalidateUserList();
       await invalidateUserDetail(variables.id);
+      await queryClient.invalidateQueries({
+        queryKey: QUERY_KEYS.USER.EMAIL_CONFIG(variables.id),
+        refetchType: "all",
+      });
       notification.success(data.message);
     },
     onError: (error: AppError) => {
@@ -177,29 +180,6 @@ export const useUserMutations = () => {
     mutationFn: (dto: UserDeleteRequest) => userService.deleteUser(dto),
     onSuccess: async (data: ApiResponse<void>) => {
       await invalidateUserList();
-      notification.success(data.message);
-    },
-    onError: (error: AppError) => {
-      handleError(error, true);
-    },
-  });
-
-  /**
-   * Update email config mutation
-   */
-  const updateEmailConfigMutation = useMutation({
-    mutationFn: ({ id, payload }: { id: string; payload: EmailPointConfig }) =>
-      userService.updateEmailConfig(id, payload),
-    onSuccess: async (data: ApiResponse<void>, variables) => {
-      // Invalidate user list (for userPopupEffective field)
-      await invalidateUserList();
-      // Invalidate user detail
-      await invalidateUserDetail(variables.id);
-      // Invalidate email config
-      await queryClient.invalidateQueries({
-        queryKey: QUERY_KEYS.USER.EMAIL_CONFIG(variables.id),
-        exact: false,
-      });
       notification.success(data.message);
     },
     onError: (error: AppError) => {
@@ -222,10 +202,5 @@ export const useUserMutations = () => {
     remove: deleteMutation.mutateAsync,
     isDeleting: deleteMutation.isPending,
     deleteError: deleteMutation.error,
-
-    // Update email config mutation
-    updateEmailConfig: updateEmailConfigMutation.mutateAsync,
-    isUpdatingEmailConfig: updateEmailConfigMutation.isPending,
-    updateEmailConfigError: updateEmailConfigMutation.error,
   };
 };

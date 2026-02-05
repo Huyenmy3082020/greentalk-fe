@@ -40,8 +40,8 @@ export const OAlarmToolbarActions = ({
 
   const handleSearch = () => {
     onFilterChange({
-      fromAlertOutbreakTime: startDate ? formatDateTime(startDate, "yyyy-MM-dd HH:mm:ss") : "",
-      toAlertOutbreakTime: endDate ? formatDateTime(endDate, "yyyy-MM-dd HH:mm:ss") : "",
+      fromAlertOutbreakTime: startDate ? formatDateTime(startDate, "yyyy/MM/dd HH:mm:ss") : "",
+      toAlertOutbreakTime: endDate ? formatDateTime(endDate, "yyyy/MM/dd HH:mm:ss") : "",
     });
   };
 
