@@ -19,6 +19,18 @@ export function mapPointSecessionI18n(pointSecession: number | null, t: TFunctio
 
   return TABLE_CONFIG.cellEmpty;
 }
+export function mapPointSecessionDetail(pointSecession: number | null, t: TFunction): string {
+  if (pointSecession === null) return TABLE_CONFIG.cellEmpty;
+
+  if (pointSecession === 1) {
+    return t("secession.disconnected");
+  }
+  if (pointSecession !== 1) {
+    return t("secession.dropout");
+  }
+
+  return TABLE_CONFIG.cellEmpty;
+}
 
 export function mapPointAlertLevelI18n(value: number | null, t: TFunction): string {
   if (value === null) return t("alerts.noAlert");

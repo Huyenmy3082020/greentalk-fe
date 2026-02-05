@@ -36,20 +36,20 @@
     },
     "statusInfo": {
       "title": "Status Information",
-      "operationLock": "Operation Lock",
-      "departure": "Departure",
+      "operationLock": "Operational Lock",
+      "departure": "Detached",
       "noDeparture": "No Departure"
     },
     "alarmSettings": {
       "title": "Alarm Settings",
       "monitoringName": "Monitoring Name",
       "alarm": "Alarm",
-      "upperLowerLimitSettings": "Upper/Lower Limit Alarm Settings",
+      "upperLowerLimitSettings": "Upper/Lower Limit Alert Value Information",
       "upperOccurrenceValue": "Upper Limit Occurrence Value",
       "upperRecoveryValue": "Upper Limit Recovery Value",
       "lowerOccurrenceValue": "Lower Limit Occurrence Value",
       "lowerRecoveryValue": "Lower Limit Recovery Value",
-      "demandAlarmSettings": "Demand Alarm Settings",
+      "demandAlarmSettings": "Demand Alarm Information",
       "alarmLevel1": "Alarm Level 1",
       "alarmLevel2": "Alarm Level 2",
       "alarmLevel3": "Alarm Level 3",
@@ -77,7 +77,8 @@
   },
   "secession": {
     "disconnected": "Disconnected",
-    "connected": "Connected"
+    "connected": "Connected",
+    "dropout": "No Dropout"
   },
   "alerts": {
     "noAlert": "No Alert",
@@ -102,7 +103,8 @@
     "startingUp": "Starting Up",
     "abnormal": "Abnormal",
     "off": "OFF",
-    "onl": "ON"
+    "onl": "ON",
+    "alert": "Alert"
   },
   "noType": "Unknown",
   "alertSelect": {
@@ -121,5 +123,18 @@
     "al200": "Attention",
     "al300": "Alert",
     "al400": "Severe Alarm"
+  },
+  "detailTable": {
+    "date": "Date",
+    "lock": "Lock",
+    "secession": "Secession",
+    "status": "Operation Status",
+    "alert": "Alarm Status"
+  },
+  "title": {
+    "recentValueChange24Hours": "Change in Value Over the Last 24 Hours",
+    "recentValueChange10Minutes": "Change in Value Over the Last 10 Minutes",
+    "recentStatusChange1Month": "Changes in Condition Over the Past Month",
+    "recentSettingChange1Month": "Changes in Settings Over the Past Month"
   }
 }

@@ -1,34 +1,26 @@
 import { useTranslation } from "react-i18next";
 
+import type { PointAlarmSettings } from "@/types";
+
 import { ASelect } from "@/components/atoms/a-select";
 import { Body2, Content1, H6, Subtitle1, Subtitle2 } from "@/components/atoms/a-typography";
 import { Card } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
+import { EMPTY_DATA } from "@/lib/configs";
+import { TABLE_CONFIG } from "@/lib/configs/table";
 
 interface AlarmSettingsProps {
-  monitoringName?: string;
-  alarm?: string;
-  upperLimitSettings?: {
-    upperOccurrenceValue?: string;
-    upperRecoveryValue?: string;
-    lowerOccurrenceValue?: string;
-    lowerRecoveryValue?: string;
-  };
-  demandAlarmSettings?: {
-    alarmLevel1?: string;
-    alarmLevel2?: string;
-    alarmLevel3?: string;
-    alarmLevel4?: string;
-  };
+  alarmSettings?: PointAlarmSettings | null;
 }
 
-export const OPointDetailAlarmSettings = ({
-  monitoringName,
-  alarm,
-  upperLimitSettings,
-  demandAlarmSettings,
-}: AlarmSettingsProps) => {
+export const OPointDetailAlarmSettings = ({ alarmSettings }: AlarmSettingsProps) => {
   const { t } = useTranslation("list");
+
+  const surveillanceNameList =
+    alarmSettings?.surveillanceNameList?.map((item) => ({
+      label: String(item.id),
+      value: item.name,
+    })) || [];
 
   return (
     <div className="space-y-2">
@@ -36,13 +28,7 @@ export const OPointDetailAlarmSettings = ({
       <Card className="flex flex-col gap-3 rounded-2xl border-0 bg-white p-4">
         {/* Monitoring Name Select */}
         <ASelect
-          defaultValue={monitoringName}
-          options={[
-            {
-              label: "上下限監視_電流1",
-              value: "1",
-            },
-          ]}
+          options={surveillanceNameList}
           placeholder={t("detail.alarmSettings.monitoringName")}
           label={t("detail.alarmSettings.monitoringName")}
           size="xl"
@@ -53,7 +39,9 @@ export const OPointDetailAlarmSettings = ({
           <Subtitle1 className="w-[120px] text-slate-900">
             {t("detail.alarmSettings.alarm")}
           </Subtitle1>
-          <Subtitle2 className="flex-1 text-secondary-foreground">{alarm || "―"}</Subtitle2>
+          <Subtitle2 className="flex-1 text-secondary-foreground">
+            {alarmSettings?.currentAlert ?? TABLE_CONFIG.cellEmpty}
+          </Subtitle2>
         </div>
 
         {/* Upper/Lower Limit and Demand Alarm Settings */}
@@ -69,7 +57,7 @@ export const OPointDetailAlarmSettings = ({
                   {t("detail.alarmSettings.upperOccurrenceValue")}
                 </Body2>
                 <Content1 className="flex-1 text-secondary-foreground">
-                  {upperLimitSettings?.upperOccurrenceValue || "―"}
+                  {alarmSettings?.upperGenerate ?? EMPTY_DATA}
                 </Content1>
               </div>
               <Separator className="bg-gray-200" />
@@ -78,7 +66,7 @@ export const OPointDetailAlarmSettings = ({
                   {t("detail.alarmSettings.upperRecoveryValue")}
                 </Body2>
                 <Subtitle1 className="flex-1 text-secondary-foreground">
-                  {upperLimitSettings?.upperRecoveryValue || "―"}
+                  {alarmSettings?.upperRestore ?? EMPTY_DATA}
                 </Subtitle1>
               </div>
               <Separator className="bg-gray-200" />
@@ -87,7 +75,7 @@ export const OPointDetailAlarmSettings = ({
                   {t("detail.alarmSettings.lowerOccurrenceValue")}
                 </Body2>
                 <Subtitle1 className="flex-1 text-secondary-foreground">
-                  {upperLimitSettings?.lowerOccurrenceValue || "―"}
+                  {alarmSettings?.lowerGenerate ?? EMPTY_DATA}
                 </Subtitle1>
               </div>
               <Separator className="bg-gray-200" />
@@ -96,7 +84,7 @@ export const OPointDetailAlarmSettings = ({
                   {t("detail.alarmSettings.lowerRecoveryValue")}
                 </Body2>
                 <Subtitle1 className="flex-1 text-secondary-foreground">
-                  {upperLimitSettings?.lowerRecoveryValue || "―"}
+                  {alarmSettings?.lowerRestore ?? EMPTY_DATA}
                 </Subtitle1>
               </div>
             </Card>
@@ -113,7 +101,7 @@ export const OPointDetailAlarmSettings = ({
                   {t("detail.alarmSettings.alarmLevel1")}
                 </Body2>
                 <Content1 className="flex-1 text-secondary-foreground">
-                  {demandAlarmSettings?.alarmLevel1 || "―"}
+                  {alarmSettings?.level1 ?? EMPTY_DATA}
                 </Content1>
               </div>
               <Separator className="bg-gray-200" />
@@ -122,7 +110,7 @@ export const OPointDetailAlarmSettings = ({
                   {t("detail.alarmSettings.alarmLevel2")}
                 </Body2>
                 <Subtitle1 className="flex-1 text-secondary-foreground">
-                  {demandAlarmSettings?.alarmLevel2 || "―"}
+                  {alarmSettings?.level2 ?? EMPTY_DATA}
                 </Subtitle1>
               </div>
               <Separator className="bg-gray-200" />
@@ -131,7 +119,7 @@ export const OPointDetailAlarmSettings = ({
                   {t("detail.alarmSettings.alarmLevel3")}
                 </Body2>
                 <Subtitle1 className="flex-1 text-secondary-foreground">
-                  {demandAlarmSettings?.alarmLevel3 || "―"}
+                  {alarmSettings?.level3 ?? EMPTY_DATA}
                 </Subtitle1>
               </div>
               <Separator className="bg-gray-200" />
@@ -140,7 +128,7 @@ export const OPointDetailAlarmSettings = ({
                   {t("detail.alarmSettings.alarmLevel4")}
                 </Body2>
                 <Subtitle1 className="flex-1 text-secondary-foreground">
-                  {demandAlarmSettings?.alarmLevel4 || "―"}
+                  {alarmSettings?.level4 ?? EMPTY_DATA}
                 </Subtitle1>
               </div>
             </Card>

@@ -1,13 +1,16 @@
 import { useQueries, useQuery, type UseQueryOptions } from "@tanstack/react-query";
 import React from "react";
 
+import { listService } from "../api";
 import { pointService } from "../api/point.service";
 
 import type {
   AnalogPoint,
   ApiListData,
   FunctionVariables,
+  PointDetail,
   PointInfoProperties,
+  PointListDetailQueryProps,
   PointType,
   PulsePoint,
 } from "@/types";
@@ -69,7 +72,7 @@ export const useAnalogPointListQuery = ({ onSuccess, options }: AnalogPointListQ
   const listQuery = useQuery<ApiListData<AnalogPoint>>({
     queryKey: QUERY_KEYS.POINT.GET_ANALOG_POINT_PROPERTIES,
     queryFn: () => pointService.getAnalogPointProperties(),
-    staleTime: 5 * 60 * 1000, // 5 minutes
+    staleTime: 5 * 60 * 1000,
     ...options,
   });
 
@@ -168,4 +171,24 @@ export const usePointPropertiesListQueries = ({
     isError: q.isError,
     error: q.error,
   }));
+};
+/**
+ * @description Fetch point detail information by pointId
+ * @param pointId - The target point ID
+ * @returns Query result including data, loading state, error state and refetch function
+ */
+export const usePointListDetailQuery = ({ pointId }: PointListDetailQueryProps) => {
+  const listQuery = useQuery<PointDetail>({
+    queryKey: QUERY_KEYS.POINT.GET_POINT_DETAIL(pointId),
+    queryFn: () => listService.getPointDetail(pointId),
+    staleTime: 5 * 60 * 1000,
+  });
+
+  return {
+    data: listQuery.data,
+    isLoading: listQuery.isLoading,
+    isError: listQuery.isError,
+    error: listQuery.error,
+    refetch: listQuery.refetch,
+  };
 };

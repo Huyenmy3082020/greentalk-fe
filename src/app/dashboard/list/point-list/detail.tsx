@@ -1,90 +1,76 @@
 "use client";
 
+import { useQueryStates } from "nuqs";
+import { useMemo } from "react";
 import { useTranslation } from "react-i18next";
 import { Link } from "react-router";
 
 import { AButton } from "@/components/atoms/a-button";
+import { H6 } from "@/components/atoms/a-typography";
 import {
   OPointDetailAlarmSettings,
   OPointDetailBasicInfo,
-  OPointDetailChart,
   OPointDetailMeasurement,
   OPointDetailStatus,
+  PointDetailRecentValueChangeRenderer,
 } from "@/components/organisms/o-point-detail";
+import {
+  mapPointDetailToUI,
+  mapTitleRecentValueChange,
+} from "@/components/organisms/o-point-detail/o-point-detail-helper";
 import { ROUTES } from "@/lib/configs";
+import { searchParams } from "@/lib/search-params";
+import { usePointListDetailQuery } from "@/services/hooks/use-point";
 
 export default function PointDetailPage() {
   const { t } = useTranslation("list");
+  const [params] = useQueryStates(searchParams);
 
-  // Mock data - replace with actual data from API
-  const mockData = {
-    basicInfo: {
-      id: 1,
-      name: "テスト用3",
-      device: "(920MHz)電力計ノード (SW-4260-1100)",
-      measurementType: "Ai (P1-P2間電圧:V)",
-      group: undefined,
-    },
-    statusInfo: {
-      operationLock: undefined,
-      departure: undefined,
-    },
-    alarmSettings: {
-      monitoringName: "上下限監視_電流1",
-      alarm: undefined,
-      upperLimitSettings: {
-        upperOccurrenceValue: undefined,
-        upperRecoveryValue: undefined,
-        lowerOccurrenceValue: undefined,
-        lowerRecoveryValue: undefined,
-      },
-      demandAlarmSettings: {
-        alarmLevel1: undefined,
-        alarmLevel2: undefined,
-        alarmLevel3: undefined,
-        alarmLevel4: undefined,
-      },
-    },
-    measurementInfo: {
-      operationStatus: {
-        di1: undefined,
-        di2: undefined,
-        iDi1: undefined,
-        iDi2: undefined,
-        iDi3: undefined,
-        do: undefined,
-      },
-      measurementValue: {
-        totalIntegratedValue: undefined,
-        hourlyDifferenceValue: undefined,
-        dailyDifferenceValue: undefined,
-      },
-      measuredOrSetValue: undefined,
-    },
-  };
+  const { data: pointInfoDetail } = usePointListDetailQuery({
+    pointId: params.pid,
+  });
+  const dataPointDetail = useMemo(() => {
+    if (!pointInfoDetail) return null;
+    return mapPointDetailToUI(pointInfoDetail);
+  }, [pointInfoDetail]);
 
   return (
     <div className="flex w-full flex-col">
       <div className="flex w-full flex-col gap-8">
         {/* Basic Info and Chart Row */}
         <div className="grid w-full grid-cols-1 gap-4 xl:grid-cols-[minmax(400px,444px)_1fr]">
-          <OPointDetailBasicInfo {...mockData.basicInfo} />
-          <OPointDetailChart />
+          <OPointDetailBasicInfo basicInfo={dataPointDetail?.basicInfo} />
+          <div>
+            <H6 className="pb-2">
+              {mapTitleRecentValueChange(dataPointDetail?.basicInfo.pointType ?? "", t).title}
+            </H6>
+            <PointDetailRecentValueChangeRenderer
+              measurementInfo={dataPointDetail?.measurementInfo ?? null}
+              showInfomation={
+                mapTitleRecentValueChange(dataPointDetail?.basicInfo.pointType ?? "", t)
+                  .showInfomation
+              }
+              pointType={dataPointDetail?.basicInfo?.pointType ?? ""}
+            />
+          </div>
         </div>
 
-        {/* Status, Alarm Settings and Measurement Row */}
         <div className="grid w-full grid-cols-1 gap-4 xl:grid-cols-[minmax(400px,444px)_1fr]">
           {/* Left Column: Status and Alarm Settings */}
           <div className="flex flex-col gap-6">
-            <OPointDetailStatus {...mockData.statusInfo} />
-            <OPointDetailAlarmSettings {...mockData.alarmSettings} />
+            <OPointDetailStatus
+              pointLock={dataPointDetail?.statusInfo.pointLock}
+              pointSecession={dataPointDetail?.statusInfo.pointSecession}
+            />
+            <OPointDetailAlarmSettings alarmSettings={dataPointDetail?.alarmSettings} />
           </div>
 
-          {/* Right Column: Measurement Info */}
-          <OPointDetailMeasurement {...mockData.measurementInfo} />
+          <OPointDetailMeasurement
+            measurementInfo={dataPointDetail?.measurementInfo}
+            pointStatus={dataPointDetail?.statusInfo}
+          />
         </div>
 
-        {/* Back Button */}
         <div className="flex gap-4">
           <AButton
             variant="outline"
