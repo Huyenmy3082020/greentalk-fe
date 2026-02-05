@@ -16,7 +16,6 @@ import { AScrollArea } from "@/components/atoms/a-scroll-area";
 import { ASelect } from "@/components/atoms/a-select";
 import { Subtitle1 } from "@/components/atoms/a-typography";
 import { MInputPassword } from "@/components/molecules/m-input-password";
-import { Field, FieldError } from "@/components/ui/field";
 import { ROUTE_TITLE_KEY_BY_MENU_ITEM_ID } from "@/lib/configs/routes";
 import { ROLE, USER_ROLE_LABELS } from "@/lib/constants/role";
 import { useMenuItemsQuery, useUserGroupsQuery } from "@/services/hooks/use-list-user";
@@ -199,27 +198,34 @@ export const OUserEditBasicTab = ({ form, mode }: OUserEditBasicTabProps) => {
                 )}
               />
 
-              <Controller
-                name="password"
-                control={form.control}
-                render={({ field, fieldState }) => (
-                  <Field data-invalid={fieldState.invalid} className="gap-1">
-                    <MInputPassword
-                      {...field}
-                      readOnly
-                      disabledEyes={mode === "update"}
-                      className="shadow-none focus-visible:ring-0 focus-visible:ring-offset-0 bg-transparent border-input hover:border-input focus:border-input"
-                      value={field.value}
+              {mode === "create" ? (
+                <div className="flex flex-col">
+                  <AField className="gap-1">
+                    <AInput
                       placeholder={tUser("fields.password")}
-                      id={field.name}
-                      aria-invalid={fieldState.invalid}
                       label={tUser("fields.password")}
-                      disabled={mode === "update"}
+                      value={form.getValues("password")}
+                      variant="lg"
+                      disabled
+                      readOnly
                     />
-                    {fieldState.invalid && <FieldError errors={[fieldState.error]} />}
-                  </Field>
-                )}
-              />
+                  </AField>
+                </div>
+              ) : (
+                <div className="flex flex-col">
+                  <AField className="gap-1">
+                    <MInputPassword
+                      readOnly
+                      disabled
+                      placeholder={tUser("fields.password")}
+                      disabledEyes
+                      value={form.getValues("password")}
+                      id="password"
+                      label={tUser("fields.password")}
+                    />
+                  </AField>
+                </div>
+              )}
 
               <Controller
                 control={form.control}
