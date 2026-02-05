@@ -5,6 +5,7 @@ import React, { useMemo } from "react";
 import { useTranslation } from "react-i18next";
 
 import { AButton } from "@/components/atoms/a-button";
+import { AInput } from "@/components/atoms/a-input";
 import { ASelect } from "@/components/atoms/a-select";
 import { Content1, H2, H6, Subtitle1 } from "@/components/atoms/a-typography";
 import {
@@ -18,6 +19,7 @@ import {
   useListControlIndividualMutations,
   useListControlIndividualQuery,
 } from "@/services/hooks/use-list-points";
+import { PointType } from "@/types";
 
 export default function ControlSettingsPopupPage() {
   const { t } = useTranslation("control-settings-popup");
@@ -30,6 +32,7 @@ export default function ControlSettingsPopupPage() {
     pointId: Number(params.id),
   });
 
+  const isInput = data?.pointName.includes(PointType.AO);
   const handleClose = () => {
     window.close();
   };
@@ -42,7 +45,7 @@ export default function ControlSettingsPopupPage() {
       pointTypeName: data?.pointTypeName || "",
       significantL: data?.significantL || "",
       significantR: data?.significantR || "",
-      value: "",
+      value: data?.unitName || "",
     });
   };
 
@@ -89,16 +92,37 @@ export default function ControlSettingsPopupPage() {
                   {mapSettingValueI18n(data?.settingValueId ?? 0, t)}
                 </Content1>
               </div>
-              <ASelect
-                label={t("sections.settingInfo.afterControl")}
-                value={settingValue}
-                onChange={(value) => setSettingValue(value)}
-                options={settingValueOptions}
-                className="w-full"
-                classNames={{
-                  label: "bg-gray-50!",
-                }}
-              />
+              {isInput ? (
+                <ASelect
+                  label={t("sections.settingInfo.afterControl")}
+                  value={settingValue}
+                  onChange={(value) => setSettingValue(value)}
+                  options={settingValueOptions}
+                  className="w-full"
+                  classNames={{
+                    label: "bg-gray-50!",
+                  }}
+                />
+              ) : (
+                <AInput
+                  label={t("sections.settingInfo.afterControl")}
+                  value={settingValue}
+                  onChange={(e) => setSettingValue(e.target.value)}
+                  className="w-full"
+                  classNames={{
+                    label: "bg-gray-50!",
+                  }}
+                />
+              )}
+
+              <div className="flex items-center gap-2">
+                <Subtitle1 className="w-[140px]">
+                  {t("sections.settingInfo.afterControl")}
+                </Subtitle1>
+                <Content1 className="text-right text-secondary-foreground">
+                  {mapSettingValueI18n(data?.settingValueId ?? 0, t)}
+                </Content1>
+              </div>
             </Card>
           </div>
 
