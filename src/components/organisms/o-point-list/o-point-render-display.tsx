@@ -28,6 +28,7 @@ export function PointRenderCellDisplay({
         style={{
           color: color ?? undefined,
           backgroundColor: backColor ?? undefined,
+          whiteSpace: "pre-line",
         }}
         className="text-sm"
       >
