@@ -182,13 +182,17 @@ export const OUserEdit = () => {
   });
 
   /**
-   * Handle form submission
+   * Handle form submission based on mode and active tab.
    * CREATE MODE (2-step process):
    *   Step 1: Basic tab -> createUser API -> auto switch to alarm tab
    *   Step 2: Alarm tab -> updateEmailConfig API -> navigate to list
    * UPDATE MODE:
    *   Basic tab -> updateUser API -> navigate to list
    *   Alarm tab -> updateEmailConfig API -> navigate to list
+   * @param data
+   * Form data containing user info, groups, menus, and email configs
+   * @returns
+   * Promise<void> - Navigates to user list on success or switches tab in create mode
    */
   const handleSubmit = form.handleSubmit(async (data) => {
     try {
