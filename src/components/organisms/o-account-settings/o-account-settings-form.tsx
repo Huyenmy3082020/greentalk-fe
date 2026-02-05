@@ -250,7 +250,7 @@ export const OAccountSettingsForm = () => {
   ];
 
   return (
-    <div className="h-screen bg-background overflow-auto">
+    <div className="h-screen bg-background">
       <div className="flex flex-col min-h-full">
         <ATabs
           tabs={tabs}

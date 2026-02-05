@@ -18,6 +18,7 @@ import { Caption } from "@/components/atoms/a-typography";
 import { useI18nForm } from "@/hooks";
 import { ROUTES } from "@/lib/configs";
 import { ROLE } from "@/lib/constants/role";
+import { notification } from "@/lib/notification";
 import { getSearchParamValue } from "@/lib/search-params";
 import { cn } from "@/lib/utils";
 import {
@@ -37,30 +38,14 @@ export const OUserEdit = () => {
 
   const [activeTab, setActiveTab] = React.useState("basicSettings");
 
-  // Track registration step for create mode
-  // Step 1: basicSettings (user not created yet)
-  // Step 2: alarmSettings (user created, now configuring email)
-  const [registrationStep, setRegistrationStep] = React.useState<1 | 2>(1);
-
-  // Store the created user ID for step 2
-  const [createdUserId, setCreatedUserId] = React.useState<string | null>(null);
-
   const schema = useMemo(() => userSchema(t), [t]);
 
   // Get mutations from hook
-  const {
-    createUser,
-    updateUser,
-    updateEmailConfig,
-    isCreatingUser,
-    isUpdatingUser,
-    isUpdatingEmailConfig,
-  } = useUserMutations();
+  const { createUser, updateUser, isCreatingUser, isUpdatingUser } = useUserMutations();
   const { data: userDetail } = useUserDetailQuery(uid || "");
-
   const { data: emailConfig } = useEmailConfigQuery(uid || "");
 
-  const isSubmitting = isCreatingUser || isUpdatingUser || isUpdatingEmailConfig;
+  const isSubmitting = isCreatingUser || isUpdatingUser;
 
   // Initialize form with useI18nForm
   const form = useI18nForm<UserFormData>({
@@ -136,9 +121,10 @@ export const OUserEdit = () => {
   };
 
   /**
-   * Build UserRequest payload from form data
-   * @param data - Form data
-   * @param isUpdate - If true, excludes userPasswd from payload
+   * Build UserRequest payload from form data.
+   * @param data - Form data containing user information.
+   * @param isUpdate - If true, excludes userPasswd from payload.
+   * @returns UserRequest payload object for API call.
    */
   const buildUserPayload = (data: UserFormData, isUpdate = false) => {
     const basePayload = {
@@ -161,7 +147,9 @@ export const OUserEdit = () => {
   };
 
   /**
-   * Transform form email configs to API EmailPointConfig format
+   * Transform form email configs to API EmailPointConfig format.
+   * @param data - Form data containing email configurations.
+   * @returns EmailPointConfig object for API call.
    */
   const buildEmailConfigPayload = (data: UserFormData): EmailPointConfig => ({
     userPopupEffective: data.popupEnabled,
@@ -182,68 +170,69 @@ export const OUserEdit = () => {
   });
 
   /**
-   * Handle form submission
-   * CREATE MODE (2-step process):
-   *   Step 1: Basic tab -> createUser API -> auto switch to alarm tab
-   *   Step 2: Alarm tab -> updateEmailConfig API -> navigate to list
-   * UPDATE MODE:
-   *   Basic tab -> updateUser API -> navigate to list
-   *   Alarm tab -> updateEmailConfig API -> navigate to list
+   * Handle form submission for both basic settings and alarm settings.
+   * CREATE MODE: Creates new user with email config in a single API call.
+   * UPDATE MODE: Updates existing user with email config in a single API call.
+   * @param event - Form submit event (handled by react-hook-form).
+   * @returns Promise<void> - Navigates to user list on success.
    */
-  const handleSubmit = form.handleSubmit(async (data) => {
-    try {
-      if (isUpdateMode && uid) {
-        if (activeTab === "basicSettings") {
+  const handleSubmit = form.handleSubmit(
+    async (data) => {
+      try {
+        if (isUpdateMode && uid) {
           const userPayload = buildUserPayload(data, true);
-          await updateUser({ dto: userPayload, id: uid });
-        } else if (activeTab === "alarmSettings") {
           const emailPayload = buildEmailConfigPayload(data);
-          await updateEmailConfig({ id: uid, payload: emailPayload });
-        }
-        navigate(ROUTES.DASHBOARD.UTILITY.USER_LIST);
-      } else {
-        if (registrationStep === 1 && activeTab === "basicSettings") {
+          await updateUser({ dto: { ...userPayload, emailConfig: emailPayload }, id: uid });
+          navigate(ROUTES.DASHBOARD.UTILITY.USER_LIST);
+        } else {
           const userPayload = buildUserPayload(data, false);
-          await createUser(userPayload);
-          setCreatedUserId(data.userId);
-          setRegistrationStep(2);
-          setActiveTab("alarmSettings");
-        } else if (registrationStep === 2 && activeTab === "alarmSettings") {
           const emailPayload = buildEmailConfigPayload(data);
-          const userIdForEmailConfig = createdUserId || data.userId;
-          await updateEmailConfig({
-            id: userIdForEmailConfig,
-            payload: emailPayload,
-          });
+          await createUser({ ...userPayload, emailConfig: emailPayload });
           navigate(ROUTES.DASHBOARD.UTILITY.USER_LIST);
         }
+      } catch (error) {
+        console.log("error", error);
       }
-    } catch (error) {
-      console.log("error", error);
-    }
-  });
+    },
+    (errors) => {
+      /**
+       * Recursively find first error message from nested validation errors.
+       * @param obj - Error object from react-hook-form.
+       * @returns First error message string or undefined.
+       */
+      const getFirstErrorMessage = (obj: unknown): string | undefined => {
+        if (!obj || typeof obj !== "object") return undefined;
+        const record = obj as Record<string, unknown>;
+        if (typeof record.message === "string") return record.message;
+        for (const value of Object.values(record)) {
+          const msg = getFirstErrorMessage(value);
+          if (msg) return msg;
+        }
+        return undefined;
+      };
 
-  // Determine tab disabled states
-  const isBasicTabDisabled = !isUpdateMode && registrationStep === 2;
-  const isAlarmTabDisabled = !isUpdateMode && registrationStep === 1;
+      const message = getFirstErrorMessage(errors);
+      if (message) {
+        notification.error(message);
+      }
+    },
+  );
 
   const tabs = [
     {
       value: "basicSettings",
       label: tUser("tabs.basicSettings"),
       content: <OUserEditBasicTab form={form} mode={isUpdateMode ? "update" : "create"} />,
-      disabled: isBasicTabDisabled,
     },
     {
       value: "alarmSettings",
       label: tAccount("tabs.managementSettings"),
       content: <OAlarmSettingsTab form={form} />,
-      disabled: isAlarmTabDisabled,
     },
   ];
 
   return (
-    <div className="h-screen bg-slate-50 overflow-auto">
+    <div className="h-screen bg-slate-50">
       <Caption>
         {isUpdateMode ? (
           <>{tUser("caption.updateUserBefore")}</>

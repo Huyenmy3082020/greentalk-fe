@@ -198,6 +198,7 @@ export const OUserEditBasicTab = ({ form, mode }: OUserEditBasicTabProps) => {
                 )}
               />
 
+              {/* Password */}
               {mode === "create" ? (
                 <div className="flex flex-col">
                   <AField className="gap-1">
@@ -279,7 +280,6 @@ export const OUserEditBasicTab = ({ form, mode }: OUserEditBasicTabProps) => {
                     });
                     return ids;
                   };
-
                   const allIds = getAllIds(treeData);
                   const isAllSelected =
                     allIds.length > 0 && allIds.every((id) => field.value?.includes(id));
@@ -294,7 +294,7 @@ export const OUserEditBasicTab = ({ form, mode }: OUserEditBasicTabProps) => {
                           field.onChange(allIds);
                         }
                       }}
-                      className={`text-sm hover:underline font-medium ${
+                      className={`text-sm hover:underline font-medium hover:cursor-pointer ${
                         isAllSelected ? "text-red-500" : "text-primary"
                       }`}
                     >
@@ -352,7 +352,7 @@ export const OUserEditBasicTab = ({ form, mode }: OUserEditBasicTabProps) => {
                       }}
                       className={`text-sm ${
                         isAllSelected ? "text-red-500" : "text-primary"
-                      } hover:underline font-medium`}
+                      } hover:underline font-medium hover:cursor-pointer`}
                     >
                       {isAllSelected ? tUser("buttons.deselectAll") : tUser("buttons.bulkSetting")}
                     </button>

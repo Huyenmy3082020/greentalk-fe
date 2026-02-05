@@ -9,12 +9,13 @@ export interface User {
   userPopupEffective: string;
 }
 export interface UserRequest {
-  userId: string;
+  userId?: string;
   userName: string;
   userType: number;
   userPasswd?: string;
   menuItemIds: number[];
   groupIds: number[];
+  emailConfig: EmailPointConfig;
 }
 export interface Menus extends MenuItem {
   menuId: number;
