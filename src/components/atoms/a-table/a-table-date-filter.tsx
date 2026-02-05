@@ -4,10 +4,11 @@ import { CalendarIcon, XCircle } from "lucide-react";
 import * as React from "react";
 import { useTranslation } from "react-i18next";
 
+import { AButton } from "../a-button";
+
 import type { Column } from "@tanstack/react-table";
 import type { DateRange } from "react-day-picker";
 
-import { Button } from "@/components/ui/button";
 import { Calendar } from "@/components/ui/calendar";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { Separator } from "@/components/ui/separator";
@@ -166,7 +167,7 @@ export function ATableDateFilter<TData>({ column, title, multiple }: ATableDateF
   return (
     <Popover>
       <PopoverTrigger asChild>
-        <Button variant="outline" size="sm" className="border-dashed font-normal">
+        <AButton variant="outline" size="sm" className="border-dashed font-normal">
           {hasValue ? (
             <div
               role="button"
@@ -181,7 +182,7 @@ export function ATableDateFilter<TData>({ column, title, multiple }: ATableDateF
             <CalendarIcon />
           )}
           {label}
-        </Button>
+        </AButton>
       </PopoverTrigger>
       <PopoverContent className="w-auto p-0" align="start">
         {multiple ? (

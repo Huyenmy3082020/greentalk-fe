@@ -4,11 +4,12 @@ import { Check, PlusCircle, XCircle } from "lucide-react";
 import * as React from "react";
 import { useTranslation } from "react-i18next";
 
+import { AButton } from "../a-button";
+
 import type { ATableOption } from "./a-table.types";
 import type { Column } from "@tanstack/react-table";
 
 import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
 import {
   Command,
   CommandEmpty,
@@ -93,7 +94,7 @@ export function ATableFacetedFilter<TData, TValue>({
   return (
     <Popover open={open} onOpenChange={setOpen}>
       <PopoverTrigger asChild>
-        <Button variant="outline" size="sm" className="border-dashed font-normal">
+        <AButton variant="outline" size="sm" className="border-dashed font-normal">
           {selectedValues?.size > 0 ? (
             <div
               role="button"
@@ -138,7 +139,7 @@ export function ATableFacetedFilter<TData, TValue>({
               </div>
             </>
           )}
-        </Button>
+        </AButton>
       </PopoverTrigger>
       <PopoverContent className="w-50 p-0" align="start">
         <Command>

@@ -1,4 +1,4 @@
-export { AButton } from "./a-button";
+export { AButton, aButtonVariants } from "./a-button";
 export { AButtonFilter } from "./a-button-filter";
 export { AButtonDeleteRows } from "./a-button-delete-rows";
 export { AButtonCreate } from "./a-button-create";

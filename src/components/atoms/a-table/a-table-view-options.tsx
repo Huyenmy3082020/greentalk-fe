@@ -4,9 +4,10 @@ import { Check, Settings2 } from "lucide-react";
 import * as React from "react";
 import { useTranslation } from "react-i18next";
 
+import { AButton } from "../a-button";
+
 import type { Table } from "@tanstack/react-table";
 
-import { Button } from "@/components/ui/button";
 import {
   Command,
   CommandEmpty,
@@ -40,7 +41,7 @@ export function ATableViewOptions<TData>({
   return (
     <Popover>
       <PopoverTrigger asChild>
-        <Button
+        <AButton
           aria-label={t("table.viewOptions.toggleColumns")}
           role="combobox"
           variant="outline"
@@ -50,7 +51,7 @@ export function ATableViewOptions<TData>({
         >
           <Settings2 className="text-muted-foreground" />
           {t("table.common.view")}
-        </Button>
+        </AButton>
       </PopoverTrigger>
       <PopoverContent className="w-44 p-0" {...props}>
         <Command>

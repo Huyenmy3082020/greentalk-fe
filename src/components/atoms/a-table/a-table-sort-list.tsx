@@ -4,6 +4,8 @@ import { ArrowDownUp, ChevronsUpDown, GripVertical, Trash2 } from "lucide-react"
 import * as React from "react";
 import { useTranslation } from "react-i18next";
 
+import { AButton } from "../a-button";
+
 import type { ColumnSort, SortDirection, Table } from "@tanstack/react-table";
 
 import {
@@ -14,7 +16,6 @@ import {
   ASortableOverlay,
 } from "@/components/atoms/a-sortable";
 import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
 import {
   Command,
   CommandEmpty,
@@ -163,7 +164,7 @@ export function ATableSortList<TData>({ table, disabled, ...props }: ATableSortL
     <ASortable value={sorting} onValueChange={onSortingChange} getItemValue={(item) => item.id}>
       <Popover open={open} onOpenChange={setOpen}>
         <PopoverTrigger asChild>
-          <Button
+          <AButton
             variant="outline"
             size="sm"
             className="font-normal"
@@ -180,7 +181,7 @@ export function ATableSortList<TData>({ table, disabled, ...props }: ATableSortL
                 {sorting.length}
               </Badge>
             )}
-          </Button>
+          </AButton>
         </PopoverTrigger>
         <PopoverContent
           aria-labelledby={labelId}
@@ -221,7 +222,7 @@ export function ATableSortList<TData>({ table, disabled, ...props }: ATableSortL
             </ASortableContent>
           )}
           <div className="flex w-full items-center gap-2">
-            <Button
+            <AButton
               size="sm"
               className="rounded"
               ref={addButtonRef}
@@ -229,11 +230,11 @@ export function ATableSortList<TData>({ table, disabled, ...props }: ATableSortL
               disabled={columns.length === 0}
             >
               {t("table.common.addSort")}
-            </Button>
+            </AButton>
             {sorting.length > 0 && (
-              <Button variant="outline" size="sm" className="rounded" onClick={onSortingReset}>
+              <AButton variant="outline" size="sm" className="rounded" onClick={onSortingReset}>
                 {t("table.common.resetSorting")}
-              </Button>
+              </AButton>
             )}
           </div>
         </PopoverContent>
@@ -304,7 +305,7 @@ function ATableSortItem({
       >
         <Popover open={showFieldSelector} onOpenChange={setShowFieldSelector}>
           <PopoverTrigger asChild>
-            <Button
+            <AButton
               id={fieldTriggerId}
               aria-controls={fieldListboxId}
               variant="outline"
@@ -313,7 +314,7 @@ function ATableSortItem({
             >
               <span className="truncate">{columnLabels.get(sort.id)}</span>
               <ChevronsUpDown className="opacity-50" />
-            </Button>
+            </AButton>
           </PopoverTrigger>
           <PopoverContent id={fieldListboxId} className="w-(--radix-popover-trigger-width) p-0">
             <Command>
@@ -354,7 +355,7 @@ function ATableSortItem({
             ))}
           </SelectContent>
         </Select>
-        <Button
+        <AButton
           aria-controls={sortItemId}
           variant="outline"
           size="icon"
@@ -362,11 +363,11 @@ function ATableSortItem({
           onClick={() => onSortRemove(sort.id)}
         >
           <Trash2 />
-        </Button>
+        </AButton>
         <ASortableItemHandle asChild>
-          <Button variant="outline" size="icon" className="size-8 shrink-0 rounded">
+          <AButton variant="outline" size="icon" className="size-8 shrink-0 rounded">
             <GripVertical />
-          </Button>
+          </AButton>
         </ASortableItemHandle>
       </div>
     </ASortableItem>

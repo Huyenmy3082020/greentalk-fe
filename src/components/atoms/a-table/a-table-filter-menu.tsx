@@ -6,12 +6,13 @@ import * as React from "react";
 import { useTranslation } from "react-i18next";
 import { useDebounceCallback } from "usehooks-ts";
 
+import { AButton } from "../a-button";
+
 import { ATableRangeFilter } from "./a-table-range-filter";
 
 import type { ExtendedColumnFilter, FilterOperator } from "./a-table.types";
 import type { Column, Table } from "@tanstack/react-table";
 
-import { Button } from "@/components/ui/button";
 import { Calendar } from "@/components/ui/calendar";
 import {
   Command,
@@ -251,7 +252,7 @@ export function ATableFilterMenu<TData>({
         />
       ))}
       {filters.length > 0 && (
-        <Button
+        <AButton
           aria-label={t("table.common.resetFilters")}
           variant="outline"
           size="icon"
@@ -259,11 +260,11 @@ export function ATableFilterMenu<TData>({
           onClick={onFiltersReset}
         >
           <X />
-        </Button>
+        </AButton>
       )}
       <Popover open={open} onOpenChange={onOpenChange}>
         <PopoverTrigger asChild>
-          <Button
+          <AButton
             aria-label={t("table.common.filter")}
             variant="outline"
             size={filters.length > 0 ? "icon" : "sm"}
@@ -274,7 +275,7 @@ export function ATableFilterMenu<TData>({
           >
             <ListFilter className="text-muted-foreground" />
             {filters.length > 0 ? null : t("table.common.filter")}
-          </Button>
+          </AButton>
         </PopoverTrigger>
         <PopoverContent
           className="w-full max-w-(--radix-popover-content-available-width) p-0"
@@ -402,14 +403,14 @@ function ATableFilterItem<TData>({
       >
         <Popover open={showFieldSelector} onOpenChange={setShowFieldSelector}>
           <PopoverTrigger asChild>
-            <Button
+            <AButton
               variant="ghost"
               size="sm"
               className="rounded-none rounded-l-md border border-r-0 font-normal dark:bg-input/30"
             >
               {columnMeta?.icon && <columnMeta.icon className="text-muted-foreground" />}
               {columnMeta?.label ?? column.id}
-            </Button>
+            </AButton>
           </PopoverTrigger>
           <PopoverContent align="start" className="w-48 p-0">
             <Command loop>
@@ -483,7 +484,7 @@ function ATableFilterItem<TData>({
           setShowValueSelector,
           t,
         })}
-        <Button
+        <AButton
           aria-controls={filterItemId}
           variant="ghost"
           size="sm"
@@ -491,7 +492,7 @@ function ATableFilterItem<TData>({
           onClick={() => onFilterRemove(filter.filterId)}
         >
           <X className="size-3.5" />
-        </Button>
+        </AButton>
       </div>
     );
   }
@@ -681,7 +682,7 @@ function onFilterInputRender<TData>({
       return (
         <Popover open={showValueSelector} onOpenChange={setShowValueSelector}>
           <PopoverTrigger asChild>
-            <Button
+            <AButton
               id={inputId}
               aria-controls={inputListboxId}
               variant="ghost"
@@ -715,7 +716,7 @@ function onFilterInputRender<TData>({
                   </span>
                 </>
               )}
-            </Button>
+            </AButton>
           </PopoverTrigger>
           <PopoverContent id={inputListboxId} align="start" className="w-48 p-0">
             <Command>
@@ -781,7 +782,7 @@ function onFilterInputRender<TData>({
       return (
         <Popover open={showValueSelector} onOpenChange={setShowValueSelector}>
           <PopoverTrigger asChild>
-            <Button
+            <AButton
               id={inputId}
               aria-controls={inputListboxId}
               variant="ghost"
@@ -793,7 +794,7 @@ function onFilterInputRender<TData>({
             >
               <CalendarIcon className="size-3.5" />
               <span className="truncate">{displayValue}</span>
-            </Button>
+            </AButton>
           </PopoverTrigger>
           <PopoverContent id={inputListboxId} align="start" className="w-auto p-0">
             {filter.operator === "isBetween" ? (

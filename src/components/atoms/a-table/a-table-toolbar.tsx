@@ -4,6 +4,8 @@ import { X } from "lucide-react";
 import * as React from "react";
 import { useTranslation } from "react-i18next";
 
+import { AButton } from "../a-button";
+
 import { ATableDateFilter } from "./a-table-date-filter";
 import { ATableFacetedFilter } from "./a-table-faceted-filter";
 import { ATableSliderFilter } from "./a-table-slider-filter";
@@ -12,7 +14,6 @@ import { ATableViewOptions } from "./a-table-view-options";
 import type { Column, Table } from "@tanstack/react-table";
 
 import { MInputSearch } from "@/components/molecules/m-input-search";
-import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { cn } from "@/lib/utils";
 
@@ -74,7 +75,7 @@ export function ATableToolbar<TData>({
           <ATableToolbarFilter key={column.id} column={column} />
         ))}
         {isRest && isFiltered && (
-          <Button
+          <AButton
             aria-label={t("table.common.resetFilters")}
             variant="outline"
             size="sm"
@@ -83,7 +84,7 @@ export function ATableToolbar<TData>({
           >
             <X />
             {t("table.common.reset")}
-          </Button>
+          </AButton>
         )}
       </div>
       <div className="flex items-center gap-2">
