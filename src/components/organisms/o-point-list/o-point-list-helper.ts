@@ -4,16 +4,16 @@ import type { TFunction } from "i18next";
 
 import { PointType, type PointCellDisplay, type PointListPage } from "@/types";
 
-export function mapPointLockI18n(point: PointListPage, t: TFunction): string {
-  if (point.pointType === PointType.PI) return TABLE_CONFIG.cellEmpty;
+export function mapPointLockI18n(pointLock: number | null, t: TFunction): string {
+  if (pointLock === null) return TABLE_CONFIG.cellEmpty;
 
-  return point?.operationLock?.pointOperationLock === 1
-    ? t("lock.locking")
-    : TABLE_CONFIG.cellEmpty;
+  return pointLock === 1 ? t("lock.locking") : TABLE_CONFIG.cellEmpty;
 }
 
-export function mapPointSecessionI18n(point: PointListPage, t: TFunction): string {
-  if (point?.pointSecession?.pointSecession === 1) {
+export function mapPointSecessionI18n(pointSecession: number | null, t: TFunction): string {
+  if (pointSecession === null) return TABLE_CONFIG.cellEmpty;
+
+  if (pointSecession === 1) {
     return t("secession.disconnected");
   }
 
@@ -111,7 +111,7 @@ export function mapPointStatusI18n(point: PointListPage, t: TFunction): PointCel
 //  point_dummy = 0 (real point)
 //  point_lock = 0 (unlocked)
 export function canShowDoControlIcon(point: PointListPage, canViewIndividual: boolean): boolean {
-  if (!point.pointType?.includes(PointType.DO)) {
+  if (point.pointType !== PointType.DO) {
     return false;
   }
 
@@ -122,11 +122,8 @@ export function canShowDoControlIcon(point: PointListPage, canViewIndividual: bo
   if (point.pointSecession?.pointSecession !== 0) {
     return false;
   }
-  if (point?.pointStatus?.value === 0) {
-    return false;
-  }
 
-  if (point?.analogValue !== null && point?.analogValue !== 0) {
+  if (point.pointStatus?.value !== null) {
     return false;
   }
 
@@ -134,12 +131,13 @@ export function canShowDoControlIcon(point: PointListPage, canViewIndividual: bo
     return false;
   }
 
-  if (point?.operationLock?.pointOperationLock !== 0) {
+  if (point.operationLock?.pointOperationLock !== 0) {
     return false;
   }
 
   return true;
 }
+
 // For AO point: show additional control icon when conditions are met
 // {
 //   "role": "Admin | Super User",
@@ -152,12 +150,7 @@ export function canShowAnalogControlIcon(
   point: PointListPage,
   canViewPointDetail: boolean,
 ): boolean {
-  if (
-    point.pointType !== PointType.AI &&
-    point.pointType !== PointType.AO &&
-    point.pointType !== PointType.AI_ENUM &&
-    point.pointType !== PointType.AO_ENUM
-  ) {
+  if (point.pointType !== PointType.AO && point.pointType !== PointType.AO_ENUM) {
     return false;
   }
 
@@ -165,25 +158,18 @@ export function canShowAnalogControlIcon(
     return false;
   }
 
-  // check secession
   if (point.pointSecession?.pointSecession !== 0) {
     return false;
   }
 
-  // check status
-  if (point.pointStatus?.value === 0) {
+  if (point.pointStatus?.value !== 0) {
     return false;
   }
 
-  // check value
-  if (point.analogValue !== 0) {
-    return false;
-  }
   if (point.pointDummy !== "0") {
     return false;
   }
 
-  // check lock
   if (point.operationLock?.pointOperationLock !== 0) {
     return false;
   }
@@ -202,8 +188,7 @@ export function canShowAnalogControlIcon(
  * Display rule:
  * - ON / OFF: text
  * - ABNORMAL: i18n
- */
-function resolveDigitalPointStatus(point: PointListPage, t: TFunction): PointCellDisplay {
+ */ function resolveDigitalPointStatus(point: PointListPage, t: TFunction): PointCellDisplay {
   const mapValueText = (v?: number | null) => {
     if (v === 3) return "ON";
     if (v === 4) return "OFF";
@@ -214,38 +199,30 @@ function resolveDigitalPointStatus(point: PointListPage, t: TFunction): PointCel
   let color: string | undefined;
   let backColor: string | undefined;
 
-  // ===== DI =====
   if (point.pointType?.includes(PointType.DI)) {
-    const s = point.pointStatusDi1;
+    const di = point.pointStatusDi1;
+    const idi = point.pointStatusDi2;
 
-    parts.push(`DI: ${mapValueText(s?.value)}`);
+    const diText = mapValueText(di?.value);
+    const idiText = point.pointType?.includes(PointType.iDI) ? `/${mapValueText(idi?.value)}` : "";
 
-    if (!color) color = s?.color;
-    if (!backColor) backColor = s?.backColor || undefined;
+    parts.push(`Di: ${diText}${idiText}`);
+
+    color = di?.color;
+    backColor = di?.backColor || undefined;
   }
 
-  // ===== iDI =====
-  if (point.pointType?.includes(PointType.iDI)) {
-    const s = point.pointStatusDi2;
-
-    parts.push(`iDi: ${mapValueText(s?.value)}`);
-
-    if (!color) color = s?.color;
-    if (!backColor) backColor = s?.backColor || undefined;
-  }
-
-  // ===== DO =====
   if (point.pointType?.includes(PointType.DO)) {
     const s = point.pointStatusDo;
 
-    parts.push(`DO: ${mapValueText(s?.value)}`);
+    parts.push(`Do: ${mapValueText(s?.value)}`);
 
     if (!color) color = s?.color;
     if (!backColor) backColor = s?.backColor || undefined;
   }
 
   return {
-    text: parts.join(", "),
+    text: parts.join("\n"),
     color,
     backColor,
   };
@@ -274,7 +251,7 @@ export const getDigitalStatusOptions = (t: TFunction) => [
   { label: t("pointsStatus.normal"), value: "0" },
   { label: t("pointsStatus.communicationError"), value: "1" },
   { label: t("pointsStatus.startingUp"), value: "2" },
-  { label: t("pointsStatus.onl"), value: "3" },
-  { label: t("pointsStatus.off"), value: "4" },
+  { label: "ON", value: "3" },
+  { label: "OFF", value: "4" },
   { label: t("pointsStatus.abnormal"), value: "5" },
 ];

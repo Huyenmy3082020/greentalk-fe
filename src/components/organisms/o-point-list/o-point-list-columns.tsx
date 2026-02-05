@@ -18,7 +18,7 @@ import {
   mapPointSecessionI18n,
   mapPointStatusI18n,
 } from "@/components/organisms/o-point-list/o-point-list-helper";
-import { ROUTES } from "@/lib/configs";
+import { EMPTY_DATA, ROUTES } from "@/lib/configs";
 import { TABLE_CONFIG } from "@/lib/configs/table";
 import { serializeUrl } from "@/lib/search-params";
 
@@ -67,14 +67,45 @@ export function getOPointListTableColumn({
       enableHiding: false,
       minSize: 124,
       cell: ({ row }) => {
-        const point = row.original;
-        const pointType = point.pointType;
-        const pointId = point.pointId;
-        const isIcon = canShowDoControlIcon(point, canViewIndividual);
-
+        const pointType = row?.original?.pointType;
         return (
           <div className="flex justify-between items-center gap-2">
             <Body2>{pointType ?? TABLE_CONFIG.cellEmpty}</Body2>
+          </div>
+        );
+      },
+    },
+    {
+      id: "pointStatus",
+      accessorKey: "pointStatus",
+
+      header: ({ column }) => (
+        <ATableColumnHeader
+          column={column}
+          label={t("pointStatus")}
+          subLabel={t("subPointStatus")}
+        />
+      ),
+      enableColumnFilter: true,
+      enableHiding: false,
+      maxSize: 360,
+      cell: ({ row }) => {
+        const point = row.original;
+        const display = mapPointStatusI18n(point, t);
+        const isDash = display.text === TABLE_CONFIG.cellEmpty;
+
+        const isIcon = canShowDoControlIcon(point, canViewIndividual);
+        const pointId = point.pointId;
+        const pointType = point.pointType;
+
+        return (
+          <div className="flex justify-between items-center gap-2">
+            {PointRenderCellDisplay({
+              text: display.text || TABLE_CONFIG.cellEmpty,
+              color: isDash ? undefined : (display.color ?? point.pointStatus?.color),
+              backColor: isDash ? undefined : (display.backColor ?? point.pointStatus?.backColor),
+            })}
+
             {isIcon && (
               <APopupWindow
                 variant="ghost"
@@ -91,24 +122,7 @@ export function getOPointListTableColumn({
         );
       },
     },
-    {
-      id: "pointStatus",
-      accessorKey: "pointStatus",
-      header: ({ column }) => <ATableColumnHeader column={column} label={t("pointStatus")} />,
-      enableColumnFilter: true,
-      enableHiding: false,
-      cell: ({ row }) => {
-        const display = mapPointStatusI18n(row?.original, t);
-        const isDash = display.text === TABLE_CONFIG.cellEmpty;
 
-        return PointRenderCellDisplay({
-          text: display.text || TABLE_CONFIG.cellEmpty,
-          color: isDash ? undefined : (display.color ?? row?.original?.pointStatus?.color),
-          backColor: isDash ? undefined : (display.backColor ?? row.original.pointStatus.backColor),
-        });
-      },
-      maxSize: 360,
-    },
     {
       id: "pulseValue",
       minSize: 180,
@@ -125,7 +139,7 @@ export function getOPointListTableColumn({
           <div>
             <Body2>{pulseValue ?? TABLE_CONFIG.cellEmpty}</Body2>
 
-            {subValue !== null && subValue !== "" && <Body2>({subValue})</Body2>}
+            {subValue !== "" && <Body2>({subValue === null ? EMPTY_DATA : subValue})</Body2>}
           </div>
         );
       },
@@ -147,13 +161,21 @@ export function getOPointListTableColumn({
 
         const pointId = row?.original?.pointId;
         const showIcon = canShowAnalogControlIcon(row.original, canViewPointDetail);
+        const pointType = row?.original?.pointType;
         return (
           <div className="flex justify-between items-center gap-2 ">
             <Body2>{analogValue ?? TABLE_CONFIG.cellEmpty}</Body2>
             {showIcon && (
-              <Link to={serializeUrl(ROUTES.DASHBOARD.LIST.POINT_DETAIL, { pid: String(pointId) })}>
+              <APopupWindow
+                variant="ghost"
+                className="hover:bg-transparent"
+                url={serializeUrl(ROUTES.DASHBOARD.CONTROL.SETTINGS_POPUP, {
+                  id: String(pointId),
+                  type: String(pointType),
+                })}
+              >
                 <SquarePenIcon className="size-5 text-primary" />
-              </Link>
+              </APopupWindow>
             )}
           </div>
         );
@@ -173,7 +195,7 @@ export function getOPointListTableColumn({
       enableHiding: false,
       cell: ({ row }) =>
         PointRenderCellDisplay({
-          text: mapPointLockI18n(row.original, t),
+          text: mapPointLockI18n(row.original.operationLock?.pointOperationLock, t),
           color: row?.original?.operationLock?.color,
         }),
       maxSize: 140,
@@ -186,7 +208,7 @@ export function getOPointListTableColumn({
       header: ({ column }) => <ATableColumnHeader column={column} label={t("pointSecession")} />,
       cell: ({ row }) =>
         PointRenderCellDisplay({
-          text: mapPointSecessionI18n(row.original, t),
+          text: mapPointSecessionI18n(row.original.pointSecession?.pointSecession, t),
           color: row?.original?.pointSecession?.color,
         }),
       maxSize: 140,
