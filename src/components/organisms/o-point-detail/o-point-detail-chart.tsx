@@ -1,54 +1,55 @@
 import Highcharts from "highcharts/highstock";
 import HighchartsReact from "highcharts-react-official";
-import React from "react";
-import { useTranslation } from "react-i18next";
+import { useMemo, useRef } from "react";
 
-import { H6 } from "@/components/atoms/a-typography";
+import type { PointMeasurementInfo } from "@/types";
+
 import { Card, CardContent } from "@/components/ui/card";
 
-export const OPointDetailChart = () => {
-  const { t } = useTranslation("list");
+type Props = {
+  dataChart?: PointMeasurementInfo;
+};
 
-  const chartComponentRef = React.useRef<HighchartsReact.RefObject>(null);
+export const OPointDetailChart = ({ dataChart }: Props) => {
+  const chartComponentRef = useRef<HighchartsReact.RefObject>(null);
 
-  // Sample data matching the wave pattern in the image
-  const chartData = [
-    [Date.UTC(2024, 0, 1, 15, 27, 0), 0],
-    [Date.UTC(2024, 0, 1, 15, 28, 0), 40000],
-    [Date.UTC(2024, 0, 1, 15, 29, 0), 65000],
-    [Date.UTC(2024, 0, 1, 15, 30, 0), 50000],
-    [Date.UTC(2024, 0, 1, 15, 31, 0), 25000],
-    [Date.UTC(2024, 0, 1, 15, 32, 0), 45000],
-    [Date.UTC(2024, 0, 1, 15, 33, 0), 60000],
-    [Date.UTC(2024, 0, 1, 15, 34, 0), -10000],
-    [Date.UTC(2024, 0, 1, 15, 35, 0), 55000],
-    [Date.UTC(2024, 0, 1, 15, 36, 0), 75000],
-    [Date.UTC(2024, 0, 1, 15, 37, 0), 100000],
-    [Date.UTC(2024, 0, 1, 15, 38, 0), 85000],
-    [Date.UTC(2024, 0, 1, 15, 39, 0), 25000],
-    [Date.UTC(2024, 0, 1, 15, 40, 0), 95000],
-    [Date.UTC(2024, 0, 1, 15, 41, 0), 115000],
-    [Date.UTC(2024, 0, 1, 15, 42, 0), 120000],
-  ];
+  const chartData = useMemo<(number | null)[][]>(() => {
+    const dates = dataChart?.arrayDataDate;
+    const values = dataChart?.arrayValue;
+
+    if (!dates || !values || dates.length === 0 || values.length === 0) {
+      const now = new Date();
+      const result: (number | null)[][] = [];
+
+      for (let i = 9; i >= 0; i--) {
+        const time = new Date(now.getTime() - i * 60 * 1000);
+        result.push([time.getTime(), null]);
+      }
+
+      return result;
+    }
+
+    return dates.map((date, index) => {
+      const value = values[index];
+
+      const numericValue = value !== null && value !== undefined ? value : null;
+
+      return [new Date(date).getTime(), numericValue];
+    });
+  }, [dataChart?.arrayDataDate, dataChart?.arrayValue]);
 
   const options: Highcharts.Options = {
     chart: {
       type: "areaspline",
       backgroundColor: "transparent",
       height: 300,
-      style: {
-        fontFamily: "inherit",
-      },
+      marginLeft: 80,
+      marginTop: 30,
     },
-    title: {
-      text: undefined,
-    },
-    credits: {
-      enabled: false,
-    },
-    legend: {
-      enabled: false,
-    },
+    title: { text: undefined },
+    credits: { enabled: false },
+    legend: { enabled: false },
+
     xAxis: {
       type: "datetime",
       labels: {
@@ -58,86 +59,117 @@ export const OPointDetailChart = () => {
           fontSize: "12px",
         },
       },
-      lineColor: "transparent",
-      tickColor: "transparent",
+      lineColor: "hsl(220, 10%, 20%)",
+      lineWidth: 1,
+      tickColor: "hsl(220, 10%, 30%)",
+      tickLength: 5,
       gridLineWidth: 0,
     },
+
     yAxis: {
       title: {
-        text: undefined,
+        text: "",
+        style: {
+          color: "hsl(220, 10%, 50%)",
+          fontSize: "12px",
+          fontWeight: "500",
+        },
       },
       labels: {
-        format: "{value}V",
+        formatter: function () {
+          const value = this.value as number;
+          return value.toLocaleString() + (dataChart?.dataUnit || "");
+        },
         style: {
           color: "hsl(220, 10%, 50%)",
           fontSize: "12px",
         },
       },
-      gridLineColor: "hsl(220, 13%, 91%)",
       gridLineDashStyle: "Dot",
-      min: -50000,
-      max: 150000,
-      tickInterval: 50000,
+      gridLineColor: "hsl(220, 10%, 85%)",
+      min: 0,
     },
+
     tooltip: {
-      backgroundColor: "hsl(0, 0%, 100%)",
-      borderColor: "hsl(142, 70%, 45%)",
+      backgroundColor: "rgba(255, 255, 255, 0.95)",
+      borderColor: "hsl(220, 10%, 70%)",
       borderRadius: 8,
       shadow: true,
-      style: {
-        color: "hsl(220, 15%, 20%)",
+      useHTML: true,
+      formatter: function () {
+        if (this.y === null || this.y === undefined) {
+          return `
+            <div style="padding: 4px 8px;">
+              <b>${Highcharts.dateFormat("%Y-%m-%d %H:%M:%S", this.x as number)}</b><br/>
+              <span style="color: hsl(220, 10%, 50%);">N/A</span>
+            </div>
+          `;
+        }
+        return `
+          <div style="padding: 4px 8px;">
+            <b>${Highcharts.dateFormat("%Y-%m-%d %H:%M:%S", this.x as number)}</b><br/>
+            <span style="color: hsl(142, 70%, 45%); font-weight: 600;">${this.y.toLocaleString()}${dataChart?.dataUnit || ""}</span>
+          </div>
+        `;
       },
-      valueSuffix: "V",
-      xDateFormat: "%H:%M:%S",
     },
+
     plotOptions: {
       areaspline: {
         fillColor: {
-          linearGradient: {
-            x1: 0,
-            y1: 0,
-            x2: 0,
-            y2: 1,
-          },
+          linearGradient: { x1: 0, y1: 0, x2: 0, y2: 1 },
           stops: [
-            [0, "hsla(142, 70%, 45%, 0.6)"],
-            [1, "hsla(142, 70%, 45%, 0.05)"],
+            [0, "hsla(142, 70%, 50%, 0.5)"],
+            [1, "hsla(142, 70%, 50%, 0.05)"],
           ],
         },
         lineColor: "hsl(142, 70%, 45%)",
-        lineWidth: 3,
+        lineWidth: 2,
         marker: {
           enabled: true,
-          radius: 5,
-          fillColor: "#FFFFFF",
+          radius: 4,
+          fillColor: "hsl(142, 70%, 45%)",
           lineWidth: 2,
-          lineColor: "hsl(142, 70%, 45%)",
-          symbol: "circle",
+          lineColor: "#ffffff",
         },
         states: {
           hover: {
             lineWidth: 3,
           },
         },
-        threshold: null,
+        connectNulls: false,
+        dataLabels: {
+          enabled: true,
+          formatter: function () {
+            if (this.y === null || this.y === undefined) {
+              return "N/A";
+            }
+            return null;
+          },
+          style: {
+            color: "hsl(220, 10%, 50%)",
+            fontSize: "11px",
+            fontWeight: "normal",
+            textOutline: "none",
+          },
+          y: -10,
+        },
       },
     },
+
     series: [
       {
         type: "areaspline",
-        name: "Voltage",
         data: chartData,
       },
     ],
   };
+
   return (
-    <div className="min-w-0 flex flex-col gap-2">
-      <H6 className="text-slate-900">{t("detail.recentChanges.title")}</H6>
-      <Card className="max-w-full rounded-2xl border-0 py-4 ">
-        <CardContent className="px-4">
-          <HighchartsReact highcharts={Highcharts} options={options} ref={chartComponentRef} />
-        </CardContent>
-      </Card>
-    </div>
+    <Card className="rounded-2xl border-0 py-4">
+      <CardContent className="px-4">
+        <HighchartsReact highcharts={Highcharts} options={options} ref={chartComponentRef} />
+      </CardContent>
+    </Card>
   );
 };

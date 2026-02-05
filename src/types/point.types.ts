@@ -6,10 +6,10 @@ export type PointType = {
 };
 
 export type FilterPoint = {
-  keyword?: string;
-  groupId: string | null;
+  keyword: string;
+  groupId: string;
   typeList: string[];
-  pointStatus: string | null;
+  pointStatus: string;
   alertList: string[];
 };
 
@@ -149,3 +149,153 @@ export type PointUpdateControlIndividualResponse = {
 };
 
 export type PointListPageResponse = ApiListData<PointListPage>;
+export type PointDetail = {
+  pointId: number;
+  pointName: string;
+  pointType: string;
+  device: string;
+  measureKind: string;
+
+  group1: string | null;
+  group2: string | null;
+
+  periodName: string | null;
+  isOnSchedule: boolean | null;
+
+  dataType: string | null;
+  dataSubType: string | null;
+  dataName: string | null;
+
+  dataTitle: string;
+  dataUnit: string | null;
+
+  tableData: PointListPage[] | null;
+  pulseDataHourly: PointPulseDataHourly[] | null;
+
+  surveillanceNameList: PointSurveillance[] | null;
+  dataDate: string[] | null;
+
+  arrayValue: number[] | null;
+  arrayTime: string[] | null;
+  arrayDataDate: string[] | null;
+
+  alertInfo: AlertInfo;
+
+  pointLock: number | null;
+  pointSecession: number | null;
+
+  maxGenerateValue: number | null;
+  minGenerateValue: number | null;
+  maxRestoreValue: number | null;
+  minRestoreValue: number | null;
+
+  alertLevel1: number | null;
+  alertLevel2: number | null;
+  alertLevel3: number | null;
+  alertLevel4: number | null;
+
+  pointStatusDi1: PointStatus;
+  pointStatusDi2: PointStatus;
+
+  pointStatusIdi1: PointStatus;
+  pointStatusIdi2: PointStatus;
+  pointStatusIdi3: PointStatus;
+
+  pointStatusDo: PointStatus;
+
+  pulseValue: number | null;
+  pulseValueHour: number | null;
+  pulseValueDay: number | null;
+
+  analogValue: string | null;
+};
+
+export type AlertInfo = {
+  alert: number;
+  fontColor: string;
+  backColor: string;
+};
+
+export type PointStatus = {
+  value: number | null;
+  color: string;
+  backColor: string | null;
+};
+export type PointListDetailQueryProps = {
+  pointId: string;
+};
+export type PointBasicInfo = {
+  pointId: number;
+  pointName: string;
+  device: string;
+  measureKind: string;
+
+  group1: string | null;
+  group2: string | null;
+};
+export type PointStatusInfo = {
+  pointLock: unknown | null;
+  pointSecession: number | null;
+
+  di1: number | null;
+  di2: number | null;
+
+  idi1: number | null;
+  idi2: number | null;
+  idi3: number | null;
+
+  do: number | null;
+};
+export type PointAlarmSettings = {
+  currentAlert: number;
+  surveillanceNameList: PointSurveillance[] | null;
+
+  upperGenerate: number | null;
+  upperRestore: number | null;
+  lowerGenerate: number | null;
+  lowerRestore: number | null;
+
+  level1: number | null;
+  level2: number | null;
+  level3: number | null;
+  level4: number | null;
+};
+export type PointMeasurementInfo = {
+  dataTitle: string;
+  dataUnit: string | null;
+
+  arrayValue: number[] | null;
+  arrayTime: string[] | null;
+  arrayDataDate: string[] | null;
+  pulseDataHourly: PointPulseDataHourly[] | null;
+  pulseValue: number | null;
+  pulseValueHour: number | null;
+  pulseValueDay: number | null;
+  tableData: PointListPage[] | null;
+  analogValue: string | null;
+};
+export type PointDetailInfo = {
+  basicInfo: PointBasicInfo;
+  statusInfo: PointStatusInfo;
+  alarmSettings: PointAlarmSettings;
+  measurementInfo: PointMeasurementInfo;
+};
+
+export type PointPulseDataHourly = {
+  pointId: number;
+  dataDate: string;
+  lastUpdate: number;
+  pulseValueHour: number;
+};
+export type PointSurveillance = {
+  id: number;
+  name: string;
+};
+export const PointView = {
+  BAR_CHART: "barchart",
+  LINE_CHART: "linechart",
+  TABLE_DO_DI: "tableDoDi",
+  TABLE_AO_AI: "tableAoAi",
+} as const;
+
+export type PointViewType = (typeof PointView)[keyof typeof PointView];

@@ -36,20 +36,20 @@
     },
     "statusInfo": {
       "title": "Thông tin trạng thái",
-      "operationLock": "Khóa vận hành",
-      "departure": "Rời khỏi/Lệch",
+      "operationLock": "Khóa thao tác",
+      "departure": "Tách rời",
       "noDeparture": "Không rời khỏi"
     },
     "alarmSettings": {
-      "title": "Cấu hình cảnh báo",
+      "title": "Thông tin cấu hình cảnh báo",
       "monitoringName": "Tên giám sát",
       "alarm": "Cảnh báo",
-      "upperLowerLimitSettings": "Cấu hình giá trị cảnh báo ngưỡng trên/dưới",
-      "upperOccurrenceValue": "Giá trị kích hoạt ngưỡng trên",
-      "upperRecoveryValue": "Giá trị phục hồi ngưỡng trên",
-      "lowerOccurrenceValue": "Giá trị kích hoạt ngưỡng dưới",
-      "lowerRecoveryValue": "Giá trị phục hồi ngưỡng dưới",
-      "demandAlarmSettings": "Cấu hình cảnh báo nhu cầu (Demand)",
+      "upperLowerLimitSettings": "Thông tin cài đặt giá trị cảnh báo giới hạn trên/dưới",
+      "upperOccurrenceValue": "Giá trị giới hạn trên",
+      "upperRecoveryValue": "Giá trị phục hồi giới hạn trên",
+      "lowerOccurrenceValue": "Giá trị giới hạn dưới",
+      "lowerRecoveryValue": "Giá trị phục hồi giới hạn dưới",
+      "demandAlarmSettings": "Thông tin cài đặt cảnh báo nhu cầu",
       "alarmLevel1": "Cảnh báo cấp độ 1",
       "alarmLevel2": "Cảnh báo cấp độ 2",
       "alarmLevel3": "Cảnh báo cấp độ 3",
@@ -66,7 +66,7 @@
       "do": "Do",
       "measurementValue": "Giá trị đo đạc",
       "totalIntegratedValue": "Tổng giá trị tích lũy",
-      "hourlyDifferenceValue": "Giá trị chênh lệch theo giờ",
+      "hourlyDifferenceValue": "Giá trị chênh lệch 1 giờ",
       "dailyDifferenceValue": "Giá trị chênh lệch trong ngày",
       "measuredOrSetValue": "Giá trị đo đạc/Cài đặt"
     },
@@ -77,7 +77,8 @@
   },
   "secession": {
     "disconnected": "Đang ngắt",
-    "connected": "Đang kết nối"
+    "connected": "Đang kết nối",
+    "dropout": "Không gián đoạn"
   },
   "pointsStatus": {
     "normal": "Bình thường",
@@ -85,7 +86,8 @@
     "startingUp": "Đang khởi động",
     "abnormal": "Bất thường",
     "off": "Tắt",
-    "onl": "Bật"
+    "onl": "Bật",
+    "alert": "Cảnh báo"
   },
   "alerts": {
     "noAlert": "Không có cảnh báo",
@@ -122,5 +124,18 @@
     "al300": "Cảnh báo nhẹ",
     "al400": "Cảnh báo nghiêm trọng"
   },
-  "noType": "Không rõ"
+  "noType": "Không rõ",
+  "detailTable": {
+    "date": "Ngày và giờ",
+    "lock": "Khoá",
+    "secession": "Ly khai",
+    "status": "Trạng thái hoạt động",
+    "alert": "Trạng thái cảnh báo"
+  },
+  "title": {
+    "recentValueChange24Hours": "Thay đổi về giá trị trong 24 giờ qua",
+    "recentValueChange10Minutes": "Thay đổi về giá trị trong 10 phút gần đây",
+    "recentStatusChange1Month": "Những thay đổi về trạng thái trong tháng vừa qua",
+    "recentSettingChange1Month": "Những thay đổi về giá trị cài đặt trong tháng vừa qua"
+  }
 }

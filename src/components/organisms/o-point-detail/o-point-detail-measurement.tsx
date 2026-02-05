@@ -1,31 +1,18 @@
 import { useTranslation } from "react-i18next";
 
+import type { PointMeasurementInfo, PointStatusInfo } from "@/types/point.types";
+
 import { Body2, Content1, H6, Subtitle1 } from "@/components/atoms/a-typography";
 import { Card } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
+import { EMPTY_DATA } from "@/lib/configs";
 
 interface MeasurementInfoProps {
-  operationStatus?: {
-    di1?: string;
-    di2?: string;
-    iDi1?: string;
-    iDi2?: string;
-    iDi3?: string;
-    do?: string;
-  };
-  measurementValue?: {
-    totalIntegratedValue?: string;
-    hourlyDifferenceValue?: string;
-    dailyDifferenceValue?: string;
-  };
-  measuredOrSetValue?: string;
+  measurementInfo?: PointMeasurementInfo | null;
+  pointStatus?: PointStatusInfo | null;
 }
 
-export const OPointDetailMeasurement = ({
-  operationStatus,
-  measurementValue,
-  measuredOrSetValue,
-}: MeasurementInfoProps) => {
+export const OPointDetailMeasurement = ({ measurementInfo, pointStatus }: MeasurementInfoProps) => {
   const { t } = useTranslation("list");
 
   return (
@@ -44,7 +31,7 @@ export const OPointDetailMeasurement = ({
                   {t("detail.measurementInfo.di1")}
                 </Body2>
                 <Content1 className="flex-1 text-secondary-foreground">
-                  {operationStatus?.di1 || "―"}
+                  {pointStatus?.di1 ?? EMPTY_DATA}
                 </Content1>
               </div>
               <Separator className="bg-gray-200" />
@@ -53,7 +40,7 @@ export const OPointDetailMeasurement = ({
                   {t("detail.measurementInfo.di2")}
                 </Body2>
                 <Subtitle1 className="flex-1 text-secondary-foreground">
-                  {operationStatus?.di2 || "―"}
+                  {pointStatus?.di2 ?? EMPTY_DATA}
                 </Subtitle1>
               </div>
               <Separator className="bg-gray-200" />
@@ -62,7 +49,7 @@ export const OPointDetailMeasurement = ({
                   {t("detail.measurementInfo.iDi1")}
                 </Body2>
                 <Subtitle1 className="flex-1 text-secondary-foreground">
-                  {operationStatus?.iDi1 || "―"}
+                  {pointStatus?.idi1 ?? EMPTY_DATA}
                 </Subtitle1>
               </div>
               <Separator className="bg-gray-200" />
@@ -71,7 +58,7 @@ export const OPointDetailMeasurement = ({
                   {t("detail.measurementInfo.iDi2")}
                 </Body2>
                 <Subtitle1 className="flex-1 text-secondary-foreground">
-                  {operationStatus?.iDi2 || "―"}
+                  {pointStatus?.idi2 ?? EMPTY_DATA}
                 </Subtitle1>
               </div>
               <Separator className="bg-gray-200" />
@@ -80,14 +67,14 @@ export const OPointDetailMeasurement = ({
                   {t("detail.measurementInfo.iDi3")}
                 </Body2>
                 <Subtitle1 className="flex-1 text-secondary-foreground">
-                  {operationStatus?.iDi3 || "―"}
+                  {pointStatus?.idi3 ?? EMPTY_DATA}
                 </Subtitle1>
               </div>
               <Separator className="bg-gray-200" />
               <div className="flex items-start gap-2">
                 <Body2 className="w-[120px] text-slate-900">{t("detail.measurementInfo.do")}</Body2>
                 <Subtitle1 className="flex-1 text-secondary-foreground">
-                  {operationStatus?.do || "―"}
+                  {pointStatus?.do ?? EMPTY_DATA}
                 </Subtitle1>
               </div>
             </Card>
@@ -106,7 +93,7 @@ export const OPointDetailMeasurement = ({
                     {t("detail.measurementInfo.totalIntegratedValue")}
                   </Body2>
                   <Content1 className="flex-1 text-secondary-foreground">
-                    {measurementValue?.totalIntegratedValue || "―"}
+                    {measurementInfo?.pulseValue ?? EMPTY_DATA}
                   </Content1>
                 </div>
                 <Separator className="bg-gray-200" />
@@ -115,7 +102,7 @@ export const OPointDetailMeasurement = ({
                     {t("detail.measurementInfo.hourlyDifferenceValue")}
                   </Body2>
                   <Subtitle1 className="flex-1 text-secondary-foreground">
-                    {measurementValue?.hourlyDifferenceValue || "―"}
+                    {measurementInfo?.pulseValueHour ?? EMPTY_DATA}
                   </Subtitle1>
                 </div>
                 <Separator className="bg-gray-200" />
@@ -124,7 +111,7 @@ export const OPointDetailMeasurement = ({
                     {t("detail.measurementInfo.dailyDifferenceValue")}
                   </Body2>
                   <Subtitle1 className="flex-1 text-secondary-foreground">
-                    {measurementValue?.dailyDifferenceValue || "―"}
+                    {measurementInfo?.pulseValueDay ?? EMPTY_DATA}
                   </Subtitle1>
                 </div>
               </Card>
@@ -141,7 +128,7 @@ export const OPointDetailMeasurement = ({
                     {t("detail.measurementInfo.measuredOrSetValue")}
                   </Body2>
                   <Content1 className="flex-1 text-secondary-foreground">
-                    {measuredOrSetValue || "― [V]"}
+                    {measurementInfo?.analogValue ?? EMPTY_DATA}
                   </Content1>
                 </div>
               </Card>

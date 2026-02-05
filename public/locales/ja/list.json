@@ -76,8 +76,9 @@
     "locking": "ロック中"
   },
   "secession": {
-    "disconnected": "離脱",
-    "connected": "接続"
+    "disconnected": "離脱中",
+    "connected": "接続",
+    "dropout": "離脱なし"
   },
   "pointsStatus": {
     "normal": "正常",
@@ -85,14 +86,15 @@
     "startingUp": "起動中",
     "abnormal": "異常",
     "off": "オフ",
-    "onl": "オン"
+    "onl": "オン",
+    "alert": "警報"
   },
   "alerts": {
     "noAlert": "警報なし",
     "none": "なし",
     "normal": "正常",
     "abnormal": "異常",
-    "alarm": "正常／正常",
+    "alarm": "正常",
     "idi00": "正常／異常",
     "idi0null": "正常／異常",
     "idi10": "警報／正常",
@@ -121,5 +123,18 @@
     "al300": "軽警報発生中",
     "al400": "重警報発生中"
   },
-  "noType": "不明"
+  "noType": "不明",
+  "detailTable": {
+    "date": "日時",
+    "lock": "ロック",
+    "secession": "離脱",
+    "status": "動作状態状態",
+    "alert": "警報状態"
+  },
+  "title": {
+    "recentValueChange24Hours": "最近24時間における値の変化",
+    "recentValueChange10Minutes": "最近10分間における値の変化",
+    "recentStatusChange1Month": "最近1ヶ月における状態の変化",
+    "recentSettingChange1Month": "最近1ヶ月における設定値の変化"
+  }
 }

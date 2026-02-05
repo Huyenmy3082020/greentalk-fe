@@ -4,6 +4,7 @@ import type {
   FilterPoint,
   PointControlIndividual,
   PointControlIndividualRequest,
+  PointDetail,
   PointListPageResponse,
   PointUpdateControlIndividualRequest,
   PointUpdateControlIndividualResponse,
@@ -41,6 +42,12 @@ export const listService = {
       API_ENDPOINTS.LIST.UPDATE,
       payload,
     );
+    return response.data;
+  },
+  async getPointDetail(pointId: string): Promise<PointDetail> {
+    const queryParams = pointId ? queryString.stringify({ pointId }) : "";
+
+    const response = await get<PointDetail>(`${API_ENDPOINTS.LIST.DETAIL}?${queryParams}`);
     return response.data;
   },
 };

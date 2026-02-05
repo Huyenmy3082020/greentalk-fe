@@ -1,24 +1,16 @@
 import { useTranslation } from "react-i18next";
 
+import type { PointBasicInfo } from "@/types";
+
 import { Content1, H6, Subtitle1 } from "@/components/atoms/a-typography";
 import { Card } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
+import { EMPTY_DATA } from "@/lib/configs";
+type Props = {
+  basicInfo?: PointBasicInfo;
+};
 
-interface BasicInfoProps {
-  id: string | number;
-  name: string;
-  device: string;
-  measurementType: string;
-  group?: string;
-}
-
-export const OPointDetailBasicInfo = ({
-  id,
-  name,
-  device,
-  measurementType,
-  group,
-}: BasicInfoProps) => {
+export const OPointDetailBasicInfo = ({ basicInfo }: Props) => {
   const { t } = useTranslation("list");
 
   return (
@@ -27,29 +19,46 @@ export const OPointDetailBasicInfo = ({
       <Card className="flex flex-1 flex-col gap-3 rounded-2xl border-0 bg-white p-4">
         <div className="flex items-center gap-2">
           <Subtitle1 className="w-[120px] text-slate-900">{t("detail.basicInfo.id")}</Subtitle1>
-          <Content1 className="text-secondary-foreground">{id}</Content1>
+          <Content1 className="text-secondary-foreground">
+            {basicInfo?.pointId ?? EMPTY_DATA}{" "}
+          </Content1>
         </div>
         <Separator className="bg-gray-200" />
         <div className="flex items-start gap-2">
           <Subtitle1 className="w-[120px] text-slate-900">{t("detail.basicInfo.name")}</Subtitle1>
-          <Subtitle1 className="text-secondary-foreground">{name}</Subtitle1>
+          <Subtitle1 className="text-secondary-foreground">
+            {basicInfo?.pointName ?? EMPTY_DATA}{" "}
+          </Subtitle1>
         </div>
         <Separator className="bg-gray-200" />
         <div className="flex w-full items-start gap-2">
           <Subtitle1 className="w-[120px] text-slate-900">{t("detail.basicInfo.device")}</Subtitle1>
-          <Subtitle1 className="flex-1 text-secondary-foreground">{device}</Subtitle1>
+          <Subtitle1 className="flex-1 text-secondary-foreground">
+            {basicInfo?.device ?? EMPTY_DATA}{" "}
+          </Subtitle1>
         </div>
         <Separator className="bg-gray-200" />
         <div className="flex items-start gap-2">
           <Subtitle1 className="w-[120px] text-slate-900">
             {t("detail.basicInfo.measurementType")}
           </Subtitle1>
-          <Subtitle1 className="text-secondary-foreground">{measurementType}</Subtitle1>
+          <Subtitle1 className="text-secondary-foreground">
+            {basicInfo?.measureKind ?? EMPTY_DATA}{" "}
+          </Subtitle1>
         </div>
         <Separator className="bg-gray-200" />
         <div className="flex items-start gap-2">
           <Subtitle1 className="w-[120px] text-slate-900">{t("detail.basicInfo.group")}</Subtitle1>
-          <Subtitle1 className="text-secondary-foreground">{group || "―"}</Subtitle1>
+          <Subtitle1 className="text-secondary-foreground">
+            {basicInfo?.group1 ?? EMPTY_DATA}{" "}
+          </Subtitle1>
+        </div>
+        <Separator className="bg-gray-200" />
+        <div className="flex items-start gap-2">
+          <Subtitle1 className="w-[120px] text-slate-900">{t("detail.basicInfo.group")}</Subtitle1>
+          <Subtitle1 className="text-secondary-foreground">
+            {basicInfo?.group2 ?? EMPTY_DATA}{" "}
+          </Subtitle1>
         </div>
       </Card>
     </div>

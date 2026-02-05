@@ -68,6 +68,7 @@ export const QUERY_KEYS = {
       ["point", "point-properties", dataTypeNumber, functionVariableNumber] as const,
     GET_DEMAND_POINT_UN_SELECT: (queryParams: DemandPointSelectQueryParams) =>
       ["point", "demand", "select", queryParams] as const,
+    GET_POINT_DETAIL: (pointId: string) => ["point", "detail", pointId] as const,
   },
   POINT_INFO: {
     GET_LIST: (payload?: PointInfoListRequest) => ["point-info", "lists", { ...payload }] as const,
