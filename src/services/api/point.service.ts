@@ -1,6 +1,15 @@
+import queryString from "query-string";
+
 import { get } from "../axios";
 
-import type { AnalogPoint, ApiListData, PointInfoProperties, PointType, PulsePoint } from "@/types";
+import type {
+  AnalogPoint,
+  ApiListData,
+  PointInfoProperties,
+  PointInfoPropertiesQueryParams,
+  PointType,
+  PulsePoint,
+} from "@/types";
 
 import { API_ENDPOINTS } from "@/lib/configs";
 
@@ -31,9 +40,12 @@ export const pointService = {
   /**
    * Get point properties
    */
-  async getPointProperties(dataTypeNumber: number): Promise<ApiListData<PointInfoProperties>> {
+  async getPointProperties(
+    queryParms: PointInfoPropertiesQueryParams,
+  ): Promise<ApiListData<PointInfoProperties>> {
+    const query = queryString.stringify(queryParms);
     const response = await get<ApiListData<PointInfoProperties>>(
-      `${API_ENDPOINTS.POINT.POINT_PROPERTIES}?dataTypeNumber=${dataTypeNumber}`,
+      `${API_ENDPOINTS.POINT.POINT_PROPERTIES}?${query}`,
     );
     return response.data;
   },

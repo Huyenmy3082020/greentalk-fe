@@ -3,7 +3,7 @@ import { useTranslation } from "react-i18next";
 import { getCautionStyle } from "./o-official-demand.helper";
 
 import { ARadioGroup, type ARadioItem } from "@/components/atoms/a-radio-group";
-import { MPointSelectPopup } from "@/components/molecules/m-popup";
+import { MPointSelectPopup } from "@/components/molecules/m-popup/m-point-select-popup";
 import { Card, CardContent } from "@/components/ui/card";
 import { cn } from "@/lib/utils";
 import { type PointInfo } from "@/types";

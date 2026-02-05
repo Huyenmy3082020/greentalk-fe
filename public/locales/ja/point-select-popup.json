@@ -6,5 +6,8 @@
   "group": "グループ",
   "pointId": "ID",
   "pointName": "名称",
-  "unitName": "単位"
+  "unitName": "単位",
+  "dateAndTime": "日時",
+  "today": "当日",
+  "dateSpecification": "日付指定"
 }

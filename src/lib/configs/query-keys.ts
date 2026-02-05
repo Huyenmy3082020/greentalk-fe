@@ -9,6 +9,7 @@ import type {
   UserFilter,
   FilterPoint,
   PointControlIndividualRequest,
+  DemandPointSelectQueryParams,
 } from "@/types";
 import type { AlarmFilterQuery } from "@/types/alarm.type";
 
@@ -65,6 +66,8 @@ export const QUERY_KEYS = {
     GET_ANALOG_POINT_PROPERTIES: ["point", "analog-point-properties"] as const,
     GET_POINT_PROPERTIES: (dataTypeNumber: number, functionVariableNumber?: number) =>
       ["point", "point-properties", dataTypeNumber, functionVariableNumber] as const,
+    GET_DEMAND_POINT_UN_SELECT: (queryParams: DemandPointSelectQueryParams) =>
+      ["point", "demand", "select", queryParams] as const,
   },
   POINT_INFO: {
     GET_LIST: (payload?: PointInfoListRequest) => ["point-info", "lists", { ...payload }] as const,

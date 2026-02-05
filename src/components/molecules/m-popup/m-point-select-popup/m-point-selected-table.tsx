@@ -3,25 +3,39 @@ import { useTranslation } from "react-i18next";
 
 import { getPointSelectPopupColumns } from "./m-point-select-columns";
 
-import type { PointInfo } from "@/types";
-import type { ColumnDef } from "@tanstack/react-table";
+import type { DemandPointSelect } from "@/types";
+import type { ColumnDef, Row } from "@tanstack/react-table";
 
 import { AButton } from "@/components/atoms/a-button";
 import { ATable } from "@/components/atoms/a-table";
 import { Body2 } from "@/components/atoms/a-typography";
 import { Card, CardContent } from "@/components/ui/card";
 import { useTable } from "@/hooks";
+import { cn } from "@/lib/utils";
 
-export const MPointSelectedTable = () => {
+interface Props {
+  isFavorite?: boolean;
+  selectedPoints: DemandPointSelect[];
+  onRemovePoint: (pointId: number) => void;
+}
+export const MPointSelectedTable = ({ isFavorite, selectedPoints, onRemovePoint }: Props) => {
   const { t } = useTranslation("point-select-popup");
 
-  const columns = React.useMemo<ColumnDef<PointInfo>[]>(
-    () => getPointSelectPopupColumns({ t, mode: "Delete" }),
-    [t],
+  const handleDeletePoint = React.useCallback(
+    (row: Row<DemandPointSelect>) => {
+      const currentPoint = row.original;
+      onRemovePoint(currentPoint?.pointId);
+    },
+    [onRemovePoint],
+  );
+
+  const columns = React.useMemo<ColumnDef<DemandPointSelect>[]>(
+    () => getPointSelectPopupColumns({ t, mode: "Delete", onActionRow: handleDeletePoint }),
+    [t, handleDeletePoint],
   );
   const { table } = useTable({
+    data: selectedPoints,
     columns,
-    data: [],
     pageCount: 1,
   });
 
@@ -37,8 +51,11 @@ export const MPointSelectedTable = () => {
             container: "shadow-none",
           }}
         >
-          <div className="px-4 h-[54px]">
-            <AButton variant="outline" className="border-primary text-primary float-right">
+          <div className={cn("px-4 h-[54px]", !isFavorite ? "hidden" : "")}>
+            <AButton
+              variant="outline"
+              className={cn("border-primary text-primary float-right", "hover:text-primary")}
+            >
               {t("favoritePoints")}
             </AButton>
           </div>

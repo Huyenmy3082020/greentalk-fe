@@ -158,6 +158,10 @@ export interface PointInfoProperties {
   updateTime: string;
 }
 
+export interface PointInfoPropertiesQueryParams {
+  dataTypeNumber: number;
+}
+
 export interface PointTypeFields {
   pointTypeDi1: string; // "0" | "1"
   pointTypeDi2: string; // "0" | "1"

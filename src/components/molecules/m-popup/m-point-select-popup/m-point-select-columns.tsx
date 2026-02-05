@@ -1,6 +1,6 @@
 import { MinusIcon, PlusIcon } from "lucide-react";
 
-import type { PointInfo } from "@/types";
+import type { DemandPointSelect } from "@/types";
 import type { ColumnDef, Row } from "@tanstack/react-table";
 import type { TFunction } from "i18next";
 
@@ -11,13 +11,13 @@ import { TABLE_CONFIG } from "@/lib/configs/table";
 interface Props {
   t: TFunction;
   mode?: "Add" | "Delete";
-  onActionRow?: (row: Row<PointInfo>) => void;
+  onActionRow?: (row: Row<DemandPointSelect>) => void;
 }
 export const getPointSelectPopupColumns = ({
   t,
   mode,
   onActionRow,
-}: Props): ColumnDef<PointInfo>[] => {
+}: Props): ColumnDef<DemandPointSelect>[] => {
   return [
     {
       id: "pointId",
@@ -25,7 +25,9 @@ export const getPointSelectPopupColumns = ({
       header: ({ column }) => <ATableColumnHeader column={column} label={t("pointId")} />,
       enableColumnFilter: true,
       enableHiding: false,
-      cell: ({ cell }) => <div className="w-[80px]">{cell.getValue<PointInfo["pointId"]>()}</div>,
+      cell: ({ cell }) => (
+        <div className="w-[80px]">{cell.getValue<DemandPointSelect["pointId"]>()}</div>
+      ),
       maxSize: 120,
     },
     {
@@ -33,7 +35,7 @@ export const getPointSelectPopupColumns = ({
       accessorKey: "pointName",
       header: ({ column }) => <ATableColumnHeader column={column} label={t("pointName")} />,
       cell: ({ cell }) => {
-        const pointName = cell.getValue<PointInfo["pointName"]>();
+        const pointName = cell.getValue<DemandPointSelect["pointName"]>();
         return (
           <div className="flex justify-between">
             <span className="truncate" title={pointName}>
@@ -52,7 +54,7 @@ export const getPointSelectPopupColumns = ({
       header: ({ column }) => <ATableColumnHeader column={column} label={t("unitName")} />,
       enableColumnFilter: true,
       enableHiding: false,
-      cell: ({ cell }) => cell.getValue<PointInfo["unitName"]>() ?? TABLE_CONFIG.cellEmpty,
+      cell: ({ cell }) => cell.getValue<DemandPointSelect["unitName"]>() ?? TABLE_CONFIG.cellEmpty,
       maxSize: 120,
     },
     {
