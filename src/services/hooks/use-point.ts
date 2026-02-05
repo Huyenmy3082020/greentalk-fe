@@ -100,7 +100,10 @@ export const usePointPropertiesListQuery = ({
 }: PointPropertiesListQueryProps) => {
   const listQuery = useQuery<ApiListData<PointInfoProperties>>({
     queryKey: QUERY_KEYS.POINT.GET_POINT_PROPERTIES(dataTypeNumber),
-    queryFn: () => pointService.getPointProperties(dataTypeNumber),
+    queryFn: () =>
+      pointService.getPointProperties({
+        dataTypeNumber,
+      }),
     staleTime: 5 * 60 * 1000, // 5 minutes
     ...options,
   });
@@ -131,7 +134,7 @@ export const getPointPropertiesQuery = (
   functionVariableNumber: number,
 ) => ({
   queryKey: QUERY_KEYS.POINT.GET_POINT_PROPERTIES(dataTypeNumber, functionVariableNumber),
-  queryFn: () => pointService.getPointProperties(dataTypeNumber),
+  queryFn: () => pointService.getPointProperties({ dataTypeNumber }),
   staleTime: 5 * 60 * 1000,
 });
 

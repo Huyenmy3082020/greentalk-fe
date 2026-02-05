@@ -146,13 +146,13 @@ export const H6 = React.forwardRef<
   TypographyProps & React.ComponentProps<"h6">
 >(({ children, className, ...props }, ref) => {
   return (
-    <h6
+    <p
       ref={ref}
       className={cn("scroll-m-20 text-xl font-medium leading-6 tracking-[0.0075em]", className)}
       {...props}
     >
       {children}
-    </h6>
+    </p>
   );
 });
 

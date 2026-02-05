@@ -1,15 +1,15 @@
 "use client";
 
-import { CalendarIcon } from "lucide-react";
+import { CalendarDays } from "lucide-react";
 import * as React from "react";
 import { useTranslation } from "react-i18next";
 
+import { AButton } from "../a-button";
 import { ACalendar } from "../a-calendar";
+import { AFieldLabel } from "../a-field";
 
 import type { ADatePickerProps } from "./a-date-picker.types";
 
-import { Button } from "@/components/ui/button";
-import { FieldLabel } from "@/components/ui/field";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { cn } from "@/lib/utils";
 
@@ -18,6 +18,7 @@ import { cn } from "@/lib/utils";
  */
 export const ADatePicker = React.forwardRef<HTMLDivElement, ADatePickerProps>(
   ({
+    id,
     label,
     selected,
     onSelect,
@@ -26,6 +27,7 @@ export const ADatePicker = React.forwardRef<HTMLDivElement, ADatePickerProps>(
     disabled,
     calendarProps,
     className,
+    required,
     ...props
   }) => {
     const { t } = useTranslation("common");
@@ -36,24 +38,53 @@ export const ADatePicker = React.forwardRef<HTMLDivElement, ADatePickerProps>(
       onSelect?.(date);
     };
     return (
-      <div className={cn("flex flex-col gap-3", className)}>
+      <div className={cn("relative w-fit group", className)}>
         {label && (
-          <FieldLabel htmlFor="date" className="px-1">
-            {label}
-          </FieldLabel>
+          <AFieldLabel
+            htmlFor={id}
+            required={required}
+            label={label}
+            className={cn(
+              "transition-colors",
+
+              // --- NHÓM 1: MẶC ĐỊNH & CARD ---
+              "[[data-slot=card]_&]:bg-card",
+
+              // --- NHÓM 2: TRẠNG THÁI BÌNH THƯỜNG (Primary) ---
+              // Chỉ hiện màu xanh nếu KHÔNG có lỗi (aria-invalid=false/undefined)
+              "group-hover:text-primary",
+              "group-focus-within:text-primary",
+              "group-has-[[data-state=open]]:text-primary",
+
+              // --- NHÓM 3: TRẠNG THÁI LỖI (Destructive) ---
+              // Đặt ở đây để ghi đè hoàn toàn nhóm 2 khi aria-invalid=true
+              "group-has-[[aria-invalid=true]]:text-destructive",
+              "group-has-[[aria-invalid=true]:hover]:text-destructive/90",
+              // Thêm dòng này để khi đang MỞ mà vẫn LỖI thì nó vẫn ĐỎ
+              "group-has-[[data-state=open][aria-invalid=true]]:text-destructive",
+
+              // --- NHÓM 4: DISABLED ---
+              "group-has-[:disabled]:text-muted-foreground",
+            )}
+          />
         )}
 
         <Popover open={open} onOpenChange={onOpenChange}>
           <PopoverTrigger asChild>
-            <Button
+            <AButton
               variant="outline"
-              id="date"
-              className={cn("w-48 justify-between font-normal", className)}
+              id={id}
+              className={cn(
+                "w-48 justify-between font-normal border-input ",
+                "hover:bg-transparent",
+                "group-hover:border-primary",
+                className,
+              )}
               {...props}
             >
               {date ? date.toLocaleDateString() : t("datePicker.selectDate")}
-              <CalendarIcon className="h-4 w-4 opacity-50" />
-            </Button>
+              <CalendarDays className="h-4 w-4 opacity-50  group-hover:text-primary" />
+            </AButton>
           </PopoverTrigger>
           <PopoverContent className="w-auto overflow-hidden p-0" align="start">
             <ACalendar

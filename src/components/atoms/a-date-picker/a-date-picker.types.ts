@@ -34,6 +34,8 @@ export type ADatePickerProps = {
    * Class name for custom styling
    */
   className?: string;
+  id?: string;
+  required?: boolean;
 };
 
 export type ADateRangePickerProps = {

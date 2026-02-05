@@ -6,5 +6,8 @@
   "group": "Group",
   "pointId": "ID",
   "pointName": "Name",
-  "unitName": "Unit"
+  "unitName": "Unit",
+  "dateAndTime": "Date and Time",
+  "today": "Today",
+  "dateSpecification": "Date Selection"
 }

@@ -6,5 +6,8 @@
   "group": "Nhóm",
   "pointId": "ID",
   "pointName": "Tên",
-  "unitName": "Đơn vị"
+  "unitName": "Đơn vị",
+  "dateAndTime": "Ngày và giờ",
+  "today": "Hôm nay",
+  "dateSpecification": "Chỉ định ngày"
 }

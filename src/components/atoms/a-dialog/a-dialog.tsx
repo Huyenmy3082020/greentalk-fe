@@ -8,8 +8,10 @@ import type { ADialogProps } from "./a-dialog.types";
 import {
   Dialog,
   DialogContent,
+  DialogDescription,
   DialogFooter,
   DialogHeader,
+  DialogTitle,
   DialogTrigger,
 } from "@/components/ui/dialog";
 import { cn } from "@/lib/utils";
@@ -38,6 +40,7 @@ export const ADialog = ({
   footer,
   classNames,
   trigger,
+  description,
 }: ADialogProps) => {
   const { t } = useTranslation("common");
 
@@ -59,15 +62,19 @@ export const ADialog = ({
       )}
 
       <DialogContent
+        aria-describedby={undefined}
         className={cn("rounded-2xl p-6 gap-6", className)}
         showCloseButton={showCloseButton}
       >
         {/* Header */}
-        {title && (
-          <DialogHeader>
-            <H6 className="text-foreground font-semibold">{title}</H6>
-          </DialogHeader>
-        )}
+        <DialogHeader>
+          {title && (
+            <DialogTitle>
+              <H6 className="text-foreground font-semibold">{title}</H6>
+            </DialogTitle>
+          )}
+          {description && <DialogDescription>{description}</DialogDescription>}
+        </DialogHeader>
 
         {/* Body Content */}
         {children}

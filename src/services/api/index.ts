@@ -12,3 +12,4 @@ export { pointService } from "./point.service";
 export { deviceService } from "./device.service";
 export { functionService } from "./function-type.service.ts";
 export { alarmService } from "./alarm.service";
+export { pointSelectService } from "./point-select.service.ts";

@@ -22,6 +22,7 @@ export const API_ENDPOINTS = {
     PULSE_POINT_PROPERTIES: "/point/pulse-point-properties",
     ANALOG_POINT_PROPERTIES: "/point/analog-point-properties",
     POINT_PROPERTIES: "/point/point-properties",
+    DEMAND_SELECT_POINT: "/demand/select-points",
   },
   LIST: {
     GET: "/list/search",
