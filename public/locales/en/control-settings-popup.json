@@ -32,5 +32,14 @@
     "inspection": "Inspection / Detached",
     "lock": "Locked",
     "illegal": "Illegal State"
+  },
+  "validation": {
+    "required": "Please enter a value",
+    "decimalLimit": "The value must have a maximum of {integer} integer digits and {decimal} decimal digits",
+    "invalidChars": "The value must not contain special characters"
+  },
+  "result": {
+    "success": "Success",
+    "failure": "Failure"
   }
 }

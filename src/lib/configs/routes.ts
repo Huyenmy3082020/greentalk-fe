@@ -59,7 +59,7 @@ const ReportsDemandDataPage = lazy(() => import("@/app/dashboard/reports/demand-
 const GraphicViewPage = lazy(() => import("@/app/dashboard/graphic/view/page"));
 const GraphicListPage = lazy(() => import("@/app/dashboard/graphic/list/page"));
 const ControlSettingsPage = lazy(() => import("@/app/dashboard/control/settings/page"));
-const ControlSettingsPopupPage = lazy(() => import("@/app/dashboard/control/settings/popup"));
+const ControlSettingsPopupPage = lazy(() => import("@/app/dashboard/list/point-list/popup"));
 const PcsStatusPage = lazy(() => import("@/app/dashboard/solar-view-r/pcs-status/page"));
 const AccountSettingsPage = lazy(() => import("@/app/dashboard/account/settings/page"));
 const DeviceSettingsPage = lazy(() => import("@/app/dashboard/utility/device-settings/page"));

@@ -1,0 +1,58 @@
+import type { TFunction } from "i18next";
+
+import { PointType } from "@/types";
+
+export const mapSettingValueIndividual = (
+  pointTypeName: string,
+  currentValueName: string,
+  unit?: string,
+) => {
+  switch (pointTypeName) {
+    case PointType.AO:
+      return (
+        <div className="flex items-baseline">
+          <span>{currentValueName}</span>
+          <span className="text-sm pl-2">{unit}</span>
+        </div>
+      );
+    case PointType.DO:
+      return <span>{currentValueName}</span>;
+  }
+};
+export const mapResultIndividual = (isSuccess: boolean, isError: boolean, t: TFunction) => {
+  if (isSuccess) {
+    return t("result.success");
+  }
+
+  if (isError) {
+    return t("result.failure");
+  }
+
+  return null;
+};
+
+/**
+ * Check if the individual control is displayed
+ * @param pointTypeName - Point type name
+ * @param settingValue - Setting value
+ * @returns True if the individual control is displayed, false otherwise
+ */
+export const isDisplayIndividual = (
+  pointTypeName: string,
+  settingValue: string | null,
+): boolean | null => {
+  if (pointTypeName === PointType.AO) {
+    if (settingValue === null) {
+      return false;
+    }
+  } else if (pointTypeName === PointType.AO_ENUM) {
+    if (settingValue === null) {
+      return false;
+    }
+  } else if (pointTypeName === PointType.DO) {
+    if (settingValue !== "ON" && settingValue !== "OFF") {
+      return false;
+    }
+  }
+  return true;
+};

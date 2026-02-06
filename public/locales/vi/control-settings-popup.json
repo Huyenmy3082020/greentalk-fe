@@ -12,8 +12,8 @@
       "afterControl": "Điểm cài đặt sau điều khiển"
     },
     "controlInfo": {
-      "title": "Thông tin kiểm soát",
-      "controlResult": "Kết quả kiểm soát",
+      "title": "Thông tin điều khiển",
+      "controlResult": "Kết quả điều khiển",
       "remarks": "Ghi chú"
     }
   },
@@ -32,5 +32,14 @@
     "inspection": "Kiểm tra / rời hệ thống",
     "lock": "Đang bị khoá",
     "illegal": "Trạng thái lỗi"
+  },
+  "validation": {
+    "required": "Vui lòng nhập giá trị",
+    "decimalLimit": "Giá trị phải có tối đa {{integer}} ký tự số nguyên và {{decimal}} ký tự số thập phân",
+    "invalidChars": "Giá trị không được chứa ký tự đặc biệt"
+  },
+  "result": {
+    "success": "Thành công",
+    "failure": "Thất bại"
   }
 }

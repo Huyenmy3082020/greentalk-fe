@@ -135,5 +135,9 @@
     "recentValueChange10Minutes": "最近10分間における値の変化",
     "recentStatusChange1Month": "最近1ヶ月における状態の変化",
     "recentSettingChange1Month": "最近1ヶ月における設定値の変化"
+  },
+  "result": {
+    "success": "成功",
+    "failure": "失敗"
   }
 }

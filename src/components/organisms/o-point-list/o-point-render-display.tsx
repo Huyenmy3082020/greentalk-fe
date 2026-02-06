@@ -4,16 +4,16 @@ interface RenderCellProps {
   text: string;
   color?: string | null;
   backColor?: string | null;
-
+  isAlert?: boolean;
   showAction?: boolean;
   onActionClick?: () => void;
   align?: "left" | "center";
 }
-
 export function PointRenderCellDisplay({
   text,
   color,
   backColor,
+  isAlert = false,
   showAction,
   onActionClick,
   align = "left",
@@ -25,12 +25,12 @@ export function PointRenderCellDisplay({
       }`}
     >
       <span
+        className={`text-sm ${isAlert ? "px-4 py-2 rounded" : ""}`}
         style={{
-          color: color ?? undefined,
-          backgroundColor: backColor ?? undefined,
+          color: color || undefined,
+          backgroundColor: backColor || undefined,
           whiteSpace: "pre-line",
         }}
-        className="text-sm"
       >
         {text}
       </span>
