@@ -6,7 +6,7 @@ import type { AlarmFilterQuery } from "@/types";
 import { AMultiSelect } from "@/components/atoms/a-multi-select";
 import { ASelect, type ASelectOption } from "@/components/atoms/a-select";
 import { MCardFilter } from "@/components/molecules/m-card-filter";
-import { DEFAULT_ALARM_FILTER } from "@/components/organisms/o-alarm/alarm-filter-defaults";
+import { DEFAULT_ALARM_FILTER } from "@/components/organisms/o-alarm/o-alarm-filter-defaults";
 import {
   getAlertLevelOptions,
   getConfirmStatusOptions,
