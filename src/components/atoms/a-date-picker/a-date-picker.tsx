@@ -28,6 +28,7 @@ export const ADatePicker = React.forwardRef<HTMLDivElement, ADatePickerProps>(
     calendarProps,
     className,
     required,
+    displayFormat,
     ...props
   }) => {
     const { t } = useTranslation("common");
@@ -82,7 +83,11 @@ export const ADatePicker = React.forwardRef<HTMLDivElement, ADatePickerProps>(
               )}
               {...props}
             >
-              {date ? date.toLocaleDateString() : t("datePicker.selectDate")}
+              {date
+                ? displayFormat
+                  ? displayFormat(date)
+                  : date.toLocaleDateString()
+                : t("datePicker.selectDate")}
               <CalendarDays className="h-4 w-4 opacity-50  group-hover:text-primary" />
             </AButton>
           </PopoverTrigger>

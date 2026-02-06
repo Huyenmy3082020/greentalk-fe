@@ -50,10 +50,10 @@
       "lowerOccurrenceValue": "Lower Limit Occurrence Value",
       "lowerRecoveryValue": "Lower Limit Recovery Value",
       "demandAlarmSettings": "Demand Alarm Information",
-      "alarmLevel1": "Alarm Level 1",
-      "alarmLevel2": "Alarm Level 2",
-      "alarmLevel3": "Alarm Level 3",
-      "alarmLevel4": "Alarm Level 4"
+      "alarmLevel1": "Alert Level 1",
+      "alarmLevel2": "Alert Level 2",
+      "alarmLevel3": "Alert Level 3",
+      "alarmLevel4": "Alert Level 4"
     },
     "measurementInfo": {
       "title": "Measurement Information",

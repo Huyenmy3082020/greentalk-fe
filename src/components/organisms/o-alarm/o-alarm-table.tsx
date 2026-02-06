@@ -65,7 +65,7 @@ export const OAlarmTable = ({ data, isLoading, filter, setFilter }: OAlarmTableP
         table={table}
         withPagination={false}
         getRowStyle={(row) => ({
-          backgroundColor: row.original.alertColor ?? undefined,
+          backgroundColor: row.original.alertColor ?? "bg-foreground",
         })}
         isLoading={isLoading}
       >

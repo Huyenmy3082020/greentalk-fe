@@ -8,7 +8,7 @@ import { AButton, AButtonFilter } from "@/components/atoms/a-button";
 import { ADatePicker } from "@/components/atoms/a-date-picker";
 import { DEFAULT_ALARM_FILTER } from "@/components/organisms/o-alarm/alarm-filter-defaults";
 import { handleError } from "@/lib/error-handler";
-import { formatDateTime } from "@/lib/format";
+import { formatDateTime, formatDateWithJapaneseWeekday } from "@/lib/format";
 import { useAlarmMutations } from "@/services/hooks";
 
 interface OAlarmToolbarActionsProps {
@@ -88,6 +88,7 @@ export const OAlarmToolbarActions = ({
             disabled={{ after: today }}
             calendarProps={{ toMonth: today }}
             className="sm:w-[232px] w-full"
+            displayFormat={formatDateWithJapaneseWeekday}
           />
           <span className="w-4 h-10 md:flex items-center justify-center text-gray-400 text-base leading-5 hidden">
             ～
@@ -99,6 +100,7 @@ export const OAlarmToolbarActions = ({
             disabled={{ after: today }}
             calendarProps={{ toMonth: today }}
             className="sm:w-[232px] w-full"
+            displayFormat={formatDateWithJapaneseWeekday}
           />
         </div>
         <AButton className="flex-1 md:flex-none" onClick={handleSearch}>
