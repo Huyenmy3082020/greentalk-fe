@@ -8,7 +8,7 @@ import { Separator } from "@/components/ui/separator";
 import { EMPTY_DATA } from "@/lib/configs";
 
 interface StatsPanelProps {
-  data: ODAnticipationData | null;
+  data?: ODAnticipationData;
 }
 
 export function StatsPanel({ data }: StatsPanelProps) {

@@ -1,30 +1,40 @@
 {
   "actual": {
     "title": "[{{pointName}}] Demand Actuals ({{date}})",
-    "comparisonDate": "Comparison date and time selection"
+    "comparisonDate": "Select Comparison Date",
+    "today": "today",
+    "targetValue": "Target Value",
+    "hour": "h"
   },
   "anticipation": {
-    "title": "[{{pointName}}] Demand Forecast Status ({{from}}–{{to}})",
-    "time": "As of {{hour}}:{{minute}}, {{month}}/{{day}}/{{year}}"
+    "title": "[{{pointName}}] Demand Forecast Status For ({{from}}～{{to}})",
+    "time": "As Of {{date}}"
   },
   "power": {
-    "title": "[{{pointName}}] Power Usage Chart"
+    "title": "[{{pointName}}] Power Usage Chart",
+    "zoom": "Zoom",
+    "oneDay": "1 ngày"
   },
   "cautionMessage": {
-    "0": "No alerts or network issues\nhave been detected",
-    "1": "Power demand warning level 1 is active\nPlease refrain from using unnecessary electrical equipment",
-    "2": "Power demand warning level 2 is active\nPlease refrain from using unnecessary electrical equipment",
-    "3": "Power demand warning level 3 is active\nPlease refrain from using unnecessary electrical equipment",
-    "4": "Power demand warning level 4 is active\nPlease refrain from using unnecessary electrical equipment",
-    "5": "A network error is currently occurring\nUnable to retrieve data",
-    "7": "Power demand forecasting\nmay not be performed",
-    "10": "The current time period is not under monitoring"
+    "0": "No Alarms Or Network Errors Have Occurred",
+    "1": "Alert Level 1 Has Occurred.\nRefrain From Unnecessary Electricity Use",
+    "2": "Alert Level 2 Has Occurred.\nRefrain From Unnecessary Electricity Use",
+    "3": "Alert Level 3 Has Occurred.\nRefrain From Unnecessary Electricity Use",
+    "4": "Alert Level 4 Has Occurred.\nRefrain From Unnecessary Electricity Use",
+    "5": "Network Error Has Occurred.\nData Cannot Be Retrieved",
+    "7": "Power Demand Forecasting\nMay Not Be Performed",
+    "10": "The Current Time Is Not Monitored"
+  },
+  "cautionTitle": {
+    "normal": "Normal",
+    "error": "Error",
+    "notice": "Notice"
   },
   "stats": {
-    "utilizationRate": "Utilization rate",
-    "predictedDemandValue": "Predicted demand value",
-    "targetDemandValue": "Target demand value",
-    "currentInstantaneousPower": "Current instantaneous power",
-    "currentDemandValue": "Current demand value"
+    "utilizationRate": "Usage Rate",
+    "predictedDemandValue": "Predicted Demand Value",
+    "targetDemandValue": "Target Demand Value",
+    "currentInstantaneousPower": "Current Instantaneous Power",
+    "currentDemandValue": "Current Demand Value"
   }
 }

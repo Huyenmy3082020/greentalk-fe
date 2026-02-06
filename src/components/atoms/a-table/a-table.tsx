@@ -89,8 +89,7 @@ export function ATable<TData>({
         classNames?.wrapper,
       )}
     >
-      <div className="shrink-0">{children}</div>
-
+      {children && <div className="shrink-0">{children}</div>}
       <div
         className={cn(
           "relative h-full flex-1 min-h-fit sm:min-h-0 3xl:min-h-[500px] overflow-hidden rounded-2xl p-4 bg-white shadow-sm",

@@ -299,9 +299,13 @@ export const Caption = React.forwardRef<
 export const Overline = React.forwardRef<
   HTMLParagraphElement,
   TypographyProps & React.ComponentProps<"p">
->(({ children, className }, ref) => {
+>(({ children, className, ...props }, ref) => {
   return (
-    <p ref={ref} className={cn("text-[10px] font-normal leading-4 tracking-[0.05em]", className)}>
+    <p
+      ref={ref}
+      className={cn("text-[10px] font-normal leading-4 tracking-[0.05em]", className)}
+      {...props}
+    >
       {children}
     </p>
   );

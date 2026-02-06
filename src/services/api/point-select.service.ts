@@ -11,9 +11,9 @@ export const pointSelectService = {
    * Demand Select Point
    */
   async getDemandPointSelectList(
-    queryParms: DemandPointSelectQueryParams,
+    queryParams: DemandPointSelectQueryParams,
   ): Promise<DemandPointSelect[]> {
-    const query = queryString.stringify(queryParms);
+    const query = queryString.stringify(queryParams);
     const response = await get<DemandPointSelect[]>(
       `${API_ENDPOINTS.POINT.DEMAND_SELECT_POINT}?${query}`,
     );

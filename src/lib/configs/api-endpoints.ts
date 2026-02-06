@@ -91,4 +91,10 @@ export const API_ENDPOINTS = {
     VIEW_POPUP: "/alert-popup/view",
     CONFIRM_POPUP: "/alert/confirm",
   },
+  OFFICIAL_DEMAND: {
+    GET_BASE: (pointId?: number) => `/simple-demand/base/points/${pointId}`,
+    GET_ANTICIPATION: (pointId?: number) => `/simple-demand/anticipation/points/${pointId}`,
+    GET_POWER: (pointId?: number) => `/simple-demand/electric/points/${pointId}`,
+    GET_ACTUAL: (pointId?: number) => `/simple-demand/actual/points/${pointId}`,
+  },
 } as const;

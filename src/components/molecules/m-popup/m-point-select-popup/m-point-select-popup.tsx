@@ -6,7 +6,7 @@ import { useShallow } from "zustand/shallow";
 import { MPointAvailableTable } from "./m-point-available-table";
 import { MPointSelectedTable } from "./m-point-selected-table";
 
-import type { DemandPointSelect } from "@/types";
+import type { DemandPointSelect, MenuIdType } from "@/types";
 
 import { AButton } from "@/components/atoms/a-button";
 import { ADialog, type ADialogProps } from "@/components/atoms/a-dialog";
@@ -36,16 +36,17 @@ export const MPointSelectPopup = ({
   const { t } = useTranslation("point-select-popup");
   // Get Current Router
   const route = getRouteByPath(location.pathname);
-  const demandType = String(route?.id ?? "");
+  const demandType = route?.id as MenuIdType;
 
   // Get Point Favorite In Session Storage
-  const { selectedPoints, initScreen, addPoint, removePoint, confirmSelection } =
+  const { selectedPoints, initScreen, addPoint, removePoint, confirmSelection, addPointsFavorite } =
     usePointSelectStore(
       useShallow((state) => ({
         initScreen: state.initScreen,
         addPoint: state.addPoint,
         removePoint: state.removePoint,
         confirmSelection: state.confirmSelection,
+        addPointsFavorite: state.addPointsFavorite,
         selectedPoints: state.selectedPoints,
       })),
     );
@@ -62,6 +63,7 @@ export const MPointSelectPopup = ({
   };
 
   React.useEffect(() => {
+    if (!demandType) return;
     initScreen(demandType);
   }, [open, demandType, initScreen]);
 
@@ -76,20 +78,22 @@ export const MPointSelectPopup = ({
         "max-w-[calc(100%-32px)] sm:max-w-[min(90vw,1214px)] max-h-[calc(100vh-32px)] overflow-auto min-h-[566px] flex flex-col",
         className,
       )}
-      trigger={<AButton>{t("button.pointSelection", { ns: "common" })}</AButton>}
+      trigger={<AButton className="w-fit">{t("button.pointSelection", { ns: "common" })}</AButton>}
       {...props}
     >
       <div className="flex-1 flex gap-4 flex-col xl:flex-row">
         <MPointSelectedTable
+          demandType={demandType}
           selectedPoints={selectedPoints}
           onRemovePoint={removePoint}
+          onAddPointsFavorite={addPointsFavorite}
           isFavorite={isFavorite}
         />
         <MPointAvailableTable
-          isSelectDate={isSelectDate}
           demandType={demandType}
-          selectedPointIds={selectedPointIds}
+          isSelectDate={isSelectDate}
           onAddPoint={addPoint}
+          selectedPointIds={selectedPointIds}
         />
       </div>
     </ADialog>

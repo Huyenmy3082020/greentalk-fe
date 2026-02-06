@@ -33,9 +33,26 @@ export const radioGroupItemVariants = cva(
   {
     variants: {
       size: {
-        sm: "size-4.5 [&_svg]:size-2",
-        md: "size-5 [&_svg]:size-2.5",
-        lg: "size-5.5 [&_svg]:size-3",
+        sm: "size-4.5 [&_svg]:size-2 text-sm",
+        md: "size-5 [&_svg]:size-2.5 text-base",
+        lg: "size-5.5 [&_svg]:size-3 text-lg",
+      },
+    },
+    defaultVariants: {
+      size: "md",
+    },
+  },
+);
+
+export const radioGroupItemLabel = cva(
+  `
+  `,
+  {
+    variants: {
+      size: {
+        sm: "text-sm",
+        md: "text-base",
+        lg: "text-lg",
       },
     },
     defaultVariants: {
@@ -51,7 +68,7 @@ export const radioGroupItemVariants = cva(
  * Built on top of Radix UI RadioGroup primitive.
  */
 export const ARadioGroup = React.forwardRef<HTMLDivElement, ARadioGroupProps>(
-  ({ className, variant, items, size, name, ...props }, ref) => {
+  ({ className, variant, items, size, name, classNames, ...props }, ref) => {
     return (
       <RadioGroup
         ref={ref}
@@ -60,13 +77,18 @@ export const ARadioGroup = React.forwardRef<HTMLDivElement, ARadioGroupProps>(
         {...props}
       >
         {items?.map((item) => (
-          <div key={item.id} className="flex items-center gap-2">
+          <div key={item.id} className={cn("flex items-center gap-2", classNames?.item)}>
             <RadioGroupItem
               value={item.value}
               id={item.id}
               className={cn(radioGroupItemVariants({ size }))}
             />
-            <Content1>{item.label}</Content1>
+            <Content1
+              title={item.label}
+              className={cn(radioGroupItemLabel({ size }), classNames?.itemLabel)}
+            >
+              {item.label}
+            </Content1>
           </div>
         ))}
       </RadioGroup>

@@ -1,10 +1,14 @@
 import Highcharts from "highcharts/highstock";
 
-import { type ODPowerData, type ODProcessedPowerData } from "@/types";
+import { type ODPowerData } from "@/types";
 
 interface Props {
-  data: ODPowerData | null;
-  processedData: ODProcessedPowerData;
+  data?: ODPowerData;
+  extremes: {
+    min?: number;
+    max?: number;
+  };
+  series: Highcharts.SeriesOptionsType[];
 }
 
 Highcharts.SVGRenderer.prototype.symbols.navigatorHandleRounded = function (
@@ -61,9 +65,7 @@ Highcharts.SVGRenderer.prototype.symbols.navigatorHandleRounded = function (
   ];
 };
 
-export const getPowerChartOptions = ({ data, processedData }: Props): Highcharts.Options => {
-  // Main series data
-  const mainSeriesData = processedData.dataPoints.map((point) => [point.timestamp, point.value]);
+export const getPowerChartOptions = ({ data, extremes, series }: Props): Highcharts.Options => {
   return {
     credits: { enabled: false },
     chart: {
@@ -74,17 +76,23 @@ export const getPowerChartOptions = ({ data, processedData }: Props): Highcharts
         fontFamily: "inherit",
       },
       zooming: {
-        type: "x",
+        mouseWheel: {
+          enabled: false,
+        },
       },
       panning: {
         enabled: true,
         type: "x",
       },
       panKey: "shift",
+      marginLeft: 80,
+      animation: false,
     },
     title: { text: "" },
     xAxis: {
       type: "datetime",
+      min: extremes?.min,
+      max: extremes?.max,
       gridLineWidth: 0,
       labels: {
         style: {
@@ -107,10 +115,23 @@ export const getPowerChartOptions = ({ data, processedData }: Props): Highcharts
       },
     },
     yAxis: {
-      title: { text: "" },
+      min: 0,
+      lineWidth: 0,
+      title: {
+        text: data?.unitElectric ?? "",
+        style: {
+          fontSize: "12px",
+          color: "var(--color-secondary-foreground)",
+        },
+        align: "high",
+        x: 30,
+        y: -10,
+        rotation: 0,
+      },
       labels: {
-        formatter: function () {
-          return this.value + (data?.unitElectric ?? "");
+        style: {
+          fontSize: "12px",
+          color: "var(--secondary-foreground)",
         },
       },
     },
@@ -130,6 +151,7 @@ export const getPowerChartOptions = ({ data, processedData }: Props): Highcharts
       pointFormatter: function () {
         return `<b>${this.y}${data?.unitElectric}</b>`;
       },
+      animation: false,
     },
 
     plotOptions: {
@@ -138,28 +160,28 @@ export const getPowerChartOptions = ({ data, processedData }: Props): Highcharts
         stacking: "normal",
         pointPadding: 0,
         groupPadding: 0.1,
+        animation: false,
       },
       series: {
         dataGrouping: {
           enabled: false,
+          forced: false,
+          units: [
+            ["hour", [1, 2, 6, 12]],
+            ["day", [1]],
+          ],
         },
+        animation: false,
       },
     },
 
-    series: [
-      {
-        type: "column",
-        name: data?.pointName ?? "",
-        color: "var(--color-blue-500)",
-        data: mainSeriesData,
-        borderWidth: 1,
-        borderColor: "var(--color-blue-100)",
-      },
-      // ...flagSeries,
-    ],
-
+    series,
     navigator: {
       enabled: true,
+      accessibility: {
+        enabled: true,
+      },
+      adaptToUpdatedData: false,
       height: 28,
       series: {
         type: "areaspline",
@@ -179,7 +201,7 @@ export const getPowerChartOptions = ({ data, processedData }: Props): Highcharts
         backgroundColor: "var(--color-blue-500)",
         borderColor: "var(--color-blue-200)",
         symbols: ["navigatorHandleRounded", "navigatorHandleRounded"],
-        // height: 36,
+        height: 36,
       },
       outlineColor: "transparent",
       outlineWidth: 0,

@@ -59,10 +59,10 @@ export const accountService = {
   /**
    * Get favorite point config
    */
-  async getFavoritePointConfig(demandType: string): Promise<FavoritePointConfig[]> {
+  async getFavoritePointConfig(demandType: number): Promise<FavoritePointConfig[]> {
     const response = await get<FavoritePointConfig[]>(
       API_ENDPOINTS.ACCOUNT.GET_FAVORITE_POINT_CONFIG,
-      { demandType },
+      { demandType: String(demandType) },
     );
     return response.data;
   },

@@ -261,7 +261,7 @@
   "timeUnitWithValue": {
     "secondWithValue": "{{value}}秒",
     "minuteWithValue": "{{value}}分",
-    "hourWithValue": "{{value}}時間",
+    "hourWithValue": "{{value}}時",
     "dayWithValue": "{{value}}日",
     "weekWithValue": "{{value}}週",
     "monthWithValue": "{{value}}月",
@@ -280,5 +280,8 @@
   "checkboxTree": {
     "sub": "サブ"
   },
-  "weekdays": ["日", "月", "火", "水", "木", "金", "土"]
+  "weekdays": ["日", "月", "火", "水", "木", "金", "土"],
+  "chart": {
+    "loadingData": "データをロード中..."
+  }
 }

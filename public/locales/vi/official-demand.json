@@ -1,30 +1,40 @@
 {
   "actual": {
     "title": "[{{pointName}}] Thực tế nhu cầu ({{date}})",
-    "comparisonDate": "Lựa chọn ngày và giờ so sánh"
+    "comparisonDate": "Chọn ngày so sánh",
+    "today": "Today",
+    "targetValue": "Target Value",
+    "hour": "h"
   },
   "anticipation": {
-    "title": "[{{pointName}}] Trạng thái dự báo nhu cầu từ {{from}} đến {{to}}",
-    "time": "Tại thời điểm {{hour}}:{{minute}} ngày {{day}}/{{month}}/{{year}}"
+    "title": "[{{pointName}}] Trạng thái dự báo nhu cầu cho {{from}}～{{to}}",
+    "time": "Tính đến {{date}}"
   },
   "power": {
-    "title": "[{{pointName}}] Biểu đồ sử dụng điện"
+    "title": "[{{pointName}}] Biểu đồ sử dụng điện",
+    "zoom": "Zoom",
+    "oneDay": "1 Day"
   },
   "cautionMessage": {
-    "0": "Không có cảnh báo hoặc sự cố mạng\nđược ghi nhận",
-    "1": "Cảnh báo nhu cầu điện mức 1 đang xảy ra\nVui lòng hạn chế sử dụng các thiết bị điện không cần thiết",
-    "2": "Cảnh báo nhu cầu điện mức 2 đang xảy ra\nVui lòng hạn chế sử dụng các thiết bị điện không cần thiết",
-    "3": "Cảnh báo nhu cầu điện mức 3 đang xảy ra\nVui lòng hạn chế sử dụng các thiết bị điện không cần thiết",
-    "4": "Cảnh báo nhu cầu điện mức 4 đang xảy ra\nVui lòng hạn chế sử dụng các thiết bị điện không cần thiết",
-    "5": "Đang xảy ra sự cố mạng\nKhông thể lấy dữ liệu",
+    "0": "Không có cảnh báo hoặc lỗi mạng nào xảy ra",
+    "1": "Cảnh báo mức 1.\nVui lòng hạn chế sử dụng điện không cần thiết",
+    "2": "Cảnh báo mức 2.\nVui lòng hạn chế sử dụng điện không cần thiết",
+    "3": "Cảnh báo mức 3.\nVui lòng hạn chế sử dụng điện không cần thiết",
+    "4": "Cảnh báo mức 4.\nVui lòng hạn chế sử dụng điện không cần thiết",
+    "5": "Đã xảy ra lỗi mạng.\nKhông thể truy xuất dữ liệu",
     "7": "Có khả năng việc dự báo nhu cầu điện\nchưa được thực hiện",
-    "10": "Thời điểm hiện tại không được giám sát"
+    "10": "Thời gian hiện tại không được giám sát"
+  },
+  "cautionTitle": {
+    "normal": "Bình thường",
+    "error": "Lỗi",
+    "notice": "Chú ý"
   },
   "stats": {
     "utilizationRate": "Tỷ lệ sử dụng",
     "predictedDemandValue": "Giá trị nhu cầu điện dự báo",
     "targetDemandValue": "Giá trị nhu cầu điện mục tiêu",
     "currentInstantaneousPower": "Công suất tức thời hiện tại",
-    "currentDemandValue": "Giá trị nhu cầu điện hiện tại"
+    "currentDemandValue": "Giá trị nhu cầu hiện tại"
   }
 }

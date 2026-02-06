@@ -1,4 +1,4 @@
-import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { useMutation, useQuery, useQueryClient, type UseQueryOptions } from "@tanstack/react-query";
 
 import { accountService } from "../api";
 
@@ -48,11 +48,18 @@ export const usePostEmailPointConfig = () => {
 };
 
 // Favorite Point Config
-export const useGetFavoritePointConfig = (demandType: string) => {
+export interface UseGetFavoritePointConfigProps {
+  demandType: number;
+  options?: Omit<UseQueryOptions<FavoritePointConfig[]>, "queryKey" | "queryFn">;
+}
+export const useGetFavoritePointConfig = ({
+  demandType,
+  options,
+}: UseGetFavoritePointConfigProps) => {
   return useQuery<FavoritePointConfig[]>({
     queryKey: QUERY_KEYS.ACCOUNT.FAVORITE_POINT_CONFIG(demandType),
     queryFn: () => accountService.getFavoritePointConfig(demandType),
-    enabled: !!demandType,
+    ...options,
   });
 };
 

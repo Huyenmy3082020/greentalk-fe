@@ -10,6 +10,8 @@ import type {
   FilterPoint,
   PointControlIndividualRequest,
   DemandPointSelectQueryParams,
+  ODPathParams,
+  ODActualRequestBody,
 } from "@/types";
 import type { AlarmFilterQuery } from "@/types/alarm.type";
 
@@ -50,7 +52,7 @@ export const QUERY_KEYS = {
     UPDATE_PASSWORD: ["auth", "update-password"] as const,
     UPDATE_INFORMATION: ["auth", "update-information"] as const,
     EMAIL_POINT_CONFIG: ["account", "email-point-config"] as const,
-    FAVORITE_POINT_CONFIG: (demandType: string) =>
+    FAVORITE_POINT_CONFIG: (demandType: number) =>
       ["account", "favorite-point-config", demandType] as const,
     SIMPLE_GRAPH_POINT_CONFIG: ["account", "simple-graph-point-config"] as const,
     POINT_CONFIG: ["account", "point-config"] as const,
@@ -117,5 +119,13 @@ export const QUERY_KEYS = {
     CONFIRM: ["alarm", "confirm"] as const,
     SEARCH_POPUP: ["alarm", "popup", "search"] as const,
     SEARCH_VIEW: (eventId: string) => ["alarm", "popup", "view", eventId] as const,
+  },
+  OFFICIAL_DEMAND: {
+    GET_BASE: (pathParams: ODPathParams) => ["simple-demand", "base", { ...pathParams }] as const,
+    GET_ANTICIPATION: (pathParams: ODPathParams) =>
+      ["simple-demand", "anticipation", { ...pathParams }] as const,
+    GET_POWER: (pathParams: ODPathParams) => ["simple-demand", "power", { ...pathParams }] as const,
+    GET_ACTUAL: (pathParams: ODPathParams, requestBody: ODActualRequestBody) =>
+      ["simple-demand", "actual", { ...pathParams }, { ...requestBody }] as const,
   },
 } as const;

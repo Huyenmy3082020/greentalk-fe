@@ -15,11 +15,16 @@ import { useTable } from "@/hooks";
 import { EMPTY_DATA } from "@/lib/configs";
 import { formatDateTime } from "@/lib/format";
 import { useDemandPointsSelectQuery, usePointGroupQuery } from "@/services/hooks";
-import { DayRadioValue, type DemandPointSelect, type DemandPointSelectQueryParams } from "@/types";
+import {
+  DayRadioValue,
+  type DemandPointSelect,
+  type DemandPointSelectQueryParams,
+  type MenuIdType,
+} from "@/types";
 
 interface Props {
   isSelectDate?: boolean;
-  demandType: string;
+  demandType: MenuIdType;
   selectedPointIds: Set<number>;
   onAddPoint: (point: DemandPointSelect) => boolean;
 }

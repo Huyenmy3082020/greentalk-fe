@@ -8,7 +8,7 @@ import type { ARangeCalendarProps } from "./a-calendar.types";
 import { Calendar } from "@/components/ui/calendar";
 
 export const ARangeCalendar = React.forwardRef<HTMLDivElement, ARangeCalendarProps>(
-  ({ selected, onSelect, numberOfMonths = 1, ...props }) => {
+  ({ selected, onSelect, numberOfMonths = 1, ...props }, _) => {
     const [dateRange, setDateRange] = React.useState<DateRange | undefined>(selected);
     const handleSelect = (dateRange: DateRange | undefined) => {
       setDateRange(dateRange);
