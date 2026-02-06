@@ -61,8 +61,8 @@ export const PointType = {
   DI: "Di",
   DO: "Do",
   iDI: "iDi",
-  AI_ENUM: "Ai (Enum)",
-  AO_ENUM: "Ao (Enum)",
+  AI_ENUM: "Ai(Enum)",
+  AO_ENUM: "Ao(Enum)",
 };
 
 export interface PointAlertInfo {
@@ -75,7 +75,7 @@ export type PointTypes = (typeof PointType)[keyof typeof PointType];
 export interface PointListPage {
   pointId: number;
   pointName: string;
-  pointType: string;
+  pointTypeName: string;
 
   // Status
   pointStatus: PointStatusValue;
@@ -133,7 +133,7 @@ export type PointControlIndividualRequest = {
 
 export type PointUpdateControlIndividualRequest = {
   pointId: number;
-  pointType: string;
+  pointTypeName: string;
   settingValue: string | null;
   significantL: string | null;
   significantR: string | null;
@@ -152,7 +152,7 @@ export type PointListPageResponse = ApiListData<PointListPage>;
 export type PointDetail = {
   pointId: number;
   pointName: string;
-  pointType: string;
+  pointTypeName: string;
   device: string;
   measureKind: string;
 
@@ -299,3 +299,6 @@ export const PointView = {
 } as const;
 
 export type PointViewType = (typeof PointView)[keyof typeof PointView];
+export type PointSettingValue = {
+  settingValue: string;
+};

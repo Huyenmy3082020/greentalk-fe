@@ -162,7 +162,7 @@ export function mapPointDetailToUI(point: PointDetail) {
     basicInfo: {
       pointId: point.pointId,
       pointName: point.pointName,
-      pointType: point.pointType,
+      pointType: point.pointTypeName,
       device: point.device,
       measureKind: point.measureKind,
       group1: point.group1,
