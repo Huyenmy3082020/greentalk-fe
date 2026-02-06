@@ -13,6 +13,8 @@ import * as React from "react";
 import { useTranslation } from "react-i18next";
 import { useDebounceCallback } from "usehooks-ts";
 
+import { AButton } from "../a-button";
+
 import { ATableRangeFilter } from "./a-table-range-filter";
 
 import type { ExtendedColumnFilter, FilterOperator, JoinOperator } from "./a-table.types";
@@ -37,7 +39,6 @@ import {
   ASortableOverlay,
 } from "@/components/atoms/a-sortable";
 import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
 import { Calendar } from "@/components/ui/calendar";
 import {
   Command,
@@ -223,7 +224,7 @@ export function ATableFilterList<TData>({
     <ASortable value={filters} onValueChange={setFilters} getItemValue={(item) => item.filterId}>
       <Popover open={open} onOpenChange={setOpen}>
         <PopoverTrigger asChild>
-          <Button
+          <AButton
             variant="outline"
             size="sm"
             className="font-normal"
@@ -240,7 +241,7 @@ export function ATableFilterList<TData>({
                 {filters.length}
               </Badge>
             )}
-          </Button>
+          </AButton>
         </PopoverTrigger>
         <PopoverContent
           aria-describedby={descriptionId}
@@ -283,13 +284,13 @@ export function ATableFilterList<TData>({
             </ASortableContent>
           ) : null}
           <div className="flex w-full items-center gap-2">
-            <Button size="sm" className="rounded" ref={addButtonRef} onClick={onFilterAdd}>
+            <AButton size="sm" className="rounded" ref={addButtonRef} onClick={onFilterAdd}>
               {t("table.common.addFilter")}
-            </Button>
+            </AButton>
             {filters.length > 0 ? (
-              <Button variant="outline" size="sm" className="rounded" onClick={onFiltersReset}>
+              <AButton variant="outline" size="sm" className="rounded" onClick={onFiltersReset}>
                 {t("table.common.resetFilters")}
-              </Button>
+              </AButton>
             ) : null}
           </div>
         </PopoverContent>
@@ -412,7 +413,7 @@ function ATableFilterItem<TData>({
         </div>
         <Popover open={showFieldSelector} onOpenChange={setShowFieldSelector}>
           <PopoverTrigger asChild>
-            <Button
+            <AButton
               aria-controls={fieldListboxId}
               variant="outline"
               size="sm"
@@ -423,7 +424,7 @@ function ATableFilterItem<TData>({
                   t("table.common.selectField")}
               </span>
               <ChevronsUpDown className="opacity-50" />
-            </Button>
+            </AButton>
           </PopoverTrigger>
           <PopoverContent id={fieldListboxId} align="start" className="w-40 p-0">
             <Command>
@@ -502,7 +503,7 @@ function ATableFilterItem<TData>({
             t,
           })}
         </div>
-        <Button
+        <AButton
           aria-controls={filterItemId}
           variant="outline"
           size="icon"
@@ -510,11 +511,11 @@ function ATableFilterItem<TData>({
           onClick={() => onFilterRemove(filter.filterId)}
         >
           <Trash2 />
-        </Button>
+        </AButton>
         <ASortableItemHandle asChild>
-          <Button variant="outline" size="icon" className="size-8 rounded">
+          <AButton variant="outline" size="icon" className="size-8 rounded">
             <GripVertical />
-          </Button>
+          </AButton>
         </ASortableItemHandle>
       </div>
     </ASortableItem>
@@ -659,7 +660,7 @@ function onFilterInputRender<TData>({
           multiple={multiple}
         >
           <AFacetedTrigger asChild>
-            <Button
+            <AButton
               id={inputId}
               aria-controls={inputListboxId}
               aria-label={`${columnMeta?.label} filter value${multiple ? "s" : ""}`}
@@ -674,7 +675,7 @@ function onFilterInputRender<TData>({
                   (multiple ? t("table.common.selectOptions") : t("table.common.selectOption"))
                 }
               />
-            </Button>
+            </AButton>
           </AFacetedTrigger>
           <AFacetedContent id={inputListboxId} className="w-[200px]">
             <AFacetedInput
@@ -724,7 +725,7 @@ function onFilterInputRender<TData>({
       return (
         <Popover open={showValueSelector} onOpenChange={setShowValueSelector}>
           <PopoverTrigger asChild>
-            <Button
+            <AButton
               id={inputId}
               aria-controls={inputListboxId}
               aria-label={`${columnMeta?.label} date filter`}
@@ -737,7 +738,7 @@ function onFilterInputRender<TData>({
             >
               <CalendarIcon />
               <span className="truncate">{displayValue}</span>
-            </Button>
+            </AButton>
           </PopoverTrigger>
           <PopoverContent id={inputListboxId} align="start" className="w-auto p-0">
             {filter.operator === "isBetween" ? (

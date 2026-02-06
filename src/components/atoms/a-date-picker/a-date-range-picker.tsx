@@ -4,11 +4,11 @@ import { ChevronDownIcon } from "lucide-react";
 import * as React from "react";
 import { useTranslation } from "react-i18next";
 
+import { AButton } from "../a-button";
 import { ARangeCalendar } from "../a-calendar";
 
 import type { ADateRangePickerProps } from "./a-date-picker.types";
 
-import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 
@@ -22,7 +22,7 @@ export const ADateRangePicker = React.forwardRef<HTMLButtonElement, ADateRangePi
         </Label>
         <Popover open={open} onOpenChange={onOpenChange}>
           <PopoverTrigger asChild>
-            <Button
+            <AButton
               variant="outline"
               id="dates"
               className="w-56 justify-between font-normal"
@@ -33,7 +33,7 @@ export const ADateRangePicker = React.forwardRef<HTMLButtonElement, ADateRangePi
                 ? `${selected.from.toLocaleDateString()} - ${selected.to.toLocaleDateString()}`
                 : t("date.selectDateRange")}
               <ChevronDownIcon />
-            </Button>
+            </AButton>
           </PopoverTrigger>
           <PopoverContent className="w-auto overflow-hidden p-0" align="start">
             <ARangeCalendar selected={selected} onSelect={onSelect} />

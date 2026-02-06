@@ -6,11 +6,11 @@ import * as React from "react";
 import { useTranslation } from "react-i18next";
 
 import { ABadge, badgeVariants } from "../a-badge";
+import { AButton } from "../a-button";
 import { AFieldLabel } from "../a-field";
 
 import type { AMultiSelectProps } from "./a-multi-select.types";
 
-import { Button } from "@/components/ui/button";
 import {
   Command,
   CommandEmpty,
@@ -112,7 +112,7 @@ export const AMultiSelect = React.forwardRef<HTMLButtonElement, AMultiSelectProp
         )}
         <Popover open={open} onOpenChange={setOpen} modal>
           <PopoverTrigger asChild {...props} ref={ref}>
-            <Button
+            <AButton
               name={id}
               variant="outline"
               role="combobox"
@@ -158,7 +158,7 @@ export const AMultiSelect = React.forwardRef<HTMLButtonElement, AMultiSelectProp
                 )}
               </div>
               {icon ?? <ChevronDown className="shrink-0 opacity-50" />}
-            </Button>
+            </AButton>
           </PopoverTrigger>
           <PopoverContent
             className={cn(

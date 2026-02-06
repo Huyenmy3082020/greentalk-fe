@@ -4,7 +4,7 @@ import { alarmService } from "../api";
 
 import type { AlarmPopupViewParams, ApiResponse, AppError } from "@/types";
 
-import { QUERY_KEYS } from "@/lib/configs";
+import { DATE_FORMATS, QUERY_KEYS } from "@/lib/configs";
 import { formatDateTime } from "@/lib/format";
 
 /**
@@ -25,16 +25,17 @@ export const useAlarmPopupSearchQuery = () => {
       // Get last time fetching
       const lastFetchedAt = queryClient.getQueryState(QUERY_KEYS.ALARM.SEARCH_POPUP)?.dataUpdatedAt;
       // Format time to yyyy/MM/dd HH:mm:ss
-      const lastCheckTime = formatDateTime(lastFetchedAt ? lastFetchedAt : Date.now() - delayTime);
+      const lastCheckTime = formatDateTime(
+        lastFetchedAt ? lastFetchedAt : Date.now() - delayTime,
+        DATE_FORMATS.API_WITH_TIME,
+      );
       return alarmService.searchAlertPopup({
         lastCheckTime,
       });
     },
-    refetchIntervalInBackground: false,
     refetchInterval: delayTime,
     staleTime: delayTime,
     gcTime: 5 * 60 * 1000,
-    retry: false,
   });
 };
 

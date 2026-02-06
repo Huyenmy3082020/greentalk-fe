@@ -4,9 +4,10 @@ import { PlusCircle, XCircle } from "lucide-react";
 import * as React from "react";
 import { useTranslation } from "react-i18next";
 
+import { AButton } from "../a-button";
+
 import type { Column } from "@tanstack/react-table";
 
-import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
@@ -134,7 +135,7 @@ export function ATableSliderFilter<TData>({ column, title }: ATableSliderFilterP
   return (
     <Popover>
       <PopoverTrigger asChild>
-        <Button variant="outline" size="sm" className="border-dashed font-normal">
+        <AButton variant="outline" size="sm" className="border-dashed font-normal">
           {columnFilterValue ? (
             <div
               role="button"
@@ -159,7 +160,7 @@ export function ATableSliderFilter<TData>({ column, title }: ATableSliderFilterP
               {unit ? ` ${unit}` : ""}
             </>
           ) : null}
-        </Button>
+        </AButton>
       </PopoverTrigger>
       <PopoverContent align="start" className="flex w-auto flex-col gap-4">
         <div className="flex flex-col gap-3">
@@ -228,14 +229,14 @@ export function ATableSliderFilter<TData>({ column, title }: ATableSliderFilterP
             onValueChange={onSliderValueChange}
           />
         </div>
-        <Button
+        <AButton
           aria-label={t("table.aria.clearFilter", { title })}
           variant="outline"
           size="sm"
           onClick={onReset}
         >
           {t("table.common.clear")}
-        </Button>
+        </AButton>
       </PopoverContent>
     </Popover>
   );

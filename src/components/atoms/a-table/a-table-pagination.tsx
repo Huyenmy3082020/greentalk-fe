@@ -1,9 +1,10 @@
 import { ChevronLeft, ChevronRight, ChevronsLeft, ChevronsRight } from "lucide-react";
 import { useTranslation } from "react-i18next";
 
+import { AButton } from "../a-button";
+
 import type { Table } from "@tanstack/react-table";
 
-import { Button } from "@/components/ui/button";
 import {
   Select,
   SelectContent,
@@ -79,7 +80,7 @@ export function ATablePagination<TData>({
           })}
         </div>
         <div className="flex items-center space-x-2">
-          <Button
+          <AButton
             aria-label={t("table.pagination.goToFirstPage")}
             variant="outline"
             size="icon"
@@ -88,8 +89,8 @@ export function ATablePagination<TData>({
             disabled={!table.getCanPreviousPage()}
           >
             <ChevronsLeft />
-          </Button>
-          <Button
+          </AButton>
+          <AButton
             aria-label={t("table.pagination.goToPreviousPage")}
             variant="outline"
             size="icon"
@@ -98,8 +99,8 @@ export function ATablePagination<TData>({
             disabled={!table.getCanPreviousPage()}
           >
             <ChevronLeft />
-          </Button>
-          <Button
+          </AButton>
+          <AButton
             aria-label={t("table.pagination.goToNextPage")}
             variant="outline"
             size="icon"
@@ -108,8 +109,8 @@ export function ATablePagination<TData>({
             disabled={!table.getCanNextPage()}
           >
             <ChevronRight />
-          </Button>
-          <Button
+          </AButton>
+          <AButton
             aria-label={t("table.pagination.goToLastPage")}
             variant="outline"
             size="icon"
@@ -118,7 +119,7 @@ export function ATablePagination<TData>({
             disabled={!table.getCanNextPage()}
           >
             <ChevronsRight />
-          </Button>
+          </AButton>
         </div>
       </div>
     </div>
