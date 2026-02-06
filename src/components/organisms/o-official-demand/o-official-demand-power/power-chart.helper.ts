@@ -5,11 +5,11 @@ import type { ODPowerData, ODPowerDataPoint, ODProcessedPowerData } from "@/type
  */
 export const splitDate = (dateStr: string) => {
   // "2026-01-28 10:00" → {year: 2026, month: 1, day: 28, hour: 10, minute: 0}
-  const year = parseInt(dateStr.substring(0, 4), 10);
-  const month = parseInt(dateStr.substring(5, 7), 10);
-  const day = parseInt(dateStr.substring(8, 10), 10);
-  const hour = parseInt(dateStr.substring(11, 13), 10);
-  const minute = parseInt(dateStr.substring(14, 16), 10);
+  const year = parseInt(dateStr?.substring(0, 4), 10);
+  const month = parseInt(dateStr?.substring(5, 7), 10);
+  const day = parseInt(dateStr?.substring(8, 10), 10);
+  const hour = parseInt(dateStr?.substring(11, 13), 10);
+  const minute = parseInt(dateStr?.substring(14, 16), 10);
 
   return { year, month, day, hour, minute };
 };

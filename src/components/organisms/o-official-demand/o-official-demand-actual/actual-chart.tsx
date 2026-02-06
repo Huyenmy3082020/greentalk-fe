@@ -1,33 +1,33 @@
 import Highcharts from "highcharts";
 import HighchartsReact from "highcharts-react-official";
 import React from "react";
+import { useTranslation } from "react-i18next";
 
+import { getActualChartOptions } from "./actual-chart-options";
 import {
   getActualChartSeries,
   getDefaultActualOptions,
   getDefaultLegendVisibility,
-} from "../o-official-demand.helper";
-
-import { getActualChartOptions } from "./actual-chart-options";
+} from "./actual-chart.helper";
 
 import type { ODActualData, ODActualLegendVisibility } from "@/types";
 
+import { DATE_FORMATS } from "@/lib/configs";
+import { formatDateTime } from "@/lib/format";
+
 interface Props {
-  data: ODActualData | null;
+  data?: ODActualData;
+  chartLabels: {
+    today: string;
+    target: string;
+  };
+  ref: React.RefObject<HighchartsReact.RefObject | null>;
 }
-export const ActualChart = ({ data }: Props) => {
-  const chartRef = React.useRef<HighchartsReact.RefObject>(null);
+export const ActualChart = ({ data, chartLabels, ref }: Props) => {
+  const { t } = useTranslation("official-demand");
 
   const [legendVisibility, setLegendVisibility] = React.useState<ODActualLegendVisibility>(
     getDefaultLegendVisibility(),
-  );
-
-  const chartLabels = React.useMemo(
-    () => ({
-      today: "今日",
-      target: "目標値",
-    }),
-    [],
   );
 
   const highchartsSeries = React.useMemo((): Highcharts.SeriesOptionsType[] => {
@@ -44,6 +44,16 @@ export const ActualChart = ({ data }: Props) => {
     }));
   }, [data, chartLabels, legendVisibility]);
 
+  const categories = React.useMemo(() => {
+    return data?.arrayActualHH?.map((actual) => {
+      const hour = formatDateTime(`2026-02-06 ${actual}`, DATE_FORMATS.HOUR_FORMAT);
+      const minute = formatDateTime(`2026-02-06 ${actual}`, DATE_FORMATS.MINUTE_FORMAT);
+      return Number(minute) !== 0
+        ? `${hour}${t("actual.hour")}${minute}`
+        : `${hour}${t("actual.hour")}`;
+    });
+  }, [t, data?.arrayActualHH]);
+
   const handleLegendItemClick = React.useCallback((seriesIndex: number): boolean => {
     setLegendVisibility((prev) => {
       const newVisibility = { ...prev };
@@ -59,10 +69,11 @@ export const ActualChart = ({ data }: Props) => {
     }
     return getActualChartOptions({
       data,
+      categories,
       series: highchartsSeries,
       onLegendItemClick: handleLegendItemClick,
     });
-  }, [data, highchartsSeries, handleLegendItemClick]);
+  }, [data, categories, highchartsSeries, handleLegendItemClick]);
 
   React.useEffect(() => {
     if (data) {
@@ -72,7 +83,7 @@ export const ActualChart = ({ data }: Props) => {
 
   return (
     <div className="h-fulll">
-      <HighchartsReact highcharts={Highcharts} options={chartOptions} ref={chartRef} />
+      <HighchartsReact highcharts={Highcharts} options={chartOptions} ref={ref} />
     </div>
   );
 };

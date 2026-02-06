@@ -42,6 +42,9 @@ export type ADatePickerProps = {
    * @returns Formatted date string.
    */
   displayFormat?: (date: Date) => string;
+  classNames?: {
+    label?: string;
+  };
 };
 
 export type ADateRangePickerProps = {

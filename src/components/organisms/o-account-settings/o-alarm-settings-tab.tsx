@@ -38,10 +38,6 @@ export const OAlarmSettingsTab = <T extends AlarmSettingsFormData>({
               checked={field.value}
               size="sm"
               onCheckedChange={field.onChange}
-              className={`
-                border border-primary bg-white
-
-              `}
             />
           )}
         />

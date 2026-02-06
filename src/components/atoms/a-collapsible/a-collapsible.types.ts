@@ -26,4 +26,8 @@ export type ACollapsibleProps = {
    * @default undefined
    */
   className?: string;
+  classNames?: {
+    trigger: string;
+  };
+  duration?: number;
 };

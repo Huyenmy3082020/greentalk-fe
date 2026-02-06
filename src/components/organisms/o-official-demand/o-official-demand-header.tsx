@@ -1,3 +1,4 @@
+import React from "react";
 import { useTranslation } from "react-i18next";
 
 import { getCautionStyle } from "./o-official-demand.helper";
@@ -6,57 +7,108 @@ import { ARadioGroup, type ARadioItem } from "@/components/atoms/a-radio-group";
 import { MPointSelectPopup } from "@/components/molecules/m-popup/m-point-select-popup";
 import { Card, CardContent } from "@/components/ui/card";
 import { cn } from "@/lib/utils";
-import { type PointInfo } from "@/types";
+import { useODBaseQuery } from "@/services/hooks";
+import { type DemandPointSelect } from "@/types";
 
 interface PointSelectorProps {
-  points: Partial<PointInfo>[];
-  selectedPoint: string;
-  onSelectPoint: (pointId: string) => void;
+  currentPointSelected?: DemandPointSelect;
+  pointSelectedList: DemandPointSelect[];
+  onSelectPoint: (point?: DemandPointSelect) => void;
 }
 
 export const OfficialDemandHeader = ({
-  points,
-  selectedPoint,
+  currentPointSelected,
+  pointSelectedList,
   onSelectPoint,
 }: PointSelectorProps) => {
   const { t } = useTranslation("official-demand");
-  const pointOptions: ARadioItem[] = points?.map((point) => ({
-    id: String(point?.pointId),
-    label: String(point?.pointName),
-    value: String(point?.pointId),
-  }));
 
-  const { color, border, background, caution, message, backgroundMessage } = getCautionStyle(10);
+  const { data: officialDemandBase } = useODBaseQuery({
+    pathParams: {
+      pointId: currentPointSelected?.pointId,
+    },
+    options: {
+      enabled: !!currentPointSelected?.pointId,
+    },
+  });
+
+  const [openPointSelectPopup, setOpenPointSelectPopup] = React.useState<boolean>(false);
+
+  const hasAlert = React.useMemo(
+    () => officialDemandBase && !!currentPointSelected?.pointId,
+    [officialDemandBase, currentPointSelected?.pointId],
+  );
+
+  const pointOptions: ARadioItem[] = React.useMemo(
+    () =>
+      pointSelectedList?.map((point) => ({
+        id: String(point?.pointId),
+        label: String(point?.pointName),
+        value: String(point?.pointId),
+      })),
+    [pointSelectedList],
+  );
+
+  const hasSelectPoint = React.useMemo(
+    () => pointOptions && pointOptions?.length !== 0,
+    [pointOptions],
+  );
+
+  const { color, border, background, title, message, backgroundMessage } = React.useMemo(
+    () => getCautionStyle(officialDemandBase?.caution),
+    [officialDemandBase?.caution],
+  );
+
+  const handleChangePoint = (value: string) => {
+    const currentPoint = pointSelectedList?.find((point) => String(point.pointId) === value);
+    onSelectPoint(currentPoint);
+  };
 
   return (
     <Card className="py-4 border-none">
       <CardContent className="flex flex-col sm:flex-row gap-2 items-center justify-between px-4">
         <MPointSelectPopup
+          isFavorite
+          open={openPointSelectPopup}
+          onOpenChange={setOpenPointSelectPopup}
           classNames={{
             trigger: "max-sm:self-start",
           }}
         />
-        <div className="border border-gray-200 p-2 rounded-[8px]">
-          <ARadioGroup
-            value={selectedPoint}
-            onValueChange={onSelectPoint}
-            items={pointOptions}
-            variant="horizontal"
-          />
-        </div>
+
         <div
           className={cn(
-            "w-full sm:w-xs flex items-stretch rounded-lg overflow-hidden border border-border shadow-sm h-[58px]",
+            "border border-gray-200 p-2 rounded-[8px]",
+            hasSelectPoint ? "visible" : "invisible",
+          )}
+        >
+          <ARadioGroup
+            value={String(currentPointSelected?.pointId)}
+            onValueChange={handleChangePoint}
+            items={pointOptions}
+            variant="horizontal"
+            size="sm"
+            className="flex-wrap"
+            classNames={{
+              itemLabel: "truncate",
+            }}
+          />
+        </div>
+
+        <div
+          className={cn(
+            "flex items-stretch rounded-lg overflow-hidden border border-border shadow-sm h-[58px]",
+            hasAlert ? "visible" : "invisible",
             border,
           )}
         >
           <div
             className={cn(
-              "flex items-center justify-center px-2 font-medium text-white",
+              "min-w-[74px] flex items-center justify-center px-2 font-medium text-white",
               background,
             )}
           >
-            {caution === 0 ? "通常" : caution === 5 ? "注意" : caution === 10 ? "エラー!!" : "監視"}
+            {t(title)}
           </div>
           <div
             className={cn(

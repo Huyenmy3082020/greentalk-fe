@@ -5,7 +5,14 @@ export interface ODStatus {
   backgroundMessage: string;
   border: string;
   color: string;
+  title: string;
 }
+
+export type CautionLevel = 0 | 1 | 2 | 3 | 4 | 5 | 7 | 10;
+
+export type ODBaseData = {
+  caution: CautionLevel;
+};
 
 export interface ODAnticipationData {
   pointId: number;
@@ -25,15 +32,8 @@ export interface ODAnticipationData {
   aiValue: string; // "－"
 
   Interval: string; // "1800kW"
-  rate: string; // "0.0"
-
-  ngReason: string; // "success"
-
-  curYear: string; // "2026"
-  curMonth: string; // "01"
-  curDay: string; // "28"
-  curHour: string; // "18"
-  curMinute: string; // "56"
+  rate: string;
+  curDate: string;
 }
 
 export interface ODActualData {
@@ -42,15 +42,11 @@ export interface ODActualData {
   nameActual: string;
   unitActual: string;
 
-  actualSelectedDate1: string;
-  actualSelectedDate2?: string;
-  actualSelectedDate3?: string;
-  actualSelectedDate4?: string;
-  actualSelectedDate5?: string;
   actualDate: string;
-
   actualCount: number;
-  ngReason: string;
+
+  arrayDesiredValueActual: Array<number>;
+  arrayActualHH: string[];
 
   arrayValueActual0: Array<number>;
   arrayValueActual1?: Array<number>;
@@ -58,9 +54,12 @@ export interface ODActualData {
   arrayValueActual3?: Array<number>;
   arrayValueActual4?: Array<number>;
   arrayValueActual5?: Array<number>;
-  arrayDesiredValueActual: Array<number>;
 
-  arrayActualHH: string[];
+  actualSelectedDate1: string;
+  actualSelectedDate2?: string;
+  actualSelectedDate3?: string;
+  actualSelectedDate4?: string;
+  actualSelectedDate5?: string;
 }
 
 export interface ODActualLegendVisibility {
@@ -157,3 +156,11 @@ export const ODActualSeriesOrder = {
 
 export type ODActualSeriesOrderType = typeof ODActualSeriesOrder;
 export type ODChartColorsType = typeof ODChartColor;
+
+export type ODPathParams = {
+  pointId?: number;
+};
+
+export type ODActualRequestBody = {
+  dates: string[];
+};

@@ -3,7 +3,7 @@ import { useTranslation } from "react-i18next";
 
 import { getPointSelectPopupColumns } from "./m-point-select-columns";
 
-import type { DemandPointSelect } from "@/types";
+import type { DemandPointSelect, FavoritePointConfig, MenuIdType } from "@/types";
 import type { ColumnDef, Row } from "@tanstack/react-table";
 
 import { AButton } from "@/components/atoms/a-button";
@@ -12,14 +12,31 @@ import { Body2 } from "@/components/atoms/a-typography";
 import { Card, CardContent } from "@/components/ui/card";
 import { useTable } from "@/hooks";
 import { cn } from "@/lib/utils";
+import { useGetFavoritePointConfig } from "@/services/hooks";
 
 interface Props {
   isFavorite?: boolean;
   selectedPoints: DemandPointSelect[];
   onRemovePoint: (pointId: number) => void;
+  onAddPointsFavorite: (point: DemandPointSelect[]) => void;
+  demandType: MenuIdType;
 }
-export const MPointSelectedTable = ({ isFavorite, selectedPoints, onRemovePoint }: Props) => {
+export const MPointSelectedTable = ({
+  demandType,
+  isFavorite,
+  selectedPoints,
+  onRemovePoint,
+  onAddPointsFavorite,
+}: Props) => {
   const { t } = useTranslation("point-select-popup");
+
+  const { refetch: getPointsFavorite, isRefetching: isGetPointFavoriteLoading } =
+    useGetFavoritePointConfig({
+      demandType,
+      options: {
+        enabled: false,
+      },
+    });
 
   const handleDeletePoint = React.useCallback(
     (row: Row<DemandPointSelect>) => {
@@ -28,6 +45,29 @@ export const MPointSelectedTable = ({ isFavorite, selectedPoints, onRemovePoint 
     },
     [onRemovePoint],
   );
+
+  const handleGetFavoritePoint = async () => {
+    const { data } = await getPointsFavorite();
+    if (data) {
+      const pointsFavorite: DemandPointSelect[] = data.reduce(
+        (acc: DemandPointSelect[], point: FavoritePointConfig) => {
+          if (point.isFavorite) {
+            acc.push({
+              pointId: point.pointId,
+              pointName: point.pointName,
+              unitName: point.unitName,
+              menuItemId: point.menuItemId,
+              isFavorite: point.isFavorite,
+            });
+          }
+          return acc;
+        },
+        [],
+      );
+
+      onAddPointsFavorite(pointsFavorite);
+    }
+  };
 
   const columns = React.useMemo<ColumnDef<DemandPointSelect>[]>(
     () => getPointSelectPopupColumns({ t, mode: "Delete", onActionRow: handleDeletePoint }),
@@ -55,6 +95,8 @@ export const MPointSelectedTable = ({ isFavorite, selectedPoints, onRemovePoint 
             <AButton
               variant="outline"
               className={cn("border-primary text-primary float-right", "hover:text-primary")}
+              loading={isGetPointFavoriteLoading}
+              onClick={handleGetFavoritePoint}
             >
               {t("favoritePoints")}
             </AButton>

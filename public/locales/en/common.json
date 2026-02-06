@@ -278,5 +278,8 @@
   "checkboxTree": {
     "sub": "Sub"
   },
-  "weekdays": ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"]
+  "weekdays": ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"],
+  "chart": {
+    "loadingData": "Loading Data..."
+  }
 }

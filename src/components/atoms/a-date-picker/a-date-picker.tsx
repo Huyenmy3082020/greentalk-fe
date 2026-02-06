@@ -2,6 +2,7 @@
 
 import { CalendarDays } from "lucide-react";
 import * as React from "react";
+import { dateMatchModifiers } from "react-day-picker";
 import { useTranslation } from "react-i18next";
 
 import { AButton } from "../a-button";
@@ -29,17 +30,29 @@ export const ADatePicker = React.forwardRef<HTMLDivElement, ADatePickerProps>(
     className,
     required,
     displayFormat,
+    classNames,
     ...props
   }) => {
     const { t } = useTranslation("common");
     const [date, setDate] = React.useState<Date | undefined>(selected);
+
+    const isDisabled = selected && disabled ? dateMatchModifiers(selected, disabled) : false;
 
     const handleSelect = (date: Date | undefined) => {
       setDate(date);
       onSelect?.(date);
     };
     return (
-      <div className={cn("relative w-fit group", className)}>
+      <div
+        aria-disabled={isDisabled}
+        className={cn(
+          "relative w-fit group",
+          {
+            "mt-2.5": !!label,
+          },
+          className,
+        )}
+      >
         {label && (
           <AFieldLabel
             htmlFor={id}
@@ -66,6 +79,7 @@ export const ADatePicker = React.forwardRef<HTMLDivElement, ADatePickerProps>(
 
               // --- NHÓM 4: DISABLED ---
               "group-has-[:disabled]:text-muted-foreground",
+              classNames?.label,
             )}
           />
         )}
@@ -73,12 +87,14 @@ export const ADatePicker = React.forwardRef<HTMLDivElement, ADatePickerProps>(
         <Popover open={open} onOpenChange={onOpenChange}>
           <PopoverTrigger asChild>
             <AButton
+              disabled={isDisabled}
               variant="outline"
               id={id}
               className={cn(
                 "w-48 justify-between font-normal border-input ",
-                "hover:bg-transparent",
-                "group-hover:border-primary",
+                "group-hover:enabled:bg-transparent",
+                "group-hover:enabled:border-primary",
+                "disabled:text-muted-foreground disabled:border-input disabled:bg-gray-100",
                 className,
               )}
               {...props}
@@ -88,7 +104,11 @@ export const ADatePicker = React.forwardRef<HTMLDivElement, ADatePickerProps>(
                   ? displayFormat(date)
                   : date.toLocaleDateString()
                 : t("datePicker.selectDate")}
-              <CalendarDays className="h-4 w-4 opacity-50  group-hover:text-primary" />
+              <CalendarDays
+                className={cn("size-4  group-hover:enabled:text-primary", {
+                  "text-gray-400": isDisabled,
+                })}
+              />
             </AButton>
           </PopoverTrigger>
           <PopoverContent className="w-auto overflow-hidden p-0" align="start">

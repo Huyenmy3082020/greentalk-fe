@@ -6,10 +6,17 @@ import type { ACollapsibleProps } from "./a-collapsible.types";
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
 
 export const ACollapsible = React.forwardRef<HTMLDivElement, ACollapsibleProps>(
-  ({ children, trigger, open, onOpenChange, className, ...props }, ref) => {
+  (
+    { children, trigger, open, onOpenChange, className, classNames, duration = 0.35, ...props },
+    ref,
+  ) => {
     return (
       <Collapsible ref={ref} open={open} onOpenChange={onOpenChange} className={className}>
-        {trigger && <CollapsibleTrigger {...props}>{trigger}</CollapsibleTrigger>}
+        {trigger && (
+          <CollapsibleTrigger className={classNames?.trigger} {...props}>
+            {trigger}
+          </CollapsibleTrigger>
+        )}
 
         <CollapsibleContent forceMount>
           <AnimatePresence initial={false}>
@@ -25,7 +32,7 @@ export const ACollapsible = React.forwardRef<HTMLDivElement, ACollapsibleProps>(
                   y: 0,
                 }}
                 exit={{ height: 0, opacity: 0, "--mask-stop": "0%", y: 20 }}
-                transition={{ duration: 0.35, ease: "easeInOut" }}
+                transition={{ duration, ease: "easeInOut" }}
                 style={{
                   maskImage:
                     "linear-gradient(black var(--mask-stop), transparent var(--mask-stop))",

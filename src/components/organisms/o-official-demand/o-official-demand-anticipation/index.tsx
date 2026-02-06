@@ -1,48 +1,72 @@
+import React from "react";
 import { useTranslation } from "react-i18next";
 
 import { AnticipationChart } from "./anticipation-chart";
 import { StatsPanel } from "./stats-panel";
 
-import type { ODAnticipationData } from "@/types";
+import type { DemandPointSelect } from "@/types";
+import type HighchartsReact from "highcharts-react-official";
 
 import { H6 } from "@/components/atoms/a-typography";
 import { Card, CardContent } from "@/components/ui/card";
+import { DATE_FORMATS } from "@/lib/configs";
+import { formatDateTime } from "@/lib/format";
+import { useODAnticipationQuery } from "@/services/hooks";
 
 interface Props {
-  anticipationData: ODAnticipationData | null;
+  currentPointSelected?: DemandPointSelect;
 }
-export const OfficialDemandAnticipation = ({ anticipationData }: Props) => {
+export const OfficialDemandAnticipation = ({ currentPointSelected }: Props) => {
   const { t } = useTranslation("official-demand");
-  const formatCurrentTime = () => {
-    if (!anticipationData) return "";
-    const { curYear, curMonth, curDay, curHour, curMinute } = anticipationData;
+  const chartRef = React.useRef<HighchartsReact.RefObject>(null);
+
+  const { data, isLoading } = useODAnticipationQuery({
+    pathParams: {
+      pointId: currentPointSelected?.pointId,
+    },
+    options: {
+      // refetchInterval: 1 * 1000, // 1s
+      enabled: !!currentPointSelected?.pointId,
+    },
+  });
+
+  const formatCurrentTime = React.useCallback(() => {
+    if (!data?.curDate) return "";
     return t("anticipation.time", {
-      year: curYear,
-      month: curMonth,
-      day: curDay,
-      hour: String(curHour).padStart(2, "0"),
-      minute: String(curMinute).padStart(2, "0"),
+      date: formatDateTime(data?.curDate, DATE_FORMATS.DATE_TIME_YMD_HM_FORMAT),
     });
-  };
+  }, [t, data?.curDate]);
+
+  React.useEffect(() => {
+    const chart = chartRef.current?.chart;
+    if (!chart) return;
+
+    if (isLoading) {
+      chart.showLoading(t("chart.loadingData", { ns: "common" }));
+    } else {
+      chart.hideLoading();
+    }
+  }, [t, isLoading]);
+
   return (
     <div className="space-y-2">
       <div className="flex justify-between">
         <H6>
           {t("anticipation.title", {
-            pointName: anticipationData?.pointName || "",
-            from: anticipationData?.anticipationFrom || "",
-            to: anticipationData?.anticipationTo || "",
+            pointName: currentPointSelected?.pointName || "",
+            from: data?.anticipationFrom || "--:--",
+            to: data?.anticipationTo || "--:--",
           })}
-        </H6>{" "}
+        </H6>
         <H6>{formatCurrentTime()}</H6>
       </div>
       <Card className="py-4 h-auto">
         <CardContent className="px-4 flex flex-col items-center @3xl:flex-row gap-6 ">
           <div className="w-full @3xl:max-w-[calc(100%-274px-24px)]">
-            <AnticipationChart data={anticipationData} />
+            <AnticipationChart chartRef={chartRef} data={data} />
           </div>
           <div className="w-full @3xl:w-[274px] h-fit">
-            <StatsPanel data={anticipationData} />
+            <StatsPanel data={data} />
           </div>
         </CardContent>
       </Card>

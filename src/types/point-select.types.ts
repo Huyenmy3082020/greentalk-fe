@@ -1,3 +1,5 @@
+import type { MenuIdType } from "./account.types";
+
 export type DemandPointSelect = {
   pointId: number;
   pointName: string;
@@ -10,7 +12,7 @@ export type DemandPointSelect = {
 };
 
 export type DemandPointSelectQueryParams = {
-  demandType: string;
+  demandType: MenuIdType;
   groupId?: number;
   date?: string;
 };
@@ -29,13 +31,14 @@ export interface SavedPointSelection {
 
 export type PointSelectState = {
   selectedPoints: DemandPointSelect[];
-  pointsByScreen: Record<string, DemandPointSelect[]>;
-  currentScreenId: string | null;
+  pointsByScreen: Record<MenuIdType, DemandPointSelect[]>;
+  currentScreenId: MenuIdType | null;
 };
 
 export type PointSelectActions = {
-  initScreen: (screenId: string) => void;
+  initScreen: (menuId: MenuIdType) => void;
   addPoint: (point: DemandPointSelect) => boolean;
+  addPointsFavorite: (point: DemandPointSelect[]) => void;
   removePoint: (pointId: number) => void;
   confirmSelection: () => void;
 };

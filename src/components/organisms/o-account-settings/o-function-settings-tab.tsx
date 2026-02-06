@@ -18,10 +18,7 @@ import {
   AccordionTrigger,
 } from "@/components/ui/accordion";
 import { ROLE } from "@/lib/constants/role";
-import {
-  useGetFavoritePointConfig,
-  useGetSimpleGraphPointConfig,
-} from "@/services/hooks/use-config-account";
+import { useGetFavoritePointConfig, useGetSimpleGraphPointConfig } from "@/services/hooks";
 import { useAuthStore } from "@/stores";
 import { type FavoritePointConfig, MenuId } from "@/types";
 
@@ -60,11 +57,11 @@ export const OFunctionSettingsTab = ({
   const isAdministrator = user?.userType === ROLE.ADMINISTRATOR;
 
   // Fetch data using React Query hooks
-  const demandGraph30minQuery = useGetFavoritePointConfig(MenuId.DEMAND_30);
-  const demandGraph60minQuery = useGetFavoritePointConfig(MenuId.DEMAND_60);
-  const managementGraphQuery = useGetFavoritePointConfig(MenuId.PERFORMANCE);
-  const trendGraphQuery = useGetFavoritePointConfig(MenuId.TREND);
-  const officialDemandQuery = useGetFavoritePointConfig(MenuId.OFFICIAL_DEMAND);
+  const demandGraph30minQuery = useGetFavoritePointConfig({ demandType: MenuId.DEMAND_30 });
+  const demandGraph60minQuery = useGetFavoritePointConfig({ demandType: MenuId.DEMAND_60 });
+  const managementGraphQuery = useGetFavoritePointConfig({ demandType: MenuId.PERFORMANCE });
+  const trendGraphQuery = useGetFavoritePointConfig({ demandType: MenuId.TREND });
+  const officialDemandQuery = useGetFavoritePointConfig({ demandType: MenuId.OFFICIAL_DEMAND });
   const simpleGraphQuery = useGetSimpleGraphPointConfig();
 
   const isLoading =

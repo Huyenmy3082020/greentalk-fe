@@ -1,14 +1,19 @@
 {
   "actual": {
     "title": "[{{pointName}}]{{date}}のデマンド実績",
-    "comparisonDate": "比較日時選択"
+    "comparisonDate": "比較日時選択",
+    "today": "今日",
+    "targetValue": "目標値",
+    "hour": "時"
   },
   "anticipation": {
-    "title": "[{{pointName}}] {{from}}〜{{to}} のデマンド予測状況",
-    "time": "{{year}}年{{month}}月{{day}}日{{hour}}:{{minute}}現在"
+    "title": "[{{pointName}}] {{from}}～{{to}} のデマンド予測状況",
+    "time": "{{date}}現在"
   },
   "power": {
-    "title": "[{{pointName}}] 使用電力推移"
+    "title": "[{{pointName}}] 使用電力推移",
+    "zoom": "Zoom",
+    "oneDay": "1日"
   },
   "cautionMessage": {
     "0": "警報、ネットワーク異常は\n発生していません",
@@ -19,6 +24,11 @@
     "5": "ネットワーク異常発生中\nデータが取得できません",
     "7": "デマンド予測が行われていない\n可能性があります",
     "10": "現在の時間は監視されていません"
+  },
+  "cautionTitle": {
+    "normal": "通常",
+    "error": "エラー",
+    "notice": "注意"
   },
   "stats": {
     "utilizationRate": "使用率",

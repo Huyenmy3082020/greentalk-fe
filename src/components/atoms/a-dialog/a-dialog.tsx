@@ -40,6 +40,7 @@ export const ADialog = ({
   footer,
   classNames,
   trigger,
+  header,
   description,
 }: ADialogProps) => {
   const { t } = useTranslation("common");
@@ -66,15 +67,18 @@ export const ADialog = ({
         className={cn("rounded-2xl p-6 gap-6", className)}
         showCloseButton={showCloseButton}
       >
-        {/* Header */}
-        <DialogHeader>
-          {title && (
-            <DialogTitle>
-              <H6 className="text-foreground font-semibold">{title}</H6>
-            </DialogTitle>
-          )}
-          {description && <DialogDescription>{description}</DialogDescription>}
-        </DialogHeader>
+        {!header ? (
+          <DialogHeader>
+            {title && (
+              <DialogTitle>
+                <H6 className="text-foreground font-semibold">{title}</H6>
+              </DialogTitle>
+            )}
+            {description && <DialogDescription>{description}</DialogDescription>}
+          </DialogHeader>
+        ) : (
+          header
+        )}
 
         {/* Body Content */}
         {children}

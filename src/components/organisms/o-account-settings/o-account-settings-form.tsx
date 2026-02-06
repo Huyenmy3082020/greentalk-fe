@@ -23,12 +23,7 @@ import {
   // usePostSimpleGraphPointConfig,
 } from "@/services/hooks/use-config-account";
 import { useGetProfile } from "@/services/hooks/use-get-profile";
-import {
-  MenuId,
-  SECTION_TO_MENU_ID,
-  type EmailPointConfig,
-  type PointConfigRequest,
-} from "@/types";
+import { MenuId, SectionToMenuId, type EmailPointConfig, type PointConfigRequest } from "@/types";
 
 export const OAccountSettingsForm = () => {
   const { t } = useTranslation("account");
@@ -164,14 +159,14 @@ export const OAccountSettingsForm = () => {
     // Collect all favorite points requests
     const favoriteRequests = Object.entries(functionSettingsState.favoritePoints).flatMap(
       ([sectionId, pointIds]) => {
-        const menuId = SECTION_TO_MENU_ID[sectionId];
+        const menuId = SectionToMenuId[sectionId];
         if (!menuId) return [];
 
         return pointIds
           .map((pointIdStr) => {
             const pointId = parseInt(pointIdStr, 10);
             if (isNaN(pointId)) return null;
-            return { pointId, menuItemId: menuId as string };
+            return { pointId, menuItemId: menuId };
           })
           .filter((req): req is PointConfigRequest => req !== null);
       },
@@ -183,9 +178,9 @@ export const OAccountSettingsForm = () => {
       .map((pointIdStr) => {
         const pointId = parseInt(pointIdStr, 10);
         if (isNaN(pointId)) return null;
-        return { pointId, menuItemId: MenuId.SIMPLE_GRAPH as string };
+        return { pointId, menuItemId: MenuId.SIMPLE_GRAPH };
       })
-      .filter((req): req is PointConfigRequest => req !== null);
+      .filter((req) => req !== null);
     allRequests = [...allRequests, ...simpleGraphRequests];
 
     // Always call API (even with empty array to clear all points if needed)

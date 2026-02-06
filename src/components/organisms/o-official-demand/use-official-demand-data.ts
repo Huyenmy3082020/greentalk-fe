@@ -1,221 +1,30 @@
-import { useState, useEffect, useCallback } from "react";
+import React, { useState } from "react";
+import { useShallow } from "zustand/shallow";
 
-import {
-  ODChartColor,
-  type ODActualData,
-  type ODAnticipationData,
-  type ODChartColorsType,
-  type PointInfo,
-  type ODPowerData,
-} from "@/types";
-
-// Mock data for demonstration
-const mockPoints: Partial<PointInfo>[] = [
-  { pointId: 1, pointName: "積算電力量" },
-  { pointId: 2, pointName: "積算電力量1" },
-  { pointId: 3, pointName: "積算電力量2" },
-];
-
-const generateMockActualData = (): ODActualData => {
-  return {
-    pointName: "積算電力量",
-    actualSelectedDate1: "2026-01-28",
-
-    arrayValueActual1: [
-      99999.9, 99999.9, 99999.9, 99999.9, 99999.9, 99999.9, 99999.9, 99999.9, 99999.9, 99999.9,
-      99999.9, 99999.9, 99999.9, 99999.9, 99999.9, 99999.9, 99999.9, 99999.9, 99999.9, 99999.9,
-      99999.9, 99999.9, 99999.9, 99999.9, 99999.9, 99999.9, 99999.9, 99999.9, 99999.9, 99999.9,
-      99999.9, 99999.9, 99999.9, 99999.9, 99999.9, 99999.9, 99999.9, 99999.9, 99999.9, 99999.9,
-      99999.9, 99999.9, 99999.9, 99999.9, 99999.9, 99999.9, 99999.9, 99999.9,
-    ],
-
-    arrayValueActual0: [
-      9999.9, 99999.9, 99999.9, 9999.9, 999.9, 99999.9, 99999.9, 99999.9, 9999.9, 99999.9, 99999.9,
-      99999.9, 99999.9, 9999.9, 99999.9, 99999.9, 99999.9, 9999.9, 99999.9, 99999.9, 9999.9,
-      99999.9, 99999.9, 99999.9, 9999.9, 999.9, 999.9, 99999.9, 9999.9, 99999.9, 99999.9, 99999.9,
-      99999.9,
-    ],
-
-    actualDate: "1月29日",
-    ngReason: "success",
-
-    arrayActualHH: [
-      "00時",
-      "00時30分",
-      "01時",
-      "01時30分",
-      "02時",
-      "02時30分",
-      "03時",
-      "03時30分",
-      "04時",
-      "04時30分",
-      "05時",
-      "05時30分",
-      "06時",
-      "06時30分",
-      "07時",
-      "07時30分",
-      "08時",
-      "08時30分",
-      "09時",
-      "09時30分",
-      "10時",
-      "10時30分",
-      "11時",
-      "11時30分",
-      "12時",
-      "12時30分",
-      "13時",
-      "13時30分",
-      "14時",
-      "14時30分",
-      "15時",
-      "15時30分",
-      "16時",
-      "16時30分",
-      "17時",
-      "17時30分",
-      "18時",
-      "18時30分",
-      "19時",
-      "19時30分",
-      "20時",
-      "20時30分",
-      "21時",
-      "21時30分",
-      "22時",
-      "22時30分",
-      "23時",
-      "23時30分",
-    ],
-
-    pointId: 8,
-    unitActual: "kW",
-    nameActual: "積算電力量",
-    actualCount: 2,
-
-    arrayDesiredValueActual: [
-      200, 200, 300, 700, 600, 700, 700, 500, 600, 700, 80, 500, 700, 700, 700, 102, 400, 700,
-    ],
-  };
-};
+import { usePointSelectStore } from "@/stores";
+import { ODChartColor, type ODChartColorsType, MenuId, type DemandPointSelect } from "@/types";
 
 export function useOfficialDemandData() {
-  const [selectedPoint, setSelectedPoint] = useState<string>(String(mockPoints[0]?.pointId));
-  const [points] = useState<Partial<PointInfo>[]>(mockPoints);
-  const [anticipationData, setAnticipationData] = useState<ODAnticipationData | null>(null);
-  const [actualData, setActualData] = useState<ODActualData | null>(null);
-  const [powerData, setPowerData] = useState<ODPowerData | null>(null);
-  const [isLoading, setIsLoading] = useState(true);
+  const pointsByScreen = usePointSelectStore(useShallow((state) => state.pointsByScreen));
+  const pointSelectedList = pointsByScreen[MenuId.OFFICIAL_DEMAND];
+  console.log("pointSelectedList", pointSelectedList);
+
+  const [currentPointSelected, setCurrentPointSelected] = useState<DemandPointSelect>();
+
   const [colors] = useState<ODChartColorsType>(ODChartColor);
 
-  const loadData = useCallback(() => {
-    setIsLoading(true);
-
-    // Simulate API call delay
-    setTimeout(() => {
-      setAnticipationData({
-        pointName: "積算電力量",
-        arrayValueAnticipation: [
-          100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100,
-          100, 100, 100,
-        ],
-        anticipationTo: "19:00",
-        Interval: "1800kW",
-        desiredValue: "700.0kW",
-        ngReason: "success",
-        anticipationFrom: "18:30",
-        pointId: 8,
-        anticipationValue: "―kW",
-        curMonth: "01",
-        aiValue: "－",
-        nameAnticipation: "anticipation",
-        curYear: "2026",
-        rate: "100.0",
-        curMinute: "56",
-        curHour: "18",
-        arrayXAxisAnticipation: [
-          "0%",
-          "5%",
-          "10%",
-          "15%",
-          "20%",
-          "25%",
-          "30%",
-          "35%",
-          "40%",
-          "45%",
-          "50%",
-          "55%",
-          "60%",
-          "65%",
-          "70%",
-          "75%",
-          "80%",
-          "85%",
-          "90%",
-          "95%",
-          "100%",
-        ],
-        piValue: "99999.9kW",
-        curDay: "28",
-      });
-
-      setActualData(generateMockActualData());
-      setPowerData({
-        pointId: 8,
-        pointName: "積算電力量",
-        arrayPulseDataHourly: Array(48)
-          .fill(null)
-          .map(() => ({
-            pointId: 8,
-            pulseValueHour: 95 + Math.random() * 30,
-          })),
-        arrayPulseDataHourlyDataDate: Array(48)
-          .fill(null)
-          .map((_, i) => {
-            const date = new Date(2026, 0, 27, 0, 0, 0); // Start: 2026-01-27 00:00
-            date.setHours(date.getHours() + i);
-            const year = date.getFullYear();
-            const month = String(date.getMonth() + 1).padStart(2, "0");
-            const day = String(date.getDate()).padStart(2, "0");
-            const hour = String(date.getHours()).padStart(2, "0");
-            return `${year}-${month}-${day} ${hour}:00`;
-          }),
-        compensationData: Array(48)
-          .fill(null)
-          .map(() => 100 + Math.random() * 50),
-        unitElectric: "kWh",
-        ngReason: "success",
-      });
-      setIsLoading(false);
-    }, 500);
-  }, []);
-
-  useEffect(() => {
-    // eslint-disable-next-line react-hooks/set-state-in-effect
-    loadData();
-
-    // Auto-refresh every 30 seconds
-    const interval = setInterval(loadData, 30000);
-    return () => clearInterval(interval);
-  }, [loadData]);
-
-  const selectPoint = useCallback((pointId: string) => {
-    setSelectedPoint(pointId);
-  }, []);
+  React.useEffect(() => {
+    if (pointSelectedList?.length > 0) {
+      setCurrentPointSelected(pointSelectedList[0]);
+    } else {
+      setCurrentPointSelected(undefined);
+    }
+  }, [pointSelectedList]);
 
   return {
-    points,
-    selectedPoint,
-    selectPoint,
-    status,
-    anticipationData,
-    actualData,
-    powerData,
-    isLoading,
+    pointSelectedList,
+    currentPointSelected,
     colors,
-    refreshData: loadData,
+    onSelectPoint: setCurrentPointSelected,
   };
 }

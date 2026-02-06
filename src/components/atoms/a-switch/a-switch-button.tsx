@@ -9,8 +9,11 @@ export const ASwitchButton = ({ className, buttons, classNames, ...props }: ASwi
     <ASwitchWrapper permanent className={cn("w-60 inline-grid ", classNames?.wrapper)}>
       <ASwitch
         size="xl"
-        className={cn("w-full rounded-md p-1", className)}
-        thumbClassName={cn("rounded-[4px]", classNames?.thumbar)}
+        className={cn("w-full rounded-md p-1 border-none bg-slate-100", className)}
+        thumbClassName={cn(
+          "rounded-[4px] data-[state=checked]:bg-primary data-[state=unchecked]:bg-primary",
+          classNames?.thumbar,
+        )}
         {...props}
       />
       {buttons.map((button, index) => (

@@ -34,6 +34,10 @@ export type ARadioGroupProps = {
   className?: string;
   /** Item list in radio group */
   items?: ARadioItem[];
+  classNames?: {
+    item?: string;
+    itemLabel?: string;
+  };
 } & Omit<
   HTMLAttributes<HTMLDivElement>,
   "onChange" | "dir" | "value" | "defaultValue" | "disabled"

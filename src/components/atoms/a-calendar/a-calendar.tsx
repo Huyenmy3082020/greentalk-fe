@@ -15,7 +15,7 @@ const localeMap = { ja, vi, en: enUS } as const;
  * See {@link https://ui.shadcn.com/blocks/calendar} for more information.
  */
 export const ACalendar = React.forwardRef<HTMLDivElement, ACalendarProps>(
-  ({ selected, onSelect, numberOfMonths = 1, locale, formatters, ...props }) => {
+  ({ selected, onSelect, numberOfMonths = 1, locale, formatters, ...props }, _) => {
     const { i18n } = useTranslation();
     const dateLocale = locale ?? localeMap[i18n.language as keyof typeof localeMap] ?? ja;
 

@@ -1,21 +1,26 @@
+import { renderToStaticMarkup } from "react-dom/server";
+
 import type { ODActualData } from "@/types";
 import type Highcharts from "highcharts";
 
+import { AChartTooltip } from "@/components/atoms/a-chart";
 interface Props {
   data: ODActualData;
+  categories?: string[];
   series: Highcharts.SeriesOptionsType[];
   onLegendItemClick: (index: number) => boolean;
 }
 export const getActualChartOptions = ({
   data,
   series,
+  categories,
   onLegendItemClick,
 }: Props): Highcharts.Options => {
   return {
     chart: {
       type: "column",
       backgroundColor: "transparent",
-      height: 384,
+      height: 430,
       marginTop: 64,
       marginRight: 0,
       marginLeft: 74,
@@ -43,8 +48,7 @@ export const getActualChartOptions = ({
       },
     },
     xAxis: {
-      categories: data.arrayActualHH,
-      crosshair: true,
+      categories,
       lineColor: "var(--color-gray-200)",
       gridLineWidth: 0,
       labels: {
@@ -52,18 +56,17 @@ export const getActualChartOptions = ({
           fontSize: "12px",
           color: "var(--secondary-foreground)",
         },
-        step: 1,
       },
       tickInterval: 2,
     },
     yAxis: {
       min: 0,
-      lineColor: "#000000",
       lineWidth: 0,
       title: {
         text: data?.unitActual ?? "",
         style: {
-          fontSize: "11px",
+          fontSize: "12px",
+          color: "var(--color-secondary-foreground)",
         },
         align: "high",
         x: 30,
@@ -71,9 +74,6 @@ export const getActualChartOptions = ({
         rotation: 0,
       },
       labels: {
-        formatter: function () {
-          return this.value + "";
-        },
         style: {
           fontSize: "12px",
           color: "var(--secondary-foreground)",
@@ -81,25 +81,21 @@ export const getActualChartOptions = ({
       },
     },
     tooltip: {
-      borderRadius: 0,
       shared: true,
-      backgroundColor: "#FFFFFF",
-      borderColor: "#000000",
-      borderWidth: 1,
-      style: {
-        fontSize: "11px",
-      },
+      useHTML: true,
+      backgroundColor: "transparent",
+      borderWidth: 0,
+      shadow: false,
       formatter: function () {
-        let tooltip = `<b>${this.x}</b>時<br/>`;
-        this.points?.forEach((point) => {
-          tooltip += `
-          <span style="color:${point.color}">●</span>
-          ${point.series.name}:
-          <b>${point.y}${data.unitActual}</b><br/>
-        `;
-        });
-
-        return tooltip;
+        const items =
+          this.points?.map((p) => ({
+            name: p.series.name,
+            value: p.y as number,
+            color: p.color as string,
+          })) ?? [];
+        return renderToStaticMarkup(
+          <AChartTooltip title={`${this.category}`} items={items} unit={data.unitActual} />,
+        );
       },
     },
     plotOptions: {
