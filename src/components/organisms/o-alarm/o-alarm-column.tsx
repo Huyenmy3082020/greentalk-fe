@@ -28,7 +28,7 @@ export function getOAlarmListTableColumn({
         <ATableColumnHeader column={column} label={t("alarm.outbreakTime")} />
       ),
       cell: ({ getValue }) =>
-        formatDateTime(getValue<string>(), DATE_FORMATS.DISPLAY_WITH_TIME_V2) ??
+        formatDateTime(getValue<string>(), DATE_FORMATS.DISPLAY_WITH_TIME) ??
         TABLE_CONFIG.cellEmpty,
     },
     {
@@ -38,7 +38,7 @@ export function getOAlarmListTableColumn({
         <ATableColumnHeader column={column} label={t("alarm.restorationTime")} />
       ),
       cell: ({ getValue }) =>
-        formatDateTime(getValue<string>(), DATE_FORMATS.DISPLAY_WITH_TIME_V2) ??
+        formatDateTime(getValue<string>(), DATE_FORMATS.DISPLAY_WITH_TIME) ??
         TABLE_CONFIG.cellEmpty,
     },
     {
@@ -46,7 +46,7 @@ export function getOAlarmListTableColumn({
       minSize: 200,
       header: ({ column }) => <ATableColumnHeader column={column} label={t("alarm.checkTime")} />,
       cell: ({ getValue }) =>
-        formatDateTime(getValue<string>(), DATE_FORMATS.DISPLAY_WITH_TIME_V2) ??
+        formatDateTime(getValue<string>(), DATE_FORMATS.DISPLAY_WITH_TIME) ??
         TABLE_CONFIG.cellEmpty,
     },
     {
