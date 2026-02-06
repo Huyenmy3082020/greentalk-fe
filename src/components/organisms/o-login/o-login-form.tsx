@@ -14,7 +14,7 @@ import { MInputPassword } from "@/components/molecules/m-input-password";
 import { FieldGroup } from "@/components/ui/field";
 import { useI18nForm } from "@/hooks";
 import { encryptKey } from "@/lib/helpers/encrypt-helper";
-import { useAuth } from "@/services/hooks";
+import { useAuth } from "@/services/hooks/use-auth";
 
 export const OLoginForm = () => {
   const { t } = useTranslation("auth");

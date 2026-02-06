@@ -6,7 +6,7 @@ import { AButton } from "../a-button";
 import { ADropdown, type ADropdownGroup } from "../a-dropdown";
 
 import { cn } from "@/lib/utils";
-import { useAuth } from "@/services/hooks";
+import { useAuth } from "@/services/hooks/use-auth";
 
 export const ANavbarUser = () => {
   const { t } = useTranslation("common");

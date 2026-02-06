@@ -11,7 +11,7 @@ import type { ColumnDef } from "@tanstack/react-table";
 import { ATable, type ATableRowAction } from "@/components/atoms/a-table";
 import { useTable } from "@/hooks";
 import { ROLE } from "@/lib/constants";
-import { useAuth } from "@/services/hooks";
+import { useAuth } from "@/services/hooks/use-auth";
 interface OCyclePatternTableProps {
   data: CyclePattern[];
   isLoading: boolean;

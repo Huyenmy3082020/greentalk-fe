@@ -2,9 +2,9 @@ import { PlusIcon } from "lucide-react";
 import React from "react";
 import { useTranslation } from "react-i18next";
 
-import type { AButtonCreateProps } from "./a-button.types";
+import { AButton } from "./a-button";
 
-import { AButton } from "@/components/atoms/a-button";
+import type { AButtonCreateProps } from "./a-button.types";
 
 export const AButtonCreate = React.forwardRef<HTMLButtonElement, AButtonCreateProps>(
   ({ children, ...props }, ref) => {
