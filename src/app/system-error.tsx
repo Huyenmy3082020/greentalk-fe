@@ -45,7 +45,7 @@ const SystemError = () => {
             </div>
 
             <Subtitle1 className="h-[200px] overflow-auto rounded-md border border-border px-3 py-2 text-sm leading-6 whitespace-normal font-normal">
-              {state?.message}
+              {JSON.stringify(state?.message)}
             </Subtitle1>
           </div>
         </div>
