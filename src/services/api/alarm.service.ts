@@ -25,8 +25,12 @@ export const alarmService = {
   /**
    * alarm update confirm
    */
-  async updateConfirmAlarm(body: UpdateAlarmConfirmBody): Promise<void> {
-    await put<void>(API_ENDPOINTS.ALARM.UPDATE_CONFIRM, {}, { params: { eventId: body.eventId } });
+  async updateConfirmAlarm(body: UpdateAlarmConfirmBody): Promise<ApiResponse<void>> {
+    return await put<void>(
+      API_ENDPOINTS.ALARM.UPDATE_CONFIRM,
+      {},
+      { params: { eventId: body.eventId } },
+    );
   },
 
   /**

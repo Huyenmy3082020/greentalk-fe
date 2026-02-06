@@ -2,6 +2,8 @@ import { format, isValid } from "date-fns";
 
 import { DATE_FORMATS } from "./configs/date-format";
 
+import type { TFunction } from "i18next";
+
 export function formatDate(
   date: Date | string | number | undefined,
   opts: Intl.DateTimeFormatOptions = {},
@@ -50,14 +52,15 @@ export function formatDateTime(
 }
 
 /**
- * Format date with Japanese weekday.
+ * Format date with localized weekday from i18n.
  * @param date - Date to format.
+ * @param t - Translation function from useTranslation().
  * @returns Formatted string like "2025-10-11 （土）".
  */
-export function formatDateWithJapaneseWeekday(date: Date | undefined): string {
+export function formatDateWithWeekday(date: Date | undefined, t: TFunction): string {
   if (!date || !isValid(date)) return "";
 
-  const weekdays = ["日", "月", "火", "水", "木", "金", "土"];
+  const weekdays = t("common:weekdays", { returnObjects: true }) as string[];
   const y = date.getFullYear();
   const m = String(date.getMonth() + 1).padStart(2, "0");
   const d = String(date.getDate()).padStart(2, "0");

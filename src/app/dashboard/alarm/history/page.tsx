@@ -2,7 +2,7 @@ import { parseAsArrayOf, parseAsInteger, parseAsString, useQueryStates } from "n
 
 import type { AlarmFilterQuery } from "@/types";
 
-import { DEFAULT_ALARM_FILTER } from "@/components/organisms/o-alarm/alarm-filter-defaults";
+import { DEFAULT_ALARM_FILTER } from "@/components/organisms/o-alarm/o-alarm-filter-defaults";
 import { OAlarmTable } from "@/components/organisms/o-alarm/o-alarm-table";
 import { useAlarmListQuery } from "@/services/hooks";
 

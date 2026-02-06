@@ -6,9 +6,10 @@ import type { AlarmFilterQuery } from "@/types";
 
 import { AButton, AButtonFilter } from "@/components/atoms/a-button";
 import { ADatePicker } from "@/components/atoms/a-date-picker";
-import { DEFAULT_ALARM_FILTER } from "@/components/organisms/o-alarm/alarm-filter-defaults";
+import { DEFAULT_ALARM_FILTER } from "@/components/organisms/o-alarm/o-alarm-filter-defaults";
+import { DATE_FORMATS } from "@/lib/configs";
 import { handleError } from "@/lib/error-handler";
-import { formatDateTime, formatDateWithJapaneseWeekday } from "@/lib/format";
+import { formatDateTime, formatDateWithWeekday } from "@/lib/format";
 import { useAlarmMutations } from "@/services/hooks";
 
 interface OAlarmToolbarActionsProps {
@@ -24,7 +25,7 @@ export const OAlarmToolbarActions = ({
   filter,
   onFilterChange,
 }: OAlarmToolbarActionsProps) => {
-  const { t } = useTranslation("alarm");
+  const { t } = useTranslation(["alarm", "common"]);
 
   // Initialize from default filter values
   const [startDate, setStartDate] = React.useState<Date | undefined>(
@@ -38,10 +39,28 @@ export const OAlarmToolbarActions = ({
       : new Date(DEFAULT_ALARM_FILTER.toAlertOutbreakTime),
   );
 
+  // Normalize start date to 00:00:00
+  const handleStartDateSelect = (date: Date | undefined) => {
+    if (date) {
+      date.setHours(0, 0, 0, 0);
+    }
+    setStartDate(date);
+  };
+
+  // Normalize end date to 23:59:59
+  const handleEndDateSelect = (date: Date | undefined) => {
+    if (date) {
+      date.setHours(23, 59, 59, 999);
+    }
+    setEndDate(date);
+  };
+
   const handleSearch = () => {
     onFilterChange({
-      fromAlertOutbreakTime: startDate ? formatDateTime(startDate, "yyyy/MM/dd HH:mm:ss") : "",
-      toAlertOutbreakTime: endDate ? formatDateTime(endDate, "yyyy/MM/dd HH:mm:ss") : "",
+      fromAlertOutbreakTime: startDate
+        ? formatDateTime(startDate, DATE_FORMATS.DISPLAY_WITH_TIME)
+        : "",
+      toAlertOutbreakTime: endDate ? formatDateTime(endDate, DATE_FORMATS.DISPLAY_WITH_TIME) : "",
     });
   };
 
@@ -53,9 +72,9 @@ export const OAlarmToolbarActions = ({
         ...filter,
         groupId: filter.groupId === 0 ? null : filter.groupId,
         fromAlertOutbreakTime: startDate
-          ? formatDateTime(startDate, "yyyy/MM/dd HH:mm:ss.SSS")
+          ? formatDateTime(startDate, DATE_FORMATS.API_WITH_TIME)
           : "",
-        toAlertOutbreakTime: endDate ? formatDateTime(endDate, "yyyy/MM/dd HH:mm:ss.SSS") : "",
+        toAlertOutbreakTime: endDate ? formatDateTime(endDate, DATE_FORMATS.API_WITH_TIME) : "",
       };
       const blob = await downloadAlarm(downloadFilter);
       const url = window.URL.createObjectURL(new Blob([blob]));
@@ -84,11 +103,11 @@ export const OAlarmToolbarActions = ({
           <ADatePicker
             label={t("startDate")}
             selected={startDate}
-            onSelect={setStartDate}
-            disabled={{ after: today }}
+            onSelect={handleStartDateSelect}
+            disabled={{ after: endDate ?? today }}
             calendarProps={{ toMonth: today }}
             className="sm:w-[232px] w-full"
-            displayFormat={formatDateWithJapaneseWeekday}
+            displayFormat={(date) => formatDateWithWeekday(date, t)}
           />
           <span className="w-4 h-10 md:flex items-center justify-center text-gray-400 text-base leading-5 hidden">
             ～
@@ -96,11 +115,11 @@ export const OAlarmToolbarActions = ({
           <ADatePicker
             label={t("endDate")}
             selected={endDate}
-            onSelect={setEndDate}
-            disabled={{ after: today }}
+            onSelect={handleEndDateSelect}
+            disabled={{ before: startDate, after: today }}
             calendarProps={{ toMonth: today }}
             className="sm:w-[232px] w-full"
-            displayFormat={formatDateWithJapaneseWeekday}
+            displayFormat={(date) => formatDateWithWeekday(date, t)}
           />
         </div>
         <AButton className="flex-1 md:flex-none" onClick={handleSearch}>

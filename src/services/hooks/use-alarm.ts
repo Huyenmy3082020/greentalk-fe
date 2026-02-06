@@ -2,6 +2,7 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 
 import { alarmService } from "../api";
 
+import type { ApiResponse } from "@/types";
 import type {
   AlarmFilterQuery,
   AlarmListResponse,
@@ -10,6 +11,7 @@ import type {
 
 import { QUERY_KEYS } from "@/lib/configs";
 import { handleError } from "@/lib/error-handler";
+import { notification } from "@/lib/notification";
 
 export const useAlarmListQuery = (filter: AlarmFilterQuery) => {
   const query = useQuery<AlarmListResponse>({
@@ -38,7 +40,8 @@ export const useAlarmMutations = () => {
   };
   const updateConfirmMutation = useMutation({
     mutationFn: (body: UpdateAlarmConfirmBody) => alarmService.updateConfirmAlarm(body),
-    onSuccess: async () => {
+    onSuccess: async (data: ApiResponse<void>) => {
+      notification.success(data?.message);
       await invalidateAlarmList();
     },
     onError: (error) => {
