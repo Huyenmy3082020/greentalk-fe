@@ -22,7 +22,7 @@ export const OAlarmConfirmDialog = ({
   const { t } = useTranslation("alarm");
   const { t: tCommon } = useTranslation("common");
 
-  const isConfirmed = alarm?.alertConfirmed;
+  const isConfirmed = !alarm?.alertConfirmed;
 
   const title = isConfirmed ? t("unconfirmTitle") : t("confirmTitle");
 
@@ -48,7 +48,7 @@ export const OAlarmConfirmDialog = ({
       title={title}
       description={description}
       actionText={actionText}
-      cancelText={t("cancel")}
+      cancelText={tCommon("button.cancel")}
       onAction={handleSubmit}
       isLoading={isLoading}
       variant={"destructive"}

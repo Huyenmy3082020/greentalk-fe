@@ -7,6 +7,10 @@ import { AMultiSelect } from "@/components/atoms/a-multi-select";
 import { ASelect, type ASelectOption } from "@/components/atoms/a-select";
 import { MCardFilter } from "@/components/molecules/m-card-filter";
 import { DEFAULT_ALARM_FILTER } from "@/components/organisms/o-alarm/alarm-filter-defaults";
+import {
+  getAlertLevelOptions,
+  getConfirmStatusOptions,
+} from "@/components/organisms/o-alarm/o-alarm-helper";
 import { usePointGroupQuery } from "@/services/hooks";
 
 interface AlarmFilterProps {
@@ -33,23 +37,9 @@ export const OAlarmFilter: React.FC<AlarmFilterProps> = ({
     }
   }, [open, filter]);
 
-  const alertLevelOptions: ASelectOption[] = React.useMemo(
-    () => [
-      { value: "100", label: t("list:detail.alarmSettings.alarmLevel1") },
-      { value: "200", label: t("list:detail.alarmSettings.alarmLevel2") },
-      { value: "300", label: t("list:detail.alarmSettings.alarmLevel3") },
-      { value: "400", label: t("list:detail.alarmSettings.alarmLevel4") },
-    ],
-    [t],
-  );
+  const alertLevelOptions = React.useMemo(() => getAlertLevelOptions(t), [t]);
 
-  const confirmedOptions: ASelectOption[] = React.useMemo(
-    () => [
-      { value: "0", label: t("alarm:confirmOptions.unconfirmed") },
-      { value: "1", label: t("alarm:confirmOptions.confirmed") },
-    ],
-    [t],
-  );
+  const confirmedOptions = React.useMemo(() => getConfirmStatusOptions(t), [t]);
 
   const groups = usePointGroupQuery();
 

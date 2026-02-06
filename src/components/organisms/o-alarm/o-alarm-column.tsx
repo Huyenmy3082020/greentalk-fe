@@ -1,3 +1,4 @@
+import { getAlertLevelLabel } from "./o-alarm-helper";
 import { OAlarmRowAction } from "./o-alarm-row-action";
 
 import type { Alarm } from "@/types/alarm.type";
@@ -6,7 +7,9 @@ import type { TFunction } from "i18next";
 
 import { ATableColumnHeader } from "@/components/atoms/a-table";
 import { Body2 } from "@/components/atoms/a-typography";
+import { DATE_FORMATS } from "@/lib/configs";
 import { TABLE_CONFIG } from "@/lib/configs/table";
+import { formatDateTime } from "@/lib/format";
 
 interface GetOAlarmListTableColumnProps {
   t: TFunction;
@@ -24,7 +27,9 @@ export function getOAlarmListTableColumn({
       header: ({ column }) => (
         <ATableColumnHeader column={column} label={t("alarm.outbreakTime")} />
       ),
-      cell: ({ getValue }) => getValue<string>() ?? TABLE_CONFIG.cellEmpty,
+      cell: ({ getValue }) =>
+        formatDateTime(getValue<string>(), DATE_FORMATS.DISPLAY_WITH_TIME_V2) ??
+        TABLE_CONFIG.cellEmpty,
     },
     {
       accessorKey: "alertRestorationTime",
@@ -32,13 +37,17 @@ export function getOAlarmListTableColumn({
       header: ({ column }) => (
         <ATableColumnHeader column={column} label={t("alarm.restorationTime")} />
       ),
-      cell: ({ getValue }) => getValue<string | null>() ?? TABLE_CONFIG.cellEmpty,
+      cell: ({ getValue }) =>
+        formatDateTime(getValue<string>(), DATE_FORMATS.DISPLAY_WITH_TIME_V2) ??
+        TABLE_CONFIG.cellEmpty,
     },
     {
       accessorKey: "alertCheckTime",
       minSize: 200,
       header: ({ column }) => <ATableColumnHeader column={column} label={t("alarm.checkTime")} />,
-      cell: ({ getValue }) => getValue<string | null>() ?? TABLE_CONFIG.cellEmpty,
+      cell: ({ getValue }) =>
+        formatDateTime(getValue<string>(), DATE_FORMATS.DISPLAY_WITH_TIME_V2) ??
+        TABLE_CONFIG.cellEmpty,
     },
     {
       accessorKey: "alertLevel",
@@ -46,7 +55,8 @@ export function getOAlarmListTableColumn({
       header: ({ column }) => <ATableColumnHeader column={column} label={t("alarm.level")} />,
       cell: ({ getValue }) => {
         const level = getValue<number>();
-        return level ? <Body2>警報レベル {level}</Body2> : TABLE_CONFIG.cellEmpty;
+        const label = getAlertLevelLabel(t, level);
+        return label ? <Body2>{label}</Body2> : TABLE_CONFIG.cellEmpty;
       },
     },
     {

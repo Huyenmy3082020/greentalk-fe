@@ -36,6 +36,12 @@ export type ADatePickerProps = {
   className?: string;
   id?: string;
   required?: boolean;
+  /**
+   * Custom format function for displaying the selected date.
+   * @param date - The selected date.
+   * @returns Formatted date string.
+   */
+  displayFormat?: (date: Date) => string;
 };
 
 export type ADateRangePickerProps = {
