@@ -66,7 +66,7 @@ export const OPointListTable = ({ data, isLoading, filter, setFilter }: OPointLi
     data: data,
     columns,
     pageCount: 1,
-    getRowId: (row) => String(row.pointId) + String(row.pointType),
+    getRowId: (row) => String(row.pointId) + String(row.pointTypeName),
     shallow: false,
     clearOnDefault: true,
     defaultColumn: {

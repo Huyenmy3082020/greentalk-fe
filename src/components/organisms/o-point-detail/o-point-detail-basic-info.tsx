@@ -49,17 +49,14 @@ export const OPointDetailBasicInfo = ({ basicInfo }: Props) => {
         <Separator className="bg-gray-200" />
         <div className="flex items-start gap-2">
           <Subtitle1 className="w-[120px] text-slate-900">{t("detail.basicInfo.group")}</Subtitle1>
-          <Subtitle1 className="text-secondary-foreground">
-            {basicInfo?.group1 ?? EMPTY_DATA}{" "}
-          </Subtitle1>
+
+          <div className="flex items-center text-secondary-foreground">
+            <span className="pr-3 font-medium">{basicInfo?.group2 ?? EMPTY_DATA}</span>
+            <div className="mx-2 h-7 border-l border-gray-300" />
+            <span className="pl-3">{basicInfo?.group1 ?? EMPTY_DATA}</span>
+          </div>
         </div>
         <Separator className="bg-gray-200" />
-        <div className="flex items-start gap-2">
-          <Subtitle1 className="w-[120px] text-slate-900">{t("detail.basicInfo.group")}</Subtitle1>
-          <Subtitle1 className="text-secondary-foreground">
-            {basicInfo?.group2 ?? EMPTY_DATA}{" "}
-          </Subtitle1>
-        </div>
       </Card>
     </div>
   );

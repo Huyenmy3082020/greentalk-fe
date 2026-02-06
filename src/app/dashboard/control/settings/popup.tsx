@@ -39,7 +39,7 @@ export default function ControlSettingsPopupPage() {
     update({
       pointId: Number(params.id),
       settingValue: String(settingValue),
-      pointType: data?.pointTypeName || "",
+      pointTypeName: data?.pointTypeName || "",
       significantL: data?.significantL || "",
       significantR: data?.significantR || "",
       value: "",

@@ -67,7 +67,7 @@ export function getOPointListTableColumn({
       enableHiding: false,
       minSize: 124,
       cell: ({ row }) => {
-        const pointType = row?.original?.pointType;
+        const pointType = row?.original?.pointTypeName;
         return (
           <div className="flex justify-between items-center gap-2">
             <Body2>{pointType ?? TABLE_CONFIG.cellEmpty}</Body2>
@@ -96,7 +96,7 @@ export function getOPointListTableColumn({
 
         const isIcon = canShowDoControlIcon(point, canViewIndividual);
         const pointId = point.pointId;
-        const pointType = point.pointType;
+        const pointType = point.pointTypeName;
 
         return (
           <div className="flex justify-between items-center gap-2">
@@ -161,7 +161,7 @@ export function getOPointListTableColumn({
 
         const pointId = row?.original?.pointId;
         const showIcon = canShowAnalogControlIcon(row.original, canViewPointDetail);
-        const pointType = row?.original?.pointType;
+        const pointType = row?.original?.pointTypeName;
         return (
           <div className="flex justify-between items-center gap-2 ">
             <Body2>{analogValue ?? TABLE_CONFIG.cellEmpty}</Body2>

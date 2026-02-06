@@ -94,7 +94,7 @@ function isDigitalPoint(type?: string): boolean {
 }
 
 export function mapPointStatusI18n(point: PointListPage, t: TFunction): PointCellDisplay {
-  if (isDigitalPoint(point.pointType)) {
+  if (isDigitalPoint(point.pointTypeName)) {
     return (
       resolveDigitalPointStatus(point, t) ?? {
         text: TABLE_CONFIG.cellEmpty,
@@ -123,7 +123,7 @@ export function mapPointStatusI18n(point: PointListPage, t: TFunction): PointCel
 //  point_dummy = 0 (real point)
 //  point_lock = 0 (unlocked)
 export function canShowDoControlIcon(point: PointListPage, canViewIndividual: boolean): boolean {
-  if (point.pointType !== PointType.DO) {
+  if (point.pointTypeName !== PointType.DO) {
     return false;
   }
 
@@ -162,7 +162,7 @@ export function canShowAnalogControlIcon(
   point: PointListPage,
   canViewPointDetail: boolean,
 ): boolean {
-  if (point.pointType !== PointType.AO && point.pointType !== PointType.AO_ENUM) {
+  if (point.pointTypeName !== PointType.AO && point.pointTypeName !== PointType.AO_ENUM) {
     return false;
   }
 
@@ -211,12 +211,14 @@ export function canShowAnalogControlIcon(
   let color: string | undefined;
   let backColor: string | undefined;
 
-  if (point.pointType?.includes(PointType.DI)) {
+  if (point.pointTypeName?.includes(PointType.DI)) {
     const di = point.pointStatusDi1;
     const idi = point.pointStatusDi2;
 
     const diText = mapValueText(di?.value);
-    const idiText = point.pointType?.includes(PointType.iDI) ? `/${mapValueText(idi?.value)}` : "";
+    const idiText = point.pointTypeName?.includes(PointType.iDI)
+      ? `/${mapValueText(idi?.value)}`
+      : "";
 
     parts.push(`Di: ${diText}${idiText}`);
 
@@ -224,7 +226,7 @@ export function canShowAnalogControlIcon(
     backColor = di?.backColor || undefined;
   }
 
-  if (point.pointType?.includes(PointType.DO)) {
+  if (point.pointTypeName?.includes(PointType.DO)) {
     const s = point.pointStatusDo;
 
     parts.push(`Do: ${mapValueText(s?.value)}`);
