@@ -6,7 +6,7 @@
     "level": "Alert Level",
     "message": "Alert Details",
     "pointName": "Name",
-    "confirmUser": "Confirm By"
+    "confirmUser": "Confirmed By"
   },
   "startDate": "Start Date",
   "endDate": "End Date",

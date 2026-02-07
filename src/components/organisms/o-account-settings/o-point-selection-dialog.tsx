@@ -11,6 +11,7 @@ import { APageLoading } from "@/components/atoms/a-loading";
 import { Body2, ButtonText, Subtitle1 } from "@/components/atoms/a-typography";
 import { Checkbox } from "@/components/ui/checkbox";
 import { ScrollArea } from "@/components/ui/scroll-area";
+import { MAX_SELECTED_POINTS_DEFAULT, MAX_SELECTED_POINTS_TREND } from "@/lib/constants";
 import { cn } from "@/lib/utils";
 
 interface GraphSection {
@@ -95,7 +96,46 @@ export const OPointSelectionDialog = ({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [open, isLoading, initialSelectedPoints]);
 
+  /**
+   * Handle checkbox change event
+   * Includes validation for:
+   * 1. Quantity limit (Trend: 8, Others: 5)
+   * 2. Unit consistency (Demand 30/60 must have same unit)
+   *
+   * @param sectionId - The ID of the graph section
+   * @param pointId - The ID of the point
+   * @param checked - The new checked state
+   */
   const handleCheckboxChange = (sectionId: string, pointId: string, checked: boolean) => {
+    if (checked) {
+      const currentSelection = selectedPoints[sectionId] || [];
+
+      // Check for quantity limit
+      if (sectionId === "trendGraph") {
+        if (currentSelection.length >= MAX_SELECTED_POINTS_TREND) {
+          return;
+        }
+      } else {
+        if (currentSelection.length >= MAX_SELECTED_POINTS_DEFAULT) {
+          return;
+        }
+      }
+
+      if (
+        (sectionId === "demandGraph30min" || sectionId === "demandGraph60min") &&
+        currentSelection.length > 0
+      ) {
+        const sectionPoints = sectionsData[sectionId] || [];
+        const newPoint = sectionPoints.find((p) => String(p.pointId) === pointId);
+        const firstSelectedId = currentSelection[0];
+        const firstSelectedPoint = sectionPoints.find((p) => String(p.pointId) === firstSelectedId);
+
+        if (newPoint && firstSelectedPoint && newPoint.unitName !== firstSelectedPoint.unitName) {
+          return;
+        }
+      }
+    }
+
     setSelectedPoints((prev) => {
       const currentSelection = prev[sectionId] || [];
       if (checked) {

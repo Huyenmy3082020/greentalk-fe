@@ -60,7 +60,7 @@ export function getOAlarmListTableColumn({
       },
     },
     {
-      accessorKey: "eventMessage",
+      accessorKey: "eventTitle",
       minSize: 220,
       header: ({ column }) => <ATableColumnHeader column={column} label={t("alarm.message")} />,
       cell: ({ getValue }) => <Body2>{getValue<string>() ?? TABLE_CONFIG.cellEmpty}</Body2>,

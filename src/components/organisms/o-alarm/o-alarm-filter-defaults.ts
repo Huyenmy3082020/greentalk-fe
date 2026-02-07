@@ -12,7 +12,7 @@ const sevenDaysAgo = currentTime - SEVEN_DAYS_MS;
  * Default values for alarm filter
  * Used in both page initial state and filter reset
  */
-export const DEFAULT_ALARM_FILTER: AlarmFilterQuery = {
+export const defaultAlarmFilter: AlarmFilterQuery = {
   groupId: null,
   levels: [],
   toAlertOutbreakTime: formatDateTime(currentTime, DATE_FORMATS.DISPLAY_WITH_TIME),

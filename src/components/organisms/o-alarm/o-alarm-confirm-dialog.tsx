@@ -22,7 +22,7 @@ export const OAlarmConfirmDialog = ({
   const { t } = useTranslation("alarm");
   const { t: tCommon } = useTranslation("common");
 
-  const isConfirmed = !alarm?.alertConfirmed;
+  const isConfirmed = alarm?.alertConfirmed;
 
   const title = isConfirmed ? t("unconfirmTitle") : t("confirmTitle");
 

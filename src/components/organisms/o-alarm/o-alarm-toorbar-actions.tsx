@@ -6,7 +6,7 @@ import type { AlarmFilterQuery } from "@/types";
 
 import { AButton, AButtonFilter } from "@/components/atoms/a-button";
 import { ADatePicker } from "@/components/atoms/a-date-picker";
-import { DEFAULT_ALARM_FILTER } from "@/components/organisms/o-alarm/o-alarm-filter-defaults";
+import { defaultAlarmFilter } from "@/components/organisms/o-alarm/o-alarm-filter-defaults";
 import { DATE_FORMATS } from "@/lib/configs";
 import { handleError } from "@/lib/error-handler";
 import { formatDateTime, formatDateWithWeekday } from "@/lib/format";
@@ -31,12 +31,12 @@ export const OAlarmToolbarActions = ({
   const [startDate, setStartDate] = React.useState<Date | undefined>(
     filter.fromAlertOutbreakTime
       ? new Date(filter.fromAlertOutbreakTime)
-      : new Date(DEFAULT_ALARM_FILTER.fromAlertOutbreakTime),
+      : new Date(defaultAlarmFilter.fromAlertOutbreakTime),
   );
   const [endDate, setEndDate] = React.useState<Date | undefined>(
     filter.toAlertOutbreakTime
       ? new Date(filter.toAlertOutbreakTime)
-      : new Date(DEFAULT_ALARM_FILTER.toAlertOutbreakTime),
+      : new Date(defaultAlarmFilter.toAlertOutbreakTime),
   );
 
   // Normalize start date to 00:00:00

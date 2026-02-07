@@ -6,7 +6,7 @@ import type { AlarmFilterQuery } from "@/types";
 import { AMultiSelect } from "@/components/atoms/a-multi-select";
 import { ASelect, type ASelectOption } from "@/components/atoms/a-select";
 import { MCardFilter } from "@/components/molecules/m-card-filter";
-import { DEFAULT_ALARM_FILTER } from "@/components/organisms/o-alarm/o-alarm-filter-defaults";
+import { defaultAlarmFilter } from "@/components/organisms/o-alarm/o-alarm-filter-defaults";
 import {
   getAlertLevelOptions,
   getConfirmStatusOptions,
@@ -57,8 +57,14 @@ export const OAlarmFilter: React.FC<AlarmFilterProps> = ({
   }, [draftFilter, onFilter]);
 
   const handleReset = React.useCallback(() => {
-    setDraftFilter(DEFAULT_ALARM_FILTER);
-  }, []);
+    const newFilter = {
+      ...defaultAlarmFilter,
+      toAlertOutbreakTime: filter.toAlertOutbreakTime,
+      fromAlertOutbreakTime: filter.fromAlertOutbreakTime,
+    } as any;
+    setDraftFilter(newFilter);
+    onFilter(newFilter);
+  }, [filter, onFilter]);
 
   const updateDraftFilter = React.useCallback(
     <K extends keyof AlarmFilterQuery>(key: K, value: AlarmFilterQuery[K]) => {
@@ -97,8 +103,8 @@ export const OAlarmFilter: React.FC<AlarmFilterProps> = ({
       />
       <AMultiSelect
         id="levels"
-        label={t("level")}
-        placeholder={t("level")}
+        label={t("alarm.level")}
+        placeholder={t("alarm.level")}
         options={alertLevelOptions}
         showSearch={false}
         selected={draftFilter.levels.map(String)}

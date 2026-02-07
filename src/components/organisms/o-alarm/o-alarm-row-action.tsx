@@ -17,9 +17,9 @@ export const OAlarmRowAction: React.FC<OAlarmRowActionProps> = ({ alarm, onUpdat
   const options = [
     {
       key: "toggle-confirm",
-      label: popupType === 1 ? t("confirm") : t("unconfirm"),
+      label: popupType === 0 ? t("confirm") : t("unconfirm"),
       icon:
-        popupType === 1 ? (
+        popupType === 0 ? (
           <Check className="mr-2 size-4 text-primary" />
         ) : (
           <CornerUpLeft className="mr-2 size-4" />
