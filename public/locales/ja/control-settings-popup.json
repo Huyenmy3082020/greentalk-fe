@@ -32,5 +32,14 @@
     "inspection": "点検・離脱中",
     "lock": "操作ロック中",
     "illegal": "状態異常"
+  },
+  "validation": {
+    "required": "値を入力してください。",
+    "decimalLimit": "最大 {{integer}} 桁の整数と {{decimal}} 桁の小数で構成される必要があります",
+    "invalidChars": "無効な文字が含まれています"
+  },
+  "result": {
+    "success": "成功",
+    "failure": "失敗"
   }
 }

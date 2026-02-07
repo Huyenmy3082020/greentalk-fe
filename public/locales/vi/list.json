@@ -137,5 +137,9 @@
     "recentValueChange10Minutes": "Thay đổi về giá trị trong 10 phút gần đây",
     "recentStatusChange1Month": "Những thay đổi về trạng thái trong tháng vừa qua",
     "recentSettingChange1Month": "Những thay đổi về giá trị cài đặt trong tháng vừa qua"
+  },
+  "result": {
+    "success": "Thành công",
+    "failure": "Thất bại"
   }
 }

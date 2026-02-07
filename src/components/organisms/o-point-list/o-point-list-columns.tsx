@@ -223,6 +223,8 @@ export function getOPointListTableColumn({
         PointRenderCellDisplay({
           text: mapPointAlertLevelI18n(row?.original?.alert?.alert, t),
           color: row?.original?.alert?.fontColor,
+          backColor: row?.original?.alert?.backColor,
+          isAlert: true,
         }),
       maxSize: 140,
     },

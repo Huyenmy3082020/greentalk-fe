@@ -136,5 +136,9 @@
     "recentValueChange10Minutes": "Change in Value Over the Last 10 Minutes",
     "recentStatusChange1Month": "Changes in Condition Over the Past Month",
     "recentSettingChange1Month": "Changes in Settings Over the Past Month"
+  },
+  "result": {
+    "success": "Successful",
+    "failure": "Failed"
   }
 }

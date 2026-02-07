@@ -30,6 +30,10 @@ export function useListControlIndividualQuery(query: PointControlIndividualReque
     queryKey: QUERY_KEYS.LIST.CONTROL_INDIVIDUAL(query),
     queryFn: () => listService.getControlInvidual(query),
     staleTime: 30_000,
+    throwOnError: (error: AppError) => {
+      handleError(error, true);
+      return true;
+    },
   });
   return {
     data: result.data,
@@ -44,7 +48,6 @@ export const useListControlIndividualMutations = () => {
   const updateMutation = useMutation({
     mutationFn: (payload: PointUpdateControlIndividualRequest) =>
       listService.updateControlInvidual(payload),
-
     onError: (error: AppError) => {
       handleError(error, true);
     },
@@ -53,6 +56,8 @@ export const useListControlIndividualMutations = () => {
   return {
     update: updateMutation.mutateAsync,
     dataSuccess: updateMutation.data,
+    isSuccess: updateMutation.isSuccess,
+    isError: updateMutation.isError,
     isUpdating: updateMutation.isPending,
     updateError: updateMutation.error,
   };

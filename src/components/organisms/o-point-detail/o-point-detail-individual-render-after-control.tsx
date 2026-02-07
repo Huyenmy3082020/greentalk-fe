@@ -1,0 +1,94 @@
+import type { TFunction } from "i18next";
+
+import { AField, AFieldError } from "@/components/atoms/a-field";
+import { AInput } from "@/components/atoms/a-input";
+import { ASelect } from "@/components/atoms/a-select";
+import { PointType, type AoEnumItem } from "@/types";
+
+type AfterControlFieldProps = {
+  pointTypeName?: string;
+  settingValue: string;
+  setSettingValue: (value: string) => void;
+  aoEnumOptions?: AoEnumItem[];
+  error?: string;
+  t: TFunction;
+  unit?: string;
+};
+const DO_ON_OFF_OPTIONS = [
+  { value: "ON", label: "ON" },
+  { value: "OFF", label: "OFF" },
+];
+
+export function AfterControlField({
+  pointTypeName,
+  setSettingValue,
+  aoEnumOptions = [],
+  settingValue,
+  error,
+  t,
+  unit,
+}: AfterControlFieldProps) {
+  const hasError = Boolean(error);
+
+  const aoEnumOptionsSelect = aoEnumOptions?.map((item) => ({
+    value: String(item.selectValue),
+    label: item.selectName,
+  }));
+
+  if (pointTypeName === PointType.AO) {
+    return (
+      <div>
+        <AField data-invalid={hasError} className="gap-1">
+          <div className="flex items-center gap-2">
+            <AInput
+              label={t("sections.settingInfo.afterControl")}
+              onChange={(e) => setSettingValue(e.target.value)}
+              className="flex-1"
+              type="number"
+              placeholder={t("sections.settingInfo.afterControl")}
+              aria-invalid={hasError}
+            />
+
+            <span className="text-sm whitespace-nowrap">{unit}</span>
+          </div>
+          {error && <AFieldError>{error}</AFieldError>}
+        </AField>
+      </div>
+    );
+  }
+
+  if (pointTypeName === PointType.AO_ENUM) {
+    return (
+      <ASelect
+        label={t("sections.settingInfo.afterControl")}
+        value={settingValue}
+        onChange={(val) => {
+          setSettingValue(val);
+        }}
+        options={aoEnumOptionsSelect}
+        className="w-full"
+        classNames={{ label: "bg-gray-50!" }}
+        required
+      />
+    );
+  }
+
+  if (pointTypeName === PointType.DO) {
+    return (
+      <ASelect
+        label={t("sections.settingInfo.afterControl")}
+        placeholder={t("sections.settingInfo.afterControl")}
+        value={settingValue}
+        onChange={(val) => {
+          setSettingValue(val);
+        }}
+        options={DO_ON_OFF_OPTIONS}
+        className="w-full"
+        clearable
+        required
+      />
+    );
+  }
+
+  return null;
+}
