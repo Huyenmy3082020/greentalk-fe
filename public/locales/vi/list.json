@@ -50,10 +50,10 @@
       "lowerOccurrenceValue": "Giá trị giới hạn dưới",
       "lowerRecoveryValue": "Giá trị phục hồi giới hạn dưới",
       "demandAlarmSettings": "Thông tin cài đặt cảnh báo nhu cầu",
-      "alarmLevel1": "Cảnh báo cấp độ 1",
-      "alarmLevel2": "Cảnh báo cấp độ 2",
-      "alarmLevel3": "Cảnh báo cấp độ 3",
-      "alarmLevel4": "Cảnh báo cấp độ 4"
+      "alarmLevel1": "Cảnh báo mức độ 1",
+      "alarmLevel2": "Cảnh báo mức độ 2",
+      "alarmLevel3": "Cảnh báo mức độ 3",
+      "alarmLevel4": "Cảnh báo mức độ 4"
     },
     "measurementInfo": {
       "title": "Thông tin đo lường",

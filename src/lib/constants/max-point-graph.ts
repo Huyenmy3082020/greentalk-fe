@@ -1,0 +1,2 @@
+export const MAX_SELECTED_POINTS_TREND = 8;
+export const MAX_SELECTED_POINTS_DEFAULT = 5;

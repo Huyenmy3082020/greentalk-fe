@@ -244,7 +244,7 @@ export const OUserEdit = () => {
           </>
         )}
       </Caption>
-      <div className="flex flex-col min-h-full">
+      <div className="flex flex-col">
         <ATabs
           tabs={tabs}
           value={activeTab}
@@ -253,7 +253,7 @@ export const OUserEdit = () => {
         />
       </div>
       {/* Action buttons footer */}
-      <div className="bottom-0 px-6 py-4">
+      <div className="pt-8 pb-2">
         <div className="flex items-center justify-end gap-3">
           <AButton
             type="button"

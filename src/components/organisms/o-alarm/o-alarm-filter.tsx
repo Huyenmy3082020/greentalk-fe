@@ -57,8 +57,14 @@ export const OAlarmFilter: React.FC<AlarmFilterProps> = ({
   }, [draftFilter, onFilter]);
 
   const handleReset = React.useCallback(() => {
-    setDraftFilter(DEFAULT_ALARM_FILTER);
-  }, []);
+    const newFilter = {
+      ...DEFAULT_ALARM_FILTER,
+      toAlertOutbreakTime: filter.toAlertOutbreakTime,
+      fromAlertOutbreakTime: filter.fromAlertOutbreakTime,
+    } as any;
+    setDraftFilter(newFilter);
+    onFilter(newFilter);
+  }, [filter, onFilter]);
 
   const updateDraftFilter = React.useCallback(
     <K extends keyof AlarmFilterQuery>(key: K, value: AlarmFilterQuery[K]) => {
@@ -97,8 +103,8 @@ export const OAlarmFilter: React.FC<AlarmFilterProps> = ({
       />
       <AMultiSelect
         id="levels"
-        label={t("level")}
-        placeholder={t("level")}
+        label={t("alarm.level")}
+        placeholder={t("alarm.level")}
         options={alertLevelOptions}
         showSearch={false}
         selected={draftFilter.levels.map(String)}
