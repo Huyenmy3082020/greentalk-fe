@@ -128,7 +128,8 @@
     "lock": "ロック",
     "secession": "離脱",
     "status": "動作状態状態",
-    "alert": "警報状態"
+    "alert": "警報状態",
+    "analogValue": "設定値"
   },
   "title": {
     "recentValueChange24Hours": "最近24時間における値の変化",

@@ -60,7 +60,7 @@ export const OPointDetailBasicInfo = ({ basicInfo }: Props) => {
           <div className="flex items-center text-secondary-foreground">
             {hasGroup1 && hasGroup2 ? (
               <>
-                <span className="pr-3 font-medium">{group2}</span>
+                <span className="pr-3">{group2}</span>
                 <div className="mx-2 h-7 border-l border-gray-300" />
                 <span className="pl-3">{group1}</span>
               </>

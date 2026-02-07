@@ -5,7 +5,7 @@ import { getOPointListTableColumn } from "./o-point-list-columns";
 import { OPointListFilter } from "./o-point-list-filter";
 import { OPointListToolbarActions } from "./o-point-list-toolbar-actions";
 
-import type { FilterPoint, PointListPage } from "@/types";
+import type { PointListQueryParams, PointListPage } from "@/types";
 import type { ColumnDef } from "@tanstack/react-table";
 
 import { ATable } from "@/components/atoms/a-table";
@@ -16,8 +16,8 @@ import { PERMISSIONS } from "@/lib/constants";
 type OPointListTableProps = {
   data: PointListPage[];
   isLoading: boolean;
-  filter: FilterPoint;
-  setFilter: (filter: FilterPoint) => void;
+  filter: PointListQueryParams;
+  setFilter: (filter: PointListQueryParams) => void;
 };
 
 export const OPointListTable = ({ data, isLoading, filter, setFilter }: OPointListTableProps) => {
@@ -37,7 +37,7 @@ export const OPointListTable = ({ data, isLoading, filter, setFilter }: OPointLi
    * Sync filter state to URL (nuqs) when user clicks Apply.
    * @param data - Filter values chosen in the filter UI.
    */
-  const handleFilter = (data: FilterPoint) => {
+  const handleFilter = (data: PointListQueryParams) => {
     setFilter({
       keyword: data.keyword,
       groupId: data.groupId,

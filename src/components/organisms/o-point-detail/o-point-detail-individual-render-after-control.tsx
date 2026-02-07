@@ -3,13 +3,13 @@ import type { TFunction } from "i18next";
 import { AField, AFieldError } from "@/components/atoms/a-field";
 import { AInput } from "@/components/atoms/a-input";
 import { ASelect } from "@/components/atoms/a-select";
-import { PointType, type AoEnumItem } from "@/types";
+import { PointType, type PointAoEnumItem } from "@/types";
 
 type AfterControlFieldProps = {
   pointTypeName?: string;
   settingValue: string;
   setSettingValue: (value: string) => void;
-  aoEnumOptions?: AoEnumItem[];
+  aoEnumOptions?: PointAoEnumItem[];
   error?: string;
   t: TFunction;
   unit?: string;

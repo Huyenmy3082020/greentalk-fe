@@ -1,7 +1,7 @@
 import React from "react";
 import { useTranslation } from "react-i18next";
 
-import type { FilterPoint, PointListPage } from "@/types";
+import type { PointListQueryParams, PointListPage } from "@/types";
 import type { Table } from "@tanstack/react-table";
 
 import { AButtonFilter } from "@/components/atoms/a-button";
@@ -12,8 +12,8 @@ import { queryClient } from "@/providers/query-client";
 interface Props {
   table: Table<PointListPage>;
   openFilter: boolean;
-  filter: FilterPoint;
-  setFilter: (filter: FilterPoint) => void;
+  filter: PointListQueryParams;
+  setFilter: (filter: PointListQueryParams) => void;
   setOpenFilter: React.Dispatch<React.SetStateAction<boolean>>;
 }
 export const OPointListToolbarActions = ({
