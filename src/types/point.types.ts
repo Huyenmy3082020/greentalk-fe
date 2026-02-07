@@ -5,7 +5,7 @@ export type PointType = {
   pointTypeName: string;
 };
 
-export type FilterPoint = {
+export type PointListQueryParams = {
   keyword: string;
   groupId: string;
   typeList: string[];
@@ -13,7 +13,7 @@ export type FilterPoint = {
   alertList: string[];
 };
 
-export type PulsePoint = {
+export type PointPulse = {
   pointId: number;
   unitId: number;
   pulseValueMax: number;
@@ -24,7 +24,7 @@ export type PulsePoint = {
   pointName: string;
 };
 
-export type AnalogPoint = {
+export type PointAnalog = {
   pointId: number;
   pointSignificantDigits: string;
   unitId: number;
@@ -100,7 +100,7 @@ export interface PointListPage {
   // Other
   lastUpdate: string | null;
 }
-export type AoEnumItem = {
+export type PointAoEnumItem = {
   selectValue: string;
   selectName: string;
 };
@@ -125,7 +125,7 @@ export type PointControlIndividual = {
   significantL: string;
   significantR: string;
 
-  aoEnumItems: AoEnumItem[];
+  aoEnumItems: PointAoEnumItem[];
 };
 export type PointControlIndividualRequest = {
   pointId: number;
@@ -149,7 +149,7 @@ export type PointUpdateControlIndividualResponse = {
 };
 
 export type PointListPageResponse = ApiListData<PointListPage>;
-export type PointDetail = {
+export type PointDetailResponse = {
   pointId: number;
   pointName: string;
   pointTypeName: string;
@@ -179,7 +179,7 @@ export type PointDetail = {
   arrayTime: string[] | null;
   arrayDataDate: string[] | null;
 
-  alertInfo: AlertInfo;
+  alertInfo: PointAlertInfo;
 
   pointLock: number | null;
   pointSecession: number | null;
@@ -210,18 +210,16 @@ export type PointDetail = {
   analogValue: string | null;
 };
 
-export type AlertInfo = {
-  alert: number;
-  fontColor: string;
-  backColor: string;
-};
-
 export type PointStatus = {
   value: number | null;
   color: string;
   backColor: string | null;
 };
-export type PointListDetailQueryProps = {
+export type PointSurveillance = {
+  id: number;
+  name: string;
+};
+export type PointDetailQueryParams = {
   pointId: string;
 };
 export type PointBasicInfo = {
@@ -247,7 +245,7 @@ export type PointStatusInfo = {
   do: PointStatus;
 };
 export type PointAlarmSettings = {
-  currentAlert: number;
+  currentAlert: number | null;
   surveillanceNameList: PointSurveillance[] | null;
 
   upperGenerate: number | null;
@@ -287,10 +285,7 @@ export type PointPulseDataHourly = {
   lastUpdate: number;
   pulseValueHour: number;
 };
-export type PointSurveillance = {
-  id: number;
-  name: string;
-};
+
 export const PointView = {
   BAR_CHART: "barchart",
   LINE_CHART: "linechart",

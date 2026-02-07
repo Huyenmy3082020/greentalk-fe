@@ -1,10 +1,10 @@
 import queryString from "query-string";
 
 import type {
-  FilterPoint,
+  PointListQueryParams,
   PointControlIndividual,
   PointControlIndividualRequest,
-  PointDetail,
+  PointDetailResponse,
   PointListPageResponse,
   PointUpdateControlIndividualRequest,
   PointUpdateControlIndividualResponse,
@@ -14,7 +14,7 @@ import { API_ENDPOINTS } from "@/lib/configs";
 import { get, put } from "@/services/axios";
 
 export const listService = {
-  async getPoints(filter: FilterPoint): Promise<PointListPageResponse> {
+  async getPoints(filter: PointListQueryParams): Promise<PointListPageResponse> {
     const queryParams = filter ? queryString.stringify(filter) : "";
 
     const response = await get<PointListPageResponse>(`${API_ENDPOINTS.LIST.GET}?${queryParams}`);
@@ -44,10 +44,13 @@ export const listService = {
     );
     return response.data;
   },
-  async getPointDetail(pointId: string): Promise<PointDetail> {
+  /**
+   * Get point detail
+   */
+  async getPointDetail(pointId: string): Promise<PointDetailResponse> {
     const queryParams = pointId ? queryString.stringify({ pointId }) : "";
 
-    const response = await get<PointDetail>(`${API_ENDPOINTS.LIST.DETAIL}?${queryParams}`);
+    const response = await get<PointDetailResponse>(`${API_ENDPOINTS.LIST.DETAIL}?${queryParams}`);
     return response.data;
   },
 };

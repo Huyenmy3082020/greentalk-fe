@@ -1,7 +1,7 @@
 import type { TFunction } from "i18next";
 
 import { EMPTY_DATA } from "@/lib/configs";
-import { PointType, PointView, type PointDetail, type PointViewType } from "@/types";
+import { PointType, PointView, type PointDetailResponse, type PointViewType } from "@/types";
 export type RecentValueChangeConfig = {
   title: string;
   showInfomation: PointViewType | null;
@@ -158,7 +158,7 @@ export function mapPointDetailSettingValue(value: number | null, t: TFunction) {
  * @param point - Point detail object
  * @returns UI object for point detail
  */
-export function mapPointDetailToUI(point: PointDetail) {
+export function mapPointDetailToUI(point: PointDetailResponse) {
   if (!point) return null;
 
   return {

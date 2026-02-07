@@ -3,12 +3,12 @@ import queryString from "query-string";
 import { get } from "../axios";
 
 import type {
-  AnalogPoint,
   ApiListData,
+  PointAnalog,
   PointInfoProperties,
   PointInfoPropertiesQueryParams,
+  PointPulse,
   PointType,
-  PulsePoint,
 } from "@/types";
 
 import { API_ENDPOINTS } from "@/lib/configs";
@@ -24,15 +24,15 @@ export const pointService = {
   /**
    * Get pulse point properties
    */
-  async getPulsePointProperties(): Promise<ApiListData<PulsePoint>> {
-    const response = await get<ApiListData<PulsePoint>>(API_ENDPOINTS.POINT.PULSE_POINT_PROPERTIES);
+  async getPulsePointProperties(): Promise<ApiListData<PointPulse>> {
+    const response = await get<ApiListData<PointPulse>>(API_ENDPOINTS.POINT.PULSE_POINT_PROPERTIES);
     return response.data;
   },
   /**
    * Get analog point properties
    */
-  async getAnalogPointProperties(): Promise<ApiListData<AnalogPoint>> {
-    const response = await get<ApiListData<AnalogPoint>>(
+  async getAnalogPointProperties(): Promise<ApiListData<PointAnalog>> {
+    const response = await get<ApiListData<PointAnalog>>(
       API_ENDPOINTS.POINT.ANALOG_POINT_PROPERTIES,
     );
     return response.data;

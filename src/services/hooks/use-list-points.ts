@@ -2,16 +2,18 @@ import { useMutation, useQuery } from "@tanstack/react-query";
 
 import type {
   AppError,
-  FilterPoint,
+  PointListQueryParams,
   PointControlIndividualRequest,
   PointUpdateControlIndividualRequest,
+  PointDetailQueryParams,
+  PointDetailResponse,
 } from "@/types";
 
 import { QUERY_KEYS } from "@/lib/configs/query-keys";
 import { handleError } from "@/lib/error-handler";
 import { listService } from "@/services/api";
 
-export function useListPointsQuery(filter: FilterPoint) {
+export function useListPointsQuery(filter: PointListQueryParams) {
   const query = useQuery({
     queryKey: QUERY_KEYS.LIST.POINTS(filter),
     queryFn: () => listService.getPoints(filter),
@@ -60,5 +62,25 @@ export const useListControlIndividualMutations = () => {
     isError: updateMutation.isError,
     isUpdating: updateMutation.isPending,
     updateError: updateMutation.error,
+  };
+};
+/**
+ * @description Fetch point detail information by pointId
+ * @param pointId - The target point ID
+ * @returns Query result including data, loading state, error state and refetch function
+ */
+export const usePointListDetailQuery = ({ pointId }: PointDetailQueryParams) => {
+  const listQuery = useQuery<PointDetailResponse>({
+    queryKey: QUERY_KEYS.POINT.GET_POINT_DETAIL(pointId),
+    queryFn: () => listService.getPointDetail(pointId),
+    staleTime: 5 * 60 * 1000,
+  });
+
+  return {
+    data: listQuery.data,
+    isLoading: listQuery.isLoading,
+    isError: listQuery.isError,
+    error: listQuery.error,
+    refetch: listQuery.refetch,
   };
 };
