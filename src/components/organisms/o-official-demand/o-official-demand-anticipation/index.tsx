@@ -9,8 +9,7 @@ import type HighchartsReact from "highcharts-react-official";
 
 import { H6 } from "@/components/atoms/a-typography";
 import { Card, CardContent } from "@/components/ui/card";
-import { DATE_FORMATS } from "@/lib/configs";
-import { formatDateTime } from "@/lib/format";
+import { formatDateTime } from "@/lib/helpers";
 import { useODAnticipationQuery } from "@/services/hooks";
 
 interface Props {
@@ -33,7 +32,7 @@ export const OfficialDemandAnticipation = ({ currentPointSelected }: Props) => {
   const formatCurrentTime = React.useCallback(() => {
     if (!data?.curDate) return "";
     return t("anticipation.time", {
-      date: formatDateTime(data?.curDate, DATE_FORMATS.DATE_TIME_YMD_HM_FORMAT),
+      date: formatDateTime(data?.curDate, "DATE_TIME_YMD_HM"),
     });
   }, [t, data?.curDate]);
 

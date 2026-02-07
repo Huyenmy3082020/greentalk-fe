@@ -6,13 +6,16 @@ import { LANGUAGES } from "@/lib/configs/languages";
 export const MSelectLanguage = () => {
   const { i18n } = useTranslation();
 
-  const languageOptions: ASelectOption[] = LANGUAGES.map((lang) => {
-    const Icon = lang.icon;
-    return {
-      ...lang,
-      icon: <Icon className="text-muted-foreground size-6!" />,
-    };
-  });
+  const languageOptions: ASelectOption[] = Object.entries(LANGUAGES).map(
+    ([value, { label, icon }]) => {
+      const Icon = icon;
+      return {
+        value,
+        label,
+        icon: <Icon className="text-muted-foreground size-6!" />,
+      };
+    },
+  );
 
   const handleChangeLanguage = (value: string) => {
     i18n.changeLanguage(value);

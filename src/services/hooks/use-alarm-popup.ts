@@ -4,8 +4,8 @@ import { alarmService } from "../api";
 
 import type { AlarmPopupViewParams, ApiResponse, AppError } from "@/types";
 
-import { DATE_FORMATS, QUERY_KEYS } from "@/lib/configs";
-import { formatDateTime } from "@/lib/format";
+import { QUERY_KEYS } from "@/lib/configs";
+import { formatDateTime } from "@/lib/helpers";
 
 /**
  * Hook used to periodically check for alarm popup data.
@@ -27,7 +27,7 @@ export const useAlarmPopupSearchQuery = () => {
       // Format time to yyyy/MM/dd HH:mm:ss
       const lastCheckTime = formatDateTime(
         lastFetchedAt ? lastFetchedAt : Date.now() - delayTime,
-        DATE_FORMATS.API_WITH_TIME,
+        "API_WITH_TIME",
       );
       return alarmService.searchAlertPopup({
         lastCheckTime,

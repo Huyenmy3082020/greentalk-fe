@@ -6,3 +6,5 @@ export * from "./query-keys";
 export * from "./storage-keys";
 export * from "./validation";
 export * from "./routes";
+export * from "./languages";
+export * from "./table";

@@ -11,7 +11,7 @@ import type { PointInfoListRequest } from "@/types";
 
 import { Body1 } from "@/components/atoms/a-typography";
 import { OPointInfoStatistics, OPointInfoTable } from "@/components/organisms/o-point-info";
-import { formatDateTime } from "@/lib/format";
+import { formatDateTime } from "@/lib/helpers";
 import { usePointInfoListQuery } from "@/services/hooks";
 
 export default function PointInfoPage() {
@@ -32,7 +32,7 @@ export default function PointInfoPage() {
     <div className="flex flex-col flex-1 min-h-0 gap-6">
       <div className="flex flex-col gap-4 items-end">
         <Body1>
-          {t("lastUpdate")}: {formatDateTime(lastUpdate)}
+          {t("lastUpdate")}: {formatDateTime(lastUpdate, "DISPLAY_WITH_TIME")}
         </Body1>
 
         <OPointInfoStatistics

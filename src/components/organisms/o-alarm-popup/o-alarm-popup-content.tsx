@@ -4,7 +4,7 @@ import { Subtitle1 } from "@/components/atoms/a-typography";
 import { Card, CardContent } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
 import { EMPTY_DATA } from "@/lib/configs";
-import { formatDateTime } from "@/lib/format";
+import { formatDateTime } from "@/lib/helpers";
 import { AlarmStatus, type Alarm, type AlarmStatusType } from "@/types";
 
 interface AlertPopupContentProps {
@@ -19,7 +19,10 @@ export function OAlarmPopupContent({ data, status }: AlertPopupContentProps) {
   return (
     <Card className="py-4 border-none">
       <CardContent className="px-4 space-y-4">
-        <InfoRow label={t("occurrenceTime")} value={formatDateTime(data?.alertOutbreakTime)} />
+        <InfoRow
+          label={t("occurrenceTime")}
+          value={formatDateTime(data?.alertOutbreakTime, "DISPLAY_WITH_TIME")}
+        />
         <Separator />
         <InfoRow label={t("originationPoint")} value={data?.pointName} />
         <Separator />
@@ -27,7 +30,10 @@ export function OAlarmPopupContent({ data, status }: AlertPopupContentProps) {
         {showRestoredDate && (
           <>
             <Separator />
-            <InfoRow label={t("recoveryTime")} value={formatDateTime(data?.alertOutbreakTime)} />
+            <InfoRow
+              label={t("recoveryTime")}
+              value={formatDateTime(data?.alertOutbreakTime, "DISPLAY_WITH_TIME")}
+            />
           </>
         )}
       </CardContent>

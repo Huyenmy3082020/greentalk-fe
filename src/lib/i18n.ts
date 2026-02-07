@@ -3,12 +3,14 @@ import LanguageDetector from "i18next-browser-languagedetector";
 import Backend from "i18next-http-backend";
 import { initReactI18next } from "react-i18next";
 
+import { LANGUAGES } from "./configs/languages";
+
 i18n
   .use(Backend)
   .use(LanguageDetector)
   .use(initReactI18next)
   .init({
-    supportedLngs: ["en", "vi", "ja"],
+    supportedLngs: Object.keys(LANGUAGES),
     debug: false,
     fallbackLng: "ja",
     ns: [
