@@ -2,19 +2,19 @@ import { parseAsArrayOf, parseAsInteger, parseAsString, useQueryStates } from "n
 
 import type { AlarmFilterQuery } from "@/types";
 
-import { DEFAULT_ALARM_FILTER } from "@/components/organisms/o-alarm/o-alarm-filter-defaults";
+import { defaultAlarmFilter } from "@/components/organisms/o-alarm/o-alarm-filter-defaults";
 import { OAlarmTable } from "@/components/organisms/o-alarm/o-alarm-table";
 import { useAlarmListQuery } from "@/services/hooks";
 
 export default function AlarmHistoryPage() {
   const [filter, setFilter] = useQueryStates({
-    groupId: parseAsInteger.withDefault(DEFAULT_ALARM_FILTER.groupId ?? 0),
-    levels: parseAsArrayOf(parseAsInteger, ";").withDefault(DEFAULT_ALARM_FILTER.levels),
-    toAlertOutbreakTime: parseAsString.withDefault(DEFAULT_ALARM_FILTER.toAlertOutbreakTime),
-    fromAlertOutbreakTime: parseAsString.withDefault(DEFAULT_ALARM_FILTER.fromAlertOutbreakTime),
+    groupId: parseAsInteger.withDefault(defaultAlarmFilter.groupId ?? 0),
+    levels: parseAsArrayOf(parseAsInteger, ";").withDefault(defaultAlarmFilter.levels),
+    toAlertOutbreakTime: parseAsString.withDefault(defaultAlarmFilter.toAlertOutbreakTime),
+    fromAlertOutbreakTime: parseAsString.withDefault(defaultAlarmFilter.fromAlertOutbreakTime),
     confirm: parseAsInteger,
-    groupName: parseAsString.withDefault(DEFAULT_ALARM_FILTER.groupName),
-    confirmName: parseAsString.withDefault(DEFAULT_ALARM_FILTER.confirmName),
+    groupName: parseAsString.withDefault(defaultAlarmFilter.groupName),
+    confirmName: parseAsString.withDefault(defaultAlarmFilter.confirmName),
   });
   const { data, isLoading } = useAlarmListQuery(filter as AlarmFilterQuery);
   return (
