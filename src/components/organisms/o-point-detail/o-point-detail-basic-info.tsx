@@ -12,6 +12,12 @@ type Props = {
 
 export const OPointDetailBasicInfo = ({ basicInfo }: Props) => {
   const { t } = useTranslation("list");
+  const group1 = basicInfo?.group1;
+  const group2 = basicInfo?.group2;
+
+  // convert to boolean
+  const hasGroup1 = !!group1;
+  const hasGroup2 = !!group2;
 
   return (
     <div className="flex flex-col gap-2">
@@ -50,10 +56,21 @@ export const OPointDetailBasicInfo = ({ basicInfo }: Props) => {
         <div className="flex items-start gap-2">
           <Subtitle1 className="w-[120px] text-slate-900">{t("detail.basicInfo.group")}</Subtitle1>
 
+          {/* if group1 and group2 is not empty, show group2 and group1 with line separator */}
           <div className="flex items-center text-secondary-foreground">
-            <span className="pr-3 font-medium">{basicInfo?.group2 ?? EMPTY_DATA}</span>
-            <div className="mx-2 h-7 border-l border-gray-300" />
-            <span className="pl-3">{basicInfo?.group1 ?? EMPTY_DATA}</span>
+            {hasGroup1 && hasGroup2 ? (
+              <>
+                <span className="pr-3 font-medium">{group2}</span>
+                <div className="mx-2 h-7 border-l border-gray-300" />
+                <span className="pl-3">{group1}</span>
+              </>
+            ) : hasGroup1 ? (
+              <span>{group1}</span>
+            ) : hasGroup2 ? (
+              <span>{group2}</span>
+            ) : (
+              <span>{EMPTY_DATA}</span>
+            )}
           </div>
         </div>
         <Separator className="bg-gray-200" />

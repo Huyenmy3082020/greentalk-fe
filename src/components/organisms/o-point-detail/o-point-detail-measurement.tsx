@@ -1,5 +1,9 @@
 import { useTranslation } from "react-i18next";
 
+import { PointRenderCellDisplay } from "../o-point-list";
+
+import { mapPointStatusDi1Di2, mapPointStatusDo, mapPointStatusIdi } from "./o-point-detail-helper";
+
 import type { PointMeasurementInfo, PointStatusInfo } from "@/types/point.types";
 
 import { Body2, Content1, H6, Subtitle1 } from "@/components/atoms/a-typography";
@@ -31,7 +35,10 @@ export const OPointDetailMeasurement = ({ measurementInfo, pointStatus }: Measur
                   {t("detail.measurementInfo.di1")}
                 </Body2>
                 <Content1 className="flex-1 text-secondary-foreground">
-                  {pointStatus?.di1 ?? EMPTY_DATA}
+                  <PointRenderCellDisplay
+                    text={mapPointStatusDi1Di2(pointStatus?.di1?.value ?? null, t)}
+                    color={pointStatus?.di1?.color}
+                  />
                 </Content1>
               </div>
               <Separator className="bg-gray-200" />
@@ -39,42 +46,59 @@ export const OPointDetailMeasurement = ({ measurementInfo, pointStatus }: Measur
                 <Body2 className="w-[120px] text-slate-900">
                   {t("detail.measurementInfo.di2")}
                 </Body2>
-                <Subtitle1 className="flex-1 text-secondary-foreground">
-                  {pointStatus?.di2 ?? EMPTY_DATA}
-                </Subtitle1>
+                <Content1 className="flex-1 text-secondary-foreground">
+                  <PointRenderCellDisplay
+                    text={mapPointStatusDi1Di2(pointStatus?.di2?.value ?? null, t)}
+                    color={pointStatus?.di2?.color}
+                  />
+                </Content1>
               </div>
               <Separator className="bg-gray-200" />
               <div className="flex items-start gap-2">
                 <Body2 className="w-[120px] text-slate-900">
                   {t("detail.measurementInfo.iDi1")}
                 </Body2>
-                <Subtitle1 className="flex-1 text-secondary-foreground">
-                  {pointStatus?.idi1 ?? EMPTY_DATA}
-                </Subtitle1>
+                <Content1 className="flex-1 text-secondary-foreground">
+                  <PointRenderCellDisplay
+                    text={mapPointStatusIdi(pointStatus?.idi1?.value ?? null, t)}
+                    color={pointStatus?.idi1?.color}
+                  />
+                </Content1>
               </div>
               <Separator className="bg-gray-200" />
               <div className="flex items-start gap-2">
                 <Body2 className="w-[120px] text-slate-900">
                   {t("detail.measurementInfo.iDi2")}
                 </Body2>
-                <Subtitle1 className="flex-1 text-secondary-foreground">
-                  {pointStatus?.idi2 ?? EMPTY_DATA}
-                </Subtitle1>
+                <Content1 className="flex-1 text-secondary-foreground">
+                  <PointRenderCellDisplay
+                    text={mapPointStatusIdi(pointStatus?.idi2?.value ?? null, t)}
+                    color={pointStatus?.idi2?.color}
+                  />
+                </Content1>
               </div>
               <Separator className="bg-gray-200" />
               <div className="flex items-start gap-2">
                 <Body2 className="w-[120px] text-slate-900">
                   {t("detail.measurementInfo.iDi3")}
                 </Body2>
-                <Subtitle1 className="flex-1 text-secondary-foreground">
-                  {pointStatus?.idi3 ?? EMPTY_DATA}
-                </Subtitle1>
+                <Content1 className="flex-1 text-secondary-foreground">
+                  <PointRenderCellDisplay
+                    text={mapPointStatusIdi(pointStatus?.idi3?.value ?? null, t)}
+                    color={pointStatus?.idi3?.color}
+                  />
+                </Content1>
               </div>
               <Separator className="bg-gray-200" />
               <div className="flex items-start gap-2">
                 <Body2 className="w-[120px] text-slate-900">{t("detail.measurementInfo.do")}</Body2>
                 <Subtitle1 className="flex-1 text-secondary-foreground">
-                  {pointStatus?.do ?? EMPTY_DATA}
+                  <Content1 className="flex-1 text-secondary-foreground">
+                    <PointRenderCellDisplay
+                      text={mapPointStatusDo(pointStatus?.do?.value ?? null)}
+                      color={pointStatus?.do?.color}
+                    />
+                  </Content1>
                 </Subtitle1>
               </div>
             </Card>

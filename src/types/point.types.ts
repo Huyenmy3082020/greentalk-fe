@@ -237,14 +237,14 @@ export type PointStatusInfo = {
   pointLock: unknown | null;
   pointSecession: number | null;
 
-  di1: number | null;
-  di2: number | null;
+  di1: PointStatus;
+  di2: PointStatus;
 
-  idi1: number | null;
-  idi2: number | null;
-  idi3: number | null;
+  idi1: PointStatus;
+  idi2: PointStatus;
+  idi3: PointStatus;
 
-  do: number | null;
+  do: PointStatus;
 };
 export type PointAlarmSettings = {
   currentAlert: number;

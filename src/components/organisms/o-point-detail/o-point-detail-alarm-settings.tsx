@@ -1,5 +1,7 @@
 import { useTranslation } from "react-i18next";
 
+import { mapPointAlertLevelI18n } from "../o-point-list/o-point-list-helper";
+
 import type { PointAlarmSettings } from "@/types";
 
 import { ASelect } from "@/components/atoms/a-select";
@@ -7,7 +9,6 @@ import { Body2, Content1, H6, Subtitle1, Subtitle2 } from "@/components/atoms/a-
 import { Card } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
 import { EMPTY_DATA } from "@/lib/configs";
-import { TABLE_CONFIG } from "@/lib/configs/table";
 
 interface AlarmSettingsProps {
   alarmSettings?: PointAlarmSettings | null;
@@ -17,10 +18,12 @@ export const OPointDetailAlarmSettings = ({ alarmSettings }: AlarmSettingsProps)
   const { t } = useTranslation("list");
 
   const surveillanceNameList =
-    alarmSettings?.surveillanceNameList?.map((item) => ({
-      label: String(item.id),
-      value: item.name,
-    })) || [];
+    alarmSettings?.surveillanceNameList
+      ?.filter((item) => item?.id)
+      ?.map((item) => ({
+        label: item.name,
+        value: String(item.id),
+      })) || [];
 
   return (
     <div className="space-y-2">
@@ -32,6 +35,7 @@ export const OPointDetailAlarmSettings = ({ alarmSettings }: AlarmSettingsProps)
           placeholder={t("detail.alarmSettings.monitoringName")}
           label={t("detail.alarmSettings.monitoringName")}
           size="xl"
+          value={surveillanceNameList.map((item) => item.value)[0]}
         />
 
         {/* Alarm */}
@@ -40,7 +44,8 @@ export const OPointDetailAlarmSettings = ({ alarmSettings }: AlarmSettingsProps)
             {t("detail.alarmSettings.alarm")}
           </Subtitle1>
           <Subtitle2 className="flex-1 text-secondary-foreground">
-            {alarmSettings?.currentAlert ?? TABLE_CONFIG.cellEmpty}
+            {mapPointAlertLevelI18n(alarmSettings?.currentAlert || null, t)}
+            {/* {alarmSettings?.currentAlert ?? TABLE_CONFIG.cellEmpty} */}
           </Subtitle2>
         </div>
 
