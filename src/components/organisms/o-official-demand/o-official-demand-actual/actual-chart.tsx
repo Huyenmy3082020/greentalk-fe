@@ -12,8 +12,7 @@ import {
 
 import type { ODActualData, ODActualLegendVisibility } from "@/types";
 
-import { DATE_FORMATS } from "@/lib/configs";
-import { formatDateTime } from "@/lib/format";
+import { formatDateTime } from "@/lib/helpers";
 
 interface Props {
   data?: ODActualData;
@@ -46,8 +45,8 @@ export const ActualChart = ({ data, chartLabels, ref }: Props) => {
 
   const categories = React.useMemo(() => {
     return data?.arrayActualHH?.map((actual) => {
-      const hour = formatDateTime(`2026-02-06 ${actual}`, DATE_FORMATS.HOUR_FORMAT);
-      const minute = formatDateTime(`2026-02-06 ${actual}`, DATE_FORMATS.MINUTE_FORMAT);
+      const hour = formatDateTime(`2026-02-06 ${actual}`, "HOUR");
+      const minute = formatDateTime(`2026-02-06 ${actual}`, "MINUTE");
       return Number(minute) !== 0
         ? `${hour}${t("actual.hour")}${minute}`
         : `${hour}${t("actual.hour")}`;

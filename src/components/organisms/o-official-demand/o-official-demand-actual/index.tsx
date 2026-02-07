@@ -10,8 +10,7 @@ import type HighchartsReact from "highcharts-react-official";
 import { AButton } from "@/components/atoms/a-button";
 import { H6 } from "@/components/atoms/a-typography";
 import { Card, CardAction, CardContent, CardHeader } from "@/components/ui/card";
-import { DATE_FORMATS } from "@/lib/configs";
-import { formatDateTime } from "@/lib/format";
+import { formatDateTime } from "@/lib/helpers";
 import { useODActualQuery } from "@/services/hooks";
 
 interface Props {
@@ -75,9 +74,7 @@ export const OfficialDemandActual = ({ currentPointSelected }: Props) => {
       <H6>
         {t("actual.title", {
           pointName: currentPointSelected?.pointName || "",
-          date: data?.actualDate
-            ? formatDateTime(data?.actualDate, DATE_FORMATS.MONTH_DATE_FORMAT)
-            : "--～--",
+          date: data?.actualDate ? formatDateTime(data?.actualDate, "MONTH_DATE") : "--～--",
         })}
       </H6>
       <Card className="py-4 border-none">

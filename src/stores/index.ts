@@ -1,2 +1,2 @@
-export { useAuthStore } from "./auth.store";
-export { usePointSelectStore } from "./point-select.store";
+export * from "./auth.store";
+export * from "./point-select.store";

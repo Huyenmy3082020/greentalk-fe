@@ -1,7 +1,6 @@
 import type { AlarmFilterQuery } from "@/types";
 
-import { DATE_FORMATS } from "@/lib/configs";
-import { formatDateTime } from "@/lib/format";
+import { formatDateTime } from "@/lib/helpers";
 
 // Calculate default time range once at module load
 const SEVEN_DAYS_MS = 7 * 24 * 60 * 60 * 1000;
@@ -15,8 +14,8 @@ const sevenDaysAgo = currentTime - SEVEN_DAYS_MS;
 export const defaultAlarmFilter: AlarmFilterQuery = {
   groupId: null,
   levels: [],
-  toAlertOutbreakTime: formatDateTime(currentTime, DATE_FORMATS.DISPLAY_WITH_TIME),
-  fromAlertOutbreakTime: formatDateTime(sevenDaysAgo, DATE_FORMATS.DISPLAY_WITH_TIME),
+  toAlertOutbreakTime: formatDateTime(currentTime, "DISPLAY_WITH_TIME"),
+  fromAlertOutbreakTime: formatDateTime(sevenDaysAgo, "DISPLAY_WITH_TIME"),
   confirm: null,
   groupName: "",
   confirmName: "",

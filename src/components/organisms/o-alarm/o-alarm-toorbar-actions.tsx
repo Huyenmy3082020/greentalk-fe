@@ -7,9 +7,8 @@ import type { AlarmFilterQuery } from "@/types";
 import { AButton, AButtonFilter } from "@/components/atoms/a-button";
 import { ADatePicker } from "@/components/atoms/a-date-picker";
 import { defaultAlarmFilter } from "@/components/organisms/o-alarm/o-alarm-filter-defaults";
-import { DATE_FORMATS } from "@/lib/configs";
 import { handleError } from "@/lib/error-handler";
-import { formatDateTime, formatDateWithWeekday } from "@/lib/format";
+import { formatDateTime } from "@/lib/helpers";
 import { useAlarmMutations } from "@/services/hooks";
 
 interface OAlarmToolbarActionsProps {
@@ -57,10 +56,8 @@ export const OAlarmToolbarActions = ({
 
   const handleSearch = () => {
     onFilterChange({
-      fromAlertOutbreakTime: startDate
-        ? formatDateTime(startDate, DATE_FORMATS.DISPLAY_WITH_TIME)
-        : "",
-      toAlertOutbreakTime: endDate ? formatDateTime(endDate, DATE_FORMATS.DISPLAY_WITH_TIME) : "",
+      fromAlertOutbreakTime: startDate ? formatDateTime(startDate, "DISPLAY_WITH_TIME") : "",
+      toAlertOutbreakTime: endDate ? formatDateTime(endDate, "DISPLAY_WITH_TIME") : "",
     });
   };
 
@@ -71,19 +68,14 @@ export const OAlarmToolbarActions = ({
       const downloadFilter = {
         ...filter,
         groupId: filter.groupId === 0 ? null : filter.groupId,
-        fromAlertOutbreakTime: startDate
-          ? formatDateTime(startDate, DATE_FORMATS.API_WITH_TIME)
-          : "",
-        toAlertOutbreakTime: endDate ? formatDateTime(endDate, DATE_FORMATS.API_WITH_TIME) : "",
+        fromAlertOutbreakTime: startDate ? formatDateTime(startDate, "API_WITH_TIME") : "",
+        toAlertOutbreakTime: endDate ? formatDateTime(endDate, "API_WITH_TIME") : "",
       };
       const blob = await downloadAlarm(downloadFilter);
       const url = window.URL.createObjectURL(new Blob([blob]));
       const link = document.createElement("a");
       link.href = url;
-      link.setAttribute(
-        "download",
-        `alarm_history_${formatDateTime(new Date(), "yyyyMMddHHmmss")}.csv`,
-      );
+      link.setAttribute("download", `alarm_history_${formatDateTime(new Date(), "TIMESTAMP")}.csv`);
       document.body.appendChild(link);
       link.click();
       link.parentNode?.removeChild(link);
@@ -107,7 +99,7 @@ export const OAlarmToolbarActions = ({
             disabled={{ after: endDate ?? today }}
             calendarProps={{ toMonth: today }}
             className="sm:w-[232px] w-full"
-            displayFormat={(date) => formatDateWithWeekday(date, t)}
+            dateFormat="DISPLAY_WITH_WEEKDAY"
           />
           <span className="w-4 h-10 md:flex items-center justify-center text-gray-400 text-base leading-5 hidden">
             ～
@@ -119,7 +111,7 @@ export const OAlarmToolbarActions = ({
             disabled={{ before: startDate, after: today }}
             calendarProps={{ toMonth: today }}
             className="sm:w-[232px] w-full"
-            displayFormat={(date) => formatDateWithWeekday(date, t)}
+            dateFormat="DISPLAY_WITH_WEEKDAY"
           />
         </div>
         <AButton className="flex-1 md:flex-none" onClick={handleSearch}>

@@ -13,7 +13,7 @@ import { Subtitle1 } from "@/components/atoms/a-typography";
 import { Card, CardContent } from "@/components/ui/card";
 import { useTable } from "@/hooks";
 import { EMPTY_DATA } from "@/lib/configs";
-import { formatDateTime } from "@/lib/format";
+import { formatDateTime } from "@/lib/helpers";
 import { useDemandPointsSelectQuery, usePointGroupQuery } from "@/services/hooks";
 import {
   DayRadioValue,
@@ -45,7 +45,7 @@ export const MPointAvailableTable = ({
 
   const { data: pointGroupData, isLoading: isPointGroupLoading } = usePointGroupQuery();
   const { data: demandPointData, isLoading: isDemandPointLoading } = useDemandPointsSelectQuery({
-    queryParams: { ...queryParams, date: formatDateTime(queryParams.date) },
+    queryParams: { ...queryParams, date: queryParams.date },
   });
 
   const handleGroupChange = (value: string) => {
@@ -69,7 +69,7 @@ export const MPointAvailableTable = ({
       setDate(date);
       setQueryParams((prev) => ({
         ...prev,
-        date: formatDateTime(date),
+        date: formatDateTime(date, "API_WITH_TIME"),
       }));
     }
   };

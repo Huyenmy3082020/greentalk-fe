@@ -7,9 +7,8 @@ import type { TFunction } from "i18next";
 
 import { ATableColumnHeader } from "@/components/atoms/a-table";
 import { Body2 } from "@/components/atoms/a-typography";
-import { DATE_FORMATS } from "@/lib/configs";
 import { TABLE_CONFIG } from "@/lib/configs/table";
-import { formatDateTime } from "@/lib/format";
+import { formatDateTime } from "@/lib/helpers";
 
 interface GetOAlarmListTableColumnProps {
   t: TFunction;
@@ -28,8 +27,7 @@ export function getOAlarmListTableColumn({
         <ATableColumnHeader column={column} label={t("alarm.outbreakTime")} />
       ),
       cell: ({ getValue }) =>
-        formatDateTime(getValue<string>(), DATE_FORMATS.DISPLAY_WITH_TIME) ??
-        TABLE_CONFIG.cellEmpty,
+        formatDateTime(getValue<string>(), "DISPLAY_WITH_TIME") ?? TABLE_CONFIG.cellEmpty,
     },
     {
       accessorKey: "alertRestorationTime",
@@ -38,16 +36,14 @@ export function getOAlarmListTableColumn({
         <ATableColumnHeader column={column} label={t("alarm.restorationTime")} />
       ),
       cell: ({ getValue }) =>
-        formatDateTime(getValue<string>(), DATE_FORMATS.DISPLAY_WITH_TIME) ??
-        TABLE_CONFIG.cellEmpty,
+        formatDateTime(getValue<string>(), "DISPLAY_WITH_TIME") ?? TABLE_CONFIG.cellEmpty,
     },
     {
       accessorKey: "alertCheckTime",
       minSize: 200,
       header: ({ column }) => <ATableColumnHeader column={column} label={t("alarm.checkTime")} />,
       cell: ({ getValue }) =>
-        formatDateTime(getValue<string>(), DATE_FORMATS.DISPLAY_WITH_TIME) ??
-        TABLE_CONFIG.cellEmpty,
+        formatDateTime(getValue<string>(), "DISPLAY_WITH_TIME") ?? TABLE_CONFIG.cellEmpty,
     },
     {
       accessorKey: "alertLevel",
