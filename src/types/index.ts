@@ -18,3 +18,4 @@ export * from "./alarm.type";
 export * from "./official-demand.types";
 export * from "./point-info.types";
 export * from "./point-select.types";
+export * from "./graphic.type";
