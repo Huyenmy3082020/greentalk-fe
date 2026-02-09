@@ -75,7 +75,6 @@ export default function ControlSettingsPopupPage() {
     }
   };
 
-  console.log("aasd", messageError);
   return (
     <div className="h-full min-h-screen bg-white p-8">
       <div className="mx-auto max-w-2xl">

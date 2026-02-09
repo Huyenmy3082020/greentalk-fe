@@ -24,7 +24,8 @@ import { cn } from "@/lib/utils";
 
 export const multiSelectVariants = cva(
   `
-    w-full justify-between h-11 pt-[11px] pb-[7px] cursor-pointer bg-inherit border-input
+   
+    w-full justify-between min-h-11 pt-[11px] pb-[7px] cursor-pointer bg-inherit border-input
     hover:bg-inherit hover:border-ring
     disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 disabled:bg-gray-100 disabled:hover:border-input
     data-[state=open]:border-ring
@@ -84,7 +85,7 @@ export const AMultiSelect = React.forwardRef<HTMLButtonElement, AMultiSelectProp
     const selectedOptions = options.filter((option) => selected.includes(option.value));
 
     const displayedOptions = selectedOptions.slice(0, maxDisplayed);
-    const remainingCount = selectedOptions.length - maxDisplayed;
+    // const remainingCount = selectedOptions.length - maxDisplayed;
 
     return (
       <div
@@ -130,8 +131,7 @@ export const AMultiSelect = React.forwardRef<HTMLButtonElement, AMultiSelectProp
                         variant="default"
                         className={cn(
                           badgeVariants({ size }),
-                          "max-w-[120px] truncate whitespace-nowrap overflow-hidden",
-                          "bg-green-100 text-primary rounded-[4px] border-none",
+                          "gap-1 pr-1 bg-green-100 text-primary rounded-[4px] border-none min-w-0",
                         )}
                       >
                         {option.label}
@@ -144,7 +144,7 @@ export const AMultiSelect = React.forwardRef<HTMLButtonElement, AMultiSelectProp
                         </button>
                       </ABadge>
                     ))}
-                    {remainingCount > 0 && (
+                    {/* {remainingCount > 0 && (
                       <ABadge
                         variant="secondary"
                         className={cn(
@@ -154,7 +154,7 @@ export const AMultiSelect = React.forwardRef<HTMLButtonElement, AMultiSelectProp
                       >
                         {t("multiSelect.other", { count: remainingCount })}
                       </ABadge>
-                    )}
+                    )} */}
                   </>
                 )}
               </div>
