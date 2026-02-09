@@ -6,7 +6,7 @@ import { useNavigate } from "react-router";
 import { OAlarmPopupActions } from "./o-alarm-popup-actions";
 import { OAlarmPopupContent } from "./o-alarm-popup-content";
 import { OAlarmPopupHeader } from "./o-alarm-popup-header";
-import { getAlarmInfomation } from "./o-alarm-popup.helper";
+import { getAlarmInformation } from "./o-alarm-popup.helper";
 
 import type { AlarmStatusType } from "@/types";
 
@@ -25,7 +25,7 @@ export const OAlarmPopup = () => {
 
   const alarmData = React.useMemo(() => {
     if (!data || !status) return undefined;
-    return getAlarmInfomation({
+    return getAlarmInformation({
       data,
       status,
     });

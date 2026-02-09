@@ -23,7 +23,7 @@ export const OAlarmPopupPortal = ({ eventId, status }: Props) => {
     <APopupWindow
       key={eventId}
       ref={windowRef}
-      windowName={`${status}-${eventId}`}
+      windowName={`${status}-${eventId}-${new Date().getTime()}`}
       url={serializeUrl(ROUTES.DASHBOARD.ALARM.POPUP, {
         eid: eventId,
         status,

@@ -3,7 +3,7 @@ import { AlarmStatus, type Alarm, type AlarmInfo, type AlarmStatusType } from "@
 /**
  *
  */
-export const getAlarmInfomation = ({
+export const getAlarmInformation = ({
   data,
   status,
 }: {
