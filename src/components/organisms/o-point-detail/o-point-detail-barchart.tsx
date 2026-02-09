@@ -36,8 +36,6 @@ function parseDateTime(isoDateStr: string): number {
 }
 
 export const OPointDetailColumnChart: React.FC<ColumnChartProps> = ({ data }) => {
-  console.log("data", data);
-
   const chartRef = React.useRef<HighchartsReact.RefObject>(null);
   const { pointName, dataUnit, graphColor, lostDataLabel, timingHourly } = DEFAULT_CONFIG;
 

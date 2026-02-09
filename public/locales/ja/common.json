@@ -15,7 +15,8 @@
     "renew": "更新",
     "update": "更新",
     "newRegistration": "新規登録",
-    "pointSelection": "ポイント選択"
+    "pointSelection": "ポイント選択",
+    "backToLogin": "ログイン画面へ戻る"
   },
   "empty": {
     "select": "オプションがまだありません。"
@@ -114,7 +115,7 @@
       "userUpdate": "ユーザー更新",
       "pointInfoList": "ポイント一覧",
       "pointInfoRegister": "ポイント登録",
-      "pointInfoUpdate": "更新完了画面",
+      "pointInfoUpdate": "ポイント更新",
       "cyclePatternList": "サイクルパターン一覧",
       "cyclePatternCreate": "サイクルパターン登録",
       "cyclePatternEdit": "サイクルパターン更新"
@@ -146,8 +147,7 @@
   "sessionError": {
     "title": "セッションエラー",
     "description": "ページセッションが正しく発行されていない、または有効期限が切れています。",
-    "description1": "「ログイン画面へ戻る」ボタンをクリックし、再度ログインしてください。",
-    "backToLogin": "ログイン画面へ戻る"
+    "description1": "「ログイン画面へ戻る」ボタンをクリックし、再度ログインしてください。"
   },
   "errorHandle": {
     "timeoutError": "リクエストがタイムアウトしました。もう一度お試しください。",

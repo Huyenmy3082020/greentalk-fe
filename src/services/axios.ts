@@ -5,12 +5,15 @@ import axios, {
   type AxiosError,
 } from "axios";
 
+import { authService } from "./api";
+
 import type { ApiResponse } from "@/types";
 
 import { API_ENDPOINTS, ENV, ROUTES } from "@/lib/configs";
 import { handleError } from "@/lib/error-handler";
 import i18n from "@/lib/i18n";
 import { router } from "@/providers/router";
+import { useAuthStore } from "@/stores";
 
 /** Extended config để track retry status */
 interface CustomAxiosRequestConfig extends InternalAxiosRequestConfig {
@@ -104,7 +107,7 @@ axiosInstance.interceptors.response.use(
 
     // If the refresh-token endpoint itself fails with 401, we cannot recover.
     if (statusCode === 401 && isRefreshEndpoint) {
-      router.navigate(ROUTES.FORBIDDEN, { replace: true });
+      router.navigate(ROUTES.SESSION_TIMEOUT, { replace: true });
       return Promise.reject(error);
     }
 
@@ -151,7 +154,7 @@ axiosInstance.interceptors.response.use(
       } catch (refreshError) {
         // Refresh failed - reject all requests in queue
         processQueue(refreshError as AxiosError);
-        router.navigate(ROUTES.FORBIDDEN, { replace: true });
+        router.navigate(ROUTES.SESSION_TIMEOUT, { replace: true });
         return Promise.reject(refreshError);
       } finally {
         // Reset refresh status
@@ -160,11 +163,17 @@ axiosInstance.interceptors.response.use(
     }
 
     if (statusCode === 403) {
-      router.navigate(ROUTES.FORBIDDEN, { replace: true });
+      /** Logout */
+      await authService.logout();
+      await useAuthStore.getState().logoutStore();
+      router.navigate(ROUTES.AUTH.LOGIN, { replace: true });
       return Promise.reject(error);
     }
 
     if (statusCode >= 500) {
+      await authService.logout();
+      await useAuthStore.getState().logoutStore();
+
       router.navigate(ROUTES.SYSTEM_ERROR, {
         replace: true,
         state: {

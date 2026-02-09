@@ -7,7 +7,7 @@ import { ALogoCompany } from "@/components/atoms/a-logo/a-logo-company";
 import { H1, Subtitle1 } from "@/components/atoms/a-typography";
 import { ROUTES } from "@/lib/configs";
 
-const Forbidden = () => {
+const SessionTimeout = () => {
   const { t } = useTranslation("common");
   const navigate = useNavigate();
 
@@ -39,7 +39,7 @@ const Forbidden = () => {
           style={{ minWidth: "300px" }}
           onClick={handleBack}
         >
-          {t("sessionError.backToLogin")}
+          {t("button.backToLogin")}
         </AButton>
       </main>
 
@@ -50,4 +50,4 @@ const Forbidden = () => {
   );
 };
 
-export default Forbidden;
+export default SessionTimeout;

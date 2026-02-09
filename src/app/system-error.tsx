@@ -5,14 +5,29 @@ import { AButton } from "@/components/atoms/a-button";
 import { ALogo } from "@/components/atoms/a-logo";
 import { ALogoCompany } from "@/components/atoms/a-logo/a-logo-company";
 import { Content1, H1, H6, Subtitle1 } from "@/components/atoms/a-typography";
+import { ROUTES } from "@/lib/configs";
+import { useAuth } from "@/services/hooks";
+import { useAuthStore } from "@/stores";
 
 const SystemError = () => {
   const { t } = useTranslation("common");
   const { state } = useLocation();
   const navigate = useNavigate();
-  const handleBackToLogin = () => {
-    navigate(-1);
+  const { logout } = useAuth();
+  const isAuthenticated = useAuthStore((s) => s.isAuthenticated);
+
+  const handleBackToLogin = async () => {
+    if (!isAuthenticated) {
+      navigate(ROUTES.AUTH.LOGIN);
+      return;
+    }
+    await logout({
+      onSettled: () => {
+        navigate(ROUTES.AUTH.LOGIN);
+      },
+    });
   };
+
   return (
     <div className="flex min-h-screen flex-col bg-background text-foreground">
       {/* Header */}
@@ -56,7 +71,7 @@ const SystemError = () => {
           style={{ minWidth: "300px" }}
           onClick={handleBackToLogin}
         >
-          {t("systemError.backToPagePrev")}
+          {t("button.backToLogin")}
         </AButton>
       </main>
 

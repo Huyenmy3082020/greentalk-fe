@@ -100,7 +100,6 @@ export const ActualChartComparisonDates = ({ open, onOpenChange, onSelection }: 
             return hasEmptySectionBefore(index, array);
           };
 
-          console.log("isDisabledSection", index, isDisabledSection(index));
           return (
             <div key={date.id} className="bg-slate-50 rounded-md p-4">
               <div className="flex items-start justify-between mb-4">
