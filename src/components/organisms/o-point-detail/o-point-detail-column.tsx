@@ -3,8 +3,8 @@ import {
   mapPointAlertLevelI18n,
   mapPointLockI18n,
   mapPointSecessionI18n,
-  mapPointStatusI18n,
 } from "../o-point-list/o-point-list-helper";
+import { mapPointStatusI18n } from "../o-point-list/o-point-render-display-status";
 
 import { mapPointDetailSettingValue, mapTitleRecentValueChange } from "./o-point-detail-helper";
 
@@ -80,16 +80,10 @@ export function getOPointDetailColumn({
         enableColumnFilter: true,
         enableHiding: false,
         cell: ({ row }) => {
-          const display = mapPointStatusI18n(row?.original, t);
-          const isDash = display.text === EMPTY_DATA;
-
-          return PointRenderCellDisplay({
-            text: display.text || EMPTY_DATA,
-            color: isDash ? undefined : (display.color ?? row?.original?.pointStatus?.color),
-            backColor: isDash
-              ? undefined
-              : (display.backColor ?? row.original.pointStatus.backColor),
-          });
+          const point = row.original;
+          <div className="flex justify-between items-center gap-2">
+            {mapPointStatusI18n(point, t)}
+          </div>;
         },
         maxSize: 360,
       },

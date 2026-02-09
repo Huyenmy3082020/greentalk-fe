@@ -1,3 +1,5 @@
+import { useEffect } from "react";
+
 import type { TFunction } from "i18next";
 
 import { AField, AFieldError } from "@/components/atoms/a-field";
@@ -35,6 +37,17 @@ export function AfterControlField({
     label: item.selectName,
   }));
 
+  useEffect(() => {
+    if (pointTypeName === PointType.AO_ENUM) {
+      if (aoEnumOptions?.length) {
+        setSettingValue(String(aoEnumOptions[0].selectValue));
+      }
+    }
+
+    if (pointTypeName === PointType.DO) {
+      setSettingValue("ON");
+    }
+  }, [pointTypeName, aoEnumOptions]);
   if (pointTypeName === PointType.AO) {
     return (
       <div>
@@ -62,13 +75,11 @@ export function AfterControlField({
       <ASelect
         label={t("sections.settingInfo.afterControl")}
         value={settingValue}
-        onChange={(val) => {
-          setSettingValue(val);
-        }}
+        onChange={(value) => setSettingValue(value)}
         options={aoEnumOptionsSelect}
         className="w-full"
         classNames={{ label: "bg-gray-50!" }}
-        required
+        clearable
       />
     );
   }
@@ -79,13 +90,10 @@ export function AfterControlField({
         label={t("sections.settingInfo.afterControl")}
         placeholder={t("sections.settingInfo.afterControl")}
         value={settingValue}
-        onChange={(val) => {
-          setSettingValue(val);
-        }}
+        onChange={(value) => setSettingValue(value)}
         options={DO_ON_OFF_OPTIONS}
-        className="w-full"
+        classNames={{ label: "bg-gray-50!" }}
         clearable
-        required
       />
     );
   }

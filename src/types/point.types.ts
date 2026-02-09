@@ -184,15 +184,15 @@ export type PointDetailResponse = {
   pointLock: number | null;
   pointSecession: number | null;
 
-  maxGenerateValue: number | null;
-  minGenerateValue: number | null;
-  maxRestoreValue: number | null;
-  minRestoreValue: number | null;
+  maxGenerateValue: string | null;
+  minGenerateValue: string | null;
+  maxRestoreValue: string | null;
+  minRestoreValue: string | null;
 
-  alertLevel1: number | null;
-  alertLevel2: number | null;
-  alertLevel3: number | null;
-  alertLevel4: number | null;
+  alertLevel1: string | null;
+  alertLevel2: string | null;
+  alertLevel3: string | null;
+  alertLevel4: string | null;
 
   pointStatusDi1: PointStatus;
   pointStatusDi2: PointStatus;
@@ -248,15 +248,15 @@ export type PointAlarmSettings = {
   currentAlert: number | null;
   surveillanceNameList: PointSurveillance[] | null;
 
-  upperGenerate: number | null;
-  upperRestore: number | null;
-  lowerGenerate: number | null;
-  lowerRestore: number | null;
+  upperGenerate: string | null;
+  upperRestore: string | null;
+  lowerGenerate: string | null;
+  lowerRestore: string | null;
 
-  level1: number | null;
-  level2: number | null;
-  level3: number | null;
-  level4: number | null;
+  level1: string | null;
+  level2: string | null;
+  level3: string | null;
+  level4: string | null;
 };
 export type PointMeasurementInfo = {
   dataTitle: string;
@@ -296,4 +296,20 @@ export const PointView = {
 export type PointViewType = (typeof PointView)[keyof typeof PointView];
 export type PointSettingValue = {
   settingValue: string;
+};
+
+export type PointSelectSurvicesQuery = {
+  periodGroupId?: string | null;
+};
+export type PointAlertDetailResponse = {
+  maxGenerateValue: string | null;
+  minGenerateValue: string | null;
+  maxRestoreValue: string | null;
+  minRestoreValue: string | null;
+  alertId: number | null;
+  alertName: string | null;
+  alertLevel1: string | null;
+  alertLevel2: string | null;
+  alertLevel3: string | null;
+  alertLevel4: string | null;
 };

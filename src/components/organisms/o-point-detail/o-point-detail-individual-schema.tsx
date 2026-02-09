@@ -1,17 +1,17 @@
 import z from "zod";
 
 import type { TFunction } from "i18next";
+export const settingValueSchema = (t: TFunction, significantL: number, significantR: number) => {
+  const integerDigits = Math.max(1, significantL);
+  const decimalDigits = Math.max(0, significantR);
 
-export const settingValueSchema = (t: TFunction, integerDigits: number, decimalDigits: number) => {
-  const decimalRegex = new RegExp(`^\\d{1,${integerDigits}}(\\.\\d{1,${decimalDigits}})?$`);
+  const pattern =
+    decimalDigits > 0
+      ? `^\\d{1,${integerDigits}}(\\.\\d{1,${decimalDigits}})?$`
+      : `^\\d{1,${integerDigits}}$`;
 
   return z
-    .string({ error: t("validation.required") })
+    .string()
     .min(1, t("validation.required"))
-    .refine((val) => decimalRegex.test(val.trim()), {
-      message: t("validation.decimalLimit", {
-        integer: integerDigits,
-        decimal: decimalDigits,
-      }),
-    });
+    .regex(new RegExp(pattern), t("validation.invalidFormat"));
 };

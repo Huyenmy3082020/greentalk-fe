@@ -12,6 +12,7 @@ import type {
   DemandPointSelectQueryParams,
   ODPathParams,
   ODActualRequestBody,
+  PointSelectSurvicesQuery,
 } from "@/types";
 import type { AlarmFilterQuery } from "@/types/alarm.type";
 
@@ -61,6 +62,8 @@ export const QUERY_KEYS = {
     POINTS: (filter?: PointListQueryParams) => ["list", "points", { ...filter }] as const,
     CONTROL_INDIVIDUAL: (query?: PointControlIndividualRequest) =>
       ["list", "control-individual", { ...query }] as const,
+    ALERT_DETAIL: (query?: PointSelectSurvicesQuery) =>
+      ["list", "alert-detail", { ...query }] as const,
   },
   POINT: {
     GET_POINT_TYPE_LIST: ["point", "point-type-list"] as const,

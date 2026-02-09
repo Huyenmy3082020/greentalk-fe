@@ -8,8 +8,8 @@
     },
     "settingInfo": {
       "title": "Thông tin cấu hình",
-      "currentValue": "Cài đặt hiện tại",
-      "afterControl": "Điểm cài đặt sau điều khiển"
+      "currentValue": "Giá trị cài đặt hiện tại",
+      "afterControl": "Giá trị cài đặt sau điều khiển"
     },
     "controlInfo": {
       "title": "Thông tin điều khiển",

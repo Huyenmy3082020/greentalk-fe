@@ -2,7 +2,7 @@ import { TABLE_CONFIG } from "../../../lib/configs/table";
 
 import type { TFunction } from "i18next";
 
-import { PointType, type PointCellDisplay, type PointListPage } from "@/types";
+import { PointType, type PointListPage } from "@/types";
 
 export function mapPointLockI18n(pointLock: number | null, t: TFunction): string {
   if (pointLock === null) return TABLE_CONFIG.cellEmpty;
@@ -87,35 +87,6 @@ export function mapPointAlertLevelI18n(value: number | null, t: TFunction): stri
 }
 
 // check point type is digital
-function isDigitalPoint(type?: string): boolean {
-  if (!type) return false;
-
-  return type.includes(PointType.DI) || type.includes(PointType.iDI) || type.includes(PointType.DO);
-}
-
-export function mapPointStatusI18n(point: PointListPage, t: TFunction): PointCellDisplay {
-  if (isDigitalPoint(point.pointTypeName)) {
-    return (
-      resolveDigitalPointStatus(point, t) ?? {
-        text: TABLE_CONFIG.cellEmpty,
-      }
-    );
-  }
-  switch (point?.pointStatus?.value) {
-    case 0:
-      return { text: t("pointsStatus.normal") };
-
-    case 1:
-      return { text: t("pointsStatus.communicationError") };
-
-    case 2:
-      return { text: t("pointsStatus.startingUp") };
-
-    default:
-      return { text: TABLE_CONFIG.cellEmpty };
-  }
-}
-
 // check can show do control icon
 //  - User is logged in as Admin or Super User
 // point_secession = 0 (not in secession state)
@@ -200,49 +171,10 @@ export function canShowAnalogControlIcon(
  * Display rule:
  * - ON / OFF: text
  * - ABNORMAL: i18n
- */ function resolveDigitalPointStatus(point: PointListPage, t: TFunction): PointCellDisplay {
-  const mapValueText = (v?: number | null) => {
-    if (v === 3) return "ON";
-    if (v === 4) return "OFF";
-    return t("pointsStatus.abnormal");
-  };
-
-  const parts: string[] = [];
-  let color: string | undefined;
-  let backColor: string | undefined;
-
-  if (point.pointTypeName?.includes(PointType.DI)) {
-    const di = point.pointStatusDi1;
-    const idi = point.pointStatusDi2;
-
-    const diText = mapValueText(di?.value);
-    const idiText = point.pointTypeName?.includes(PointType.iDI)
-      ? `/${mapValueText(idi?.value)}`
-      : "";
-
-    parts.push(`Di: ${diText}${idiText}`);
-
-    color = di?.color;
-    backColor = di?.backColor || undefined;
-  }
-
-  if (point.pointTypeName?.includes(PointType.DO)) {
-    const s = point.pointStatusDo;
-
-    parts.push(`Do: ${mapValueText(s?.value)}`);
-
-    if (!color) color = s?.color;
-    if (!backColor) backColor = s?.backColor || undefined;
-  }
-
-  return {
-    text: parts.join("\n"),
-    color,
-    backColor,
-  };
-}
+ */
 
 export const getAlertOptions = (t: TFunction) => [
+  { label: t("alertSelect.noAlert"), value: "0" },
   { label: t("alertSelect.normal"), value: "1" },
   { label: t("alertSelect.abnormal"), value: "2" },
   { label: t("alertSelect.alarm"), value: "3" },

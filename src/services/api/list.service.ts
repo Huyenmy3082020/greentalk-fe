@@ -8,6 +8,8 @@ import type {
   PointListPageResponse,
   PointUpdateControlIndividualRequest,
   PointUpdateControlIndividualResponse,
+  PointSelectSurvicesQuery,
+  PointAlertDetailResponse,
 } from "@/types";
 
 import { API_ENDPOINTS } from "@/lib/configs";
@@ -51,6 +53,18 @@ export const listService = {
     const queryParams = pointId ? queryString.stringify({ pointId }) : "";
 
     const response = await get<PointDetailResponse>(`${API_ENDPOINTS.LIST.DETAIL}?${queryParams}`);
+    return response.data;
+  },
+
+  /**
+   * Get alert detail
+   */
+  async getAlertDetail(query: PointSelectSurvicesQuery): Promise<PointAlertDetailResponse> {
+    const queryParams = query ? queryString.stringify(query) : null;
+
+    const response = await get<PointAlertDetailResponse>(
+      `${API_ENDPOINTS.LIST.ALERT_DETAIL}?${queryParams}`,
+    );
     return response.data;
   },
 };

@@ -113,7 +113,7 @@ export const ASelect = React.forwardRef(
             label={label}
             className={cn(
               "transition-colors",
-
+              "leading-relaxed whitespace-normal",
               // --- NHÓM 1: MẶC ĐỊNH & CARD ---
               "[[data-slot=card]_&]:bg-card",
 
