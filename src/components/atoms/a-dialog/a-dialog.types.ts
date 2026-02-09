@@ -38,4 +38,6 @@ export type ADialogProps = {
   trigger?: React.ReactNode;
   description?: string;
   header?: React.ReactNode;
+  showCancelButton?: boolean;
+  showConfirmButton?: boolean;
 };

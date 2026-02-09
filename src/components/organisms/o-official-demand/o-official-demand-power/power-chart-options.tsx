@@ -1,15 +1,26 @@
 import Highcharts from "highcharts/highstock";
+import { renderToStaticMarkup } from "react-dom/server";
 
-import { type ODPowerData } from "@/types";
+import type { TFunction } from "i18next";
+
+import { AChartTooltip } from "@/components/atoms/a-chart";
+import { formatDateTime, getDateLocale } from "@/lib/helpers";
+import { type ODProcessedPowerData } from "@/types";
 
 interface Props {
-  data?: ODPowerData;
-  extremes: {
+  t: TFunction;
+  language: string;
+  data?: ODProcessedPowerData;
+  series: Highcharts.SeriesOptionsType[];
+  extremes?: {
     min?: number;
     max?: number;
   };
-  series: Highcharts.SeriesOptionsType[];
 }
+
+// Highcharts.setOptions({
+//   global: { useUTC: false } as Highcharts.GlobalOptions,
+// });
 
 Highcharts.SVGRenderer.prototype.symbols.navigatorHandleRounded = function (
   x: number,
@@ -65,9 +76,27 @@ Highcharts.SVGRenderer.prototype.symbols.navigatorHandleRounded = function (
   ];
 };
 
-export const getPowerChartOptions = ({ data, extremes, series }: Props): Highcharts.Options => {
+const formatNavigatorLabel = (value: number, language: string) => {
+  try {
+    return new Intl.DateTimeFormat(language, { month: "short", day: "numeric" }).format(
+      new Date(value),
+    );
+  } catch {
+    return formatDateTime(value, "MONTH_DATE");
+  }
+};
+
+export const getPowerChartOptions = ({
+  t,
+  data,
+  series,
+  extremes,
+  language,
+}: Props): Highcharts.Options => {
+  const locale = getDateLocale(language);
   return {
     credits: { enabled: false },
+    title: { text: undefined },
     chart: {
       type: "column",
       height: 430,
@@ -88,37 +117,33 @@ export const getPowerChartOptions = ({ data, extremes, series }: Props): Highcha
       marginLeft: 80,
       animation: false,
     },
-    title: { text: "" },
     xAxis: {
       type: "datetime",
-      min: extremes?.min,
-      max: extremes?.max,
+      min: extremes?.min ?? null,
+      max: extremes?.max ?? null,
       gridLineWidth: 0,
       labels: {
         style: {
           fontSize: "12px",
           color: "var(--secondary-foreground)",
         },
-      },
-      lineColor: "hsl(var(--border))",
-      tickColor: "hsl(var(--border))",
-      crosshair: true,
-      // Date time label formats from old JS
-      dateTimeLabelFormats: {
-        second: "%y-%m-%d<br/>%H:%M:%S",
-        minute: "%y-%m-%d<br/>%H:%M",
-        hour: "%m-%d<br/>%H時",
-        day: "%m-%d<br/>%H時",
-        week: "%Y-%m-%d",
-        month: "%Y-%m",
-        year: "%Y",
+        autoRotation: [0],
+        staggerLines: 1,
+        formatter() {
+          return (
+            formatDateTime(this.value as number, "MONTH_DATE", locale) +
+            " " +
+            formatDateTime(this.value as number, "HOUR", locale) +
+            t("hour")
+          );
+        },
       },
     },
     yAxis: {
       min: 0,
       lineWidth: 0,
       title: {
-        text: data?.unitElectric ?? "",
+        text: data?.unit ?? "",
         style: {
           fontSize: "12px",
           color: "var(--color-secondary-foreground)",
@@ -140,18 +165,25 @@ export const getPowerChartOptions = ({ data, extremes, series }: Props): Highcha
     },
 
     tooltip: {
+      shared: true,
+      useHTML: true,
       enabled: true,
-      backgroundColor: "#FFFFFF",
-      borderColor: "#000000",
-      borderWidth: 1,
-      xDateFormat: "%m-%d %H時",
-      style: {
-        fontSize: "9pt",
-      },
-      pointFormatter: function () {
-        return `<b>${this.y}${data?.unitElectric}</b>`;
-      },
+      backgroundColor: "transparent",
+      borderWidth: 0,
+      shadow: false,
       animation: false,
+      formatter: function () {
+        const items =
+          this.points?.map((p) => ({
+            name: p.series.name,
+            value: p.y as number,
+            color: p.color as string,
+          })) ?? [];
+        const title = formatDateTime(this.category, "DISPLAY_WITH_TIME", locale);
+        return renderToStaticMarkup(
+          <AChartTooltip title={title} items={items} unit={data?.unit ?? ""} />,
+        );
+      },
     },
 
     plotOptions: {
@@ -174,10 +206,10 @@ export const getPowerChartOptions = ({ data, extremes, series }: Props): Highcha
         animation: false,
       },
     },
-
     series,
     navigator: {
       enabled: true,
+
       accessibility: {
         enabled: true,
       },
@@ -194,6 +226,9 @@ export const getPowerChartOptions = ({ data, extremes, series }: Props): Highcha
           style: {
             fontSize: "12px",
             color: "hsl(var(--muted-foreground))",
+          },
+          formatter() {
+            return formatNavigatorLabel(this.value as number, language);
           },
         },
       },
@@ -214,6 +249,9 @@ export const getPowerChartOptions = ({ data, extremes, series }: Props): Highcha
       trackBackgroundColor: "var(--color-gray-100)",
       trackBorderWidth: 0,
       margin: 8,
+    },
+    rangeSelector: {
+      enabled: false,
     },
   };
 };

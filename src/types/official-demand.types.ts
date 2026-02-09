@@ -47,20 +47,26 @@ export interface ODActualData {
 
   arrayDesiredValueActual: Array<number>;
   arrayActualHH: string[];
-
-  arrayValueActual0: Array<number>;
-  arrayValueActual1?: Array<number>;
-  arrayValueActual2?: Array<number>;
-  arrayValueActual3?: Array<number>;
-  arrayValueActual4?: Array<number>;
-  arrayValueActual5?: Array<number>;
-
-  actualSelectedDate1: string;
-  actualSelectedDate2?: string;
-  actualSelectedDate3?: string;
-  actualSelectedDate4?: string;
-  actualSelectedDate5?: string;
+  dailyData: {
+    date: string;
+    values: Array<number>;
+  }[];
 }
+
+export const ComparisonDate = {
+  SECTION: "selection",
+  SPECIFIED: "specified",
+} as const;
+
+export type ComparisonDateType = (typeof ComparisonDate)[keyof typeof ComparisonDate];
+
+export type ODActualComparisonDate = {
+  id: string;
+  dateSection: string;
+  dateSpecified?: Date;
+  type: ComparisonDateType;
+  enabled: boolean;
+};
 
 export interface ODActualLegendVisibility {
   [seriesIndex: number]: boolean;
@@ -103,8 +109,10 @@ export interface ODPowerDataPoint {
 }
 
 export interface ODProcessedPowerData {
-  dataPoints: ODPowerDataPoint[];
-  lostTimestamps: number[];
+  seriesData: [number, number][];
+  lostDataTimestamps: number[];
+  pointName: string;
+  unit: string;
 }
 
 export interface ElectricSeries {
@@ -130,7 +138,7 @@ export const ODChartColor = {
   color7: "#1976D2",
   // Actual Color
   actualToday: "var(--color-blue-500)",
-  actualTarget: "#e377c2",
+  actualTarget: "var(--color-red-500)",
   actualCompare1: "#ff7f0e",
   actualCompare2: "#2ca02c",
   actualCompare3: "#d62728",

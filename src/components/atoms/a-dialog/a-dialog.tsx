@@ -31,6 +31,8 @@ export const ADialog = ({
   open,
   onOpenChange,
   showCloseButton = false,
+  showCancelButton = true,
+  showConfirmButton = true,
   className,
   cancelText,
   confirmText,
@@ -86,7 +88,7 @@ export const ADialog = ({
         {/* Footer */}
         {!footer ? (
           <DialogFooter className="gap-3">
-            {cancelText && (
+            {showCancelButton && (
               <AButton
                 type="button"
                 variant="outline"
@@ -97,7 +99,7 @@ export const ADialog = ({
                 <ButtonText className="text-current">{cancelText ?? t("button.cancel")}</ButtonText>
               </AButton>
             )}
-            {confirmText && (
+            {showConfirmButton && (
               <AButton
                 type="button"
                 variant="default"

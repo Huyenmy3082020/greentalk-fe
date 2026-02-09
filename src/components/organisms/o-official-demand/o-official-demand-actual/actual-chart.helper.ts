@@ -1,20 +1,17 @@
+import { subDays, subMonths, subWeeks, subYears } from "date-fns";
+
+import { EMPTY_DATA } from "@/lib/configs";
 import {
+  ComparisonDate,
   ODActualSeriesOrder,
   ODChartColor,
   type ODActualChartSeries,
+  type ODActualComparisonDate,
   type ODActualData,
   type ODActualLegendVisibility,
 } from "@/types";
 
-export const getDefaultLegendVisibility = (): ODActualLegendVisibility => ({
-  [ODActualSeriesOrder.today]: true,
-  [ODActualSeriesOrder.target]: true,
-  [ODActualSeriesOrder.compare_1]: true,
-  [ODActualSeriesOrder.compare_2]: true,
-  [ODActualSeriesOrder.compare_3]: true,
-  [ODActualSeriesOrder.compare_4]: true,
-  [ODActualSeriesOrder.compare_5]: true,
-});
+const COMPARISON_DATE_LENGTH = 5;
 
 export const getActualChartSeries = (
   data: ODActualData,
@@ -23,20 +20,70 @@ export const getActualChartSeries = (
 ): ODActualChartSeries[] => {
   const series: ODActualChartSeries[] = [];
 
-  // ===== SERIES 0: HÔM NAY (BAR) =====
-  if (data.arrayValueActual0 && data.arrayValueActual0.length > 0) {
-    series.push({
+  const comparisons = [
+    {
       id: ODActualSeriesOrder.today,
-      type: "column",
-      name: labels.today,
       color: ODChartColor.actualToday,
-      data: data?.arrayValueActual0 ?? [],
-      visible: legendVisibility[ODActualSeriesOrder.today] ?? true,
-      marker: {},
-    });
-  }
+    },
+    {
+      id: ODActualSeriesOrder.compare_1,
+      color: ODChartColor.actualCompare1,
+    },
+    {
+      id: ODActualSeriesOrder.compare_2,
+      color: ODChartColor.actualCompare2,
+    },
+    {
+      id: ODActualSeriesOrder.compare_3,
+      color: ODChartColor.actualCompare3,
+    },
+    {
+      id: ODActualSeriesOrder.compare_4,
+      color: ODChartColor.actualCompare4,
+    },
+    {
+      id: ODActualSeriesOrder.compare_5,
+      color: ODChartColor.actualCompare5,
+    },
+  ];
 
-  // ===== SERIES 1: MỤC TIÊU (LINE) =====
+  data.dailyData.forEach((item, index) => {
+    // ===== Series 0: today (Bar) =====
+    if (index === 0 && item.values && item.values.length > 0) {
+      series.push({
+        id: index,
+        type: "column",
+        name: labels.today,
+        color: comparisons[index]?.color,
+        data: item.values ?? [],
+        visible: legendVisibility[ODActualSeriesOrder.today] ?? true,
+        marker: {},
+      });
+    }
+
+    // ===== Series 2->N: today (line) =====
+    if (index !== 0 && item.values && item.values.length > 0) {
+      series.push({
+        id: index,
+        type: "line",
+        name: item.date,
+        color: comparisons[index]?.color,
+        data: item.values ?? [],
+        visible: legendVisibility[index] ?? true,
+        marker: {
+          symbol: "circle",
+          lineWidth: 2,
+          lineColor: comparisons[index]?.color,
+          fillColor: comparisons[index]?.color,
+          height: 8,
+          width: 8,
+          enabled: true,
+        },
+      });
+    }
+  });
+
+  // ===== Series 1: Target (Line) =====
   if (data.arrayDesiredValueActual && data.arrayDesiredValueActual.length > 0) {
     series.push({
       id: ODActualSeriesOrder.target,
@@ -58,61 +105,6 @@ export const getActualChartSeries = (
   }
 
   // ===== SERIES 2-6: NGÀY SO SÁNH (LINES) =====
-  const comparisons = [
-    {
-      id: ODActualSeriesOrder.compare_1,
-      data: data.arrayValueActual1,
-      name: data.actualSelectedDate1,
-      color: ODChartColor.actualCompare1,
-    },
-    {
-      id: ODActualSeriesOrder.compare_2,
-      data: data.arrayValueActual2,
-      name: data.actualSelectedDate2,
-      color: ODChartColor.actualCompare2,
-    },
-    {
-      id: ODActualSeriesOrder.compare_3,
-      data: data.arrayValueActual3,
-      name: data.actualSelectedDate3,
-      color: ODChartColor.actualCompare3,
-    },
-    {
-      id: ODActualSeriesOrder.compare_4,
-      data: data.arrayValueActual4,
-      name: data.actualSelectedDate4,
-      color: ODChartColor.actualCompare4,
-    },
-    {
-      id: ODActualSeriesOrder.compare_5,
-      data: data.arrayValueActual5,
-      name: data.actualSelectedDate5,
-      color: ODChartColor.actualCompare5,
-    },
-  ];
-
-  comparisons.forEach((comparison) => {
-    // Chỉ thêm nếu có dữ liệu và có tên
-    if (comparison.data && comparison.data.length > 0 && comparison.name) {
-      series.push({
-        id: comparison?.id,
-        type: "line",
-        name: comparison.name,
-        color: comparison.color,
-        data: comparison.data,
-        visible: legendVisibility[comparison.id] ?? true,
-        marker: {
-          symbol: "circle",
-          lineWidth: 2,
-          lineColor: comparison.color,
-          fillColor: comparison.color,
-          height: 8,
-          width: 8,
-          enabled: true,
-        },
-      });
-    }
-  });
 
   return series;
 };
@@ -123,3 +115,24 @@ export const getDefaultActualOptions = (): Highcharts.Options => ({
   title: { text: "" },
   series: [],
 });
+
+export const dateSection = [
+  { label: "comparison.notDisplayed" },
+  { label: "comparison.dayBefore", calc: (d: Date) => subDays(d, 1) },
+  { label: "comparison.oneWeekAgo", calc: (d: Date) => subWeeks(d, 1) },
+  { label: "comparison.oneMonthAgo", calc: (d: Date) => subMonths(d, 1) },
+  { label: "comparison.threeMonthsAgo", calc: (d: Date) => subMonths(d, 3) },
+  { label: "comparison.oneYearAgo", calc: (d: Date) => subYears(d, 1) },
+];
+
+export const getDefaultComparisonDates = (): ODActualComparisonDate[] => {
+  return Array.from({ length: COMPARISON_DATE_LENGTH }).map((_, index) => {
+    return {
+      id: String(index),
+      enabled: true,
+      type: ComparisonDate.SECTION,
+      dateSection: EMPTY_DATA,
+      dateSpecified: new Date(),
+    };
+  });
+};

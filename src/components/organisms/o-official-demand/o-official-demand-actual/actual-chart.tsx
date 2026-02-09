@@ -4,11 +4,7 @@ import React from "react";
 import { useTranslation } from "react-i18next";
 
 import { getActualChartOptions } from "./actual-chart-options";
-import {
-  getActualChartSeries,
-  getDefaultActualOptions,
-  getDefaultLegendVisibility,
-} from "./actual-chart.helper";
+import { getActualChartSeries, getDefaultActualOptions } from "./actual-chart.helper";
 
 import type { ODActualData, ODActualLegendVisibility } from "@/types";
 
@@ -25,9 +21,17 @@ interface Props {
 export const ActualChart = ({ data, chartLabels, ref }: Props) => {
   const { t } = useTranslation("official-demand");
 
-  const [legendVisibility, setLegendVisibility] = React.useState<ODActualLegendVisibility>(
-    getDefaultLegendVisibility(),
-  );
+  const defaultLegendVisibility: ODActualLegendVisibility = React.useMemo(() => {
+    const legend: ODActualLegendVisibility = {};
+    // ==== last index = target
+    Array.from({ length: data?.dailyData?.length ?? 0 + 1 }).fill(
+      (value: number) => (legend[value] = true),
+    );
+    return legend;
+  }, [data?.dailyData]);
+
+  const [legendVisibility, setLegendVisibility] =
+    React.useState<ODActualLegendVisibility>(defaultLegendVisibility);
 
   const highchartsSeries = React.useMemo((): Highcharts.SeriesOptionsType[] => {
     if (!data) return [];
@@ -47,9 +51,7 @@ export const ActualChart = ({ data, chartLabels, ref }: Props) => {
     return data?.arrayActualHH?.map((actual) => {
       const hour = formatDateTime(`2026-02-06 ${actual}`, "HOUR");
       const minute = formatDateTime(`2026-02-06 ${actual}`, "MINUTE");
-      return Number(minute) !== 0
-        ? `${hour}${t("actual.hour")}${minute}`
-        : `${hour}${t("actual.hour")}`;
+      return Number(minute) !== 0 ? `${hour}${t("hour")}${minute}` : `${hour}${t("hour")}`;
     });
   }, [t, data?.arrayActualHH]);
 
@@ -76,12 +78,14 @@ export const ActualChart = ({ data, chartLabels, ref }: Props) => {
 
   React.useEffect(() => {
     if (data) {
-      setLegendVisibility(getDefaultLegendVisibility());
+      setLegendVisibility(defaultLegendVisibility);
     }
-  }, [data]);
+  }, [data, defaultLegendVisibility]);
+
+  console.log("data", data);
 
   return (
-    <div className="h-fulll">
+    <div className="h-full">
       <HighchartsReact highcharts={Highcharts} options={chartOptions} ref={ref} />
     </div>
   );

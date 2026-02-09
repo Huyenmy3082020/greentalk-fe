@@ -1,10 +1,10 @@
 {
+  "hour": "h",
   "actual": {
     "title": "[{{pointName}}] Demand Actuals ({{date}})",
     "comparisonDate": "Select Comparison Date",
     "today": "today",
-    "targetValue": "Target Value",
-    "hour": "h"
+    "targetValue": "Target Value"
   },
   "anticipation": {
     "title": "[{{pointName}}] Demand Forecast Status For ({{from}}～{{to}})",
@@ -13,7 +13,9 @@
   "power": {
     "title": "[{{pointName}}] Power Usage Chart",
     "zoom": "Zoom",
-    "oneDay": "1 ngày"
+    "oneDay": "1 Day",
+    "missingData": "Missing Data",
+    "owe": "Owe"
   },
   "cautionMessage": {
     "0": "No Alarms Or Network Errors Have Occurred",
@@ -36,5 +38,19 @@
     "targetDemandValue": "Target Demand Value",
     "currentInstantaneousPower": "Current Instantaneous Power",
     "currentDemandValue": "Current Demand Value"
+  },
+  "comparison": {
+    "title": "Comparison Date Selection",
+    "today": "Japan: {{date}}",
+    "comparisonIndex": "Comparison Date {{index}}",
+    "candidateDateSelection": "Candidate Date Selection",
+    "specifiedDate": "Specified Date",
+    "notDisplayed": "Do Not Display",
+    "dayBefore": "Previous Day ({{date}})",
+    "oneWeekAgo": "One Week Ago ({{date}})",
+    "oneMonthAgo": "One Month Ago ({{date}})",
+    "threeMonthsAgo": "Three Months Ago ({{date}})",
+    "oneYearAgo": "One Year Ago ({{date}})",
+    "confirm": "Finish Selection"
   }
 }
