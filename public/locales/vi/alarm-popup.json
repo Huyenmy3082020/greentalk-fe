@@ -9,8 +9,8 @@
   "event": {
     "upperLimit": "Phát sinh vượt ngưỡng trên",
     "lowerLimit": "Phát sinh vượt ngưỡng dưới",
-    "warning1": "Phát sinh chú ý (mức nhẹ)",
-    "warning2": "Phát sinh cần lưu ý (mức cao)",
+    "warning1": "Phát sinh chú ý",
+    "warning2": "Phát sinh cần lưu ý",
     "warning3": "Phát sinh cảnh báo nhẹ",
     "warning4": "Phát sinh cảnh báo nghiêm trọng"
   },

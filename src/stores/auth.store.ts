@@ -39,7 +39,7 @@ export const useAuthStore = create<AuthStore>()(
           state.routes = menu;
         }),
 
-      login: ({ user, path, rememberMe }) =>
+      loginStore: ({ user, path, rememberMe }) =>
         set((state: AuthState) => {
           state.user = user;
           state.path = path;
@@ -47,7 +47,7 @@ export const useAuthStore = create<AuthStore>()(
           state.isAuthenticated = true;
         }),
 
-      logout: () =>
+      logoutStore: () =>
         set((state) => ({
           ...initialState,
           user: state.rememberMe ? state.user : null,

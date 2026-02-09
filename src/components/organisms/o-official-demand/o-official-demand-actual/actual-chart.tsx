@@ -82,8 +82,6 @@ export const ActualChart = ({ data, chartLabels, ref }: Props) => {
     }
   }, [data, defaultLegendVisibility]);
 
-  console.log("data", data);
-
   return (
     <div className="h-full">
       <HighchartsReact highcharts={Highcharts} options={chartOptions} ref={ref} />

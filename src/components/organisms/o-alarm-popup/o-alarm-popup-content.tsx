@@ -32,7 +32,7 @@ export function OAlarmPopupContent({ data, status }: AlertPopupContentProps) {
             <Separator />
             <InfoRow
               label={t("recoveryTime")}
-              value={formatDateTime(data?.alertOutbreakTime, "DISPLAY_WITH_TIME")}
+              value={formatDateTime(data?.alertRestorationTime, "DISPLAY_WITH_TIME")}
             />
           </>
         )}

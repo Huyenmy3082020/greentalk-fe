@@ -7,7 +7,6 @@ import { ODChartColor, type ODChartColorsType, MenuId, type DemandPointSelect } 
 export function useOfficialDemandData() {
   const pointsByScreen = usePointSelectStore(useShallow((state) => state.pointsByScreen));
   const pointSelectedList = pointsByScreen[MenuId.OFFICIAL_DEMAND];
-  console.log("pointSelectedList", pointSelectedList);
 
   const [currentPointSelected, setCurrentPointSelected] = useState<DemandPointSelect>();
 

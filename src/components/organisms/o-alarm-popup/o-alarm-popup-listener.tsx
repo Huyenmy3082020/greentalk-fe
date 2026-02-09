@@ -12,7 +12,7 @@ export const OAlarmPopupListener = React.memo(() => {
       {/* Search Event */}
       {data?.searchEveId?.map((eventId, index) => (
         <OAlarmPopupPortal
-          key={`${AlarmStatus.RESTORE}-${eventId}-${index}`}
+          key={`${AlarmStatus.EVENT}-${eventId}-${index}`}
           eventId={eventId}
           status={AlarmStatus.EVENT}
         />

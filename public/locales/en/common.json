@@ -15,7 +15,8 @@
     "renew": "Renew",
     "update": "Update",
     "newRegistration": "New Registration",
-    "pointSelection": "Point Selection"
+    "pointSelection": "Point Selection",
+    "backToLogin": "Back To Login"
   },
   "empty": {
     "select": "No Options Yet."
@@ -138,8 +139,7 @@
   "sessionError": {
     "title": "Session Time Out",
     "description": "Your Page Session Was Not Issued Correctly Or Has Expired.",
-    "description1": "Click The 'Back To Login' Button And Log In Again.",
-    "backToLogin": "Back To Login"
+    "description1": "Click The 'Back To Login' Button And Log In Again."
   },
   "errorBoundary": {
     "routeErrorLabel": "Route Error",

@@ -16,21 +16,21 @@ export const OAlarmPopupHeader = ({ alarm, status }: Props) => {
       className={cn(
         "relative h-[154px] flex flex-col items-center justify-center pt-8 pb-6 overflow-hidden",
       )}
-      style={{
-        background: alarm?.backgroundTo,
-      }}
     >
       <div
-        className="absolute inset-0 pointer-events-none"
+        className="absolute inset-0"
         style={{
-          background: `
-            linear-gradient(
-              163.5deg,
-              rgba(255,255,255,0.18) 0%,
-              rgba(255,255,255,0.18) 50%,
-              rgba(255,255,255,0) 50%
-            )
-          `,
+          background: alarm?.backgroundFrom,
+          clipPath: "polygon(0 0, calc(100% - 0px) 0, 0 100%, 0 100%)",
+        }}
+      />
+
+      {/* Right side - Deeper red (#FF6B5B) */}
+      <div
+        className="absolute inset-0"
+        style={{
+          background: alarm?.backgroundTo,
+          clipPath: "polygon(calc(100% - 0px) 0, 100% 0, 100% 100%, 0 100%)",
         }}
       />
       <div className={cn("flex items-center justify-center rounded-full")}>

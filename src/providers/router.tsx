@@ -1,8 +1,7 @@
 import { createBrowserRouter, redirect, RouterProvider as ReactRouterProvider } from "react-router";
 
 import ErrorBoundary from "@/app/error-boundary";
-import Forbidden from "@/app/forbidden";
-import NotFound from "@/app/not-found";
+import SessionTimeout from "@/app/session-timeout";
 import SystemError from "@/app/system-error";
 import { DashboardLayout, RootLayout } from "@/layouts";
 import { ROUTES } from "@/lib/configs";
@@ -51,23 +50,8 @@ export const router = createBrowserRouter([
         ],
       },
       {
-        path: "*",
-        loader: () => redirect(ROUTES.NOT_FOUND),
-      },
-      {
-        path: ROUTES.NOT_FOUND,
-        Component: NotFound,
-        handle: {
-          seo: {
-            titleKey: "notFound.noPage",
-            descriptionKey: "notFound.noUrl",
-            robots: { index: false, follow: false },
-          },
-        },
-      },
-      {
-        path: ROUTES.FORBIDDEN,
-        Component: Forbidden,
+        path: ROUTES.SESSION_TIMEOUT,
+        Component: SessionTimeout,
       },
       {
         path: ROUTES.SYSTEM_ERROR,
