@@ -60,7 +60,10 @@ export const ADateRangePicker = React.forwardRef<HTMLButtonElement, ADateRangePi
         id={id}
         label={label}
         required={required}
-        className={classNames?.label}
+        className={classNames?.wrapper}
+        classNames={{
+          label: classNames?.label,
+        }}
         disabled={isDisabled}
       >
         <Popover open={open} onOpenChange={onOpenChange}>

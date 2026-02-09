@@ -11,6 +11,9 @@ interface ADatePickerWrapperProps {
   label?: string;
   className?: string;
   required?: boolean;
+  classNames?: {
+    label?: string;
+  };
 }
 
 export const ADatePickerWrapper = ({
@@ -19,6 +22,7 @@ export const ADatePickerWrapper = ({
   children,
   label,
   className,
+  classNames,
   required,
 }: ADatePickerWrapperProps) => {
   return (
@@ -47,7 +51,7 @@ export const ADatePickerWrapper = ({
             "group-has-[[aria-invalid=true]:hover]:text-destructive/90",
             "group-has-[[data-state=open][aria-invalid=true]]:text-destructive",
             "group-has-[:disabled]:text-muted-foreground",
-            className,
+            classNames?.label,
           )}
         />
       )}

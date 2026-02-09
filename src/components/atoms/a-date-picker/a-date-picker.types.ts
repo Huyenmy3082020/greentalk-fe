@@ -32,6 +32,7 @@ export type ADatePickerProps = {
   dateFormat?: DateFormatKey;
   classNames?: {
     label?: string;
+    wrapper?: string;
   };
 };
 

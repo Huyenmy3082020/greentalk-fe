@@ -21,13 +21,14 @@ export const OfficialDemandActual = ({ currentPointSelected }: Props) => {
   const chartRef = React.useRef<HighchartsReact.RefObject>(null);
 
   const [openComparisonDate, setOpenComparisonDate] = React.useState(false);
+  const [dates, setDates] = React.useState<string[]>([]);
 
   const { data, isLoading } = useODActualQuery({
     pathParams: {
       pointId: currentPointSelected?.pointId,
     },
     requestBody: {
-      dates: [],
+      dates,
     },
     options: {
       // refetchInterval: 1 * 1000, // 1s
@@ -46,17 +47,6 @@ export const OfficialDemandActual = ({ currentPointSelected }: Props) => {
   const handleOpenComparison = () => {
     setOpenComparisonDate(true);
   };
-
-  React.useEffect(() => {
-    const chart = chartRef.current?.chart;
-    if (!chart) return;
-
-    if (isLoading) {
-      chart.showLoading();
-    } else {
-      chart.hideLoading();
-    }
-  }, [isLoading]);
 
   React.useEffect(() => {
     const chart = chartRef.current?.chart;
@@ -83,11 +73,15 @@ export const OfficialDemandActual = ({ currentPointSelected }: Props) => {
             <AButton onClick={handleOpenComparison}>{t("actual.comparisonDate")}</AButton>
           </CardAction>
         </CardHeader>
-        <CardContent className="px-4">
+        <CardContent className="px-4 h-[430px]">
           <ActualChart ref={chartRef} data={data} chartLabels={chartLabels} />
         </CardContent>
       </Card>
-      <ActualChartComparisonDates open={openComparisonDate} onOpenChange={setOpenComparisonDate} />
+      <ActualChartComparisonDates
+        open={openComparisonDate}
+        onOpenChange={setOpenComparisonDate}
+        onSelection={setDates}
+      />
     </div>
   );
 };

@@ -15,11 +15,10 @@ export function StatsPanel({ data }: StatsPanelProps) {
   const { t } = useTranslation("official-demand");
 
   const stats = React.useMemo(() => {
-    if (!data) return null;
-    const rate = parseFloat(data.rate) || 0;
+    const rate = parseFloat(data?.rate ?? "0");
     return {
-      pointName: data.pointName ?? EMPTY_DATA,
-      rate: `${Math.floor(rate)}%`,
+      pointName: data?.pointName ?? EMPTY_DATA,
+      rate: data?.rate ? `${Math.floor(rate)}%` : EMPTY_DATA,
       anticipationValue: data?.anticipationValue ?? EMPTY_DATA,
       desiredValue: data?.desiredValue ?? EMPTY_DATA,
       aiValue: data?.aiValue ?? EMPTY_DATA,

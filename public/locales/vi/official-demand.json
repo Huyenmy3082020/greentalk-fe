@@ -1,10 +1,10 @@
 {
+  "hour": "h",
   "actual": {
     "title": "[{{pointName}}] Thực tế nhu cầu ({{date}})",
     "comparisonDate": "Chọn ngày so sánh",
-    "today": "Today",
-    "targetValue": "Target Value",
-    "hour": "h"
+    "today": "Hôm nay",
+    "targetValue": "Giá trị mục tiêu"
   },
   "anticipation": {
     "title": "[{{pointName}}] Trạng thái dự báo nhu cầu cho {{from}}～{{to}}",
@@ -13,7 +13,9 @@
   "power": {
     "title": "[{{pointName}}] Biểu đồ sử dụng điện",
     "zoom": "Zoom",
-    "oneDay": "1 Day"
+    "oneDay": "1 ngày",
+    "missingData": "Thiếu dữ liệu",
+    "owe": "Thiếu"
   },
   "cautionMessage": {
     "0": "Không có cảnh báo hoặc lỗi mạng nào xảy ra",
@@ -36,5 +38,19 @@
     "targetDemandValue": "Giá trị nhu cầu điện mục tiêu",
     "currentInstantaneousPower": "Công suất tức thời hiện tại",
     "currentDemandValue": "Giá trị nhu cầu hiện tại"
+  },
+  "comparison": {
+    "title": "Chọn Ngày So Sánh",
+    "today": "Nhật Bản: {{date}}",
+    "comparisonIndex": "Ngày So Sánh {{index}}",
+    "candidateDateSelection": "Chọn Ngày Gợi Ý",
+    "specifiedDate": "Ngày Chỉ Định",
+    "notDisplayed": "Không Hiển Thị",
+    "dayBefore": "Ngày Trước ({{date}})",
+    "oneWeekAgo": "1 Tuần Trước ({{date}})",
+    "oneMonthAgo": "1 Tháng Trước ({{date}})",
+    "threeMonthsAgo": "3 Tháng Trước ({{date}})",
+    "oneYearAgo": "1 Năm Trước ({{date}})",
+    "confirm": "Hoàn Tất Lựa Chọn"
   }
 }

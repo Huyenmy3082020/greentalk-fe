@@ -1,10 +1,10 @@
 {
+  "hour": "時",
   "actual": {
     "title": "[{{pointName}}]{{date}}のデマンド実績",
     "comparisonDate": "比較日時選択",
     "today": "今日",
-    "targetValue": "目標値",
-    "hour": "時"
+    "targetValue": "目標値"
   },
   "anticipation": {
     "title": "[{{pointName}}] {{from}}～{{to}} のデマンド予測状況",
@@ -13,7 +13,9 @@
   "power": {
     "title": "[{{pointName}}] 使用電力推移",
     "zoom": "Zoom",
-    "oneDay": "1日"
+    "oneDay": "1日",
+    "missingData": "データ欠落",
+    "owe": "欠"
   },
   "cautionMessage": {
     "0": "警報、ネットワーク異常は\n発生していません",
@@ -36,5 +38,19 @@
     "targetDemandValue": "目標デマンド値",
     "currentInstantaneousPower": "現在の瞬時電力",
     "currentDemandValue": "現在のデマンド値"
+  },
+  "comparison": {
+    "title": "比較日時選択",
+    "today": "日本： {{date}}",
+    "comparisonIndex": "比較日{{index}}",
+    "candidateDateSelection": "候補日選択",
+    "specifiedDate": "指定日",
+    "notDisplayed": "表示しない",
+    "dayBefore": "前日({{date}})",
+    "oneWeekAgo": "１週間前({{date}})",
+    "oneMonthAgo": "１ヶ月前({{date}})",
+    "threeMonthsAgo": "３か月前({{date}})",
+    "oneYearAgo": "１年前({{date}})",
+    "confirm": "選択終了"
   }
 }

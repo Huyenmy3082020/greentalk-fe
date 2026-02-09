@@ -47,7 +47,7 @@ export const ADatePicker = React.forwardRef<HTMLButtonElement, ADateSinglePicker
       return getDateLocale(lng);
     }, [i18n]);
 
-    const isDisabled = selected && disabled ? dateMatchModifiers(selected, disabled) : false;
+    const isDisabled = disabled ? dateMatchModifiers(selected ?? new Date(), disabled) : false;
 
     const handleSelect = (date: Date | undefined) => {
       setDate(date);
@@ -58,7 +58,10 @@ export const ADatePicker = React.forwardRef<HTMLButtonElement, ADateSinglePicker
         id={id}
         label={label}
         required={required}
-        className={classNames?.label}
+        className={classNames?.wrapper}
+        classNames={{
+          label: classNames?.label,
+        }}
         disabled={isDisabled}
       >
         <Popover open={open} onOpenChange={onOpenChange}>
