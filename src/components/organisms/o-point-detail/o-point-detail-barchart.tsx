@@ -13,13 +13,18 @@ interface ColumnChartProps {
 const DEFAULT_CONFIG = {
   pointName: "使用電力量",
   dataUnit: "kWh",
-  graphColor: "var(--chart-primary)",
+  graphColor: "var(--chart-3)",
   timingHourly: 30,
   lostDataLabel: "N/A",
 } as const;
 
 function parseDateTime(isoDateStr: string): number {
   const date = new Date(isoDateStr);
+
+  if (isoDateStr.length === 10) {
+    return Date.UTC(date.getFullYear(), date.getMonth(), date.getDate(), 0, 0, 0);
+  }
+
   return Date.UTC(
     date.getUTCFullYear(),
     date.getUTCMonth(),
@@ -30,25 +35,31 @@ function parseDateTime(isoDateStr: string): number {
   );
 }
 
-function addHours(base: Date, hours: number): Date {
-  return new Date(base.getTime() + hours * 3600000);
-}
-
 export const OPointDetailColumnChart: React.FC<ColumnChartProps> = ({ data }) => {
+  console.log("data", data);
+
   const chartRef = React.useRef<HighchartsReact.RefObject>(null);
   const { pointName, dataUnit, graphColor, lostDataLabel, timingHourly } = DEFAULT_CONFIG;
 
   const chartData = React.useMemo(() => {
     if (!data || data.length === 0) {
       const now = new Date();
-      const currentMinute = now.getMinutes();
-      const targetHour = currentMinute < timingHourly ? now.getHours() - 2 : now.getHours() - 1;
-      const newest = new Date(now.getFullYear(), now.getMonth(), now.getDate(), targetHour, 0, 0);
+      const currentMinute = now.getUTCMinutes();
+      const targetHour =
+        currentMinute < timingHourly ? now.getUTCHours() - 2 : now.getUTCHours() - 1;
+      const newest = Date.UTC(
+        now.getUTCFullYear(),
+        now.getUTCMonth(),
+        now.getUTCDate(),
+        targetHour,
+        0,
+        0,
+      );
 
       const result: Array<[number, number | null]> = [];
       for (let i = 23; i >= 0; i--) {
-        const d = addHours(newest, -i);
-        result.push([d.getTime(), null]);
+        const ts = newest - i * 3600000;
+        result.push([ts, null]);
       }
       return result;
     }
@@ -60,22 +71,27 @@ export const OPointDetailColumnChart: React.FC<ColumnChartProps> = ({ data }) =>
     });
 
     const now = new Date();
-    const currentMinute = now.getMinutes();
-    const targetHour = currentMinute < timingHourly ? now.getHours() - 2 : now.getHours() - 1;
-    const newest = new Date(now.getFullYear(), now.getMonth(), now.getDate(), targetHour, 0, 0);
+    const currentMinute = now.getUTCMinutes();
+    const targetHour = currentMinute < timingHourly ? now.getUTCHours() - 2 : now.getUTCHours() - 1;
+
+    const newest = Date.UTC(
+      now.getUTCFullYear(),
+      now.getUTCMonth(),
+      now.getUTCDate(),
+      targetHour,
+      0,
+      0,
+    );
 
     const result: Array<[number, number | null]> = [];
 
     for (let i = 23; i >= 0; i--) {
-      const d = addHours(newest, -i);
-      const ts = d.getTime();
-
+      const ts = newest - i * 3600000;
       result.push([ts, map.has(ts) ? map.get(ts)! : null]);
     }
 
     return result;
   }, [data, timingHourly]);
-
   const options: Highcharts.Options = React.useMemo(() => {
     return {
       chart: {

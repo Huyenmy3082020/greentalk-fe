@@ -34,7 +34,7 @@ export function getOPointDetailColumn({
       id: "lastUpdate",
       enableColumnFilter: true,
       enableHiding: false,
-      accessorKey: "lastUpdatedate",
+      accessorKey: "lastUpdate",
       header: ({ column }) => <ATableColumnHeader column={column} label={t("detailTable.date")} />,
       cell: ({ cell }) => cell.getValue<PointListPage["lastUpdate"]>() ?? EMPTY_DATA,
       maxSize: 200,

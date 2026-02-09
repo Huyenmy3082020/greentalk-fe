@@ -3,7 +3,7 @@ import { useTranslation } from "react-i18next";
 
 import { getAlertOptions, getDigitalStatusOptions } from "./o-point-list-helper";
 
-import type { FilterPoint } from "@/types";
+import type { PointListQueryParams } from "@/types";
 
 import { AMultiSelect, type AMultiSelectOption } from "@/components/atoms/a-multi-select";
 import { ASelect, type ASelectOption } from "@/components/atoms/a-select";
@@ -12,8 +12,8 @@ import { usePointGroupQuery, usePointTypeListQuery } from "@/services/hooks";
 
 interface OPointListFilterProps {
   open?: boolean;
-  filter: FilterPoint;
-  onFilter: (filter: FilterPoint) => void;
+  filter: PointListQueryParams;
+  onFilter: (filter: PointListQueryParams) => void;
   onRest: () => void;
   onOpenChange?: (open: boolean) => void;
 }
@@ -27,7 +27,7 @@ export const OPointListFilter = ({
   const { t } = useTranslation("list");
 
   const groups = usePointGroupQuery();
-  const [draftFilter, setDraftFilter] = React.useState<FilterPoint>(filter);
+  const [draftFilter, setDraftFilter] = React.useState<PointListQueryParams>(filter);
 
   const { data: pointTypes } = usePointTypeListQuery({});
   const pointTypeOptions: AMultiSelectOption[] = React.useMemo(() => {

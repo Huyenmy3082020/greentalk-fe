@@ -129,7 +129,8 @@
     "lock": "Lock",
     "secession": "Secession",
     "status": "Operation Status",
-    "alert": "Alarm Status"
+    "alert": "Alarm Status",
+    "analogValue": "Setting Value"
   },
   "title": {
     "recentValueChange24Hours": "Change in Value Over the Last 24 Hours",

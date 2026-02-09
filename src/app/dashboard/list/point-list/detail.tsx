@@ -20,7 +20,7 @@ import {
 } from "@/components/organisms/o-point-detail/o-point-detail-helper";
 import { ROUTES } from "@/lib/configs";
 import { searchParams } from "@/lib/search-params";
-import { usePointListDetailQuery } from "@/services/hooks/use-point";
+import { usePointListDetailQuery } from "@/services/hooks/use-list-points";
 
 export default function PointDetailPage() {
   const { t } = useTranslation("list");

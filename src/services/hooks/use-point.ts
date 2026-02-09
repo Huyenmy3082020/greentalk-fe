@@ -1,18 +1,15 @@
 import { useQueries, useQuery, type UseQueryOptions } from "@tanstack/react-query";
 import React from "react";
 
-import { listService } from "../api";
 import { pointService } from "../api/point.service";
 
 import type {
-  AnalogPoint,
   ApiListData,
   FunctionVariables,
-  PointDetail,
+  PointAnalog,
   PointInfoProperties,
-  PointListDetailQueryProps,
+  PointPulse,
   PointType,
-  PulsePoint,
 } from "@/types";
 
 import { QUERY_KEYS } from "@/lib/configs";
@@ -45,10 +42,10 @@ export const usePointTypeListQuery = ({ onSuccess, options }: Props) => {
 };
 
 interface PulsePointListQueryProps {
-  options?: Omit<UseQueryOptions<ApiListData<PulsePoint>>, "queryKey" | "queryFn">;
+  options?: Omit<UseQueryOptions<ApiListData<PointPulse>>, "queryKey" | "queryFn">;
 }
 export const usePulsePointListQuery = ({ options }: PulsePointListQueryProps) => {
-  const listQuery = useQuery<ApiListData<PulsePoint>>({
+  const listQuery = useQuery<ApiListData<PointPulse>>({
     queryKey: QUERY_KEYS.POINT.GET_PULSE_POINT_PROPERTIES,
     queryFn: () => pointService.getPulsePointProperties(),
     staleTime: 5 * 60 * 1000, // 5 minutes
@@ -65,11 +62,11 @@ export const usePulsePointListQuery = ({ options }: PulsePointListQueryProps) =>
 };
 
 interface AnalogPointListQueryProps {
-  onSuccess?: (data: AnalogPoint[]) => void;
-  options?: Omit<UseQueryOptions<ApiListData<AnalogPoint>>, "queryKey" | "queryFn">;
+  onSuccess?: (data: PointAnalog[]) => void;
+  options?: Omit<UseQueryOptions<ApiListData<PointAnalog>>, "queryKey" | "queryFn">;
 }
 export const useAnalogPointListQuery = ({ onSuccess, options }: AnalogPointListQueryProps) => {
-  const listQuery = useQuery<ApiListData<AnalogPoint>>({
+  const listQuery = useQuery<ApiListData<PointAnalog>>({
     queryKey: QUERY_KEYS.POINT.GET_ANALOG_POINT_PROPERTIES,
     queryFn: () => pointService.getAnalogPointProperties(),
     staleTime: 5 * 60 * 1000,
@@ -171,24 +168,4 @@ export const usePointPropertiesListQueries = ({
     isError: q.isError,
     error: q.error,
   }));
-};
-/**
- * @description Fetch point detail information by pointId
- * @param pointId - The target point ID
- * @returns Query result including data, loading state, error state and refetch function
- */
-export const usePointListDetailQuery = ({ pointId }: PointListDetailQueryProps) => {
-  const listQuery = useQuery<PointDetail>({
-    queryKey: QUERY_KEYS.POINT.GET_POINT_DETAIL(pointId),
-    queryFn: () => listService.getPointDetail(pointId),
-    staleTime: 5 * 60 * 1000,
-  });
-
-  return {
-    data: listQuery.data,
-    isLoading: listQuery.isLoading,
-    isError: listQuery.isError,
-    error: listQuery.error,
-    refetch: listQuery.refetch,
-  };
 };

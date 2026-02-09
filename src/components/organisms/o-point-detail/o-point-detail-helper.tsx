@@ -1,7 +1,7 @@
 import type { TFunction } from "i18next";
 
 import { EMPTY_DATA } from "@/lib/configs";
-import { PointType, PointView, type PointDetail, type PointViewType } from "@/types";
+import { PointType, PointView, type PointDetailResponse, type PointViewType } from "@/types";
 export type RecentValueChangeConfig = {
   title: string;
   showInfomation: PointViewType | null;
@@ -78,6 +78,7 @@ export function mapPointStatusDetail(pointSecession: number | null, t: TFunction
 
   return EMPTY_DATA;
 }
+
 /**
  * Map DI1 / DI2 point status value to display text
  * @param value - DI status value
@@ -87,12 +88,12 @@ export function mapPointStatusDetail(pointSecession: number | null, t: TFunction
 export function mapPointStatusDi1Di2(value: number | null, t: TFunction): string {
   switch (value) {
     case 3:
-      return t("pointsStatus.onl");
+      return "ON";
 
     case 4:
-      return t("pointsStatus.off");
+      return "OFF";
 
-    case null:
+    case 1:
       return t("pointsStatus.communicationError");
 
     default:
@@ -107,41 +108,43 @@ export function mapPointStatusDi1Di2(value: number | null, t: TFunction): string
  */
 export function mapPointStatusIdi(value: number | null, t: TFunction): string {
   switch (value) {
-    case 0:
+    case 3:
       return t("pointsStatus.normal");
 
-    case 1:
+    case 4:
       return t("pointsStatus.alert");
 
-    case null:
+    case 1:
       return t("pointsStatus.communicationError");
 
     default:
       return EMPTY_DATA;
   }
 }
+
 /**
  * Map DO point status value to display text
  * @param value - DO status value
  * @param t - i18n translate function
  * @returns Display text for DO status
  */
-export function mapPointStatusDo(value: number | null, t: TFunction): string {
+export function mapPointStatusDo(value: number | null): string {
   switch (value) {
     case 3:
-      return t("pointsStatus.onl");
+      return "ON";
 
     case 4:
-      return t("pointsStatus.off");
+      return "OFF";
 
+    case 1:
+      return EMPTY_DATA;
     case null:
       return EMPTY_DATA;
 
     default:
       return EMPTY_DATA;
   }
-}
-/**
+} /**
  * Map point setting value to display text
  * @param value - Point setting value
  * @param t - i18n translate function
@@ -155,7 +158,7 @@ export function mapPointDetailSettingValue(value: number | null, t: TFunction) {
  * @param point - Point detail object
  * @returns UI object for point detail
  */
-export function mapPointDetailToUI(point: PointDetail) {
+export function mapPointDetailToUI(point: PointDetailResponse) {
   if (!point) return null;
 
   return {
@@ -173,14 +176,14 @@ export function mapPointDetailToUI(point: PointDetail) {
       pointLock: point.pointLock,
       pointSecession: point.pointSecession,
 
-      di1: point.pointStatusDi1.value,
-      di2: point.pointStatusDi2.value,
+      di1: point.pointStatusDi1,
+      di2: point.pointStatusDi2,
 
-      idi1: point.pointStatusIdi1.value,
-      idi2: point.pointStatusIdi2.value,
-      idi3: point.pointStatusIdi3.value,
+      idi1: point.pointStatusIdi1,
+      idi2: point.pointStatusIdi2,
+      idi3: point.pointStatusIdi3,
 
-      do: point.pointStatusDo.value,
+      do: point.pointStatusDo,
     },
 
     alarmSettings: {

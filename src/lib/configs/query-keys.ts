@@ -7,7 +7,7 @@ import type {
   FunctionVariablesParams,
   PointInfoListRequest,
   UserFilter,
-  FilterPoint,
+  PointListQueryParams,
   PointControlIndividualRequest,
   DemandPointSelectQueryParams,
   ODPathParams,
@@ -58,7 +58,7 @@ export const QUERY_KEYS = {
     POINT_CONFIG: ["account", "point-config"] as const,
   },
   LIST: {
-    POINTS: (filter?: FilterPoint) => ["list", "points", { ...filter }] as const,
+    POINTS: (filter?: PointListQueryParams) => ["list", "points", { ...filter }] as const,
     CONTROL_INDIVIDUAL: (query?: PointControlIndividualRequest) =>
       ["list", "control-individual", { ...query }] as const,
   },

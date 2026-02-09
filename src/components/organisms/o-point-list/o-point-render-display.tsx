@@ -28,7 +28,7 @@ export function PointRenderCellDisplay({
         className={`text-sm ${isAlert ? "px-4 py-2 rounded" : ""}`}
         style={{
           color: color || undefined,
-          backgroundColor: backColor || undefined,
+          backgroundColor: isAlert ? backColor || undefined : undefined,
           whiteSpace: "pre-line",
         }}
       >

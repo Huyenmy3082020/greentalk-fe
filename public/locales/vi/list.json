@@ -130,7 +130,8 @@
     "lock": "Khoá",
     "secession": "Ly khai",
     "status": "Trạng thái hoạt động",
-    "alert": "Trạng thái cảnh báo"
+    "alert": "Trạng thái cảnh báo",
+    "analogValue": "Giá trị thiết lập"
   },
   "title": {
     "recentValueChange24Hours": "Thay đổi về giá trị trong 24 giờ qua",
