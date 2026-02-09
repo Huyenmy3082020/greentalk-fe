@@ -14,3 +14,4 @@ export * from "./function-type.service.ts";
 export * from "./alarm.service";
 export * from "./point-select.service.ts";
 export * from "./official-demand.service.ts";
+export * from "./graphic.service.ts";

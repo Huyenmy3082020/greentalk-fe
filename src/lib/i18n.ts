@@ -27,6 +27,7 @@ i18n
       "point-select-popup",
       "official-demand",
       "alarm-popup",
+      "graphic",
     ],
     defaultNS: "common",
     backend: {

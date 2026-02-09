@@ -97,4 +97,7 @@ export const API_ENDPOINTS = {
     GET_POWER: (pointId?: number) => `/simple-demand/electric/points/${pointId}`,
     GET_ACTUAL: (pointId?: number) => `/simple-demand/actual/points/${pointId}`,
   },
+  GRAPHIC: {
+    GET: "/graphic/get",
+  },
 } as const;

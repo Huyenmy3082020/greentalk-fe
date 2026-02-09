@@ -128,4 +128,7 @@ export const QUERY_KEYS = {
     GET_ACTUAL: (pathParams: ODPathParams, requestBody: ODActualRequestBody) =>
       ["simple-demand", "actual", { ...pathParams }, { ...requestBody }] as const,
   },
+  GRAPHIC: {
+    GET_GRAPH: (graphicId: number) => ["graphic", "get", graphicId] as const,
+  },
 } as const;
