@@ -48,7 +48,7 @@ export const useAlarmPopupSearchQuery = () => {
  * - data: the response data returned from the view alarm popup API
  */
 export const useAlarmPopupViewQuery = (eventId: string) => {
-  const { data } = useQuery({
+  const { data, isLoading } = useQuery({
     queryKey: QUERY_KEYS.ALARM.SEARCH_VIEW(eventId),
     queryFn: () =>
       alarmService.viewAlertPopup({
@@ -57,6 +57,7 @@ export const useAlarmPopupViewQuery = (eventId: string) => {
   });
   return {
     data,
+    isLoading,
   };
 };
 

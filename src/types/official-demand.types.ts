@@ -53,21 +53,6 @@ export interface ODActualData {
   }[];
 }
 
-export const ComparisonDate = {
-  SECTION: "selection",
-  SPECIFIED: "specified",
-} as const;
-
-export type ComparisonDateType = (typeof ComparisonDate)[keyof typeof ComparisonDate];
-
-export type ODActualComparisonDate = {
-  id: string;
-  dateSection: string;
-  dateSpecified?: Date;
-  type: ComparisonDateType;
-  enabled: boolean;
-};
-
 export interface ODActualLegendVisibility {
   [seriesIndex: number]: boolean;
 }

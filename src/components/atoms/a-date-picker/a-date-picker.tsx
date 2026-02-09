@@ -2,7 +2,6 @@
 
 import { CalendarDays } from "lucide-react";
 import * as React from "react";
-import { dateMatchModifiers } from "react-day-picker";
 import { useTranslation } from "react-i18next";
 
 import { AButton } from "../a-button";
@@ -35,6 +34,7 @@ export const ADatePicker = React.forwardRef<HTMLButtonElement, ADateSinglePicker
       required,
       dateFormat = "DISPLAY",
       classNames,
+      disabledDay,
       ...props
     },
     ref,
@@ -46,8 +46,6 @@ export const ADatePicker = React.forwardRef<HTMLButtonElement, ADateSinglePicker
       const lng = i18n.language.split("-")[0] as LanguageCode;
       return getDateLocale(lng);
     }, [i18n]);
-
-    const isDisabled = disabled ? dateMatchModifiers(selected ?? new Date(), disabled) : false;
 
     const handleSelect = (date: Date | undefined) => {
       setDate(date);
@@ -62,14 +60,14 @@ export const ADatePicker = React.forwardRef<HTMLButtonElement, ADateSinglePicker
         classNames={{
           label: classNames?.label,
         }}
-        disabled={isDisabled}
+        disabled={disabled}
       >
         <Popover open={open} onOpenChange={onOpenChange}>
           <PopoverTrigger asChild>
             <AButton
               ref={ref}
               id={id}
-              disabled={isDisabled}
+              disabled={disabled}
               variant="outline"
               className={cn(
                 "w-48 justify-between font-normal border-input ",
@@ -83,7 +81,7 @@ export const ADatePicker = React.forwardRef<HTMLButtonElement, ADateSinglePicker
               {date ? formatDateTime(date, dateFormat, dateLocale) : t("datePicker.selectDate")}
               <CalendarDays
                 className={cn("size-4  group-hover:enabled:text-primary", {
-                  "text-gray-400": isDisabled,
+                  "text-gray-400": disabled,
                 })}
               />
             </AButton>
@@ -93,7 +91,7 @@ export const ADatePicker = React.forwardRef<HTMLButtonElement, ADateSinglePicker
               mode="single"
               selected={date}
               onSelect={handleSelect}
-              disabled={disabled}
+              disabled={disabledDay}
               {...calendarProps}
             />
           </PopoverContent>

@@ -5,6 +5,13 @@ import { DATE_FORMATS, type DateFormatKey } from "../configs/date-format";
 
 import type { DayPickerLocale, Formatters, Locale } from "react-day-picker";
 
+export function getYesterday(): Date {
+  const d = new Date();
+  d.setDate(d.getDate() - 1);
+  d.setHours(0, 0, 0, 0);
+  return d;
+}
+
 export const getDateLocale = (lng?: string) =>
   LANGUAGES[lng as LanguageCode]?.dateLocale ?? LANGUAGES.ja.dateLocale;
 

@@ -80,7 +80,6 @@ export const getViewGraphAnticipation = (
       }
     }
   }
-  console.log("rateData74", rateData74);
   const series: Highcharts.SeriesOptionsType[] = [
     {
       type: "column",

@@ -18,7 +18,8 @@ export type ADatePickerProps = {
   /**
    * Disable specific dates (e.g., { after: new Date() } to disable future dates)
    */
-  disabled?: Matcher | Matcher[];
+  disabled?: boolean;
+  disabledDay?: Matcher | Matcher[];
   /**
    * Props to pass to the underlying calendar component.
    */

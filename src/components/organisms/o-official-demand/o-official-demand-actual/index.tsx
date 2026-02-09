@@ -1,17 +1,22 @@
 import React from "react";
 import { useTranslation } from "react-i18next";
+import { useShallow } from "zustand/shallow";
 
 import { ActualChart } from "./actual-chart";
-import { ActualChartComparisonDates } from "./actual-chart-comparison-dates";
 
-import type { DemandPointSelect } from "@/types";
 import type HighchartsReact from "highcharts-react-official";
 
 import { AButton } from "@/components/atoms/a-button";
 import { H6 } from "@/components/atoms/a-typography";
+import {
+  getComparisonDates,
+  MComparisonDatesPopup,
+} from "@/components/molecules/m-popup/m-comparison-date-popup";
 import { Card, CardAction, CardContent, CardHeader } from "@/components/ui/card";
 import { formatDateTime } from "@/lib/helpers";
 import { useODActualQuery } from "@/services/hooks";
+import { useComparisonDateStore } from "@/stores";
+import { MenuId, type DemandPointSelect } from "@/types";
 
 interface Props {
   currentPointSelected?: DemandPointSelect;
@@ -20,8 +25,20 @@ export const OfficialDemandActual = ({ currentPointSelected }: Props) => {
   const { t } = useTranslation("official-demand");
   const chartRef = React.useRef<HighchartsReact.RefObject>(null);
 
+  const { comparisonDatesByScreen } = useComparisonDateStore(
+    useShallow((state) => ({
+      comparisonDatesByScreen: state.comparisonDatesByScreen,
+    })),
+  );
+
+  const comparisonDates = comparisonDatesByScreen[MenuId.OFFICIAL_DEMAND];
+
+  const dates = React.useMemo(() => {
+    return getComparisonDates(comparisonDates);
+  }, [comparisonDates]);
+  console.log("dates", dates);
+
   const [openComparisonDate, setOpenComparisonDate] = React.useState(false);
-  const [dates, setDates] = React.useState<string[]>([]);
 
   const { data, isLoading } = useODActualQuery({
     pathParams: {
@@ -77,11 +94,7 @@ export const OfficialDemandActual = ({ currentPointSelected }: Props) => {
           <ActualChart ref={chartRef} data={data} chartLabels={chartLabels} />
         </CardContent>
       </Card>
-      <ActualChartComparisonDates
-        open={openComparisonDate}
-        onOpenChange={setOpenComparisonDate}
-        onSelection={setDates}
-      />
+      <MComparisonDatesPopup open={openComparisonDate} onOpenChange={setOpenComparisonDate} />
     </div>
   );
 };
