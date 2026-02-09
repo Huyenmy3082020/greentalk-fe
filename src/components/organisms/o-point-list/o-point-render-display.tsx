@@ -1,13 +1,14 @@
 import { MoreHorizontal } from "lucide-react";
 
 interface RenderCellProps {
-  text: string;
+  text?: string;
   color?: string | null;
   backColor?: string | null;
   isAlert?: boolean;
   showAction?: boolean;
   onActionClick?: () => void;
   align?: "left" | "center";
+  children?: React.ReactNode;
 }
 export function PointRenderCellDisplay({
   text,
@@ -17,6 +18,7 @@ export function PointRenderCellDisplay({
   showAction,
   onActionClick,
   align = "left",
+  children,
 }: RenderCellProps) {
   return (
     <div
@@ -24,16 +26,20 @@ export function PointRenderCellDisplay({
         align === "center" ? "justify-center" : "justify-start"
       }`}
     >
-      <span
-        className={`text-sm ${isAlert ? "px-4 py-2 rounded" : ""}`}
-        style={{
-          color: color || undefined,
-          backgroundColor: isAlert ? backColor || undefined : undefined,
-          whiteSpace: "pre-line",
-        }}
-      >
-        {text}
-      </span>
+      {children ? (
+        children
+      ) : (
+        <span
+          className={`text-sm ${isAlert ? "px-3 py-2 rounded" : ""}`}
+          style={{
+            color: color || undefined,
+            backgroundColor: isAlert ? backColor || undefined : undefined,
+            whiteSpace: "pre-line",
+          }}
+        >
+          {text}
+        </span>
+      )}
 
       {showAction && (
         <MoreHorizontal

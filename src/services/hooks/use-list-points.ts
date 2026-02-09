@@ -1,4 +1,5 @@
 import { useMutation, useQuery } from "@tanstack/react-query";
+import { useState } from "react";
 
 import type {
   AppError,
@@ -7,6 +8,7 @@ import type {
   PointUpdateControlIndividualRequest,
   PointDetailQueryParams,
   PointDetailResponse,
+  PointSelectSurvicesQuery,
 } from "@/types";
 
 import { QUERY_KEYS } from "@/lib/configs/query-keys";
@@ -45,13 +47,30 @@ export function useListControlIndividualQuery(query: PointControlIndividualReque
     refetch: result.refetch,
   };
 }
+export function useListAlertDetailQuery(query: PointSelectSurvicesQuery) {
+  const result = useQuery({
+    queryKey: QUERY_KEYS.LIST.ALERT_DETAIL(query),
+    queryFn: () => listService.getAlertDetail(query),
+    staleTime: 30_000,
+  });
+  return {
+    data: result.data,
+    isLoading: result.isLoading || result.isFetching,
+    isError: result.isError,
+    error: result.error,
+    refetch: result.refetch,
+  };
+}
 
 export const useListControlIndividualMutations = () => {
+  const [messageError, setMessageError] = useState<string | undefined>();
+
   const updateMutation = useMutation({
     mutationFn: (payload: PointUpdateControlIndividualRequest) =>
       listService.updateControlInvidual(payload),
     onError: (error: AppError) => {
-      handleError(error, true);
+      const appError = handleError(error, false);
+      setMessageError(appError?.message);
     },
   });
 
@@ -61,7 +80,8 @@ export const useListControlIndividualMutations = () => {
     isSuccess: updateMutation.isSuccess,
     isError: updateMutation.isError,
     isUpdating: updateMutation.isPending,
-    updateError: updateMutation.error,
+    updateError: updateMutation.error?.message,
+    messageError,
   };
 };
 /**

@@ -8,8 +8,8 @@
     },
     "settingInfo": {
       "title": "Configuration Information",
-      "currentValue": "Current Setting",
-      "afterControl": "Setpoint After Control"
+      "currentValue": "Current Setting Value",
+      "afterControl": "After Modifying Value"
     },
     "controlInfo": {
       "title": "Control Information",

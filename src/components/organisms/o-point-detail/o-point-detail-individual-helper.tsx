@@ -17,6 +17,12 @@ export const mapSettingValueIndividual = (
       );
     case PointType.DO:
       return <span>{currentValueName}</span>;
+    case PointType.AO_ENUM:
+      return (
+        <div className="flex items-baseline">
+          <span>{currentValueName}</span>
+        </div>
+      );
   }
 };
 export const mapResultIndividual = (isSuccess: boolean, isError: boolean, t: TFunction) => {

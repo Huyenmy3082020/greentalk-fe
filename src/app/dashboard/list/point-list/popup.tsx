@@ -48,8 +48,7 @@ export default function ControlSettingsPopupPage() {
     window.close();
   };
 
-  const { update, updateError, isUpdating, isSuccess, isError } =
-    useListControlIndividualMutations();
+  const { update, isSuccess, isError, messageError } = useListControlIndividualMutations();
 
   const handleExecute = () => {
     update({
@@ -76,6 +75,7 @@ export default function ControlSettingsPopupPage() {
     }
   };
 
+  console.log("aasd", messageError);
   return (
     <div className="h-full min-h-screen bg-white p-8">
       <div className="mx-auto max-w-2xl">
@@ -114,6 +114,7 @@ export default function ControlSettingsPopupPage() {
                   {mapSettingValueIndividual(
                     data?.pointTypeName || "",
                     data?.currentValueName || "",
+                    data?.unitName || "",
                   )}
                 </Content1>
               </div>
@@ -147,7 +148,7 @@ export default function ControlSettingsPopupPage() {
                 <div className="flex flex-col gap-1">
                   <Subtitle1 className="text-sm">{t("sections.controlInfo.remarks")}</Subtitle1>
                   <Content1 className="text-sm text-gray-700">
-                    {isUpdating ? EMPTY_DATA : updateError?.message || EMPTY_DATA}
+                    {messageError || EMPTY_DATA}
                   </Content1>
                 </div>
               </CardHeader>

@@ -24,7 +24,7 @@ import { cn } from "@/lib/utils";
 
 export const multiSelectVariants = cva(
   `
-    w-full justify-between h-auto min-h-11 pt-[11px] pb-[7px] cursor-pointer bg-inherit border-input
+    w-full justify-between h-11 pt-[11px] pb-[7px] cursor-pointer bg-inherit border-input
     hover:bg-inherit hover:border-ring
     disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 disabled:bg-gray-100 disabled:hover:border-input
     data-[state=open]:border-ring
@@ -119,7 +119,7 @@ export const AMultiSelect = React.forwardRef<HTMLButtonElement, AMultiSelectProp
               aria-expanded={open}
               className={cn(multiSelectVariants({ size }), className)}
             >
-              <div className="flex flex-wrap gap-1.5 flex-1">
+              <div className="flex flex-nowrap gap-1.5 flex-1 overflow-hidden">
                 {selectedOptions.length === 0 ? (
                   <span className="text-muted-foreground">{placeholder}</span>
                 ) : (
@@ -130,7 +130,8 @@ export const AMultiSelect = React.forwardRef<HTMLButtonElement, AMultiSelectProp
                         variant="default"
                         className={cn(
                           badgeVariants({ size }),
-                          "gap-1 pr-1 bg-green-100 text-primary rounded-[4px] border-none",
+                          "max-w-[120px] truncate whitespace-nowrap overflow-hidden",
+                          "bg-green-100 text-primary rounded-[4px] border-none",
                         )}
                       >
                         {option.label}

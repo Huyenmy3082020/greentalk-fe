@@ -2,6 +2,7 @@ import { SquarePenIcon } from "lucide-react";
 import { Link } from "react-router";
 
 import { PointRenderCellDisplay } from "./o-point-render-display";
+import { mapPointStatusI18n } from "./o-point-render-display-status";
 
 import type { PointListPage } from "@/types";
 import type { ColumnDef } from "@tanstack/react-table";
@@ -16,7 +17,6 @@ import {
   mapPointAlertLevelI18n,
   mapPointLockI18n,
   mapPointSecessionI18n,
-  mapPointStatusI18n,
 } from "@/components/organisms/o-point-list/o-point-list-helper";
 import { EMPTY_DATA, ROUTES } from "@/lib/configs";
 import { TABLE_CONFIG } from "@/lib/configs/table";
@@ -91,8 +91,6 @@ export function getOPointListTableColumn({
       maxSize: 360,
       cell: ({ row }) => {
         const point = row.original;
-        const display = mapPointStatusI18n(point, t);
-        const isDash = display.text === TABLE_CONFIG.cellEmpty;
 
         const isIcon = canShowDoControlIcon(point, canViewIndividual);
         const pointId = point.pointId;
@@ -100,11 +98,7 @@ export function getOPointListTableColumn({
 
         return (
           <div className="flex justify-between items-center gap-2">
-            {PointRenderCellDisplay({
-              text: display.text || TABLE_CONFIG.cellEmpty,
-              color: isDash ? undefined : (display.color ?? point.pointStatus?.color),
-              backColor: isDash ? undefined : (display.backColor ?? point.pointStatus?.backColor),
-            })}
+            {mapPointStatusI18n(point, t)}
 
             {isIcon && (
               <APopupWindow
@@ -215,18 +209,22 @@ export function getOPointListTableColumn({
     },
     {
       id: "alert",
+      header: ({ column }) => (
+        <div className="min-w-[120px] md:min-w-[120px]">
+          <ATableColumnHeader column={column} label={t("alert")} />
+        </div>
+      ),
       accessorKey: "alert",
       enableColumnFilter: true,
+      size: 200,
       enableHiding: false,
-      header: ({ column }) => <ATableColumnHeader column={column} label={t("alert")} />,
       cell: ({ row }) =>
         PointRenderCellDisplay({
-          text: mapPointAlertLevelI18n(row?.original?.alert?.alert, t),
+          text: mapPointAlertLevelI18n(row.original.alert?.alert, t),
           color: row?.original?.alert?.fontColor,
           backColor: row?.original?.alert?.backColor,
           isAlert: true,
         }),
-      maxSize: 140,
     },
     {
       id: "lastUpdate",

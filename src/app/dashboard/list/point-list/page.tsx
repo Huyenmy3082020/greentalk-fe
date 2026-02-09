@@ -6,8 +6,6 @@ import { OPointListTable } from "@/components/organisms/o-point-list";
 import { useListPointsQuery } from "@/services/hooks";
 
 export default function PointListPage() {
-  // Query
-
   const [filter, setFilter] = useQueryStates<UseQueryStatesKeysMap<PointListQueryParams>>({
     keyword: parseAsString.withDefault(""),
     groupId: parseAsString.withDefault(""),
