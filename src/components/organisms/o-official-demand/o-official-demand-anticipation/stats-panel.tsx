@@ -5,7 +5,7 @@ import type { ODAnticipationData } from "@/types";
 
 import { Body2, H5, Subtitle2 } from "@/components/atoms/a-typography";
 import { Separator } from "@/components/ui/separator";
-import { EMPTY_DATA } from "@/lib/configs";
+import { EMPTY_DATA } from "@/lib/constants";
 
 interface StatsPanelProps {
   data?: ODAnticipationData;

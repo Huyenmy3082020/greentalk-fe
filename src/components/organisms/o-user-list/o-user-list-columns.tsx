@@ -8,9 +8,7 @@ import type { TFunction } from "i18next";
 import { AButton } from "@/components/atoms/a-button";
 import { ACheckbox } from "@/components/atoms/a-checkbox";
 import { ATableColumnHeader, type ATableRowAction } from "@/components/atoms/a-table";
-import { ROUTES } from "@/lib/configs";
-import { TABLE_CONFIG } from "@/lib/configs/table";
-import { serializeUrl } from "@/lib/search-params";
+import { ROUTES, serializeUrl, TABLE_CONFIG } from "@/lib/configs";
 
 interface GetOUserListColumnProps {
   t: TFunction;

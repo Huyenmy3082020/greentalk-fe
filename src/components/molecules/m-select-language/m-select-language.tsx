@@ -1,7 +1,7 @@
 import { useTranslation } from "react-i18next";
 
 import { ASelect, type ASelectOption } from "@/components/atoms/a-select";
-import { LANGUAGES } from "@/lib/configs/languages";
+import { LANGUAGES } from "@/lib/configs";
 
 export const MSelectLanguage = () => {
   const { i18n } = useTranslation();

@@ -14,7 +14,7 @@ import type { ColumnDef } from "@tanstack/react-table";
 
 import { ATable, type ATableRowAction } from "@/components/atoms/a-table";
 import { useTable } from "@/hooks";
-import { QUERY_KEYS } from "@/lib/configs/query-keys";
+import { QUERY_KEYS } from "@/lib/configs";
 import { pointInfoService } from "@/services/api";
 
 interface OPointInfoTableProps {

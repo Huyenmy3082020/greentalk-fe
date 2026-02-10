@@ -32,7 +32,7 @@ import { generateRoutes } from "../helpers/routes-helper";
 import type { RouteConfig } from "@/types";
 import type { RouteObject } from "react-router";
 
-import { getSearchParamValue } from "@/lib/search-params";
+import { getSearchParamValue } from "@/lib/configs";
 
 // Placeholder component for routes without implementation
 const PlaceholderPage = lazy(() => Promise.resolve({ default: () => null }));

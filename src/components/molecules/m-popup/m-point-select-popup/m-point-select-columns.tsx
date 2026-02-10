@@ -6,7 +6,7 @@ import type { TFunction } from "i18next";
 
 import { AButton } from "@/components/atoms/a-button";
 import { ATableColumnHeader } from "@/components/atoms/a-table";
-import { TABLE_CONFIG } from "@/lib/configs/table";
+import { TABLE_CONFIG } from "@/lib/configs";
 
 interface Props {
   t: TFunction;

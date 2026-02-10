@@ -4,8 +4,7 @@ import { useShallow } from "zustand/shallow";
 
 import type { LoginRequest, Profile } from "@/types";
 
-import { QUERY_KEYS } from "@/lib/configs/query-keys";
-import { DEFAULT_ROUTE } from "@/lib/configs/routes";
+import { QUERY_KEYS, DEFAULT_ROUTE } from "@/lib/configs";
 import { getRouteById } from "@/lib/helpers/routes-helper";
 import { notification } from "@/lib/notification";
 import { authService } from "@/services/api";

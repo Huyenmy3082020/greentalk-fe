@@ -4,8 +4,7 @@ import { isPathAllowed } from "../helpers";
 
 import type { Profile } from "@/types";
 
-import { QUERY_KEYS } from "@/lib/configs/query-keys";
-import { DEFAULT_ROUTE, ROUTES } from "@/lib/configs/routes";
+import { QUERY_KEYS, DEFAULT_ROUTE, ROUTES } from "@/lib/configs";
 import { queryClient } from "@/providers/query-client";
 import { accountService, authService } from "@/services/api";
 import { useAuthStore } from "@/stores";

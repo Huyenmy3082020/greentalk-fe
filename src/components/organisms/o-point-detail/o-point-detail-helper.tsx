@@ -1,6 +1,6 @@
 import type { TFunction } from "i18next";
 
-import { EMPTY_DATA } from "@/lib/configs";
+import { EMPTY_DATA } from "@/lib/constants";
 import { PointType, PointView, type PointDetailResponse, type PointViewType } from "@/types";
 export type RecentValueChangeConfig = {
   title: string;

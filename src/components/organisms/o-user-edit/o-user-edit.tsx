@@ -16,10 +16,9 @@ import { AButton } from "@/components/atoms/a-button";
 import { ATabs } from "@/components/atoms/a-tabs";
 import { Caption } from "@/components/atoms/a-typography";
 import { useI18nForm } from "@/hooks";
-import { ROUTES } from "@/lib/configs";
+import { ROUTES, getSearchParamValue } from "@/lib/configs";
 import { ROLE } from "@/lib/constants/role";
 import { notification } from "@/lib/notification";
-import { getSearchParamValue } from "@/lib/search-params";
 import { cn } from "@/lib/utils";
 import {
   useEmailConfigQuery,

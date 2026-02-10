@@ -1,5 +1,5 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
-import type { ATableConfig, FilterTableSchema } from "@/lib/configs/table";
+import type { ATableConfig, FilterTableSchema } from "@/lib/configs";
 import type { ColumnSort, Row, RowData } from "@tanstack/react-table";
 
 /**

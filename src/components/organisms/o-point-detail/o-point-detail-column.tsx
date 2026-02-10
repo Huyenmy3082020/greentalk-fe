@@ -13,7 +13,7 @@ import type { TFunction } from "i18next";
 
 import { ATableColumnHeader } from "@/components/atoms/a-table";
 import { Body2 } from "@/components/atoms/a-typography";
-import { EMPTY_DATA } from "@/lib/configs";
+import { EMPTY_DATA } from "@/lib/constants";
 import { PointView, type PointListPage } from "@/types";
 
 interface GetOPointDetailColumnProps {

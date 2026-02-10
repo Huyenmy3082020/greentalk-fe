@@ -14,7 +14,7 @@ import {
 } from "@/components/organisms/o-point-list/o-point-control-invidual-helper";
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
-import { searchParams } from "@/lib/search-params";
+import { searchParams } from "@/lib/configs";
 import {
   useListControlIndividualMutations,
   useListControlIndividualQuery,

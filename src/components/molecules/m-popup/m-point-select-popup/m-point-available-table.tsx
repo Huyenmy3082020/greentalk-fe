@@ -12,7 +12,7 @@ import { ATable } from "@/components/atoms/a-table";
 import { Subtitle1 } from "@/components/atoms/a-typography";
 import { Card, CardContent } from "@/components/ui/card";
 import { useTable } from "@/hooks";
-import { EMPTY_DATA } from "@/lib/configs";
+import { EMPTY_DATA } from "@/lib/constants";
 import { formatDateTime } from "@/lib/helpers";
 import { useDemandPointsSelectQuery, usePointGroupQuery } from "@/services/hooks";
 import {

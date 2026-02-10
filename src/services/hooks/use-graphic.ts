@@ -2,7 +2,7 @@ import { useQuery } from "@tanstack/react-query";
 
 import { graphicService } from "../api";
 
-import { QUERY_KEYS } from "@/lib/configs/query-keys";
+import { QUERY_KEYS } from "@/lib/configs";
 export function useGraphicQuery(graphicId: number) {
   const query = useQuery({
     queryKey: QUERY_KEYS.GRAPHIC.GET_GRAPH(graphicId),

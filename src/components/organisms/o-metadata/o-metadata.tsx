@@ -4,7 +4,7 @@ import { useLocation, useMatches } from "react-router";
 
 import type { RouteHandleWithMetadata } from "./o-metadata.types";
 
-import { METADATA_CONFIG } from "@/lib/configs/metadata";
+import { METADATA_CONFIG } from "@/lib/configs";
 import { buildCanonicalUrl, mergeSeo, robotsToString } from "@/lib/helpers/metadata-helper";
 import { useMetadata } from "@/providers/metadata";
 
