@@ -139,7 +139,7 @@ export function ATable<TData>({
                         ...getCommonPinningStyles({ column: cell.column }),
                         maxWidth: cell.column.columnDef.maxSize,
                       }}
-                      className="px-4 py-3 leading-[18px] truncate"
+                      className="px-4 py-3 leading-[18px] truncate border-b border-b-slate-200"
                     >
                       {flexRender(cell.column.columnDef.cell, cell.getContext())}
                     </TableCell>
