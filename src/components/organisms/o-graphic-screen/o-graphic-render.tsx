@@ -5,10 +5,10 @@ import { PointMonitor } from "./o-graphic-point-monitor";
 import { ScrollText } from "./o-graphic-scorll";
 import { StaticText } from "./o-graphic-static";
 
-import { GraphicItemType, type GraphicResponse } from "@/types/graphic.type";
+import { GraphicItemType, type GraphicItemUnion } from "@/types/graphic.type";
 
-export function GraphicRenderer({ item }: { item: GraphicResponse }) {
-  switch (item.graphicItemType) {
+export function GraphicRenderer({ item }: { item: GraphicItemUnion }) {
+  switch (item.graphicItemId) {
     case GraphicItemType.BACKGROUND_IMAGE:
       return <BackgroundImage data={item} />;
 

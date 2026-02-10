@@ -1,24 +1,42 @@
-import type { GraphicPointMonitor } from "@/types/graphic.type";
+import type { PointGraphicItem } from "@/types";
 
-export function PointMonitor({ item }: { item: GraphicPointMonitor }) {
-  const status: "normal" | "warning" | "alarm" = "normal";
+type PointStatus = "normal" | "alert1" | "alert2" | "alert3" | "alert4";
 
-  const iconMap = {
-    normal: item.template.normalImagePath,
-    warning: item.template.warningImagePath,
-    alarm: item.template.alarmImagePath,
+export function PointMonitor({ item }: { item: PointGraphicItem }) {
+  const status: PointStatus = "normal";
+
+  const iconMap: Record<PointStatus, string | undefined> = {
+    normal: item.template?.normalImagePath,
+    alert1: item.template?.alert1ImagePath,
+    alert2: item.template?.alert2ImagePath,
+    alert3: item.template?.alert3ImagePath,
+    alert4: item.template?.alert4ImagePath,
   };
+
+  const rawIcon = iconMap[status];
+
+  const icon = rawIcon
+    ? rawIcon.startsWith("http")
+      ? rawIcon
+      : `http://3.0.152.119:8080/GreenTALK/${rawIcon}`
+    : undefined;
+
+  if (!icon) return null;
 
   return (
     <div
-      className="absolute flex items-center gap-2"
+      className="absolute"
       style={{
-        left: item.xPoint,
-        top: item.yPoint,
-        fontSize: item.fontSize,
+        left: item.xpoint,
+        top: item.ypoint,
       }}
     >
-      <img src={iconMap[status]} width={item.template.width} height={item.template.height} />
+      <img
+        src={icon}
+        width={item.widthTemplate ?? item.template?.width}
+        height={item.heightTemplate ?? item.template?.height}
+        alt=""
+      />
     </div>
   );
 }

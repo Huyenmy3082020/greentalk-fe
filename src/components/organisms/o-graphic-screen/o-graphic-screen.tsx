@@ -1,31 +1,50 @@
 "use client";
 
-import React from "react";
+import React, { useMemo } from "react";
 import { useTranslation } from "react-i18next";
 
+import { mapGraphicObjectResponse } from "./o-graphic-helper";
 import { GraphicRenderer } from "./o-graphic-render";
+import { PointStatusLayer } from "./o-point-graphic-layer";
 
 import { ASelect } from "@/components/atoms/a-select";
-import { useGraphicQuery } from "@/services/hooks/use-graphic";
+import {
+  useGraphicListQuery,
+  useGraphicPointStatusQuery,
+  useGraphicQuery,
+} from "@/services/hooks/use-graphic";
+import { GraphicItemType } from "@/types";
 
-const GRAPHIC_OPTIONS = [
-  { label: "Loại 1", value: 1 },
-  { label: "Loại 2", value: 2 },
-  { label: "Loại 3", value: 3 },
-  { label: "Loại 4", value: 4 },
-  { label: "Loại 5", value: 5 },
-  { label: "Loại 6", value: 6 },
-];
-
-const graphicOptions = GRAPHIC_OPTIONS.map((item) => ({
-  label: item.label,
-  value: String(item.value),
-}));
 export function OGraphicScreen() {
   const { t } = useTranslation("graphic");
-  const [graphicId, setGraphicId] = React.useState<number>(GRAPHIC_OPTIONS[0].value);
+  const [graphicId, setGraphicId] = React.useState<number>(1);
   const { data } = useGraphicQuery(graphicId);
+  const dataGraphicObject = useMemo(() => {
+    if (!data) return null;
+    return data.map((item) => mapGraphicObjectResponse(item));
+  }, [data]);
 
+  const { data: dataGraphicList } = useGraphicListQuery();
+  const graphicListOptions = useMemo(() => {
+    if (!dataGraphicList) return [];
+    return dataGraphicList.map((item) => ({
+      label: item.graphicName,
+      value: String(item.graphicId),
+    }));
+  }, [dataGraphicList]);
+
+  const hasType4 = useMemo(() => {
+    if (!dataGraphicObject) return false;
+    return dataGraphicObject.some((item) => item.graphicItemId === GraphicItemType.POINT_MONITOR);
+  }, [dataGraphicObject]);
+
+  const { data: pointStatusData } = useGraphicPointStatusQuery(
+    {
+      graphicId,
+      graphicObjectId: 1,
+    },
+    hasType4,
+  );
   return (
     <div className="flex h-full w-full flex-col gap-4">
       {/* Select */}
@@ -34,7 +53,7 @@ export function OGraphicScreen() {
           <ASelect
             label={t("selected.label")}
             value={String(graphicId)}
-            options={graphicOptions || []}
+            options={graphicListOptions}
             onChange={(val) => setGraphicId(Number(val))}
             className="w-full"
             clearable
@@ -42,10 +61,13 @@ export function OGraphicScreen() {
         </div>
       </div>
 
-      <div className="relative h-[800px] rounded-lg bg-white shadow-sm overflow-hidden">
-        {data?.map((item) => (
-          <GraphicRenderer key={item.graphicId} item={item} />
-        ))}
+      <div className="relative h-[800px] rounded-lg bg-white shadow-sm overflow-hidden p-16">
+        <div className="relative w-full h-full">
+          {dataGraphicObject?.map((item) => (
+            <GraphicRenderer key={item.graphicObjectId} item={item} />
+          ))}
+        </div>
+        {pointStatusData && <PointStatusLayer data={pointStatusData} />}
       </div>
     </div>
   );
