@@ -14,6 +14,7 @@ import { handleError } from "@/lib/error-handler";
 import i18n from "@/lib/i18n";
 import { router } from "@/providers/router";
 import { useAuthStore } from "@/stores";
+import { storeRegistry } from "@/stores/store-registry";
 
 /** Extended config để track retry status */
 interface CustomAxiosRequestConfig extends InternalAxiosRequestConfig {
@@ -163,24 +164,28 @@ axiosInstance.interceptors.response.use(
     }
 
     if (statusCode === 403) {
-      /** Logout */
-      await authService.logout();
-      await useAuthStore.getState().logoutStore();
-      router.navigate(ROUTES.AUTH.LOGIN, { replace: true });
+      /** Logout If logged in  */
+      if (useAuthStore.getState().isAuthenticated) {
+        router.navigate(ROUTES.AUTH.LOGIN, { replace: true });
+        await authService.logout();
+        storeRegistry.resetAll();
+      }
       return Promise.reject(error);
     }
 
     if (statusCode >= 500) {
-      await authService.logout();
-      await useAuthStore.getState().logoutStore();
-
-      router.navigate(ROUTES.SYSTEM_ERROR, {
-        replace: true,
-        state: {
-          message: error.response?.data,
-          error: error.response?.error,
-        },
-      });
+      /** Logout If logged in  */
+      if (useAuthStore.getState().isAuthenticated) {
+        router.navigate(ROUTES.SYSTEM_ERROR, {
+          replace: true,
+          state: {
+            message: error.response?.data,
+            error: error.response?.error,
+          },
+        });
+        await authService.logout();
+        storeRegistry.resetAll();
+      }
       return Promise.reject(error);
     }
     return Promise.reject(error);

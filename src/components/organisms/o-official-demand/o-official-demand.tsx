@@ -5,13 +5,14 @@ import { OfficialDemandPower } from "./o-official-demand-power";
 import { useOfficialDemandData } from "./use-official-demand-data";
 
 export const OfficialDemand = () => {
-  const { pointSelectedList, currentPointSelected, onSelectPoint } = useOfficialDemandData();
+  const { pointsSelected, currentPointSelected, onSelectPoint } = useOfficialDemandData();
   return (
     <div className="space-y-4">
       <OfficialDemandHeader
         onSelectPoint={onSelectPoint}
-        pointSelectedList={pointSelectedList}
+        pointsSelected={pointsSelected}
         currentPointSelected={currentPointSelected}
+        isSelectedPoints
       />
       <OfficialDemandAnticipation currentPointSelected={currentPointSelected} />
       <OfficialDemandActual currentPointSelected={currentPointSelected} />

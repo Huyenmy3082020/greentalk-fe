@@ -3,7 +3,7 @@
   "actual": {
     "title": "[{{pointName}}]{{date}}のデマンド実績",
     "comparisonDate": "比較日時選択",
-    "today": "今日",
+    "today": "当日",
     "targetValue": "目標値"
   },
   "anticipation": {

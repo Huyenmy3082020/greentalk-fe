@@ -36,7 +36,6 @@ export const OfficialDemandActual = ({ currentPointSelected }: Props) => {
   const dates = React.useMemo(() => {
     return getComparisonDates(comparisonDates);
   }, [comparisonDates]);
-  console.log("dates", dates);
 
   const [openComparisonDate, setOpenComparisonDate] = React.useState(false);
 

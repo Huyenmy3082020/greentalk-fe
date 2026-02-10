@@ -1,29 +1,49 @@
 import React, { useState } from "react";
 import { useShallow } from "zustand/shallow";
 
+import { getFavoritePoints } from "./o-official-demand.helper";
+
+import { useGetFavoritePointConfig } from "@/services/hooks";
 import { usePointSelectStore } from "@/stores";
-import { ODChartColor, type ODChartColorsType, MenuId, type DemandPointSelect } from "@/types";
+import { MenuId, type DemandPointSelect } from "@/types";
 
 export function useOfficialDemandData() {
-  const pointsByScreen = usePointSelectStore(useShallow((state) => state.pointsByScreen));
-  const pointSelectedList = pointsByScreen[MenuId.OFFICIAL_DEMAND];
+  const menuId = MenuId.OFFICIAL_DEMAND;
+  const { pointsByScreen, hasInitFavoriteByScreen, addPointsByScreen } = usePointSelectStore(
+    useShallow((state) => ({
+      pointsByScreen: state.pointsByScreen,
+      hasInitFavoriteByScreen: state.hasInitFavoriteByScreen,
+      addPointsByScreen: state.addPointsByScreen,
+    })),
+  );
+
+  const pointsSelected = pointsByScreen[menuId];
+
+  const { data: favoritePointData } = useGetFavoritePointConfig({
+    demandType: menuId,
+  });
 
   const [currentPointSelected, setCurrentPointSelected] = useState<DemandPointSelect>();
 
-  const [colors] = useState<ODChartColorsType>(ODChartColor);
-
   React.useEffect(() => {
-    if (pointSelectedList?.length > 0) {
-      setCurrentPointSelected(pointSelectedList[0]);
+    if (pointsSelected?.length > 0) {
+      setCurrentPointSelected(pointsSelected[0]);
     } else {
       setCurrentPointSelected(undefined);
     }
-  }, [pointSelectedList]);
+  }, [pointsSelected]);
+
+  React.useEffect(() => {
+    if (!hasInitFavoriteByScreen[menuId] && favoritePointData) {
+      const favoritePoints = getFavoritePoints(favoritePointData);
+      addPointsByScreen(menuId, favoritePoints);
+      return;
+    }
+  }, [menuId, hasInitFavoriteByScreen, favoritePointData, addPointsByScreen]);
 
   return {
-    pointSelectedList,
+    pointsSelected,
     currentPointSelected,
-    colors,
     onSelectPoint: setCurrentPointSelected,
   };
 }

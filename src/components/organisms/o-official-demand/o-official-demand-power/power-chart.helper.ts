@@ -69,6 +69,38 @@ function getNumberOfDays(initDate: string): number {
 }
 
 /**
+ * Create empty chart data when no real data exists.
+ * Replicates the legacy behavior: データが存在しない場合、全空データを作成します
+ * Creates empty data points spanning from 10 days ago to current time.
+ */
+
+export function createEmptyChartData(pointName: string, unit: string): ODProcessedPowerData {
+  const now = new Date();
+  const emptyData: [number, number][] = [];
+  // create empty data going back 10 days
+  const startDate = computeDay(now.getFullYear(), now.getMonth() + 1, now.getDate(), -10);
+  // fill up to current hour
+  const endDate = new Date(now.getFullYear(), now.getMonth(), now.getDate(), now.getHours(), 0, 0);
+  let current = new Date(startDate);
+  while (current.getTime() <= endDate.getTime()) {
+    emptyData.push([current.getTime(), 0]);
+    current = computeDate(
+      current.getFullYear(),
+      current.getMonth() + 1,
+      current.getDate(),
+      current.getHours(),
+      1,
+    );
+  }
+  return {
+    seriesData: emptyData,
+    lostDataTimestamps: [],
+    pointName,
+    unit,
+  };
+}
+
+/**
  * Process raw API data into chart-ready format.
  * Replicates the legacy createPiData / checkLostData / createEmptyData logic.
  *
@@ -96,12 +128,12 @@ export function processPowerData(
     !arrayPulseDataHourlyDataDate ||
     arrayPulseDataHourly.length !== arrayPulseDataHourlyDataDate.length
   ) {
-    return {
-      seriesData: [],
-      lostDataTimestamps: [],
-      pointName,
-      unit: unitElectric,
-    };
+    return createEmptyChartData(pointName, unitElectric);
+  }
+
+  // Also handle case where arrays exist but are empty
+  if (arrayPulseDataHourly.length === 0) {
+    return createEmptyChartData(pointName, unitElectric);
   }
 
   const now = new Date();

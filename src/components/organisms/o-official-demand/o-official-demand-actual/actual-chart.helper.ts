@@ -24,26 +24,32 @@ export const getActualChartSeries = (
     {
       id: ODActualSeriesOrder.today,
       color: ODChartColor.actualToday,
+      symbol: "square",
     },
     {
       id: ODActualSeriesOrder.compare_1,
       color: ODChartColor.actualCompare1,
+      symbol: "diamond",
     },
     {
       id: ODActualSeriesOrder.compare_2,
       color: ODChartColor.actualCompare2,
+      symbol: "square",
     },
     {
       id: ODActualSeriesOrder.compare_3,
       color: ODChartColor.actualCompare3,
+      symbol: "triangle",
     },
     {
       id: ODActualSeriesOrder.compare_4,
       color: ODChartColor.actualCompare4,
+      symbol: "triangle-down",
     },
     {
       id: ODActualSeriesOrder.compare_5,
       color: ODChartColor.actualCompare5,
+      symbol: "circle",
     },
   ];
 
@@ -57,7 +63,9 @@ export const getActualChartSeries = (
         color: comparisons[index]?.color,
         data: item.values ?? [],
         visible: legendVisibility[ODActualSeriesOrder.today] ?? true,
-        marker: {},
+        marker: {
+          symbol: comparisons[index]?.symbol,
+        },
       });
     }
 
@@ -71,7 +79,7 @@ export const getActualChartSeries = (
         data: item.values ?? [],
         visible: legendVisibility[index] ?? true,
         marker: {
-          symbol: "circle",
+          symbol: comparisons[index]?.symbol,
           lineWidth: 2,
           lineColor: comparisons[index]?.color,
           fillColor: comparisons[index]?.color,

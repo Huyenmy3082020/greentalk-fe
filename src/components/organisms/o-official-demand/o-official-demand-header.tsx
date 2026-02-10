@@ -12,14 +12,16 @@ import { type DemandPointSelect } from "@/types";
 
 interface PointSelectorProps {
   currentPointSelected?: DemandPointSelect;
-  pointSelectedList: DemandPointSelect[];
+  pointsSelected: DemandPointSelect[];
   onSelectPoint: (point?: DemandPointSelect) => void;
+  isSelectedPoints?: boolean;
 }
 
 export const OfficialDemandHeader = ({
   currentPointSelected,
-  pointSelectedList,
+  pointsSelected,
   onSelectPoint,
+  isSelectedPoints,
 }: PointSelectorProps) => {
   const { t } = useTranslation("official-demand");
 
@@ -41,12 +43,12 @@ export const OfficialDemandHeader = ({
 
   const pointOptions: ARadioItem[] = React.useMemo(
     () =>
-      pointSelectedList?.map((point) => ({
+      pointsSelected?.map((point) => ({
         id: String(point?.pointId),
         label: String(point?.pointName),
         value: String(point?.pointId),
       })),
-    [pointSelectedList],
+    [pointsSelected],
   );
 
   const hasSelectPoint = React.useMemo(
@@ -60,21 +62,23 @@ export const OfficialDemandHeader = ({
   );
 
   const handleChangePoint = (value: string) => {
-    const currentPoint = pointSelectedList?.find((point) => String(point.pointId) === value);
+    const currentPoint = pointsSelected?.find((point) => String(point.pointId) === value);
     onSelectPoint(currentPoint);
   };
 
   return (
     <Card className="py-4 border-none">
       <CardContent className="flex flex-col sm:flex-row gap-2 items-center justify-between px-4">
-        <MPointSelectPopup
-          isFavorite
-          open={openPointSelectPopup}
-          onOpenChange={setOpenPointSelectPopup}
-          classNames={{
-            trigger: "max-sm:self-start",
-          }}
-        />
+        {isSelectedPoints && (
+          <MPointSelectPopup
+            isFavorite
+            open={openPointSelectPopup}
+            onOpenChange={setOpenPointSelectPopup}
+            classNames={{
+              trigger: "max-sm:self-start",
+            }}
+          />
+        )}
 
         <div
           className={cn(
