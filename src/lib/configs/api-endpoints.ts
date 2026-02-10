@@ -103,7 +103,12 @@ export const API_ENDPOINTS = {
     GET_ACTUAL: (pointId?: number) => `/simple-demand/actual/points/${pointId}`,
   },
   GRAPHIC: {
-    GET: "/graphic/get",
+    GET: "/graphic/get-graphic-object",
+    GET_LIST: "/graphic/get-graphic-list",
+    GET_POINT_STATUS: (graphicId: number, graphicObjectId: number) =>
+      `/graphic/get-graphic-point-status?graphicId=${graphicId}&graphicObjectId=${graphicObjectId}`,
+    CREATE: "/graphic/create-graphic",
+    LOCK_SECESSION: "/graphic/lock-section",
   },
   MANAGEMENT_HISTORY: {
     GET_MANAGEMENT_HISTORY: "/management-history/get-management-history",

@@ -1,17 +1,20 @@
-import type { GraphicScrollText } from "@/types/graphic.type";
+import type { ScrollTextGraphicItem } from "@/types";
 
-export function ScrollText({ data }: { data: GraphicScrollText }) {
+export function ScrollText({ data }: { data: ScrollTextGraphicItem }) {
   return (
     <div
-      className="absolute overflow-hidden whitespace-nowrap"
+      className="absolute overflow-hidden"
       style={{
-        left: data.xPoint,
-        top: data.yPoint,
+        left: data.xpoint ?? 0,
+        top: data.ypoint ?? 0,
         width: data.width,
         fontSize: data.fontSize,
+        color: data.fontColor,
+        backgroundColor: data.backgroundEnable === "1" ? data.backgroundColor : undefined,
+        border: data.borderEnable === "1" ? `1px solid ${data.borderColor}` : undefined,
       }}
     >
-      <div className="animate-marquee inline-block">{data.textValue}</div>
+      <div className="inline-block animate-scroll whitespace-nowrap">{data.textValue}</div>
     </div>
   );
 }

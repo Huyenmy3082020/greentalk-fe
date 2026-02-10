@@ -1,12 +1,12 @@
-import type { GraphicGraph } from "@/types/graphic.type";
+import type { ChartGraphicItem } from "@/types";
 
-export function GraphChart({ data }: { data: GraphicGraph }) {
+export function GraphChart({ data }: { data: ChartGraphicItem }) {
   return (
     <div
       className="absolute flex items-center justify-center border rounded bg-gray-50"
       style={{
-        left: data.xPoint,
-        top: data.yPoint,
+        left: data.xpoint ?? 0,
+        top: data.ypoint ?? 0,
         width: data.width,
         height: data.height,
       }}
