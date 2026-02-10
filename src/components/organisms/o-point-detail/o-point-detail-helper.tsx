@@ -108,13 +108,13 @@ export function mapPointStatusDi1Di2(value: number | null, t: TFunction): string
  */
 export function mapPointStatusIdi(value: number | null, t: TFunction): string {
   switch (value) {
-    case 3:
+    case 1:
       return t("pointsStatus.normal");
 
-    case 4:
+    case 3:
       return t("pointsStatus.alert");
 
-    case 1:
+    case 2:
       return t("pointsStatus.communicationError");
 
     default:

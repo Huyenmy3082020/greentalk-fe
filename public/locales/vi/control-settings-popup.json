@@ -2,7 +2,7 @@
   "title": "Cài đặt điều khiển độc lập",
   "sections": {
     "controlPointInfo": {
-      "title": "Thông tin điểm kiểm soát",
+      "title": "Thông tin điểm điều khiển",
       "pointId": "ID điểm",
       "pointName": "Tên điểm"
     },

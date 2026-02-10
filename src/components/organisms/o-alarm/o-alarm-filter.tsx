@@ -100,6 +100,7 @@ export const OAlarmFilter: React.FC<AlarmFilterProps> = ({
         classNames={{
           label: "bg-card",
         }}
+        clearable
       />
       <AMultiSelect
         id="levels"
@@ -128,6 +129,7 @@ export const OAlarmFilter: React.FC<AlarmFilterProps> = ({
         classNames={{
           label: "bg-card",
         }}
+        clearable
       />
     </MCardFilter>
   );
