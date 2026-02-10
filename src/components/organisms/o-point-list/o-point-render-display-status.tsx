@@ -2,9 +2,13 @@ import { PointRenderCellDisplay } from "./o-point-render-display";
 
 import type { TFunction } from "i18next";
 
-import { TABLE_CONFIG } from "@/lib/configs";
+import { Body2 } from "@/components/atoms/a-typography";
+import { EMPTY_DATA, TABLE_CONFIG } from "@/lib/configs";
 import { PointType, type PointListPage } from "@/types";
-function mapFallbackText(value?: number | null, t?: TFunction) {
+
+/* ================= Helpers ================= */
+
+const mapFallbackText = (value?: number | null, t?: TFunction) => {
   switch (value) {
     case 0:
       return t?.("pointsStatus.normal");
@@ -15,78 +19,112 @@ function mapFallbackText(value?: number | null, t?: TFunction) {
     default:
       return TABLE_CONFIG.cellEmpty;
   }
-}
-// check point type is digital
-function isDigitalPoint(type?: string): boolean {
-  if (!type) return false;
+};
 
-  return type.includes(PointType.DI) || type.includes(PointType.iDI) || type.includes(PointType.DO);
-}
-/**
- * @description Map point status to i18n
- * @param point - The target point
- * @param t - The translation function
- * @return React.ReactNode
- */
+const mapDigitalValueText = (v?: number | null, t?: TFunction) => {
+  if (v === 3) return "ON";
+  if (v === 4) return "OFF";
+  return t?.("pointsStatus.abnormal");
+};
+
+const isDigitalPoint = (type?: string) =>
+  !!type &&
+  (type === PointType.DI ||
+    type === PointType.iDI ||
+    type === PointType.DO ||
+    type === PointType.DI_IDI);
+
+type StatusBadgeProps = {
+  label: string;
+  value?: number | null;
+  color?: string | null;
+  backColor?: string | null;
+  extraText?: string;
+  t: TFunction;
+};
+
+const StatusBadgePointType = ({
+  label,
+  value,
+  color,
+  backColor,
+  extraText,
+  t,
+}: StatusBadgeProps) => (
+  <div className="flex items-center gap-1 text-sm">
+    <span className="text-foreground">{label}:</span>
+    <span
+      className="px-1 rounded"
+      style={{
+        color: color || undefined,
+        backgroundColor: backColor || undefined,
+      }}
+    >
+      {mapDigitalValueText(value, t)}
+      {extraText}
+    </span>
+  </div>
+);
 
 export function mapPointStatusI18n(point: PointListPage, t: TFunction): React.ReactNode {
-  if (isDigitalPoint(point.pointTypeName)) {
-    return resolveDigitalPointStatus(point, t);
+  if (!isDigitalPoint(point.pointTypeName)) {
+    return (
+      <PointRenderCellDisplay
+        text={mapFallbackText(point.pointStatus?.value, t)}
+        color={point.pointStatus?.color}
+        backColor={point.pointStatus?.backColor}
+      />
+    );
   }
 
-  return (
-    <PointRenderCellDisplay
-      text={mapFallbackText(point.pointStatus?.value, t) ?? TABLE_CONFIG.cellEmpty}
-      color={point.pointStatus?.color}
-      backColor={point.pointStatus?.backColor}
-    />
-  );
+  return resolveDigitalPointStatus(point, t);
 }
+
 function resolveDigitalPointStatus(point: PointListPage, t: TFunction): React.ReactNode {
-  const mapValueText = (v?: number | null) => {
-    if (v === 3) return "ON";
-    if (v === 4) return "OFF";
-    return t("pointsStatus.abnormal");
-  };
+  const type = point.pointTypeName ?? "";
 
   return (
     <div className="flex flex-col gap-1">
-      {/* DI / iDI */}
-      {point.pointTypeName?.includes(PointType.DI) && (
-        <div className="flex items-center gap-1 text-sm">
-          <span className="text-foreground">Di:</span>
-
-          <span
-            className="px-1 rounded"
-            style={{
-              color: point.pointStatusDi1?.color || undefined,
-              backgroundColor: point.pointStatusDi1?.backColor || undefined,
-            }}
-          >
-            {mapValueText(point.pointStatusDi1?.value)}
-
-            {point.pointTypeName?.includes(PointType.iDI) &&
-              `/${mapValueText(point.pointStatusDi2?.value)}`}
-          </span>
-        </div>
+      {/* DI */}
+      {type === PointType.DI && (
+        <StatusBadgePointType
+          label="Di"
+          value={point.pointStatusDi1?.value}
+          color={point.pointStatusDi1?.color}
+          backColor={point.pointStatusDi1?.backColor}
+          extraText={
+            type.includes(PointType.iDI)
+              ? `/${mapDigitalValueText(point.pointStatusDi2?.value, t)}`
+              : undefined
+          }
+          t={t}
+        />
       )}
 
       {/* DO */}
-      {point.pointTypeName?.includes(PointType.DO) && (
-        <div className="flex items-center gap-1 text-sm">
-          <span className="text-foreground">Do:</span>
-
-          <span
-            className="px-1 rounded"
-            style={{
-              color: point.pointStatusDo?.color || undefined,
-              backgroundColor: point.pointStatusDo?.backColor || undefined,
-            }}
-          >
-            {mapValueText(point.pointStatusDo?.value)}
-          </span>
-        </div>
+      {type === PointType.DO && (
+        <StatusBadgePointType
+          label="Do"
+          value={point.pointStatusDo?.value}
+          color={point.pointStatusDo?.color}
+          backColor={point.pointStatusDo?.backColor}
+          t={t}
+        />
       )}
+
+      {/* DI_IDT */}
+      {type === PointType.DI_IDI && (
+        <StatusBadgePointType
+          label="Di"
+          value={point.pointStatusDi1?.value}
+          color={point.pointStatusDi1?.color}
+          backColor={point.pointStatusDi1?.backColor}
+          t={t}
+        />
+      )}
+
+      {/* DI_IDT */}
+      {type === PointType.IDI && <Body2>{EMPTY_DATA}</Body2>}
     </div>
   );
 }

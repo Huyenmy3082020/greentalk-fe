@@ -24,7 +24,7 @@ export const OPointDetailTable = ({ data, pointType }: OPointDetailTableProps) =
     data,
     columns,
     pageCount: 1,
-    getRowId: (row) => row.pointId.toString(),
+    getRowId: (row) => String(row.pointId),
     defaultColumn: {
       minSize: 60,
       maxSize: 800,

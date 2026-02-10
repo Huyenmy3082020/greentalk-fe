@@ -12,22 +12,21 @@ import { usePointGroupQuery, usePointTypeListQuery } from "@/services/hooks";
 
 interface OPointListFilterProps {
   open?: boolean;
-  filter: PointListQueryParams;
-  onFilter: (filter: PointListQueryParams) => void;
   onRest: () => void;
   onOpenChange?: (open: boolean) => void;
+  draftFilter: PointListQueryParams;
+  setDraftFilter: (filter: PointListQueryParams) => void;
 }
 export const OPointListFilter = ({
   open,
-  filter,
   onRest,
-  onFilter,
   onOpenChange,
+  draftFilter,
+  setDraftFilter,
 }: OPointListFilterProps) => {
   const { t } = useTranslation("list");
 
   const groups = usePointGroupQuery();
-  const [draftFilter, setDraftFilter] = React.useState<PointListQueryParams>(filter);
 
   const { data: pointTypes } = usePointTypeListQuery({});
   const pointTypeOptions: AMultiSelectOption[] = React.useMemo(() => {
@@ -46,13 +45,6 @@ export const OPointListFilter = ({
       })) ?? []
     );
   }, [groups]);
-  /**
-   * Apply current filter selections.
-   * @param _unused - No params.
-   */
-  const handleApply = () => {
-    onFilter(draftFilter);
-  };
 
   /**
    * Reset filter selections (UI + URL state).
@@ -70,19 +62,10 @@ export const OPointListFilter = ({
     onRest();
   };
 
-  React.useEffect(() => {
-    if (!open) return;
-    setDraftFilter(filter);
-  }, [open, filter]);
   const ALERTS = useMemo(() => getAlertOptions(t), [t]);
   const STATUS = useMemo(() => getDigitalStatusOptions(t), [t]);
   return (
-    <MCardFilter
-      open={open}
-      onOpenChange={onOpenChange}
-      onReset={handleReset}
-      onApply={handleApply}
-    >
+    <MCardFilter open={open} onOpenChange={onOpenChange} onReset={handleReset}>
       <ASelect
         id="groupId"
         label={t("filterCollapsible.group")}

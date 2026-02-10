@@ -34,20 +34,6 @@ export const OPointListTable = ({ data, isLoading, filter, setFilter }: OPointLi
   const [openFilter, setOpenFilter] = React.useState<boolean>(false);
 
   /**
-   * Sync filter state to URL (nuqs) when user clicks Apply.
-   * @param data - Filter values chosen in the filter UI.
-   */
-  const handleFilter = (data: PointListQueryParams) => {
-    setFilter({
-      keyword: data.keyword,
-      groupId: data.groupId,
-      typeList: data.typeList,
-      pointStatus: data.pointStatus,
-      alertList: data.alertList,
-    });
-  };
-
-  /**
    * Reset filter params in URL back to defaults.
    * @param _unused - No params.
    */
@@ -58,9 +44,10 @@ export const OPointListTable = ({ data, isLoading, filter, setFilter }: OPointLi
       typeList: [],
       pointStatus: "",
       alertList: [],
+      keyword: "",
     });
   };
-
+  const [draftFilter, setDraftFilter] = React.useState<PointListQueryParams>(filter);
   // Table config
   const { table } = useTable<PointListPage>({
     data: data,
@@ -74,23 +61,22 @@ export const OPointListTable = ({ data, isLoading, filter, setFilter }: OPointLi
       maxSize: 800,
     },
   });
-
   return (
     <ATable table={table} withPagination={false} isLoading={isLoading}>
       <OPointListToolbarActions
         table={table}
-        filter={filter}
         setFilter={setFilter}
         openFilter={openFilter}
         setOpenFilter={setOpenFilter}
+        draftFilter={draftFilter}
       />
       <div>
         <OPointListFilter
-          filter={filter}
-          onFilter={handleFilter}
           onRest={handleResetFilter}
           open={openFilter}
           onOpenChange={setOpenFilter}
+          draftFilter={draftFilter}
+          setDraftFilter={setDraftFilter}
         />
       </div>
     </ATable>

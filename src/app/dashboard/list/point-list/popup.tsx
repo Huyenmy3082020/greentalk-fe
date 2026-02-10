@@ -21,6 +21,7 @@ import {
   useListControlIndividualMutations,
   useListControlIndividualQuery,
 } from "@/services/hooks/use-list-points";
+import { PointType } from "@/types";
 
 export default function ControlSettingsPopupPage() {
   const { t } = useTranslation("control-settings-popup");
@@ -49,8 +50,33 @@ export default function ControlSettingsPopupPage() {
   };
 
   const { update, isSuccess, isError, messageError } = useListControlIndividualMutations();
+  const validateSettingValue = (val: string) => {
+    if (data?.pointTypeName !== PointType.AO) {
+      setError(undefined);
+      return true;
+    }
+
+    const result = settingValueSchema(
+      t,
+      Number(data?.significantL),
+      Number(data?.significantR),
+    ).safeParse(val);
+
+    if (!result.success) {
+      setError(result.error.issues[0].message);
+      return false;
+    }
+
+    setError(undefined);
+    return true;
+  };
 
   const handleExecute = () => {
+    const isValid = validateSettingValue(settingValue);
+
+    if (!isValid) {
+      return;
+    }
     update({
       pointId: Number(params.id),
       settingValue,
@@ -60,19 +86,9 @@ export default function ControlSettingsPopupPage() {
       value: data?.unitName || "",
     });
   };
-
   const handleChange = (val: string) => {
     setSettingValue(val);
-    const result = settingValueSchema(
-      t,
-      Number(data?.significantL),
-      Number(data?.significantR),
-    ).safeParse(val);
-    if (!result.success) {
-      setError(result.error.issues[0].message);
-    } else {
-      setError(undefined);
-    }
+    validateSettingValue(val);
   };
 
   return (
