@@ -3,7 +3,8 @@ import { PointRenderCellDisplay } from "./o-point-render-display";
 import type { TFunction } from "i18next";
 
 import { Body2 } from "@/components/atoms/a-typography";
-import { EMPTY_DATA, TABLE_CONFIG } from "@/lib/configs";
+import { TABLE_CONFIG } from "@/lib/configs";
+import { EMPTY_DATA } from "@/lib/constants";
 import { PointType, type PointListPage } from "@/types";
 
 /* ================= Helpers ================= */
