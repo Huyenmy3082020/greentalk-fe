@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useShallow } from "zustand/shallow";
 
@@ -13,10 +13,11 @@ import {
 } from "@/components/organisms/o-demand-graph";
 import {
   computeDemandSums,
+  getFavoritePoints,
   getRoundedTime30,
   mergeAlertLevelArrays,
 } from "@/components/organisms/o-demand-graph/demand-helper";
-import { formatDateTime } from "@/lib/helpers";
+import { useGetFavoritePointConfig } from "@/services/hooks";
 import { useDemandTimeQuery, useOldCycleDemandQuery } from "@/services/hooks/use-demand-time";
 import { usePointSelectStore } from "@/stores";
 import { MenuId, type DemandQueryParams, type OldCycleDemandQueryParams } from "@/types";
@@ -26,33 +27,50 @@ export default function DemandGraph30MinutesPage() {
   const { t } = useTranslation("demand-graph");
   const [timeMode, setTimeMode] = useState<"current" | "past">("current");
   const [selectedTime, setSelectedTime] = useState("");
-  const pointsByScreen = usePointSelectStore(useShallow((state) => state.pointsByScreen));
+  const { pointsByScreen, hasInitFavoriteByScreen, addPointsByScreen } = usePointSelectStore(
+    useShallow((state) => ({
+      pointsByScreen: state.pointsByScreen,
+      hasInitFavoriteByScreen: state.hasInitFavoriteByScreen,
+      addPointsByScreen: state.addPointsByScreen,
+    })),
+  );
   const pointSelectedList = pointsByScreen[MenuId.DEMAND_30];
 
-  // Compute datetime based on current/past mode
-  const queryDatetime = useMemo(() => {
-    if (timeMode === "past" && selectedTime) {
-      return selectedTime; // selectedTime is from arrayOldCycleVal (e.g., "2026-02-10 07:00:00")
+  const { data: favoritePointData } = useGetFavoritePointConfig({
+    demandType: MenuId.DEMAND_30,
+  });
+
+  useEffect(() => {
+    if (!hasInitFavoriteByScreen[MenuId.DEMAND_30] && favoritePointData) {
+      const favoritePoints = getFavoritePoints(favoritePointData);
+      addPointsByScreen(MenuId.DEMAND_30, favoritePoints);
     }
-    return formatDateTime(new Date().toISOString(), "DISPLAY_WITH_TIME");
-  }, [timeMode, selectedTime]);
+  }, [hasInitFavoriteByScreen, favoritePointData, addPointsByScreen]);
+
+  const queryDatetime = timeMode === "past" && selectedTime ? selectedTime : "";
 
   const { data: demandTime, refetch } = useDemandTimeQuery(
     {
       demandType: MenuId.DEMAND_30,
-      pointIds: pointSelectedList?.map((point) => point.pointId) || [19],
+      pointIds: pointSelectedList?.map((point) => point.pointId) || [],
       datetime: queryDatetime,
     } as DemandQueryParams,
     {
-      refetchInterval: timeMode === "current" ? 60000 : false, // Auto-refetch only in current mode
+      refetchInterval: timeMode === "current" ? 60000 : false,
+      enabled: (pointSelectedList?.length ?? 0) > 0,
     },
   );
 
-  const { data: oldCycleDemandTime } = useOldCycleDemandQuery({
-    demandType: MenuId.DEMAND_30,
-    pointIds: pointSelectedList?.map((point) => point.pointId) || [19],
-    typeGraph: timeMode === "past" ? 1 : 0,
-  } as OldCycleDemandQueryParams);
+  const { data: oldCycleDemandTime } = useOldCycleDemandQuery(
+    {
+      demandType: MenuId.DEMAND_30,
+      pointIds: pointSelectedList?.map((point) => point.pointId) || [],
+      typeGraph: timeMode === "past" ? 1 : 0,
+    } as OldCycleDemandQueryParams,
+    {
+      enabled: (pointSelectedList?.length ?? 0) > 0,
+    },
+  );
 
   const handleDisplayClick = () => {
     refetch();
@@ -63,11 +81,8 @@ export default function DemandGraph30MinutesPage() {
     if (newMode === "past") {
       const arrayOldCycleTxt = oldCycleDemandTime?.arrayOldCycleTxt || [];
       const arrayOldCycleVal = oldCycleDemandTime?.arrayOldCycleVal || [];
-      // Calculate the current rounded time (e.g., 10:06 → "10:00", 10:35 → "10:30")
       const roundedTime = getRoundedTime30();
-      // Find matching index from the display list
       const matchedIndex = arrayOldCycleTxt.findIndex((txt) => txt.includes(roundedTime));
-      // Use the corresponding value from arrayOldCycleVal, fallback to first
       if (matchedIndex >= 0) {
         setSelectedTime(arrayOldCycleVal[matchedIndex]);
       } else {
@@ -76,7 +91,6 @@ export default function DemandGraph30MinutesPage() {
     }
   };
 
-  // Calculate merged alert levels for the entire cycle
   const mergedAlertLevels = useMemo(() => {
     const alertLevelArrays = [
       demandTime?.arrayAlertLevel1 || [],
@@ -88,13 +102,10 @@ export default function DemandGraph30MinutesPage() {
     return mergeAlertLevelArrays(alertLevelArrays, 30);
   }, [demandTime]);
 
-  // Get the max alert level at the last time point (end of cycle) for predicted demand card
   const predictedDemandAlertLevel = mergedAlertLevels[mergedAlertLevels.length - 1] || 0;
 
-  // Compute all sum values across 5 points
   const computedSums = useMemo(() => computeDemandSums(demandTime), [demandTime]);
 
-  // Current instant warning: demandAiValueSum > demandAiDesiredValueSum
   const isCurrentInstantWarning =
     computedSums.demandAiValueSum > computedSums.demandAiDesiredValueSum;
 
@@ -118,6 +129,7 @@ export default function DemandGraph30MinutesPage() {
         viewImageChangeFlag={demandTime?.viewImageChangeFlag}
         predictedDemandAlertLevel={predictedDemandAlertLevel}
         isCurrentInstantWarning={isCurrentInstantWarning}
+        unit={demandTime?.arrayPointUnitBase[0]}
       />
 
       {/* Chart Section */}

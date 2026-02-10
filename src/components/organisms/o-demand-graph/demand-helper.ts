@@ -1,4 +1,4 @@
-import type { DemandResponse } from "@/types";
+import type { DemandPointSelect, DemandResponse } from "@/types";
 
 /**
  * Merge multiple alert level arrays by taking the MAX value at each index
@@ -102,7 +102,10 @@ export interface DemandComputedSums {
 /**
  * Cap value at maxValue if it exceeds it.
  */
-export const adjust_maxValue = (val: number, maxVal: number): number => {
+/**
+ * Cap value at maxValue if it exceeds it.
+ */
+export const adjustMaxValue = (val: number, maxVal: number): number => {
   if (val > maxVal) return maxVal;
   return val;
 };
@@ -110,7 +113,7 @@ export const adjust_maxValue = (val: number, maxVal: number): number => {
 /**
  * Cap all values in array at maxValue.
  */
-export const adjust_maxValueAry = (arr: number[], maxVal: number): number[] => {
+export const adjustMaxValueAry = (arr: number[], maxVal: number): number[] => {
   return arr.map((val) => (val > maxVal ? maxVal : val));
 };
 
@@ -142,7 +145,7 @@ export const computeDemandSums = (data?: DemandResponse): DemandComputedSums => 
     data.demandAiValue4,
     data.demandAiValue5,
   ]);
-  demandAiValueSum = adjust_maxValue(demandAiValueSum, maxValue);
+  demandAiValueSum = adjustMaxValue(demandAiValueSum, maxValue);
 
   let demandAiDesiredValueSum = sumScalarValues([
     data.demandAiDesiredValue1,
@@ -151,7 +154,7 @@ export const computeDemandSums = (data?: DemandResponse): DemandComputedSums => 
     data.demandAiDesiredValue4,
     data.demandAiDesiredValue5,
   ]);
-  demandAiDesiredValueSum = adjust_maxValue(demandAiDesiredValueSum, maxValue);
+  demandAiDesiredValueSum = adjustMaxValue(demandAiDesiredValueSum, maxValue);
 
   let demandAnticipationValueSum = sumScalarValues([
     data.demandAnticipationValue1,
@@ -160,7 +163,7 @@ export const computeDemandSums = (data?: DemandResponse): DemandComputedSums => 
     data.demandAnticipationValue4,
     data.demandAnticipationValue5,
   ]);
-  demandAnticipationValueSum = adjust_maxValue(demandAnticipationValueSum, maxValue);
+  demandAnticipationValueSum = adjustMaxValue(demandAnticipationValueSum, maxValue);
 
   let demandDesiredValueSum = 0;
   if (typeof data.demandDesiredValue1 === "number") {
@@ -172,10 +175,10 @@ export const computeDemandSums = (data?: DemandResponse): DemandComputedSums => 
       data.demandDesiredValue5,
     ]);
   }
-  demandDesiredValueSum = adjust_maxValue(demandDesiredValueSum, maxValue);
+  demandDesiredValueSum = adjustMaxValue(demandDesiredValueSum, maxValue);
 
   // --- Array sums ---
-  const aryDemandPiValueSum = adjust_maxValueAry(
+  const aryDemandPiValueSum = adjustMaxValueAry(
     sumArrayValues([
       data.arrayPiValue1,
       data.arrayPiValue2,
@@ -186,7 +189,7 @@ export const computeDemandSums = (data?: DemandResponse): DemandComputedSums => 
     maxValue,
   );
 
-  const aryDemandAnticipationSum = adjust_maxValueAry(
+  const aryDemandAnticipationSum = adjustMaxValueAry(
     sumArrayValues([
       data.arrayAnticipation1,
       data.arrayAnticipation2,
@@ -197,7 +200,7 @@ export const computeDemandSums = (data?: DemandResponse): DemandComputedSums => 
     maxValue,
   );
 
-  const aryDemandDesiredSum = adjust_maxValueAry(
+  const aryDemandDesiredSum = adjustMaxValueAry(
     sumArrayValues([
       data.arrayDesired1,
       data.arrayDesired2,
@@ -208,7 +211,7 @@ export const computeDemandSums = (data?: DemandResponse): DemandComputedSums => 
     maxValue,
   );
 
-  const aryDemandAiValueSum = adjust_maxValueAry(
+  const aryDemandAiValueSum = adjustMaxValueAry(
     sumArrayValues([
       data.arrayAiValue1,
       data.arrayAiValue2,
@@ -219,7 +222,7 @@ export const computeDemandSums = (data?: DemandResponse): DemandComputedSums => 
     maxValue,
   );
 
-  const aryAlertLv1ValueSum = adjust_maxValueAry(
+  const aryAlertLv1ValueSum = adjustMaxValueAry(
     sumArrayValues([
       data.arrayAlertLv1Value1,
       data.arrayAlertLv1Value2,
@@ -229,7 +232,7 @@ export const computeDemandSums = (data?: DemandResponse): DemandComputedSums => 
     ]),
     maxValue,
   );
-  const aryAlertLv2ValueSum = adjust_maxValueAry(
+  const aryAlertLv2ValueSum = adjustMaxValueAry(
     sumArrayValues([
       data.arrayAlertLv2Value1,
       data.arrayAlertLv2Value2,
@@ -239,7 +242,7 @@ export const computeDemandSums = (data?: DemandResponse): DemandComputedSums => 
     ]),
     maxValue,
   );
-  const aryAlertLv3ValueSum = adjust_maxValueAry(
+  const aryAlertLv3ValueSum = adjustMaxValueAry(
     sumArrayValues([
       data.arrayAlertLv3Value1,
       data.arrayAlertLv3Value2,
@@ -249,7 +252,7 @@ export const computeDemandSums = (data?: DemandResponse): DemandComputedSums => 
     ]),
     maxValue,
   );
-  const aryAlertLv4ValueSum = adjust_maxValueAry(
+  const aryAlertLv4ValueSum = adjustMaxValueAry(
     sumArrayValues([
       data.arrayAlertLv4Value1,
       data.arrayAlertLv4Value2,
@@ -291,6 +294,18 @@ export function getRoundedTime30(date: Date = new Date()): string {
 }
 
 /**
+ * Calculate the rounded time to the nearest 60 minutes (floor)
+ * Example: 10:00-10:59 → "10:00", 11:00-11:59 → "11:00"
+ * @param date - The date to round (defaults to current time)
+ * @returns Time string in "HH:mm" format
+ */
+export function getRoundedTime60(date: Date = new Date()): string {
+  const hours = date.getHours();
+  const formattedHours = hours.toString().padStart(2, "0");
+  return `${formattedHours}:00`;
+}
+
+/**
  * Find matching time in a list based on the current rounded time
  * @param timeOptions - List of time strings from backend (e.g., ["2026/02/09 10:00", "2026/02/09 10:30"])
  * @param currentTime - Current rounded time (e.g., "10:00")
@@ -302,3 +317,13 @@ export function findMatchingTime(timeOptions: string[], currentTime: string): st
   // If not found, return the first element
   return matchedTime || timeOptions[0] || "";
 }
+
+/**
+ * Filter points that are marked as favorite
+ * @param points - List of points
+ * @returns List of favorite points
+ */
+export const getFavoritePoints = (points?: DemandPointSelect[]) => {
+  if (!points) return [];
+  return points.filter((point) => point.isFavorite);
+};

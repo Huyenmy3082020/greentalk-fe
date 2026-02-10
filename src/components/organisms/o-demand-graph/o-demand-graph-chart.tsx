@@ -34,6 +34,7 @@ export const ODemandGraphChart = ({ duration, data, computedSums }: ODemandGraph
     },
     xAxis: {
       categories: data?.arrayDemandHHMM,
+      tickInterval: 5,
       crosshair: true,
       gridLineWidth: 0,
       lineColor: "#e5e7eb",

@@ -33,6 +33,7 @@ export const ODemandGraphInfoCards = ({
   viewImageChangeFlag,
   predictedDemandAlertLevel = 0,
   isCurrentInstantWarning = false,
+  unit,
 }: DemandGraphInfoCardsProps) => {
   const { t } = useTranslation("demand-graph");
 
@@ -40,7 +41,7 @@ export const ODemandGraphInfoCards = ({
 
   const formatValue = (value?: number) => {
     if (value === undefined || value === null) return "---";
-    return `${value.toLocaleString()}kWh`;
+    return `${value.toLocaleString()}${unit}`;
   };
 
   console.log(duration);
@@ -53,7 +54,7 @@ export const ODemandGraphInfoCards = ({
 
   // Predicted demand card color: gray when past mode, alert-level-based when future mode
   const predictedDemandColor = !isPastMode
-    ? "bg-gray-200"
+    ? "bg-gray-300"
     : getPredictedDemandColor(predictedDemandAlertLevel);
 
   return (

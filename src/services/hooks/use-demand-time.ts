@@ -10,16 +10,24 @@ import type {
   OldCycleDemandResponse,
 } from "@/types";
 
-import { QUERY_KEYS } from "@/lib/configs";
+import { formatDateTime } from "@/lib/helpers";
 
 export const useDemandTimeQuery = (
   filter: DemandQueryParams,
   options?: Partial<UseQueryOptions<ApiResponse<DemandTimeResponse>>>,
 ) => {
+  const delayTime = 60 * 1000; // 60 seconds
+
   const query = useQuery<ApiResponse<DemandTimeResponse>>({
-    queryKey: QUERY_KEYS.DEMAND_30_60.GET_DEMAND_INFO,
-    queryFn: () => demandService.getDemandInfor(filter),
-    staleTime: 5 * 60 * 1000,
+    queryKey: ["demand-30-60", "demand-info", filter.demandType],
+    queryFn: () => {
+      const resolvedFilter = {
+        ...filter,
+        datetime: filter.datetime || formatDateTime(new Date().toISOString(), "DISPLAY_WITH_TIME"),
+      };
+      return demandService.getDemandInfor(resolvedFilter);
+    },
+    staleTime: delayTime,
     enabled: !!filter,
     retry: false,
     ...options,
@@ -34,13 +42,17 @@ export const useDemandTimeQuery = (
   };
 };
 
-export const useOldCycleDemandQuery = (filter: OldCycleDemandQueryParams) => {
+export const useOldCycleDemandQuery = (
+  filter: OldCycleDemandQueryParams,
+  options?: Partial<UseQueryOptions<ApiResponse<OldCycleDemandResponse>>>,
+) => {
   const query = useQuery<ApiResponse<OldCycleDemandResponse>>({
-    queryKey: QUERY_KEYS.DEMAND_30_60.GET_OLD_CYCLE_DEMAND,
+    queryKey: ["demand-30-60", "old-cycle-demand", filter.demandType],
     queryFn: () => demandService.getOldCycleDemand(filter),
     staleTime: 5 * 60 * 1000,
     enabled: !!filter,
     retry: false,
+    ...options,
   });
 
   return {

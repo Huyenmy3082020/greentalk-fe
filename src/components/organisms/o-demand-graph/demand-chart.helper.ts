@@ -97,13 +97,16 @@ export const getDemandGraphSeries = (
 ): Highcharts.SeriesOptionsType[] => {
   if (!data || !computedSums) return [];
 
+  // Only show series that have at least one non-zero value
+  const hasNonZeroData = (arr: number[]) => arr.length > 0 && arr.some((v) => v !== 0);
+
   const series: Highcharts.SeriesOptionsType[] = [];
 
   // Used for stacking Actual and Predicted
   const stackGroup = "demand";
 
   // 1. Stacked Column - Actual Demand Sum (Pi Value) - Bottom
-  if (computedSums.aryDemandPiValueSum.length > 0) {
+  if (hasNonZeroData(computedSums.aryDemandPiValueSum)) {
     series.push({
       name: t("actualDemand"),
       type: "column",
@@ -115,7 +118,7 @@ export const getDemandGraphSeries = (
   }
 
   // 2. Stacked Column - Predicted Demand Sum (Anticipation) - Hat/Top
-  if (computedSums.aryDemandAnticipationSum.length > 0) {
+  if (hasNonZeroData(computedSums.aryDemandAnticipationSum)) {
     series.push({
       name: t("predictedDemand"),
       type: "column",
@@ -127,7 +130,7 @@ export const getDemandGraphSeries = (
   }
 
   // 3. Line Chart - Target Demand Sum (Desired)
-  if (computedSums.aryDemandDesiredSum.length > 0) {
+  if (hasNonZeroData(computedSums.aryDemandDesiredSum)) {
     series.push({
       name: t("targetDemandShort"),
       type: "spline",
@@ -151,7 +154,7 @@ export const getDemandGraphSeries = (
   }
 
   // 5. Alarm Levels (1-4)
-  if (computedSums.aryAlertLv1ValueSum.length > 0) {
+  if (hasNonZeroData(computedSums.aryAlertLv1ValueSum)) {
     series.push({
       name: t("alarmLevel1"),
       type: "line",
@@ -162,7 +165,7 @@ export const getDemandGraphSeries = (
       legendIndex: 5,
     });
   }
-  if (computedSums.aryAlertLv2ValueSum.length > 0) {
+  if (hasNonZeroData(computedSums.aryAlertLv2ValueSum)) {
     series.push({
       name: t("alarmLevel2"),
       type: "line",
@@ -172,7 +175,7 @@ export const getDemandGraphSeries = (
       legendIndex: 6,
     });
   }
-  if (computedSums.aryAlertLv3ValueSum.length > 0) {
+  if (hasNonZeroData(computedSums.aryAlertLv3ValueSum)) {
     series.push({
       name: t("alarmLevel3"),
       type: "line",
@@ -182,7 +185,7 @@ export const getDemandGraphSeries = (
       legendIndex: 7,
     });
   }
-  if (computedSums.aryAlertLv4ValueSum.length > 0) {
+  if (hasNonZeroData(computedSums.aryAlertLv4ValueSum)) {
     series.push({
       name: t("alarmLevel4"),
       type: "line",
