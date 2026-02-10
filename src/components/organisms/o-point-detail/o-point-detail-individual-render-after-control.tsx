@@ -55,11 +55,13 @@ export function AfterControlField({
           <div className="flex items-center gap-2">
             <AInput
               label={t("sections.settingInfo.afterControl")}
+              value={settingValue}
               onChange={(e) => setSettingValue(e.target.value)}
               className="flex-1"
               type="number"
               placeholder={t("sections.settingInfo.afterControl")}
               aria-invalid={hasError}
+              required
             />
 
             <span className="text-sm whitespace-nowrap">{unit}</span>
@@ -79,7 +81,7 @@ export function AfterControlField({
         options={aoEnumOptionsSelect}
         className="w-full"
         classNames={{ label: "bg-gray-50!" }}
-        clearable
+        required
       />
     );
   }
@@ -92,8 +94,8 @@ export function AfterControlField({
         value={settingValue}
         onChange={(value) => setSettingValue(value)}
         options={DO_ON_OFF_OPTIONS}
+        required
         classNames={{ label: "bg-gray-50!" }}
-        clearable
       />
     );
   }

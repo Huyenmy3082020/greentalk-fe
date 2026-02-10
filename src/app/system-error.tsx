@@ -45,7 +45,7 @@ const SystemError = () => {
             <Subtitle1 className="font-semibold">{t("systemError.errorId")}</Subtitle1>
             <Content1 className="text-muted-foreground pl-8">
               {" "}
-              {state?.detail?.status || "null"}
+              {state?.message.status || "null"}
             </Content1>
           </div>
 
@@ -55,7 +55,7 @@ const SystemError = () => {
             </div>
 
             <Subtitle1 className="h-[200px] overflow-auto rounded-md border border-border px-3 py-2 text-sm leading-6 whitespace-normal font-normal">
-              {JSON.stringify(state?.message)}
+              {JSON.stringify(state?.message.message)}
             </Subtitle1>
           </div>
         </div>
