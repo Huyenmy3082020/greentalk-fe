@@ -89,6 +89,7 @@ export const ADateRangePicker = React.forwardRef<HTMLButtonElement, ADateRangePi
           </PopoverTrigger>
           <PopoverContent className="w-auto overflow-hidden p-0" align="start">
             <ACalendar
+              required
               mode="range"
               selected={dateRange}
               onSelect={handleSelect}
