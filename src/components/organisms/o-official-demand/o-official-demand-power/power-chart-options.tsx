@@ -122,13 +122,14 @@ export const getPowerChartOptions = ({
       min: extremes?.min ?? null,
       max: extremes?.max ?? null,
       gridLineWidth: 0,
+      lineWidth: 0,
+      tickLength: 0,
       labels: {
         style: {
           fontSize: "12px",
           color: "var(--secondary-foreground)",
         },
         autoRotation: [0],
-        staggerLines: 1,
         formatter() {
           return (
             formatDateTime(this.value as number, "MONTH_DATE", locale) +

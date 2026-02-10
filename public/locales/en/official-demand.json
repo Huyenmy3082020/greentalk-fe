@@ -41,16 +41,16 @@
   },
   "comparison": {
     "title": "Comparison Date Selection",
-    "today": "Japan: {{date}}",
+    "today": "USA: {{date}}",
     "comparisonIndex": "Comparison Date {{index}}",
-    "candidateDateSelection": "Candidate Date Selection",
+    "candidateDateSelection": "Select Candidate Date",
     "specifiedDate": "Specified Date",
     "notDisplayed": "Do Not Display",
-    "dayBefore": "Previous Day ({{date}})",
-    "oneWeekAgo": "One Week Ago ({{date}})",
-    "oneMonthAgo": "One Month Ago ({{date}})",
-    "threeMonthsAgo": "Three Months Ago ({{date}})",
-    "oneYearAgo": "One Year Ago ({{date}})",
-    "confirm": "Finish Selection"
+    "dayBefore": "The day before ({{date}})",
+    "oneWeekAgo": "1 Week Ago ({{date}})",
+    "oneMonthAgo": "1 Month Ago ({{date}})",
+    "threeMonthsAgo": "2 Months Ago ({{date}})",
+    "oneYearAgo": "1 Year Ago ({{date}})",
+    "confirm": "End Selection"
   }
 }

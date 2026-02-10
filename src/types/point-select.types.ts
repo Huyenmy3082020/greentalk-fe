@@ -32,6 +32,7 @@ export interface SavedPointSelection {
 export type PointSelectState = {
   selectedPoints: DemandPointSelect[];
   pointsByScreen: Record<MenuIdType, DemandPointSelect[]>;
+  hasInitFavoriteByScreen: Record<MenuIdType, boolean>;
   currentScreenId: MenuIdType | null;
 };
 
@@ -39,8 +40,10 @@ export type PointSelectActions = {
   initScreen: (menuId: MenuIdType) => void;
   addPoint: (point: DemandPointSelect) => boolean;
   addPointsFavorite: (point: DemandPointSelect[]) => void;
+  addPointsByScreen: (currentScreenId: MenuIdType, point: DemandPointSelect[]) => void;
   removePoint: (pointId: number) => void;
   confirmSelection: () => void;
+  clearPointSelectStore: () => void;
 };
 
 export type PointSelectStore = PointSelectState & PointSelectActions;

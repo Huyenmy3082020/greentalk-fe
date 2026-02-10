@@ -12,7 +12,7 @@
     "warning1": "Minor Notice Raised",
     "warning2": "Major Notice Raised",
     "warning3": "Minor Alarm Raised",
-    "warning4": "Critical Alarm Raised"
+    "warning4": "Severe Alarm Raised"
   },
   "restore": {
     "upperLimit": "Upper Limit Recovered",
@@ -20,6 +20,6 @@
     "warning1": "Minor Notice Cleared",
     "warning2": "Major Notice Cleared",
     "warning3": "Minor Alarm Cleared",
-    "warning4": "Critical Alarm Cleared"
+    "warning4": "Severe Alarm Cleared"
   }
 }

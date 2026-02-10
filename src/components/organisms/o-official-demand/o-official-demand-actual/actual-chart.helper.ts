@@ -1,12 +1,12 @@
 import { subDays, subMonths, subWeeks, subYears } from "date-fns";
 
-import { EMPTY_DATA } from "@/lib/configs";
+import { getYesterday } from "@/lib/helpers";
 import {
   ComparisonDate,
   ODActualSeriesOrder,
   ODChartColor,
   type ODActualChartSeries,
-  type ODActualComparisonDate,
+  type ComparisonDateItem,
   type ODActualData,
   type ODActualLegendVisibility,
 } from "@/types";
@@ -24,26 +24,32 @@ export const getActualChartSeries = (
     {
       id: ODActualSeriesOrder.today,
       color: ODChartColor.actualToday,
+      symbol: "square",
     },
     {
       id: ODActualSeriesOrder.compare_1,
       color: ODChartColor.actualCompare1,
+      symbol: "diamond",
     },
     {
       id: ODActualSeriesOrder.compare_2,
       color: ODChartColor.actualCompare2,
+      symbol: "square",
     },
     {
       id: ODActualSeriesOrder.compare_3,
       color: ODChartColor.actualCompare3,
+      symbol: "triangle",
     },
     {
       id: ODActualSeriesOrder.compare_4,
       color: ODChartColor.actualCompare4,
+      symbol: "triangle-down",
     },
     {
       id: ODActualSeriesOrder.compare_5,
       color: ODChartColor.actualCompare5,
+      symbol: "circle",
     },
   ];
 
@@ -57,7 +63,9 @@ export const getActualChartSeries = (
         color: comparisons[index]?.color,
         data: item.values ?? [],
         visible: legendVisibility[ODActualSeriesOrder.today] ?? true,
-        marker: {},
+        marker: {
+          symbol: comparisons[index]?.symbol,
+        },
       });
     }
 
@@ -71,7 +79,7 @@ export const getActualChartSeries = (
         data: item.values ?? [],
         visible: legendVisibility[index] ?? true,
         marker: {
-          symbol: "circle",
+          symbol: comparisons[index]?.symbol,
           lineWidth: 2,
           lineColor: comparisons[index]?.color,
           fillColor: comparisons[index]?.color,
@@ -117,7 +125,6 @@ export const getDefaultActualOptions = (): Highcharts.Options => ({
 });
 
 export const dateSection = [
-  { label: "comparison.notDisplayed" },
   { label: "comparison.dayBefore", calc: (d: Date) => subDays(d, 1) },
   { label: "comparison.oneWeekAgo", calc: (d: Date) => subWeeks(d, 1) },
   { label: "comparison.oneMonthAgo", calc: (d: Date) => subMonths(d, 1) },
@@ -125,14 +132,15 @@ export const dateSection = [
   { label: "comparison.oneYearAgo", calc: (d: Date) => subYears(d, 1) },
 ];
 
-export const getDefaultComparisonDates = (): ODActualComparisonDate[] => {
+export const getDefaultComparisonDates = (): ComparisonDateItem[] => {
   return Array.from({ length: COMPARISON_DATE_LENGTH }).map((_, index) => {
+    const yesterday = getYesterday();
     return {
       id: String(index),
-      enabled: true,
+      enabled: false,
       type: ComparisonDate.SECTION,
-      dateSection: EMPTY_DATA,
-      dateSpecified: new Date(),
+      dateSection: undefined,
+      dateSpecified: yesterday,
     };
   });
 };

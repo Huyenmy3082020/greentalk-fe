@@ -31,7 +31,7 @@ export const OfficialDemandPower = ({ currentPointSelected }: Props) => {
 
   const chartData = React.useMemo(() => {
     if (!data) return null;
-    return processPowerData(data, 30);
+    return processPowerData(data);
   }, [data]);
 
   // const handleZoomChange = React.useCallback((isOneDay: boolean) => {

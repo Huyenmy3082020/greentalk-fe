@@ -19,3 +19,4 @@ export * from "./official-demand.types";
 export * from "./point-info.types";
 export * from "./point-select.types";
 export * from "./graphic.type";
+export * from "./comparison-date.types";

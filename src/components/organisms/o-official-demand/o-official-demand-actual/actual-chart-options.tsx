@@ -40,7 +40,7 @@ export const getActualChartOptions = ({
       align: "right",
       verticalAlign: "top",
       x: 0,
-      y: 0,
+      y: -15,
       shadow: false,
       itemStyle: {
         fontSize: "12px",

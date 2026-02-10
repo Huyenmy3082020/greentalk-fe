@@ -10,6 +10,7 @@ import { getAlarmInformation } from "./o-alarm-popup.helper";
 
 import type { AlarmStatusType } from "@/types";
 
+import { APageLoading } from "@/components/atoms/a-loading";
 import { ROUTES } from "@/lib/configs";
 import { searchParams } from "@/lib/search-params";
 import { useAlarmPopupViewQuery } from "@/services/hooks";
@@ -21,7 +22,7 @@ export const OAlarmPopup = () => {
   const [query] = useQueryStates(searchParams);
   const status = query?.status as AlarmStatusType;
 
-  const { data } = useAlarmPopupViewQuery(query?.eid);
+  const { data, isLoading } = useAlarmPopupViewQuery(query?.eid);
 
   const alarmData = React.useMemo(() => {
     if (!data || !status) return undefined;
@@ -37,6 +38,9 @@ export const OAlarmPopup = () => {
     }
   }, [status, navigate]);
 
+  if (isLoading) {
+    return <APageLoading />;
+  }
   return (
     <div className="w-screen h-screen flex items-center justify-center">
       <div className="w-full h-full max-w-[510px]">

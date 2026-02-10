@@ -40,17 +40,17 @@
     "currentDemandValue": "Giá trị nhu cầu hiện tại"
   },
   "comparison": {
-    "title": "Chọn Ngày So Sánh",
-    "today": "Nhật Bản: {{date}}",
-    "comparisonIndex": "Ngày So Sánh {{index}}",
-    "candidateDateSelection": "Chọn Ngày Gợi Ý",
-    "specifiedDate": "Ngày Chỉ Định",
-    "notDisplayed": "Không Hiển Thị",
-    "dayBefore": "Ngày Trước ({{date}})",
-    "oneWeekAgo": "1 Tuần Trước ({{date}})",
-    "oneMonthAgo": "1 Tháng Trước ({{date}})",
-    "threeMonthsAgo": "3 Tháng Trước ({{date}})",
-    "oneYearAgo": "1 Năm Trước ({{date}})",
-    "confirm": "Hoàn Tất Lựa Chọn"
+    "title": "Chọn ngày so sánh",
+    "today": "Việt nam: {{date}}",
+    "comparisonIndex": "Ngày so sánh {{index}}",
+    "candidateDateSelection": "Chọn ngày đề cử",
+    "specifiedDate": "Ngày chỉ định",
+    "notDisplayed": "Không hiển thị",
+    "dayBefore": "Ngày hôm trước ({{date}})",
+    "oneWeekAgo": "1 tuần trước ({{date}})",
+    "oneMonthAgo": "1 tháng trước ({{date}})",
+    "threeMonthsAgo": "3 tháng trước ({{date}})",
+    "oneYearAgo": "1 năm trước ({{date}})",
+    "confirm": "Kết thúc chọn"
   }
 }

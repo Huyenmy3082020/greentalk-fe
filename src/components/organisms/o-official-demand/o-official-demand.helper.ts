@@ -1,4 +1,9 @@
-import { type ODStatus, type CautionLevel } from "@/types";
+import { type ODStatus, type CautionLevel, type DemandPointSelect } from "@/types";
+
+export const getFavoritePoints = (points?: DemandPointSelect[]) => {
+  if (!points) return [];
+  return points.filter((point) => point.isFavorite);
+};
 
 const getCautionStyleMap = (caution: CautionLevel) => {
   if (caution === 0) {

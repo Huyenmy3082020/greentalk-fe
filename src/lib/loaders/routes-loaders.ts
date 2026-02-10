@@ -9,6 +9,7 @@ import { DEFAULT_ROUTE, ROUTES } from "@/lib/configs/routes";
 import { queryClient } from "@/providers/query-client";
 import { accountService, authService } from "@/services/api";
 import { useAuthStore } from "@/stores";
+import { storeRegistry } from "@/stores/store-registry";
 
 /**
  * Protected route loader for dashboard routes
@@ -19,7 +20,7 @@ import { useAuthStore } from "@/stores";
  * - Logs out and redirects to login if path is not allowed
  */
 export async function protectedRouteLoader({ request }: { request: Request }) {
-  const { user, isAuthenticated, clearAuthStorage, setRoutes, setUser } = useAuthStore.getState();
+  const { user, isAuthenticated, setRoutes, setUser } = useAuthStore.getState();
   const url = new URL(request.url);
   const currentPath = url.pathname;
 
@@ -50,35 +51,20 @@ export async function protectedRouteLoader({ request }: { request: Request }) {
     // Skip validation for dashboard root path (will be redirected by index route)
     if (currentPath !== ROUTES.DASHBOARD.ROOT && !isPathAllowed(currentPath, profile.menuList)) {
       // Path is not allowed, logout and redirect to login
-      // Invalidate menu cache on logout
-      queryClient.removeQueries({ queryKey: QUERY_KEYS.AUTH.MENU });
-
       // Call logout API to clear backend session (fire-and-forget pattern)
       // Don't wait for response to avoid blocking redirect
-      authService.logout().catch((error) => {
-        // Log error but don't block redirect
-        console.error("Logout API call failed:", error);
-      });
-
+      await authService.logout();
       // Clear auth storage immediately
-      clearAuthStorage();
+      storeRegistry.resetAll();
       return redirect(ROUTES.AUTH.LOGIN);
     }
 
     return null;
-  } catch (error) {
-    // If API call fails, logout and redirect to login
-    console.error("Failed to fetch menu list:", error);
-    // Invalidate menu cache on error
-    queryClient.removeQueries({ queryKey: QUERY_KEYS.AUTH.MENU });
-
+  } catch {
     // Call logout API to clear backend session (fire-and-forget pattern)
-    authService.logout().catch((logoutError) => {
-      console.error("Logout API call failed:", logoutError);
-    });
-
+    authService.logout();
     // Clear auth storage immediately
-    clearAuthStorage();
+    storeRegistry.resetAll();
     return redirect(ROUTES.AUTH.LOGIN);
   }
 }

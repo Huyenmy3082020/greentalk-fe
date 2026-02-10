@@ -36,3 +36,5 @@ export const ACheckbox = React.forwardRef<HTMLButtonElement, ACheckboxProps>(
     );
   },
 );
+
+ACheckbox.displayName = "ACheckbox";
