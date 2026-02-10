@@ -11,7 +11,7 @@ import { APageLoading } from "@/components/atoms/a-loading";
 import { Body2, ButtonText } from "@/components/atoms/a-typography";
 import { Checkbox } from "@/components/ui/checkbox";
 import { ScrollArea } from "@/components/ui/scroll-area";
-import { MAX_SELECTED_POINTS_TREND } from "@/lib/constants";
+import { MAX_SELECTED_POINTS_OFFICIAL } from "@/lib/constants";
 
 interface SimpleGraphEditDialogProps {
   open: boolean;
@@ -51,7 +51,7 @@ export const OSimpleGraphEditDialog = ({
   const handleCheckboxChange = (pointId: string, checked: boolean) => {
     setSelectedPoints((prev) => {
       if (checked) {
-        if (prev.length >= MAX_SELECTED_POINTS_TREND) {
+        if (prev.length >= MAX_SELECTED_POINTS_OFFICIAL) {
           return prev;
         }
         return [...prev, pointId];

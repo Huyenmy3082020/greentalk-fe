@@ -14,29 +14,45 @@ import { useAlarmMutations } from "@/services/hooks";
 interface OAlarmToolbarActionsProps {
   openFilter: boolean;
   onOpenFilter: React.Dispatch<React.SetStateAction<boolean>>;
-  filter: AlarmFilterQuery;
-  onFilterChange: (filter: Partial<AlarmFilterQuery>) => void;
+  draftFilter: AlarmFilterQuery;
+  onDraftFilterChange: React.Dispatch<React.SetStateAction<AlarmFilterQuery>>;
+  onApply: (filter?: AlarmFilterQuery) => void;
 }
 
 export const OAlarmToolbarActions = ({
   openFilter,
   onOpenFilter,
-  filter,
-  onFilterChange,
+  draftFilter,
+  onDraftFilterChange,
+  onApply,
 }: OAlarmToolbarActionsProps) => {
   const { t } = useTranslation(["alarm", "common"]);
 
-  // Initialize from default filter values
+  // Initialize from draftFilter values
   const [startDate, setStartDate] = React.useState<Date | undefined>(
-    filter.fromAlertOutbreakTime
-      ? new Date(filter.fromAlertOutbreakTime)
+    draftFilter.fromAlertOutbreakTime
+      ? new Date(draftFilter.fromAlertOutbreakTime)
       : new Date(defaultAlarmFilter.fromAlertOutbreakTime),
   );
   const [endDate, setEndDate] = React.useState<Date | undefined>(
-    filter.toAlertOutbreakTime
-      ? new Date(filter.toAlertOutbreakTime)
+    draftFilter.toAlertOutbreakTime
+      ? new Date(draftFilter.toAlertOutbreakTime)
       : new Date(defaultAlarmFilter.toAlertOutbreakTime),
   );
+
+  // Sync local date states when draftFilter changes externally
+  React.useEffect(() => {
+    setStartDate(
+      draftFilter.fromAlertOutbreakTime
+        ? new Date(draftFilter.fromAlertOutbreakTime)
+        : new Date(defaultAlarmFilter.fromAlertOutbreakTime),
+    );
+    setEndDate(
+      draftFilter.toAlertOutbreakTime
+        ? new Date(draftFilter.toAlertOutbreakTime)
+        : new Date(defaultAlarmFilter.toAlertOutbreakTime),
+    );
+  }, [draftFilter.fromAlertOutbreakTime, draftFilter.toAlertOutbreakTime]);
 
   // Normalize start date to 00:00:00
   const handleStartDateSelect = (date: Date | undefined) => {
@@ -55,10 +71,15 @@ export const OAlarmToolbarActions = ({
   };
 
   const handleSearch = () => {
-    onFilterChange({
+    // Create the updated filter with date values
+    const updatedFilter = {
+      ...draftFilter,
       fromAlertOutbreakTime: startDate ? formatDateTime(startDate, "DISPLAY_WITH_TIME") : "",
       toAlertOutbreakTime: endDate ? formatDateTime(endDate, "DISPLAY_WITH_TIME") : "",
-    });
+    };
+    // Update draftFilter and apply with the updated values
+    onDraftFilterChange(updatedFilter);
+    onApply(updatedFilter);
   };
 
   const { downloadAlarm, isLoadingDownload } = useAlarmMutations();
@@ -66,8 +87,8 @@ export const OAlarmToolbarActions = ({
   const handleDownload = async () => {
     try {
       const downloadFilter = {
-        ...filter,
-        groupId: filter.groupId === 0 ? null : filter.groupId,
+        ...draftFilter,
+        groupId: draftFilter.groupId === 0 ? null : draftFilter.groupId,
         fromAlertOutbreakTime: startDate ? formatDateTime(startDate, "API_WITH_TIME") : "",
         toAlertOutbreakTime: endDate ? formatDateTime(endDate, "API_WITH_TIME") : "",
       };
@@ -89,7 +110,7 @@ export const OAlarmToolbarActions = ({
   today.setHours(23, 59, 59, 999); // End of today
 
   return (
-    <div className="flex w-full items-start md:items-end gap-4 p-1 md:flex-row flex-col">
+    <div className="flex w-full items-start md:items-end gap-4 p-1 lg:flex-row flex-col">
       <div className="flex w-full flex-1 md:items-end items-start gap-2 md:flex-row flex-col">
         <div className="flex items-end gap-2 sm:flex-row flex-col w-full md:w-auto">
           <ADatePicker

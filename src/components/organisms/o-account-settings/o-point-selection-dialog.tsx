@@ -11,7 +11,13 @@ import { APageLoading } from "@/components/atoms/a-loading";
 import { Body2, ButtonText, Subtitle1 } from "@/components/atoms/a-typography";
 import { Checkbox } from "@/components/ui/checkbox";
 import { ScrollArea } from "@/components/ui/scroll-area";
-import { MAX_SELECTED_POINTS_DEFAULT, MAX_SELECTED_POINTS_TREND } from "@/lib/constants";
+import {
+  MAX_SELECTED_POINTS_DEMAND30,
+  MAX_SELECTED_POINTS_DEMAND60,
+  MAX_SELECTED_POINTS_MANAGEMENT,
+  MAX_SELECTED_POINTS_OFFICIAL,
+  MAX_SELECTED_POINTS_TREND,
+} from "@/lib/constants";
 import { cn } from "@/lib/utils";
 
 interface GraphSection {
@@ -115,8 +121,20 @@ export const OPointSelectionDialog = ({
         if (currentSelection.length >= MAX_SELECTED_POINTS_TREND) {
           return;
         }
-      } else {
-        if (currentSelection.length >= MAX_SELECTED_POINTS_DEFAULT) {
+      } else if (sectionId === "demandGraph30min") {
+        if (currentSelection.length >= MAX_SELECTED_POINTS_DEMAND30) {
+          return;
+        }
+      } else if (sectionId === "demandGraph60min") {
+        if (currentSelection.length >= MAX_SELECTED_POINTS_DEMAND60) {
+          return;
+        }
+      } else if (sectionId === "officialDemand") {
+        if (currentSelection.length >= MAX_SELECTED_POINTS_OFFICIAL) {
+          return;
+        }
+      } else if (sectionId === "managementGraph") {
+        if (currentSelection.length >= MAX_SELECTED_POINTS_MANAGEMENT) {
           return;
         }
       }

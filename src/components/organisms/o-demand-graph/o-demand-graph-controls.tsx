@@ -1,11 +1,12 @@
 import { useTranslation } from "react-i18next";
 
-import type { DemandGraphControlsProps } from "./o-demand-graph.types";
+import type { DemandGraphControlsProps } from "@/types/demand.types";
 
 import { AButton } from "@/components/atoms/a-button";
 import { ARadioGroup } from "@/components/atoms/a-radio-group";
 import { ASelect } from "@/components/atoms/a-select";
 import { Body2 } from "@/components/atoms/a-typography";
+import { MPointSelectPopup } from "@/components/molecules/m-popup/m-point-select-popup";
 
 export const ODemandGraphControls = ({
   timeMode,
@@ -14,7 +15,8 @@ export const ODemandGraphControls = ({
   onTimeModeChange,
   onTimeChange,
   onDisplayClick,
-  onPointSelectClick,
+  setOpenPointSelectPopup,
+  openPointSelectPopup,
 }: DemandGraphControlsProps) => {
   const { t } = useTranslation("demand-graph");
 
@@ -25,7 +27,14 @@ export const ODemandGraphControls = ({
 
   return (
     <div className="flex flex-wrap items-center justify-between gap-4">
-      <AButton onClick={onPointSelectClick}>{t("pointSelect")}</AButton>
+      <MPointSelectPopup
+        isFavorite
+        open={openPointSelectPopup}
+        onOpenChange={setOpenPointSelectPopup}
+        classNames={{
+          trigger: "max-sm:self-start",
+        }}
+      />
 
       <div className="flex items-center gap-6">
         <div className="flex items-center gap-2">
@@ -46,6 +55,7 @@ export const ODemandGraphControls = ({
               onChange={onTimeChange}
               options={timeOptions}
               placeholder={t("selectTime")}
+              disabled={timeMode !== "past"}
             />
           </div>
           <Body2 className="text-muted-foreground">{t("cycle")}</Body2>

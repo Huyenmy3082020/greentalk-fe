@@ -1,14 +1,20 @@
 import Highcharts from "highcharts";
 import HighchartsReact from "highcharts-react-official";
+import { useTranslation } from "react-i18next";
 
-import type { DemandGraphDuration } from "./o-demand-graph.types";
+import { getDemandGraphSeries } from "./demand-chart.helper";
+
+import type { DemandComputedSums } from "./demand-helper";
+import type { DemandGraphDuration, DemandTimeResponse } from "@/types/demand.types";
 
 interface ODemandGraphChartProps {
   duration: DemandGraphDuration;
+  data?: DemandTimeResponse;
+  computedSums?: DemandComputedSums;
 }
 
-export const ODemandGraphChart = ({ duration }: ODemandGraphChartProps) => {
-  // Mock data
+export const ODemandGraphChart = ({ duration, data, computedSums }: ODemandGraphChartProps) => {
+  const { t } = useTranslation();
   console.log(duration);
 
   const options: Highcharts.Options = {
@@ -27,7 +33,7 @@ export const ODemandGraphChart = ({ duration }: ODemandGraphChartProps) => {
       enabled: false,
     },
     xAxis: {
-      categories: ["18:00", "18:05", "18:10", "18:15", "18:20", "18:25", "18:30"],
+      categories: data?.arrayDemandHHMM,
       crosshair: true,
       gridLineWidth: 0,
       lineColor: "#e5e7eb",
@@ -54,9 +60,7 @@ export const ODemandGraphChart = ({ duration }: ODemandGraphChartProps) => {
         },
       },
       gridLineColor: "#f3f4f6",
-      max: 350000,
       min: 0,
-      tickInterval: 50000,
     },
     tooltip: {
       shared: true,
@@ -98,92 +102,7 @@ export const ODemandGraphChart = ({ duration }: ODemandGraphChartProps) => {
         lineWidth: 2,
       },
     },
-    series: [
-      // Stacked Columns - Order: テスト用1 (bottom), テスト用2 (middle), テスト用3 (top)
-      {
-        name: "テスト用1",
-        type: "column",
-        data: [170000, 140000, 150000, 140000, 150000, 140000, 150000],
-        color: "#3b82f6", // Blue
-        stack: "actual",
-        legendIndex: 0,
-      },
-      {
-        name: "テスト用2",
-        type: "column",
-        data: [50000, 40000, 60000, 50000, 70000, 60000, 50000],
-        color: "#1d4ed8", // Dark Blue
-        stack: "actual",
-        legendIndex: 1,
-      },
-      {
-        name: "テスト用3",
-        type: "column",
-        data: [30000, 50000, 40000, 50000, 30000, 50000, 40000],
-        color: "#22c55e", // Green
-        stack: "actual",
-        legendIndex: 2,
-      },
-      // Predicted Columns
-      {
-        name: "予想デマンド",
-        type: "column",
-        data: [null, null, null, null, null, 180000, 200000],
-        color: "#bae6fd",
-        stack: "prediction",
-        legendIndex: 3,
-      },
-      // Lines
-      {
-        name: "目標デマンド",
-        type: "spline",
-        data: [340000, 335000, 330000, 335000, 340000, 335000, 340000],
-        color: "#38bdf8", // Light Blue
-        marker: { symbol: "diamond", radius: 5 },
-        legendIndex: 4,
-      },
-      {
-        name: "瞬時値",
-        type: "spline",
-        data: [280000, 270000, 280000, 275000, 280000, 270000, 280000],
-        color: "#2563eb", // Blue
-        marker: { symbol: "square", radius: 5 },
-        legendIndex: 5,
-      },
-      {
-        name: "警報レベル1",
-        type: "line",
-        data: [230000, 230000, 230000, 230000, 230000, 230000, 230000],
-        color: "#facc15", // Yellow
-        marker: { symbol: "diamond", radius: 4 },
-        dashStyle: "Solid",
-        legendIndex: 6,
-      },
-      {
-        name: "警報レベル2",
-        type: "line",
-        data: [250000, 250000, 245000, 250000, 250000, 245000, 250000],
-        color: "#f97316", // Orange
-        marker: { symbol: "triangle-down", radius: 4 },
-        legendIndex: 7,
-      },
-      {
-        name: "警報レベル3",
-        type: "line",
-        data: [270000, 270000, 265000, 270000, 270000, 265000, 270000],
-        color: "#ea580c", // Dark Orange
-        marker: { symbol: "square", radius: 4 },
-        legendIndex: 8,
-      },
-      {
-        name: "警報レベル4",
-        type: "line",
-        data: [290000, 290000, 285000, 290000, 290000, 285000, 290000],
-        color: "#ef4444", // Red
-        marker: { symbol: "triangle", radius: 4 },
-        legendIndex: 9,
-      },
-    ],
+    series: getDemandGraphSeries(t, data, computedSums),
   };
 
   return (

@@ -4,6 +4,7 @@ import { useTranslation } from "react-i18next";
 import { getOAlarmListTableColumn } from "./o-alarm-column";
 import { OAlarmConfirmDialog } from "./o-alarm-confirm-dialog";
 import { OAlarmFilter } from "./o-alarm-filter";
+import { defaultAlarmFilter } from "./o-alarm-filter-defaults";
 import { OAlarmToolbarActions } from "./o-alarm-toorbar-actions";
 
 import type { Alarm, AlarmFilterQuery } from "@/types/alarm.type";
@@ -34,6 +35,30 @@ export const OAlarmTable = ({ data, isLoading, filter, setFilter }: OAlarmTableP
     setSelectedAlarm(alarm);
     setOpenConfirm(true);
   };
+
+  // Draft filter for pending changes - not applied until Search is clicked
+  const [draftFilter, setDraftFilter] = React.useState<AlarmFilterQuery>(filter);
+
+  // Sync draftFilter when filter changes from external source
+  React.useEffect(() => {
+    setDraftFilter(filter);
+  }, [filter]);
+
+  const handleApplyFilter = React.useCallback(
+    (filterToApply?: AlarmFilterQuery) => {
+      setFilter(filterToApply ?? draftFilter);
+    },
+    [draftFilter, setFilter],
+  );
+
+  const handleResetFilter = React.useCallback(() => {
+    const newFilter = {
+      ...defaultAlarmFilter,
+      toAlertOutbreakTime: filter.toAlertOutbreakTime,
+      fromAlertOutbreakTime: filter.fromAlertOutbreakTime,
+    } as AlarmFilterQuery;
+    setDraftFilter(newFilter);
+  }, [filter.toAlertOutbreakTime, filter.fromAlertOutbreakTime]);
 
   const columns = React.useMemo<ColumnDef<Alarm>[]>(
     () =>
@@ -72,14 +97,16 @@ export const OAlarmTable = ({ data, isLoading, filter, setFilter }: OAlarmTableP
         <OAlarmToolbarActions
           openFilter={openFilter}
           onOpenFilter={setOpenFilter}
-          filter={filter}
-          onFilterChange={(partial) => setFilter({ ...filter, ...partial })}
+          draftFilter={draftFilter}
+          onDraftFilterChange={setDraftFilter}
+          onApply={handleApplyFilter}
         />
         <OAlarmFilter
           open={openFilter}
           onOpenChange={setOpenFilter}
-          filter={filter}
-          onFilter={setFilter}
+          draftFilter={draftFilter}
+          onDraftFilterChange={setDraftFilter}
+          onReset={handleResetFilter}
         />
       </ATable>
       <OAlarmConfirmDialog
