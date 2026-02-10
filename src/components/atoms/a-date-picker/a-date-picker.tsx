@@ -91,6 +91,7 @@ export const ADatePicker = React.forwardRef<HTMLButtonElement, ADateSinglePicker
               required
               mode="single"
               selected={date}
+              defaultMonth={date}
               onSelect={handleSelect}
               disabled={disabledDay}
               {...calendarProps}

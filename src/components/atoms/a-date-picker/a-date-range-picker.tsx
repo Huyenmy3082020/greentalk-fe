@@ -92,6 +92,8 @@ export const ADateRangePicker = React.forwardRef<HTMLButtonElement, ADateRangePi
               required
               mode="range"
               selected={dateRange}
+              endMonth={dateRange?.to}
+              startMonth={dateRange?.from}
               onSelect={handleSelect}
               disabled={disabled}
               {...calendarProps}
