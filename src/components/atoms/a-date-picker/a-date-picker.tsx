@@ -88,8 +88,10 @@ export const ADatePicker = React.forwardRef<HTMLButtonElement, ADateSinglePicker
           </PopoverTrigger>
           <PopoverContent className="w-auto overflow-hidden p-0" align="start">
             <ACalendar
+              required
               mode="single"
               selected={date}
+              defaultMonth={date}
               onSelect={handleSelect}
               disabled={disabledDay}
               {...calendarProps}
