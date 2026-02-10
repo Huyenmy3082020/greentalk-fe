@@ -26,6 +26,7 @@ export type ComparisonDateActions = {
   confirmSelection: () => void;
   updateComparisonDates: (id: string, payload: Partial<ComparisonDateItem>) => void;
   getComparisonDates: (menuId: MenuIdType) => ComparisonDateItem[];
+  clearComparisonDateStore: () => void;
 };
 
 export type ComparisonDateStore = ComparisonDateState & ComparisonDateActions;

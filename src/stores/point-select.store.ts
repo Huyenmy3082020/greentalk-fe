@@ -2,6 +2,8 @@ import { create } from "zustand";
 import { createJSONStorage, persist } from "zustand/middleware";
 import { immer } from "zustand/middleware/immer";
 
+import { storeRegistry } from "./store-registry";
+
 import type { DemandPointSelect, MenuIdType, PointSelectState, PointSelectStore } from "@/types";
 
 import { STORAGE_KEYS } from "@/lib/configs";
@@ -9,6 +11,7 @@ import { STORAGE_KEYS } from "@/lib/configs";
 const initialState: PointSelectState = {
   selectedPoints: [],
   pointsByScreen: {} as Record<MenuIdType, DemandPointSelect[]>,
+  hasInitFavoriteByScreen: {} as Record<MenuIdType, boolean>,
   currentScreenId: null,
 };
 export const usePointSelectStore = create<PointSelectStore>()(
@@ -17,94 +20,91 @@ export const usePointSelectStore = create<PointSelectStore>()(
       ...initialState,
 
       initScreen: (menuId: MenuIdType) => {
-        const { pointsByScreen } = get();
-        const selectedPoints = pointsByScreen[menuId] || [];
-        set({ currentScreenId: menuId, selectedPoints });
+        set((state) => {
+          state.currentScreenId = menuId;
+          state.selectedPoints = state.pointsByScreen[menuId] ?? [];
+        });
       },
 
       addPoint: (point: DemandPointSelect) => {
         const { currentScreenId, selectedPoints } = get();
-        if (!currentScreenId) {
-          // set({ error: "画面IDが設定されていません。" });
+        if (!currentScreenId) return false;
+
+        if (selectedPoints.length >= 5) return false;
+
+        if (selectedPoints.length > 0 && selectedPoints[0].unitName !== point.unitName) {
           return false;
         }
 
-        // Validation 1: Max 5 points
-        if (selectedPoints.length >= 5) {
-          // set({ error: "選択済ポイントは5つまでしか設定できません。" });
-          return false;
-        }
-
-        // Validation 2: Same unit
-        if (selectedPoints.length > 0) {
-          const firstUnit = selectedPoints[0].unitName;
-          if (point.unitName !== firstUnit) {
-            // set({ error: "同じ単位を選択してください。" });
-            return false;
-          }
-        }
-
-        // Add point with isFavorite = true
-        const updatedPoint: DemandPointSelect = { ...point, isFavorite: true };
-
-        set({
-          selectedPoints: [...selectedPoints, updatedPoint],
+        set((state) => {
+          state.selectedPoints.push({
+            ...point,
+            isFavorite: true,
+          });
         });
+
         return true;
       },
 
       removePoint: (pointId: number) => {
-        const { currentScreenId, selectedPoints } = get();
+        const { currentScreenId } = get();
         if (!currentScreenId) return;
-        set({
-          selectedPoints: selectedPoints.filter((p) => p.pointId !== pointId),
+
+        set((state) => {
+          const index = state.selectedPoints.findIndex((p) => p.pointId === pointId);
+          if (index !== -1) {
+            state.selectedPoints.splice(index, 1);
+          }
         });
       },
 
       addPointsFavorite: (favoritePoints: DemandPointSelect[]) => {
         const { currentScreenId } = get();
+        if (!currentScreenId) return;
 
-        if (!currentScreenId) {
-          // set({ error: "画面IDが設定されていません。" });
-          return;
-        }
+        set((state) => {
+          let points = favoritePoints;
 
-        // Validate max 5 points
-        if (favoritePoints.length > 5) {
-          set({
-            // error: `お気に入りが${MAX_SELECTED_POINTS}件を超えています。最初の${MAX_SELECTED_POINTS}件のみ読み込みます。`,
-            selectedPoints: favoritePoints.slice(0, 5),
-          });
-          return;
-        }
-
-        // Validate same unit
-        if (favoritePoints.length > 1) {
-          const firstUnit = favoritePoints[0].unitName;
-          const allSameUnit = favoritePoints.every((p) => p.unitName === firstUnit);
-          if (!allSameUnit) {
-            // set({ error: "お気に入りに異なる単位のポイントが含まれています。" });
-            return;
+          // Validate max 5 points
+          if (points.length > 5) {
+            points = points.slice(0, 5);
           }
-        }
 
-        // Replace draft with favorites
-        set({
-          selectedPoints: favoritePoints,
+          // Validate same unit
+          if (points.length > 1) {
+            const firstUnit = points[0].unitName;
+            const allSameUnit = points.every((p) => p.unitName === firstUnit);
+            if (!allSameUnit) {
+              return; // abort immer update
+            }
+          }
+
+          state.selectedPoints = points;
+          state.pointsByScreen[currentScreenId] = points;
+        });
+      },
+
+      addPointsByScreen: (currentScreenId: MenuIdType, points: DemandPointSelect[]) => {
+        set((state) => {
+          if (state.hasInitFavoriteByScreen[currentScreenId]) return;
+          state.pointsByScreen[currentScreenId] = points;
+          state.hasInitFavoriteByScreen[currentScreenId] = true;
         });
       },
 
       confirmSelection: () => {
-        const { currentScreenId, selectedPoints, pointsByScreen } = get();
-
+        const { currentScreenId } = get();
         if (!currentScreenId) return;
 
-        set({
-          pointsByScreen: {
-            ...pointsByScreen,
-            [currentScreenId]: [...selectedPoints],
-          },
+        set((state) => {
+          state.pointsByScreen[currentScreenId] = [...state.selectedPoints];
+          state.hasInitFavoriteByScreen[currentScreenId] = true;
         });
+      },
+
+      clearPointSelectStore: () => {
+        sessionStorage.removeItem(STORAGE_KEYS.POINT_SELECT_STORAGE);
+        set(() => initialState);
       },
     })),
     {
@@ -112,7 +112,12 @@ export const usePointSelectStore = create<PointSelectStore>()(
       storage: createJSONStorage(() => sessionStorage),
       partialize: (state) => ({
         pointsByScreen: state.pointsByScreen,
+        hasInitFavoriteByScreen: state.hasInitFavoriteByScreen,
       }),
     },
   ),
 );
+
+storeRegistry.register(() => {
+  usePointSelectStore.getState().clearPointSelectStore();
+});

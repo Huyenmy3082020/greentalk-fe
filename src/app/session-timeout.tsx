@@ -12,7 +12,7 @@ const SessionTimeout = () => {
   const navigate = useNavigate();
 
   const handleBack = () => {
-    navigate(ROUTES.AUTH.LOGIN);
+    navigate(ROUTES.AUTH.LOGIN, { replace: true });
   };
 
   return (

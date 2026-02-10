@@ -7,25 +7,20 @@ import { ALogoCompany } from "@/components/atoms/a-logo/a-logo-company";
 import { Content1, H1, H6, Subtitle1 } from "@/components/atoms/a-typography";
 import { ROUTES } from "@/lib/configs";
 import { useAuth } from "@/services/hooks";
-import { useAuthStore } from "@/stores";
 
 const SystemError = () => {
   const { t } = useTranslation("common");
   const { state } = useLocation();
   const navigate = useNavigate();
-  const { logout } = useAuth();
-  const isAuthenticated = useAuthStore((s) => s.isAuthenticated);
+  const { logout, isAuthenticated, isLoggingOut } = useAuth();
 
   const handleBackToLogin = async () => {
     if (!isAuthenticated) {
-      navigate(ROUTES.AUTH.LOGIN);
+      navigate(ROUTES.AUTH.LOGIN, { replace: true });
       return;
     }
-    await logout({
-      onSettled: () => {
-        navigate(ROUTES.AUTH.LOGIN);
-      },
-    });
+    await logout();
+    navigate(ROUTES.AUTH.LOGIN, { replace: true });
   };
 
   return (
@@ -70,6 +65,7 @@ const SystemError = () => {
           className="mt-2"
           style={{ minWidth: "300px" }}
           onClick={handleBackToLogin}
+          loading={isLoggingOut}
         >
           {t("button.backToLogin")}
         </AButton>

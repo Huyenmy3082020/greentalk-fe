@@ -63,6 +63,7 @@ export const MenuId = {
   TREND: 3010,
   PERFORMANCE: 4010,
   OFFICIAL_DEMAND: 1010,
+  OFFICIAL_DEMAND_ANY: 1050,
   SIMPLE_GRAPH: 1050,
 } as const;
 

@@ -7,7 +7,6 @@ import { AButton } from "../a-button";
 import { ADropdown, type ADropdownGroup } from "../a-dropdown";
 
 import { ROUTES } from "@/lib/configs";
-import { notification } from "@/lib/notification";
 import { cn } from "@/lib/utils";
 import { useAuth } from "@/services/hooks/use-auth";
 
@@ -15,17 +14,6 @@ export const ANavbarUser = () => {
   const { t } = useTranslation("common");
   const navigate = useNavigate();
   const { logout, isLoggingOut } = useAuth();
-
-  const handleLogout = () => {
-    logout({
-      onSuccess: (data) => {
-        notification.success(data?.message);
-      },
-      onSettled: () => {
-        navigate(ROUTES.AUTH.LOGIN);
-      },
-    });
-  };
 
   const groups: ADropdownGroup[] = [
     {
@@ -35,7 +23,10 @@ export const ANavbarUser = () => {
           key: "1",
           label: t("header.logout"),
           icon: <LogOutIcon />,
-          onSelect: handleLogout,
+          onSelect: () => {
+            logout();
+            navigate(ROUTES.AUTH.LOGIN);
+          },
           loading: isLoggingOut,
         },
       ],
