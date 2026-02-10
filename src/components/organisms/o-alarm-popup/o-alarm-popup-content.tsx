@@ -3,7 +3,7 @@ import { useTranslation } from "react-i18next";
 import { Subtitle1 } from "@/components/atoms/a-typography";
 import { Card, CardContent } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
-import { EMPTY_DATA } from "@/lib/configs";
+import { EMPTY_DATA } from "@/lib/constants";
 import { formatDateTime } from "@/lib/helpers";
 import { AlarmStatus, type Alarm, type AlarmStatusType } from "@/types";
 

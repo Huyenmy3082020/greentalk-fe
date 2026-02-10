@@ -15,7 +15,7 @@ import type {
   PointInfoListResponse,
 } from "@/types";
 
-import { QUERY_KEYS } from "@/lib/configs/query-keys";
+import { QUERY_KEYS } from "@/lib/configs";
 import { handleError } from "@/lib/error-handler";
 import { notification } from "@/lib/notification";
 import { pointInfoService } from "@/services/api";

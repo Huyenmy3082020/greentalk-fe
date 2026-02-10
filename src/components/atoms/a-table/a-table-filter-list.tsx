@@ -57,7 +57,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { TABLE_CONFIG } from "@/lib/configs/table";
+import { TABLE_CONFIG } from "@/lib/configs";
 import {
   formatDate,
   getDefaultFilterOperator,

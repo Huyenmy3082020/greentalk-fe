@@ -12,7 +12,7 @@ import { AInput } from "@/components/atoms/a-input";
 import { ARadioGroup } from "@/components/atoms/a-radio-group";
 import { AScrollArea } from "@/components/atoms/a-scroll-area";
 import { Body2, Subtitle1, Subtitle2 } from "@/components/atoms/a-typography";
-import { ROUTE_TITLE_KEY_BY_MENU_ITEM_ID } from "@/lib/configs/routes";
+import { ROUTE_TITLE_KEY_BY_MENU_ITEM_ID } from "@/lib/configs";
 
 export interface PropsOInformationSettingsTab {
   form: UseFormReturn<AccountSettingsFormData>;

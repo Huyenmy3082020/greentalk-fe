@@ -14,7 +14,7 @@ import type {
 } from "@/types";
 import type { AxiosError } from "axios";
 
-import { QUERY_KEYS } from "@/lib/configs/query-keys";
+import { QUERY_KEYS } from "@/lib/configs";
 import { handleError } from "@/lib/error-handler";
 import { notification } from "@/lib/notification";
 

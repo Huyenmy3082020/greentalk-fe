@@ -1,7 +1,7 @@
 import { useQueryStates } from "nuqs";
 
 import { OPointGroupForm } from "@/components/organisms/o-point-group-edit/o-point-group-edit-form";
-import { searchParams } from "@/lib/search-params";
+import { searchParams } from "@/lib/configs";
 
 type Mode = "register" | "edit";
 

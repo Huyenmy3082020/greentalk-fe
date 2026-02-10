@@ -16,7 +16,7 @@ import { AScrollArea } from "@/components/atoms/a-scroll-area";
 import { ASelect } from "@/components/atoms/a-select";
 import { Subtitle1 } from "@/components/atoms/a-typography";
 import { MInputPassword } from "@/components/molecules/m-input-password";
-import { ROUTE_TITLE_KEY_BY_MENU_ITEM_ID } from "@/lib/configs/routes";
+import { ROUTE_TITLE_KEY_BY_MENU_ITEM_ID } from "@/lib/configs";
 import { ROLE, USER_ROLE_LABELS } from "@/lib/constants/role";
 import { useMenuItemsQuery, useUserGroupsQuery } from "@/services/hooks/use-list-user";
 

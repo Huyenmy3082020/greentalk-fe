@@ -18,9 +18,8 @@ import {
   mapPointLockI18n,
   mapPointSecessionI18n,
 } from "@/components/organisms/o-point-list/o-point-list-helper";
-import { EMPTY_DATA, ROUTES } from "@/lib/configs";
-import { TABLE_CONFIG } from "@/lib/configs/table";
-import { serializeUrl } from "@/lib/search-params";
+import { serializeUrl, ROUTES, TABLE_CONFIG } from "@/lib/configs";
+import { EMPTY_DATA } from "@/lib/constants";
 
 interface Props {
   t: TFunction;

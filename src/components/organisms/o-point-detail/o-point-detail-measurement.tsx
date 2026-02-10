@@ -9,7 +9,7 @@ import type { PointMeasurementInfo, PointStatusInfo } from "@/types/point.types"
 import { Body2, Content1, H6, Subtitle1 } from "@/components/atoms/a-typography";
 import { Card } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
-import { EMPTY_DATA } from "@/lib/configs";
+import { EMPTY_DATA } from "@/lib/constants";
 
 interface MeasurementInfoProps {
   measurementInfo?: PointMeasurementInfo | null;

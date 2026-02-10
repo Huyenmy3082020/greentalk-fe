@@ -10,9 +10,7 @@ import { ACheckbox } from "@/components/atoms/a-checkbox";
 import { ATableColumnHeader, type ATableRowAction } from "@/components/atoms/a-table";
 import { ATree } from "@/components/atoms/a-tree";
 import { Body2 } from "@/components/atoms/a-typography";
-import { ROUTES } from "@/lib/configs";
-import { TABLE_CONFIG } from "@/lib/configs/table";
-import { serializeUrl } from "@/lib/search-params";
+import { ROUTES, serializeUrl, TABLE_CONFIG } from "@/lib/configs";
 
 interface GetOPointGroupTableColumnProps {
   t: TFunction;

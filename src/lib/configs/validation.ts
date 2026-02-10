@@ -1,8 +1,0 @@
-export const VALIDATION = {
-  MIN_PASSWORD_LENGTH: 8,
-  MAX_PASSWORD_LENGTH: 128,
-  MIN_USERNAME_LENGTH: 3,
-  MAX_USERNAME_LENGTH: 50,
-} as const;
-
-export const EMPTY_DATA = "ー";

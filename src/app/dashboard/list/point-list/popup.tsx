@@ -15,8 +15,8 @@ import { AfterControlField } from "@/components/organisms/o-point-detail/o-point
 import { settingValueSchema } from "@/components/organisms/o-point-detail/o-point-detail-individual-schema";
 import { Card, CardHeader } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
-import { EMPTY_DATA } from "@/lib/configs";
-import { searchParams } from "@/lib/search-params";
+import { searchParams } from "@/lib/configs";
+import { EMPTY_DATA } from "@/lib/constants";
 import {
   useListControlIndividualMutations,
   useListControlIndividualQuery,

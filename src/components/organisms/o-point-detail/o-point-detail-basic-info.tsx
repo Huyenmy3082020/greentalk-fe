@@ -5,7 +5,7 @@ import type { PointBasicInfo } from "@/types";
 import { Content1, H6, Subtitle1 } from "@/components/atoms/a-typography";
 import { Card } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
-import { EMPTY_DATA } from "@/lib/configs";
+import { EMPTY_DATA } from "@/lib/constants";
 type Props = {
   basicInfo?: PointBasicInfo;
 };

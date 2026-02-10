@@ -6,9 +6,8 @@ import type { PointInfo } from "@/types";
 import { APageLoading } from "@/components/atoms/a-loading";
 import { OPointInfoEditForm } from "@/components/organisms/o-point-info-edit";
 import { transformPointInfoCreate } from "@/components/organisms/o-point-info-edit/o-point-info-edit.helper";
-import { ROUTES } from "@/lib/configs";
+import { searchParams, ROUTES } from "@/lib/configs";
 import { notification } from "@/lib/notification";
-import { searchParams } from "@/lib/search-params";
 import { usePointInfoDetailQuery, usePointInfoMutations } from "@/services/hooks";
 
 export default function PointInfoEditPage() {

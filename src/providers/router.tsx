@@ -4,8 +4,7 @@ import ErrorBoundary from "@/app/error-boundary";
 import SessionTimeout from "@/app/session-timeout";
 import SystemError from "@/app/system-error";
 import { DashboardLayout, RootLayout } from "@/layouts";
-import { ROUTES } from "@/lib/configs";
-import { dashboardRoutes, authRoutes, DEFAULT_ROUTE, popupRoutes } from "@/lib/configs/routes";
+import { ROUTES, dashboardRoutes, authRoutes, DEFAULT_ROUTE, popupRoutes } from "@/lib/configs";
 import { protectedRouteLoader, authRouteLoader } from "@/lib/loaders";
 
 export const router = createBrowserRouter([

@@ -1,6 +1,6 @@
 import type { TFunction } from "i18next";
 
-import { TABLE_CONFIG } from "@/lib/configs/table";
+import { TABLE_CONFIG } from "@/lib/configs";
 
 export const getSettingValueOptions = (t: TFunction) => [
   { label: t("statusValue.normal"), value: "0" },

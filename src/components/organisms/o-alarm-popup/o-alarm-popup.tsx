@@ -11,8 +11,7 @@ import { getAlarmInformation } from "./o-alarm-popup.helper";
 import type { AlarmStatusType } from "@/types";
 
 import { APageLoading } from "@/components/atoms/a-loading";
-import { ROUTES } from "@/lib/configs";
-import { searchParams } from "@/lib/search-params";
+import { searchParams, ROUTES } from "@/lib/configs";
 import { useAlarmPopupViewQuery } from "@/services/hooks";
 
 export const OAlarmPopup = () => {

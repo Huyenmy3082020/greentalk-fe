@@ -6,9 +6,7 @@ import type { ColumnDef } from "@tanstack/react-table";
 import type { TFunction } from "i18next";
 
 import { ATableColumnHeader } from "@/components/atoms/a-table";
-import { ROUTES } from "@/lib/configs";
-import { TABLE_CONFIG } from "@/lib/configs/table";
-import { serializeUrl } from "@/lib/search-params";
+import { ROUTES, serializeUrl, TABLE_CONFIG } from "@/lib/configs";
 
 interface GetOPointControlListColumnProps {
   t: TFunction;

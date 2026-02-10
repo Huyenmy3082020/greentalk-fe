@@ -3,8 +3,7 @@ import React from "react";
 import type { AlarmStatusType } from "@/types";
 
 import { APopupWindow, type APopupWindowHandle } from "@/components/atoms/a-popup";
-import { ROUTES } from "@/lib/configs";
-import { serializeUrl } from "@/lib/search-params";
+import { serializeUrl, ROUTES } from "@/lib/configs";
 
 interface Props {
   eventId: string;

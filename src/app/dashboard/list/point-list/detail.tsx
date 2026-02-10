@@ -18,8 +18,7 @@ import {
   mapPointDetailToUI,
   mapTitleRecentValueChange,
 } from "@/components/organisms/o-point-detail/o-point-detail-helper";
-import { ROUTES } from "@/lib/configs";
-import { searchParams } from "@/lib/search-params";
+import { ROUTES, searchParams } from "@/lib/configs";
 import { usePointListDetailQuery } from "@/services/hooks/use-list-points";
 
 export default function PointDetailPage() {
