@@ -2,6 +2,7 @@ import { TABLE_CONFIG } from "../../../lib/configs/table";
 
 import type { TFunction } from "i18next";
 
+import { EMPTY_DATA } from "@/lib/constants";
 import { PointType, type PointListPage } from "@/types";
 
 export function mapPointLockI18n(pointLock: number | null, t: TFunction): string {
@@ -33,53 +34,54 @@ export function mapPointSecessionDetail(pointSecession: number | null, t: TFunct
 }
 
 export function mapPointAlertLevelI18n(value: number | null, t: TFunction): string {
-  if (value === null) return t("alerts.noAlert");
-
   switch (value) {
-    case 0:
+    case null:
       return TABLE_CONFIG.cellEmpty;
 
+    case 0:
+      return t("alertSelect.noAlert");
+
     case 1:
-      return t("alerts.normal");
+      return t("alertSelect.normal");
 
     case 2:
-      return t("alerts.abnormal");
+      return t("alertSelect.abnormal");
 
     case 3:
-      return t("alerts.alarm");
+      return t("alertSelect.alarm");
 
     case 4:
-      return t("alerts.idi00");
+      return t("alertSelect.idi00");
 
     case 5:
-      return t("alerts.idi0null");
+      return t("alertSelect.idi0null");
 
     case 6:
-      return t("alerts.idi10");
+      return t("alertSelect.idi10");
 
     case 7:
-      return t("alerts.idi1null");
+      return t("alertSelect.idi1null");
 
     case 8:
-      return t("alerts.idi11");
+      return t("alertSelect.idi11");
 
     case 9:
-      return t("alerts.idi001");
+      return t("alertSelect.idi001");
 
     case 10:
-      return t("alerts.idi0null1");
+      return t("alertSelect.idi0null1");
 
     case 100:
-      return t("alerts.al100");
+      return t("alertSelect.al100");
 
     case 200:
-      return t("alerts.al200");
+      return t("alertSelect.al200");
 
     case 300:
-      return t("alerts.al300");
+      return t("alertSelect.al300");
 
     case 400:
-      return t("alerts.al400");
+      return t("alertSelect.al400");
 
     default:
       return TABLE_CONFIG.cellEmpty;
@@ -191,6 +193,7 @@ export const getAlertOptions = (t: TFunction) => [
   { label: t("alertSelect.al200"), value: "200" },
   { label: t("alertSelect.al300"), value: "300" },
   { label: t("alertSelect.al400"), value: "400" },
+  { label: EMPTY_DATA, value: "null" },
 ];
 
 export const getDigitalStatusOptions = (t: TFunction) => [
