@@ -111,14 +111,17 @@
     "noAlert": "No Alert",
     "normal": "Normal",
     "abnormal": "Abnormal",
-    "alarm": "Alarm",
+    "alarm": "Alert",
+
     "idi00": "Normal / Normal",
     "idi0null": "Normal / Abnormal",
-    "idi10": "Alarm / Normal",
-    "idi1null": "Alarm / Abnormal",
-    "idi11": "Alarm / Alarm",
-    "idi0null1": "Normal / Normal / Alarm",
-    "idi001": "Normal / Abnormal / Alarm",
+    "idi10": "Alert / Normal",
+    "idi1null": "Alert / Abnormal",
+    "idi11": "Alert / Alert",
+
+    "idi001": "Normal / Normal / Alert",
+    "idi0null1": "Normal / Abnormal / Alert",
+
     "al100": "Notice",
     "al200": "Attention",
     "al300": "Alert",

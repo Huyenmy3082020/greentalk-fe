@@ -107,6 +107,7 @@ export const OAlarmFilter: React.FC<AlarmFilterProps> = ({
         classNames={{
           label: "bg-card",
         }}
+        clearable
       />
     </MCardFilter>
   );

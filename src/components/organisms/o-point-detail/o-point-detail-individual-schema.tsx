@@ -13,5 +13,11 @@ export const settingValueSchema = (t: TFunction, significantL: number, significa
   return z
     .string()
     .min(1, t("validation.required"))
-    .regex(new RegExp(pattern), t("validation.invalidFormat"));
+    .regex(
+      new RegExp(pattern),
+      t("validation.decimalLimit", {
+        integer: integerDigits,
+        decimal: decimalDigits,
+      }),
+    );
 };

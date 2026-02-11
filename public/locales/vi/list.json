@@ -112,16 +112,19 @@
     "normal": "Bình thường",
     "abnormal": "Bất thường",
     "alarm": "Cảnh báo",
+
     "idi00": "Bình thường / Bình thường",
     "idi0null": "Bình thường / Bất thường",
     "idi10": "Cảnh báo / Bình thường",
     "idi1null": "Cảnh báo / Bất thường",
     "idi11": "Cảnh báo / Cảnh báo",
-    "idi0null1": "Bình thường / Bình thường / Cảnh báo",
-    "idi001": "Bình thường / Bất thường / Cảnh báo",
+
+    "idi001": "Bình thường / Bình thường / Cảnh báo",
+    "idi0null1": "Bình thường / Bất thường / Cảnh báo",
+
     "al100": "Chú ý",
     "al200": "Cần lưu ý",
-    "al300": "Cảnh báo nhẹ",
+    "al300": "Cảnh báo",
     "al400": "Cảnh báo nghiêm trọng"
   },
   "noType": "Không rõ",
