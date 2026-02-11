@@ -8,7 +8,7 @@ import { useAlarmListQuery } from "@/services/hooks";
 
 export default function AlarmHistoryPage() {
   const [filter, setFilter] = useQueryStates({
-    groupId: parseAsInteger.withDefault(defaultAlarmFilter.groupId ?? 0),
+    groupId: parseAsInteger,
     levels: parseAsArrayOf(parseAsInteger, ";").withDefault(defaultAlarmFilter.levels),
     toAlertOutbreakTime: parseAsString.withDefault(defaultAlarmFilter.toAlertOutbreakTime),
     fromAlertOutbreakTime: parseAsString.withDefault(defaultAlarmFilter.fromAlertOutbreakTime),

@@ -110,7 +110,7 @@ export const OAlarmToolbarActions = ({
   today.setHours(23, 59, 59, 999); // End of today
 
   return (
-    <div className="flex w-full items-start md:items-end gap-4 p-1 lg:flex-row flex-col">
+    <div className="flex w-full items-start md:items-end gap-4 p-1 lg:flex-row">
       <div className="flex w-full flex-1 md:items-end items-start gap-2 md:flex-row flex-col">
         <div className="flex items-end gap-2 sm:flex-row flex-col w-full md:w-auto">
           <ADatePicker
@@ -119,7 +119,7 @@ export const OAlarmToolbarActions = ({
             onSelect={handleStartDateSelect}
             disabledDay={{ after: endDate ?? today }}
             calendarProps={{ toMonth: today }}
-            className="sm:w-[232px] w-full"
+            className="w-[150px] lg:w-[200px]"
             dateFormat="DISPLAY_WITH_WEEKDAY"
           />
           <span className="w-4 h-10 md:flex items-center justify-center text-gray-400 text-base leading-5 hidden">
@@ -131,7 +131,7 @@ export const OAlarmToolbarActions = ({
             onSelect={handleEndDateSelect}
             disabledDay={{ before: startDate, after: today }}
             calendarProps={{ toMonth: today }}
-            className="sm:w-[232px] w-full"
+            className="w-[150px] lg:w-[200px]"
             dateFormat="DISPLAY_WITH_WEEKDAY"
           />
         </div>
