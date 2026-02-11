@@ -111,26 +111,33 @@ export default function DemandGraph30MinutesPage() {
     computedSums.demandAiValueSum > computedSums.demandAiDesiredValueSum;
 
   return (
-    <div className="flex flex-col gap-6 p-6">
+    <div className="flex flex-col gap-6 py-6">
       {/* Info Cards */}
       <ODemandGraphInfoCards
-        duration={30}
-        cycleInfo={{
-          date:
-            demandTime?.demandYear + "-" + demandTime?.demandMonth + "-" + demandTime?.demandDay,
-          startTime: demandTime?.demandHourFrom + ":" + demandTime?.demandMinuteFrom,
-          endTime: demandTime?.demandHourTo + ":" + demandTime?.demandMinuteTo,
-        }}
-        metrics={{
-          demandAnticipationValueSum: computedSums.demandAnticipationValueSum,
-          demandAiValueSum: computedSums.demandAiValueSum,
-          demandDesiredValueSum: computedSums.demandDesiredValueSum,
-          demandAiDesiredValueSum: computedSums.demandAiDesiredValueSum,
-        }}
+        // duration={30}
+        cycleInfo={
+          demandTime
+            ? {
+                date: `${demandTime.demandYear}-${demandTime.demandMonth}-${demandTime.demandDay}`,
+                startTime: `${demandTime.demandHourFrom}:${demandTime.demandMinuteFrom}`,
+                endTime: `${demandTime.demandHourTo}:${demandTime.demandMinuteTo}`,
+              }
+            : undefined
+        }
+        metrics={
+          demandTime
+            ? {
+                demandAnticipationValueSum: computedSums.demandAnticipationValueSum,
+                demandAiValueSum: computedSums.demandAiValueSum,
+                demandDesiredValueSum: computedSums.demandDesiredValueSum,
+                demandAiDesiredValueSum: computedSums.demandAiDesiredValueSum,
+              }
+            : undefined
+        }
         viewImageChangeFlag={demandTime?.viewImageChangeFlag}
         predictedDemandAlertLevel={predictedDemandAlertLevel}
         isCurrentInstantWarning={isCurrentInstantWarning}
-        unit={demandTime?.arrayPointUnitBase[0]}
+        unit={demandTime?.arrayPointUnitBase[0] ?? ""}
       />
 
       {/* Chart Section */}

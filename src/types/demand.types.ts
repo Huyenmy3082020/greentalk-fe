@@ -49,7 +49,7 @@ export interface DemandStatusItem {
 }
 
 export interface DemandGraphInfoCardsProps {
-  duration: DemandGraphDuration;
+  duration?: DemandGraphDuration;
   cycleInfo?: DemandCycleInfo;
   metrics?: DemandMetrics;
   viewImageChangeFlag?: string;

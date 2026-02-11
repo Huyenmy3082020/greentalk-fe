@@ -8,12 +8,12 @@ import { cn } from "@/lib/utils";
 
 // Color mappings for predictedDemand card based on alert level
 const PREDICTED_LEVEL_COLORS: Record<number, string> = {
-  0: "bg-white", // White - Normal
-  1: "bg-yellow-100", // Light yellow
-  2: "bg-yellow-300", // Dark yellow
-  3: "bg-orange-300", // Light orange
-  4: "bg-orange-500", // Dark orange
-  5: "bg-white", // Red - Danger
+  0: "bg-white",
+  1: "bg-yellow-100",
+  2: "bg-yellow-300",
+  3: "bg-orange-300",
+  4: "bg-orange-500",
+  5: "bg-white",
 };
 
 /**
@@ -27,7 +27,7 @@ const getPredictedDemandColor = (level: number): string => {
 };
 
 export const ODemandGraphInfoCards = ({
-  duration,
+  // duration,
   cycleInfo,
   metrics,
   viewImageChangeFlag,
@@ -44,15 +44,10 @@ export const ODemandGraphInfoCards = ({
     return `${value.toLocaleString()}${unit}`;
   };
 
-  console.log(duration);
-
-  // Check if we're in "past" mode (showing actual/historical data)
   const isPastMode = viewImageChangeFlag === "1";
 
-  // Current instant card color: red if warning (aiValueSum > aiDesiredValueSum), white otherwise
   const currentInstantColor = isCurrentInstantWarning ? "bg-red-500" : "bg-white";
 
-  // Predicted demand card color: gray when past mode, alert-level-based when future mode
   const predictedDemandColor = !isPastMode
     ? "bg-gray-300"
     : getPredictedDemandColor(predictedDemandAlertLevel);
@@ -70,7 +65,6 @@ export const ODemandGraphInfoCards = ({
 
       {/* Metrics Grid */}
       <div className="md:col-span-2 grid grid-cols-2 gap-4">
-        {/* Predicted Demand Card - changes to "Actual Demand" and gray when past mode */}
         <Card className={cn("shadow-sm", predictedDemandColor)}>
           <CardContent className="p-4">
             <Caption className="text-muted-foreground mb-1">

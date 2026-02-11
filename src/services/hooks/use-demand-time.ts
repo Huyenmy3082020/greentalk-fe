@@ -19,7 +19,14 @@ export const useDemandTimeQuery = (
   const delayTime = 60 * 1000; // 60 seconds
 
   const query = useQuery<ApiResponse<DemandTimeResponse>>({
-    queryKey: ["demand-30-60", "demand-info", filter.demandType],
+    queryKey: [
+      "demand-30-60",
+      "demand-info",
+      filter.demandType,
+      filter.pointIds,
+      filter.datetime,
+      filter.typeGraph,
+    ],
     queryFn: () => {
       const resolvedFilter = {
         ...filter,
@@ -28,6 +35,8 @@ export const useDemandTimeQuery = (
       return demandService.getDemandInfor(resolvedFilter);
     },
     staleTime: delayTime,
+    gcTime: 0,
+    refetchOnMount: "always",
     enabled: !!filter,
     retry: false,
     ...options,
@@ -47,9 +56,17 @@ export const useOldCycleDemandQuery = (
   options?: Partial<UseQueryOptions<ApiResponse<OldCycleDemandResponse>>>,
 ) => {
   const query = useQuery<ApiResponse<OldCycleDemandResponse>>({
-    queryKey: ["demand-30-60", "old-cycle-demand", filter.demandType],
+    queryKey: [
+      "demand-30-60",
+      "old-cycle-demand",
+      filter.demandType,
+      filter.pointIds,
+      filter.typeGraph,
+    ],
     queryFn: () => demandService.getOldCycleDemand(filter),
     staleTime: 5 * 60 * 1000,
+    gcTime: 0,
+    refetchOnMount: "always",
     enabled: !!filter,
     retry: false,
     ...options,
