@@ -5,15 +5,14 @@ import { AButton } from "@/components/atoms/a-button";
 import { ALogo } from "@/components/atoms/a-logo";
 import { ALogoCompany } from "@/components/atoms/a-logo/a-logo-company";
 import { Content1, H1, H6, Subtitle1 } from "@/components/atoms/a-typography";
+import { ROUTES } from "@/lib/configs";
+import { useAuth } from "@/services/hooks";
 
 const ErrorBoundary = () => {
   const error = useRouteError();
   const { t } = useTranslation("common");
   const navigate = useNavigate();
-
-  const handleGoBack = () => {
-    navigate(-1);
-  };
+  const { logout, isAuthenticated, isLoggingOut } = useAuth();
 
   // Extract error info based on error type
   const getErrorInfo = () => {
@@ -37,7 +36,14 @@ const ErrorBoundary = () => {
   };
 
   const { title, errorId, message } = getErrorInfo();
-
+  const handleBackToLogin = async () => {
+    if (!isAuthenticated) {
+      navigate(ROUTES.AUTH.LOGIN, { replace: true });
+      return;
+    }
+    await logout();
+    navigate(ROUTES.AUTH.LOGIN, { replace: true });
+  };
   return (
     <div className="flex min-h-screen flex-col bg-background text-foreground">
       {/* Header */}
@@ -71,15 +77,15 @@ const ErrorBoundary = () => {
             </Subtitle1>
           </div>
         </div>
-
         <AButton
           variant="default"
           size="lg"
           className="mt-2"
           style={{ minWidth: "300px" }}
-          onClick={handleGoBack}
+          onClick={handleBackToLogin}
+          loading={isLoggingOut}
         >
-          {t("systemError.backToLogin")}
+          {t("button.backToLogin")}
         </AButton>
       </main>
 
