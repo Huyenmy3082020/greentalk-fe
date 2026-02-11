@@ -25,7 +25,7 @@ export const useDemandTimeQuery = (
       filter.demandType,
       filter.pointIds,
       filter.datetime,
-      filter.typeGraph,
+      // filter.typeGraph,
     ],
     queryFn: () => {
       const resolvedFilter = {
@@ -36,7 +36,7 @@ export const useDemandTimeQuery = (
     },
     staleTime: delayTime,
     gcTime: 0,
-    refetchOnMount: "always",
+    refetchOnMount: false,
     enabled: !!filter,
     retry: false,
     ...options,
@@ -66,7 +66,7 @@ export const useOldCycleDemandQuery = (
     queryFn: () => demandService.getOldCycleDemand(filter),
     staleTime: 5 * 60 * 1000,
     gcTime: 0,
-    refetchOnMount: "always",
+    refetchOnMount: false,
     enabled: !!filter,
     retry: false,
     ...options,

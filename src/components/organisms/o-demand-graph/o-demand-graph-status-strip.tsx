@@ -73,7 +73,7 @@ export const ODemandGraphStatusStrip = ({
   const cellWidth = `${100 / totalCells}%`;
 
   return (
-    <div className="bg-white p-6 rounded-lg shadow-sm">
+    <div className="px-12 pb-4 rounded-lg">
       <Body2 className="text-muted-foreground mb-4">{t("statusChangeGraph")}</Body2>
 
       {/* Legend */}

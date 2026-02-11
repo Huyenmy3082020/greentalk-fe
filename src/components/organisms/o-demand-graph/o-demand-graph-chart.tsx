@@ -8,14 +8,13 @@ import type { DemandComputedSums } from "./demand-helper";
 import type { DemandGraphDuration, DemandTimeResponse } from "@/types/demand.types";
 
 interface ODemandGraphChartProps {
-  duration: DemandGraphDuration;
+  duration?: DemandGraphDuration;
   data?: DemandTimeResponse;
   computedSums?: DemandComputedSums;
 }
 
-export const ODemandGraphChart = ({ duration, data, computedSums }: ODemandGraphChartProps) => {
-  const { t } = useTranslation();
-  console.log(duration);
+export const ODemandGraphChart = ({ data, computedSums }: ODemandGraphChartProps) => {
+  const { t } = useTranslation("list");
 
   const options: Highcharts.Options = {
     chart: {

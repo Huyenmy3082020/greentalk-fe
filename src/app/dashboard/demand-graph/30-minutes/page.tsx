@@ -47,18 +47,26 @@ export default function DemandGraph30MinutesPage() {
     }
   }, [hasInitFavoriteByScreen, favoritePointData, addPointsByScreen]);
 
+  const isDataReady = useMemo(
+    () =>
+      hasInitFavoriteByScreen[MenuId.DEMAND_30] &&
+      pointSelectedList &&
+      pointSelectedList.length > 0,
+    [hasInitFavoriteByScreen, pointSelectedList],
+  );
+
   const queryDatetime = timeMode === "past" && selectedTime ? selectedTime : "";
 
   const { data: demandTime, refetch } = useDemandTimeQuery(
     {
       demandType: MenuId.DEMAND_30,
-      pointIds: pointSelectedList?.map((point) => point.pointId) || [],
+      pointIds: pointSelectedList?.map((point) => point.pointId) ?? [],
       datetime: queryDatetime,
       typeGraph: timeMode === "past" ? 1 : 0,
     } as DemandQueryParams,
     {
       refetchInterval: timeMode === "current" ? 60000 : false,
-      enabled: (pointSelectedList?.length ?? 0) > 0,
+      enabled: isDataReady && (pointSelectedList?.length ?? 0) > 0,
     },
   );
 
@@ -69,7 +77,7 @@ export default function DemandGraph30MinutesPage() {
       typeGraph: timeMode === "past" ? 1 : 0,
     } as OldCycleDemandQueryParams,
     {
-      enabled: (pointSelectedList?.length ?? 0) > 0,
+      enabled: isDataReady && (pointSelectedList?.length ?? 0) > 0,
     },
   );
 
@@ -111,7 +119,7 @@ export default function DemandGraph30MinutesPage() {
     computedSums.demandAiValueSum > computedSums.demandAiDesiredValueSum;
 
   return (
-    <div className="flex flex-col gap-6 py-6">
+    <div className="flex flex-col gap-4">
       {/* Info Cards */}
       <ODemandGraphInfoCards
         // duration={30}
@@ -140,42 +148,42 @@ export default function DemandGraph30MinutesPage() {
         unit={demandTime?.arrayPointUnitBase[0] ?? ""}
       />
 
-      {/* Chart Section */}
-      <div className="bg-white p-6 rounded-lg shadow-sm space-y-4">
-        <Subtitle1 className="text-foreground">{t("trendGraph")}</Subtitle1>
+      <Subtitle1 className="text-foreground">{t("trendGraph")}</Subtitle1>
+      <div className="bg-white p-2 rounded-lg shadow-sm space-y-4">
+        {/* Chart Section */}
+        <div className="">
+          {/* Controls */}
+          <ODemandGraphControls
+            timeMode={timeMode}
+            selectedTime={selectedTime}
+            timeOptions={
+              oldCycleDemandTime?.arrayOldCycleVal?.map((val, index) => ({
+                value: val,
+                label: oldCycleDemandTime?.arrayOldCycleTxt?.[index] || val,
+              })) || []
+            }
+            onTimeModeChange={handleTimeModeChange}
+            onTimeChange={setSelectedTime}
+            onDisplayClick={handleDisplayClick}
+            setOpenPointSelectPopup={setOpenPointSelectPopup}
+            openPointSelectPopup={openPointSelectPopup}
+          />
 
-        {/* Controls */}
-        <ODemandGraphControls
-          timeMode={timeMode}
-          selectedTime={selectedTime}
-          timeOptions={
-            oldCycleDemandTime?.arrayOldCycleVal?.map((val, index) => ({
-              value: val,
-              label: oldCycleDemandTime?.arrayOldCycleTxt?.[index] || val,
-            })) || []
-          }
-          onTimeModeChange={handleTimeModeChange}
-          onTimeChange={setSelectedTime}
-          onDisplayClick={handleDisplayClick}
-          setOpenPointSelectPopup={setOpenPointSelectPopup}
-          openPointSelectPopup={openPointSelectPopup}
+          {/* Chart */}
+          <ODemandGraphChart data={demandTime} duration={30} computedSums={computedSums} />
+        </div>
+        {/* Status Strip */}
+        <ODemandGraphStatusStrip
+          duration={30}
+          alertLevelArrays={[
+            demandTime?.arrayAlertLevel1 || [],
+            demandTime?.arrayAlertLevel2 || [],
+            demandTime?.arrayAlertLevel3 || [],
+            demandTime?.arrayAlertLevel4 || [],
+            demandTime?.arrayAlertLevel5 || [],
+          ].filter((arr) => arr.length > 0)}
         />
-
-        {/* Chart */}
-        <ODemandGraphChart data={demandTime} duration={30} computedSums={computedSums} />
       </div>
-
-      {/* Status Strip */}
-      <ODemandGraphStatusStrip
-        duration={30}
-        alertLevelArrays={[
-          demandTime?.arrayAlertLevel1 || [],
-          demandTime?.arrayAlertLevel2 || [],
-          demandTime?.arrayAlertLevel3 || [],
-          demandTime?.arrayAlertLevel4 || [],
-          demandTime?.arrayAlertLevel5 || [],
-        ].filter((arr) => arr.length > 0)}
-      />
     </div>
   );
 }

@@ -47,6 +47,15 @@ export default function DemandGraph60MinutesPage() {
     }
   }, [hasInitFavoriteByScreen, favoritePointData, addPointsByScreen]);
 
+  // Check if data is ready for API calls
+  const isDataReady = useMemo(
+    () =>
+      hasInitFavoriteByScreen[MenuId.DEMAND_60] &&
+      pointSelectedList &&
+      pointSelectedList.length > 0,
+    [hasInitFavoriteByScreen, pointSelectedList],
+  );
+
   const queryDatetime = timeMode === "past" && selectedTime ? selectedTime : "";
 
   const { data: demandTime, refetch } = useDemandTimeQuery(
@@ -58,7 +67,7 @@ export default function DemandGraph60MinutesPage() {
     } as DemandQueryParams,
     {
       refetchInterval: timeMode === "current" ? 60000 : false,
-      enabled: (pointSelectedList?.length ?? 0) > 0,
+      enabled: isDataReady && (pointSelectedList?.length ?? 0) > 0,
     },
   );
 
@@ -69,7 +78,7 @@ export default function DemandGraph60MinutesPage() {
       typeGraph: timeMode === "past" ? 1 : 0,
     } as OldCycleDemandQueryParams,
     {
-      enabled: (pointSelectedList?.length ?? 0) > 0,
+      enabled: isDataReady && (pointSelectedList?.length ?? 0) > 0,
     },
   );
 
@@ -113,7 +122,7 @@ export default function DemandGraph60MinutesPage() {
     computedSums.demandAiValueSum > computedSums.demandAiDesiredValueSum;
 
   return (
-    <div className="flex flex-col gap-6 py-6">
+    <div className="flex flex-col gap-6">
       {/* Info Cards */}
       <ODemandGraphInfoCards
         // duration={60}
