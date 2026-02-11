@@ -54,6 +54,7 @@ export default function DemandGraph60MinutesPage() {
       demandType: MenuId.DEMAND_60,
       pointIds: pointSelectedList?.map((point) => point.pointId) || [],
       datetime: queryDatetime,
+      typeGraph: timeMode === "past" ? 1 : 0,
     } as DemandQueryParams,
     {
       refetchInterval: timeMode === "current" ? 60000 : false,
