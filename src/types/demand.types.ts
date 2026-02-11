@@ -68,6 +68,7 @@ export interface DemandQueryParams {
   demandType: MenuIdType;
   pointIds: number[];
   datetime: string;
+  typeGraph: number;
 }
 
 export interface OldCycleDemandQueryParams {
