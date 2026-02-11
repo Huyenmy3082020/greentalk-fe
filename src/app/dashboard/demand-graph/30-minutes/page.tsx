@@ -153,7 +153,7 @@ export default function DemandGraph30MinutesPage() {
       />
 
       <Subtitle1 className="text-foreground">{t("trendGraph")}</Subtitle1>
-      <div className="bg-white p-2 rounded-lg shadow-sm space-y-4">
+      <div className="bg-white p-4 rounded-lg shadow-sm space-y-4">
         {/* Chart Section */}
         <div className="">
           {/* Controls */}

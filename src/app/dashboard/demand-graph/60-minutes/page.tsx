@@ -124,7 +124,7 @@ export default function DemandGraph60MinutesPage() {
     computedSums.demandAiValueSum > computedSums.demandAiDesiredValueSum;
 
   return (
-    <div className="flex flex-col gap-6">
+    <div className="flex flex-col gap-4">
       {/* Info Cards */}
       <ODemandGraphInfoCards
         // duration={60}
@@ -153,43 +153,43 @@ export default function DemandGraph60MinutesPage() {
         unit={demandTime?.arrayPointUnitBase[0] ?? ""}
       />
 
+      <Subtitle1 className="text-foreground">{t("trendGraph")}</Subtitle1>
       {/* Chart Section */}
-      <div className="bg-white p-6 rounded-lg shadow-sm space-y-4">
-        <Subtitle1 className="text-foreground">{t("trendGraph")}</Subtitle1>
+      <div className="bg-white p-4 rounded-lg shadow-sm space-y-4">
+        <div className="">
+          {/* Controls */}
+          <ODemandGraphControls
+            timeMode={timeMode}
+            selectedTime={selectedTime}
+            timeOptions={
+              oldCycleDemandTime?.arrayOldCycleVal?.map((val, index) => ({
+                value: val,
+                label: oldCycleDemandTime?.arrayOldCycleTxt?.[index] || val,
+              })) || []
+            }
+            onTimeModeChange={handleTimeModeChange}
+            onTimeChange={setSelectedTime}
+            onDisplayClick={handleDisplayClick}
+            setOpenPointSelectPopup={setOpenPointSelectPopup}
+            openPointSelectPopup={openPointSelectPopup}
+          />
 
-        {/* Controls */}
-        <ODemandGraphControls
-          timeMode={timeMode}
-          selectedTime={selectedTime}
-          timeOptions={
-            oldCycleDemandTime?.arrayOldCycleVal?.map((val, index) => ({
-              value: val,
-              label: oldCycleDemandTime?.arrayOldCycleTxt?.[index] || val,
-            })) || []
-          }
-          onTimeModeChange={handleTimeModeChange}
-          onTimeChange={setSelectedTime}
-          onDisplayClick={handleDisplayClick}
-          setOpenPointSelectPopup={setOpenPointSelectPopup}
-          openPointSelectPopup={openPointSelectPopup}
+          {/* Chart */}
+          <ODemandGraphChart data={demandTime} duration={60} computedSums={computedSums} />
+        </div>
+        {/* Status Strip */}
+        <ODemandGraphStatusStrip
+          duration={60}
+          alertLevelArrays={[
+            demandTime?.arrayAlertLevel1 || [],
+            demandTime?.arrayAlertLevel2 || [],
+            demandTime?.arrayAlertLevel3 || [],
+            demandTime?.arrayAlertLevel4 || [],
+            demandTime?.arrayAlertLevel5 || [],
+          ].filter((arr) => arr.length > 0)}
+          unit={demandTime?.arrayPointUnitBase[0] ?? ""}
         />
-
-        {/* Chart */}
-        <ODemandGraphChart data={demandTime} duration={60} computedSums={computedSums} />
       </div>
-
-      {/* Status Strip */}
-      <ODemandGraphStatusStrip
-        duration={60}
-        alertLevelArrays={[
-          demandTime?.arrayAlertLevel1 || [],
-          demandTime?.arrayAlertLevel2 || [],
-          demandTime?.arrayAlertLevel3 || [],
-          demandTime?.arrayAlertLevel4 || [],
-          demandTime?.arrayAlertLevel5 || [],
-        ].filter((arr) => arr.length > 0)}
-        unit={demandTime?.arrayPointUnitBase[0] ?? ""}
-      />
     </div>
   );
 }
