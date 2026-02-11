@@ -1,7 +1,7 @@
 {
   "hour": "h",
   "actual": {
-    "title": "[{{pointName}}] Thực tế nhu cầu ({{date}})",
+    "title": "[{{pointName}}] Nhu cầu thực tế trong {{date}}",
     "comparisonDate": "Chọn ngày so sánh",
     "today": "Hôm nay",
     "targetValue": "Giá trị mục tiêu"
@@ -14,8 +14,7 @@
     "title": "[{{pointName}}] Biểu đồ sử dụng điện",
     "zoom": "Zoom",
     "oneDay": "1 ngày",
-    "missingData": "Thiếu dữ liệu",
-    "owe": "Thiếu"
+    "missingData": "Thiếu dữ liệu"
   },
   "cautionMessage": {
     "0": "Không có cảnh báo hoặc lỗi mạng nào xảy ra",

@@ -7,6 +7,7 @@ import { ARadioGroup } from "@/components/atoms/a-radio-group";
 import { ASelect } from "@/components/atoms/a-select";
 import { Body2 } from "@/components/atoms/a-typography";
 import { MPointSelectPopup } from "@/components/molecules/m-popup/m-point-select-popup";
+import { MAX_SELECTED_POINTS_DEMAND60 } from "@/lib/constants";
 
 export const ODemandGraphControls = ({
   timeMode,
@@ -34,6 +35,7 @@ export const ODemandGraphControls = ({
         classNames={{
           trigger: "max-sm:self-start",
         }}
+        maxPointSelected={MAX_SELECTED_POINTS_DEMAND60}
       />
 
       <div className="flex items-center gap-6">

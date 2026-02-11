@@ -1,9 +1,9 @@
 {
   "hour": "h",
   "actual": {
-    "title": "[{{pointName}}] Demand Actuals ({{date}})",
+    "title": "[{{pointName}}] Demand performance for {{date}}",
     "comparisonDate": "Select Comparison Date",
-    "today": "today",
+    "today": "Today",
     "targetValue": "Target Value"
   },
   "anticipation": {
@@ -14,8 +14,7 @@
     "title": "[{{pointName}}] Power Usage Chart",
     "zoom": "Zoom",
     "oneDay": "1 Day",
-    "missingData": "Missing Data",
-    "owe": "Owe"
+    "missingData": "Missing Data"
   },
   "cautionMessage": {
     "0": "No Alarms Or Network Errors Have Occurred",
@@ -40,7 +39,7 @@
     "currentDemandValue": "Current Demand Value"
   },
   "comparison": {
-    "title": "Comparison Date Selection",
+    "title": "Select Comparison Date",
     "today": "USA: {{date}}",
     "comparisonIndex": "Comparison Date {{index}}",
     "candidateDateSelection": "Select Candidate Date",

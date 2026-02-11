@@ -9,5 +9,7 @@
   "unitName": "Đơn vị",
   "dateAndTime": "Ngày và giờ",
   "today": "Hôm nay",
-  "dateSpecification": "Chỉ định ngày"
+  "dateSpecification": "Chỉ định ngày",
+  "maxPointSelected": "Bạn chỉ có thể thiết lập tối đa {{number}} điểm đã chọn.",
+  "sameUnit": "Vui lòng chọn các đơn vị tương tự."
 }

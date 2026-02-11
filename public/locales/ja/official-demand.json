@@ -14,8 +14,7 @@
     "title": "[{{pointName}}] 使用電力推移",
     "zoom": "Zoom",
     "oneDay": "1日",
-    "missingData": "データ欠落",
-    "owe": "欠"
+    "missingData": "データ欠落"
   },
   "cautionMessage": {
     "0": "警報、ネットワーク異常は\n発生していません",

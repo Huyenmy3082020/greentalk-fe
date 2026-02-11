@@ -4,7 +4,7 @@ import { alarmService } from "../api";
 
 import type { AlarmPopupViewParams, ApiResponse, AppError } from "@/types";
 
-import { QUERY_KEYS } from "@/lib/configs";
+import { QUERY_KEYS, STORAGE_KEYS } from "@/lib/configs";
 import { formatDateTime } from "@/lib/helpers";
 
 /**
@@ -22,16 +22,29 @@ export const useAlarmPopupSearchQuery = () => {
   return useQuery({
     queryKey: QUERY_KEYS.ALARM.SEARCH_POPUP,
     queryFn: () => {
-      // Get last time fetching
-      const lastFetchedAt = queryClient.getQueryState(QUERY_KEYS.ALARM.SEARCH_POPUP)?.dataUpdatedAt;
-      // Format time to yyyy/MM/dd HH:mm:ss
-      const lastCheckTime = formatDateTime(
-        lastFetchedAt ? lastFetchedAt : Date.now() - delayTime,
-        "API_WITH_TIME",
-      );
-      return alarmService.searchAlertPopup({
-        lastCheckTime,
-      });
+      /**Priority taken from React Query (subsequent refetching)*/
+      const reactQueryLastFetch = queryClient.getQueryState(
+        QUERY_KEYS.ALARM.SEARCH_POPUP,
+      )?.dataUpdatedAt;
+
+      let lastFetchedAt: number;
+
+      if (reactQueryLastFetch) {
+        /** There is already data in the session → normal use */
+        lastFetchedAt = reactQueryLastFetch;
+      } else {
+        // First time in session → check localStorage (from previous login)
+        const savedTime = localStorage.getItem(STORAGE_KEYS.ALARM_LAST_FETCHED_AT);
+
+        lastFetchedAt = savedTime ? Number(savedTime) : Date.now();
+
+        /** Delete after use, avoid reuse in the next session */
+        localStorage.removeItem(STORAGE_KEYS.ALARM_LAST_FETCHED_AT);
+      }
+
+      const lastCheckTime = formatDateTime(lastFetchedAt, "API_WITH_TIME");
+
+      return alarmService.searchAlertPopup({ lastCheckTime });
     },
     refetchInterval: delayTime,
     staleTime: delayTime,

@@ -1,3 +1,4 @@
+import { ChevronUp } from "lucide-react";
 import React from "react";
 import { useTranslation } from "react-i18next";
 
@@ -10,6 +11,7 @@ import type HighchartsReact from "highcharts-react-official";
 // import { type ASwitchButtonItem } from "@/components/atoms/a-switch";
 import { H6 } from "@/components/atoms/a-typography";
 import { Card, CardAction, CardContent, CardHeader } from "@/components/ui/card";
+import { cn } from "@/lib/utils";
 import { useODPowerQuery } from "@/services/hooks";
 
 interface Props {
@@ -19,6 +21,7 @@ export const OfficialDemandPower = ({ currentPointSelected }: Props) => {
   const { t } = useTranslation("official-demand");
   const chartRef = React.useRef<HighchartsReact.RefObject>(null);
   const [isOneDay] = React.useState<boolean>(true); // 1 day = true, zoom = false
+  const [showChart, setShowChart] = React.useState(true);
 
   const { data, isLoading } = useODPowerQuery({
     pathParams: {
@@ -63,12 +66,21 @@ export const OfficialDemandPower = ({ currentPointSelected }: Props) => {
 
   return (
     <div className="space-y-2">
-      <H6>
-        {t("power.title", {
-          pointName: currentPointSelected?.pointName || "",
-        })}
-      </H6>
-      <Card className="py-4 border-none">
+      <div className="flex justify-between" onClick={() => setShowChart(!showChart)}>
+        <H6>
+          {t("power.title", {
+            pointName: currentPointSelected?.pointName || "",
+          })}
+        </H6>
+        <ChevronUp
+          className={cn(
+            "siz-6 text-gray-400 transition-all",
+            !showChart ? "rotate-180" : "rotate-0",
+          )}
+        />
+      </div>
+
+      <Card className={cn("py-4 border-none", !showChart ? "hidden" : "flex")}>
         <CardHeader className="px-4">
           <CardAction>
             {/* <ASwitchButton
