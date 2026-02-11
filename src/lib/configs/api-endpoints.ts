@@ -92,6 +92,10 @@ export const API_ENDPOINTS = {
     VIEW_POPUP: "/alert-popup/view",
     CONFIRM_POPUP: "/alert/confirm",
   },
+  DEMAND_30_60: {
+    GET_DEMAND_INFO: "/demand/demand-info",
+    GET_OLD_CYCLE_DEMAND: "/demand/select-old-cycle",
+  },
   OFFICIAL_DEMAND: {
     GET_BASE: (pointId?: number) => `/simple-demand/base/points/${pointId}`,
     GET_ANTICIPATION: (pointId?: number) => `/simple-demand/anticipation/points/${pointId}`,

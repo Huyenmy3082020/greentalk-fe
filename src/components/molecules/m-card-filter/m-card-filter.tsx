@@ -31,7 +31,9 @@ export const MCardFilter = ({
             {t("button.reset")}
           </AButton>
 
-          <AButton onClick={onApply}>{t("button.search")}</AButton>
+          <AButton className="hidden" onClick={onApply}>
+            {t("button.search")}
+          </AButton>
         </CardFooter>
       </Card>
     </ACollapsible>

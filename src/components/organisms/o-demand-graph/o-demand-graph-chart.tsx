@@ -1,0 +1,114 @@
+import Highcharts from "highcharts";
+import HighchartsReact from "highcharts-react-official";
+import { useTranslation } from "react-i18next";
+
+import { getDemandGraphSeries } from "./demand-chart.helper";
+
+import type { DemandComputedSums } from "./demand-helper";
+import type { DemandGraphDuration, DemandTimeResponse } from "@/types/demand.types";
+
+interface ODemandGraphChartProps {
+  duration: DemandGraphDuration;
+  data?: DemandTimeResponse;
+  computedSums?: DemandComputedSums;
+}
+
+export const ODemandGraphChart = ({ duration, data, computedSums }: ODemandGraphChartProps) => {
+  const { t } = useTranslation();
+  console.log(duration);
+
+  const options: Highcharts.Options = {
+    chart: {
+      type: "column",
+      height: 420,
+      backgroundColor: "transparent",
+      style: {
+        fontFamily: "Noto Sans JP, sans-serif",
+      },
+    },
+    title: {
+      text: undefined,
+    },
+    credits: {
+      enabled: false,
+    },
+    xAxis: {
+      categories: data?.arrayDemandHHMM,
+      tickInterval: 5,
+      crosshair: true,
+      gridLineWidth: 0,
+      lineColor: "#e5e7eb",
+      tickColor: "#e5e7eb",
+      labels: {
+        style: {
+          fontSize: "12px",
+          color: "#6b7280",
+        },
+      },
+    },
+    yAxis: {
+      title: {
+        text: undefined,
+      },
+      labels: {
+        formatter: function () {
+          const val = Number(this.value);
+          return val >= 1000 ? `${val / 1000}k` : String(val);
+        },
+        style: {
+          fontSize: "12px",
+          color: "#6b7280",
+        },
+      },
+      gridLineColor: "#f3f4f6",
+      min: 0,
+    },
+    tooltip: {
+      shared: true,
+    },
+    legend: {
+      align: "center",
+      verticalAlign: "top",
+      layout: "horizontal",
+      itemStyle: {
+        fontSize: "12px",
+        color: "#374151",
+        fontWeight: "normal",
+      },
+      symbolRadius: 6,
+      symbolWidth: 14,
+      symbolHeight: 14,
+      itemDistance: 20,
+    },
+    plotOptions: {
+      column: {
+        stacking: "normal",
+        borderWidth: 0,
+        pointPadding: 0.05,
+        groupPadding: 0.1,
+        maxPointWidth: 30,
+      },
+      spline: {
+        marker: {
+          enabled: true,
+          radius: 5,
+        },
+        lineWidth: 2,
+      },
+      line: {
+        marker: {
+          enabled: true,
+          radius: 4,
+        },
+        lineWidth: 2,
+      },
+    },
+    series: getDemandGraphSeries(t, data, computedSums),
+  };
+
+  return (
+    <div className="w-full">
+      <HighchartsReact highcharts={Highcharts} options={options} />
+    </div>
+  );
+};

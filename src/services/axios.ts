@@ -66,7 +66,7 @@ axios.defaults.xsrfCookieName = "XSRF-TOKEN";
 axios.defaults.xsrfHeaderName = "X-XSRF-TOKEN";
 const axiosInstance = axios.create({
   baseURL: ENV.VITE_API_URL,
-  timeout: 5000,
+  timeout: 10000,
   headers: {
     "Content-Type": "application/json",
     "Accept-Language": getAcceptLanguage(),

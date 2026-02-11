@@ -53,18 +53,12 @@ const mapMenuItemToUI = (
 
 // User type options for dropdown
 const getUserTypeOptions = (t: (key: string) => string) => [
-  //   { value: String(ROLE.ADMINISTRATOR), label: t(USER_ROLE_LABELS[ROLE.ADMINISTRATOR]) },
   { value: String(ROLE.SUPER_USER), label: t(USER_ROLE_LABELS[ROLE.SUPER_USER]) },
   { value: String(ROLE.USER), label: t(USER_ROLE_LABELS[ROLE.USER]) },
-  //   { value: String(ROLE.SIMPLE_USER), label: t(USER_ROLE_LABELS[ROLE.SIMPLE_USER]) },
 ];
 
 interface OUserEditBasicTabProps {
   form: UseFormReturn<UserFormData>;
-  /**
-   * Mode of the form: 'create' for new user, 'update' for editing existing user
-   * This helps differentiate behavior for future update user flow
-   */
   mode?: "create" | "update";
   /**
    * Initial data for update mode (to be used in future implementation)
@@ -84,7 +78,6 @@ export const OUserEditBasicTab = ({ form, mode }: OUserEditBasicTabProps) => {
   // Fetch menu items based on selected user type
   const { data: menuItemsFromApi } = useMenuItemsQuery(userTypeNumber);
 
-  // Check if current user is super user
   const isSuperUser = userTypeNumber === ROLE.SUPER_USER;
 
   // Map backend menu items to UI format
@@ -109,7 +102,6 @@ export const OUserEditBasicTab = ({ form, mode }: OUserEditBasicTabProps) => {
       form.setValue("selectedMenus", allMenuIds);
       form.setValue("menuItemId", allMenuIds.map(Number));
     } else if (!isSuperUser && userTypeNumber > 0 && userTypeChanged) {
-      // Only reset to empty when userType actually changes (not on i18n/tab switch)
       form.setValue("selectedMenus", []);
       form.setValue("menuItemId", []);
     }

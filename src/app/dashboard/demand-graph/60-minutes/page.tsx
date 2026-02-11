@@ -1,3 +1,175 @@
+"use client";
+
+import { useEffect, useMemo, useState } from "react";
+import { useTranslation } from "react-i18next";
+import { useShallow } from "zustand/shallow";
+
+import { Subtitle1 } from "@/components/atoms/a-typography";
+import {
+  ODemandGraphChart,
+  ODemandGraphControls,
+  ODemandGraphInfoCards,
+  ODemandGraphStatusStrip,
+} from "@/components/organisms/o-demand-graph";
+import {
+  computeDemandSums,
+  getFavoritePoints,
+  getRoundedTime60,
+  mergeAlertLevelArrays,
+} from "@/components/organisms/o-demand-graph/demand-helper";
+import { useGetFavoritePointConfig } from "@/services/hooks";
+import { useDemandTimeQuery, useOldCycleDemandQuery } from "@/services/hooks/use-demand-time";
+import { usePointSelectStore } from "@/stores";
+import { MenuId, type DemandQueryParams, type OldCycleDemandQueryParams } from "@/types";
+
 export default function DemandGraph60MinutesPage() {
-  return <div />;
+  const [openPointSelectPopup, setOpenPointSelectPopup] = useState(false);
+  const { t } = useTranslation("demand-graph");
+  const [timeMode, setTimeMode] = useState<"current" | "past">("current");
+  const [selectedTime, setSelectedTime] = useState("");
+  const { pointsByScreen, hasInitFavoriteByScreen, addPointsByScreen } = usePointSelectStore(
+    useShallow((state) => ({
+      pointsByScreen: state.pointsByScreen,
+      hasInitFavoriteByScreen: state.hasInitFavoriteByScreen,
+      addPointsByScreen: state.addPointsByScreen,
+    })),
+  );
+  const pointSelectedList = pointsByScreen[MenuId.DEMAND_60];
+
+  const { data: favoritePointData } = useGetFavoritePointConfig({
+    demandType: MenuId.DEMAND_60,
+  });
+
+  useEffect(() => {
+    if (!hasInitFavoriteByScreen[MenuId.DEMAND_60] && favoritePointData) {
+      const favoritePoints = getFavoritePoints(favoritePointData);
+      addPointsByScreen(MenuId.DEMAND_60, favoritePoints);
+    }
+  }, [hasInitFavoriteByScreen, favoritePointData, addPointsByScreen]);
+
+  const queryDatetime = timeMode === "past" && selectedTime ? selectedTime : "";
+
+  const { data: demandTime, refetch } = useDemandTimeQuery(
+    {
+      demandType: MenuId.DEMAND_60,
+      pointIds: pointSelectedList?.map((point) => point.pointId) || [],
+      datetime: queryDatetime,
+    } as DemandQueryParams,
+    {
+      refetchInterval: timeMode === "current" ? 60000 : false,
+      enabled: (pointSelectedList?.length ?? 0) > 0,
+    },
+  );
+
+  const { data: oldCycleDemandTime } = useOldCycleDemandQuery(
+    {
+      demandType: MenuId.DEMAND_60,
+      pointIds: pointSelectedList?.map((point) => point.pointId) || [],
+      typeGraph: timeMode === "past" ? 1 : 0,
+    } as OldCycleDemandQueryParams,
+    {
+      enabled: (pointSelectedList?.length ?? 0) > 0,
+    },
+  );
+
+  const handleDisplayClick = () => {
+    refetch();
+  };
+
+  const handleTimeModeChange = (newMode: "current" | "past") => {
+    setTimeMode(newMode);
+    if (newMode === "past") {
+      const arrayOldCycleTxt = oldCycleDemandTime?.arrayOldCycleTxt || [];
+      const arrayOldCycleVal = oldCycleDemandTime?.arrayOldCycleVal || [];
+      const roundedTime = getRoundedTime60();
+      const matchedIndex = arrayOldCycleTxt.findIndex((txt) => txt.includes(roundedTime));
+      if (matchedIndex >= 0) {
+        setSelectedTime(arrayOldCycleVal[matchedIndex]);
+      } else {
+        setSelectedTime(arrayOldCycleVal[0] || "");
+      }
+    }
+  };
+
+  const mergedAlertLevels = useMemo(() => {
+    const alertLevelArrays = [
+      demandTime?.arrayAlertLevel1 || [],
+      demandTime?.arrayAlertLevel2 || [],
+      demandTime?.arrayAlertLevel3 || [],
+      demandTime?.arrayAlertLevel4 || [],
+      demandTime?.arrayAlertLevel5 || [],
+    ].filter((arr) => arr.length > 0);
+    return mergeAlertLevelArrays(alertLevelArrays, 60);
+  }, [demandTime]);
+
+  // Get the max alert level at the last time point (end of cycle) for predicted demand card
+  const predictedDemandAlertLevel = mergedAlertLevels[mergedAlertLevels.length - 1] || 0;
+
+  const computedSums = useMemo(() => computeDemandSums(demandTime), [demandTime]);
+
+  // Current instant warning: demandAiValueSum > demandAiDesiredValueSum
+  const isCurrentInstantWarning =
+    computedSums.demandAiValueSum > computedSums.demandAiDesiredValueSum;
+
+  return (
+    <div className="flex flex-col gap-6 p-6">
+      {/* Info Cards */}
+      <ODemandGraphInfoCards
+        duration={60}
+        cycleInfo={{
+          date:
+            demandTime?.demandYear + "-" + demandTime?.demandMonth + "-" + demandTime?.demandDay,
+          startTime: demandTime?.demandHourFrom + ":" + demandTime?.demandMinuteFrom,
+          endTime: demandTime?.demandHourTo + ":" + demandTime?.demandMinuteTo,
+        }}
+        metrics={{
+          demandAnticipationValueSum: computedSums.demandAnticipationValueSum,
+          demandAiValueSum: computedSums.demandAiValueSum,
+          demandDesiredValueSum: computedSums.demandDesiredValueSum,
+          demandAiDesiredValueSum: computedSums.demandAiDesiredValueSum,
+        }}
+        viewImageChangeFlag={demandTime?.viewImageChangeFlag}
+        predictedDemandAlertLevel={predictedDemandAlertLevel}
+        isCurrentInstantWarning={isCurrentInstantWarning}
+        unit={demandTime?.arrayPointUnitBase[0]}
+      />
+
+      {/* Chart Section */}
+      <div className="bg-white p-6 rounded-lg shadow-sm space-y-4">
+        <Subtitle1 className="text-foreground">{t("trendGraph")}</Subtitle1>
+
+        {/* Controls */}
+        <ODemandGraphControls
+          timeMode={timeMode}
+          selectedTime={selectedTime}
+          timeOptions={
+            oldCycleDemandTime?.arrayOldCycleVal?.map((val, index) => ({
+              value: val,
+              label: oldCycleDemandTime?.arrayOldCycleTxt?.[index] || val,
+            })) || []
+          }
+          onTimeModeChange={handleTimeModeChange}
+          onTimeChange={setSelectedTime}
+          onDisplayClick={handleDisplayClick}
+          setOpenPointSelectPopup={setOpenPointSelectPopup}
+          openPointSelectPopup={openPointSelectPopup}
+        />
+
+        {/* Chart */}
+        <ODemandGraphChart data={demandTime} duration={60} computedSums={computedSums} />
+      </div>
+
+      {/* Status Strip */}
+      <ODemandGraphStatusStrip
+        duration={60}
+        alertLevelArrays={[
+          demandTime?.arrayAlertLevel1 || [],
+          demandTime?.arrayAlertLevel2 || [],
+          demandTime?.arrayAlertLevel3 || [],
+          demandTime?.arrayAlertLevel4 || [],
+          demandTime?.arrayAlertLevel5 || [],
+        ].filter((arr) => arr.length > 0)}
+      />
+    </div>
+  );
 }

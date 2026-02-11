@@ -6,7 +6,7 @@ import type { AlarmFilterQuery } from "@/types";
 import { AMultiSelect } from "@/components/atoms/a-multi-select";
 import { ASelect, type ASelectOption } from "@/components/atoms/a-select";
 import { MCardFilter } from "@/components/molecules/m-card-filter";
-import { defaultAlarmFilter } from "@/components/organisms/o-alarm/o-alarm-filter-defaults";
+// import { defaultAlarmFilter } from "@/components/organisms/o-alarm/o-alarm-filter-defaults";
 import {
   getAlertLevelOptions,
   getConfirmStatusOptions,
@@ -16,26 +16,19 @@ import { usePointGroupQuery } from "@/services/hooks";
 interface AlarmFilterProps {
   open: boolean;
   onOpenChange: (open: boolean) => void;
-
-  filter: AlarmFilterQuery;
-  onFilter: (filter: AlarmFilterQuery) => void;
+  draftFilter: AlarmFilterQuery;
+  onDraftFilterChange: React.Dispatch<React.SetStateAction<AlarmFilterQuery>>;
+  onReset: () => void;
 }
 
 export const OAlarmFilter: React.FC<AlarmFilterProps> = ({
   open,
   onOpenChange,
-  filter,
-  onFilter,
+  draftFilter,
+  onDraftFilterChange,
+  onReset,
 }) => {
   const { t } = useTranslation(["alarm", "list"]);
-
-  const [draftFilter, setDraftFilter] = React.useState<AlarmFilterQuery>(filter);
-
-  React.useEffect(() => {
-    if (open) {
-      setDraftFilter(filter);
-    }
-  }, [open, filter]);
 
   const alertLevelOptions = React.useMemo(() => getAlertLevelOptions(t), [t]);
 
@@ -52,36 +45,21 @@ export const OAlarmFilter: React.FC<AlarmFilterProps> = ({
     );
   }, [groups?.data]);
 
-  const handleApply = React.useCallback(() => {
-    onFilter(draftFilter);
-  }, [draftFilter, onFilter]);
-
-  const handleReset = React.useCallback(() => {
-    const newFilter = {
-      ...defaultAlarmFilter,
-      toAlertOutbreakTime: filter.toAlertOutbreakTime,
-      fromAlertOutbreakTime: filter.fromAlertOutbreakTime,
-    } as any;
-    setDraftFilter(newFilter);
-    onFilter(newFilter);
-  }, [filter, onFilter]);
-
   const updateDraftFilter = React.useCallback(
     <K extends keyof AlarmFilterQuery>(key: K, value: AlarmFilterQuery[K]) => {
-      setDraftFilter((prev) => ({
+      onDraftFilterChange((prev) => ({
         ...prev,
         [key]: value,
       }));
     },
-    [],
+    [onDraftFilterChange],
   );
 
   return (
     <MCardFilter
       open={open}
       onOpenChange={onOpenChange}
-      onApply={handleApply}
-      onReset={handleReset}
+      onReset={onReset}
       classNames={{ content: "grid-cols-3" }}
     >
       <ASelect
@@ -100,6 +78,7 @@ export const OAlarmFilter: React.FC<AlarmFilterProps> = ({
         classNames={{
           label: "bg-card",
         }}
+        clearable
       />
       <AMultiSelect
         id="levels"

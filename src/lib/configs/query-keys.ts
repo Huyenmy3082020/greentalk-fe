@@ -123,6 +123,10 @@ export const QUERY_KEYS = {
     SEARCH_POPUP: ["alarm", "popup", "search"] as const,
     SEARCH_VIEW: (eventId: string) => ["alarm", "popup", "view", eventId] as const,
   },
+  DEMAND_30_60: {
+    GET_DEMAND_INFO: ["demand-30-60", "demand-info"] as const,
+    GET_OLD_CYCLE_DEMAND: ["demand-30-60", "old-cycle-demand"] as const,
+  },
   OFFICIAL_DEMAND: {
     GET_BASE: (pathParams: ODPathParams) => ["simple-demand", "base", { ...pathParams }] as const,
     GET_ANTICIPATION: (pathParams: ODPathParams) =>
