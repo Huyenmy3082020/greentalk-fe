@@ -59,9 +59,9 @@ export interface DemandGraphInfoCardsProps {
 }
 
 export interface DemandGraphStatusStripProps {
-  /** Duration in minutes (30 or 60), determines number of cells */
   duration: DemandGraphDuration;
   alertLevelArrays?: number[][];
+  unit?: string;
 }
 
 export interface DemandQueryParams {

@@ -40,6 +40,16 @@ export default function DemandGraph60MinutesPage() {
     demandType: MenuId.DEMAND_60,
   });
 
+  const activePoints = useMemo(() => {
+    if (pointSelectedList && pointSelectedList.length > 0) {
+      return pointSelectedList;
+    }
+    if (favoritePointData) {
+      return getFavoritePoints(favoritePointData);
+    }
+    return [];
+  }, [pointSelectedList, favoritePointData]);
+
   useEffect(() => {
     if (!hasInitFavoriteByScreen[MenuId.DEMAND_60] && favoritePointData) {
       const favoritePoints = getFavoritePoints(favoritePointData);
@@ -48,37 +58,31 @@ export default function DemandGraph60MinutesPage() {
   }, [hasInitFavoriteByScreen, favoritePointData, addPointsByScreen]);
 
   // Check if data is ready for API calls
-  const isDataReady = useMemo(
-    () =>
-      hasInitFavoriteByScreen[MenuId.DEMAND_60] &&
-      pointSelectedList &&
-      pointSelectedList.length > 0,
-    [hasInitFavoriteByScreen, pointSelectedList],
-  );
+  const isDataReady = activePoints.length > 0;
 
   const queryDatetime = timeMode === "past" && selectedTime ? selectedTime : "";
 
   const { data: demandTime, refetch } = useDemandTimeQuery(
     {
       demandType: MenuId.DEMAND_60,
-      pointIds: pointSelectedList?.map((point) => point.pointId) || [],
+      pointIds: activePoints.map((point) => point.pointId) || [],
       datetime: queryDatetime,
       typeGraph: timeMode === "past" ? 1 : 0,
     } as DemandQueryParams,
     {
       refetchInterval: timeMode === "current" ? 60000 : false,
-      enabled: isDataReady && (pointSelectedList?.length ?? 0) > 0,
+      enabled: isDataReady,
     },
   );
 
   const { data: oldCycleDemandTime } = useOldCycleDemandQuery(
     {
       demandType: MenuId.DEMAND_60,
-      pointIds: pointSelectedList?.map((point) => point.pointId) || [],
+      pointIds: activePoints.map((point) => point.pointId) || [],
       typeGraph: timeMode === "past" ? 1 : 0,
     } as OldCycleDemandQueryParams,
     {
-      enabled: isDataReady && (pointSelectedList?.length ?? 0) > 0,
+      enabled: isDataReady,
     },
   );
 
@@ -112,12 +116,10 @@ export default function DemandGraph60MinutesPage() {
     return mergeAlertLevelArrays(alertLevelArrays, 60);
   }, [demandTime]);
 
-  // Get the max alert level at the last time point (end of cycle) for predicted demand card
   const predictedDemandAlertLevel = mergedAlertLevels[mergedAlertLevels.length - 1] || 0;
 
   const computedSums = useMemo(() => computeDemandSums(demandTime), [demandTime]);
 
-  // Current instant warning: demandAiValueSum > demandAiDesiredValueSum
   const isCurrentInstantWarning =
     computedSums.demandAiValueSum > computedSums.demandAiDesiredValueSum;
 
@@ -186,6 +188,7 @@ export default function DemandGraph60MinutesPage() {
           demandTime?.arrayAlertLevel4 || [],
           demandTime?.arrayAlertLevel5 || [],
         ].filter((arr) => arr.length > 0)}
+        unit={demandTime?.arrayPointUnitBase[0] ?? ""}
       />
     </div>
   );

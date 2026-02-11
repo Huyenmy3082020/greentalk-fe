@@ -14,7 +14,7 @@ interface ODemandGraphChartProps {
 }
 
 export const ODemandGraphChart = ({ data, computedSums }: ODemandGraphChartProps) => {
-  const { t } = useTranslation("list");
+  const { t } = useTranslation(["list", "demand-graph"]);
 
   const options: Highcharts.Options = {
     chart: {

@@ -21,7 +21,7 @@ export const getDemandGraphSeries = (
   // 1. Stacked Column - Actual Demand Sum (Pi Value) - Bottom
   if (hasNonZeroData(computedSums.aryDemandPiValueSum)) {
     series.push({
-      name: t("actualDemand"),
+      name: t("demand-graph:actualDemand"),
       type: "column",
       data: computedSums.aryDemandPiValueSum.map((v) => v ?? 0),
       color: "#3b82f6", // Blue
@@ -33,7 +33,7 @@ export const getDemandGraphSeries = (
   // 2. Stacked Column - Predicted Demand Sum (Anticipation) - Hat/Top
   if (hasNonZeroData(computedSums.aryDemandAnticipationSum)) {
     series.push({
-      name: t("predictedDemand"),
+      name: t("demand-graph:predictedDemand"),
       type: "column",
       data: computedSums.aryDemandAnticipationSum.map((v) => v ?? 0),
       color: "#bae6fd", // Light Blue
@@ -45,7 +45,7 @@ export const getDemandGraphSeries = (
   // 3. Line Chart - Target Demand Sum (Desired)
   if (hasNonZeroData(computedSums.aryDemandDesiredSum)) {
     series.push({
-      name: t("targetDemandShort"),
+      name: t("demand-graph:targetDemandShort"),
       type: "spline",
       data: computedSums.aryDemandDesiredSum.map((v) => v ?? 0),
       color: "#38bdf8", // Sky Blue
@@ -57,7 +57,7 @@ export const getDemandGraphSeries = (
   // 4. Line Chart - Instant Value Sum (Ai Value)
   if (computedSums.aryDemandAiValueSum.length > 0) {
     series.push({
-      name: t("instantValue"),
+      name: t("demand-graph:instantValue"),
       type: "spline",
       data: computedSums.aryDemandAiValueSum.map((v) => v ?? 0),
       color: "#2563eb", // Darker Blue
@@ -69,7 +69,7 @@ export const getDemandGraphSeries = (
   // 5. Alarm Levels (1-4)
   if (hasNonZeroData(computedSums.aryAlertLv1ValueSum)) {
     series.push({
-      name: t("alarmLevel1"),
+      name: t("detail.alarmSettings.alarmLevel1"),
       type: "line",
       data: computedSums.aryAlertLv1ValueSum.map((v) => v ?? 0),
       color: "#facc15", // Yellow
@@ -80,7 +80,7 @@ export const getDemandGraphSeries = (
   }
   if (hasNonZeroData(computedSums.aryAlertLv2ValueSum)) {
     series.push({
-      name: t("alarmLevel2"),
+      name: t("detail.alarmSettings.alarmLevel2"),
       type: "line",
       data: computedSums.aryAlertLv2ValueSum.map((v) => v ?? 0),
       color: "#f97316", // Orange
@@ -90,7 +90,7 @@ export const getDemandGraphSeries = (
   }
   if (hasNonZeroData(computedSums.aryAlertLv3ValueSum)) {
     series.push({
-      name: t("alarmLevel3"),
+      name: t("detail.alarmSettings.alarmLevel3"),
       type: "line",
       data: computedSums.aryAlertLv3ValueSum.map((v) => v ?? 0),
       color: "#ea580c", // Dark Orange
@@ -100,7 +100,7 @@ export const getDemandGraphSeries = (
   }
   if (hasNonZeroData(computedSums.aryAlertLv4ValueSum)) {
     series.push({
-      name: t("alarmLevel4"),
+      name: t("detail.alarmSettings.alarmLevel4"),
       type: "line",
       data: computedSums.aryAlertLv4ValueSum.map((v) => v ?? 0),
       color: "#ef4444", // Red

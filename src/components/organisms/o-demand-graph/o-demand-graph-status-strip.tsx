@@ -46,6 +46,7 @@ const levelToStatusType = (level: number): DemandStatusItem["type"] => {
 export const ODemandGraphStatusStrip = ({
   duration,
   alertLevelArrays,
+  unit = "",
 }: DemandGraphStatusStripProps) => {
   const { t } = useTranslation("demand-graph");
 
@@ -81,7 +82,7 @@ export const ODemandGraphStatusStrip = ({
         {legendItems.map((item) => (
           <div key={item.type} className="flex items-center gap-2">
             <div className={cn("w-4 h-4", STATUS_COLORS[item.type])} />
-            <Caption className="text-muted-foreground">{t(item.labelKey)}</Caption>
+            <Caption className="text-muted-foreground">{t(item.labelKey, { unit })}</Caption>
           </div>
         ))}
       </div>

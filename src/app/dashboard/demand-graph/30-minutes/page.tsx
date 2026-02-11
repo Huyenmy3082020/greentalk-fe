@@ -40,6 +40,16 @@ export default function DemandGraph30MinutesPage() {
     demandType: MenuId.DEMAND_30,
   });
 
+  const activePoints = useMemo(() => {
+    if (pointSelectedList && pointSelectedList.length > 0) {
+      return pointSelectedList;
+    }
+    if (favoritePointData) {
+      return getFavoritePoints(favoritePointData);
+    }
+    return [];
+  }, [pointSelectedList, favoritePointData]);
+
   useEffect(() => {
     if (!hasInitFavoriteByScreen[MenuId.DEMAND_30] && favoritePointData) {
       const favoritePoints = getFavoritePoints(favoritePointData);
@@ -47,26 +57,20 @@ export default function DemandGraph30MinutesPage() {
     }
   }, [hasInitFavoriteByScreen, favoritePointData, addPointsByScreen]);
 
-  const isDataReady = useMemo(
-    () =>
-      hasInitFavoriteByScreen[MenuId.DEMAND_30] &&
-      pointSelectedList &&
-      pointSelectedList.length > 0,
-    [hasInitFavoriteByScreen, pointSelectedList],
-  );
+  const isDataReady = activePoints.length > 0;
 
   const queryDatetime = timeMode === "past" && selectedTime ? selectedTime : "";
 
   const { data: demandTime, refetch } = useDemandTimeQuery(
     {
       demandType: MenuId.DEMAND_30,
-      pointIds: pointSelectedList?.map((point) => point.pointId) ?? [],
+      pointIds: activePoints.map((point) => point.pointId) ?? [],
       datetime: queryDatetime,
       typeGraph: timeMode === "past" ? 1 : 0,
     } as DemandQueryParams,
     {
       refetchInterval: timeMode === "current" ? 60000 : false,
-      enabled: isDataReady && (pointSelectedList?.length ?? 0) > 0,
+      enabled: isDataReady,
     },
   );
 
@@ -145,7 +149,7 @@ export default function DemandGraph30MinutesPage() {
         viewImageChangeFlag={demandTime?.viewImageChangeFlag}
         predictedDemandAlertLevel={predictedDemandAlertLevel}
         isCurrentInstantWarning={isCurrentInstantWarning}
-        unit={demandTime?.arrayPointUnitBase[0] ?? ""}
+        unit={demandTime?.arrayPointUnitBase?.[0] ?? ""}
       />
 
       <Subtitle1 className="text-foreground">{t("trendGraph")}</Subtitle1>
@@ -182,6 +186,7 @@ export default function DemandGraph30MinutesPage() {
             demandTime?.arrayAlertLevel4 || [],
             demandTime?.arrayAlertLevel5 || [],
           ].filter((arr) => arr.length > 0)}
+          unit={demandTime?.arrayPointUnitBase[0] ?? ""}
         />
       </div>
     </div>

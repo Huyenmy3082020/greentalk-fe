@@ -112,7 +112,6 @@ export const usePointSelectStore = create<PointSelectStore>()(
       storage: createJSONStorage(() => sessionStorage),
       partialize: (state) => ({
         pointsByScreen: state.pointsByScreen,
-        hasInitFavoriteByScreen: state.hasInitFavoriteByScreen,
       }),
     },
   ),
