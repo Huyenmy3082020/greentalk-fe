@@ -1,3 +1,4 @@
+import { ChevronUp } from "lucide-react";
 import React from "react";
 import { useTranslation } from "react-i18next";
 import { useShallow } from "zustand/shallow";
@@ -14,6 +15,7 @@ import {
 } from "@/components/molecules/m-popup/m-comparison-date-popup";
 import { Card, CardAction, CardContent, CardHeader } from "@/components/ui/card";
 import { formatDateTime } from "@/lib/helpers";
+import { cn } from "@/lib/utils";
 import { useODActualQuery } from "@/services/hooks";
 import { useComparisonDateStore } from "@/stores";
 import { MenuId, type DemandPointSelect } from "@/types";
@@ -24,6 +26,8 @@ interface Props {
 export const OfficialDemandActual = ({ currentPointSelected }: Props) => {
   const { t } = useTranslation("official-demand");
   const chartRef = React.useRef<HighchartsReact.RefObject>(null);
+
+  const [showChart, setShowChart] = React.useState(true);
 
   const { comparisonDatesByScreen } = useComparisonDateStore(
     useShallow((state) => ({
@@ -77,13 +81,21 @@ export const OfficialDemandActual = ({ currentPointSelected }: Props) => {
 
   return (
     <div className="space-y-2">
-      <H6>
-        {t("actual.title", {
-          pointName: currentPointSelected?.pointName || "",
-          date: data?.actualDate ? formatDateTime(data?.actualDate, "MONTH_DATE") : "--～--",
-        })}
-      </H6>
-      <Card className="py-4 border-none">
+      <div className="flex justify-between" onClick={() => setShowChart(!showChart)}>
+        <H6>
+          {t("actual.title", {
+            pointName: currentPointSelected?.pointName || "",
+            date: data?.actualDate ? formatDateTime(data?.actualDate, "MONTH_DATE") : "--～--",
+          })}
+        </H6>
+        <ChevronUp
+          className={cn(
+            "siz-6 text-gray-400 transition-all",
+            !showChart ? "rotate-180" : "rotate-0",
+          )}
+        />
+      </div>
+      <Card className={cn("py-4 border-none", !showChart ? "hidden" : "flex")}>
         <CardHeader className="px-4">
           <CardAction>
             <AButton onClick={handleOpenComparison}>{t("actual.comparisonDate")}</AButton>

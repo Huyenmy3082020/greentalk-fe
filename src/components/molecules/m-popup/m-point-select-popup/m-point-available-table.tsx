@@ -14,6 +14,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { useTable } from "@/hooks";
 import { EMPTY_DATA } from "@/lib/constants";
 import { formatDateTime } from "@/lib/helpers";
+import { notification } from "@/lib/notification";
 import { useDemandPointsSelectQuery, usePointGroupQuery } from "@/services/hooks";
 import {
   DayRadioValue,
@@ -25,14 +26,18 @@ import {
 interface Props {
   isSelectDate?: boolean;
   demandType: MenuIdType;
-  selectedPointIds: Set<number>;
+  maxPointSelected: number;
+  selectedPoints: DemandPointSelect[];
   onAddPoint: (point: DemandPointSelect) => boolean;
+  isCheckUnit: boolean;
 }
 export const MPointAvailableTable = ({
   isSelectDate,
   demandType,
-  selectedPointIds,
+  selectedPoints,
+  maxPointSelected,
   onAddPoint,
+  isCheckUnit,
 }: Props) => {
   const { t } = useTranslation("point-select-popup");
 
@@ -47,6 +52,11 @@ export const MPointAvailableTable = ({
   const { data: demandPointData, isLoading: isDemandPointLoading } = useDemandPointsSelectQuery({
     queryParams: { ...queryParams, date: queryParams.date },
   });
+
+  const selectedPointIds = React.useMemo(() => {
+    if (selectedPoints.length === 0) return new Set([]);
+    return new Set(selectedPoints.map((p) => p.pointId));
+  }, [selectedPoints]);
 
   const handleGroupChange = (value: string) => {
     setQueryParams((prev) => ({ ...prev, groupId: value ? Number(value) : undefined }));
@@ -76,10 +86,22 @@ export const MPointAvailableTable = ({
 
   const handleAddPoint = React.useCallback(
     (row: Row<DemandPointSelect>) => {
+      if (selectedPoints.length >= maxPointSelected) {
+        notification.error(t("maxPointSelected", { number: maxPointSelected }));
+        return;
+      }
+
       const currentPoint = row.original;
+
+      const firstUnit = currentPoint.unitName;
+      const allSameUnit = selectedPoints.every((p) => p.unitName === firstUnit);
+      if (!allSameUnit) {
+        notification.error("sameUnit");
+        return;
+      }
       onAddPoint(currentPoint);
     },
-    [onAddPoint],
+    [t, maxPointSelected, selectedPoints, onAddPoint],
   );
 
   const columns = React.useMemo<ColumnDef<DemandPointSelect>[]>(
@@ -104,6 +126,11 @@ export const MPointAvailableTable = ({
     data: availablePoints ?? [],
     columns,
     pageCount: 1,
+    initialState: {
+      columnVisibility: {
+        unitName: isCheckUnit,
+      },
+    },
   });
 
   return (

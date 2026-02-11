@@ -7,6 +7,7 @@ import { getPowerChartOptions } from "./power-chart-options";
 import { getDefaultPowerChartOptions } from "./power-chart.helper";
 
 import { useComposedRefs } from "@/lib/compose-refs";
+import { EMPTY_SERIES } from "@/lib/constants";
 import { ODChartColor, type ODProcessedPowerData } from "@/types";
 
 interface Props {
@@ -68,7 +69,7 @@ export const PowerChart = React.forwardRef<HighchartsReact.RefObject, Props>(
           data: [
             {
               x: timestamp,
-              title: t("power.owe"),
+              title: EMPTY_SERIES,
             },
           ],
           shape: "squarepin",

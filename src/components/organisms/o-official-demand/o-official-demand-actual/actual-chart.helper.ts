@@ -93,7 +93,7 @@ export const getActualChartSeries = (
 
   // ===== Series 1: Target (Line) =====
   if (data.arrayDesiredValueActual && data.arrayDesiredValueActual.length > 0) {
-    series.push({
+    series.splice(1, 0, {
       id: ODActualSeriesOrder.target,
       type: "line",
       name: labels.target,

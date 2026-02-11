@@ -6,6 +6,7 @@ import { getCautionStyle } from "./o-official-demand.helper";
 import { ARadioGroup, type ARadioItem } from "@/components/atoms/a-radio-group";
 import { MPointSelectPopup } from "@/components/molecules/m-popup/m-point-select-popup";
 import { Card, CardContent } from "@/components/ui/card";
+import { MAX_SELECTED_POINTS_OFFICIAL } from "@/lib/constants";
 import { cn } from "@/lib/utils";
 import { useODBaseQuery } from "@/services/hooks";
 import { type DemandPointSelect } from "@/types";
@@ -77,6 +78,8 @@ export const OfficialDemandHeader = ({
             classNames={{
               trigger: "max-sm:self-start",
             }}
+            isCheckUnit={false}
+            maxPointSelected={MAX_SELECTED_POINTS_OFFICIAL}
           />
         )}
 

@@ -9,5 +9,7 @@
   "unitName": "単位",
   "dateAndTime": "日時",
   "today": "当日",
-  "dateSpecification": "日付指定"
+  "dateSpecification": "日付指定",
+  "maxPointSelected": "選択済ポイントは{{number}}つまでしか設定できません。",
+  "sameUnit": "同じ単位を選択してください。"
 }

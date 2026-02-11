@@ -20,6 +20,7 @@ interface Props {
   onRemovePoint: (pointId: number) => void;
   onAddPointsFavorite: (point: DemandPointSelect[]) => void;
   demandType: MenuIdType;
+  isCheckUnit: boolean;
 }
 export const MPointSelectedTable = ({
   demandType,
@@ -27,6 +28,7 @@ export const MPointSelectedTable = ({
   selectedPoints,
   onRemovePoint,
   onAddPointsFavorite,
+  isCheckUnit,
 }: Props) => {
   const { t } = useTranslation("point-select-popup");
 
@@ -77,6 +79,11 @@ export const MPointSelectedTable = ({
     data: selectedPoints,
     columns,
     pageCount: 1,
+    initialState: {
+      columnVisibility: {
+        unitName: isCheckUnit,
+      },
+    },
   });
 
   return (

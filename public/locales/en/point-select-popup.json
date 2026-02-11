@@ -9,5 +9,7 @@
   "unitName": "Unit",
   "dateAndTime": "Date and Time",
   "today": "Today",
-  "dateSpecification": "Date Selection"
+  "dateSpecification": "Date Selection",
+  "maxPointSelected": "You can only set up to {{5}} selected points.",
+  "sameUnit": "Please select the same units."
 }

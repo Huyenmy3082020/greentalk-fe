@@ -3,7 +3,6 @@ import { X } from "lucide-react";
 import React, { Fragment } from "react";
 import { useTranslation } from "react-i18next";
 
-import { AButton } from "../a-button";
 import { AFieldLabel } from "../a-field";
 
 import type { ASelectEmptyProps, ASelectMenuProps, ASelectProps } from "./a-select.types";
@@ -82,7 +81,7 @@ export const ASelect = React.forwardRef(
   ) => {
     const hasItems = options && options.length > 0;
 
-    const handleClear = (e: React.MouseEvent<HTMLButtonElement>) => {
+    const handleClear = (e: React.MouseEvent<HTMLDivElement>) => {
       e.stopPropagation();
       e.preventDefault();
       onChange?.("");
@@ -165,9 +164,7 @@ export const ASelect = React.forwardRef(
           >
             <SelectValue placeholder={placeholder} />
             {clearable && !!value && (
-              <AButton
-                variant="ghost"
-                size="sm"
+              <div
                 className="h-auto p-1!"
                 onPointerDown={(e) => {
                   e.stopPropagation();
@@ -176,7 +173,7 @@ export const ASelect = React.forwardRef(
                 onClick={handleClear}
               >
                 <X className="size-4" />
-              </AButton>
+              </div>
             )}
           </SelectTrigger>
           <SelectContent>

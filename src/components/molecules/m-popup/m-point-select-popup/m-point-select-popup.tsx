@@ -21,6 +21,8 @@ type MPointSelectPopupProps = {
   onSelected?: (points: DemandPointSelect[]) => void;
   isFavorite?: boolean;
   isSelectDate?: boolean;
+  maxPointSelected: number;
+  isCheckUnit?: boolean; // true: display unit columns and check duplicate unit
 } & ADialogProps;
 
 export const MPointSelectPopup = ({
@@ -30,6 +32,8 @@ export const MPointSelectPopup = ({
   onSelected,
   isFavorite = false,
   isSelectDate = false,
+  maxPointSelected,
+  isCheckUnit = true,
   ...props
 }: MPointSelectPopupProps) => {
   const location = useLocation();
@@ -51,11 +55,6 @@ export const MPointSelectPopup = ({
       })),
     );
 
-  const selectedPointIds = React.useMemo(() => {
-    if (selectedPoints.length === 0) return new Set([]);
-    return new Set(selectedPoints.map((p) => p.pointId));
-  }, [selectedPoints]);
-
   const handleConfirm = () => {
     confirmSelection();
     onSelected?.(selectedPoints);
@@ -73,7 +72,9 @@ export const MPointSelectPopup = ({
       title={t("title")}
       onOpenChange={onOpenChange}
       onConfirm={handleConfirm}
+      onCancel={() => onOpenChange?.(false)}
       confirmText={t("selectionFinished")}
+      showCancelButton={false}
       className={cn(
         "max-w-[calc(100%-32px)] sm:max-w-[min(90vw,1214px)] max-h-[calc(100vh-32px)] overflow-auto min-h-[566px] flex flex-col",
         className,
@@ -88,12 +89,15 @@ export const MPointSelectPopup = ({
           onRemovePoint={removePoint}
           onAddPointsFavorite={addPointsFavorite}
           isFavorite={isFavorite}
+          isCheckUnit={isCheckUnit}
         />
         <MPointAvailableTable
           demandType={demandType}
           isSelectDate={isSelectDate}
           onAddPoint={addPoint}
-          selectedPointIds={selectedPointIds}
+          selectedPoints={selectedPoints}
+          maxPointSelected={maxPointSelected}
+          isCheckUnit={isCheckUnit}
         />
       </div>
     </ADialog>
