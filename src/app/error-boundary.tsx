@@ -1,3 +1,4 @@
+import React from "react";
 import { useTranslation } from "react-i18next";
 import { isRouteErrorResponse, useNavigate, useRouteError } from "react-router";
 
@@ -37,13 +38,14 @@ const ErrorBoundary = () => {
 
   const { title, errorId, message } = getErrorInfo();
   const handleBackToLogin = async () => {
-    if (!isAuthenticated) {
-      navigate(ROUTES.AUTH.LOGIN, { replace: true });
-      return;
-    }
-    await logout();
     navigate(ROUTES.AUTH.LOGIN, { replace: true });
   };
+
+  React.useEffect(() => {
+    if (!isAuthenticated) return;
+    logout();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [isAuthenticated]);
   return (
     <div className="flex min-h-screen flex-col bg-background text-foreground">
       {/* Header */}

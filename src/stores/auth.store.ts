@@ -7,7 +7,7 @@ import { storeRegistry } from "./store-registry";
 import type { MenuList } from "@/types";
 import type { AuthActions, AuthState } from "@/types/auth.types";
 
-import { STORAGE_KEYS } from "@/lib/configs";
+import { QUERY_KEYS, STORAGE_KEYS } from "@/lib/configs";
 import { queryClient } from "@/providers/query-client";
 
 type AuthStore = AuthState & AuthActions;
@@ -51,6 +51,15 @@ export const useAuthStore = create<AuthStore>()(
         }),
 
       clearAuthStorage: () => {
+        /** Save time call alarm search popup last */
+        const lastFetchedAt = queryClient.getQueryState(
+          QUERY_KEYS.ALARM.SEARCH_POPUP,
+        )?.dataUpdatedAt;
+
+        if (lastFetchedAt) {
+          localStorage.setItem(STORAGE_KEYS.ALARM_LAST_FETCHED_AT, String(lastFetchedAt));
+        }
+
         queryClient.cancelQueries();
         queryClient.clear();
         // Clear persist storage manually

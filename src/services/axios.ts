@@ -174,18 +174,13 @@ axiosInstance.interceptors.response.use(
     }
 
     if (statusCode >= 500) {
-      /** Logout If logged in  */
-      if (useAuthStore.getState().isAuthenticated) {
-        router.navigate(ROUTES.SYSTEM_ERROR, {
-          replace: true,
-          state: {
-            message: error.response?.data,
-            error: error.response?.error,
-          },
-        });
-        await authService.logout();
-        storeRegistry.resetAll();
-      }
+      router.navigate(ROUTES.SYSTEM_ERROR, {
+        replace: true,
+        state: {
+          message: error.response?.data,
+          error: error.response?.error,
+        },
+      });
       return Promise.reject(error);
     }
     return Promise.reject(error);
