@@ -12,7 +12,7 @@ import { usePointGroupQuery, useUnitListQuery, usePointTypeListQuery } from "@/s
 interface Props {
   open?: boolean;
   filter: PointInfoListRequest;
-  onFilter: (filter: PointInfoListRequest) => void;
+  onFilter: <K extends keyof PointInfoListRequest>(key: K, value: PointInfoListRequest[K]) => void;
   onRest: () => void;
   onOpenChange?: (open: boolean) => void;
 }
@@ -23,8 +23,6 @@ export const OPointInfoFilter = ({ filter, open, onFilter, onRest, onOpenChange 
   const { data: pointGroups } = usePointGroupQuery();
   const { data: pointTypes } = usePointTypeListQuery({});
   const { data: units } = useUnitListQuery({});
-
-  const [filterPoint, setFilterPoint] = React.useState<PointInfoListRequest>(filter);
 
   const pointGroupOptions: ASelectOption[] = React.useMemo(() => {
     if (!pointGroups || pointGroups?.length === 0) return [];
@@ -56,33 +54,18 @@ export const OPointInfoFilter = ({ filter, open, onFilter, onRest, onOpenChange 
   }, [units]);
 
   /**
-   * Apply current filter selections.
-   * @param _unused - No params.
-   */
-  const handleApply = () => {
-    onFilter(filterPoint);
-  };
-
-  /**
    * Reset filter selections (UI + URL state).
    * @param _unused - No params.
    */
   const handleReset = () => {
-    setFilterPoint({ ...filter, group: "", typeList: [], unitIds: [] });
     onRest();
   };
-
-  React.useEffect(() => {
-    if (!open) return;
-    setFilterPoint(filter);
-  }, [open, filter]);
 
   return (
     <MCardFilter
       open={open}
       onOpenChange={onOpenChange}
       onReset={handleReset}
-      onApply={handleApply}
       classNames={{
         content: "grid-cols-3",
       }}
@@ -91,8 +74,8 @@ export const OPointInfoFilter = ({ filter, open, onFilter, onRest, onOpenChange 
         id="group"
         label={t("group")}
         placeholder={t("group")}
-        value={filterPoint.group}
-        onChange={(value) => setFilterPoint((prev) => ({ ...prev, group: value }))}
+        value={filter.group}
+        onChange={(value) => onFilter("group", value)}
         options={pointGroupOptions}
         clearable
         classNames={{
@@ -103,10 +86,11 @@ export const OPointInfoFilter = ({ filter, open, onFilter, onRest, onOpenChange 
         id="typeList"
         label={t("pointType")}
         placeholder={t("pointType")}
-        onChange={(selected: string[]) =>
-          setFilterPoint((prev) => ({ ...prev, typeList: selected.map((type) => parseInt(type)) }))
-        }
-        selected={filterPoint.typeList.map((type) => type.toString())}
+        onChange={(selected: string[]) => {
+          const typeList = selected.map((type) => parseInt(type));
+          onFilter("typeList", typeList);
+        }}
+        selected={filter.typeList.map((type) => type.toString())}
         options={pointTypeOptions}
         showSearch={false}
         classNames={{
@@ -117,13 +101,11 @@ export const OPointInfoFilter = ({ filter, open, onFilter, onRest, onOpenChange 
         id="unitIds"
         label={t("unit")}
         placeholder={t("unit")}
-        onChange={(selected: string[]) =>
-          setFilterPoint((prev) => ({
-            ...prev,
-            unitIds: selected.map((unitId) => parseInt(unitId)),
-          }))
-        }
-        selected={filterPoint.unitIds.map((unitId) => unitId.toString())}
+        onChange={(selected: string[]) => {
+          const unitIds = selected.map((unitId) => parseInt(unitId));
+          onFilter("unitIds", unitIds);
+        }}
+        selected={filter.unitIds.map((unitId) => unitId.toString())}
         options={unitOptions}
         showSearch={false}
         classNames={{

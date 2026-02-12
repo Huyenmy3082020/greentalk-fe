@@ -10,22 +10,28 @@ import { useTranslation } from "react-i18next";
 import type { PointInfoListRequest } from "@/types";
 
 import { Body1 } from "@/components/atoms/a-typography";
-import { OPointInfoStatistics, OPointInfoTable } from "@/components/organisms/o-point-info";
+import {
+  OPointInfoStatistics,
+  OPointInfoTable,
+  initSearchParams,
+} from "@/components/organisms/o-point-info";
 import { formatDateTime } from "@/lib/helpers";
 import { usePointInfoListQuery } from "@/services/hooks";
 
 export default function PointInfoPage() {
   const { t } = useTranslation("point-info");
 
-  const [filter, setFilter] = useQueryStates<UseQueryStatesKeysMap<PointInfoListRequest>>({
-    keyword: parseAsString.withDefault(""),
-    group: parseAsString.withDefault(""),
-    typeList: parseAsArrayOf(parseAsInteger, ";").withDefault([]),
-    unitIds: parseAsArrayOf(parseAsInteger, ";").withDefault([]),
-  });
+  const [queryParams, setQueryParams] = useQueryStates<UseQueryStatesKeysMap<PointInfoListRequest>>(
+    {
+      keyword: parseAsString.withDefault(initSearchParams.keyword),
+      group: parseAsString.withDefault(initSearchParams.group),
+      typeList: parseAsArrayOf(parseAsInteger, ";").withDefault(initSearchParams.typeList),
+      unitIds: parseAsArrayOf(parseAsInteger, ";").withDefault(initSearchParams.unitIds),
+    },
+  );
 
   const { data, statistics, lastUpdate, isLoading } = usePointInfoListQuery(
-    filter as PointInfoListRequest,
+    queryParams as PointInfoListRequest,
   );
 
   return (
@@ -45,8 +51,8 @@ export default function PointInfoPage() {
       <OPointInfoTable
         data={data}
         isLoading={isLoading}
-        filter={filter as PointInfoListRequest}
-        setFilter={setFilter}
+        queryParams={queryParams as PointInfoListRequest}
+        setQueryParams={setQueryParams}
       />
     </div>
   );
