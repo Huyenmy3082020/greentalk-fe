@@ -1,0 +1,22 @@
+{
+  "title": "トレンドグラフ",
+  "lastUpdated": "最終変更日",
+  "displayTime": "表示時刻",
+  "current": "現在",
+  "past": "過去",
+  "time": "時間",
+  "display": "表示",
+  "displayMethod": "表示方法",
+  "pointSelect": "ポイント選択",
+  "pointGroup": "ポイントグループ",
+  "scale": "スケール",
+  "auto": "オート",
+  "maxValue": "最大値",
+  "minValue": "最小値",
+  "graduation": "目盛",
+  "byPoint": "ポイント別",
+  "zoom": "Zoom",
+  "selectTime": "時間を選択",
+  "selectGroup": "グループを選択",
+  "min": "分"
+}

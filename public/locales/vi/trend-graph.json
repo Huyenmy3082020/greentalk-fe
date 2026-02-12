@@ -1,0 +1,22 @@
+{
+  "title": "Biểu đồ xu hướng",
+  "lastUpdated": "Cập nhật lần cuối",
+  "displayTime": "Thời gian hiển thị",
+  "current": "Hiện tại",
+  "past": "Quá khứ",
+  "time": "Thời gian",
+  "display": "Hiển thị",
+  "displayMethod": "Phương thức hiển thị",
+  "pointSelect": "Chọn điểm",
+  "pointGroup": "Nhóm điểm",
+  "scale": "Tỉ lệ",
+  "auto": "Tự động",
+  "maxValue": "Giá trị lớn nhất",
+  "minValue": "Giá trị nhỏ nhất",
+  "graduation": "Vạch chia",
+  "byPoint": "Theo điểm",
+  "zoom": "Zoom",
+  "selectTime": "Chọn thời gian",
+  "selectGroup": "Chọn nhóm",
+  "min": "phút"
+}

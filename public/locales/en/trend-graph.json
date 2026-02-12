@@ -1,0 +1,22 @@
+{
+  "title": "Trend Graph",
+  "lastUpdated": "Last Updated",
+  "displayTime": "Display Time",
+  "current": "Current",
+  "past": "Past",
+  "time": "Time",
+  "display": "Display",
+  "displayMethod": "Display Method",
+  "pointSelect": "Point Selection",
+  "pointGroup": "Point Group",
+  "scale": "Scale",
+  "auto": "Auto",
+  "maxValue": "Max Value",
+  "minValue": "Min Value",
+  "graduation": "Graduation",
+  "byPoint": "By Point",
+  "zoom": "Zoom",
+  "selectTime": "Select Time",
+  "selectGroup": "Select Group",
+  "min": "min"
+}
