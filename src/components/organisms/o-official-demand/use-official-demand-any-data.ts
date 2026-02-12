@@ -2,14 +2,16 @@ import React, { useState } from "react";
 
 import { getFavoritePoints } from "./o-official-demand.helper";
 
-import { useGetFavoritePointConfig } from "@/services/hooks";
+import { useDemandPointsSelectQuery } from "@/services/hooks";
 import { MenuId, type DemandPointSelect } from "@/types";
 
 export function useOfficialDemandAnyData() {
   const menuId = MenuId.OFFICIAL_DEMAND_ANY;
 
-  const { data: favoritePointData } = useGetFavoritePointConfig({
-    demandType: menuId,
+  const { data: favoritePointData } = useDemandPointsSelectQuery({
+    queryParams: {
+      demandType: menuId,
+    },
   });
 
   const [currentPointSelected, setCurrentPointSelected] = useState<DemandPointSelect>();
