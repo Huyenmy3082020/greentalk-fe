@@ -213,6 +213,7 @@ export function mapPointDetailToUI(point: PointDetailResponse) {
       pulseValue: point.pulseValue,
       pulseValueHour: point.pulseValueHour,
       pulseValueDay: point.pulseValueDay,
+      dataDate: point.dataDate,
     },
   };
 }

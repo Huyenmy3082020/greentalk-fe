@@ -13,28 +13,29 @@ type Props = {
 export const OPointDetailChart = ({ dataChart }: Props) => {
   const chartComponentRef = useRef<HighchartsReact.RefObject>(null);
 
-  const chartData = useMemo<(number | null)[][]>(() => {
+  const parseBackendDate = (dateString: string): number => {
+    const [datePart, timePart] = dateString.split(" ");
+    const [year, month, day] = datePart.split("-").map(Number);
+    const [hour, minute, second] = timePart.split(":").map(Number);
+
+    return Date.UTC(year, month - 1, day, hour, minute, second);
+  };
+
+  const chartData = useMemo<[number, number | null][]>(() => {
     const dates = dataChart?.arrayDataDate;
     const values = dataChart?.arrayValue;
 
     if (!dates || !values || dates.length === 0 || values.length === 0) {
-      const now = new Date();
-      const result: (number | null)[][] = [];
-
-      for (let i = 9; i >= 0; i--) {
-        const time = new Date(now.getTime() - i * 60 * 1000);
-        result.push([time.getTime(), null]);
-      }
-
-      return result;
+      return [];
     }
 
     return dates.map((date, index) => {
       const value = values[index];
-
       const numericValue = value !== null && value !== undefined ? value : null;
 
-      return [new Date(date).getTime(), numericValue];
+      const timestamp = parseBackendDate(date);
+
+      return [timestamp, numericValue];
     });
   }, [dataChart?.arrayDataDate, dataChart?.arrayValue]);
 
@@ -46,6 +47,7 @@ export const OPointDetailChart = ({ dataChart }: Props) => {
       marginLeft: 80,
       marginTop: 30,
     },
+
     title: { text: undefined },
     credits: { enabled: false },
     legend: { enabled: false },
@@ -97,18 +99,23 @@ export const OPointDetailChart = ({ dataChart }: Props) => {
       shadow: true,
       useHTML: true,
       formatter: function () {
+        const timestamp = this.x as number;
+
         if (this.y === null || this.y === undefined) {
           return `
             <div style="padding: 4px 8px;">
-              <b>${Highcharts.dateFormat("%Y-%m-%d %H:%M:%S", this.x as number)}</b><br/>
+              <b>${Highcharts.dateFormat("%Y-%m-%d %H:%M:%S", timestamp)}</b><br/>
               <span style="color: hsl(220, 10%, 50%);">N/A</span>
             </div>
           `;
         }
+
         return `
           <div style="padding: 4px 8px;">
-            <b>${Highcharts.dateFormat("%Y-%m-%d %H:%M:%S", this.x as number)}</b><br/>
-            <span style="color: hsl(142, 70%, 45%); font-weight: 600;">${this.y.toLocaleString()}${dataChart?.dataUnit || ""}</span>
+            <b>${Highcharts.dateFormat("%Y-%m-%d %H:%M:%S", timestamp)}</b><br/>
+            <span style="color: hsl(142, 70%, 45%); font-weight: 600;">
+              ${this.y.toLocaleString()}${dataChart?.dataUnit || ""}
+            </span>
           </div>
         `;
       },

@@ -69,7 +69,7 @@ export function getOPointListTableColumn({
       cell: ({ row }) => {
         const pointType = row?.original?.pointTypeName;
         return (
-          <div className="flex justify-between  gap-2">
+          <div className="flex justify-between gap-2">
             <Body2>{pointType ?? TABLE_CONFIG.cellEmpty}</Body2>
           </div>
         );
@@ -95,7 +95,7 @@ export function getOPointListTableColumn({
         const pointId = point.pointId;
 
         return (
-          <div className="flex justify-between  gap-2">
+          <div className="flex justify-between gap-2">
             {mapPointStatusI18n(point, t)}
 
             {isIcon && (

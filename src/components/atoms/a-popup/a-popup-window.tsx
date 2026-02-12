@@ -27,9 +27,14 @@ const buildWindowFeatures = (
     `scrollbars=${scrollbars ? "yes" : "no"}`,
   ].join(",");
 };
-
 export const APopupWindow = React.forwardRef<APopupWindowHandle, APopupWindowProps>(
-  ({ url, windowName = "popup", windowOptions, children, onOpen, className, ...props }, ref) => {
+  (
+    { url, windowName = "popup", windowOptions, children, onOpen, onClose, className, ...props },
+    ref,
+  ) => {
+    const popupRef = React.useRef<Window | null>(null);
+    const intervalRef = React.useRef<number | null>(null);
+
     const handleClick = React.useCallback(() => {
       const defaults: Required<NonNullable<APopupWindowProps["windowOptions"]>> = {
         width: 680,
@@ -61,9 +66,26 @@ export const APopupWindow = React.forwardRef<APopupWindowHandle, APopupWindowPro
         left,
         top,
       });
+
       const popupWindow = window.open(url, windowName, features);
+
+      if (!popupWindow) return;
+
+      popupRef.current = popupWindow;
+
       onOpen?.(popupWindow);
-    }, [url, windowName, windowOptions, onOpen]);
+
+      intervalRef.current = window.setInterval(() => {
+        if (popupWindow.closed) {
+          if (intervalRef.current) {
+            clearInterval(intervalRef.current);
+          }
+          intervalRef.current = null;
+          popupRef.current = null;
+          onClose?.();
+        }
+      }, 500);
+    }, [url, windowName, windowOptions, onOpen, onClose]);
 
     React.useImperativeHandle(
       ref,
@@ -72,6 +94,14 @@ export const APopupWindow = React.forwardRef<APopupWindowHandle, APopupWindowPro
       }),
       [handleClick],
     );
+
+    React.useEffect(() => {
+      return () => {
+        if (intervalRef.current) {
+          clearInterval(intervalRef.current);
+        }
+      };
+    }, []);
 
     return (
       <AButton

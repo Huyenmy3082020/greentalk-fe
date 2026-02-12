@@ -25,7 +25,6 @@ const mapFallbackText = (value?: number | null, t?: TFunction) => {
 };
 
 const mapDigitalValueText = (v?: number | null, t?: TFunction) => {
-  console.log(v);
   if (v === 3) return "ON";
   if (v === 4) return "OFF";
   return t?.("pointsStatus.abnormal");
@@ -56,7 +55,6 @@ const StatusBadgePointType = ({
   extraText,
   t,
 }: StatusBadgeProps) => {
-  console.log(label, value, color, backColor, extraText, t);
   return (
     <div className="flex items-center gap-1 text-sm">
       <span className="text-foreground">{label}:</span>
@@ -90,7 +88,7 @@ export function mapPointStatusI18n(point: PointListPage, t: TFunction): React.Re
 
 function resolveDigitalPointStatus(point: PointListPage, t: TFunction): React.ReactNode {
   const type = point.pointTypeName ?? "";
-  console.log(type);
+
   return (
     <div className="flex flex-col gap-1">
       {/* DI */}
@@ -129,7 +127,7 @@ function resolveDigitalPointStatus(point: PointListPage, t: TFunction): React.Re
         />
       )}
       {/* DI_IDT */}
-      {type === PointType.IDI && <Body2>{EMPTY_DATA}</Body2>}{" "}
+      {type === PointType.iDI && <Body2>{EMPTY_DATA}</Body2>}{" "}
       {type === PointType.DI_DO_IDI && (
         <>
           {/* DI */}

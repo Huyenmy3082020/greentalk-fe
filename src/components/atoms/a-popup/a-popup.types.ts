@@ -43,6 +43,8 @@ export type APopupWindowProps = {
   children?: React.ReactNode;
   /** Callback fired when the popup window is opened. */
   onOpen?: (window: Window | null) => void;
+  /** Callback fired when the popup window is closed. */
+  onClose?: () => void;
 } & Omit<AButtonProps, "onClick">;
 
 export type APopupWindowHandle = {

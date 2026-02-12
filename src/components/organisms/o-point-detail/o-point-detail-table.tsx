@@ -21,16 +21,20 @@ export const OPointDetailTable = ({ data, pointType }: OPointDetailTableProps) =
   );
 
   const { table } = useTable<PointListPage>({
-    data,
+    data: data,
     columns,
     pageCount: 1,
-    getRowId: (row) => String(row.pointId),
+    getRowId: (row) => String(row.pointId) + String(row.pointTypeName),
+    shallow: false,
+    clearOnDefault: true,
     defaultColumn: {
       minSize: 60,
       maxSize: 800,
     },
   });
-
-  console.log(data);
-  return <ATable table={table} withPagination={false} />;
+  return (
+    <div className="w-full max-h-[500px] overflow-y-auto overflow-x-auto">
+      <ATable table={table} withPagination={false} />
+    </div>
+  );
 };
