@@ -35,8 +35,8 @@
   },
   "validation": {
     "required": "Please enter a value",
-    "decimalLimit": "The value must have a maximum of {{integer}} integer digits and {{decimal}} decimal digits",
-    "invalidChars": "The value must not contain special characters"
+    "decimalLimit": "The after modifying value can be entered up to {{integer}} digits for integer and {{decimal}} digits for decimal",
+    "maxLength": "After Modifying Value must not exceed 12 characters"
   },
   "result": {
     "success": "Successful",

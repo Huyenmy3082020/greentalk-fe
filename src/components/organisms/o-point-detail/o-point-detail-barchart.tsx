@@ -2,94 +2,63 @@ import Highcharts from "highcharts/highstock";
 import HighchartsReact from "highcharts-react-official";
 import React from "react";
 
-import type { PointPulseDataHourly } from "@/types";
-
 import { Card, CardContent } from "@/components/ui/card";
 
 interface ColumnChartProps {
-  data: PointPulseDataHourly[];
+  arrayValue: number[] | null;
+  arrayTime: string[] | null;
 }
 
 const DEFAULT_CONFIG = {
   pointName: "使用電力量",
   dataUnit: "kWh",
   graphColor: "var(--chart-3)",
-  timingHourly: 30,
   lostDataLabel: "N/A",
 } as const;
 
-function parseDateTime(isoDateStr: string): number {
-  const date = new Date(isoDateStr);
-
-  if (isoDateStr.length === 10) {
-    return Date.UTC(date.getFullYear(), date.getMonth(), date.getDate(), 0, 0, 0);
-  }
-
-  return Date.UTC(
-    date.getUTCFullYear(),
-    date.getUTCMonth(),
-    date.getUTCDate(),
-    date.getUTCHours(),
-    0,
-    0,
-  );
-}
-
-export const OPointDetailColumnChart: React.FC<ColumnChartProps> = ({ data }) => {
+export const OPointDetailColumnChart: React.FC<ColumnChartProps> = ({ arrayValue, arrayTime }) => {
   const chartRef = React.useRef<HighchartsReact.RefObject>(null);
-  const { pointName, dataUnit, graphColor, lostDataLabel, timingHourly } = DEFAULT_CONFIG;
+  const { pointName, dataUnit, graphColor, lostDataLabel } = DEFAULT_CONFIG;
 
   const chartData = React.useMemo(() => {
-    if (!data || data.length === 0) {
-      const now = new Date();
-      const currentMinute = now.getUTCMinutes();
-      const targetHour =
-        currentMinute < timingHourly ? now.getUTCHours() - 2 : now.getUTCHours() - 1;
-      const newest = Date.UTC(
-        now.getUTCFullYear(),
-        now.getUTCMonth(),
-        now.getUTCDate(),
-        targetHour,
-        0,
-        0,
-      );
-
-      const result: Array<[number, number | null]> = [];
-      for (let i = 23; i >= 0; i--) {
-        const ts = newest - i * 3600000;
-        result.push([ts, null]);
-      }
-      return result;
+    if (!arrayTime || !arrayValue || arrayTime.length === 0) {
+      return [];
     }
 
-    const map = new Map<number, number | null>();
-
-    data.forEach((item) => {
-      map.set(parseDateTime(item.dataDate), item.pulseValueHour ?? null);
-    });
-
-    const now = new Date();
-    const currentMinute = now.getUTCMinutes();
-    const targetHour = currentMinute < timingHourly ? now.getUTCHours() - 2 : now.getUTCHours() - 1;
-
-    const newest = Date.UTC(
-      now.getUTCFullYear(),
-      now.getUTCMonth(),
-      now.getUTCDate(),
-      targetHour,
-      0,
-      0,
-    );
-
     const result: Array<[number, number | null]> = [];
+    const now = new Date();
+    const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    const yesterday = new Date(today);
+    yesterday.setDate(yesterday.getDate() - 1);
 
-    for (let i = 23; i >= 0; i--) {
-      const ts = newest - i * 3600000;
-      result.push([ts, map.has(ts) ? map.get(ts)! : null]);
+    for (let i = 0; i < arrayTime.length; i++) {
+      const timeStr = arrayTime[i];
+      const value = arrayValue[i];
+
+      const [hourStr, minuteStr] = timeStr.split(":");
+      const hour = parseInt(hourStr, 10);
+      const minute = parseInt(minuteStr || "0", 10);
+
+      let baseDate = today;
+      if (hour > now.getHours()) {
+        baseDate = yesterday;
+      }
+
+      const timestamp = new Date(
+        baseDate.getFullYear(),
+        baseDate.getMonth(),
+        baseDate.getDate(),
+        hour,
+        minute,
+        0,
+      ).getTime();
+
+      result.push([timestamp, value ?? null]);
     }
 
     return result;
-  }, [data, timingHourly]);
+  }, [arrayTime, arrayValue]);
+
   const options: Highcharts.Options = React.useMemo(() => {
     return {
       chart: {
@@ -100,15 +69,19 @@ export const OPointDetailColumnChart: React.FC<ColumnChartProps> = ({ data }) =>
         marginRight: 20,
         spacing: [10, 10, 10, 10],
       },
-      title: { text: undefined },
-      credits: { enabled: false },
-      legend: { enabled: false },
-
+      title: {
+        text: undefined,
+      },
+      credits: {
+        enabled: false,
+      },
+      legend: {
+        enabled: false,
+      },
       xAxis: {
         type: "datetime",
-        tickInterval: 3600000,
         labels: {
-          format: "{value:%H}",
+          format: "{value:%H:%M}",
           style: {
             color: "var(--muted-foreground)",
             fontSize: "13px",
@@ -120,10 +93,11 @@ export const OPointDetailColumnChart: React.FC<ColumnChartProps> = ({ data }) =>
         lineWidth: 1,
         tickWidth: 0,
       },
-
       yAxis: {
         min: 0,
-        title: { text: undefined },
+        title: {
+          text: undefined,
+        },
         labels: {
           formatter: function () {
             return `${this.value}${dataUnit}`;
@@ -138,7 +112,6 @@ export const OPointDetailColumnChart: React.FC<ColumnChartProps> = ({ data }) =>
         endOnTick: false,
         maxPadding: 0.05,
       },
-
       tooltip: {
         backgroundColor: "var(--popover)",
         borderColor: "var(--border)",
@@ -147,22 +120,17 @@ export const OPointDetailColumnChart: React.FC<ColumnChartProps> = ({ data }) =>
         useHTML: true,
         formatter: function () {
           if (this.y === null || this.y === undefined) {
-            return `
-              <div style="padding: 4px 8px;">
-                <b>${Highcharts.dateFormat("%Y-%m-%d %H:00", this.x as number)}</b><br/>
-                <span style="color: var(--muted-foreground);">${lostDataLabel}</span>
-              </div>
-            `;
+            return `<div style="padding:8px;color:var(--foreground)">
+              <div style="font-weight:600;margin-bottom:4px">${Highcharts.dateFormat("%Y-%m-%d %H:%M", this.x as number)}</div>
+              <div style="color:var(--muted-foreground)">${lostDataLabel}</div>
+            </div>`;
           }
-          return `
-            <div style="padding: 4px 8px;">
-              <b>${Highcharts.dateFormat("%Y-%m-%d %H:00", this.x as number)}</b><br/>
-              <span style="color: ${graphColor}; font-weight: 600;">${this.y.toLocaleString()} ${dataUnit}</span>
-            </div>
-          `;
+          return `<div style="padding:8px;color:var(--foreground)">
+            <div style="font-weight:600;margin-bottom:4px">${Highcharts.dateFormat("%Y-%m-%d %H:%M", this.x as number)}</div>
+            <div><span style="color:${graphColor};font-weight:600">${this.y.toLocaleString()}</span> ${dataUnit}</div>
+          </div>`;
         },
       },
-
       plotOptions: {
         series: {
           enableMouseTracking: true,
@@ -175,7 +143,6 @@ export const OPointDetailColumnChart: React.FC<ColumnChartProps> = ({ data }) =>
           borderWidth: 0,
         },
       },
-
       series: [
         {
           type: "column",
@@ -190,7 +157,6 @@ export const OPointDetailColumnChart: React.FC<ColumnChartProps> = ({ data }) =>
           },
         },
       ],
-
       responsive: {
         rules: [
           {
@@ -230,8 +196,8 @@ export const OPointDetailColumnChart: React.FC<ColumnChartProps> = ({ data }) =>
   }, [chartData, pointName, dataUnit, graphColor, lostDataLabel]);
 
   return (
-    <Card className="rounded-2xl border-0 shadow-sm py-5">
-      <CardContent>
+    <Card className="w-full">
+      <CardContent className="p-6">
         <HighchartsReact highcharts={Highcharts} options={options} ref={chartRef} />
       </CardContent>
     </Card>

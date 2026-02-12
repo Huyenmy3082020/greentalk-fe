@@ -7,7 +7,7 @@ import { useTranslation } from "react-i18next";
 import { AButton } from "@/components/atoms/a-button";
 import { Content1, H2, H6, Subtitle1 } from "@/components/atoms/a-typography";
 import {
-  isDisplayIndividual,
+  mapControlIndividualDecimalLimit,
   mapResultIndividual,
   mapSettingValueIndividual,
 } from "@/components/organisms/o-point-detail/o-point-detail-individual-helper";
@@ -16,7 +16,6 @@ import { settingValueSchema } from "@/components/organisms/o-point-detail/o-poin
 import { Card, CardHeader } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
 import { searchParams } from "@/lib/configs";
-import { EMPTY_DATA } from "@/lib/constants";
 import {
   useListControlIndividualMutations,
   useListControlIndividualQuery,
@@ -36,13 +35,6 @@ export default function ControlSettingsPopupPage() {
     pointId: Number(params.id),
   });
 
-  const isDisplay = isDisplayIndividual(data?.pointTypeName || "", data?.currentValueName || "");
-
-  React.useEffect(() => {
-    if (isDisplay === false) {
-      window.close();
-    }
-  }, [isDisplay]);
   const aoEnumOptions = data?.aoEnumItems;
 
   const handleClose = () => {
@@ -163,7 +155,13 @@ export default function ControlSettingsPopupPage() {
                 <div className="flex flex-col gap-1">
                   <Subtitle1 className="text-sm">{t("sections.controlInfo.remarks")}</Subtitle1>
                   <Content1 className="text-sm text-gray-700">
-                    {messageError || EMPTY_DATA}
+                    {messageError ||
+                      mapControlIndividualDecimalLimit(
+                        data?.significantL || "",
+                        data?.significantR || "",
+                        t,
+                        data?.pointTypeName || "",
+                      )}
                   </Content1>
                 </div>
               </CardHeader>

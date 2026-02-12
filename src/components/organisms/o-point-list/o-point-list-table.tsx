@@ -1,6 +1,8 @@
 import React from "react";
 import { useTranslation } from "react-i18next";
 
+import { OPointDetailIndividualPopupPortal } from "../o-point-detail/o-point-detail-individual-popup-portal";
+
 import { getOPointListTableColumn } from "./o-point-list-columns";
 import { OPointListFilter } from "./o-point-list-filter";
 import { OPointListToolbarActions } from "./o-point-list-toolbar-actions";
@@ -12,6 +14,7 @@ import { ATable } from "@/components/atoms/a-table";
 import { useTable } from "@/hooks";
 import { usePermission } from "@/hooks/use-permission";
 import { PERMISSIONS } from "@/lib/constants";
+import { useControlIndividualMutation } from "@/services/hooks";
 
 type OPointListTableProps = {
   data: PointListPage[];
@@ -24,10 +27,37 @@ export const OPointListTable = ({ data, isLoading, filter, setFilter }: OPointLi
   const { t } = useTranslation("list");
   const canViewIndividual = usePermission(PERMISSIONS.POINT.VIEW_INDIVIDUAL);
   const canViewPointDetail = usePermission(PERMISSIONS.POINT.VIEW_DETAIL);
+  const [popupInfo, setPopupInfo] = React.useState<{
+    pointId: string;
+    pointTypeName?: string;
+  } | null>(null);
+
+  const { mutateAsync } = useControlIndividualMutation();
+  const handleOpenIndividual = React.useCallback(
+    async (pointId: number) => {
+      try {
+        const res = await mutateAsync({ pointId });
+
+        if (!res || !res.currentValueId) {
+          return;
+        }
+
+        setPopupInfo({
+          pointId: res.pointId,
+          pointTypeName: res.pointTypeName,
+        });
+      } catch (error) {
+        console.error(error);
+      }
+    },
+    [mutateAsync],
+  );
+
   // Get columns
   const columns = React.useMemo<ColumnDef<PointListPage>[]>(
-    () => getOPointListTableColumn({ t, canViewIndividual, canViewPointDetail }),
-    [t, canViewIndividual, canViewPointDetail],
+    () =>
+      getOPointListTableColumn({ t, canViewIndividual, canViewPointDetail, handleOpenIndividual }),
+    [t, canViewIndividual, canViewPointDetail, handleOpenIndividual],
   );
 
   // State
@@ -62,23 +92,31 @@ export const OPointListTable = ({ data, isLoading, filter, setFilter }: OPointLi
     },
   });
   return (
-    <ATable table={table} withPagination={false} isLoading={isLoading}>
-      <OPointListToolbarActions
-        table={table}
-        setFilter={setFilter}
-        openFilter={openFilter}
-        setOpenFilter={setOpenFilter}
-        draftFilter={draftFilter}
-      />
-      <div>
-        <OPointListFilter
-          onRest={handleResetFilter}
-          open={openFilter}
-          onOpenChange={setOpenFilter}
+    <>
+      <ATable table={table} withPagination={false} isLoading={isLoading}>
+        <OPointListToolbarActions
+          table={table}
+          setFilter={setFilter}
+          openFilter={openFilter}
+          setOpenFilter={setOpenFilter}
           draftFilter={draftFilter}
-          setDraftFilter={setDraftFilter}
         />
-      </div>
-    </ATable>
+        <div>
+          <OPointListFilter
+            onRest={handleResetFilter}
+            open={openFilter}
+            onOpenChange={setOpenFilter}
+            draftFilter={draftFilter}
+            setDraftFilter={setDraftFilter}
+          />
+        </div>
+      </ATable>
+      {popupInfo && (
+        <OPointDetailIndividualPopupPortal
+          pointId={popupInfo.pointId}
+          type={popupInfo.pointTypeName || ""}
+        />
+      )}
+    </>
   );
 };

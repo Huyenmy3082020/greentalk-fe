@@ -35,8 +35,8 @@
   },
   "validation": {
     "required": "Vui lòng nhập giá trị",
-    "decimalLimit": "Giá trị phải có tối đa {{integer}} ký tự số nguyên và {{decimal}} ký tự số thập phân",
-    "invalidChars": "Giá trị không được chứa ký tự đặc biệt"
+    "decimalLimit": "Giá trị cài đặt sau điều khiển cho phép nhập tối đa {{integer}} chữ số nguyên và {{decimal}} chữ số thập phân",
+    "maxLength": "Giá trị cài đặt không nhập quá 12 ký tự"
   },
   "result": {
     "success": "Thành công",

@@ -31,5 +31,6 @@ export const OPointDetailTable = ({ data, pointType }: OPointDetailTableProps) =
     },
   });
 
+  console.log(data);
   return <ATable table={table} withPagination={false} />;
 };

@@ -1,7 +1,7 @@
 import React, { useMemo } from "react";
 import { useTranslation } from "react-i18next";
 
-import { getAlertOptions, getDigitalStatusOptions } from "./o-point-list-helper";
+import { getDigitalStatusOptions } from "./o-point-list-helper";
 
 import type { PointListQueryParams } from "@/types";
 
@@ -62,10 +62,14 @@ export const OPointListFilter = ({
     onRest();
   };
 
-  const ALERTS = useMemo(() => getAlertOptions(t), [t]);
   const STATUS = useMemo(() => getDigitalStatusOptions(t), [t]);
   return (
-    <MCardFilter open={open} onOpenChange={onOpenChange} onReset={handleReset}>
+    <MCardFilter
+      open={open}
+      onOpenChange={onOpenChange}
+      onReset={handleReset}
+      classNames={{ content: "grid-cols-3" }}
+    >
       <ASelect
         id="groupId"
         label={t("filterCollapsible.group")}
@@ -92,16 +96,6 @@ export const OPointListFilter = ({
         selected={draftFilter.typeList}
         options={pointTypeOptions}
         showSearch={false}
-      />
-      <AMultiSelect
-        id="alert"
-        label={t("filterCollapsible.alertList")}
-        placeholder={t("filterCollapsible.alertList")}
-        options={ALERTS}
-        selected={draftFilter.alertList}
-        showSearch={false}
-        classNames={{ label: "bg-card" }}
-        onChange={(selected: string[]) => setDraftFilter({ ...draftFilter, alertList: selected })}
       />
     </MCardFilter>
   );

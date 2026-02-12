@@ -35,8 +35,8 @@
   },
   "validation": {
     "required": "値を入力してください。",
-    "decimalLimit": "最大 {{integer}} 桁の整数と {{decimal}} 桁の小数で構成される必要があります",
-    "invalidChars": "無効な文字が含まれています"
+    "decimalLimit": "制御後の設定値には整数 {{integer}} 桁、小数 {{decimal}} 桁まで入力できます。",
+    "maxLength": "制御後の設定値は12文字以内にしてください。"
   },
   "result": {
     "success": "成功",

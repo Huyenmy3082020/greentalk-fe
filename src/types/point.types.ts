@@ -65,6 +65,7 @@ export const PointType = {
   AO_ENUM: "Ao(Enum)",
   DI_IDI: "Di/iDi",
   IDI: "iDi",
+  DI_DO_IDI: "Di/Do/iDi",
 };
 
 export interface PointAlertInfo {

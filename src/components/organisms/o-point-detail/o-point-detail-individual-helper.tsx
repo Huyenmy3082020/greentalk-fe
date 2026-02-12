@@ -1,5 +1,6 @@
 import type { TFunction } from "i18next";
 
+import { EMPTY_DATA } from "@/lib/constants";
 import { PointType } from "@/types";
 
 export const mapSettingValueIndividual = (
@@ -61,4 +62,20 @@ export const isDisplayIndividual = (
     }
   }
   return true;
+};
+
+export const mapControlIndividualDecimalLimit = (
+  significantL: string,
+  significantR: string,
+  t: TFunction,
+  pointType: string,
+) => {
+  if (pointType !== PointType.AO) {
+    return EMPTY_DATA;
+  }
+
+  return t("validation.decimalLimit", {
+    integer: significantL,
+    decimal: significantR,
+  });
 };

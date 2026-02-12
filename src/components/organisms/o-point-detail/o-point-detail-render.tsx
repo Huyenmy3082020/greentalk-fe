@@ -16,7 +16,12 @@ export function PointDetailRecentValueChangeRenderer({
 }: Props) {
   switch (showInfomation) {
     case PointView.BAR_CHART:
-      return <OPointDetailColumnChart data={measurementInfo?.pulseDataHourly ?? []} />;
+      return (
+        <OPointDetailColumnChart
+          arrayValue={measurementInfo?.arrayValue ?? []}
+          arrayTime={measurementInfo?.arrayTime ?? []}
+        />
+      );
     case PointView.LINE_CHART:
       return <OPointDetailChart dataChart={measurementInfo ?? undefined} />;
 

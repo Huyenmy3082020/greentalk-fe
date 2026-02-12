@@ -9,6 +9,7 @@ import type {
   PointDetailQueryParams,
   PointDetailResponse,
   PointSelectSurvicesQuery,
+  PointControlIndividual,
 } from "@/types";
 
 import { QUERY_KEYS } from "@/lib/configs";
@@ -104,3 +105,11 @@ export const usePointListDetailQuery = ({ pointId }: PointDetailQueryParams) => 
     refetch: listQuery.refetch,
   };
 };
+export function useControlIndividualMutation() {
+  return useMutation<PointControlIndividual, AppError, PointControlIndividualRequest>({
+    mutationFn: (query) => listService.getControlInvidual(query),
+    onError: (error) => {
+      handleError(error, true);
+    },
+  });
+}

@@ -8,7 +8,6 @@ import type { PointListPage } from "@/types";
 import type { ColumnDef } from "@tanstack/react-table";
 import type { TFunction } from "i18next";
 
-import { APopupWindow } from "@/components/atoms/a-popup";
 import { ATableColumnHeader } from "@/components/atoms/a-table";
 import { Body2 } from "@/components/atoms/a-typography";
 import {
@@ -25,12 +24,14 @@ interface Props {
   t: TFunction;
   canViewIndividual: boolean;
   canViewPointDetail: boolean;
+  handleOpenIndividual: (pointId: number) => void;
 }
 
 export function getOPointListTableColumn({
   t,
   canViewPointDetail,
   canViewIndividual,
+  handleOpenIndividual,
 }: Props): ColumnDef<PointListPage>[] {
   return [
     {
@@ -43,14 +44,14 @@ export function getOPointListTableColumn({
         const pointId = row?.original?.pointId;
 
         return (
-          <div className="flex justify-between items-center gap-2">
+          <div className="flex justify-between gap-2">
             <Body2 className="truncate">{pointName}</Body2>
             <Link
               to={serializeUrl(ROUTES.DASHBOARD.LIST.POINT_DETAIL, {
                 pid: String(pointId),
               })}
             >
-              <SquarePenIcon className="size-5 text-primary" />
+              <SquarePenIcon className="size-5 text-primary cursor-pointer" />
             </Link>
           </div>
         );
@@ -68,7 +69,7 @@ export function getOPointListTableColumn({
       cell: ({ row }) => {
         const pointType = row?.original?.pointTypeName;
         return (
-          <div className="flex justify-between items-center gap-2">
+          <div className="flex justify-between  gap-2">
             <Body2>{pointType ?? TABLE_CONFIG.cellEmpty}</Body2>
           </div>
         );
@@ -77,7 +78,6 @@ export function getOPointListTableColumn({
     {
       id: "pointStatus",
       accessorKey: "pointStatus",
-
       header: ({ column }) => (
         <ATableColumnHeader
           column={column}
@@ -93,23 +93,16 @@ export function getOPointListTableColumn({
 
         const isIcon = canShowDoControlIcon(point, canViewIndividual);
         const pointId = point.pointId;
-        const pointType = point.pointTypeName;
 
         return (
-          <div className="flex justify-between items-center gap-2">
+          <div className="flex justify-between  gap-2">
             {mapPointStatusI18n(point, t)}
 
             {isIcon && (
-              <APopupWindow
-                variant="ghost"
-                className="hover:bg-transparent"
-                url={serializeUrl(ROUTES.DASHBOARD.CONTROL.SETTINGS_POPUP, {
-                  id: String(pointId),
-                  type: String(pointType),
-                })}
-              >
-                <SquarePenIcon className="size-5 text-primary" />
-              </APopupWindow>
+              <SquarePenIcon
+                className="size-5 text-primary cursor-pointer"
+                onClick={() => handleOpenIndividual(pointId)}
+              />
             )}
           </div>
         );
@@ -154,21 +147,14 @@ export function getOPointListTableColumn({
 
         const pointId = row?.original?.pointId;
         const showIcon = canShowAnalogControlIcon(row.original, canViewPointDetail);
-        const pointType = row?.original?.pointTypeName;
         return (
-          <div className="flex justify-between items-center gap-2 ">
+          <div className="flex justify-between  gap-2 ">
             <Body2>{analogValue ?? TABLE_CONFIG.cellEmpty}</Body2>
             {showIcon && (
-              <APopupWindow
-                variant="ghost"
-                className="hover:bg-transparent"
-                url={serializeUrl(ROUTES.DASHBOARD.CONTROL.SETTINGS_POPUP, {
-                  id: String(pointId),
-                  type: String(pointType),
-                })}
-              >
-                <SquarePenIcon className="size-5 text-primary" />
-              </APopupWindow>
+              <SquarePenIcon
+                className="size-5 text-primary cursor-pointer"
+                onClick={() => handleOpenIndividual(pointId)}
+              />
             )}
           </div>
         );
