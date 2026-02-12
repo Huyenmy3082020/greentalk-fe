@@ -105,6 +105,7 @@ Nếu chuyển sang chế độ "Unit Group":
 - Point A và Point B sẽ cùng dùng Trục 1.
 - Trục 2 sẽ biến mất (hoặc ẩn đi).
 - Các trục sau sẽ tự động dồn lại (adjustYOffset).
+<<<<<<< HEAD
 
 ******************\*\*\*\*******************\_\_\_\_******************\*\*\*\******************* Logic xử lý "Chart settings bar" **************\*\***************\_\_**************\*\***************
 
@@ -268,3 +269,5 @@ Nhờ dòng `yAxis : yAxisArray[i]`, Highcharts sẽ biết:
 
 Nếu bạn gộp điểm chung đơn vị, thì số lượng trục Y hiển thị trên màn hình sẽ ít đi. Hàm adjustYOffset() sẽ làm nhiệm vụ dọn dẹp không gian:
 Nó kiểm tra xem trục nào bị trùng thì sẽ bỏ qua không cộng thêm pixel khoảng cách (50px) nữa. Nhờ vậy, thay vì để lại một khoảng trống to đùng giữa các trục Y bên trái màn hình, các trục sẽ tự động dồn khít lại với nhau rất mượt mà.
+=======
+>>>>>>> ebd586b (feat(ui): init page trend)
