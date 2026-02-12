@@ -2,6 +2,7 @@ import { TABLE_CONFIG } from "../../../lib/configs/table";
 
 import type { TFunction } from "i18next";
 
+import { EMPTY_DATA } from "@/lib/constants";
 import { PointType, type PointListPage } from "@/types";
 
 export function mapPointLockI18n(pointLock: number | null, t: TFunction): string {
@@ -34,7 +35,7 @@ export function mapPointSecessionDetail(pointSecession: number | null, t: TFunct
 
 export function mapPointAlertLevelI18n(value: number | null, t: TFunction): string {
   if (value === null) {
-    return TABLE_CONFIG.cellEmpty;
+    return EMPTY_DATA;
   }
 
   // ===== 1 level =====
@@ -107,7 +108,7 @@ export function mapPointAlertLevelI18n(value: number | null, t: TFunction): stri
     return t(`alertSelect.${idi3Map[value]}`);
   }
 
-  return TABLE_CONFIG.cellEmpty;
+  return EMPTY_DATA;
 }
 
 // check point type is digital

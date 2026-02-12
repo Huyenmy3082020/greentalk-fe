@@ -262,6 +262,7 @@
   --chart-3: oklch(0.398 0.07 227.392); /* Blue */
   --chart-4: oklch(0.828 0.189 84.429); /* Yellow-green */
   --chart-5: oklch(0.769 0.188 70.08); /* Yellow */
+  --chart-6: oklch(0.6 0.2 150); /* Darker green */
 
   /* ============================================
      SIDEBAR COLORS - Navigation sidebar
@@ -400,6 +401,7 @@
   --chart-3: oklch(0.769 0.188 70.08); /* Yellow */
   --chart-4: oklch(0.627 0.265 303.9); /* Adjusted magenta */
   --chart-5: oklch(0.645 0.246 16.439); /* Adjusted orange */
+  --chart-6: oklch(67.058% 0.10987 153.258); /* Darker green */
 
   /* ============================================
      SIDEBAR COLORS - Dark mode sidebar

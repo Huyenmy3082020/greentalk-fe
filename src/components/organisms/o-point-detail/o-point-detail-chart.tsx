@@ -8,36 +8,42 @@ import { Card, CardContent } from "@/components/ui/card";
 
 type Props = {
   dataChart?: PointMeasurementInfo;
+  pointName: string;
 };
 
-export const OPointDetailChart = ({ dataChart }: Props) => {
+export const OPointDetailChart = ({ dataChart, pointName }: Props) => {
   const chartComponentRef = useRef<HighchartsReact.RefObject>(null);
 
   const parseBackendDate = (dateString: string): number => {
     const [datePart, timePart] = dateString.split(" ");
     const [year, month, day] = datePart.split("-").map(Number);
     const [hour, minute, second] = timePart.split(":").map(Number);
-
     return Date.UTC(year, month - 1, day, hour, minute, second);
   };
 
-  const chartData = useMemo<[number, number | null][]>(() => {
+  const chartData = useMemo<Highcharts.PointOptionsObject[]>(() => {
     const dates = dataChart?.arrayDataDate;
     const values = dataChart?.arrayValue;
 
-    if (!dates || !values || dates.length === 0 || values.length === 0) {
-      return [];
-    }
+    if (!dates || dates.length === 0) return [];
 
     return dates.map((date, index) => {
-      const value = values[index];
-      const numericValue = value !== null && value !== undefined ? value : null;
+      const rawValue = values?.[index];
+      const isMissing = rawValue === null || rawValue === undefined;
 
-      const timestamp = parseBackendDate(date);
-
-      return [timestamp, numericValue];
+      return {
+        x: parseBackendDate(date),
+        y: isMissing ? null : rawValue,
+        custom: { isMissing },
+      };
     });
-  }, [dataChart?.arrayDataDate, dataChart?.arrayValue]);
+  }, [dataChart]);
+
+  /* ================= CHECK ALL NULL ================= */
+  const isAllMissing = useMemo(() => {
+    if (!dataChart?.arrayValue) return true;
+    return dataChart.arrayValue.every((v) => v === null || v === undefined);
+  }, [dataChart]);
 
   const options: Highcharts.Options = {
     chart: {
@@ -69,6 +75,8 @@ export const OPointDetailChart = ({ dataChart }: Props) => {
     },
 
     yAxis: {
+      min: 0,
+      max: isAllMissing ? 1 : undefined,
       title: {
         text: "",
         style: {
@@ -89,7 +97,6 @@ export const OPointDetailChart = ({ dataChart }: Props) => {
       },
       gridLineDashStyle: "Dot",
       gridLineColor: "hsl(220, 10%, 85%)",
-      min: 0,
     },
 
     tooltip: {
@@ -100,10 +107,12 @@ export const OPointDetailChart = ({ dataChart }: Props) => {
       useHTML: true,
       formatter: function () {
         const timestamp = this.x as number;
+        const point = this as any;
 
-        if (this.y === null || this.y === undefined) {
+        if (point.custom?.isMissing) {
           return `
             <div style="padding: 4px 8px;">
+              <div style="font-weight: 600; margin-bottom: 4px;">${pointName}</div>
               <b>${Highcharts.dateFormat("%Y-%m-%d %H:%M:%S", timestamp)}</b><br/>
               <span style="color: hsl(220, 10%, 50%);">N/A</span>
             </div>
@@ -112,9 +121,10 @@ export const OPointDetailChart = ({ dataChart }: Props) => {
 
         return `
           <div style="padding: 4px 8px;">
+            <div style="font-weight: 600; margin-bottom: 4px;">${pointName}</div>
             <b>${Highcharts.dateFormat("%Y-%m-%d %H:%M:%S", timestamp)}</b><br/>
             <span style="color: hsl(142, 70%, 45%); font-weight: 600;">
-              ${this.y.toLocaleString()}${dataChart?.dataUnit || ""}
+              ${this.y?.toLocaleString()}${dataChart?.dataUnit || ""}
             </span>
           </div>
         `;
@@ -144,22 +154,31 @@ export const OPointDetailChart = ({ dataChart }: Props) => {
             lineWidth: 3,
           },
         },
-        connectNulls: false,
+        connectNulls: true,
         dataLabels: {
           enabled: true,
+          useHTML: true,
           formatter: function () {
-            if (this.y === null || this.y === undefined) {
-              return "N/A";
+            const point = this as any;
+            if (point.custom?.isMissing) {
+              return `
+                <div style="
+                  border: 1px solid hsl(0, 70%, 50%);
+                  padding: 4px 8px;
+                  font-size: 11px;
+                  background: #fff;
+                  border-radius: 2px;
+                  font-weight: 500;
+                  color: hsl(0, 0%, 20%);
+                ">
+                  N/A
+                </div>
+              `;
             }
-            return null;
+            return "";
           },
-          style: {
-            color: "hsl(220, 10%, 50%)",
-            fontSize: "11px",
-            fontWeight: "normal",
-            textOutline: "none",
-          },
-          y: -10,
+          y: -25,
+          allowOverlap: true,
         },
       },
     },

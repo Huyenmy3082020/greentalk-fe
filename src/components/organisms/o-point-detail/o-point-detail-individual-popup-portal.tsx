@@ -15,6 +15,7 @@ export const OPointDetailIndividualPopupPortal = ({ pointId, type, onClose }: Pr
       windowRef.current?.open();
     }
   }, [pointId]);
+
   return (
     <APopupWindow
       key={pointId}
