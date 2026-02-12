@@ -114,13 +114,13 @@ export const OPointDetailAlarmSettings = ({ alarmSettings }: AlarmSettingsProps)
               {t("detail.alarmSettings.demandAlarmSettings")}
             </Subtitle1>
             <Card className="flex flex-col gap-3 rounded-lg border border-gray-200 bg-white p-4 shadow-none">
-              <div className="flex items-center gap-2">
+              <div className="flex items-start gap-2">
                 <Body2 className="w-24 text-slate-900">
                   {t("detail.alarmSettings.alarmLevel1")}
                 </Body2>
-                <Content1 className="flex-1 text-secondary-foreground">
+                <Subtitle1 className="flex-1 text-secondary-foreground">
                   {selectedSurveillance?.alertLevel1 ?? EMPTY_DATA}
-                </Content1>
+                </Subtitle1>
               </div>
               <Separator className="bg-gray-200" />
               <div className="flex items-start gap-2">

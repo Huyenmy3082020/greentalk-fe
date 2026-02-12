@@ -2,7 +2,6 @@ import { TABLE_CONFIG } from "../../../lib/configs/table";
 
 import type { TFunction } from "i18next";
 
-import { EMPTY_DATA } from "@/lib/constants";
 import { PointType, type PointListPage } from "@/types";
 
 export function mapPointLockI18n(pointLock: number | null, t: TFunction): string {
@@ -34,58 +33,81 @@ export function mapPointSecessionDetail(pointSecession: number | null, t: TFunct
 }
 
 export function mapPointAlertLevelI18n(value: number | null, t: TFunction): string {
-  switch (value) {
-    case null:
-      return TABLE_CONFIG.cellEmpty;
-
-    case 0:
-      return t("alertSelect.noAlert");
-
-    case 1:
-      return t("alertSelect.normal");
-
-    case 2:
-      return t("alertSelect.abnormal");
-
-    case 3:
-      return t("alertSelect.alarm");
-
-    case 4:
-      return t("alertSelect.idi00");
-
-    case 5:
-      return t("alertSelect.idi0null");
-
-    case 6:
-      return t("alertSelect.idi10");
-
-    case 7:
-      return t("alertSelect.idi1null");
-
-    case 8:
-      return t("alertSelect.idi11");
-
-    case 9:
-      return t("alertSelect.idi001");
-
-    case 10:
-      return t("alertSelect.idi0null1");
-
-    case 100:
-      return t("alertSelect.al100");
-
-    case 200:
-      return t("alertSelect.al200");
-
-    case 300:
-      return t("alertSelect.al300");
-
-    case 400:
-      return t("alertSelect.al400");
-
-    default:
-      return TABLE_CONFIG.cellEmpty;
+  if (value === null) {
+    return TABLE_CONFIG.cellEmpty;
   }
+
+  // ===== 1 level =====
+  const baseMap: Record<number, string> = {
+    0: "none",
+    1: "normal",
+    2: "abnormal",
+    3: "alarm",
+    100: "al100",
+    200: "al200",
+    300: "al300",
+    400: "al400",
+  };
+
+  if (baseMap[value]) {
+    return t(`alertSelect.${baseMap[value]}`);
+  }
+
+  // ===== 2 DI =====
+  const idi2Map: Record<number, string> = {
+    4: "idi_00",
+    5: "idi_01",
+    6: "idi_0n",
+    7: "idi_10",
+    8: "idi_11",
+    9: "idi_1n",
+    10: "idi_n0",
+    11: "idi_n1",
+    12: "idi_nn",
+  };
+
+  if (idi2Map[value]) {
+    return t(`alertSelect.${idi2Map[value]}`);
+  }
+
+  // ===== 3 DI =====
+  const idi3Map: Record<number, string> = {
+    13: "idi_000",
+    14: "idi_001",
+    15: "idi_010",
+    16: "idi_011",
+    17: "idi_0n0",
+    18: "idi_0n1",
+    19: "idi_0nn",
+    20: "idi_00n",
+    21: "idi_01n",
+
+    22: "idi_100",
+    23: "idi_101",
+    24: "idi_110",
+    25: "idi_111",
+    26: "idi_1n0",
+    27: "idi_1n1",
+    28: "idi_1nn",
+    29: "idi_10n",
+    30: "idi_11n",
+
+    31: "idi_n00",
+    32: "idi_n01",
+    33: "idi_n10",
+    34: "idi_n11",
+    35: "idi_nn0",
+    36: "idi_nn1",
+    37: "idi_nnn",
+    38: "idi_n0n",
+    39: "idi_n1n",
+  };
+
+  if (idi3Map[value]) {
+    return t(`alertSelect.${idi3Map[value]}`);
+  }
+
+  return TABLE_CONFIG.cellEmpty;
 }
 
 // check point type is digital
@@ -174,27 +196,6 @@ export function canShowAnalogControlIcon(
  * - ON / OFF: text
  * - ABNORMAL: i18n
  */
-
-export const getAlertOptions = (t: TFunction) => [
-  { label: t("alertSelect.noAlert"), value: "0" },
-  { label: t("alertSelect.normal"), value: "1" },
-  { label: t("alertSelect.abnormal"), value: "2" },
-  { label: t("alertSelect.alarm"), value: "3" },
-
-  { label: t("alertSelect.idi00"), value: "4" },
-  { label: t("alertSelect.idi0null"), value: "5" },
-  { label: t("alertSelect.idi10"), value: "6" },
-  { label: t("alertSelect.idi1null"), value: "7" },
-  { label: t("alertSelect.idi11"), value: "8" },
-  { label: t("alertSelect.idi001"), value: "9" },
-  { label: t("alertSelect.idi0null1"), value: "10" },
-
-  { label: t("alertSelect.al100"), value: "100" },
-  { label: t("alertSelect.al200"), value: "200" },
-  { label: t("alertSelect.al300"), value: "300" },
-  { label: t("alertSelect.al400"), value: "400" },
-  { label: EMPTY_DATA, value: "null" },
-];
 
 export const getDigitalStatusOptions = (t: TFunction) => [
   { label: t("pointsStatus.normal"), value: "0" },

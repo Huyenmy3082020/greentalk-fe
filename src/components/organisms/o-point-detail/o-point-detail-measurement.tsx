@@ -2,7 +2,7 @@ import { useTranslation } from "react-i18next";
 
 import { PointRenderCellDisplay } from "../o-point-list";
 
-import { mapPointStatusDi1Di2, mapPointStatusDo, mapPointStatusIdi } from "./o-point-detail-helper";
+import { mapPointStatusDi1Di2, mapPointStatusIdi } from "./o-point-detail-helper";
 
 import type { PointMeasurementInfo, PointStatusInfo } from "@/types/point.types";
 
@@ -95,7 +95,7 @@ export const OPointDetailMeasurement = ({ measurementInfo, pointStatus }: Measur
                 <Subtitle1 className="flex-1 text-secondary-foreground">
                   <Content1 className="flex-1 text-secondary-foreground">
                     <PointRenderCellDisplay
-                      text={mapPointStatusDo(pointStatus?.do?.value ?? null)}
+                      text={mapPointStatusDi1Di2(pointStatus?.do?.value ?? null, t)}
                       color={pointStatus?.do?.color}
                     />
                   </Content1>
