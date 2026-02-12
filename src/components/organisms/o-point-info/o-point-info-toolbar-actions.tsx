@@ -15,7 +15,7 @@ interface Props {
   table: Table<PointInfo>;
   openFilter: boolean;
   filter: PointInfoListRequest;
-  onFilter: (filter: PointInfoListRequest) => void;
+  onSearch: (search: PointInfoListRequest) => void;
   onOpenFilter: React.Dispatch<React.SetStateAction<boolean>>;
   onRowsAction: (action: ATableRowAction<PointInfo>) => void;
 }
@@ -25,7 +25,7 @@ export const OPointInfoToolbarActions = ({
   filter,
   openFilter,
   onOpenFilter,
-  onFilter,
+  onSearch,
   onRowsAction,
 }: Props) => {
   const navigate = useNavigate();
@@ -44,14 +44,14 @@ export const OPointInfoToolbarActions = ({
   };
 
   /**
-   * Handle filter point info list
+   * Handle search point info list
    * @description If the value is empty, refetch the point info list
    * @param value - The value of the search input
    */
-  const handleFilter = async (value: string) => {
+  const handleSearch = async (value: string) => {
     setIsFetchingPointInfoList(true);
 
-    onFilter({ ...filter, keyword: value });
+    onSearch({ ...filter, keyword: value });
 
     if (value?.trim()?.length === 0) {
       await queryClient.refetchQueries({
@@ -66,7 +66,7 @@ export const OPointInfoToolbarActions = ({
       <MInputSearch
         placeholder={t("pointName")}
         value={filter.keyword}
-        onSearch={(value) => handleFilter(value as string)}
+        onSearch={(value) => handleSearch(value as string)}
         className="w-40 lg:w-56"
         maxLength={20}
         disabled={isFetchingPointInfoList}
