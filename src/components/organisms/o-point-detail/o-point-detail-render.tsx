@@ -8,11 +8,15 @@ type Props = {
   measurementInfo: PointMeasurementInfo | null;
   showInfomation: PointViewType | null;
   pointType: string;
+  pointName: string;
+  pointUnit: string;
 };
 export function PointDetailRecentValueChangeRenderer({
   measurementInfo,
   showInfomation,
   pointType,
+  pointName,
+  pointUnit,
 }: Props) {
   switch (showInfomation) {
     case PointView.BAR_CHART:
@@ -21,6 +25,8 @@ export function PointDetailRecentValueChangeRenderer({
           arrayValue={measurementInfo?.arrayValue ?? []}
           arrayTime={measurementInfo?.arrayTime ?? []}
           dataDate={measurementInfo?.dataDate ?? []}
+          dataUnit={pointUnit ?? ""}
+          pointName={pointName ?? ""}
         />
       );
     case PointView.LINE_CHART:

@@ -42,17 +42,21 @@ export function getOPointListTableColumn({
       cell: ({ row }) => {
         const pointName = row?.original?.pointName;
         const pointId = row?.original?.pointId;
+        const pointType = row?.original?.pointTypeName;
 
         return (
           <div className="flex justify-between gap-2">
             <Body2 className="truncate">{pointName}</Body2>
-            <Link
-              to={serializeUrl(ROUTES.DASHBOARD.LIST.POINT_DETAIL, {
-                pid: String(pointId),
-              })}
-            >
-              <SquarePenIcon className="size-5 text-primary cursor-pointer" />
-            </Link>
+
+            {pointType !== "unknown" && (
+              <Link
+                to={serializeUrl(ROUTES.DASHBOARD.LIST.POINT_DETAIL, {
+                  pid: String(pointId),
+                })}
+              >
+                <SquarePenIcon className="size-5 cursor-pointer text-primary" />
+              </Link>
+            )}
           </div>
         );
       },

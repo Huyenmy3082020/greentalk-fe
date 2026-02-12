@@ -8,49 +8,78 @@ interface ColumnChartProps {
   arrayValue: number[] | null;
   arrayTime: string[] | null;
   dataDate: string[] | null;
+  pointName?: string;
+  dataUnit?: string;
 }
-
-const DEFAULT_CONFIG = {
-  pointName: "使用電力量",
-  dataUnit: "kWh",
-  graphColor: "var(--chart-3)",
-  lostDataLabel: "N/A",
-} as const;
 
 export const OPointDetailColumnChart: React.FC<ColumnChartProps> = ({
   arrayValue,
   arrayTime,
   dataDate,
+  pointName = "使用電力量",
+  dataUnit = "kWh",
 }) => {
-  const { pointName, dataUnit, graphColor, lostDataLabel } = DEFAULT_CONFIG;
+  const graphColor = "var(--chart-2)";
+  const lostDataLabel = "N/A";
 
+  /* -------------------- BUILD CHART DATA -------------------- */
   const chartData = React.useMemo(() => {
-    if (!arrayTime || !arrayValue) return [];
+    if (!arrayTime) return [];
 
-    let baseDate = new Date();
+    const valueMap = new Map<string, number>();
 
-    if (dataDate && dataDate.length > 0) {
-      const firstDate = dataDate[0];
-      baseDate = new Date(firstDate.replace(" ", "T"));
+    if (dataDate && arrayValue) {
+      dataDate.forEach((dateStr, index) => {
+        const value = arrayValue[index];
+        if (value !== null && value !== undefined) {
+          const timePart = dateStr.split(" ")[1];
+          const [hour, minute] = timePart.split(":");
+          valueMap.set(`${hour}:${minute}`, value);
+        }
+      });
     }
 
-    const year = baseDate.getFullYear();
-    const month = baseDate.getMonth();
-    const day = baseDate.getDate();
+    let year = new Date().getFullYear();
+    let month = new Date().getMonth();
+    let day = new Date().getDate();
+    let firstHour = 0;
 
-    return arrayTime.map((timeStr, index) => {
-      const value = arrayValue[index] ?? null;
+    if (dataDate?.length) {
+      const [datePart, timePart] = dataDate[0].split(" ");
+      const [y, m, d] = datePart.split("-").map(Number);
+      const [h] = timePart.split(":").map(Number);
+
+      year = y;
+      month = m - 1;
+      day = d;
+      firstHour = h;
+    }
+
+    return arrayTime.map((timeStr) => {
+      const value = valueMap.get(timeStr) ?? null;
 
       const [hourStr, minuteStr] = timeStr.split(":");
       const hour = parseInt(hourStr, 10);
       const minute = parseInt(minuteStr || "0", 10);
 
-      const timestamp = new Date(year, month, day, hour, minute, 0).getTime();
+      let adjustedYear = year;
+      let adjustedMonth = month;
+      let adjustedDay = day;
+
+      if (hour < firstHour && firstHour > 12) {
+        const prevDate = new Date(year, month, day - 1);
+        adjustedYear = prevDate.getFullYear();
+        adjustedMonth = prevDate.getMonth();
+        adjustedDay = prevDate.getDate();
+      }
+
+      const timestamp = Date.UTC(adjustedYear, adjustedMonth, adjustedDay, hour, minute, 0);
 
       return [timestamp, value] as [number, number | null];
     });
   }, [arrayTime, arrayValue, dataDate]);
 
+  /* -------------------- CHART OPTIONS -------------------- */
   const options: Highcharts.Options = React.useMemo(() => {
     return {
       chart: {
@@ -137,17 +166,11 @@ export const OPointDetailColumnChart: React.FC<ColumnChartProps> = ({
           type: "column",
           name: pointName,
           data: chartData,
-          color: {
-            linearGradient: { x1: 0, y1: 0, x2: 0, y2: 1 },
-            stops: [
-              [0, graphColor],
-              [1, `${graphColor}B3`],
-            ],
-          },
+          color: graphColor,
         },
       ],
     };
-  }, [chartData, pointName, dataUnit, graphColor, lostDataLabel]);
+  }, [chartData, pointName, dataUnit]);
 
   return (
     <Card className="w-full">

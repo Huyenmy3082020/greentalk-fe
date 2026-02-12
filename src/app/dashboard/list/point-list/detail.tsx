@@ -50,6 +50,8 @@ export default function PointDetailPage() {
                   .showInfomation
               }
               pointType={dataPointDetail?.basicInfo?.pointType ?? ""}
+              pointName={dataPointDetail?.basicInfo?.pointName ?? ""}
+              pointUnit={dataPointDetail?.measurementInfo?.dataUnit ?? ""}
             />
           </div>
         </div>
