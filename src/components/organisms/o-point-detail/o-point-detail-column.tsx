@@ -6,7 +6,7 @@ import {
 } from "../o-point-list/o-point-list-helper";
 import { mapPointStatusI18n } from "../o-point-list/o-point-render-display-status";
 
-import { mapPointDetailSettingValue, mapTitleRecentValueChange } from "./o-point-detail-helper";
+import { mapTitleRecentValueChange } from "./o-point-detail-helper";
 
 import type { ColumnDef } from "@tanstack/react-table";
 import type { TFunction } from "i18next";
@@ -79,13 +79,12 @@ export function getOPointDetailColumn({
         ),
         enableColumnFilter: true,
         enableHiding: false,
+        maxSize: 360,
         cell: ({ row }) => {
           const point = row.original;
-          <div className="flex justify-between items-center gap-2">
-            {mapPointStatusI18n(point, t)}
-          </div>;
+
+          return <div className="flex justify-between  gap-2">{mapPointStatusI18n(point, t)}</div>;
         },
-        maxSize: 360,
       },
       {
         id: "alert",
@@ -119,7 +118,7 @@ export function getOPointDetailColumn({
 
         return (
           <div className="flex justify-between items-center gap-2">
-            <Body2>{mapPointDetailSettingValue(analogValue, t) ?? EMPTY_DATA}</Body2>
+            <Body2>{analogValue ?? EMPTY_DATA}</Body2>
           </div>
         );
       },

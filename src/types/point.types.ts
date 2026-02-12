@@ -64,7 +64,6 @@ export const PointType = {
   AI_ENUM: "Ai(Enum)",
   AO_ENUM: "Ao(Enum)",
   DI_IDI: "Di/iDi",
-  IDI: "iDi",
   DI_DO_IDI: "Di/Do/iDi",
 };
 
@@ -273,6 +272,7 @@ export type PointMeasurementInfo = {
   pulseValueHour: number | null;
   pulseValueDay: number | null;
   tableData: PointListPage[] | null;
+  dataDate: string[] | null;
   analogValue: string | null;
 };
 export type PointDetailInfo = {
@@ -284,7 +284,7 @@ export type PointDetailInfo = {
 
 export type PointPulseDataHourly = {
   pointId: number;
-  dataDate: string;
+  dataDate: string[] | null;
   lastUpdate: number;
   pulseValueHour: number;
 };

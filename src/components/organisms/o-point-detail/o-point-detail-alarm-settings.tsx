@@ -62,9 +62,7 @@ export const OPointDetailAlarmSettings = ({ alarmSettings }: AlarmSettingsProps)
           </Subtitle2>
         </div>
 
-        {/* Upper/Lower Limit and Demand Alarm Settings */}
         <div className="flex w-full gap-4">
-          {/* Upper/Lower Limit Settings */}
           <div className="flex flex-1 flex-col gap-2">
             <Subtitle1 className="flex-1 text-slate-900">
               {t("detail.alarmSettings.upperLowerLimitSettings")}
@@ -80,7 +78,7 @@ export const OPointDetailAlarmSettings = ({ alarmSettings }: AlarmSettingsProps)
               </div>
               <Separator className="bg-gray-200" />
               <div className="flex items-start gap-2">
-                <Body2 className="w-24 text-slate-900">
+                <Body2 className="w-26 text-slate-900">
                   {t("detail.alarmSettings.upperRecoveryValue")}
                 </Body2>
                 <Subtitle1 className="flex-1 text-secondary-foreground">

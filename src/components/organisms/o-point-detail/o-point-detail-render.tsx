@@ -20,6 +20,7 @@ export function PointDetailRecentValueChangeRenderer({
         <OPointDetailColumnChart
           arrayValue={measurementInfo?.arrayValue ?? []}
           arrayTime={measurementInfo?.arrayTime ?? []}
+          dataDate={measurementInfo?.dataDate ?? []}
         />
       );
     case PointView.LINE_CHART:

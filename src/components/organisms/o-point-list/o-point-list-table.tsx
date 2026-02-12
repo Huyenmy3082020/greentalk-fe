@@ -91,6 +91,10 @@ export const OPointListTable = ({ data, isLoading, filter, setFilter }: OPointLi
       maxSize: 800,
     },
   });
+  const handleClosePopup = () => {
+    setPopupInfo(null);
+  };
+
   return (
     <>
       <ATable table={table} withPagination={false} isLoading={isLoading}>
@@ -115,6 +119,7 @@ export const OPointListTable = ({ data, isLoading, filter, setFilter }: OPointLi
         <OPointDetailIndividualPopupPortal
           pointId={popupInfo.pointId}
           type={popupInfo.pointTypeName || ""}
+          onClose={handleClosePopup}
         />
       )}
     </>
