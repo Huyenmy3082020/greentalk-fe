@@ -3,7 +3,7 @@ import { useShallow } from "zustand/shallow";
 
 import { getFavoritePoints } from "./o-official-demand.helper";
 
-import { useGetFavoritePointConfig } from "@/services/hooks";
+import { useDemandPointsSelectQuery } from "@/services/hooks";
 import { usePointSelectStore } from "@/stores";
 import { MenuId, type DemandPointSelect } from "@/types";
 
@@ -19,8 +19,10 @@ export function useOfficialDemandData() {
 
   const pointsSelected = pointsByScreen[menuId];
 
-  const { data: favoritePointData } = useGetFavoritePointConfig({
-    demandType: menuId,
+  const { data: favoritePointData } = useDemandPointsSelectQuery({
+    queryParams: {
+      demandType: menuId,
+    },
   });
 
   const [currentPointSelected, setCurrentPointSelected] = useState<DemandPointSelect>();
