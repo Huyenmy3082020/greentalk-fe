@@ -68,6 +68,11 @@ export const OAlarmFilter: React.FC<AlarmFilterProps> = ({
         placeholder={t("group")}
         value={draftFilter.groupId ? draftFilter.groupId.toString() : undefined}
         onChange={(value) => {
+          if (!value) {
+            updateDraftFilter("groupId", null);
+            updateDraftFilter("groupName", "");
+            return;
+          }
           updateDraftFilter("groupId", Number(value));
           const selectedOption = pointGroupOptions.find((option) => option.value === value);
           if (selectedOption) {
@@ -96,6 +101,11 @@ export const OAlarmFilter: React.FC<AlarmFilterProps> = ({
         options={confirmedOptions}
         value={draftFilter.confirm !== null ? draftFilter.confirm.toString() : undefined}
         onChange={(value) => {
+          if (!value) {
+            updateDraftFilter("confirm", null);
+            updateDraftFilter("confirmName", "");
+            return;
+          }
           updateDraftFilter("confirm", Number(value));
           updateDraftFilter(
             "confirmName",

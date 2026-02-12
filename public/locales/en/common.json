@@ -35,8 +35,8 @@
     },
     "demandGraph": {
       "root": "Demand Graph",
-      "thirtyMinutes": "Demand Graph (30m)",
-      "sixtyMinutes": "Demand Graph (60m)"
+      "thirtyMinutes": "Demand Graph 30 min",
+      "sixtyMinutes": "Demand Graph 60 min"
     },
     "trendGraph": {
       "root": "Trend Graph",

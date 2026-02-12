@@ -58,7 +58,8 @@ export const OAlarmTable = ({ data, isLoading, filter, setFilter }: OAlarmTableP
       fromAlertOutbreakTime: filter.fromAlertOutbreakTime,
     } as AlarmFilterQuery;
     setDraftFilter(newFilter);
-  }, [filter.toAlertOutbreakTime, filter.fromAlertOutbreakTime]);
+    setFilter(newFilter);
+  }, [filter.toAlertOutbreakTime, filter.fromAlertOutbreakTime, setFilter]);
 
   const columns = React.useMemo<ColumnDef<Alarm>[]>(
     () =>

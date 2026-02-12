@@ -19,10 +19,10 @@
   "trendGraph": "デマンド推移グラフ",
   "statusChangeGraph": "デマンド状態変化グラフ",
   "statusNormal": "通常",
-  "statusLevel1": "警報レベル1 (...kWh)",
-  "statusLevel2": "警報レベル2 (...kWh)",
-  "statusLevel3": "警報レベル3 (...kWh)",
-  "statusLevel4": "警報レベル4 (...kWh)",
+  "statusLevel1": "警報レベル1 ({{unit}})",
+  "statusLevel2": "警報レベル2 ({{unit}})",
+  "statusLevel3": "警報レベル3 ({{unit}})",
+  "statusLevel4": "警報レベル4 ({{unit}})",
   "statusFailed": "計測失敗",
   "newCycle": "新サイクル",
   "test1": "テスト用1",
@@ -34,5 +34,6 @@
   "alarmLevel1": "警報レベル1",
   "alarmLevel2": "警報レベル2",
   "alarmLevel3": "警報レベル3",
-  "alarmLevel4": "警報レベル4"
+  "alarmLevel4": "警報レベル4",
+  "datePlaceholder": "----年--月--日"
 }
