@@ -58,7 +58,7 @@ export const ODemandGraphInfoCards = ({
       <Card className="border-l-4 border-l-primary shadow-sm py-0">
         <CardContent className="flex flex-col justify-center h-full">
           <Subtitle1 className="text-muted-foreground mb-4">{t("demandCycle")}</Subtitle1>
-          <Body2 className="text-foreground">{cycleInfo?.date ?? "----年--月--日"}</Body2>
+          <Body2 className="text-foreground">{cycleInfo?.date ?? t("datePlaceholder")}</Body2>
           <H5 className="text-primary">{timeRange}</H5>
         </CardContent>
       </Card>

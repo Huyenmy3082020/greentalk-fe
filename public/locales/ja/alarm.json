@@ -26,6 +26,6 @@
   "undo": "取り消す",
   "confirmOptions": {
     "unconfirmed": "未確認",
-    "confirmed": "確認"
+    "confirmed": "処理確認済み"
   }
 }

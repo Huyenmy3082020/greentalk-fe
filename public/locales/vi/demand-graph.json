@@ -34,5 +34,6 @@
   "alarmLevel1": "Mức cảnh báo 1",
   "alarmLevel2": "Mức cảnh báo 2",
   "alarmLevel3": "Mức cảnh báo 3",
-  "alarmLevel4": "Mức cảnh báo 4"
+  "alarmLevel4": "Mức cảnh báo 4",
+  "datePlaceholder": "----/--/--"
 }
