@@ -8,11 +8,17 @@ type Props = {
   measurementInfo: PointMeasurementInfo | null;
   showInfomation: PointViewType | null;
   pointType: string;
+  pointName: string;
+  pointUnit: string;
+  dataDate: string[];
 };
 export function PointDetailRecentValueChangeRenderer({
   measurementInfo,
   showInfomation,
   pointType,
+  pointName,
+  pointUnit,
+  dataDate,
 }: Props) {
   switch (showInfomation) {
     case PointView.BAR_CHART:
@@ -20,11 +26,15 @@ export function PointDetailRecentValueChangeRenderer({
         <OPointDetailColumnChart
           arrayValue={measurementInfo?.arrayValue ?? []}
           arrayTime={measurementInfo?.arrayTime ?? []}
-          dataDate={measurementInfo?.dataDate ?? []}
+          dataDate={dataDate ?? []}
+          pointName={pointName ?? ""}
+          pointUnit={pointUnit ?? ""}
         />
       );
     case PointView.LINE_CHART:
-      return <OPointDetailChart dataChart={measurementInfo ?? undefined} />;
+      return (
+        <OPointDetailChart dataChart={measurementInfo ?? undefined} pointName={pointName ?? ""} />
+      );
 
     case PointView.TABLE_DO_DI:
     case PointView.TABLE_AO_AI:

@@ -56,22 +56,21 @@ export const OPointDetailBasicInfo = ({ basicInfo }: Props) => {
         <div className="flex items-start gap-2">
           <Subtitle1 className="w-[120px] text-slate-900">{t("detail.basicInfo.group")}</Subtitle1>
 
-          {/* if group1 and group2 is not empty, show group2 and group1 with line separator */}
-          <div className="flex items-center text-secondary-foreground">
+          <Subtitle1 className="flex items-center text-secondary-foreground">
             {hasGroup1 && hasGroup2 ? (
               <>
-                <span className="pr-3 text-secondary-foreground">{group2}</span>
+                <span className="pr-3">{group2}</span>
                 <div className="mx-2 h-7 border-l border-gray-300" />
-                <span className="pl-3 text-secondary-foreground">{group1}</span>
+                <span className="pl-3">{group1}</span>
               </>
             ) : hasGroup1 ? (
-              <span className="text-secondary-foreground">{group1}</span>
+              <span>{group1}</span>
             ) : hasGroup2 ? (
-              <span className="text-secondary-foreground">{group2}</span>
+              <span>{group2}</span>
             ) : (
-              <span className="text-secondary-foreground">{EMPTY_DATA}</span>
+              <span>{EMPTY_DATA}</span>
             )}
-          </div>
+          </Subtitle1>
         </div>
         <Separator className="bg-gray-200" />
       </Card>

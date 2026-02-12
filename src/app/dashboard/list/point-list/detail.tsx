@@ -37,7 +37,7 @@ export default function PointDetailPage() {
     <div className="flex w-full flex-col">
       <div className="flex w-full flex-col gap-8">
         {/* Basic Info and Chart Row */}
-        <div className="grid w-full grid-cols-1 gap-4 xl:grid-cols-[minmax(400px,444px)_1fr]">
+        <div className="grid w-full grid-cols-1 gap-4 xl:grid-cols-[minmax(450px,480px)_1fr]">
           <OPointDetailBasicInfo basicInfo={dataPointDetail?.basicInfo} />
           <div>
             <H6 className="pb-2">
@@ -50,11 +50,14 @@ export default function PointDetailPage() {
                   .showInfomation
               }
               pointType={dataPointDetail?.basicInfo?.pointType ?? ""}
+              pointName={dataPointDetail?.basicInfo?.pointName ?? ""}
+              pointUnit={dataPointDetail?.measurementInfo?.dataUnit ?? ""}
+              dataDate={dataPointDetail?.measurementInfo?.dataDate ?? []}
             />
           </div>
         </div>
 
-        <div className="grid w-full grid-cols-1 gap-4 xl:grid-cols-[minmax(400px,444px)_1fr]">
+        <div className="grid w-full grid-cols-1 gap-4 xl:grid-cols-[minmax(450px,480px)_1fr]">
           {/* Left Column: Status and Alarm Settings */}
           <div className="flex flex-col gap-6">
             <OPointDetailStatus
