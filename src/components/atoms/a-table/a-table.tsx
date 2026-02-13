@@ -165,10 +165,12 @@ export function ATable<TData>({
         )}
       </div>
 
-      <div className="flex flex-col gap-2.5">
-        {withPagination && <ATablePagination table={table} />}
-        {actionBar && table.getFilteredSelectedRowModel().rows.length > 0 && actionBar}
-      </div>
+      {withPagination && (
+        <div className="flex flex-col gap-2.5">
+          <ATablePagination table={table} />
+          {actionBar && table.getFilteredSelectedRowModel().rows.length > 0 && actionBar}
+        </div>
+      )}
     </div>
   );
 }

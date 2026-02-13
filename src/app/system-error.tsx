@@ -69,7 +69,7 @@ const SystemError = () => {
           onClick={handleBackToLogin}
           loading={isLoggingOut}
         >
-          {t("button.backToLogin")}
+          {t("button.backToLogin", { ns: "common" })}
         </AButton>
       </main>
 

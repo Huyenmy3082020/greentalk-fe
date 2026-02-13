@@ -1,1 +1,1 @@
-export { ODeviceEdit } from "./o-device-edit";
+export { ODeviceEditForm } from "./o-device-edit-form";

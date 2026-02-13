@@ -32,8 +32,8 @@ export const MPointSelectPopup = ({
   onSelected,
   isFavorite = false,
   isSelectDate = false,
-  maxPointSelected,
   isCheckUnit = true,
+  maxPointSelected = 0,
   ...props
 }: MPointSelectPopupProps) => {
   const location = useLocation();
@@ -82,7 +82,7 @@ export const MPointSelectPopup = ({
       trigger={<AButton className="w-fit">{t("button.pointSelection", { ns: "common" })}</AButton>}
       {...props}
     >
-      <div className="flex-1 flex gap-4 flex-col xl:flex-row">
+      <div className="flex-1 flex gap-4 flex-col lg:flex-row">
         <MPointSelectedTable
           demandType={demandType}
           selectedPoints={selectedPoints}

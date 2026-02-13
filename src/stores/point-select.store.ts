@@ -27,14 +27,8 @@ export const usePointSelectStore = create<PointSelectStore>()(
       },
 
       addPoint: (point: DemandPointSelect) => {
-        const { currentScreenId, selectedPoints } = get();
+        const { currentScreenId } = get();
         if (!currentScreenId) return false;
-
-        if (selectedPoints.length >= 5) return false;
-
-        if (selectedPoints.length > 0 && selectedPoints[0].unitName !== point.unitName) {
-          return false;
-        }
 
         set((state) => {
           state.selectedPoints.push({
@@ -63,21 +57,7 @@ export const usePointSelectStore = create<PointSelectStore>()(
         if (!currentScreenId) return;
 
         set((state) => {
-          let points = favoritePoints;
-
-          // Validate max 5 points
-          if (points.length > 5) {
-            points = points.slice(0, 5);
-          }
-
-          // Validate same unit
-          if (points.length > 1) {
-            const firstUnit = points[0].unitName;
-            const allSameUnit = points.every((p) => p.unitName === firstUnit);
-            if (!allSameUnit) {
-              return; // abort immer update
-            }
-          }
+          const points = favoritePoints;
 
           state.selectedPoints = points;
           state.pointsByScreen[currentScreenId] = points;

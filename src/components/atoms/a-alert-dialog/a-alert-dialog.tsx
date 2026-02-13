@@ -1,3 +1,4 @@
+import { AlertDialogTitle } from "@radix-ui/react-alert-dialog";
 import { useTranslation } from "react-i18next";
 
 import { ALoading } from "../a-loading";
@@ -48,7 +49,9 @@ export const AAlertDialog = ({
 
       <AlertDialogContent>
         <AlertDialogHeader>
-          <H6>{title}</H6>
+          <AlertDialogTitle>
+            <H6>{title}</H6>
+          </AlertDialogTitle>
 
           {hasDescription && (
             <Content1 className="text-secondary-foreground">{description}</Content1>

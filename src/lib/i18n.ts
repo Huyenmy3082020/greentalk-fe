@@ -28,6 +28,7 @@ i18n
       "official-demand",
       "alarm-popup",
       "graphic",
+      "management-graph",
     ],
     defaultNS: "common",
     backend: {

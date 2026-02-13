@@ -21,3 +21,4 @@ export * from "./point-select.types";
 export * from "./graphic.type";
 export * from "./comparison-date.types";
 export * from "./demand.types";
+export * from "./management-graph.types";
