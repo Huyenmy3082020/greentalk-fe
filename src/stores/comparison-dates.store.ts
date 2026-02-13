@@ -2,8 +2,6 @@ import { create } from "zustand";
 import { createJSONStorage, persist } from "zustand/middleware";
 import { immer } from "zustand/middleware/immer";
 
-import { storeRegistry } from "./store-registry";
-
 import { getDefaultComparisonDates } from "@/components/organisms/o-official-demand/o-official-demand-actual/actual-chart.helper";
 import { STORAGE_KEYS } from "@/lib/configs";
 import {
@@ -79,7 +77,3 @@ export const useComparisonDateStore = create<ComparisonDateStore>()(
     },
   ),
 );
-
-storeRegistry.register(() => {
-  useComparisonDateStore.getState().clearComparisonDateStore();
-});

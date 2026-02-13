@@ -4,11 +4,11 @@ import { isPathAllowed } from "../helpers";
 
 import type { Profile } from "@/types";
 
-import { QUERY_KEYS, DEFAULT_ROUTE, ROUTES } from "@/lib/configs";
+import { QUERY_KEYS, DEFAULT_ROUTE, ROUTES, STORAGE_KEYS } from "@/lib/configs";
 import { queryClient } from "@/providers/query-client";
 import { accountService, authService } from "@/services/api";
-import { useAuthStore } from "@/stores";
-import { storeRegistry } from "@/stores/store-registry";
+import { abortAllRequests } from "@/services/axios";
+import { useAuthStore, storeRegistry } from "@/stores";
 
 /**
  * Protected route loader for dashboard routes
@@ -50,20 +50,31 @@ export async function protectedRouteLoader({ request }: { request: Request }) {
     // Skip validation for dashboard root path (will be redirected by index route)
     if (currentPath !== ROUTES.DASHBOARD.ROOT && !isPathAllowed(currentPath, profile.menuList)) {
       // Path is not allowed, logout and redirect to login
-      // Call logout API to clear backend session (fire-and-forget pattern)
-      // Don't wait for response to avoid blocking redirect
-      await authService.logout();
-      // Clear auth storage immediately
-      storeRegistry.resetAll();
+      // Force local logout first to prevent re-fetch/race on protected screens.
+      abortAllRequests();
+      storeRegistry.reset(STORAGE_KEYS.AUTH_STORAGE);
+      try {
+        await authService.logout();
+      } catch {
+        // Ignore backend logout failure: local logout is already done.
+      } finally {
+        storeRegistry.resetAllExcept([STORAGE_KEYS.AUTH_STORAGE]);
+      }
       return redirect(ROUTES.AUTH.LOGIN);
     }
 
     return null;
   } catch {
-    // Call logout API to clear backend session (fire-and-forget pattern)
-    authService.logout();
-    // Clear auth storage immediately
-    storeRegistry.resetAll();
+    // Force local logout first to prevent re-fetch/race on protected screens.
+    abortAllRequests();
+    storeRegistry.reset(STORAGE_KEYS.AUTH_STORAGE);
+    try {
+      await authService.logout();
+    } catch {
+      // Ignore backend logout failure: local logout is already done.
+    } finally {
+      storeRegistry.resetAllExcept([STORAGE_KEYS.AUTH_STORAGE]);
+    }
     return redirect(ROUTES.AUTH.LOGIN);
   }
 }

@@ -77,10 +77,7 @@ export const OfficialDemandPower = ({ currentPointSelected }: Props) => {
     [t],
   );
 
-  const handleSetExtremes = React.useCallback(function handleSetExtremes(
-    this: Highcharts.Axis,
-    e: Highcharts.AxisSetExtremesEventObject,
-  ) {
+  const handleSetExtremes = React.useCallback((e: Highcharts.AxisSetExtremesEventObject) => {
     if (e.min === undefined || e.max === undefined) return;
 
     const rangeMs = e.max - e.min;
@@ -142,22 +139,27 @@ export const OfficialDemandPower = ({ currentPointSelected }: Props) => {
         />
       </div>
 
-      <Card className={cn("py-4 border-none", !showChart ? "hidden" : "flex")}>
-        <CardHeader className="px-4">
-          <CardAction>
-            <MTimePeriodSelector<ODPowerPeriodType>
-              key={period ?? "none"}
-              label={t("power.zoom")}
-              period={period}
-              onPeriodChange={() => handleApplyOneDayZoom()}
-              periods={periods}
-            />
-          </CardAction>
-        </CardHeader>
-        <CardContent className="px-4" style={{ height: OD_POWER_CHART_HEIGHT }}>
-          <PowerChart ref={chartRef} data={chartData} onSetExtremes={handleSetExtremes} />
-        </CardContent>
-      </Card>
+      {showChart ? (
+        <Card className="py-4 border-none">
+          <CardHeader className="px-4">
+            <CardAction>
+              <MTimePeriodSelector<ODPowerPeriodType>
+                key={period ?? "none"}
+                label={t("power.zoom")}
+                period={period}
+                onPeriodChange={() => handleApplyOneDayZoom()}
+                periods={periods}
+              />
+            </CardAction>
+          </CardHeader>
+          <CardContent
+            className="px-4"
+            style={{ height: OD_POWER_CHART_HEIGHT, minHeight: OD_POWER_CHART_HEIGHT }}
+          >
+            <PowerChart ref={chartRef} data={chartData} onSetExtremes={handleSetExtremes} />
+          </CardContent>
+        </Card>
+      ) : null}
     </div>
   );
 };

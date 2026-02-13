@@ -21,7 +21,7 @@ export const getActualChartOptions = ({
       type: "column",
       backgroundColor: "transparent",
       height: 430,
-      marginTop: 64,
+      marginTop: 84,
       marginRight: 0,
       marginLeft: 74,
     },
@@ -40,7 +40,7 @@ export const getActualChartOptions = ({
       align: "right",
       verticalAlign: "top",
       x: 0,
-      y: -15,
+      y: 0,
       shadow: false,
       itemStyle: {
         fontSize: "12px",
@@ -58,6 +58,7 @@ export const getActualChartOptions = ({
         },
       },
       tickInterval: 2,
+      minTickInterval: 2,
       crosshair: true,
     },
     yAxis: {
@@ -79,6 +80,7 @@ export const getActualChartOptions = ({
           fontSize: "12px",
           color: "var(--secondary-foreground)",
         },
+        autoRotation: [-45, -90],
       },
     },
     tooltip: {

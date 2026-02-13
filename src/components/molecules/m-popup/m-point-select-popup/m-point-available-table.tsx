@@ -29,7 +29,7 @@ interface Props {
   maxPointSelected: number;
   selectedPoints: DemandPointSelect[];
   onAddPoint: (point: DemandPointSelect) => boolean;
-  isCheckUnit: boolean;
+  isCheckUnit?: boolean;
 }
 export const MPointAvailableTable = ({
   isSelectDate,
@@ -93,15 +93,17 @@ export const MPointAvailableTable = ({
 
       const currentPoint = row.original;
 
-      const firstUnit = currentPoint.unitName;
-      const allSameUnit = selectedPoints.every((p) => p.unitName === firstUnit);
-      if (!allSameUnit) {
-        notification.error("sameUnit");
-        return;
+      if (isCheckUnit) {
+        const firstUnit = currentPoint.unitName;
+        const allSameUnit = selectedPoints.every((p) => p.unitName === firstUnit);
+        if (!allSameUnit) {
+          notification.error(t("sameUnit"));
+          return;
+        }
       }
       onAddPoint(currentPoint);
     },
-    [t, maxPointSelected, selectedPoints, onAddPoint],
+    [t, maxPointSelected, selectedPoints, onAddPoint, isCheckUnit],
   );
 
   const columns = React.useMemo<ColumnDef<DemandPointSelect>[]>(
@@ -128,7 +130,7 @@ export const MPointAvailableTable = ({
     pageCount: 1,
     initialState: {
       columnVisibility: {
-        unitName: isCheckUnit,
+        unitName: !!isCheckUnit,
       },
     },
   });

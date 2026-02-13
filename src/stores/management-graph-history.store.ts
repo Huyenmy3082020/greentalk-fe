@@ -2,8 +2,6 @@ import { create } from "zustand";
 import { createJSONStorage, persist } from "zustand/middleware";
 import { immer } from "zustand/middleware/immer";
 
-import { storeRegistry } from "./store-registry";
-
 import { STORAGE_KEYS } from "@/lib/configs";
 import {
   MGHistoryZoom,
@@ -60,7 +58,3 @@ export const useMGHistoryStore = create<MGHistoryStore>()(
     },
   ),
 );
-
-storeRegistry.register(() => {
-  useMGHistoryStore.getState().clearMGHistoryStorage();
-});

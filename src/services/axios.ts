@@ -2,19 +2,18 @@ import axios, {
   type AxiosRequestConfig,
   type AxiosRequestHeaders,
   type InternalAxiosRequestConfig,
-  type AxiosError,
+  AxiosError,
 } from "axios";
 
 import { authService } from "./api";
 
 import type { ApiResponse } from "@/types";
 
-import { API_ENDPOINTS, ENV, ROUTES } from "@/lib/configs";
+import { API_ENDPOINTS, ENV, ROUTES, STORAGE_KEYS } from "@/lib/configs";
 import { handleError } from "@/lib/error-handler";
 import i18n from "@/lib/i18n";
 import { router } from "@/providers/router";
-import { useAuthStore } from "@/stores";
-import { storeRegistry } from "@/stores/store-registry";
+import { useAuthStore, storeRegistry } from "@/stores";
 
 /** Extended config để track retry status */
 interface CustomAxiosRequestConfig extends InternalAxiosRequestConfig {
@@ -24,6 +23,7 @@ interface CustomAxiosRequestConfig extends InternalAxiosRequestConfig {
    * Used for refresh-token endpoint itself to avoid deadlock/loop.
    */
   _skipAuthRefresh?: boolean;
+  _requestAbortController?: AbortController;
 }
 
 /** Queue item cho pending requests khi đang refresh token */
@@ -41,6 +41,7 @@ let isRefreshing = false;
 
 /** Queue contains requests waiting for token refresh */
 let failedQueue: QueueItem[] = [];
+const activeAbortControllers = new Set<AbortController>();
 
 /**
  * Process the queue after the token refresh is completed
@@ -57,6 +58,29 @@ const processQueue = (error: AxiosError | null): void => {
 
   // Clear queue after processing
   failedQueue = [];
+};
+
+const isRequestCanceled = (error: unknown): error is AxiosError =>
+  axios.isAxiosError(error) && error.code === "ERR_CANCELED";
+
+const clearAbortController = (config?: CustomAxiosRequestConfig) => {
+  const controller = config?._requestAbortController;
+  if (!controller) return;
+  activeAbortControllers.delete(controller);
+  delete config._requestAbortController;
+};
+
+export const abortAllRequests = () => {
+  activeAbortControllers.forEach((controller) => {
+    controller.abort();
+  });
+  activeAbortControllers.clear();
+
+  if (failedQueue.length > 0) {
+    processQueue(new AxiosError("Request canceled due to logout", "ERR_CANCELED"));
+  }
+
+  isRefreshing = false;
 };
 
 /** Get current language to send with requests; fallback to i18n fallbackLng */
@@ -82,6 +106,14 @@ axiosInstance.interceptors.request.use(
     const headers = (config.headers ?? {}) as AxiosRequestHeaders;
     headers["Accept-Language"] = getAcceptLanguage();
     config.headers = headers;
+
+    if (!config.signal) {
+      const controller = new AbortController();
+      config.signal = controller.signal;
+      (config as CustomAxiosRequestConfig)._requestAbortController = controller;
+      activeAbortControllers.add(controller);
+    }
+
     return config;
   },
   (error) => {
@@ -91,29 +123,40 @@ axiosInstance.interceptors.request.use(
 
 axiosInstance.interceptors.response.use(
   async (response) => {
+    clearAbortController(response.config as CustomAxiosRequestConfig);
     return response;
   },
   async (error) => {
+    const originalRequest = error.config as CustomAxiosRequestConfig | undefined;
+    clearAbortController(originalRequest);
+
+    if (isRequestCanceled(error)) {
+      return Promise.reject(error);
+    }
+
     // Network error (timeout, connection refused, etc.)
     if (!error.response) {
       const appError = handleError(error, false);
       return Promise.reject(appError);
     }
 
-    const originalRequest = error.config as CustomAxiosRequestConfig;
     const statusCode = error.response.status;
+    const isAuthenticated = useAuthStore.getState().isAuthenticated;
 
     const requestUrl = originalRequest?.url ?? "";
     const isRefreshEndpoint = requestUrl.includes(API_ENDPOINTS.AUTH.REFRESH);
 
     // If the refresh-token endpoint itself fails with 401, we cannot recover.
     if (statusCode === 401 && isRefreshEndpoint) {
-      router.navigate(ROUTES.SESSION_TIMEOUT, { replace: true });
+      if (isAuthenticated) {
+        router.navigate(ROUTES.SESSION_TIMEOUT, { replace: true });
+      }
       return Promise.reject(error);
     }
 
     if (
       statusCode === 401 &&
+      isAuthenticated &&
       originalRequest &&
       !originalRequest._retry &&
       !originalRequest._skipAuthRefresh
@@ -154,8 +197,11 @@ axiosInstance.interceptors.response.use(
         return axiosInstance(originalRequest);
       } catch (refreshError) {
         // Refresh failed - reject all requests in queue
-        processQueue(refreshError as AxiosError);
-        router.navigate(ROUTES.SESSION_TIMEOUT, { replace: true });
+        const normalizedRefreshError = refreshError as AxiosError;
+        processQueue(normalizedRefreshError);
+        if (!isRequestCanceled(normalizedRefreshError)) {
+          router.navigate(ROUTES.SESSION_TIMEOUT, { replace: true });
+        }
         return Promise.reject(refreshError);
       } finally {
         // Reset refresh status
@@ -166,9 +212,16 @@ axiosInstance.interceptors.response.use(
     if (statusCode === 403) {
       /** Logout If logged in  */
       if (useAuthStore.getState().isAuthenticated) {
+        abortAllRequests();
+        storeRegistry.reset(STORAGE_KEYS.AUTH_STORAGE);
         router.navigate(ROUTES.AUTH.LOGIN, { replace: true });
-        await authService.logout();
-        storeRegistry.resetAll();
+        try {
+          await authService.logout();
+        } catch {
+          // Ignore backend logout failure: local logout is already done.
+        } finally {
+          storeRegistry.resetAllExcept([STORAGE_KEYS.AUTH_STORAGE]);
+        }
       }
       return Promise.reject(error);
     }

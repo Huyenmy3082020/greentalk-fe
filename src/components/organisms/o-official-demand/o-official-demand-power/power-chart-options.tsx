@@ -57,6 +57,7 @@ export const getPowerChartOptions = ({
         type: "x",
       },
       panKey: "shift",
+      marginTop: 24,
       marginLeft: 80,
       animation: false,
     },
@@ -83,6 +84,8 @@ export const getPowerChartOptions = ({
           fontSize: "12px",
           color: "var(--secondary-foreground)",
         },
+        autoRotation: [-45, -90],
+        staggerLines: 1,
         formatter: function formatter() {
           const value = this.value as number;
           return `${formatDateTime(value, "MONTH_DATE", locale)} ${formatDateTime(

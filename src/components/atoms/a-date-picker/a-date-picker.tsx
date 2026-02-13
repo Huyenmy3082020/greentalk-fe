@@ -41,16 +41,27 @@ export const ADatePicker = React.forwardRef<HTMLButtonElement, ADateSinglePicker
   ) => {
     const { t, i18n } = useTranslation("common");
     const [date, setDate] = React.useState<Date | undefined>(selected);
+    const [internalOpen, setInternalOpen] = React.useState(false);
+    const isOpen = open ?? internalOpen;
 
     const dateLocale = React.useMemo(() => {
       const lng = i18n.language.split("-")[0] as LanguageCode;
       return getDateLocale(lng);
     }, [i18n]);
 
+    const handleOpenChange = (v: boolean) => {
+      onOpenChange?.(v);
+      if (open === undefined) {
+        setInternalOpen(v);
+      }
+    };
+
     const handleSelect = (date: Date | undefined) => {
       setDate(date);
       onSelect?.(date);
+      handleOpenChange(false);
     };
+
     return (
       <ADatePickerWrapper
         id={id}
@@ -62,7 +73,7 @@ export const ADatePicker = React.forwardRef<HTMLButtonElement, ADateSinglePicker
         }}
         disabled={disabled}
       >
-        <Popover open={open} onOpenChange={onOpenChange}>
+        <Popover open={isOpen} onOpenChange={handleOpenChange}>
           <PopoverTrigger asChild>
             <AButton
               ref={ref}

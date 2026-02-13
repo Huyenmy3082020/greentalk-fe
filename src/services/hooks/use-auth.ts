@@ -4,12 +4,16 @@ import { useShallow } from "zustand/shallow";
 
 import type { LoginRequest, Profile } from "@/types";
 
-import { QUERY_KEYS, DEFAULT_ROUTE } from "@/lib/configs";
+import { QUERY_KEYS, DEFAULT_ROUTE, ROUTES, STORAGE_KEYS } from "@/lib/configs";
 import { getRouteById } from "@/lib/helpers/routes-helper";
 import { notification } from "@/lib/notification";
 import { authService } from "@/services/api";
-import { useAuthStore } from "@/stores";
-import { storeRegistry } from "@/stores/store-registry";
+import { abortAllRequests } from "@/services/axios";
+import { useAuthStore, storeRegistry } from "@/stores";
+
+interface LogoutOptions {
+  redirectToLogin?: boolean;
+}
 
 export const useAuth = () => {
   const queryClient = useQueryClient();
@@ -55,13 +59,21 @@ export const useAuth = () => {
     mutationFn: authService.logout,
   });
 
-  const handleLogout = async () => {
-    clearAuthStorage();
-    await logoutMutation.mutateAsync(undefined, {
-      onSettled: () => {
-        storeRegistry.resetAll();
-      },
-    });
+  const handleLogout = async ({ redirectToLogin = false }: LogoutOptions = {}) => {
+    abortAllRequests();
+    storeRegistry.reset(STORAGE_KEYS.AUTH_STORAGE);
+
+    if (redirectToLogin) {
+      navigate(ROUTES.AUTH.LOGIN, { replace: true });
+    }
+
+    try {
+      await logoutMutation.mutateAsync();
+    } catch {
+      // Ignore backend logout failure: local logout is already done.
+    } finally {
+      storeRegistry.resetAllExcept([STORAGE_KEYS.AUTH_STORAGE]);
+    }
   };
 
   return {
