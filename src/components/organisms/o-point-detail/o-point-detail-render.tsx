@@ -18,6 +18,7 @@ export function PointDetailRecentValueChangeRenderer({
   pointName,
   pointUnit,
 }: Props) {
+  console.log(measurementInfo);
   switch (showInfomation) {
     case PointView.BAR_CHART:
       return (
@@ -30,7 +31,9 @@ export function PointDetailRecentValueChangeRenderer({
         />
       );
     case PointView.LINE_CHART:
-      return <OPointDetailChart dataChart={measurementInfo ?? undefined} />;
+      return (
+        <OPointDetailChart dataChart={measurementInfo ?? undefined} pointName={pointName ?? ""} />
+      );
 
     case PointView.TABLE_DO_DI:
     case PointView.TABLE_AO_AI:

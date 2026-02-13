@@ -8,78 +8,48 @@ interface ColumnChartProps {
   arrayValue: number[] | null;
   arrayTime: string[] | null;
   dataDate: string[] | null;
-  pointName?: string;
-  dataUnit?: string;
+  pointName: string;
+  pointUnit: string;
 }
+
+const DEFAULT_CONFIG = {
+  graphColor: "var(--chart-3)",
+  lostDataLabel: "N/A",
+} as const;
 
 export const OPointDetailColumnChart: React.FC<ColumnChartProps> = ({
   arrayValue,
   arrayTime,
   dataDate,
-  pointName = "使用電力量",
-  dataUnit = "kWh",
+  pointName,
+  pointUnit,
 }) => {
-  const graphColor = "var(--chart-2)";
-  const lostDataLabel = "N/A";
+  const { graphColor, lostDataLabel } = DEFAULT_CONFIG;
 
-  /* -------------------- BUILD CHART DATA -------------------- */
+  // Tạo map từ dataDate sang value
+  const dateValueMap = React.useMemo(() => {
+    if (!dataDate || !arrayValue) return new Map<string, number>();
+
+    const map = new Map<string, number>();
+    dataDate.forEach((date, index) => {
+      // Extract time từ dataDate (format: "YYYY-MM-DD HH:mm:ss")
+      const timePart = date.split(" ")[1]; // "HH:mm:ss"
+      const timeKey = timePart.substring(0, 5); // "HH:mm"
+      map.set(timeKey, arrayValue[index]);
+    });
+
+    return map;
+  }, [dataDate, arrayValue]);
+
+  // Map arrayTime với giá trị tương ứng từ dateValueMap
   const chartData = React.useMemo(() => {
-    if (!arrayTime) return [];
-
-    const valueMap = new Map<string, number>();
-
-    if (dataDate && arrayValue) {
-      dataDate.forEach((dateStr, index) => {
-        const value = arrayValue[index];
-        if (value !== null && value !== undefined) {
-          const timePart = dateStr.split(" ")[1];
-          const [hour, minute] = timePart.split(":");
-          valueMap.set(`${hour}:${minute}`, value);
-        }
-      });
-    }
-
-    let year = new Date().getFullYear();
-    let month = new Date().getMonth();
-    let day = new Date().getDate();
-    let firstHour = 0;
-
-    if (dataDate?.length) {
-      const [datePart, timePart] = dataDate[0].split(" ");
-      const [y, m, d] = datePart.split("-").map(Number);
-      const [h] = timePart.split(":").map(Number);
-
-      year = y;
-      month = m - 1;
-      day = d;
-      firstHour = h;
-    }
+    if (!arrayTime || arrayTime.length === 0) return [];
 
     return arrayTime.map((timeStr) => {
-      const value = valueMap.get(timeStr) ?? null;
-
-      const [hourStr, minuteStr] = timeStr.split(":");
-      const hour = parseInt(hourStr, 10);
-      const minute = parseInt(minuteStr || "0", 10);
-
-      let adjustedYear = year;
-      let adjustedMonth = month;
-      let adjustedDay = day;
-
-      if (hour < firstHour && firstHour > 12) {
-        const prevDate = new Date(year, month, day - 1);
-        adjustedYear = prevDate.getFullYear();
-        adjustedMonth = prevDate.getMonth();
-        adjustedDay = prevDate.getDate();
-      }
-
-      const timestamp = Date.UTC(adjustedYear, adjustedMonth, adjustedDay, hour, minute, 0);
-
-      return [timestamp, value] as [number, number | null];
+      return dateValueMap.get(timeStr) ?? null;
     });
-  }, [arrayTime, arrayValue, dataDate]);
+  }, [arrayTime, dateValueMap]);
 
-  /* -------------------- CHART OPTIONS -------------------- */
   const options: Highcharts.Options = React.useMemo(() => {
     return {
       chart: {
@@ -94,9 +64,9 @@ export const OPointDetailColumnChart: React.FC<ColumnChartProps> = ({
       legend: { enabled: false },
 
       xAxis: {
-        type: "datetime",
+        type: "category",
+        categories: arrayTime || [],
         labels: {
-          format: "{value:%H:%M}",
           style: {
             color: "var(--muted-foreground)",
             fontSize: "13px",
@@ -111,7 +81,9 @@ export const OPointDetailColumnChart: React.FC<ColumnChartProps> = ({
         min: 0,
         title: { text: undefined },
         labels: {
-          format: `{value}${dataUnit}`,
+          formatter: function () {
+            return `${this.value}${pointUnit}`;
+          },
           style: {
             color: "var(--muted-foreground)",
             fontSize: "13px",
@@ -127,23 +99,42 @@ export const OPointDetailColumnChart: React.FC<ColumnChartProps> = ({
         borderRadius: 10,
         shadow: true,
         useHTML: true,
-        headerFormat: `
-          <div style="padding:8px 8px 4px 8px;font-weight:600;color:var(--foreground)">
-            {point.x:%H:%M}
-          </div>
-        `,
-        pointFormat: `
-          <div style="padding:0 8px 8px 8px">
-            <span style="color:${graphColor};font-weight:600">
-              {point.y:,.0f}
-            </span> ${dataUnit}
-          </div>
-        `,
-        nullFormat: `
-          <div style="padding:0 8px 8px 8px;color:var(--muted-foreground)">
-            ${lostDataLabel}
-          </div>
-        `,
+        formatter: function () {
+          const time = this.x;
+          const value = this.y;
+
+          if (value === null || value === undefined) {
+            return `
+              <div style="padding:8px">
+                <div style="font-weight:600;color:var(--foreground);margin-bottom:4px">
+                  ${pointName}
+                </div>
+                <div style="font-weight:600;color:var(--foreground)">
+                  ${time}
+                </div>
+                <div style="color:var(--muted-foreground);margin-top:4px">
+                  ${lostDataLabel}
+                </div>
+              </div>
+            `;
+          }
+
+          return `
+            <div style="padding:8px">
+              <div style="font-weight:600;color:var(--foreground);margin-bottom:4px">
+                ${pointName}
+              </div>
+              <div style="font-weight:600;color:var(--foreground)">
+                ${time}
+              </div>
+              <div style="margin-top:4px">
+                <span style="color:${graphColor};font-weight:600">
+                  ${value.toLocaleString()}
+                </span> ${pointUnit}
+              </div>
+            </div>
+          `;
+        },
       },
 
       plotOptions: {
@@ -166,11 +157,17 @@ export const OPointDetailColumnChart: React.FC<ColumnChartProps> = ({
           type: "column",
           name: pointName,
           data: chartData,
-          color: graphColor,
+          color: {
+            linearGradient: { x1: 0, y1: 0, x2: 0, y2: 1 },
+            stops: [
+              [0, graphColor],
+              [1, `${graphColor}B3`],
+            ],
+          },
         },
       ],
     };
-  }, [chartData, pointName, dataUnit]);
+  }, [arrayTime, chartData, pointName, pointUnit, graphColor, lostDataLabel]);
 
   return (
     <Card className="w-full">
