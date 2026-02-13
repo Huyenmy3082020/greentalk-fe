@@ -1,5 +1,7 @@
 import { renderToStaticMarkup } from "react-dom/server";
 
+import { OD_POWER_CHART_HEIGHT, OD_POWER_HOUR_MS } from "./o-official-demand-power.constants";
+
 import type Highcharts from "highcharts/highstock";
 import type { TFunction } from "i18next";
 
@@ -12,10 +14,7 @@ interface Props {
   language: string;
   data?: ODProcessedPowerData;
   series: Highcharts.SeriesOptionsType[];
-  extremes?: {
-    min?: number;
-    max?: number;
-  };
+  onSetExtremes: Highcharts.XAxisEventsOptions["setExtremes"];
 }
 
 const formatNavigatorLabel = (value: number, language: string) => {
@@ -32,16 +31,18 @@ export const getPowerChartOptions = ({
   t,
   data,
   series,
-  extremes,
+  onSetExtremes,
   language,
 }: Props): Highcharts.Options => {
   const locale = getDateLocale(language);
+  const yAxisMaxValue = Math.max(...(data?.seriesData?.map((item) => Number(item[1] ?? 0)) ?? [0]));
+
   return {
     credits: { enabled: false },
     title: { text: undefined },
     chart: {
       type: "column",
-      height: 430,
+      height: OD_POWER_CHART_HEIGHT,
       backgroundColor: "transparent",
       style: {
         fontFamily: "inherit",
@@ -61,29 +62,43 @@ export const getPowerChartOptions = ({
     },
     xAxis: {
       type: "datetime",
-      min: extremes?.min ?? null,
-      max: extremes?.max ?? null,
+      ordinal: false,
+      startOnTick: false,
+      endOnTick: false,
       gridLineWidth: 0,
       lineWidth: 0,
       tickLength: 0,
+      minTickInterval: OD_POWER_HOUR_MS,
+      dateTimeLabelFormats: {
+        second: "%y-%m-%d %H:%M:%S",
+        minute: "%y-%m-%d %H:%M",
+        hour: "%m-%d %H",
+        day: "%m-%d %H",
+        week: "%Y-%m-%d",
+        month: "%Y-%m",
+        year: "%Y",
+      },
       labels: {
         style: {
           fontSize: "12px",
           color: "var(--secondary-foreground)",
         },
-        autoRotation: [0],
-        formatter() {
-          return (
-            formatDateTime(this.value as number, "MONTH_DATE", locale) +
-            " " +
-            formatDateTime(this.value as number, "HOUR", locale) +
-            t("hour")
-          );
+        formatter: function formatter() {
+          const value = this.value as number;
+          return `${formatDateTime(value, "MONTH_DATE", locale)} ${formatDateTime(
+            value,
+            "HOUR",
+            locale,
+          )}${t("hour")}`;
         },
+      },
+      events: {
+        setExtremes: onSetExtremes,
       },
     },
     yAxis: {
       min: 0,
+      max: yAxisMaxValue <= 0 ? 1 : undefined,
       lineWidth: 0,
       title: {
         text: data?.unit ?? "",
@@ -106,7 +121,6 @@ export const getPowerChartOptions = ({
     legend: {
       enabled: false,
     },
-
     tooltip: {
       shared: true,
       useHTML: true,
@@ -128,7 +142,6 @@ export const getPowerChartOptions = ({
         );
       },
     },
-
     plotOptions: {
       column: {
         borderRadius: 2,
@@ -152,7 +165,6 @@ export const getPowerChartOptions = ({
     series,
     navigator: {
       enabled: true,
-
       accessibility: {
         enabled: true,
       },

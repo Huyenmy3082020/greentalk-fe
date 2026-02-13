@@ -18,7 +18,7 @@ export const getActualChartSeries = (
   legendVisibility: ODActualLegendVisibility,
   labels: { today: string; target: string },
 ): ODActualChartSeries[] => {
-  const series: ODActualChartSeries[] = [];
+  const seriesWithoutVisibility: Omit<ODActualChartSeries, "visible">[] = [];
 
   const comparisons = [
     {
@@ -56,13 +56,12 @@ export const getActualChartSeries = (
   data.dailyData.forEach((item, index) => {
     // ===== Series 0: today (Bar) =====
     if (index === 0 && item.values && item.values.length > 0) {
-      series.push({
-        id: index,
+      seriesWithoutVisibility.push({
+        id: ODActualSeriesOrder.today,
         type: "column",
         name: labels.today,
         color: comparisons[index]?.color,
         data: item.values ?? [],
-        visible: legendVisibility[ODActualSeriesOrder.today] ?? true,
         marker: {
           symbol: comparisons[index]?.symbol,
         },
@@ -71,13 +70,12 @@ export const getActualChartSeries = (
 
     // ===== Series 2->N: today (line) =====
     if (index !== 0 && item.values && item.values.length > 0) {
-      series.push({
-        id: index,
+      seriesWithoutVisibility.push({
+        id: comparisons[index]?.id ?? index,
         type: "line",
         name: item.date,
         color: comparisons[index]?.color,
         data: item.values ?? [],
-        visible: legendVisibility[index] ?? true,
         marker: {
           symbol: comparisons[index]?.symbol,
           lineWidth: 2,
@@ -93,13 +91,12 @@ export const getActualChartSeries = (
 
   // ===== Series 1: Target (Line) =====
   if (data.arrayDesiredValueActual && data.arrayDesiredValueActual.length > 0) {
-    series.splice(1, 0, {
+    seriesWithoutVisibility.splice(1, 0, {
       id: ODActualSeriesOrder.target,
       type: "line",
       name: labels.target,
       color: ODChartColor.actualTarget,
       data: data.arrayDesiredValueActual,
-      visible: legendVisibility[ODActualSeriesOrder.target] ?? true,
       marker: {
         symbol: "circle",
         lineWidth: 2,
@@ -112,9 +109,11 @@ export const getActualChartSeries = (
     });
   }
 
-  // ===== SERIES 2-6: NGÀY SO SÁNH (LINES) =====
-
-  return series;
+  return seriesWithoutVisibility.map((series, index) => ({
+    ...series,
+    id: index,
+    visible: legendVisibility[index] ?? true,
+  }));
 };
 
 export const getDefaultActualOptions = (): Highcharts.Options => ({

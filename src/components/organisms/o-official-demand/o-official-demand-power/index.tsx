@@ -2,14 +2,21 @@ import { ChevronUp } from "lucide-react";
 import React from "react";
 import { useTranslation } from "react-i18next";
 
+import { OFFICIAL_DEMAND_POLLING_INTERVAL_MS } from "../o-official-demand.constants";
+
+import { OD_POWER_CHART_HEIGHT, OD_POWER_ONE_DAY_MS } from "./o-official-demand-power.constants";
 import { PowerChart } from "./power-chart";
 import { processPowerData } from "./power-chart.helper";
 
 import type { DemandPointSelect } from "@/types";
+import type Highcharts from "highcharts/highstock";
 import type HighchartsReact from "highcharts-react-official";
 
-// import { type ASwitchButtonItem } from "@/components/atoms/a-switch";
 import { H6 } from "@/components/atoms/a-typography";
+import {
+  MTimePeriodSelector,
+  type MTimePeriodSelectorItem,
+} from "@/components/molecules/m-time-period-selector";
 import { Card, CardAction, CardContent, CardHeader } from "@/components/ui/card";
 import { cn } from "@/lib/utils";
 import { useODPowerQuery } from "@/services/hooks";
@@ -17,10 +24,17 @@ import { useODPowerQuery } from "@/services/hooks";
 interface Props {
   currentPointSelected?: DemandPointSelect;
 }
+
+const ODPowerPeriod = {
+  ONE_DAY: "oneDay",
+} as const;
+
+type ODPowerPeriodType = (typeof ODPowerPeriod)[keyof typeof ODPowerPeriod];
+
 export const OfficialDemandPower = ({ currentPointSelected }: Props) => {
   const { t } = useTranslation("official-demand");
   const chartRef = React.useRef<HighchartsReact.RefObject>(null);
-  const [isOneDay] = React.useState<boolean>(true); // 1 day = true, zoom = false
+  const [period, setPeriod] = React.useState<ODPowerPeriodType | undefined>(ODPowerPeriod.ONE_DAY);
   const [showChart, setShowChart] = React.useState(true);
 
   const { data, isLoading } = useODPowerQuery({
@@ -29,29 +43,61 @@ export const OfficialDemandPower = ({ currentPointSelected }: Props) => {
     },
     options: {
       enabled: !!currentPointSelected?.pointId,
+      staleTime: 0,
+      refetchInterval: OFFICIAL_DEMAND_POLLING_INTERVAL_MS,
     },
   });
 
   const chartData = React.useMemo(() => {
     if (!data) return null;
-    return processPowerData(data);
+    const timingHourly = Number(data.timingHourly);
+    return processPowerData(data, Number.isFinite(timingHourly) ? timingHourly : 0);
   }, [data]);
 
-  // const handleZoomChange = React.useCallback((isOneDay: boolean) => {
-  //   setIsOneDay(isOneDay);
-  // }, []);
+  const getOneDayRange = React.useCallback(() => {
+    const totalPoints = chartData?.seriesData.length ?? 0;
+    if (totalPoints === 0) return null;
 
-  // const buttons: [ASwitchButtonItem, ASwitchButtonItem] = React.useMemo(
-  //   () => [
-  //     {
-  //       label: t("power.zoom"),
-  //     },
-  //     {
-  //       label: t("power.oneDay"),
-  //     },
-  //   ],
-  //   [t],
-  // );
+    const lastTimestamp = chartData?.seriesData[totalPoints - 1]?.[0];
+    if (!lastTimestamp) return null;
+
+    return {
+      min: lastTimestamp - OD_POWER_ONE_DAY_MS,
+      max: lastTimestamp,
+    };
+  }, [chartData?.seriesData]);
+
+  const periods: MTimePeriodSelectorItem<ODPowerPeriodType>[] = React.useMemo(
+    () => [
+      {
+        key: ODPowerPeriod.ONE_DAY,
+        label: t("power.oneDay"),
+      },
+    ],
+    [t],
+  );
+
+  const handleSetExtremes = React.useCallback(function handleSetExtremes(
+    this: Highcharts.Axis,
+    e: Highcharts.AxisSetExtremesEventObject,
+  ) {
+    if (e.min === undefined || e.max === undefined) return;
+
+    const rangeMs = e.max - e.min;
+    if (rangeMs > OD_POWER_ONE_DAY_MS) {
+      setPeriod(undefined);
+    }
+  }, []);
+
+  const handleApplyOneDayZoom = React.useCallback(() => {
+    const chart = chartRef.current?.chart;
+    const oneDayRange = getOneDayRange();
+    if (!chart || !oneDayRange) return;
+
+    chart.xAxis[0].setExtremes(oneDayRange.min, oneDayRange.max, false);
+    chart.redraw();
+    setPeriod(ODPowerPeriod.ONE_DAY);
+  }, [getOneDayRange]);
 
   React.useEffect(() => {
     const chart = chartRef.current?.chart;
@@ -63,6 +109,22 @@ export const OfficialDemandPower = ({ currentPointSelected }: Props) => {
       chart.hideLoading();
     }
   }, [t, isLoading]);
+
+  React.useEffect(() => {
+    setPeriod(ODPowerPeriod.ONE_DAY);
+  }, [currentPointSelected?.pointId]);
+
+  React.useEffect(() => {
+    if (period !== ODPowerPeriod.ONE_DAY) return;
+    if (!showChart) return;
+    if (!chartData) return;
+
+    const rafId = requestAnimationFrame(() => {
+      handleApplyOneDayZoom();
+    });
+
+    return () => cancelAnimationFrame(rafId);
+  }, [period, showChart, chartData, handleApplyOneDayZoom]);
 
   return (
     <div className="space-y-2">
@@ -83,18 +145,17 @@ export const OfficialDemandPower = ({ currentPointSelected }: Props) => {
       <Card className={cn("py-4 border-none", !showChart ? "hidden" : "flex")}>
         <CardHeader className="px-4">
           <CardAction>
-            {/* <ASwitchButton
-              buttons={buttons}
-              classNames={{
-                wrapper: "w-[135px]",
-              }}
-              checked={isOneDay}
-              onCheckedChange={handleZoomChange}
-            /> */}
+            <MTimePeriodSelector<ODPowerPeriodType>
+              key={period ?? "none"}
+              label={t("power.zoom")}
+              period={period}
+              onPeriodChange={() => handleApplyOneDayZoom()}
+              periods={periods}
+            />
           </CardAction>
         </CardHeader>
-        <CardContent className="px-4 h-[430px]">
-          <PowerChart ref={chartRef} data={chartData} isOneDay={isOneDay} />
+        <CardContent className="px-4" style={{ height: OD_POWER_CHART_HEIGHT }}>
+          <PowerChart ref={chartRef} data={chartData} onSetExtremes={handleSetExtremes} />
         </CardContent>
       </Card>
     </div>

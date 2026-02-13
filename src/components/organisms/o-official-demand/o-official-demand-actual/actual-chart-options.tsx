@@ -58,6 +58,7 @@ export const getActualChartOptions = ({
         },
       },
       tickInterval: 2,
+      crosshair: true,
     },
     yAxis: {
       min: 0,

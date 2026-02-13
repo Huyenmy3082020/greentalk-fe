@@ -3,6 +3,8 @@ import React from "react";
 import { useTranslation } from "react-i18next";
 import { useShallow } from "zustand/shallow";
 
+import { OFFICIAL_DEMAND_POLLING_INTERVAL_MS } from "../o-official-demand.constants";
+
 import { ActualChart } from "./actual-chart";
 
 import type HighchartsReact from "highcharts-react-official";
@@ -18,12 +20,13 @@ import { formatDateTime } from "@/lib/helpers";
 import { cn } from "@/lib/utils";
 import { useODActualQuery } from "@/services/hooks";
 import { useComparisonDateStore } from "@/stores";
-import { MenuId, type DemandPointSelect } from "@/types";
+import { type DemandPointSelect, type MenuIdType } from "@/types";
 
 interface Props {
   currentPointSelected?: DemandPointSelect;
+  menuId: MenuIdType;
 }
-export const OfficialDemandActual = ({ currentPointSelected }: Props) => {
+export const OfficialDemandActual = ({ currentPointSelected, menuId }: Props) => {
   const { t } = useTranslation("official-demand");
   const chartRef = React.useRef<HighchartsReact.RefObject>(null);
 
@@ -35,7 +38,7 @@ export const OfficialDemandActual = ({ currentPointSelected }: Props) => {
     })),
   );
 
-  const comparisonDates = comparisonDatesByScreen[MenuId.OFFICIAL_DEMAND];
+  const comparisonDates = comparisonDatesByScreen[menuId];
 
   const dates = React.useMemo(() => {
     return getComparisonDates(comparisonDates);
@@ -51,8 +54,9 @@ export const OfficialDemandActual = ({ currentPointSelected }: Props) => {
       dates,
     },
     options: {
-      // refetchInterval: 1 * 1000, // 1s
       enabled: !!currentPointSelected?.pointId,
+      staleTime: 0,
+      refetchInterval: OFFICIAL_DEMAND_POLLING_INTERVAL_MS,
     },
   });
 

@@ -4,6 +4,8 @@ import { OfficialDemandHeader } from "./o-official-demand-header";
 import { OfficialDemandPower } from "./o-official-demand-power";
 import { useOfficialDemandAnyData } from "./use-official-demand-any-data";
 
+import { MenuId } from "@/types";
+
 export const OfficialDemandAny = () => {
   const { pointsSelected, currentPointSelected, onSelectPoint } = useOfficialDemandAnyData();
   return (
@@ -15,7 +17,10 @@ export const OfficialDemandAny = () => {
         isSelectedPoints={false}
       />
       <OfficialDemandAnticipation currentPointSelected={currentPointSelected} />
-      <OfficialDemandActual currentPointSelected={currentPointSelected} />
+      <OfficialDemandActual
+        currentPointSelected={currentPointSelected}
+        menuId={MenuId.OFFICIAL_DEMAND_ANY}
+      />
       <OfficialDemandPower currentPointSelected={currentPointSelected} />
     </div>
   );

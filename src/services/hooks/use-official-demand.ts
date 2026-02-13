@@ -1,4 +1,4 @@
-import { useQuery, type UseQueryOptions } from "@tanstack/react-query";
+import { keepPreviousData, useQuery, type UseQueryOptions } from "@tanstack/react-query";
 
 import { officialDemandService } from "../api";
 
@@ -22,6 +22,7 @@ export const useODBaseQuery = ({ pathParams, options }: UseODBaseQueryProps) => 
   const { data, isLoading, refetch } = useQuery<ODBaseData>({
     queryKey: QUERY_KEYS.OFFICIAL_DEMAND.GET_BASE(pathParams),
     queryFn: () => officialDemandService.getODBase(pathParams),
+    placeholderData: keepPreviousData,
     staleTime: 0,
     ...options,
   });
@@ -41,6 +42,7 @@ export const useODAnticipationQuery = ({ pathParams, options }: UseODAnticipatio
   const { data, isLoading, refetch } = useQuery<ODAnticipationData>({
     queryKey: QUERY_KEYS.OFFICIAL_DEMAND.GET_ANTICIPATION(pathParams),
     queryFn: () => officialDemandService.getODAnticipation(pathParams),
+    placeholderData: keepPreviousData,
     ...options,
   });
   return {
@@ -58,6 +60,7 @@ export const useODPowerQuery = ({ pathParams, options }: UseODPowerQueryProps) =
   const { data, isLoading, refetch } = useQuery<ODPowerData>({
     queryKey: QUERY_KEYS.OFFICIAL_DEMAND.GET_POWER(pathParams),
     queryFn: () => officialDemandService.getODPower(pathParams),
+    placeholderData: keepPreviousData,
     ...options,
   });
   return {
@@ -77,6 +80,7 @@ export const useODActualQuery = ({ pathParams, requestBody, options }: UseODActu
   const { data, isLoading, refetch } = useQuery<ODActualData>({
     queryKey: QUERY_KEYS.OFFICIAL_DEMAND.GET_ACTUAL(pathParams, requestBody),
     queryFn: () => officialDemandService.getODActual(pathParams, requestBody),
+    placeholderData: keepPreviousData,
     ...options,
   });
   return {
