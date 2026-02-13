@@ -89,7 +89,6 @@ export const ODemandGraphStatusStrip = ({
 
       {/* Status Bar */}
       <div className="flex h-6 w-full mt-2 border border-border rounded overflow-hidden">
-        {/* Render cells for each minute */}
         {mergedLevels.map((level, idx) => {
           const statusType = levelToStatusType(level);
           return (

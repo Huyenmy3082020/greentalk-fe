@@ -41,7 +41,10 @@ export const ODemandGraphInfoCards = ({
 
   const formatValue = (value?: number) => {
     if (value === undefined || value === null) return "---";
-    return `${value.toLocaleString()}${unit}`;
+    const formatted = Number.isInteger(value)
+      ? String(value)
+      : parseFloat(value.toFixed(4)).toString();
+    return `${formatted}${unit}`;
   };
 
   const isPastMode = viewImageChangeFlag === "1";

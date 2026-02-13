@@ -64,7 +64,7 @@ export const sumArrayValues = (arrays: (number[] | null | undefined)[]): number[
     let sum = 0;
     for (const arr of validArrays) {
       if (arr[i] !== null) {
-        sum = (Math.round(sum * 10000) + Math.round(arr[i] * 100000)) / 10000;
+        sum = (Math.round(sum * 10000) + Math.round(arr[i] * 10000)) / 10000;
       }
     }
     result.push(sum);

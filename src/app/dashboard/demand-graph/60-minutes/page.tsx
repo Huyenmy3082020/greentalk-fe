@@ -105,6 +105,23 @@ export default function DemandGraph60MinutesPage() {
     }
   };
 
+  /* eslint-disable */
+  useEffect(() => {
+    if (timeMode !== "past" || selectedTime) return;
+    const arrayOldCycleTxt = oldCycleDemandTime?.arrayOldCycleTxt || [];
+    const arrayOldCycleVal = oldCycleDemandTime?.arrayOldCycleVal || [];
+    if (arrayOldCycleVal.length === 0) return;
+
+    const roundedTime = getRoundedTime60();
+    const matchedIndex = arrayOldCycleTxt.findIndex((txt) => txt.includes(roundedTime));
+    if (matchedIndex >= 0) {
+      setSelectedTime(arrayOldCycleVal[matchedIndex]);
+    } else {
+      setSelectedTime(arrayOldCycleVal[0] || "");
+    }
+  }, [oldCycleDemandTime, timeMode, selectedTime]);
+  /* eslint-enable */
+
   const mergedAlertLevels = useMemo(() => {
     const alertLevelArrays = [
       demandTime?.arrayAlertLevel1 || [],

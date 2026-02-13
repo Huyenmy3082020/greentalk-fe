@@ -84,9 +84,9 @@ export const ODemandGraphChart = ({ data, computedSums }: ODemandGraphChartProps
       column: {
         stacking: "normal",
         borderWidth: 0,
-        pointPadding: 0.05,
-        groupPadding: 0.1,
-        maxPointWidth: 30,
+        pointPadding: 0.1,
+        groupPadding: 0.15,
+        maxPointWidth: 16,
       },
       spline: {
         marker: {
@@ -103,7 +103,13 @@ export const ODemandGraphChart = ({ data, computedSums }: ODemandGraphChartProps
         lineWidth: 2,
       },
     },
-    series: getDemandGraphSeries(t, data, computedSums),
+    series: getDemandGraphSeries({
+      t,
+      data,
+      computedSums,
+      // [MOCK] Để test alert levels, đổi thành: visiblePointCount: 1,
+      visiblePointCount: data?.arrayPointName?.length ?? 0,
+    }),
   };
 
   return (
