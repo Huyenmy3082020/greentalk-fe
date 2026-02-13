@@ -5,15 +5,13 @@ import axios, {
   AxiosError,
 } from "axios";
 
-import { authService } from "./api";
-
 import type { ApiResponse } from "@/types";
 
-import { API_ENDPOINTS, ENV, ROUTES, STORAGE_KEYS } from "@/lib/configs";
+import { API_ENDPOINTS, ENV, ROUTES } from "@/lib/configs";
 import { handleError } from "@/lib/error-handler";
 import i18n from "@/lib/i18n";
 import { router } from "@/providers/router";
-import { useAuthStore, storeRegistry } from "@/stores";
+import { useAuthStore } from "@/stores";
 
 /** Extended config để track retry status */
 interface CustomAxiosRequestConfig extends InternalAxiosRequestConfig {
@@ -210,19 +208,7 @@ axiosInstance.interceptors.response.use(
     }
 
     if (statusCode === 403) {
-      /** Logout If logged in  */
-      if (useAuthStore.getState().isAuthenticated) {
-        abortAllRequests();
-        storeRegistry.reset(STORAGE_KEYS.AUTH_STORAGE);
-        router.navigate(ROUTES.AUTH.LOGIN, { replace: true });
-        try {
-          await authService.logout();
-        } catch {
-          // Ignore backend logout failure: local logout is already done.
-        } finally {
-          storeRegistry.resetAllExcept([STORAGE_KEYS.AUTH_STORAGE]);
-        }
-      }
+      router.navigate(ROUTES.AUTH.LOGIN, { replace: true });
       return Promise.reject(error);
     }
 
