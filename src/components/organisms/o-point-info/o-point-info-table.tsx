@@ -86,6 +86,7 @@ export const OPointInfoTable = ({
       keyword: filter.keyword,
     };
     setQueryParams(defaultFilter);
+    setFilter(defaultFilter);
   };
 
   const { table } = useTable<PointInfo>({
