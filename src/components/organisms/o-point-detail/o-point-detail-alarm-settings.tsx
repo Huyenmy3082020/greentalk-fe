@@ -1,12 +1,13 @@
 import { useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 
+import { PointRenderCellDisplay } from "../o-point-list";
 import { mapPointAlertLevelI18n } from "../o-point-list/o-point-list-helper";
 
 import type { PointAlarmSettings } from "@/types";
 
 import { ASelect } from "@/components/atoms/a-select";
-import { Body2, Content1, H6, Subtitle1, Subtitle2 } from "@/components/atoms/a-typography";
+import { Body2, Content1, H6, Subtitle1 } from "@/components/atoms/a-typography";
 import { Card } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
 import { EMPTY_DATA } from "@/lib/constants";
@@ -37,6 +38,7 @@ export const OPointDetailAlarmSettings = ({ alarmSettings }: AlarmSettingsProps)
   const { data: selectedSurveillance } = useListAlertDetailQuery({
     periodGroupId: selectedSurveillanceId,
   });
+
   return (
     <div className="space-y-2">
       <H6 className="text-slate-900">{t("detail.alarmSettings.title")}</H6>
@@ -56,20 +58,21 @@ export const OPointDetailAlarmSettings = ({ alarmSettings }: AlarmSettingsProps)
           <Subtitle1 className="w-[120px] text-slate-900">
             {t("detail.alarmSettings.alarm")}
           </Subtitle1>
-          <Subtitle2 className="flex-1 text-secondary-foreground">
-            {mapPointAlertLevelI18n(alarmSettings?.currentAlert || null, t)}
-            {/* {alarmSettings?.currentAlert ?? TABLE_CONFIG.cellEmpty} */}
-          </Subtitle2>
+          {PointRenderCellDisplay({
+            text: mapPointAlertLevelI18n(selectedSurveillance?.alertId || null, t),
+            color: selectedSurveillance?.fontColor,
+            backColor: selectedSurveillance?.backColor,
+          })}
         </div>
 
         <div className="flex w-full gap-4">
           <div className="flex flex-1 flex-col gap-2">
-            <Subtitle1 className="flex-1 text-slate-900">
+            <Subtitle1 className="min-h-[48px] text-slate-900">
               {t("detail.alarmSettings.upperLowerLimitSettings")}
             </Subtitle1>
             <Card className="flex flex-col gap-3 rounded-lg border border-gray-200 bg-white p-4 shadow-none">
               <div className="flex items-center gap-2">
-                <Body2 className="w-24 text-slate-900">
+                <Body2 className="w-26 text-slate-900">
                   {t("detail.alarmSettings.upperOccurrenceValue")}
                 </Body2>
                 <Content1 className="flex-1 text-secondary-foreground">
@@ -87,7 +90,7 @@ export const OPointDetailAlarmSettings = ({ alarmSettings }: AlarmSettingsProps)
               </div>
               <Separator className="bg-gray-200" />
               <div className="flex items-start gap-2">
-                <Body2 className="w-24 text-slate-900">
+                <Body2 className="w-26 text-slate-900">
                   {t("detail.alarmSettings.lowerOccurrenceValue")}
                 </Body2>
                 <Subtitle1 className="flex-1 text-secondary-foreground">
@@ -96,7 +99,7 @@ export const OPointDetailAlarmSettings = ({ alarmSettings }: AlarmSettingsProps)
               </div>
               <Separator className="bg-gray-200" />
               <div className="flex items-start gap-2">
-                <Body2 className="w-24 text-slate-900">
+                <Body2 className="w-26 text-slate-900">
                   {t("detail.alarmSettings.lowerRecoveryValue")}
                 </Body2>
                 <Subtitle1 className="flex-1 text-secondary-foreground">

@@ -36,6 +36,12 @@ export const APopupWindow = React.forwardRef<APopupWindowHandle, APopupWindowPro
     const intervalRef = React.useRef<number | null>(null);
 
     const handleClick = React.useCallback(() => {
+      // If popup is already open, just focus it and return
+      if (popupRef.current && !popupRef.current.closed) {
+        popupRef.current.focus();
+        return;
+      }
+
       const defaults: Required<NonNullable<APopupWindowProps["windowOptions"]>> = {
         width: 680,
         height: 715,

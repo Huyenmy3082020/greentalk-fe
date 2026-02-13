@@ -5,16 +5,18 @@ import { serializeUrl, ROUTES } from "@/lib/configs";
 interface Props {
   pointId: string;
   type: string;
+  trigger?: number;
   onClose: () => void;
 }
 
-export const OPointDetailIndividualPopupPortal = ({ pointId, type, onClose }: Props) => {
+export const OPointDetailIndividualPopupPortal = ({ pointId, type, trigger, onClose }: Props) => {
   const windowRef = React.useRef<APopupWindowHandle | null>(null);
   React.useEffect(() => {
     if (windowRef?.current) {
       windowRef.current?.open();
     }
-  }, [pointId]);
+  }, [pointId, trigger]);
+
   return (
     <APopupWindow
       key={pointId}

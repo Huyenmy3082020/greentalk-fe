@@ -65,6 +65,7 @@ export const PointType = {
   AO_ENUM: "Ao(Enum)",
   DI_IDI: "Di/iDi",
   DI_DO_IDI: "Di/Do/iDi",
+  UNKNOWN: "unknown",
 };
 
 export interface PointAlertInfo {
@@ -315,4 +316,6 @@ export type PointAlertDetailResponse = {
   alertLevel2: string | null;
   alertLevel3: string | null;
   alertLevel4: string | null;
+  fontColor: string | null;
+  backColor: string | null;
 };

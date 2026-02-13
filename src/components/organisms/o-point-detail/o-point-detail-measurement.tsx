@@ -113,7 +113,7 @@ export const OPointDetailMeasurement = ({ measurementInfo, pointStatus }: Measur
               </Subtitle1>
               <Card className="flex flex-col gap-3 rounded-lg border border-gray-200 bg-white p-4 shadow-none">
                 <div className="flex items-center gap-2">
-                  <Body2 className="w-[120px] text-slate-900">
+                  <Body2 className="w-[180px] text-slate-900">
                     {t("detail.measurementInfo.totalIntegratedValue")}
                   </Body2>
                   <Content1 className="flex-1 text-secondary-foreground">
@@ -122,7 +122,7 @@ export const OPointDetailMeasurement = ({ measurementInfo, pointStatus }: Measur
                 </div>
                 <Separator className="bg-gray-200" />
                 <div className="flex items-start gap-2">
-                  <Body2 className="w-[120px] text-slate-900">
+                  <Body2 className="w-[180px] text-slate-900">
                     {t("detail.measurementInfo.hourlyDifferenceValue")}
                   </Body2>
                   <Subtitle1 className="flex-1 text-secondary-foreground">
@@ -131,7 +131,7 @@ export const OPointDetailMeasurement = ({ measurementInfo, pointStatus }: Measur
                 </div>
                 <Separator className="bg-gray-200" />
                 <div className="flex items-start gap-2">
-                  <Body2 className="w-[120px] text-slate-900">
+                  <Body2 className="w-[180px] text-slate-900">
                     {t("detail.measurementInfo.dailyDifferenceValue")}
                   </Body2>
                   <Subtitle1 className="flex-1 text-secondary-foreground">
@@ -142,13 +142,13 @@ export const OPointDetailMeasurement = ({ measurementInfo, pointStatus }: Measur
             </div>
 
             {/* Measured/Set Value */}
-            <div className="flex flex-col gap-2">
+            <div className="flex flex-col gap-2 pb-6">
               <Subtitle1 className="flex-1 text-slate-900">
                 {t("detail.measurementInfo.measuredOrSetValue")}
               </Subtitle1>
               <Card className="flex flex-col rounded-lg border border-gray-200 bg-white p-4 shadow-none">
                 <div className="flex items-center gap-2">
-                  <Body2 className="w-[120px] text-slate-900">
+                  <Body2 className="w-[180px] text-slate-900">
                     {t("detail.measurementInfo.measuredOrSetValue")}
                   </Body2>
                   <Content1 className="flex-1 text-secondary-foreground">
