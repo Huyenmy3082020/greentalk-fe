@@ -142,7 +142,9 @@ export function canShowDoControlIcon(point: PointListPage, canViewIndividual: bo
   if (point.operationLock?.pointOperationLock !== 0) {
     return false;
   }
-
+  if (point.pointStatusDo.value === 5) {
+    return false;
+  }
   return true;
 }
 

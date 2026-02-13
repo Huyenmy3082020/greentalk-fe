@@ -143,6 +143,12 @@ export const QUERY_KEYS = {
     GET_LIST: ["graphic", "get-list"] as const,
     GET_POINT_STATUS: (query: GraphicGetPointStatusParam) =>
       ["graphic", "get-point-status", { ...query }] as const,
+    CREATE_GRAPH: (query: GraphicGetPointStatusParam) =>
+      ["graphic", "create", { ...query }] as const,
+    LOCK_SECESSION: (query: GraphicGetPointStatusParam) =>
+      ["graphic", "lock", { ...query }] as const,
+    CREATE_GRAPHIC: (query: GraphicGetPointStatusParam) =>
+      ["graphic", "create-graphic", { ...query }] as const,
   },
   MANAGEMENT_HISTORY: {
     GET_HISTORY: (payload: MGHistoryRequestBody) =>

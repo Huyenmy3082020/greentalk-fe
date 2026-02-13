@@ -1,36 +1,49 @@
-import type { GraphicGetPointStatusResponse } from "@/types";
+import { useEffect, useRef, useState } from "react";
+import { useTranslation } from "react-i18next";
+
+import { PointItem } from "./o-point-graphic-item";
+
+import type { GraphicGetPointStatusResponse, GraphicObject } from "@/types";
 
 interface Props {
-  data: GraphicGetPointStatusResponse;
+  dataGraphicObjects: GraphicObject[];
+  dataPointStatus: (GraphicGetPointStatusResponse | undefined)[];
 }
 
-export function PointStatusLayer({ data }: Props) {
-  if (!data) return null;
+export const PointStatusLayer = ({ dataGraphicObjects, dataPointStatus }: Props) => {
+  const [selectedId, setSelectedId] = useState<number | null>(null);
 
-  const rawPath = data.lock === 1 ? data.lockImagePath : data.imagePath;
+  const { t } = useTranslation("graphic");
+  const ref = useRef<HTMLDivElement>(null);
 
-  const imageUrl =
-    rawPath && !rawPath.startsWith("http")
-      ? `http://3.0.152.119:8080/GreenTALK/${rawPath}`
-      : rawPath;
+  useEffect(() => {
+    const handleClick = (e: MouseEvent) => {
+      if (!ref.current?.contains(e.target as Node)) setSelectedId(null);
+    };
+
+    document.addEventListener("mousedown", handleClick);
+
+    return () => document.removeEventListener("mousedown", handleClick);
+  }, []);
 
   return (
-    <div
-      className="absolute flex flex-col items-center"
-      style={{
-        left: 100,
-        top: 100,
-      }}
-    >
-      {imageUrl && <img src={imageUrl} alt={data.pointName} className="w-12 h-12" />}
+    <div ref={ref}>
+      {dataGraphicObjects.map((obj, index) => {
+        const status = dataPointStatus[index];
 
-      <div className="text-xs mt-1 text-center">
-        <div className="font-semibold">{data.pointName}</div>
+        if (!status) return null;
 
-        {data.values?.map((v, i) => (
-          <div key={i}>{v}</div>
-        ))}
-      </div>
+        return (
+          <PointItem
+            key={obj.graphicObjectId}
+            obj={obj}
+            status={status}
+            selected={selectedId === obj.graphicObjectId}
+            onSelect={() => setSelectedId(obj.graphicObjectId)}
+            t={t}
+          />
+        );
+      })}
     </div>
   );
-}
+};

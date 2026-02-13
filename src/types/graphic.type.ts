@@ -15,6 +15,9 @@ export interface GraphicObjectBase {
   graphicObjectId: number;
   graphicItemId: GraphicItem;
   stackingOrder: number;
+  fontColor: string | null;
+  fontSize: number | null;
+  textValue: string | null;
 
   xpoint: number;
   ypoint: number;
@@ -28,9 +31,9 @@ export interface GraphicObjectBase {
   updateTime: string;
 }
 export interface TextStyleProps {
-  textValue: string;
-  fontSize: number;
-  fontColor: string;
+  textValue: string | null;
+  fontSize: number | null;
+  fontColor: string | null;
 
   backgroundEnable: "0" | "1";
   backgroundColor?: string;
@@ -135,9 +138,9 @@ export interface GraphicObject {
   imagePath?: string;
 
   // ===== text =====
-  textValue?: string;
-  fontSize?: number;
-  fontColor?: string;
+  textValue?: string | null;
+  fontSize?: number | null;
+  fontColor?: string | null;
 
   backgroundEnable?: "0" | "1";
   backgroundColor?: string;
@@ -204,13 +207,34 @@ export interface GraphicGetPointStatusResponse {
 export interface GraphicGetPointStatusParam {
   graphicId: number;
   graphicObjectId: number;
+  status?: number;
 }
 export const LockSecessionStatus = {
-  UNLOCK: 0,
-  LOCK: 1,
-  SECESSION_OFF: 2,
-  SECESSION_ON: 3,
+  unlock: 0,
+  lock: 1,
+  secessionOff: 2,
+  secessionOn: 3,
 } as const;
 
 export type LockSecessionStatusType =
   (typeof LockSecessionStatus)[keyof typeof LockSecessionStatus];
+export interface GraphicCreateReponse {
+  name: string;
+  type: string;
+  color: string;
+  data: string;
+  stack: string;
+  valueSuffix: string;
+}
+export interface GraphicCreateSeries {
+  name: string;
+  type: "line" | "column" | "area" | "spline";
+  color?: string;
+  data: [number, number][];
+  stack?: string;
+  valueSuffix?: string;
+}
+export interface GraphicCreateResponse {
+  data: GraphicCreateSeries[];
+  format: string;
+}

@@ -1,6 +1,7 @@
 import queryString from "query-string";
 
 import type {
+  GraphicCreateResponse,
   GraphicGetPointStatusParam,
   GraphicGetPointStatusResponse,
   GraphicListResponse,
@@ -42,15 +43,17 @@ export const graphicService = {
   /**
    * create graphic
    */
-  async createGraphic(): Promise<GraphicListResponse> {
-    const response = await post<GraphicListResponse>(`${API_ENDPOINTS.GRAPHIC.CREATE}`);
+  async getCreateGraphic(params: GraphicGetPointStatusParam): Promise<GraphicCreateResponse> {
+    const response = await get<GraphicCreateResponse>(
+      `${API_ENDPOINTS.GRAPHIC.CREATE(params.graphicId, params.graphicObjectId)}`,
+    );
     return response.data;
   },
   /**
    * lock Secession
    */
-  async lockSecession(): Promise<GraphicListResponse> {
-    const response = await post<GraphicListResponse>(`${API_ENDPOINTS.GRAPHIC.LOCK_SECESSION}`);
+  async lockSecession(payload: GraphicGetPointStatusParam): Promise<any> {
+    const response = await post<any>(`${API_ENDPOINTS.GRAPHIC.LOCK_SECESSION}`, payload);
     return response.data;
   },
 };

@@ -1,12 +1,9 @@
 import type { BackgroundGraphicItem } from "@/types";
 
-export function BackgroundImage({ data }: { data: BackgroundGraphicItem }) {
-  const rawPath = data.imagePath;
+import { getFullUrl } from "@/lib/helpers/get-url-helper";
 
-  const imageUrl =
-    rawPath && !rawPath.startsWith("http")
-      ? `http://3.0.152.119:8080/GreenTALK/${rawPath}`
-      : rawPath;
+export function BackgroundImage({ data }: { data: BackgroundGraphicItem }) {
+  const imageUrl = getFullUrl(data.imagePath);
 
   if (!imageUrl) return null;
 
@@ -17,6 +14,7 @@ export function BackgroundImage({ data }: { data: BackgroundGraphicItem }) {
       className="absolute inset-0 z-0 w-full h-full"
       style={{
         objectFit: data.aspectRatio === "1" ? "contain" : "cover",
+        zIndex: data.stackingOrder ?? 0,
       }}
     />
   );
