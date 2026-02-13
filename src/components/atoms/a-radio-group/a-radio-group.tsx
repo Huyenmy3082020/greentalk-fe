@@ -83,12 +83,16 @@ export const ARadioGroup = React.forwardRef<HTMLDivElement, ARadioGroupProps>(
               id={item.id}
               className={cn(radioGroupItemVariants({ size }))}
             />
-            <Content1
-              title={item.label}
-              className={cn(radioGroupItemLabel({ size }), classNames?.itemLabel)}
-            >
-              {item.label}
-            </Content1>
+            {item?.renderItem ? (
+              item.renderItem()
+            ) : (
+              <Content1
+                title={item?.label}
+                className={cn(radioGroupItemLabel({ size }), classNames?.itemLabel)}
+              >
+                {item?.label}
+              </Content1>
+            )}
           </div>
         ))}
       </RadioGroup>

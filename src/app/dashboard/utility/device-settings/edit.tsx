@@ -1,9 +1,9 @@
-import { ODeviceEdit } from "@/components/organisms/o-device-edit";
+import { ODeviceEditForm } from "@/components/organisms/o-device-edit";
 
-export default function DeviceSettingsEditPage() {
+export default function DeviceEditPage() {
   return (
     <div>
-      <ODeviceEdit />
+      <ODeviceEditForm />
     </div>
   );
 }

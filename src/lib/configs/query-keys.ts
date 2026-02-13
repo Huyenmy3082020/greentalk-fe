@@ -13,6 +13,7 @@ import type {
   ODPathParams,
   ODActualRequestBody,
   PointSelectSurvicesQuery,
+  MGHistoryRequestBody,
 } from "@/types";
 import type { AlarmFilterQuery } from "@/types/alarm.type";
 
@@ -138,5 +139,9 @@ export const QUERY_KEYS = {
   },
   GRAPHIC: {
     GET_GRAPH: (graphicId: number) => ["graphic", "get", graphicId] as const,
+  },
+  MANAGEMENT_HISTORY: {
+    GET_HISTORY: (payload: MGHistoryRequestBody) =>
+      ["management-history", "get-management-history", payload] as const,
   },
 } as const;

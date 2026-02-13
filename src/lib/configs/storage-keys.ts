@@ -4,6 +4,8 @@ export const STORAGE_KEYS = {
   POINT_SELECT_STORAGE: "point-select-storage",
   COMPARISON_DATE_STORAGE: "comparison-date-storage",
   ALARM_LAST_FETCHED_AT: "alarm-last-fetched-at",
+  MG_REAL_TIME_STORAGE: "mg-real-time-storage",
+  MG_HISTORY_STORAGE: "mg-history-storage",
   THEME: "theme",
   LANGUAGE: "language",
 } as const;

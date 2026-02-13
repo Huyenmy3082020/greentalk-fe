@@ -135,7 +135,7 @@ export const MPointAvailableTable = ({
 
   return (
     <Card className="py-4 gap-4 flex-1">
-      <CardContent className="px-0">
+      <CardContent className="px-0 h-[500px]">
         <ATable
           table={table}
           isLoading={isPointGroupLoading || isDemandPointLoading}

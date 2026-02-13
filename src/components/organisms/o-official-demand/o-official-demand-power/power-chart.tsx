@@ -1,11 +1,13 @@
 import Highcharts from "highcharts/highstock";
-import HighchartsReact from "highcharts-react-official";
 import React from "react";
 import { useTranslation } from "react-i18next";
 
 import { getPowerChartOptions } from "./power-chart-options";
 import { getDefaultPowerChartOptions } from "./power-chart.helper";
 
+import type HighchartsReact from "highcharts-react-official";
+
+import { AChartWrapper } from "@/components/atoms/a-chart";
 import { useComposedRefs } from "@/lib/compose-refs";
 import { EMPTY_SERIES } from "@/lib/constants";
 import { ODChartColor, type ODProcessedPowerData } from "@/types";
@@ -102,10 +104,10 @@ export const PowerChart = React.forwardRef<HighchartsReact.RefObject, Props>(
 
     return (
       <div className="h-full">
-        <HighchartsReact
+        <AChartWrapper
           highcharts={Highcharts}
           options={options}
-          ref={composedRef}
+          chartRef={composedRef}
           containerProps={{ style: { height: CHART_HEIGHT } }}
         />
       </div>

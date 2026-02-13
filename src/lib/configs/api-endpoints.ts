@@ -105,4 +105,7 @@ export const API_ENDPOINTS = {
   GRAPHIC: {
     GET: "/graphic/get",
   },
+  MANAGEMENT_HISTORY: {
+    GET_MANAGEMENT_HISTORY: "/management-history/get-management-history",
+  },
 } as const;

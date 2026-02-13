@@ -1,0 +1,44 @@
+import { useState } from "react";
+
+import type { MTimePeriodSelectorProps } from "./types";
+
+import { Body2, Caption } from "@/components/atoms/a-typography";
+import { cn } from "@/lib/utils";
+
+export function MTimePeriodSelector<T>({
+  label,
+  periods,
+  onPeriodChange,
+  period,
+}: MTimePeriodSelectorProps<T>) {
+  const [selectedPeriod, setSelectedPeriod] = useState<T | undefined>(period);
+
+  const handlePeriodChange = (period: T) => {
+    setSelectedPeriod(period);
+    onPeriodChange?.(period);
+  };
+
+  return (
+    <div className="w-max flex items-center gap-4 p-1 bg-slate-100 rounded-[8px]">
+      {label && <Caption className="pl-3">{label}</Caption>}
+      <div className="flex gap-0 bg-gray-100 p-0.5 rounded-[4px]">
+        {periods.map((period) => (
+          <div
+            key={period.key as string}
+            onClick={() => handlePeriodChange(period.key)}
+            className={cn(
+              "relative px-[18px] py-0.5 rounded-none transition-colors bg-white cursor-pointer",
+            )}
+          >
+            {selectedPeriod === period.key && (
+              <div className="absolute inset-0 bg-primary  rounded-[4px] transition-all">
+                <Body2 className="text-white text-center leading-6">{period.label}</Body2>
+              </div>
+            )}
+            <Body2 className="text-slate-400">{period.label}</Body2>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}

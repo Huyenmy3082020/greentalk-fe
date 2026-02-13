@@ -9,3 +9,4 @@ export * from "./languages";
 export * from "./table";
 export * from "./search-params";
 export * from "./metadata";
+export * from "./color";

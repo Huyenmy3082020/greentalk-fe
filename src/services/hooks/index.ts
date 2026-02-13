@@ -20,3 +20,4 @@ export * from "./use-demand-point-select";
 export * from "./use-config-account";
 export * from "./use-official-demand";
 export * from "./use-config-account";
+export * from "./use-management-history";

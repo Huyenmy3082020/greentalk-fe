@@ -1,6 +1,6 @@
-import Highcharts from "highcharts/highstock";
 import { renderToStaticMarkup } from "react-dom/server";
 
+import type Highcharts from "highcharts/highstock";
 import type { TFunction } from "i18next";
 
 import { AChartTooltip } from "@/components/atoms/a-chart";
@@ -17,64 +17,6 @@ interface Props {
     max?: number;
   };
 }
-
-// Highcharts.setOptions({
-//   global: { useUTC: false } as Highcharts.GlobalOptions,
-// });
-
-Highcharts.SVGRenderer.prototype.symbols.navigatorHandleRounded = function (
-  x: number,
-  y: number,
-  w: number,
-  h: number,
-) {
-  const cx = x + w / 2;
-  const circleRadius = w / 1.5;
-  const stemWidth = Math.max(2, w * 0.25);
-
-  const circleBottomY = y + circleRadius * 2;
-  const stemTopY = circleBottomY;
-  const stemBottomY = y + h;
-
-  return [
-    // Circle
-    "M",
-    cx,
-    y,
-    "A",
-    circleRadius,
-    circleRadius,
-    0,
-    1,
-    1,
-    cx,
-    y + circleRadius * 2,
-    "A",
-    circleRadius,
-    circleRadius,
-    0,
-    1,
-    1,
-    cx,
-    y,
-    "Z",
-
-    // Stem
-    "M",
-    cx - stemWidth / 2,
-    stemTopY,
-    "L",
-    cx + stemWidth / 2,
-    stemTopY,
-    "L",
-    cx + stemWidth / 2,
-    stemBottomY - 3,
-    "L",
-    cx - stemWidth / 2,
-    stemBottomY - 3,
-    "Z",
-  ];
-};
 
 const formatNavigatorLabel = (value: number, language: string) => {
   try {

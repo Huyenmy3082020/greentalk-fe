@@ -7,8 +7,9 @@ export type ARadioGroupSize = VariantProps<typeof radioGroupItemVariants>["size"
 
 export type ARadioItem = {
   id: string;
-  label: string;
+  label?: string;
   value: string;
+  renderItem?: () => React.ReactNode;
 };
 /**
  * Props for `ARadioGroup`.
