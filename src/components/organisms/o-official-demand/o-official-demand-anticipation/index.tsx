@@ -27,6 +27,7 @@ export const OfficialDemandAnticipation = ({ currentPointSelected }: Props) => {
     },
     options: {
       enabled: !!currentPointSelected?.pointId,
+      staleTime: 0,
       refetchInterval: OFFICIAL_DEMAND_POLLING_INTERVAL_MS,
     },
   });

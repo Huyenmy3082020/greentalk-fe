@@ -19,13 +19,13 @@ export function useOfficialDemandData() {
 
   const pointsSelected = pointsByScreen[menuId];
 
-  const { data: favoritePointData } = useDemandPointsSelectQuery({
-    queryParams: {
-      demandType: menuId,
+  const { data: favoritePointData, isLoading: isFavoritePointLoading } = useDemandPointsSelectQuery(
+    {
+      queryParams: {
+        demandType: menuId,
+      },
     },
-  });
-
-  console.log("favoritePointData", favoritePointData);
+  );
 
   const [currentPointSelected, setCurrentPointSelected] = useState<DemandPointSelect>();
 
@@ -38,12 +38,18 @@ export function useOfficialDemandData() {
   }, [pointsSelected]);
 
   React.useEffect(() => {
-    if (!hasInitFavoriteByScreen[menuId] && favoritePointData) {
-      const favoritePoints = getFavoritePoints(favoritePointData);
-      addPointsByScreen(menuId, favoritePoints);
-      return;
-    }
-  }, [menuId, hasInitFavoriteByScreen, favoritePointData, addPointsByScreen]);
+    if (hasInitFavoriteByScreen[menuId]) return;
+    if (isFavoritePointLoading) return;
+
+    const favoritePoints = getFavoritePoints(favoritePointData);
+    addPointsByScreen(menuId, favoritePoints);
+  }, [
+    menuId,
+    hasInitFavoriteByScreen,
+    favoritePointData,
+    isFavoritePointLoading,
+    addPointsByScreen,
+  ]);
 
   return {
     pointsSelected,

@@ -2,6 +2,7 @@ import Highcharts from "highcharts/highstock";
 import React from "react";
 import { useTranslation } from "react-i18next";
 
+import { OD_POWER_CHART_HEIGHT } from "./o-official-demand-power.constants";
 import { getPowerChartOptions } from "./power-chart-options";
 import { getDefaultPowerChartOptions } from "./power-chart.helper";
 
@@ -14,41 +15,15 @@ import { ODChartColor, type ODProcessedPowerData } from "@/types";
 
 interface Props {
   data: ODProcessedPowerData | null;
-  isOneDay: boolean;
+  onSetExtremes: Highcharts.XAxisEventsOptions["setExtremes"];
 }
 
-const CHART_HEIGHT = 430;
-
 export const PowerChart = React.forwardRef<HighchartsReact.RefObject, Props>(
-  ({ data, isOneDay }, ref) => {
+  ({ data, onSetExtremes }, ref) => {
     const { t, i18n } = useTranslation("official-demand");
     const innerRef = React.useRef<HighchartsReact.RefObject>(null);
 
     const composedRef = useComposedRefs(ref, innerRef);
-
-    const extremes = React.useMemo(() => {
-      const totalPoints = data?.seriesData.length ?? 0;
-      if (totalPoints === 0) return { min: undefined, max: undefined };
-
-      const firstTimestamp = data?.seriesData[0]?.[0];
-      const lastTimestamp = data?.seriesData[totalPoints - 1]?.[0];
-
-      if (!firstTimestamp || !lastTimestamp) {
-        return { min: undefined, max: undefined };
-      }
-
-      if (isOneDay) {
-        return {
-          min: lastTimestamp - 24 * 60 * 60 * 1000,
-          max: lastTimestamp,
-        };
-      }
-
-      return {
-        min: firstTimestamp,
-        max: lastTimestamp,
-      };
-    }, [data?.seriesData, isOneDay]);
 
     const options: Highcharts.Options = React.useMemo(() => {
       if (!data) return getDefaultPowerChartOptions();
@@ -85,30 +60,18 @@ export const PowerChart = React.forwardRef<HighchartsReact.RefObject, Props>(
         t,
         data,
         series,
-        extremes,
         language: i18n.language,
+        onSetExtremes,
       });
-    }, [t, data, extremes, i18n.language]);
-
-    React.useEffect(() => {
-      const chart = innerRef.current?.chart;
-      if (!chart) return;
-
-      const rafId = requestAnimationFrame(() => {
-        chart.setSize(undefined, CHART_HEIGHT, false);
-        chart.reflow();
-      });
-
-      return () => cancelAnimationFrame(rafId);
-    }, [isOneDay, data, i18n.language]);
+    }, [t, data, i18n.language, onSetExtremes]);
 
     return (
-      <div className="h-full">
+      <div className="h-full min-h-[430px]">
         <AChartWrapper
           highcharts={Highcharts}
           options={options}
           chartRef={composedRef}
-          containerProps={{ style: { height: CHART_HEIGHT } }}
+          containerProps={{ style: { height: OD_POWER_CHART_HEIGHT } }}
         />
       </div>
     );

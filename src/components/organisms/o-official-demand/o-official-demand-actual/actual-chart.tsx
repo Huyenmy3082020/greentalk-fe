@@ -29,10 +29,17 @@ export const ActualChart = ({ data, chartLabels, ref }: Props) => {
     return legend;
   }, []);
 
-  const totalSeriesCount = React.useMemo(
-    () => (data?.dailyData?.length ?? 0) + 1,
-    [data?.dailyData?.length],
-  );
+  const totalSeriesCount = React.useMemo(() => {
+    if (!data) return 0;
+
+    const comparisonCount = data.dailyData
+      .slice(1)
+      .filter((item) => item.values && item.values.length > 0).length;
+    const hasToday = (data.dailyData[0]?.values?.length ?? 0) > 0;
+    const hasTarget = (data.arrayDesiredValueActual?.length ?? 0) > 0;
+
+    return Number(hasToday) + Number(hasTarget) + comparisonCount;
+  }, [data]);
 
   const previousPointIdRef = React.useRef<number | undefined>(undefined);
 

@@ -66,7 +66,11 @@ export const usePointSelectStore = create<PointSelectStore>()(
 
       addPointsByScreen: (currentScreenId: MenuIdType, points: DemandPointSelect[]) => {
         set((state) => {
-          if (state.hasInitFavoriteByScreen[currentScreenId]) return;
+          const hasInitialized = state.hasInitFavoriteByScreen[currentScreenId];
+          const currentPoints = state.pointsByScreen[currentScreenId] ?? [];
+
+          if (hasInitialized && currentPoints.length > 0) return;
+
           state.pointsByScreen[currentScreenId] = points;
           state.hasInitFavoriteByScreen[currentScreenId] = true;
         });
@@ -84,7 +88,7 @@ export const usePointSelectStore = create<PointSelectStore>()(
 
       clearPointSelectStore: () => {
         sessionStorage.removeItem(STORAGE_KEYS.POINT_SELECT_STORAGE);
-        set(() => initialState);
+        set(() => initialState, true);
       },
     })),
     {
@@ -100,4 +104,5 @@ export const usePointSelectStore = create<PointSelectStore>()(
 
 storeRegistry.register(() => {
   usePointSelectStore.getState().clearPointSelectStore();
+  usePointSelectStore.persist.clearStorage();
 });

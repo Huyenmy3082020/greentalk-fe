@@ -94,8 +94,17 @@ export interface ODPowerDataPoint {
   value: number;
 }
 
+export type ODPowerPoint = [timestamp: number, value: number];
+
+export type ODPowerDateParts = {
+  year: number;
+  month: number;
+  day: number;
+  hour: number;
+};
+
 export interface ODProcessedPowerData {
-  seriesData: [number, number][];
+  seriesData: ODPowerPoint[];
   lostDataTimestamps: number[];
   pointName: string;
   unit: string;
