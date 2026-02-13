@@ -39,7 +39,6 @@ export const OPointDetailChart = ({ dataChart, pointName }: Props) => {
     });
   }, [dataChart]);
 
-  /* ================= CHECK ALL NULL ================= */
   const isAllMissing = useMemo(() => {
     if (!dataChart?.arrayValue) return true;
     return dataChart.arrayValue.every((v) => v === null || v === undefined);

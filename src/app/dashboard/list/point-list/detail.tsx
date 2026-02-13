@@ -52,6 +52,7 @@ export default function PointDetailPage() {
               pointType={dataPointDetail?.basicInfo?.pointType ?? ""}
               pointName={dataPointDetail?.basicInfo?.pointName ?? ""}
               pointUnit={dataPointDetail?.measurementInfo?.dataUnit ?? ""}
+              dataDate={dataPointDetail?.measurementInfo?.dataDate ?? []}
             />
           </div>
         </div>
