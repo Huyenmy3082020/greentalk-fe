@@ -30,6 +30,7 @@ export const OPointListTable = ({ data, isLoading, filter, setFilter }: OPointLi
   const [popupInfo, setPopupInfo] = React.useState<{
     pointId: string;
     pointTypeName?: string;
+    trigger: number;
   } | null>(null);
 
   const { mutateAsync } = useControlIndividualMutation();
@@ -45,6 +46,7 @@ export const OPointListTable = ({ data, isLoading, filter, setFilter }: OPointLi
         setPopupInfo({
           pointId: res.pointId,
           pointTypeName: res.pointTypeName,
+          trigger: Date.now(),
         });
       } catch (error) {
         console.error(error);
@@ -119,6 +121,7 @@ export const OPointListTable = ({ data, isLoading, filter, setFilter }: OPointLi
         <OPointDetailIndividualPopupPortal
           pointId={popupInfo.pointId}
           type={popupInfo.pointTypeName || ""}
+          trigger={popupInfo.trigger}
           onClose={handleClosePopup}
         />
       )}
