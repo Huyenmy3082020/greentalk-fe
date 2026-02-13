@@ -312,9 +312,7 @@ export function getRoundedTime60(date: Date = new Date()): string {
  * @returns Matched time or the first element if not found
  */
 export function findMatchingTime(timeOptions: string[], currentTime: string): string {
-  // Find option that contains the current rounded time
   const matchedTime = timeOptions.find((option) => option.includes(currentTime));
-  // If not found, return the first element
   return matchedTime || timeOptions[0] || "";
 }
 

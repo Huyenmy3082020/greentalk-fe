@@ -66,9 +66,10 @@ export const ODemandGraphChart = ({ data, computedSums }: ODemandGraphChartProps
       shared: true,
     },
     legend: {
-      align: "center",
+      align: "right",
       verticalAlign: "top",
       layout: "horizontal",
+      width: "50%",
       itemStyle: {
         fontSize: "12px",
         color: "#374151",

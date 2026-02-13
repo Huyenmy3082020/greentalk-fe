@@ -4,7 +4,7 @@ import type { DemandGraphControlsProps } from "@/types/demand.types";
 
 import { AButton } from "@/components/atoms/a-button";
 import { ARadioGroup } from "@/components/atoms/a-radio-group";
-import { Body2 } from "@/components/atoms/a-typography";
+import { Body1, Content1 } from "@/components/atoms/a-typography";
 import { MPointSelectPopup } from "@/components/molecules/m-popup/m-point-select-popup";
 import { MSelectHour } from "@/components/molecules/m-select-hour/m-select-hour";
 import { MAX_SELECTED_POINTS_DEMAND60 } from "@/lib/constants";
@@ -38,31 +38,35 @@ export const ODemandGraphControls = ({
         maxPointSelected={MAX_SELECTED_POINTS_DEMAND60}
       />
 
-      <div className="flex items-center gap-6">
+      <div className="h-10 border-l border-border" />
+
+      <div className="flex items-center gap-6 w-2/4">
         <div className="flex items-center gap-2">
-          <Body2 className="text-muted-foreground">{t("displayTime")}</Body2>
+          <Content1 className="text-foreground">{t("displayTime")}</Content1>
           <ARadioGroup
             value={timeMode}
             onValueChange={(val) => onTimeModeChange?.(val as "current" | "past")}
             items={timeModeItems}
             variant="horizontal"
+            classNames={{
+              item: "text-foreground",
+            }}
           />
         </div>
 
         <div className="flex items-center gap-2">
-          {/* <Body2 className="text-muted-foreground">{t("time")}</Body2> */}
           <MSelectHour
             label={t("time")}
             value={selectedTime}
             onChange={onTimeChange}
             disabled={timeMode !== "past"}
             size="xl"
-            className="w-[192px] bg-background-secondary"
-            classNames={{ label: "bg-background-secondary" }}
+            className="w-[192px] bg-background-secondary text-foreground"
+            classNames={{ label: "bg-background-secondary text-secondary-foreground" }}
             options={timeOptions}
-            placeholder={t("selectTime")}
+            // placeholder={t("selectTime")}
           />
-          <Body2 className="text-muted-foreground">{t("cycle")}</Body2>
+          <Body1 className="text-foreground w-full">{t("cycle")}</Body1>
         </div>
 
         <AButton onClick={onDisplayClick} className="w-20">

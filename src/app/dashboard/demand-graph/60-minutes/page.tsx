@@ -4,7 +4,7 @@ import { useEffect, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useShallow } from "zustand/shallow";
 
-import { Subtitle1 } from "@/components/atoms/a-typography";
+import { H6 } from "@/components/atoms/a-typography";
 import {
   ODemandGraphChart,
   ODemandGraphControls,
@@ -153,7 +153,7 @@ export default function DemandGraph60MinutesPage() {
         unit={demandTime?.arrayPointUnitBase[0] ?? ""}
       />
 
-      <Subtitle1 className="text-foreground">{t("trendGraph")}</Subtitle1>
+      <H6 className="text-foreground">{t("trendGraph")}</H6>
       {/* Chart Section */}
       <div className="bg-white p-4 rounded-lg shadow-sm space-y-4">
         <div className="">

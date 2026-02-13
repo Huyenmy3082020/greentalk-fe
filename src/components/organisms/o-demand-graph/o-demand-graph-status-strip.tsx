@@ -5,7 +5,7 @@ import { mergeAlertLevelArrays } from "./demand-helper";
 
 import type { DemandGraphStatusStripProps, DemandStatusItem } from "@/types/demand.types";
 
-import { Body2, Caption } from "@/components/atoms/a-typography";
+import { Caption } from "@/components/atoms/a-typography";
 import { cn } from "@/lib/utils";
 
 // Color mappings for each alert level
@@ -74,8 +74,8 @@ export const ODemandGraphStatusStrip = ({
   const cellWidth = `${100 / totalCells}%`;
 
   return (
-    <div className="px-12 pb-4 rounded-lg">
-      <Body2 className="text-muted-foreground mb-4">{t("statusChangeGraph")}</Body2>
+    <div className="px-10 pb-4 rounded-lg">
+      <Caption className="text-foreground mb-2">{t("statusChangeGraph")}</Caption>
 
       {/* Legend */}
       <div className="flex flex-wrap gap-4 mb-2">
