@@ -9,10 +9,11 @@ export function StaticText({ data }: { data: StaticTextGraphicItem }) {
         top: data.ypoint ?? 0,
         width: data.width,
         height: data.height,
-        fontSize: data.fontSize,
-        color: data.fontColor,
+        fontSize: data.fontSize ?? 12,
+        color: data.fontColor ?? "#000",
         backgroundColor: data.backgroundEnable === "1" ? data.backgroundColor : undefined,
         border: data.borderEnable === "1" ? `1px solid ${data.borderColor}` : undefined,
+        zIndex: data.stackingOrder ?? 0,
       }}
     >
       {data.textValue}

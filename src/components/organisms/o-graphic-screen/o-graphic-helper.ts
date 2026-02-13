@@ -12,6 +12,10 @@ function mapGraphicBase(item: GraphicObject): GraphicObjectBase {
     graphicItemId: item.graphicItemId,
     stackingOrder: item.stackingOrder,
 
+    fontColor: item.fontColor || "#000",
+    fontSize: item.fontSize || 12,
+    textValue: item.textValue || "",
+
     xpoint: item.xpoint,
     ypoint: item.ypoint,
 
@@ -34,7 +38,7 @@ export function mapGraphicObjectResponse(item: GraphicObject) {
       return {
         ...base,
         graphicItemId: GraphicItemType.BACKGROUND_IMAGE,
-        aspectRatio: item.aspectRatio ?? "free",
+        aspectRatio: item.aspectRatio ?? "",
         imagePath: item.imagePath ?? "",
       };
 
@@ -43,10 +47,6 @@ export function mapGraphicObjectResponse(item: GraphicObject) {
       return {
         ...base,
         graphicItemId: GraphicItemType.STATIC_TEXT,
-
-        textValue: item.textValue ?? "",
-        fontSize: item.fontSize ?? 12,
-        fontColor: item.fontColor ?? "#000",
 
         backgroundEnable: item.backgroundEnable ?? "0",
         backgroundColor: item.backgroundColor,
@@ -66,10 +66,6 @@ export function mapGraphicObjectResponse(item: GraphicObject) {
       return {
         ...base,
         graphicItemId: GraphicItemType.SCROLL_TEXT,
-
-        textValue: item.textValue ?? "",
-        fontSize: item.fontSize ?? 12,
-        fontColor: item.fontColor ?? "#000",
 
         backgroundEnable: item.backgroundEnable ?? "0",
         backgroundColor: item.backgroundColor,
