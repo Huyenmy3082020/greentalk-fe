@@ -3,7 +3,7 @@ import type { DemandTimeResponse } from "@/types";
 import type Highcharts from "highcharts";
 import type { TFunction } from "i18next";
 
-const POINT_COLORS = ["#3b82f6", "#10b981", "#f59e0b", "#8b5cf6", "#ef4444"];
+import { DEMAND_POINT_SELECTED_COLORS } from "@/lib/configs/color";
 
 interface GetDemandGraphSeriesOptions {
   t: TFunction;
@@ -39,7 +39,7 @@ export const getDemandGraphSeries = ({
       name: pointNames[i],
       type: "column",
       data: piData.map((v) => v ?? 0),
-      color: POINT_COLORS[i % POINT_COLORS.length],
+      color: DEMAND_POINT_SELECTED_COLORS[i % DEMAND_POINT_SELECTED_COLORS.length],
       stack: stackGroup,
       legendIndex: i + 1,
     });
@@ -49,7 +49,7 @@ export const getDemandGraphSeries = ({
     name: t("demand-graph:predictedDemand"),
     type: "column",
     data: computedSums.aryDemandAnticipationSum.map((v) => v ?? 0),
-    color: "#bae6fd", // Light Blue (hat)
+    color: "var(--color-sky-200)",
     stack: stackGroup,
     legendIndex: pointNames.length + 1,
   });
@@ -59,7 +59,7 @@ export const getDemandGraphSeries = ({
     name: t("demand-graph:targetDemandShort"),
     type: "spline",
     data: computedSums.aryDemandDesiredSum.map((v) => v ?? 0),
-    color: "#38bdf8", // Sky Blue
+    color: "var(--color-sky-400)",
     marker: { symbol: "diamond", radius: 5 },
     legendIndex: pointNames.length + 2,
   });
@@ -69,7 +69,7 @@ export const getDemandGraphSeries = ({
     name: t("demand-graph:instantValue"),
     type: "spline",
     data: computedSums.aryDemandAiValueSum.map((v) => v ?? 0),
-    color: "#2563eb", // Darker Blue
+    color: "var(--color-blue-600)",
     marker: { symbol: "square", radius: 5 },
     legendIndex: pointNames.length + 3,
   });
@@ -80,25 +80,25 @@ export const getDemandGraphSeries = ({
     {
       key: "aryAlertLv1ValueSum" as const,
       name: t("detail.alarmSettings.alarmLevel1"),
-      color: "#facc15", // Yellow
+      color: "var(--alarm-1)",
       marker: "diamond" as const,
     },
     {
       key: "aryAlertLv2ValueSum" as const,
       name: t("detail.alarmSettings.alarmLevel2"),
-      color: "#f97316", // Orange
+      color: "var(--alarm-2)",
       marker: "triangle-down" as const,
     },
     {
       key: "aryAlertLv3ValueSum" as const,
       name: t("detail.alarmSettings.alarmLevel3"),
-      color: "#ea580c", // Dark Orange
+      color: "var(--alarm-3)",
       marker: "square" as const,
     },
     {
       key: "aryAlertLv4ValueSum" as const,
       name: t("detail.alarmSettings.alarmLevel4"),
-      color: "#ef4444", // Red
+      color: "var(--alarm-4)",
       marker: "triangle" as const,
     },
   ];

@@ -9,10 +9,10 @@ import { cn } from "@/lib/utils";
 // Color mappings for predictedDemand card based on alert level
 const PREDICTED_LEVEL_COLORS: Record<number, string> = {
   0: "bg-white",
-  1: "bg-yellow-100",
-  2: "bg-yellow-300",
-  3: "bg-orange-300",
-  4: "bg-orange-500",
+  1: "bg-[var(--alarm-1)]",
+  2: "bg-[var(--alarm-2)]",
+  3: "bg-[var(--alarm-3)]",
+  4: "bg-[var(--alarm-4)]",
   5: "bg-white",
 };
 
@@ -49,10 +49,10 @@ export const ODemandGraphInfoCards = ({
 
   const isPastMode = viewImageChangeFlag === "1";
 
-  const currentInstantColor = isCurrentInstantWarning ? "bg-red-500" : "bg-white";
+  const currentInstantColor = isCurrentInstantWarning ? "bg-destructive" : "bg-white";
 
   const predictedDemandColor = !isPastMode
-    ? "bg-gray-300"
+    ? "bg-muted"
     : getPredictedDemandColor(predictedDemandAlertLevel);
 
   return (

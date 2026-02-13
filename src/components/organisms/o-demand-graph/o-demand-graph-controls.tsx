@@ -40,7 +40,7 @@ export const ODemandGraphControls = ({
 
       <div className="h-10 border-l border-border" />
 
-      <div className="flex items-center gap-6 w-2/4">
+      <div className="flex items-center gap-6">
         <div className="flex items-center gap-2">
           <Content1 className="text-foreground">{t("displayTime")}</Content1>
           <ARadioGroup
@@ -61,8 +61,8 @@ export const ODemandGraphControls = ({
             onChange={onTimeChange}
             disabled={timeMode !== "past"}
             size="xl"
-            className="w-[192px] bg-background-secondary text-foreground"
-            classNames={{ label: "bg-background-secondary text-secondary-foreground" }}
+            className="w-[192px] text-foreground"
+            classNames={{ label: "text-secondary-foreground" }}
             options={timeOptions}
             // placeholder={t("selectTime")}
           />

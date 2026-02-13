@@ -10,12 +10,12 @@ import { cn } from "@/lib/utils";
 
 // Color mappings for each alert level
 const STATUS_COLORS: Record<DemandStatusItem["type"], string> = {
-  normal: "bg-teal-200",
-  level1: "bg-yellow-300",
-  level2: "bg-orange-400",
-  level3: "bg-orange-600",
-  level4: "bg-red-500",
-  failed: "bg-slate-400",
+  normal: "bg-[var(--normal)]",
+  level1: "bg-[var(--alarm-1)]",
+  level2: "bg-[var(--alarm-2)]",
+  level3: "bg-[var(--alarm-3)]",
+  level4: "bg-[var(--alarm-4)]",
+  failed: "bg-[var(--failed)]",
   null: "bg-white",
 };
 
@@ -96,7 +96,7 @@ export const ODemandGraphStatusStrip = ({
               key={idx}
               className={cn(
                 STATUS_COLORS[statusType],
-                "h-full border-r border-white/50 last:border-r-0",
+                "h-full border-r border-gray-100 last:border-r-0",
               )}
               style={{ width: cellWidth }}
               title={`${idx + 1}分 - Level ${level}`}

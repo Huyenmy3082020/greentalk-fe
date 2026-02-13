@@ -36,12 +36,12 @@ export const ODemandGraphChart = ({ data, computedSums }: ODemandGraphChartProps
       tickInterval: 5,
       crosshair: true,
       gridLineWidth: 0,
-      lineColor: "#e5e7eb",
-      tickColor: "#e5e7eb",
+      lineColor: "var(--border)",
+      tickColor: "var(--border)",
       labels: {
         style: {
           fontSize: "12px",
-          color: "#6b7280",
+          color: "var(--muted-foreground)",
         },
       },
     },
@@ -56,10 +56,10 @@ export const ODemandGraphChart = ({ data, computedSums }: ODemandGraphChartProps
         },
         style: {
           fontSize: "12px",
-          color: "#6b7280",
+          color: "var(--muted-foreground)",
         },
       },
-      gridLineColor: "#f3f4f6",
+      gridLineColor: "var(--muted)",
       min: 0,
     },
     tooltip: {
@@ -72,7 +72,7 @@ export const ODemandGraphChart = ({ data, computedSums }: ODemandGraphChartProps
       width: "50%",
       itemStyle: {
         fontSize: "12px",
-        color: "#374151",
+        color: "var(--foreground)",
         fontWeight: "normal",
       },
       symbolRadius: 6,

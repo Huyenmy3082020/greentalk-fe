@@ -171,26 +171,29 @@ export default function DemandGraph60MinutesPage() {
       />
 
       <H6 className="text-foreground">{t("trendGraph")}</H6>
+
+      {/* Controls */}
+      <div className="bg-white p-4 rounded-lg shadow-sm">
+        <ODemandGraphControls
+          timeMode={timeMode}
+          selectedTime={selectedTime}
+          timeOptions={
+            oldCycleDemandTime?.arrayOldCycleVal?.map((val, index) => ({
+              value: val,
+              label: oldCycleDemandTime?.arrayOldCycleTxt?.[index] || val,
+            })) || []
+          }
+          onTimeModeChange={handleTimeModeChange}
+          onTimeChange={setSelectedTime}
+          onDisplayClick={handleDisplayClick}
+          setOpenPointSelectPopup={setOpenPointSelectPopup}
+          openPointSelectPopup={openPointSelectPopup}
+        />
+      </div>
+
       {/* Chart Section */}
       <div className="bg-white p-4 rounded-lg shadow-sm space-y-4">
         <div className="">
-          {/* Controls */}
-          <ODemandGraphControls
-            timeMode={timeMode}
-            selectedTime={selectedTime}
-            timeOptions={
-              oldCycleDemandTime?.arrayOldCycleVal?.map((val, index) => ({
-                value: val,
-                label: oldCycleDemandTime?.arrayOldCycleTxt?.[index] || val,
-              })) || []
-            }
-            onTimeModeChange={handleTimeModeChange}
-            onTimeChange={setSelectedTime}
-            onDisplayClick={handleDisplayClick}
-            setOpenPointSelectPopup={setOpenPointSelectPopup}
-            openPointSelectPopup={openPointSelectPopup}
-          />
-
           {/* Chart */}
           <ODemandGraphChart data={demandTime} duration={60} computedSums={computedSums} />
         </div>
