@@ -2,6 +2,8 @@ import { ChevronUp } from "lucide-react";
 import React from "react";
 import { useTranslation } from "react-i18next";
 
+import { OFFICIAL_DEMAND_POLLING_INTERVAL_MS } from "../o-official-demand.constants";
+
 import { PowerChart } from "./power-chart";
 import { processPowerData } from "./power-chart.helper";
 
@@ -29,12 +31,14 @@ export const OfficialDemandPower = ({ currentPointSelected }: Props) => {
     },
     options: {
       enabled: !!currentPointSelected?.pointId,
+      refetchInterval: OFFICIAL_DEMAND_POLLING_INTERVAL_MS,
     },
   });
 
   const chartData = React.useMemo(() => {
     if (!data) return null;
-    return processPowerData(data);
+    const timingHourly = Number(data.timingHourly);
+    return processPowerData(data, Number.isFinite(timingHourly) ? timingHourly : 0);
   }, [data]);
 
   // const handleZoomChange = React.useCallback((isOneDay: boolean) => {

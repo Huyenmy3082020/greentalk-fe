@@ -86,6 +86,7 @@ export interface ODPowerData {
   compensationData: number[];
   unitElectric: string;
   ngReason: string;
+  timingHourly?: number | string;
 }
 
 export interface ODPowerDataPoint {

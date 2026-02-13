@@ -25,6 +25,8 @@ export function useOfficialDemandData() {
     },
   });
 
+  console.log("favoritePointData", favoritePointData);
+
   const [currentPointSelected, setCurrentPointSelected] = useState<DemandPointSelect>();
 
   React.useEffect(() => {

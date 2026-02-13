@@ -1,6 +1,7 @@
 import React from "react";
 import { useTranslation } from "react-i18next";
 
+import { OFFICIAL_DEMAND_POLLING_INTERVAL_MS } from "./o-official-demand.constants";
 import { getCautionStyle } from "./o-official-demand.helper";
 
 import { ARadioGroup, type ARadioItem } from "@/components/atoms/a-radio-group";
@@ -32,6 +33,7 @@ export const OfficialDemandHeader = ({
     },
     options: {
       enabled: !!currentPointSelected?.pointId,
+      refetchInterval: OFFICIAL_DEMAND_POLLING_INTERVAL_MS,
     },
   });
 

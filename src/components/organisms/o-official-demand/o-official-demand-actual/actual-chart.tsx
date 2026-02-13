@@ -21,17 +21,24 @@ interface Props {
 export const ActualChart = ({ data, chartLabels, ref }: Props) => {
   const { t } = useTranslation("official-demand");
 
-  const defaultLegendVisibility: ODActualLegendVisibility = React.useMemo(() => {
+  const buildDefaultLegendVisibility = React.useCallback((seriesCount: number) => {
     const legend: ODActualLegendVisibility = {};
-    // ==== last index = target
-    Array.from({ length: data?.dailyData?.length ?? 0 + 1 }).fill(
-      (value: number) => (legend[value] = true),
-    );
+    for (let index = 0; index < seriesCount; index++) {
+      legend[index] = true;
+    }
     return legend;
-  }, [data?.dailyData]);
+  }, []);
 
-  const [legendVisibility, setLegendVisibility] =
-    React.useState<ODActualLegendVisibility>(defaultLegendVisibility);
+  const totalSeriesCount = React.useMemo(
+    () => (data?.dailyData?.length ?? 0) + 1,
+    [data?.dailyData?.length],
+  );
+
+  const previousPointIdRef = React.useRef<number | undefined>(undefined);
+
+  const [legendVisibility, setLegendVisibility] = React.useState<ODActualLegendVisibility>(() =>
+    buildDefaultLegendVisibility(totalSeriesCount),
+  );
 
   const highchartsSeries = React.useMemo((): Highcharts.SeriesOptionsType[] => {
     if (!data) return [];
@@ -58,7 +65,7 @@ export const ActualChart = ({ data, chartLabels, ref }: Props) => {
   const handleLegendItemClick = React.useCallback((seriesIndex: number): boolean => {
     setLegendVisibility((prev) => {
       const newVisibility = { ...prev };
-      newVisibility[seriesIndex] = !prev[seriesIndex];
+      newVisibility[seriesIndex] = !(prev[seriesIndex] ?? true);
       return newVisibility;
     });
     return false;
@@ -77,10 +84,23 @@ export const ActualChart = ({ data, chartLabels, ref }: Props) => {
   }, [data, categories, highchartsSeries, handleLegendItemClick]);
 
   React.useEffect(() => {
-    if (data) {
-      setLegendVisibility(defaultLegendVisibility);
-    }
-  }, [data, defaultLegendVisibility]);
+    if (!data) return;
+
+    setLegendVisibility((prev) => {
+      const isPointChanged = previousPointIdRef.current !== data.pointId;
+      previousPointIdRef.current = data.pointId;
+
+      if (isPointChanged) {
+        return buildDefaultLegendVisibility(totalSeriesCount);
+      }
+
+      const nextLegendVisibility: ODActualLegendVisibility = {};
+      for (let index = 0; index < totalSeriesCount; index++) {
+        nextLegendVisibility[index] = prev[index] ?? true;
+      }
+      return nextLegendVisibility;
+    });
+  }, [data, totalSeriesCount, buildDefaultLegendVisibility]);
 
   return (
     <div className="h-full">
