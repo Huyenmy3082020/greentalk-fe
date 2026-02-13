@@ -50,7 +50,7 @@ export function getOPointDetailColumn({
           text: mapPointLockI18n(row.original.operationLock?.pointOperationLock, t),
           color: row?.original?.operationLock?.color,
         }),
-      maxSize: 140,
+      maxSize: 100,
     },
     {
       id: "pointSecession",
@@ -96,10 +96,12 @@ export function getOPointDetailColumn({
         ),
         cell: ({ row }) =>
           PointRenderCellDisplay({
-            text: mapPointAlertLevelI18n(row?.original?.alert?.alert, t),
+            text: mapPointAlertLevelI18n(row.original.alert?.alert, t),
             color: row?.original?.alert?.fontColor,
+            backColor: row?.original?.alert?.backColor,
+            isAlert: true,
           }),
-        maxSize: 140,
+        maxSize: 300,
       },
     );
   }

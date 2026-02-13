@@ -125,18 +125,18 @@ export const OPointDetailMeasurement = ({ measurementInfo, pointStatus }: Measur
                   <Body2 className="w-[180px] text-slate-900">
                     {t("detail.measurementInfo.hourlyDifferenceValue")}
                   </Body2>
-                  <Subtitle1 className="flex-1 text-secondary-foreground">
+                  <Content1 className="flex-1 text-secondary-foreground">
                     {measurementInfo?.pulseValueHour ?? EMPTY_DATA}
-                  </Subtitle1>
+                  </Content1>
                 </div>
                 <Separator className="bg-gray-200" />
                 <div className="flex items-start gap-2">
                   <Body2 className="w-[180px] text-slate-900">
                     {t("detail.measurementInfo.dailyDifferenceValue")}
                   </Body2>
-                  <Subtitle1 className="flex-1 text-secondary-foreground">
+                  <Content1 className="flex-1 text-secondary-foreground">
                     {measurementInfo?.pulseValueDay ?? EMPTY_DATA}
-                  </Subtitle1>
+                  </Content1>
                 </div>
               </Card>
             </div>

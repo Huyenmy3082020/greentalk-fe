@@ -33,7 +33,7 @@ export const OPointDetailTable = ({ data, pointType }: OPointDetailTableProps) =
     },
   });
   return (
-    <div className="w-full max-h-[400px] overflow-y-auto overflow-x-auto border border-gray-200 rounded-lg shadow-sm bg-white">
+    <div className="h-[400px]">
       <ATable table={table} withPagination={false} />
     </div>
   );
