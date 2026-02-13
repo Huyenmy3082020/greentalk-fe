@@ -32,7 +32,7 @@ export const MPointSelectPopup = ({
   onSelected,
   isFavorite = false,
   isSelectDate = false,
-  isCheckUnit = true,
+  isCheckUnit,
   maxPointSelected = 0,
   ...props
 }: MPointSelectPopupProps) => {
@@ -62,7 +62,7 @@ export const MPointSelectPopup = ({
   };
 
   React.useEffect(() => {
-    if (!demandType) return;
+    if (!demandType || typeof initScreen !== "function") return;
     initScreen(demandType);
   }, [open, demandType, initScreen]);
 

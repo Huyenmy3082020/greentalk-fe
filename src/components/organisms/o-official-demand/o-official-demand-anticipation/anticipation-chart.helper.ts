@@ -40,9 +40,9 @@ export const getViewGraphAnticipation = (
   }
 
   // Keep axis label positions aligned with legacy logic.
-  rateXAxis[0] = "0%";
+  rateXAxis[1] = "0%";
   rateXAxis[13] = "50%";
-  rateXAxis[26] = "100%";
+  rateXAxis[25] = "100%";
 
   // LOOP QUA 100 GIÁ TRỊ (0-99) - ĐẠI DIỆN CHO TỶ LỆ %
   for (let i = 0, j = 1; i < 100; i++, j++) {

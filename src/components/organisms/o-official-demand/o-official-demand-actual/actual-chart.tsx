@@ -1,5 +1,4 @@
 import Highcharts from "highcharts";
-import HighchartsReact from "highcharts-react-official";
 import React from "react";
 import { useTranslation } from "react-i18next";
 
@@ -7,7 +6,9 @@ import { getActualChartOptions } from "./actual-chart-options";
 import { getActualChartSeries, getDefaultActualOptions } from "./actual-chart.helper";
 
 import type { ODActualData, ODActualLegendVisibility } from "@/types";
+import type HighchartsReact from "highcharts-react-official";
 
+import { AChartWrapper } from "@/components/atoms/a-chart";
 import { formatDateTime } from "@/lib/helpers";
 
 interface Props {
@@ -111,7 +112,7 @@ export const ActualChart = ({ data, chartLabels, ref }: Props) => {
 
   return (
     <div className="h-full">
-      <HighchartsReact highcharts={Highcharts} options={chartOptions} ref={ref} />
+      <AChartWrapper highcharts={Highcharts} options={chartOptions} chartRef={ref} />
     </div>
   );
 };

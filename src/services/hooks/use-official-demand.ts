@@ -42,7 +42,6 @@ export const useODAnticipationQuery = ({ pathParams, options }: UseODAnticipatio
   const { data, isLoading, refetch } = useQuery<ODAnticipationData>({
     queryKey: QUERY_KEYS.OFFICIAL_DEMAND.GET_ANTICIPATION(pathParams),
     queryFn: () => officialDemandService.getODAnticipation(pathParams),
-    placeholderData: keepPreviousData,
     ...options,
   });
   return {
@@ -57,15 +56,15 @@ interface UseODPowerQueryProps {
   options?: Omit<UseQueryOptions<ODPowerData>, "queryKey" | "queryFn">;
 }
 export const useODPowerQuery = ({ pathParams, options }: UseODPowerQueryProps) => {
-  const { data, isLoading, refetch } = useQuery<ODPowerData>({
+  const { data, isLoading, isFetching, refetch } = useQuery<ODPowerData>({
     queryKey: QUERY_KEYS.OFFICIAL_DEMAND.GET_POWER(pathParams),
     queryFn: () => officialDemandService.getODPower(pathParams),
-    placeholderData: keepPreviousData,
     ...options,
   });
   return {
     data: data,
     isLoading,
+    isFetching,
     onRefetch: refetch,
   };
 };
@@ -80,7 +79,6 @@ export const useODActualQuery = ({ pathParams, requestBody, options }: UseODActu
   const { data, isLoading, refetch } = useQuery<ODActualData>({
     queryKey: QUERY_KEYS.OFFICIAL_DEMAND.GET_ACTUAL(pathParams, requestBody),
     queryFn: () => officialDemandService.getODActual(pathParams, requestBody),
-    placeholderData: keepPreviousData,
     ...options,
   });
   return {

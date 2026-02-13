@@ -2,8 +2,6 @@ import { create } from "zustand";
 import { persist } from "zustand/middleware";
 import { immer } from "zustand/middleware/immer";
 
-import { storeRegistry } from "./store-registry";
-
 import type { MenuList } from "@/types";
 import type { AuthActions, AuthState } from "@/types/auth.types";
 
@@ -86,7 +84,3 @@ export const useAuthStore = create<AuthStore>()(
     },
   ),
 );
-
-storeRegistry.register(() => {
-  useAuthStore.getState().clearAuthStorage();
-});

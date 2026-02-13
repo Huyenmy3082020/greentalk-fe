@@ -20,7 +20,7 @@ interface Props {
   onRemovePoint: (pointId: number) => void;
   onAddPointsFavorite: (point: DemandPointSelect[]) => void;
   demandType: MenuIdType;
-  isCheckUnit: boolean;
+  isCheckUnit?: boolean;
 }
 export const MPointSelectedTable = ({
   demandType,
@@ -81,7 +81,7 @@ export const MPointSelectedTable = ({
     pageCount: 1,
     initialState: {
       columnVisibility: {
-        unitName: isCheckUnit,
+        unitName: !!isCheckUnit,
       },
     },
   });

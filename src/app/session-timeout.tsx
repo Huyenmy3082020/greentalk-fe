@@ -1,3 +1,4 @@
+import React from "react";
 import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router";
 
@@ -6,14 +7,22 @@ import { ALogo } from "@/components/atoms/a-logo";
 import { ALogoCompany } from "@/components/atoms/a-logo/a-logo-company";
 import { H1, Subtitle1 } from "@/components/atoms/a-typography";
 import { ROUTES } from "@/lib/configs";
+import { useAuth } from "@/services/hooks";
 
 const SessionTimeout = () => {
   const { t } = useTranslation("common");
   const navigate = useNavigate();
+  const { logout, isAuthenticated } = useAuth();
 
   const handleBack = () => {
     navigate(ROUTES.AUTH.LOGIN, { replace: true });
   };
+
+  React.useEffect(() => {
+    if (!isAuthenticated) return;
+    logout();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [isAuthenticated]);
 
   return (
     <div className="flex min-h-screen flex-col bg-background text-foreground">

@@ -66,12 +66,14 @@ export const PowerChart = React.forwardRef<HighchartsReact.RefObject, Props>(
     }, [t, data, i18n.language, onSetExtremes]);
 
     return (
-      <div className="h-full min-h-[430px]">
+      <div className="h-full min-h-[430px] h-[430px]">
         <AChartWrapper
           highcharts={Highcharts}
           options={options}
           chartRef={composedRef}
-          containerProps={{ style: { height: OD_POWER_CHART_HEIGHT } }}
+          containerProps={{
+            style: { height: OD_POWER_CHART_HEIGHT, minHeight: OD_POWER_CHART_HEIGHT },
+          }}
         />
       </div>
     );

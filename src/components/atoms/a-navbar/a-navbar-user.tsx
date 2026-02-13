@@ -1,18 +1,15 @@
 import { ChevronDownIcon, LogOutIcon } from "lucide-react";
 import { useTranslation } from "react-i18next";
-import { useNavigate } from "react-router";
 
 import { AAvatar } from "../a-avatar";
 import { AButton } from "../a-button";
 import { ADropdown, type ADropdownGroup } from "../a-dropdown";
 
-import { ROUTES } from "@/lib/configs";
 import { cn } from "@/lib/utils";
 import { useAuth } from "@/services/hooks/use-auth";
 
 export const ANavbarUser = () => {
   const { t } = useTranslation("common");
-  const navigate = useNavigate();
   const { logout, isLoggingOut } = useAuth();
 
   const groups: ADropdownGroup[] = [
@@ -24,8 +21,7 @@ export const ANavbarUser = () => {
           label: t("header.logout"),
           icon: <LogOutIcon />,
           onSelect: () => {
-            logout();
-            navigate(ROUTES.AUTH.LOGIN);
+            void logout({ redirectToLogin: true });
           },
           loading: isLoggingOut,
         },

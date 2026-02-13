@@ -34,15 +34,16 @@ type ODPowerPeriodType = (typeof ODPowerPeriod)[keyof typeof ODPowerPeriod];
 export const OfficialDemandPower = ({ currentPointSelected }: Props) => {
   const { t } = useTranslation("official-demand");
   const chartRef = React.useRef<HighchartsReact.RefObject>(null);
+  const selectedPointId = currentPointSelected?.pointId;
   const [period, setPeriod] = React.useState<ODPowerPeriodType | undefined>(ODPowerPeriod.ONE_DAY);
   const [showChart, setShowChart] = React.useState(true);
 
-  const { data, isLoading } = useODPowerQuery({
+  const { data, isLoading, isFetching } = useODPowerQuery({
     pathParams: {
-      pointId: currentPointSelected?.pointId,
+      pointId: selectedPointId,
     },
     options: {
-      enabled: !!currentPointSelected?.pointId,
+      enabled: !!selectedPointId,
       staleTime: 0,
       refetchInterval: OFFICIAL_DEMAND_POLLING_INTERVAL_MS,
     },
@@ -77,10 +78,7 @@ export const OfficialDemandPower = ({ currentPointSelected }: Props) => {
     [t],
   );
 
-  const handleSetExtremes = React.useCallback(function handleSetExtremes(
-    this: Highcharts.Axis,
-    e: Highcharts.AxisSetExtremesEventObject,
-  ) {
+  const handleSetExtremes = React.useCallback((e: Highcharts.AxisSetExtremesEventObject) => {
     if (e.min === undefined || e.max === undefined) return;
 
     const rangeMs = e.max - e.min;
@@ -99,32 +97,35 @@ export const OfficialDemandPower = ({ currentPointSelected }: Props) => {
     setPeriod(ODPowerPeriod.ONE_DAY);
   }, [getOneDayRange]);
 
+  const isChartLoading = isLoading || isFetching;
+
   React.useEffect(() => {
     const chart = chartRef.current?.chart;
     if (!chart) return;
 
-    if (isLoading) {
+    if (isChartLoading) {
       chart.showLoading(t("chart.loadingData", { ns: "common" }));
     } else {
       chart.hideLoading();
     }
-  }, [t, isLoading]);
+  }, [t, isChartLoading]);
 
   React.useEffect(() => {
     setPeriod(ODPowerPeriod.ONE_DAY);
-  }, [currentPointSelected?.pointId]);
+  }, [selectedPointId]);
 
   React.useEffect(() => {
     if (period !== ODPowerPeriod.ONE_DAY) return;
     if (!showChart) return;
     if (!chartData) return;
+    if (!selectedPointId || data?.pointId !== selectedPointId) return;
 
     const rafId = requestAnimationFrame(() => {
       handleApplyOneDayZoom();
     });
 
     return () => cancelAnimationFrame(rafId);
-  }, [period, showChart, chartData, handleApplyOneDayZoom]);
+  }, [period, showChart, chartData, handleApplyOneDayZoom, selectedPointId, data?.pointId]);
 
   return (
     <div className="space-y-2">
@@ -142,22 +143,32 @@ export const OfficialDemandPower = ({ currentPointSelected }: Props) => {
         />
       </div>
 
-      <Card className={cn("py-4 border-none", !showChart ? "hidden" : "flex")}>
-        <CardHeader className="px-4">
-          <CardAction>
-            <MTimePeriodSelector<ODPowerPeriodType>
-              key={period ?? "none"}
-              label={t("power.zoom")}
-              period={period}
-              onPeriodChange={() => handleApplyOneDayZoom()}
-              periods={periods}
+      {showChart ? (
+        <Card className="py-4 border-none">
+          <CardHeader className="px-4">
+            <CardAction>
+              <MTimePeriodSelector<ODPowerPeriodType>
+                key={period ?? "none"}
+                label={t("power.zoom")}
+                period={period}
+                onPeriodChange={() => handleApplyOneDayZoom()}
+                periods={periods}
+              />
+            </CardAction>
+          </CardHeader>
+          <CardContent
+            className="px-4"
+            style={{ height: OD_POWER_CHART_HEIGHT, minHeight: OD_POWER_CHART_HEIGHT }}
+          >
+            <PowerChart
+              key={selectedPointId ?? "od-power-empty"}
+              ref={chartRef}
+              data={chartData}
+              onSetExtremes={handleSetExtremes}
             />
-          </CardAction>
-        </CardHeader>
-        <CardContent className="px-4" style={{ height: OD_POWER_CHART_HEIGHT }}>
-          <PowerChart ref={chartRef} data={chartData} onSetExtremes={handleSetExtremes} />
-        </CardContent>
-      </Card>
+          </CardContent>
+        </Card>
+      ) : null}
     </div>
   );
 };

@@ -2,8 +2,6 @@ import { create } from "zustand";
 import { createJSONStorage, persist } from "zustand/middleware";
 import { immer } from "zustand/middleware/immer";
 
-import { storeRegistry } from "./store-registry";
-
 import type { DemandPointSelect, MenuIdType, PointSelectState, PointSelectStore } from "@/types";
 
 import { STORAGE_KEYS } from "@/lib/configs";
@@ -88,7 +86,7 @@ export const usePointSelectStore = create<PointSelectStore>()(
 
       clearPointSelectStore: () => {
         sessionStorage.removeItem(STORAGE_KEYS.POINT_SELECT_STORAGE);
-        set(() => initialState, true);
+        set(() => initialState);
       },
     })),
     {
@@ -101,8 +99,3 @@ export const usePointSelectStore = create<PointSelectStore>()(
     },
   ),
 );
-
-storeRegistry.register(() => {
-  usePointSelectStore.getState().clearPointSelectStore();
-  usePointSelectStore.persist.clearStorage();
-});
