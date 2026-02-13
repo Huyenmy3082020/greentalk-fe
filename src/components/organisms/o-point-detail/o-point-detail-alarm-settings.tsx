@@ -58,11 +58,11 @@ export const OPointDetailAlarmSettings = ({ alarmSettings }: AlarmSettingsProps)
           <Subtitle1 className="w-[120px] text-slate-900">
             {t("detail.alarmSettings.alarm")}
           </Subtitle1>
-          {PointRenderCellDisplay({
-            text: mapPointAlertLevelI18n(selectedSurveillance?.alertId || null, t),
-            color: selectedSurveillance?.fontColor,
-            backColor: selectedSurveillance?.backColor,
-          })}
+          <PointRenderCellDisplay
+            text={mapPointAlertLevelI18n(selectedSurveillance?.alertId || null, t)}
+            color={selectedSurveillance?.fontColor}
+            backColor={selectedSurveillance?.backColor}
+          />
         </div>
 
         <div className="flex w-full gap-4">
@@ -84,27 +84,27 @@ export const OPointDetailAlarmSettings = ({ alarmSettings }: AlarmSettingsProps)
                 <Body2 className="w-26 text-slate-900">
                   {t("detail.alarmSettings.upperRecoveryValue")}
                 </Body2>
-                <Subtitle1 className="flex-1 text-secondary-foreground">
+                <Content1 className="flex-1 text-secondary-foreground">
                   {selectedSurveillance?.maxRestoreValue ?? EMPTY_DATA}
-                </Subtitle1>
+                </Content1>
               </div>
               <Separator className="bg-gray-200" />
               <div className="flex items-start gap-2">
                 <Body2 className="w-26 text-slate-900">
                   {t("detail.alarmSettings.lowerOccurrenceValue")}
                 </Body2>
-                <Subtitle1 className="flex-1 text-secondary-foreground">
+                <Content1 className="flex-1 text-secondary-foreground">
                   {alarmSettings?.lowerGenerate ?? EMPTY_DATA}
-                </Subtitle1>
+                </Content1>
               </div>
               <Separator className="bg-gray-200" />
               <div className="flex items-start gap-2">
                 <Body2 className="w-26 text-slate-900">
                   {t("detail.alarmSettings.lowerRecoveryValue")}
                 </Body2>
-                <Subtitle1 className="flex-1 text-secondary-foreground">
+                <Content1 className="flex-1 text-secondary-foreground">
                   {alarmSettings?.lowerRestore ?? EMPTY_DATA}
-                </Subtitle1>
+                </Content1>
               </div>
             </Card>
           </div>
@@ -119,36 +119,36 @@ export const OPointDetailAlarmSettings = ({ alarmSettings }: AlarmSettingsProps)
                 <Body2 className="w-24 text-slate-900">
                   {t("detail.alarmSettings.alarmLevel1")}
                 </Body2>
-                <Subtitle1 className="flex-1 text-secondary-foreground">
+                <Content1 className="flex-1 text-secondary-foreground">
                   {selectedSurveillance?.alertLevel1 ?? EMPTY_DATA}
-                </Subtitle1>
+                </Content1>
               </div>
               <Separator className="bg-gray-200" />
               <div className="flex items-start gap-2">
                 <Body2 className="w-24 text-slate-900">
                   {t("detail.alarmSettings.alarmLevel2")}
                 </Body2>
-                <Subtitle1 className="flex-1 text-secondary-foreground">
+                <Content1 className="flex-1 text-secondary-foreground">
                   {selectedSurveillance?.alertLevel2 ?? EMPTY_DATA}
-                </Subtitle1>
+                </Content1>
               </div>
               <Separator className="bg-gray-200" />
               <div className="flex items-start gap-2">
                 <Body2 className="w-24 text-slate-900">
                   {t("detail.alarmSettings.alarmLevel3")}
                 </Body2>
-                <Subtitle1 className="flex-1 text-secondary-foreground">
+                <Content1 className="flex-1 text-secondary-foreground">
                   {selectedSurveillance?.alertLevel3 ?? EMPTY_DATA}
-                </Subtitle1>
+                </Content1>
               </div>
               <Separator className="bg-gray-200" />
               <div className="flex items-start gap-2">
                 <Body2 className="w-24 text-slate-900">
                   {t("detail.alarmSettings.alarmLevel4")}
                 </Body2>
-                <Subtitle1 className="flex-1 text-secondary-foreground">
+                <Content1 className="flex-1 text-secondary-foreground">
                   {selectedSurveillance?.alertLevel4 ?? EMPTY_DATA}
-                </Subtitle1>
+                </Content1>
               </div>
             </Card>
           </div>

@@ -1,6 +1,8 @@
 import React from "react";
 import { useTranslation } from "react-i18next";
 
+import { OFFICIAL_DEMAND_POLLING_INTERVAL_MS } from "../o-official-demand.constants";
+
 import { AnticipationChart } from "./anticipation-chart";
 import { StatsPanel } from "./stats-panel";
 
@@ -24,8 +26,9 @@ export const OfficialDemandAnticipation = ({ currentPointSelected }: Props) => {
       pointId: currentPointSelected?.pointId,
     },
     options: {
-      // refetchInterval: 1 * 1000, // 1s
       enabled: !!currentPointSelected?.pointId,
+      staleTime: 0,
+      refetchInterval: OFFICIAL_DEMAND_POLLING_INTERVAL_MS,
     },
   });
 

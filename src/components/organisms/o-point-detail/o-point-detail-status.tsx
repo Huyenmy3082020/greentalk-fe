@@ -23,7 +23,7 @@ export const OPointDetailStatus = ({ pointLock, pointSecession }: StatusInfoProp
           <Subtitle1 className="w-[120px] text-slate-900">
             {t("detail.statusInfo.operationLock")}
           </Subtitle1>
-          <Content1 className="text-secondary-foreground">
+          <Content1 className="text-secondary-foreground font-medium">
             {mapPointLockI18n(Number(pointLock), t) ?? EMPTY_DATA}
           </Content1>
         </div>
@@ -32,9 +32,9 @@ export const OPointDetailStatus = ({ pointLock, pointSecession }: StatusInfoProp
           <Subtitle1 className="w-[120px] text-slate-900">
             {t("detail.statusInfo.departure")}
           </Subtitle1>
-          <Subtitle1 className="text-secondary-foreground">
+          <Content1 className="text-secondary-foreground font-medium">
             {mapPointSecessionDetail(Number(pointSecession), t)}
-          </Subtitle1>
+          </Content1>
         </div>
       </Card>
     </div>

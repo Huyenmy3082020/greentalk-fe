@@ -42,20 +42,21 @@ export const OPointDetailColumnChart: React.FC<ColumnChartProps> = ({
     return map;
   }, [dataDate, arrayValue]);
 
+  // Build categories cho trục X (hiển thị label)
   const xAxisCategories = React.useMemo(() => {
     if (!arrayTime || arrayTime.length === 0) return [];
 
-    return arrayTime.map((fullDatetime) => {
-      const cleanDatetime = fullDatetime.trim();
-      const timePart = cleanDatetime.split(" ")[1] || "";
-      const timeOnly = timePart.substring(0, 5); // HH:mm
+    return arrayTime.map((timeStr) => {
+      const cleanTime = timeStr.trim();
+      const hasDate = cleanTime.includes(" ");
+      const timeOnly = hasDate ? cleanTime.split(" ")[1]?.substring(0, 5) || cleanTime : cleanTime;
 
-      if (timeOnly === "00:00") {
-        const [datePart, timePart] = cleanDatetime.split(" ");
-        return `${timePart}<br/>${datePart}`;
+      if (timeOnly === "00:00" && hasDate) {
+        const datePart = cleanTime.split(" ")[0];
+        return `${timeOnly}<br/>${datePart}`;
       }
 
-      return timeOnly; // "11:00", "12:00", ...
+      return timeOnly;
     });
   }, [arrayTime]);
 
@@ -63,16 +64,28 @@ export const OPointDetailColumnChart: React.FC<ColumnChartProps> = ({
   const chartData = React.useMemo(() => {
     if (!arrayTime || arrayTime.length === 0) return [];
 
-    return arrayTime.map((fullDatetime) => {
-      const cleanDatetime = fullDatetime.trim();
-      const value = dateValueMap.get(cleanDatetime);
+    return arrayTime.map((timeStr) => {
+      const cleanTime = timeStr.trim();
+      let value: number | undefined;
+      let matchedDatetime = cleanTime;
+      for (const [key, val] of dateValueMap) {
+        const timePart = key.split(" ")[1]?.substring(0, 5); // "HH:mm"
+        if (timePart === cleanTime) {
+          value = val;
+          matchedDatetime = key;
+          break;
+        }
+      }
 
       const isMissing = value === null || value === undefined;
 
       return {
         y: isMissing ? 0 : value,
+        dataLabels: isMissing
+          ? { enabled: true, y: arrayValue && arrayValue.length > 0 ? -5 : 140 }
+          : { enabled: false },
         custom: {
-          fullDatetime: cleanDatetime,
+          fullDatetime: matchedDatetime,
           isMissing,
         },
       };
@@ -95,6 +108,7 @@ export const OPointDetailColumnChart: React.FC<ColumnChartProps> = ({
       xAxis: {
         type: "category",
         categories: xAxisCategories,
+        tickInterval: 2,
         labels: {
           style: {
             color: "var(--muted-foreground)",
@@ -183,8 +197,17 @@ export const OPointDetailColumnChart: React.FC<ColumnChartProps> = ({
           borderWidth: 0,
           dataLabels: {
             enabled: true,
+            allowOverlap: true,
+            crop: false,
+            overflow: "allow",
+            style: {
+              color: "var(--muted-foreground)",
+              fontSize: "11px",
+              fontWeight: "600",
+              textOutline: "none",
+            },
             formatter: function () {
-              const custom = this.points as {
+              const custom = (this as unknown as Highcharts.Point).options?.custom as {
                 isMissing?: boolean;
               };
 
