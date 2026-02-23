@@ -1,11 +1,20 @@
-import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { useMutation, useQuery, useQueryClient, type UseQueryOptions } from "@tanstack/react-query";
 
 import { alarmService } from "../api";
 
-import type { AlarmPopupViewParams, ApiResponse, AppError } from "@/types";
+import type {
+  AlarmPopupSearchResponse,
+  AlarmPopupViewParams,
+  ApiResponse,
+  AppError,
+} from "@/types";
 
 import { QUERY_KEYS, STORAGE_KEYS } from "@/lib/configs";
 import { formatDateTime } from "@/lib/helpers";
+
+interface Props {
+  options?: Omit<UseQueryOptions<AlarmPopupSearchResponse>, "queryKey" | "queryFn">;
+}
 
 /**
  * Hook used to periodically check for alarm popup data.
@@ -16,7 +25,7 @@ import { formatDateTime } from "@/lib/helpers";
  * - data: alarm popup data (if available)
  * - status, error, isLoading, and other query states
  */
-export const useAlarmPopupSearchQuery = () => {
+export const useAlarmPopupSearchQuery = ({ options }: Props) => {
   const queryClient = useQueryClient();
   const delayTime = 15 * 1000; // 15 seconds
   return useQuery({
@@ -49,6 +58,7 @@ export const useAlarmPopupSearchQuery = () => {
     refetchInterval: delayTime,
     staleTime: delayTime,
     gcTime: 5 * 60 * 1000,
+    ...options,
   });
 };
 

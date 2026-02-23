@@ -3,10 +3,16 @@ import React from "react";
 import { OAlarmPopupPortal } from "./o-alarm-popup-portal";
 
 import { useAlarmPopupSearchQuery } from "@/services/hooks";
+import { useAuthStore } from "@/stores";
 import { AlarmStatus } from "@/types";
 
 export const OAlarmPopupListener = React.memo(() => {
-  const { data } = useAlarmPopupSearchQuery();
+  const isAuthenticated = useAuthStore((state) => state.isAuthenticated);
+  const { data } = useAlarmPopupSearchQuery({
+    options: {
+      enabled: isAuthenticated,
+    },
+  });
   return (
     <React.Fragment>
       {/* Search Event */}

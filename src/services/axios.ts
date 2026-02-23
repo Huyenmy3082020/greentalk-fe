@@ -7,11 +7,11 @@ import axios, {
 
 import type { ApiResponse } from "@/types";
 
-import { API_ENDPOINTS, ENV, ROUTES } from "@/lib/configs";
+import { API_ENDPOINTS, ENV, ROUTES, STORAGE_KEYS } from "@/lib/configs";
 import { handleError } from "@/lib/error-handler";
 import i18n from "@/lib/i18n";
 import { router } from "@/providers/router";
-import { useAuthStore } from "@/stores";
+import { useAuthStore, storeRegistry } from "@/stores";
 
 /** Extended config để track retry status */
 interface CustomAxiosRequestConfig extends InternalAxiosRequestConfig {
@@ -36,6 +36,7 @@ interface QueueItem {
 
 /** FFlag to track token refresh status */
 let isRefreshing = false;
+let isHandlingSessionTimeout = false;
 
 /** Queue contains requests waiting for token refresh */
 let failedQueue: QueueItem[] = [];
@@ -83,6 +84,41 @@ export const abortAllRequests = () => {
 
 /** Get current language to send with requests; fallback to i18n fallbackLng */
 const getAcceptLanguage = () => i18n.resolvedLanguage ?? i18n.language ?? "ja";
+
+const toAbsoluteApiUrl = (path: string) => {
+  if (/^https?:\/\//i.test(path)) return path;
+
+  const normalizedBaseUrl = ENV.VITE_API_URL.replace(/\/+$/, "");
+  const normalizedPath = path.startsWith("/") ? path : `/${path}`;
+
+  return `${normalizedBaseUrl}${normalizedPath}`;
+};
+
+const handleSessionTimeout = async () => {
+  if (isHandlingSessionTimeout) return;
+  isHandlingSessionTimeout = true;
+
+  // Clear local session first to stop all ongoing/re-triggered API calls.
+  abortAllRequests();
+  storeRegistry.reset(STORAGE_KEYS.AUTH_STORAGE);
+
+  try {
+    await axios.post(toAbsoluteApiUrl(API_ENDPOINTS.AUTH.LOGOUT), undefined, {
+      withCredentials: true,
+      timeout: 10000,
+      headers: {
+        "Content-Type": "application/json",
+        "Accept-Language": getAcceptLanguage(),
+      },
+    });
+  } catch {
+    // Ignore backend logout failure: local logout is already done.
+  } finally {
+    storeRegistry.resetAllExcept([STORAGE_KEYS.AUTH_STORAGE]);
+    router.navigate(ROUTES.SESSION_TIMEOUT, { replace: true });
+    isHandlingSessionTimeout = false;
+  }
+};
 
 axios.defaults.xsrfCookieName = "XSRF-TOKEN";
 axios.defaults.xsrfHeaderName = "X-XSRF-TOKEN";
@@ -147,7 +183,7 @@ axiosInstance.interceptors.response.use(
     // If the refresh-token endpoint itself fails with 401, we cannot recover.
     if (statusCode === 401 && isRefreshEndpoint) {
       if (isAuthenticated) {
-        router.navigate(ROUTES.SESSION_TIMEOUT, { replace: true });
+        await handleSessionTimeout();
       }
       return Promise.reject(error);
     }
@@ -198,7 +234,7 @@ axiosInstance.interceptors.response.use(
         const normalizedRefreshError = refreshError as AxiosError;
         processQueue(normalizedRefreshError);
         if (!isRequestCanceled(normalizedRefreshError)) {
-          router.navigate(ROUTES.SESSION_TIMEOUT, { replace: true });
+          await handleSessionTimeout();
         }
         return Promise.reject(refreshError);
       } finally {
