@@ -2,7 +2,7 @@ import {
   OD_POWER_CHART_HEIGHT,
   OD_POWER_EMPTY_WINDOW_DAYS,
   OD_POWER_HOUR_MS,
-} from "./o-official-demand-power.constants";
+} from "./power-chart.constants";
 
 import type { ODPowerData, ODPowerDateParts, ODPowerPoint, ODProcessedPowerData } from "@/types";
 import type Highcharts from "highcharts/highstock";

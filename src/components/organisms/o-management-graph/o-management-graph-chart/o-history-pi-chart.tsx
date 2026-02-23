@@ -1,66 +1,51 @@
 import Highcharts from "highcharts/highstock";
 import React from "react";
+import { renderToStaticMarkup } from "react-dom/server";
 
-import { adjustHistoryYAxisOffset } from "../o-management-graph-history/o-management-graph-history.helper";
+import {
+  PI_CHART_HEIGHT,
+  PI_Y_AXIS_OFFSET,
+} from "../o-management-graph-history/o-management-graph-history.constant";
+import {
+  adjustHistoryYAxisOffset,
+  getTooltipDateFormat,
+  getXAxisLabelFormats,
+  getZoomButtons,
+} from "../o-management-graph-history/o-management-graph-history.helper";
 
 import type { MGChartBuildOutput, MGPeriodType } from "@/types";
 import type HighchartsReact from "highcharts-react-official";
 
-import { AChartWrapper } from "@/components/atoms/a-chart";
+import {
+  AChartTooltip,
+  AChartWrapper,
+  getStockNavigatorOptions,
+  getStockScrollbarOptions,
+} from "@/components/atoms/a-chart";
+import { cn } from "@/lib/utils";
 
 type ManagementGraphHistoryPiChartProps = {
   chartRef: React.RefObject<HighchartsReact.RefObject | null>;
   data: MGChartBuildOutput["pi"];
-  hasAi: boolean;
   period: MGPeriodType;
   onSetExtremes: Highcharts.XAxisEventsOptions["setExtremes"];
-};
-
-const getDateTimeLabelFormats = (
-  period: MGPeriodType,
-): Highcharts.AxisDateTimeLabelFormatsOptions => {
-  if (period === "time") {
-    return {
-      second: "%H:%M",
-      minute: "%H:%M",
-      hour: "%H",
-      day: "%H",
-      week: "%H",
-      month: "%H",
-      year: "%H",
-    };
-  }
-
-  if (period === "day") {
-    return {
-      second: "%d",
-      minute: "%d",
-      hour: "%d",
-      day: "%d",
-      week: "%d",
-      month: "%d",
-      year: "%d",
-    };
-  }
-
-  return {
-    second: "%m",
-    minute: "%m",
-    hour: "%m",
-    day: "%m",
-    week: "%m",
-    month: "%m",
-    year: "%m",
-  };
+  forceHorizontal?: boolean;
 };
 
 export const OGraphHistoryPiChart = ({
   chartRef,
   data,
-  hasAi,
   period,
   onSetExtremes,
+  forceHorizontal = false,
 }: ManagementGraphHistoryPiChartProps) => {
+  const containerRef = React.useRef<HTMLDivElement>(null);
+
+  const tooltipUnit = React.useMemo(() => {
+    const uniqueUnits = Array.from(new Set(data.units.filter(Boolean)));
+    return uniqueUnits.length === 1 ? uniqueUnits[0] : "";
+  }, [data.units]);
+
   const updateYAxisByVisibility = React.useCallback(
     (chart: Highcharts.Chart) => {
       const totalUnits = data.units.length;
@@ -71,9 +56,21 @@ export const OGraphHistoryPiChart = ({
         yAxisView.push(Boolean(chart.series[i]?.visible));
       }
 
-      const offsets = adjustHistoryYAxisOffset(data.units, yAxisView, true, 60);
+      const offsets = adjustHistoryYAxisOffset(data.units, yAxisView, true, PI_Y_AXIS_OFFSET);
+      let maxLeftOffset = 0;
+      let maxRightOffset = 0;
+
       for (let i = 0; i < offsets.length; i++) {
         const unitName = offsets[i] === 0 ? "" : `(${data.units[i]})`;
+        const isOpposite = Boolean(chart.yAxis[i]?.options?.opposite);
+        if (offsets[i] > 0) {
+          if (isOpposite) {
+            maxRightOffset = Math.max(maxRightOffset, offsets[i]);
+          } else {
+            maxLeftOffset = Math.max(maxLeftOffset, offsets[i]);
+          }
+        }
+
         chart.yAxis[i]?.update(
           {
             offset: offsets[i],
@@ -85,10 +82,43 @@ export const OGraphHistoryPiChart = ({
         );
       }
 
+      const nextMarginLeft = Math.max(130, maxLeftOffset + 72);
+      const nextMarginRight = Math.max(110, maxRightOffset + 72);
+      const currentMarginLeft = chart.options.chart?.marginLeft;
+      const currentMarginRight = chart.options.chart?.marginRight;
+
+      if (currentMarginLeft !== nextMarginLeft || currentMarginRight !== nextMarginRight) {
+        chart.update(
+          {
+            chart: {
+              marginLeft: nextMarginLeft,
+              marginRight: nextMarginRight,
+            },
+          },
+          false,
+          false,
+          false,
+        );
+      }
+
+      // Reflow instead of hard setSize so chart remains responsive to container resize.
+      chart.reflow();
       chart.redraw();
     },
     [data.units],
   );
+
+  React.useEffect(() => {
+    const container = containerRef.current;
+    if (!container || typeof ResizeObserver === "undefined") return;
+
+    const observer = new ResizeObserver(() => {
+      chartRef.current?.chart?.reflow();
+    });
+
+    observer.observe(container);
+    return () => observer.disconnect();
+  }, [chartRef, forceHorizontal]);
 
   const piOptions: Highcharts.Options = React.useMemo(
     () => ({
@@ -96,10 +126,15 @@ export const OGraphHistoryPiChart = ({
       chart: {
         animation: false,
         spacingTop: 12,
-        height: hasAi ? 320 : 460,
+        height: forceHorizontal ? undefined : PI_CHART_HEIGHT,
         marginLeft: 130,
         marginRight: 110,
         backgroundColor: "transparent",
+        zooming: {
+          mouseWheel: {
+            enabled: false,
+          },
+        },
         events: {
           load: function load() {
             updateYAxisByVisibility(this);
@@ -107,49 +142,40 @@ export const OGraphHistoryPiChart = ({
         },
       },
       credits: { enabled: false },
-      navigator: {
-        height: 18,
-        maskFill: "var(--color-blue-100)",
-        series: {
-          color: "var(--color-blue-500)",
-          lineColor: "var(--color-blue-500)",
-          fillOpacity: 0.15,
-        },
-      },
-      rangeSelector: { enabled: false },
-      scrollbar: {
-        barBackgroundColor: "var(--color-slate-400)",
-        barBorderRadius: 4,
-        barBorderWidth: 0,
-        rifleColor: "var(--color-slate-400)",
-        trackBackgroundColor: "var(--color-gray-200)",
-        trackBorderColor: "var(--color-gray-200)",
-      },
+      navigator: getStockNavigatorOptions({}),
+      scrollbar: getStockScrollbarOptions({}),
       legend: {
         enabled: true,
-        align: "right",
-        verticalAlign: "top",
-        layout: "horizontal",
-        itemStyle: { fontSize: "12px", color: "var(--color-slate-600)" },
       },
       tooltip: {
         enabled: true,
-        backgroundColor: "var(--color-white)",
-        borderColor: "var(--color-gray-300)",
-        borderWidth: 1,
-        xDateFormat: "%Y-%m-%d %H:%M",
+        shared: true,
+        useHTML: true,
+        backgroundColor: "transparent",
+        borderWidth: 0,
+        shadow: false,
+        animation: false,
+        formatter: function () {
+          const timestamp = Number(this.x ?? this.points?.[0]?.x ?? Date.now());
+          const title = Highcharts.dateFormat(getTooltipDateFormat(period), timestamp);
+          const items =
+            this.points?.map((point) => ({
+              name: point.series.name,
+              value: Number(point.y ?? 0),
+              color:
+                typeof point.color === "string"
+                  ? point.color
+                  : String(point.series.color ?? "var(--color-slate-500)"),
+            })) ?? [];
+
+          return renderToStaticMarkup(
+            <AChartTooltip title={title} items={items} unit={tooltipUnit} />,
+          );
+        },
       },
       xAxis: {
         type: "datetime",
-        lineColor: "var(--color-gray-200)",
-        tickColor: "var(--color-gray-200)",
-        dateTimeLabelFormats: getDateTimeLabelFormats(period),
-        labels: {
-          style: {
-            color: "var(--color-slate-500)",
-            fontSize: "12px",
-          },
-        },
+        dateTimeLabelFormats: getXAxisLabelFormats(period),
         events: {
           setExtremes: onSetExtremes,
         },
@@ -181,16 +207,65 @@ export const OGraphHistoryPiChart = ({
         },
       },
       series: data.series,
+      rangeSelector: {
+        enabled: false,
+        verticalAlign: "top",
+        x: -100,
+        y: 0,
+        floating: false,
+        allButtonsActive: false,
+        selected: 3,
+        buttonTheme: {
+          fill: "#fff",
+          stroke: "#e2e8f0",
+          "stroke-width": 1,
+          r: 6,
+          style: { color: "var(--color-foreground)", fontSize: "12px" },
+          states: {
+            hover: {
+              fill: "var(--color-primary)",
+              stroke: "#cbd5e1",
+              style: { color: "var(--color-white)" },
+            },
+            select: {
+              fill: "var(--color-primary)",
+              stroke: "#ccc",
+              style: { color: "var(--color-white)" },
+            },
+          },
+          width: 57,
+          height: 28,
+        },
+        inputEnabled: false,
+        labelStyle: { color: "var(--color-foreground)", fontSize: "12px" },
+        buttons: getZoomButtons(),
+      },
     }),
-    [data, hasAi, onSetExtremes, period, updateYAxisByVisibility],
+    [data, forceHorizontal, period, tooltipUnit, updateYAxisByVisibility, onSetExtremes],
   );
 
   return (
-    <AChartWrapper
-      highcharts={Highcharts}
-      options={piOptions}
-      chartRef={chartRef}
-      className="min-h-[320px]"
-    />
+    <div
+      className={cn("h-full", forceHorizontal && "relative h-[100vh] w-full overflow-hidden")}
+      ref={containerRef}
+    >
+      <div
+        className={cn(
+          forceHorizontal &&
+            "absolute left-1/2 top-1/2 h-[calc(100vw-96px)] w-[100vh] -translate-x-1/2 -translate-y-1/2 origin-center rotate-90 overflow-auto",
+        )}
+      >
+        <AChartWrapper
+          highcharts={Highcharts}
+          options={piOptions}
+          chartRef={chartRef}
+          constructorType="stockChart"
+          immutable
+          containerProps={{
+            style: { height: PI_CHART_HEIGHT, minHeight: PI_CHART_HEIGHT },
+          }}
+        />
+      </div>
+    </div>
   );
 };

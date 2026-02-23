@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 import type { MTimePeriodSelectorProps } from "./types";
 
@@ -12,6 +12,10 @@ export function MTimePeriodSelector<T>({
   period,
 }: MTimePeriodSelectorProps<T>) {
   const [selectedPeriod, setSelectedPeriod] = useState<T | undefined>(period);
+
+  useEffect(() => {
+    setSelectedPeriod(period);
+  }, [period]);
 
   const handlePeriodChange = (period: T) => {
     setSelectedPeriod(period);

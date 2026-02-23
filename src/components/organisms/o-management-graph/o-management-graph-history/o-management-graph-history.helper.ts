@@ -1,6 +1,12 @@
+import {
+  AI_Y_AXIS_OFFSET,
+  OPPOSITE_ARR,
+  PI_Y_AXIS_OFFSET,
+} from "./o-management-graph-history.constant";
+
 import type Highcharts from "highcharts/highstock";
 
-import { DEMAND_POINT_SELECTED_COLORS } from "@/lib/configs";
+import { DEMAND_POINT_AVG_COLORS, DEMAND_POINT_SELECTED_COLORS } from "@/lib/configs";
 import { EMPTY_DATA } from "@/lib/constants";
 import { formatDateTime } from "@/lib/helpers";
 import {
@@ -16,39 +22,12 @@ import {
   type MGPeriodType,
   MGHistoryDisplay,
   MGPeriod,
+  type HistoryChartBuildInput,
+  type MGHistoryChartLabels,
+  type ManagementHistoryNormalizedData,
+  type ClassAxis,
+  MGHistoryZoom,
 } from "@/types";
-
-const AI_Y_AXIS_OFFSET = 45;
-const PI_Y_AXIS_OFFSET = 60;
-const OPPOSITE_ARR = [false, true, false, true, false];
-
-export type MGHistoryChartLabels = {
-  average: string;
-  lostData: string;
-  pointClassAi: string;
-  pointClassPi: string;
-};
-
-type ManagementHistoryNormalizedData = {
-  pointProperties: MGPointProperty[];
-  analogPointProperties: Array<{ pointId: number; unitName: string }>;
-  pulsePointProperties: Array<{ pointId: number; unitName: string }>;
-  analogData: MGAnalogRecord[];
-  pulseData: MGPulseRecord[];
-};
-
-type ClassAxis = {
-  timestamps: number[];
-  isPastSlot: (timestamp: number) => boolean;
-};
-
-type HistoryChartBuildInput = {
-  period: MGPeriodType;
-  labels: MGHistoryChartLabels;
-  payload: MGHistoryResponse;
-  requestKeys: MGHistoryRequestKey[];
-  now?: Date;
-};
 
 /**
  * Hàm dùng để lấy danh sách điểm yêu thích từ cấu hình điểm.
@@ -214,7 +193,8 @@ export const buildManagementHistoryCharts = ({
 }: HistoryChartBuildInput): MGChartBuildOutput => {
   const normalized = normalizeHistoryResponse(payload, period);
   const requestDateMap = buildRequestDateMap(requestKeys);
-  const pointColorMap = buildPointColorMap(requestKeys);
+  const pointColorMap = buildPointColorMap(requestKeys, [...DEMAND_POINT_AVG_COLORS]);
+  const pointAvgColorMap = buildPointColorMap(requestKeys, [...DEMAND_POINT_SELECTED_COLORS]);
 
   const analogByPoint = groupRecordsByPoint(normalized.analogData);
   const pulseByPoint = groupRecordsByPoint(normalized.pulseData);
@@ -262,29 +242,26 @@ export const buildManagementHistoryCharts = ({
     if (isAiPoint(point, labels)) {
       const pointRecords = analogByPoint.get(point.pointId) ?? [];
       const unit = analogUnitMap.get(point.pointId) ?? "";
-      const graphColor = pointColorMap.get(point.pointId) ?? DEMAND_POINT_SELECTED_COLORS[0];
-      const averageColor = graphColor;
+      const graphColor = pointColorMap.get(point.pointId);
+      const averageColor = pointAvgColorMap.get(point.pointId);
       const yAxisIndex = aiYAxis.length;
 
       aiUnits.push(unit);
 
       const axisStep = aiGraphIndex % 2 === 0 ? ++aiLeftOffset : ++aiRightOffset;
-
       aiYAxis.push({
         id: point.pointName,
         title: {
           rotation: 0,
           text: unit ? `(${unit})` : "",
           align: "low",
-          offset: -15,
+          offset: 0,
           margin: 0,
+          style: { color: averageColor, fontSize: "12px" },
         },
         labels: {
-          formatter: function formatter() {
-            return `${this.value}`;
-          },
           style: {
-            color: graphColor,
+            color: averageColor,
           },
         },
         offset: axisStep * AI_Y_AXIS_OFFSET,
@@ -300,7 +277,7 @@ export const buildManagementHistoryCharts = ({
         name: point.pointName,
         color: graphColor,
         upColor: graphColor,
-        lineColor: graphColor,
+        lineColor: averageColor,
         upLineColor: graphColor,
         yAxis: yAxisIndex,
         data: pointSeries.candlestickData,
@@ -314,14 +291,14 @@ export const buildManagementHistoryCharts = ({
         yAxis: yAxisIndex,
         data: pointSeries.averageData,
         lineWidth: 2,
+        zIndex: 3,
         marker: {
           symbol: "circle",
           lineWidth: 2,
           lineColor: averageColor,
-          fillColor: averageColor,
-          height: 8,
-          width: 8,
+          fillColor: "var(--color-white)",
           enabled: true,
+          radius: 3,
         },
       });
 
@@ -351,7 +328,7 @@ export const buildManagementHistoryCharts = ({
     if (isPiPoint(point, labels)) {
       const pointRecords = pulseByPoint.get(point.pointId) ?? [];
       const unit = pulseUnitMap.get(point.pointId) ?? "";
-      const graphColor = pointColorMap.get(point.pointId) ?? DEMAND_POINT_SELECTED_COLORS[0];
+      const graphColor = pointColorMap.get(point.pointId);
       const axisStep = piGraphIndex % 2 === 0 ? ++piLeftOffset : ++piRightOffset;
 
       piUnits.push(unit);
@@ -364,11 +341,12 @@ export const buildManagementHistoryCharts = ({
           align: "low",
           offset: -15,
           margin: 0,
+          style: {
+            color: graphColor,
+            fontSize: "12px",
+          },
         },
         labels: {
-          formatter: function formatter() {
-            return `${this.value}`;
-          },
           style: {
             color: graphColor,
           },
@@ -686,14 +664,14 @@ const buildRequestDateMap = (keys: MGHistoryRequestKey[]) => {
  * @param keys - Danh sách key request theo thứ tự điểm đã chọn trên màn hình.
  * @returns Map `pointId -> color` lấy từ danh sách màu config trong `color.ts`.
  */
-const buildPointColorMap = (keys: MGHistoryRequestKey[]) => {
+const buildPointColorMap = (keys: MGHistoryRequestKey[], colors: string[]) => {
   const map = new Map<number, string>();
 
   keys.forEach((key, index) => {
     const pointId = Number(key.pointId);
     if (Number.isNaN(pointId) || map.has(pointId)) return;
 
-    const color = DEMAND_POINT_SELECTED_COLORS[index % DEMAND_POINT_SELECTED_COLORS.length];
+    const color = colors[index % colors.length];
     map.set(pointId, color);
   });
 
@@ -976,3 +954,51 @@ export const buildPointLabel = (point?: DemandPointSelect | null) => {
   if (formattedDate) return `${point.pointName}(${formattedDate})`;
   return point.pointName ?? EMPTY_DATA;
 };
+
+export const getTooltipDateFormat = (period: MGPeriodType): string => {
+  if (period === MGPeriod.TIME) return "%Y-%m-%d %H:%M";
+  if (period === MGPeriod.DAY) return "%Y-%m-%d";
+  return "%Y-%m";
+};
+
+export const getXAxisLabelFormats = (
+  period: MGPeriodType,
+): Highcharts.AxisDateTimeLabelFormatsOptions => {
+  if (period === MGPeriod.TIME) {
+    return {
+      second: "%H:%M",
+      minute: "%H:%M",
+      hour: "%H",
+      day: "%H",
+      week: "%H",
+      month: "%H",
+      year: "%H",
+    };
+  }
+
+  if (period === MGPeriod.DAY) {
+    return {
+      second: "%d",
+      minute: "%d",
+      hour: "%d",
+      day: "%d",
+      week: "%d",
+      month: "%d",
+      year: "%d",
+    };
+  }
+
+  return {
+    second: "%m",
+    minute: "%m",
+    hour: "%m",
+    day: "%m",
+    week: "%m",
+    month: "%m",
+    year: "%m",
+  };
+};
+
+export const getZoomButtons = (): Highcharts.RangeSelectorButtonsOptions[] => [
+  { type: MGHistoryZoom.ALL, text: "All" },
+];

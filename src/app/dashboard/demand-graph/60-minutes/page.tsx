@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useShallow } from "zustand/shallow";
 
@@ -34,8 +34,11 @@ export default function DemandGraph60MinutesPage() {
       addPointsByScreen: state.addPointsByScreen,
     })),
   );
-  const pointSelectedList = pointsByScreen[MenuId.DEMAND_60];
 
+  const pointSelectedList = React.useMemo(
+    () => pointsByScreen[MenuId.DEMAND_60]?.selectedPoints ?? [],
+    [pointsByScreen],
+  );
   const { data: favoritePointData } = useGetFavoritePointConfig({
     demandType: MenuId.DEMAND_60,
   });

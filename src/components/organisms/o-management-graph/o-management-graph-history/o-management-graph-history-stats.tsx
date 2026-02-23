@@ -20,7 +20,7 @@ export const OManagementGraphHistoryStats = ({ selectedPoints }: Props) => {
   }, [selectedPoints]);
   return (
     <Card className="p-4 border-0">
-      <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-5 gap-4">
+      <div className="grid grid-cols-1 md:grid-cols-5 gap-4">
         {summaryCards?.map((point, index) => (
           <AStat
             label={buildPointLabel(point)}

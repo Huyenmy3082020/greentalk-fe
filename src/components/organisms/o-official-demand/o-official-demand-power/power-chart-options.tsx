@@ -1,11 +1,15 @@
 import { renderToStaticMarkup } from "react-dom/server";
 
-import { OD_POWER_CHART_HEIGHT, OD_POWER_HOUR_MS } from "./o-official-demand-power.constants";
+import { OD_POWER_CHART_HEIGHT, OD_POWER_HOUR_MS } from "./power-chart.constants";
 
 import type Highcharts from "highcharts/highstock";
 import type { TFunction } from "i18next";
 
-import { AChartTooltip } from "@/components/atoms/a-chart";
+import {
+  AChartTooltip,
+  getStockNavigatorOptions,
+  getStockScrollbarOptions,
+} from "@/components/atoms/a-chart";
 import { formatDateTime, getDateLocale } from "@/lib/helpers";
 import { type ODProcessedPowerData } from "@/types";
 
@@ -166,48 +170,10 @@ export const getPowerChartOptions = ({
       },
     },
     series,
-    navigator: {
-      enabled: true,
-      accessibility: {
-        enabled: true,
-      },
-      adaptToUpdatedData: false,
-      height: 28,
-      series: {
-        type: "areaspline",
-        color: "var(--color-red-500)",
-        fillColor: "var(--color-gray-200)",
-        lineWidth: 0,
-      },
-      xAxis: {
-        labels: {
-          style: {
-            fontSize: "12px",
-            color: "hsl(var(--muted-foreground))",
-          },
-          formatter() {
-            return formatNavigatorLabel(this.value as number, language);
-          },
-        },
-      },
-      handles: {
-        backgroundColor: "var(--color-blue-500)",
-        borderColor: "var(--color-blue-200)",
-        symbols: ["navigatorHandleRounded", "navigatorHandleRounded"],
-        height: 36,
-      },
-      outlineColor: "transparent",
-      outlineWidth: 0,
-      maskFill: "rgba(59,130,246,0.15)",
-    },
-    scrollbar: {
-      enabled: true,
-      barBorderWidth: 0,
-      barBackgroundColor: "var(--color-gray-400)",
-      trackBackgroundColor: "var(--color-gray-100)",
-      trackBorderWidth: 0,
-      margin: 8,
-    },
+    navigator: getStockNavigatorOptions({
+      labelFormatter: (value) => formatNavigatorLabel(value, language),
+    }),
+    scrollbar: getStockScrollbarOptions({}),
     rangeSelector: {
       enabled: false,
     },
