@@ -2,13 +2,21 @@ import { create } from "zustand";
 import { createJSONStorage, persist } from "zustand/middleware";
 import { immer } from "zustand/middleware/immer";
 
-import type { DemandPointSelect, MenuIdType, PointSelectState, PointSelectStore } from "@/types";
-
 import { STORAGE_KEYS } from "@/lib/configs";
+import {
+  DayRadioValue,
+  type DemandPointSelect,
+  type MenuIdType,
+  type PointsByScreenType,
+  type PointSelectState,
+  type PointSelectStore,
+} from "@/types";
 
 const initialState: PointSelectState = {
+  selectedDate: new Date(),
+  radioValue: DayRadioValue.TODAY,
   selectedPoints: [],
-  pointsByScreen: {} as Record<MenuIdType, DemandPointSelect[]>,
+  pointsByScreen: {} as PointsByScreenType,
   hasInitFavoriteByScreen: {} as Record<MenuIdType, boolean>,
   currentScreenId: null,
 };
@@ -20,7 +28,10 @@ export const usePointSelectStore = create<PointSelectStore>()(
       initScreen: (menuId: MenuIdType) => {
         set((state) => {
           state.currentScreenId = menuId;
-          state.selectedPoints = state.pointsByScreen[menuId] ?? [];
+          state.selectedPoints = state.pointsByScreen[menuId]?.selectedPoints ?? [];
+          state.selectedDate = state.pointsByScreen[menuId]?.selectedDate ?? new Date();
+          state.groupId = state.pointsByScreen[menuId]?.groupId;
+          state.radioValue = state.pointsByScreen[menuId]?.radioValue ?? DayRadioValue.TODAY;
         });
       },
 
@@ -58,19 +69,43 @@ export const usePointSelectStore = create<PointSelectStore>()(
           const points = favoritePoints;
 
           state.selectedPoints = points;
-          state.pointsByScreen[currentScreenId] = points;
+
+          if (state.pointsByScreen[currentScreenId]) {
+            state.pointsByScreen[currentScreenId].selectedPoints = points;
+          }
         });
       },
 
       addPointsByScreen: (currentScreenId: MenuIdType, points: DemandPointSelect[]) => {
         set((state) => {
           const hasInitialized = state.hasInitFavoriteByScreen[currentScreenId];
-          const currentPoints = state.pointsByScreen[currentScreenId] ?? [];
+          const currentPointsByScreen = state.pointsByScreen[currentScreenId] ?? {
+            selectedPoints: [],
+          };
+          const currentPoints = currentPointsByScreen?.selectedPoints ?? [];
 
           if (hasInitialized && currentPoints.length > 0) return;
 
-          state.pointsByScreen[currentScreenId] = points;
+          currentPointsByScreen.selectedPoints = points;
           state.hasInitFavoriteByScreen[currentScreenId] = true;
+        });
+      },
+
+      setSelectedDate: (selectedDate) => {
+        set((state) => {
+          state.selectedDate = selectedDate;
+        });
+      },
+
+      setRadioValue: (value) => {
+        set((state) => {
+          state.radioValue = value;
+        });
+      },
+
+      setGroupId: (groupId?: number) => {
+        set((state) => {
+          state.groupId = groupId;
         });
       },
 
@@ -79,7 +114,9 @@ export const usePointSelectStore = create<PointSelectStore>()(
         if (!currentScreenId) return;
 
         set((state) => {
-          state.pointsByScreen[currentScreenId] = [...state.selectedPoints];
+          // eslint-disable-next-line @typescript-eslint/no-unused-vars
+          const { pointsByScreen, hasInitFavoriteByScreen, ...currentState } = state;
+          state.pointsByScreen[currentScreenId] = { ...currentState };
           state.hasInitFavoriteByScreen[currentScreenId] = true;
         });
       },

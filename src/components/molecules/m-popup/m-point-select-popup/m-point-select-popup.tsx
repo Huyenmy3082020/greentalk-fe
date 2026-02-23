@@ -95,7 +95,6 @@ export const MPointSelectPopup = ({
           demandType={demandType}
           isSelectDate={isSelectDate}
           onAddPoint={addPoint}
-          selectedPoints={selectedPoints}
           maxPointSelected={maxPointSelected}
           isCheckUnit={isCheckUnit}
         />
