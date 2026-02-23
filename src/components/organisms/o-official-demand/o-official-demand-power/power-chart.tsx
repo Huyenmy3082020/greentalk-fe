@@ -2,8 +2,8 @@ import Highcharts from "highcharts/highstock";
 import React from "react";
 import { useTranslation } from "react-i18next";
 
-import { OD_POWER_CHART_HEIGHT } from "./o-official-demand-power.constants";
 import { getPowerChartOptions } from "./power-chart-options";
+import { OD_POWER_CHART_HEIGHT } from "./power-chart.constants";
 import { getDefaultPowerChartOptions } from "./power-chart.helper";
 
 import type HighchartsReact from "highcharts-react-official";
@@ -66,7 +66,7 @@ export const PowerChart = React.forwardRef<HighchartsReact.RefObject, Props>(
     }, [t, data, i18n.language, onSetExtremes]);
 
     return (
-      <div className="h-full min-h-[430px] h-[430px]">
+      <div className="h-full min-h-[430px]">
         <AChartWrapper
           highcharts={Highcharts}
           options={options}

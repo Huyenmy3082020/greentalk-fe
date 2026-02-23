@@ -2,18 +2,19 @@
 
 import React from "react";
 import { useTranslation } from "react-i18next";
+import { useMediaQuery } from "usehooks-ts";
 import { useShallow } from "zustand/shallow";
 
 import { OGraphHistoryAiChart, OGraphHistoryPiChart } from "../o-management-graph-chart";
 
 import { OManagementGraphHistoryHeader } from "./o-management-graph-history-header";
 import { OManagementGraphHistoryStats } from "./o-management-graph-history-stats";
+import { EMPTY_HISTORY_RESPONSE } from "./o-management-graph-history.constant";
 import {
   buildManagementHistoryCharts,
   buildManagementHistoryParams,
 } from "./o-management-graph-history.helper";
 
-import type Highcharts from "highcharts/highstock";
 import type HighchartsReact from "highcharts-react-official";
 
 import { MTimePeriodSelector } from "@/components/molecules/m-time-period-selector";
@@ -22,31 +23,22 @@ import { EMPTY_SERIES } from "@/lib/constants";
 import { useManagementHistoryQuery } from "@/services/hooks";
 import { useMGHistoryStore } from "@/stores";
 import {
+  MGChart,
   MGHistoryZoom,
   MGSyncMode,
-  MGRealTimeTickMode,
-  type MGHistoryResponse,
-  type MGHistoryZoomType,
   type DemandPointSelect,
+  type MGChartType,
+  type MGHistoryZoomType,
 } from "@/types";
-
-const EMPTY_HISTORY_RESPONSE: MGHistoryResponse = {
-  pointProperty: [],
-  analogPointProperty: [],
-  pulsePointProperty: [],
-  analogDataHourly: [],
-  analogDataDaily: [],
-  analogDataMonthly: [],
-  pulseDataHourly: [],
-  pulseDataDaily: [],
-  pulseDataMonthly: [],
-};
 
 interface Props {
   selectedPoints: DemandPointSelect[];
 }
+
 export const OManagementGraphHistory = ({ selectedPoints }: Props) => {
   const { t } = useTranslation("management-graph");
+  const isMobile = useMediaQuery("(max-width: 640px)");
+  const isPortrait = useMediaQuery("(orientation: portrait)");
 
   const { period, syncMode, zoomKey, setPeriod, setSyncMode, setZoomKey } = useMGHistoryStore(
     useShallow((state) => ({
@@ -68,6 +60,7 @@ export const OManagementGraphHistory = ({ selectedPoints }: Props) => {
     () => buildManagementHistoryParams(period, selectedPoints),
     [period, selectedPoints],
   );
+  const hasSelectedPoints = requestBody.keys.length > 0;
 
   const { data: historyData } = useManagementHistoryQuery({
     requestBody,
@@ -88,26 +81,35 @@ export const OManagementGraphHistory = ({ selectedPoints }: Props) => {
       buildManagementHistoryCharts({
         period,
         labels,
-        payload: historyData ?? EMPTY_HISTORY_RESPONSE,
-        requestKeys: requestBody.keys,
+        payload: hasSelectedPoints
+          ? (historyData ?? EMPTY_HISTORY_RESPONSE)
+          : EMPTY_HISTORY_RESPONSE,
+        requestKeys: hasSelectedPoints ? requestBody.keys : [],
       }),
-    [period, labels, historyData, requestBody.keys],
+    [period, labels, historyData, requestBody.keys, hasSelectedPoints],
   );
-
-  console.log("chartData", chartData);
   React.useEffect(() => {
     syncRef.current = syncMode === MGSyncMode.SYNC;
   }, [syncMode]);
 
+  const reflowHistoryCharts = React.useCallback(() => {
+    aiChartRef.current?.chart?.reflow();
+    piChartRef.current?.chart?.reflow();
+  }, []);
+
+  const forceHorizontalAi = isMobile && isPortrait;
+  const forceHorizontalPi = isMobile && isPortrait;
+
   const handleSetExtremes = React.useCallback(
-    (target: "ai" | "pi") =>
+    (target: MGChartType) =>
       function handleSetExtremes(this: Highcharts.Axis, e: Highcharts.AxisSetExtremesEventObject) {
         if (!syncRef.current || syncToggleRef.current) {
           syncToggleRef.current = false;
           return;
         }
 
-        const otherChart = target === "ai" ? piChartRef.current?.chart : aiChartRef.current?.chart;
+        const otherChart =
+          target === MGChart.AI ? piChartRef.current?.chart : aiChartRef.current?.chart;
         if (!otherChart || e.min === undefined || e.max === undefined) return;
 
         syncToggleRef.current = true;
@@ -141,6 +143,11 @@ export const OManagementGraphHistory = ({ selectedPoints }: Props) => {
   }, [zoomKey, handleResetZoom]);
 
   React.useEffect(() => {
+    if (!isMobile) return;
+    requestAnimationFrame(reflowHistoryCharts);
+  }, [isMobile, isPortrait, reflowHistoryCharts]);
+
+  React.useEffect(() => {
     setZoomKey(MGHistoryZoom.ALL);
   }, [period, setZoomKey]);
 
@@ -153,7 +160,6 @@ export const OManagementGraphHistory = ({ selectedPoints }: Props) => {
     ],
     [],
   );
-
   return (
     <div className="flex flex-col gap-4">
       <OManagementGraphHistoryHeader
@@ -166,7 +172,7 @@ export const OManagementGraphHistory = ({ selectedPoints }: Props) => {
 
       {chartData.hasAi && (
         <Card className="p-0 border-0">
-          <CardContent className="p-4 flex flex-col gap-4">
+          <CardContent className="p-4 flex flex-col gap-0">
             <div className="flex items-center justify-between">
               <MTimePeriodSelector<MGHistoryZoomType>
                 key={zoomKey}
@@ -179,14 +185,12 @@ export const OManagementGraphHistory = ({ selectedPoints }: Props) => {
                 periods={zoomPeriods}
               />
             </div>
-
             <OGraphHistoryAiChart
               chartRef={aiChartRef}
               data={chartData.ai}
-              hasPi={chartData.hasPi}
               period={period}
-              tickMode={MGRealTimeTickMode.POINT}
-              onSetExtremes={handleSetExtremes("ai")}
+              onSetExtremes={handleSetExtremes(MGChart.AI)}
+              forceHorizontal={forceHorizontalAi}
             />
           </CardContent>
         </Card>
@@ -194,7 +198,7 @@ export const OManagementGraphHistory = ({ selectedPoints }: Props) => {
 
       {chartData.hasPi && (
         <Card className="p-0 border-0">
-          <CardContent className="p-4 flex flex-col gap-4">
+          <CardContent className="p-4 flex flex-col gap-0">
             <div className="flex items-center justify-between">
               <MTimePeriodSelector<MGHistoryZoomType>
                 key={zoomKey}
@@ -207,13 +211,12 @@ export const OManagementGraphHistory = ({ selectedPoints }: Props) => {
                 periods={zoomPeriods}
               />
             </div>
-
             <OGraphHistoryPiChart
               chartRef={piChartRef}
               data={chartData.pi}
-              hasAi={chartData.hasAi}
               period={period}
-              onSetExtremes={handleSetExtremes("pi")}
+              onSetExtremes={handleSetExtremes(MGChart.PI)}
+              forceHorizontal={forceHorizontalPi}
             />
           </CardContent>
         </Card>

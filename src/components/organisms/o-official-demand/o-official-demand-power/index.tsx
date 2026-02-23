@@ -4,8 +4,8 @@ import { useTranslation } from "react-i18next";
 
 import { OFFICIAL_DEMAND_POLLING_INTERVAL_MS } from "../o-official-demand.constants";
 
-import { OD_POWER_CHART_HEIGHT, OD_POWER_ONE_DAY_MS } from "./o-official-demand-power.constants";
 import { PowerChart } from "./power-chart";
+import { OD_POWER_CHART_HEIGHT, OD_POWER_ONE_DAY_MS } from "./power-chart.constants";
 import { processPowerData } from "./power-chart.helper";
 
 import type { DemandPointSelect } from "@/types";

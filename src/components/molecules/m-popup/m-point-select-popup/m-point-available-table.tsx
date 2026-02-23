@@ -1,5 +1,6 @@
 import React from "react";
 import { useTranslation } from "react-i18next";
+import { useShallow } from "zustand/shallow";
 
 import { getPointSelectPopupColumns } from "./m-point-select-columns";
 
@@ -13,44 +14,50 @@ import { Subtitle1 } from "@/components/atoms/a-typography";
 import { Card, CardContent } from "@/components/ui/card";
 import { useTable } from "@/hooks";
 import { EMPTY_DATA } from "@/lib/constants";
-import { formatDateTime } from "@/lib/helpers";
 import { notification } from "@/lib/notification";
 import { useDemandPointsSelectQuery, usePointGroupQuery } from "@/services/hooks";
-import {
-  DayRadioValue,
-  type DemandPointSelect,
-  type DemandPointSelectQueryParams,
-  type MenuIdType,
-} from "@/types";
+import { usePointSelectStore } from "@/stores";
+import { DayRadioValue, type DemandPointSelect, type MenuIdType } from "@/types";
 
 interface Props {
   isSelectDate?: boolean;
   demandType: MenuIdType;
   maxPointSelected: number;
-  selectedPoints: DemandPointSelect[];
   onAddPoint: (point: DemandPointSelect) => boolean;
   isCheckUnit?: boolean;
 }
 export const MPointAvailableTable = ({
   isSelectDate,
   demandType,
-  selectedPoints,
   maxPointSelected,
   onAddPoint,
   isCheckUnit,
 }: Props) => {
   const { t } = useTranslation("point-select-popup");
 
-  const [queryParams, setQueryParams] = React.useState<DemandPointSelectQueryParams>({
-    demandType,
-  });
-
-  const [date, setDate] = React.useState<Date | undefined>(new Date());
-  const [radioValue, setRadioValue] = React.useState<string>(DayRadioValue.TODAY);
+  const {
+    selectedPoints,
+    selectedDate,
+    radioValue,
+    groupId,
+    setSelectedDate,
+    setRadioValue,
+    setGroupId,
+  } = usePointSelectStore(
+    useShallow((state) => ({
+      selectedPoints: state.selectedPoints,
+      selectedDate: state.selectedDate,
+      radioValue: state.radioValue,
+      setSelectedDate: state.setSelectedDate,
+      setRadioValue: state.setRadioValue,
+      groupId: state.groupId,
+      setGroupId: state.setGroupId,
+    })),
+  );
 
   const { data: pointGroupData, isLoading: isPointGroupLoading } = usePointGroupQuery();
   const { data: demandPointData, isLoading: isDemandPointLoading } = useDemandPointsSelectQuery({
-    queryParams: { ...queryParams, date: queryParams.date },
+    queryParams: { demandType, groupId, date: selectedDate },
   });
 
   const selectedPointIds = React.useMemo(() => {
@@ -59,28 +66,20 @@ export const MPointAvailableTable = ({
   }, [selectedPoints]);
 
   const handleGroupChange = (value: string) => {
-    setQueryParams((prev) => ({ ...prev, groupId: value ? Number(value) : undefined }));
+    setGroupId(value ? Number(value) : undefined);
   };
 
   const handleChangeRadio = (value: string) => {
     setRadioValue(value);
     if (value === DayRadioValue.TODAY) {
-      setDate(undefined);
-      setQueryParams((prev) => ({
-        ...prev,
-        date: undefined,
-      }));
+      setSelectedDate(undefined);
     }
   };
 
   const handleChangeDate = (date: Date | undefined) => {
     setRadioValue(DayRadioValue.SPECIFIED);
     if (date) {
-      setDate(date);
-      setQueryParams((prev) => ({
-        ...prev,
-        date: formatDateTime(date, "API_WITH_TIME"),
-      }));
+      setSelectedDate(date);
     }
   };
 
@@ -137,7 +136,7 @@ export const MPointAvailableTable = ({
 
   return (
     <Card className="py-4 gap-4 flex-1">
-      <CardContent className="px-0 h-[500px]">
+      <CardContent className="px-0 h-[500px] overflow-auto">
         <ATable
           table={table}
           isLoading={isPointGroupLoading || isDemandPointLoading}
@@ -153,7 +152,7 @@ export const MPointAvailableTable = ({
               placeholder={t("group")}
               options={pointGroupOptions}
               disabled={isPointGroupLoading}
-              value={queryParams?.groupId}
+              value={groupId}
               onChange={handleGroupChange}
             />
             {isSelectDate && (
@@ -181,7 +180,7 @@ export const MPointAvailableTable = ({
                 </div>
                 <ADatePicker
                   label={t("dateSpecification")}
-                  selected={date}
+                  selected={selectedDate}
                   onSelect={handleChangeDate}
                   className="h-11"
                 />

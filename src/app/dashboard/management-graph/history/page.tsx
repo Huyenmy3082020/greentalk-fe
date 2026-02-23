@@ -25,7 +25,7 @@ export default function ManagementGraphHistoryPage() {
   });
 
   const selectedPoints = React.useMemo(
-    () => pointsByScreen[menuId] ?? [],
+    () => pointsByScreen[menuId]?.selectedPoints ?? [],
     [menuId, pointsByScreen],
   );
 

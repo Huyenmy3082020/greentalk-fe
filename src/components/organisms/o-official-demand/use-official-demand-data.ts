@@ -17,7 +17,10 @@ export function useOfficialDemandData() {
     })),
   );
 
-  const pointsSelected = pointsByScreen[menuId];
+  const pointsSelected = React.useMemo(
+    () => pointsByScreen[menuId]?.selectedPoints ?? [],
+    [menuId, pointsByScreen],
+  );
 
   const { data: favoritePointData, isLoading: isFavoritePointLoading } = useDemandPointsSelectQuery(
     {

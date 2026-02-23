@@ -3,6 +3,8 @@
 import HighchartsReact from "highcharts-react-official";
 import React from "react";
 
+import { getHighchartsLegacyDefaultOptions } from "./a-chart-default-options";
+
 import type Highcharts from "highcharts";
 
 type HighchartsInstance = NonNullable<HighchartsReact.Props["highcharts"]>;
@@ -37,9 +39,7 @@ const ensureChartBootstrap = (highcharts: HighchartsInstance) => {
   const chartGlobal = highcharts as ChartGlobalBootstrap;
   if (chartGlobal.__gtChartBootstrapped__) return;
 
-  highcharts.setOptions({
-    global: { useUTC: false } as Highcharts.GlobalOptions,
-  });
+  highcharts.setOptions(getHighchartsLegacyDefaultOptions());
 
   const symbols = highcharts.SVGRenderer.prototype.symbols as NavigatorHandleSymbols;
   if (!symbols.navigatorHandleRounded) {

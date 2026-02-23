@@ -5,7 +5,6 @@ import { ASelect } from "@/components/atoms/a-select";
 import { MPointSelectPopup } from "@/components/molecules/m-popup/m-point-select-popup";
 import { MTimePeriodSelector } from "@/components/molecules/m-time-period-selector";
 import { Card, CardContent } from "@/components/ui/card";
-import { Separator } from "@/components/ui/separator";
 import { MAX_SELECTED_POINTS_MANAGEMENT } from "@/lib/constants";
 import { MGPeriod, MGSyncMode, type MGPeriodType, type MGSyncModeType } from "@/types";
 
@@ -43,7 +42,7 @@ export const OManagementGraphHistoryHeader = ({
   return (
     <Card className="py-4 border-0">
       <CardContent className="px-4">
-        <div className="h-full flex flex-col gap-4  justify-between lg:flex-row lg:items-center">
+        <div className="h-full flex flex-col gap-4  justify-between md:flex-row items-center max-sm:items-start">
           <MPointSelectPopup
             open={open}
             onOpenChange={setOpen}
@@ -51,14 +50,12 @@ export const OManagementGraphHistoryHeader = ({
             isSelectDate
             isCheckUnit={false}
           />
-          <Separator orientation="vertical" className="bg-gray-200" />
           <MTimePeriodSelector<MGPeriodType>
             label={t("displayType")}
             period={period}
             onPeriodChange={onChangePeriod}
             periods={displayPeriods}
           />
-          <Separator orientation="vertical" className="bg-gray-200" />
           <div className="w-full lg:w-[270px]">
             <ASelect
               label={t("periodSelect")}

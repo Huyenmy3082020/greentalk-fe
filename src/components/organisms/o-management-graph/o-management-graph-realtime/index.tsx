@@ -114,7 +114,10 @@ export const OManagementGraphRealtime = () => {
       })),
     );
 
-  const selectedPoints = pointsByScreen[menuId] ?? [];
+  const selectedPoints = React.useMemo(
+    () => pointsByScreen[menuId]?.selectedPoints ?? [],
+    [menuId, pointsByScreen],
+  );
 
   const { data: favoritePointData } = useGetFavoritePointConfig({
     demandType: menuId,

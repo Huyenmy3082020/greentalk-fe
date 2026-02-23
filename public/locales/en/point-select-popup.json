@@ -10,6 +10,6 @@
   "dateAndTime": "Date and Time",
   "today": "Today",
   "dateSpecification": "Date Selection",
-  "maxPointSelected": "You can only set up to {{5}} selected points.",
+  "maxPointSelected": "You can only set up to {{number}} selected points.",
   "sameUnit": "Please select the same units."
 }

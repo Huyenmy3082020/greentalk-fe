@@ -14,7 +14,7 @@ export type DemandPointSelect = {
 export type DemandPointSelectQueryParams = {
   demandType: MenuIdType;
   groupId?: number;
-  date?: string;
+  date?: Date;
 };
 
 export type PointFavoriteScreen = {
@@ -29,9 +29,16 @@ export interface SavedPointSelection {
   savedAt: string;
 }
 
+export type PointsByScreenType = Record<
+  MenuIdType,
+  Omit<PointSelectState, "pointsByScreen" | "hasInitFavoriteByScreen">
+>;
 export type PointSelectState = {
+  selectedDate?: Date;
+  groupId?: number;
+  radioValue: DayRadioValueType;
   selectedPoints: DemandPointSelect[];
-  pointsByScreen: Record<MenuIdType, DemandPointSelect[]>;
+  pointsByScreen: PointsByScreenType;
   hasInitFavoriteByScreen: Record<MenuIdType, boolean>;
   currentScreenId: MenuIdType | null;
 };
@@ -44,6 +51,9 @@ export type PointSelectActions = {
   removePoint: (pointId: number) => void;
   confirmSelection: () => void;
   clearPointSelectStore: () => void;
+  setSelectedDate: (selectedDate?: Date) => void;
+  setRadioValue: (value: string) => void;
+  setGroupId: (groupId?: number) => void;
 };
 
 export type PointSelectStore = PointSelectState & PointSelectActions;

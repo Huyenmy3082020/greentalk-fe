@@ -26,5 +26,7 @@
   "zoomHalfYear": "6 months",
   "zoom1Year": "1 year",
   "zoom3Years": "3 years",
+  "landscapeView": "Landscape",
+  "exitLandscapeView": "Exit",
   "average": " (Average)"
 }

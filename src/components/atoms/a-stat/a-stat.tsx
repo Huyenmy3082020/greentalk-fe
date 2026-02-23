@@ -18,10 +18,10 @@ export const AStat = ({
 }: AStatProps) => {
   const Icon = icon;
   return (
-    <Stat className={cn(className)}>
+    <Stat className={cn("min-h-[68px]", className)}>
       {lineColor && (
         <div
-          className="w-1 h-12 rounded-full"
+          className="w-1 h-full rounded-full"
           style={{
             backgroundColor: lineColor,
           }}
@@ -34,12 +34,14 @@ export const AStat = ({
             {Icon && <Icon />}
           </StatIndicator>
         )}
-        {value && <StatValue className={classNames?.value}>{value}</StatValue>}
-        <StatTrend trend={trendType}>
-          {trendType === "up" && <ArrowUpIcon />}
-          {trendType === "down" && <ArrowDownIcon />}
-          {trendText}
-        </StatTrend>
+        <StatValue className={cn("min-h-8", classNames?.value)}>{value}</StatValue>
+        {trendType && (
+          <StatTrend trend={trendType}>
+            {trendType === "up" && <ArrowUpIcon />}
+            {trendType === "down" && <ArrowDownIcon />}
+            {trendText}
+          </StatTrend>
+        )}
       </div>
     </Stat>
   );
