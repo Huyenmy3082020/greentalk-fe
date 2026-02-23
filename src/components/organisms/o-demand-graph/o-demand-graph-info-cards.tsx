@@ -2,17 +2,17 @@ import { useTranslation } from "react-i18next";
 
 import type { DemandGraphInfoCardsProps } from "@/types/demand.types";
 
-import { Body2, H6, Subtitle1, Caption, H5 } from "@/components/atoms/a-typography";
+import { H6, Subtitle1, Caption, H5 } from "@/components/atoms/a-typography";
 import { Card, CardContent } from "@/components/ui/card";
 import { cn } from "@/lib/utils";
 
 // Color mappings for predictedDemand card based on alert level
 const PREDICTED_LEVEL_COLORS: Record<number, string> = {
   0: "bg-white",
-  1: "bg-yellow-100",
-  2: "bg-yellow-300",
-  3: "bg-orange-300",
-  4: "bg-orange-500",
+  1: "bg-[var(--alarm-1)]",
+  2: "bg-[var(--alarm-2)]",
+  3: "bg-[var(--alarm-3)]",
+  4: "bg-[var(--alarm-4)]",
   5: "bg-white",
 };
 
@@ -41,15 +41,18 @@ export const ODemandGraphInfoCards = ({
 
   const formatValue = (value?: number) => {
     if (value === undefined || value === null) return "---";
-    return `${value.toLocaleString()}${unit}`;
+    const formatted = Number.isInteger(value)
+      ? String(value)
+      : parseFloat(value.toFixed(4)).toString();
+    return `${formatted}${unit}`;
   };
 
   const isPastMode = viewImageChangeFlag === "1";
 
-  const currentInstantColor = isCurrentInstantWarning ? "bg-red-500" : "bg-white";
+  const currentInstantColor = isCurrentInstantWarning ? "bg-destructive" : "bg-white";
 
   const predictedDemandColor = !isPastMode
-    ? "bg-gray-300"
+    ? "bg-muted"
     : getPredictedDemandColor(predictedDemandAlertLevel);
 
   return (
@@ -57,15 +60,17 @@ export const ODemandGraphInfoCards = ({
       {/* Demand Cycle Card */}
       <Card className="border-l-4 border-l-primary shadow-sm py-0">
         <CardContent className="flex flex-col justify-center h-full">
-          <Subtitle1 className="text-muted-foreground mb-4">{t("demandCycle")}</Subtitle1>
-          <Body2 className="text-foreground">{cycleInfo?.date ?? t("datePlaceholder")}</Body2>
+          <Subtitle1 className="text-foreground mb-4">{t("demandCycle")}</Subtitle1>
+          <Subtitle1 className="text-secondary-foreground">
+            {cycleInfo?.date ?? t("datePlaceholder")}
+          </Subtitle1>
           <H5 className="text-primary">{timeRange}</H5>
         </CardContent>
       </Card>
 
       {/* Metrics Grid */}
       <div className="md:col-span-2 grid grid-cols-2 gap-4">
-        <Card className={cn("shadow-sm", predictedDemandColor)}>
+        <Card className={cn("shadow-sm h-[80px] py-4", predictedDemandColor)}>
           <CardContent className="">
             <Caption className="text-muted-foreground mb-1">
               {isPastMode ? t("actualDemand") : t("predictedDemand")}
@@ -75,7 +80,7 @@ export const ODemandGraphInfoCards = ({
         </Card>
 
         {/* Current Instant Card - red when aiValueSum > aiDesiredValueSum, white otherwise */}
-        <Card className={cn("shadow-sm", currentInstantColor)}>
+        <Card className={cn("shadow-sm h-[80px] py-4", currentInstantColor)}>
           <CardContent className="">
             <Caption className="text-muted-foreground mb-1">{t("currentInstant")}</Caption>
             <H6 className="text-foreground">
@@ -84,14 +89,14 @@ export const ODemandGraphInfoCards = ({
           </CardContent>
         </Card>
 
-        <Card className="shadow-sm">
+        <Card className="shadow-sm h-[80px] py-4">
           <CardContent className="">
             <Caption className="text-muted-foreground mb-1">{t("targetDemand")}</Caption>
             <H6 className="text-foreground">{formatValue(metrics?.demandDesiredValueSum || 0)}</H6>
           </CardContent>
         </Card>
 
-        <Card className="shadow-sm">
+        <Card className="shadow-sm h-[80px] py-4">
           <CardContent className="">
             <Caption className="text-muted-foreground mb-1">{t("targetInstant")}</Caption>
             <H6 className="text-foreground">

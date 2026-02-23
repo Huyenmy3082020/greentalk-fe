@@ -4,7 +4,7 @@ import { useEffect, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useShallow } from "zustand/shallow";
 
-import { Subtitle1 } from "@/components/atoms/a-typography";
+import { H6 } from "@/components/atoms/a-typography";
 import {
   ODemandGraphChart,
   ODemandGraphControls,
@@ -17,6 +17,8 @@ import {
   getRoundedTime30,
   mergeAlertLevelArrays,
 } from "@/components/organisms/o-demand-graph/demand-helper";
+// [MOCK] Uncomment để dùng dữ liệu mock thay cho API:
+// import { mockDemandResponse } from "@/components/organisms/o-demand-graph/demand-mock";
 import { useGetFavoritePointConfig } from "@/services/hooks";
 import { useDemandTimeQuery, useOldCycleDemandQuery } from "@/services/hooks/use-demand-time";
 import { usePointSelectStore } from "@/stores";
@@ -104,6 +106,23 @@ export default function DemandGraph30MinutesPage() {
     }
   };
 
+  /* eslint-disable */
+  useEffect(() => {
+    if (timeMode !== "past" || selectedTime) return;
+    const arrayOldCycleTxt = oldCycleDemandTime?.arrayOldCycleTxt || [];
+    const arrayOldCycleVal = oldCycleDemandTime?.arrayOldCycleVal || [];
+    if (arrayOldCycleVal.length === 0) return;
+
+    const roundedTime = getRoundedTime30();
+    const matchedIndex = arrayOldCycleTxt.findIndex((txt) => txt.includes(roundedTime));
+    if (matchedIndex >= 0) {
+      setSelectedTime(arrayOldCycleVal[matchedIndex]);
+    } else {
+      setSelectedTime(arrayOldCycleVal[0] || "");
+    }
+  }, [oldCycleDemandTime, timeMode, selectedTime]);
+  /* eslint-enable */
+
   const mergedAlertLevels = useMemo(() => {
     const alertLevelArrays = [
       demandTime?.arrayAlertLevel1 || [],
@@ -117,6 +136,9 @@ export default function DemandGraph30MinutesPage() {
 
   const predictedDemandAlertLevel = mergedAlertLevels[mergedAlertLevels.length - 1] || 0;
 
+  // [MOCK] Uncomment để dùng mock data, comment dòng dưới:
+  // const mockData = mockDemandResponse;
+  // const computedSums = useMemo(() => computeDemandSums(mockData), [mockData]);
   const computedSums = useMemo(() => computeDemandSums(demandTime), [demandTime]);
 
   const isCurrentInstantWarning =
@@ -152,28 +174,32 @@ export default function DemandGraph30MinutesPage() {
         unit={demandTime?.arrayPointUnitBase?.[0] ?? ""}
       />
 
-      <Subtitle1 className="text-foreground">{t("trendGraph")}</Subtitle1>
+      <H6 className="text-foreground">{t("trendGraph")}</H6>
+
+      {/* Controls */}
+      <div className="bg-white p-4 rounded-lg shadow-sm">
+        <ODemandGraphControls
+          timeMode={timeMode}
+          selectedTime={selectedTime}
+          timeOptions={
+            oldCycleDemandTime?.arrayOldCycleVal?.map((val, index) => ({
+              value: val,
+              label: oldCycleDemandTime?.arrayOldCycleTxt?.[index] || val,
+            })) || []
+          }
+          onTimeModeChange={handleTimeModeChange}
+          onTimeChange={setSelectedTime}
+          onDisplayClick={handleDisplayClick}
+          setOpenPointSelectPopup={setOpenPointSelectPopup}
+          openPointSelectPopup={openPointSelectPopup}
+        />
+      </div>
+
       <div className="bg-white p-4 rounded-lg shadow-sm space-y-4">
         {/* Chart Section */}
         <div className="">
-          {/* Controls */}
-          <ODemandGraphControls
-            timeMode={timeMode}
-            selectedTime={selectedTime}
-            timeOptions={
-              oldCycleDemandTime?.arrayOldCycleVal?.map((val, index) => ({
-                value: val,
-                label: oldCycleDemandTime?.arrayOldCycleTxt?.[index] || val,
-              })) || []
-            }
-            onTimeModeChange={handleTimeModeChange}
-            onTimeChange={setSelectedTime}
-            onDisplayClick={handleDisplayClick}
-            setOpenPointSelectPopup={setOpenPointSelectPopup}
-            openPointSelectPopup={openPointSelectPopup}
-          />
-
           {/* Chart */}
+          {/* [MOCK] Uncomment để dùng mock: data={mockData} */}
           <ODemandGraphChart data={demandTime} duration={30} computedSums={computedSums} />
         </div>
         {/* Status Strip */}

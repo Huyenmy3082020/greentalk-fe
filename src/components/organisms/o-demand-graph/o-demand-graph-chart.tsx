@@ -36,12 +36,12 @@ export const ODemandGraphChart = ({ data, computedSums }: ODemandGraphChartProps
       tickInterval: 5,
       crosshair: true,
       gridLineWidth: 0,
-      lineColor: "#e5e7eb",
-      tickColor: "#e5e7eb",
+      lineColor: "var(--border)",
+      tickColor: "var(--border)",
       labels: {
         style: {
           fontSize: "12px",
-          color: "#6b7280",
+          color: "var(--muted-foreground)",
         },
       },
     },
@@ -56,22 +56,77 @@ export const ODemandGraphChart = ({ data, computedSums }: ODemandGraphChartProps
         },
         style: {
           fontSize: "12px",
-          color: "#6b7280",
+          color: "var(--muted-foreground)",
         },
       },
-      gridLineColor: "#f3f4f6",
+      gridLineColor: "var(--muted)",
       min: 0,
     },
     tooltip: {
       shared: true,
+      useHTML: true,
+      formatter: function () {
+        const points = this.points;
+        if (!points || points.length === 0) return false;
+
+        // Inline SVG markers — same rendering as Highcharts legend
+        const svgIcon = (inner: string) =>
+          `<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 14 14" style="margin-right:6px;vertical-align:middle;">${inner}</svg>`;
+
+        // Column legend = filled circle
+        const columnIcon = (color: string) =>
+          svgIcon(`<circle cx="7" cy="7" r="6" fill="${color}"/>`);
+
+        // Line/spline legend = horizontal line + marker in center
+        const lineIcon = (color: string, marker: string) => {
+          // Horizontal line using rect (more reliable than <line> in HTML context)
+          const line = `<rect x="0" y="6" width="14" height="2" fill="${color}"></rect>`;
+          const markerSvg: Record<string, string> = {
+            circle: `<circle cx="7" cy="7" r="3" fill="${color}"></circle>`,
+            diamond: `<path d="M 7 3 L 11 7 L 7 11 L 3 7 Z" fill="${color}"></path>`,
+            square: `<rect x="4" y="4" width="6" height="6" fill="${color}"></rect>`,
+            triangle: `<path d="M 7 3 L 11 11 L 3 11 Z" fill="${color}"></path>`,
+            "triangle-down": `<path d="M 3 3 L 11 3 L 7 11 Z" fill="${color}"></path>`,
+          };
+          return svgIcon(line + (markerSvg[marker] || markerSvg.circle));
+        };
+
+        let html = `<div style="font-size:12px;padding:4px 0;">`;
+        html += `<div style="margin-bottom:6px;font-weight:600;">${points[0].key}</div>`;
+
+        for (const point of points) {
+          const seriesType = point.series.type;
+          const color = point.series.color as string;
+          const name = point.series.name;
+          const value = Highcharts.numberFormat(point.y ?? 0, 3);
+
+          let icon: string;
+          if (seriesType === "column") {
+            icon = columnIcon(color);
+          } else {
+            const markerSymbol =
+              (point.series.options as Highcharts.SeriesSplineOptions)?.marker?.symbol ?? "circle";
+            icon = lineIcon(color, markerSymbol);
+          }
+
+          html += `<div style="display:flex;justify-content:space-between;gap:16px;align-items:center;padding:2px 0;">`;
+          html += `<span style="display:flex;align-items:center;">${icon}${name}</span>`;
+          html += `<span style="font-weight:600;">${value}kWh</span>`;
+          html += `</div>`;
+        }
+
+        html += `</div>`;
+        return html;
+      },
     },
     legend: {
-      align: "center",
+      align: "right",
       verticalAlign: "top",
       layout: "horizontal",
+      width: "50%",
       itemStyle: {
         fontSize: "12px",
-        color: "#374151",
+        color: "var(--foreground)",
         fontWeight: "normal",
       },
       symbolRadius: 6,
@@ -83,9 +138,9 @@ export const ODemandGraphChart = ({ data, computedSums }: ODemandGraphChartProps
       column: {
         stacking: "normal",
         borderWidth: 0,
-        pointPadding: 0.05,
-        groupPadding: 0.1,
-        maxPointWidth: 30,
+        pointPadding: 0.1,
+        groupPadding: 0.15,
+        maxPointWidth: 16,
       },
       spline: {
         marker: {
@@ -102,7 +157,13 @@ export const ODemandGraphChart = ({ data, computedSums }: ODemandGraphChartProps
         lineWidth: 2,
       },
     },
-    series: getDemandGraphSeries(t, data, computedSums),
+    series: getDemandGraphSeries({
+      t,
+      data,
+      computedSums,
+      // [MOCK] Để test alert levels, đổi thành: visiblePointCount: 1,
+      visiblePointCount: data?.arrayPointName?.length ?? 0,
+    }),
   };
 
   return (
