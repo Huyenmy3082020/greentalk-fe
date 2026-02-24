@@ -24,6 +24,10 @@ export const getActualChartOptions = ({
       marginTop: 84,
       marginRight: 0,
       marginLeft: 74,
+      style: {
+        fontFamily: '"Noto Sans JP", sans-serif',
+        fontSize: "12px",
+      },
     },
     credits: {
       enabled: false,
@@ -70,9 +74,7 @@ export const getActualChartOptions = ({
           fontSize: "12px",
           color: "var(--color-secondary-foreground)",
         },
-        align: "high",
-        x: 30,
-        y: -20,
+        align: "low",
         rotation: 0,
       },
       labels: {

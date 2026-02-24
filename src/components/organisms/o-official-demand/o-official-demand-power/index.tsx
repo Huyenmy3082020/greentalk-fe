@@ -32,7 +32,7 @@ const ODPowerPeriod = {
 type ODPowerPeriodType = (typeof ODPowerPeriod)[keyof typeof ODPowerPeriod];
 
 export const OfficialDemandPower = ({ currentPointSelected }: Props) => {
-  const { t } = useTranslation("official-demand");
+  const { t, i18n } = useTranslation("official-demand");
   const chartRef = React.useRef<HighchartsReact.RefObject>(null);
   const selectedPointId = currentPointSelected?.pointId;
   const [period, setPeriod] = React.useState<ODPowerPeriodType | undefined>(ODPowerPeriod.ONE_DAY);
@@ -125,7 +125,15 @@ export const OfficialDemandPower = ({ currentPointSelected }: Props) => {
     });
 
     return () => cancelAnimationFrame(rafId);
-  }, [period, showChart, chartData, handleApplyOneDayZoom, selectedPointId, data?.pointId]);
+  }, [
+    period,
+    showChart,
+    chartData,
+    handleApplyOneDayZoom,
+    selectedPointId,
+    data?.pointId,
+    i18n.language,
+  ]);
 
   return (
     <div className="space-y-2">
@@ -161,7 +169,7 @@ export const OfficialDemandPower = ({ currentPointSelected }: Props) => {
             style={{ height: OD_POWER_CHART_HEIGHT, minHeight: OD_POWER_CHART_HEIGHT }}
           >
             <PowerChart
-              key={selectedPointId ?? "od-power-empty"}
+              key={`${selectedPointId ?? "od-power-empty"}-${i18n.language}`}
               ref={chartRef}
               data={chartData}
               onSetExtremes={handleSetExtremes}

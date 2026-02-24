@@ -14,6 +14,8 @@ export type AChartStockNavigatorOptionsProps = {
   handleHeight?: number;
   adaptToUpdatedData?: boolean;
   labelFormatter?: (value: number) => string;
+  showFirstLabel?: boolean;
+  showLastLabel?: boolean;
 };
 
 export type AChartStockScrollbarOptionsProps = {
@@ -39,6 +41,8 @@ export const getStockNavigatorOptions = ({
   handleHeight = 28,
   adaptToUpdatedData = false,
   labelFormatter,
+  showFirstLabel = false,
+  showLastLabel = false,
 }: AChartStockNavigatorOptionsProps = {}): Highcharts.NavigatorOptions => ({
   enabled: true,
   accessibility: {
@@ -59,8 +63,8 @@ export const getStockNavigatorOptions = ({
     maxPadding: 0,
     startOnTick: false,
     endOnTick: false,
-    showFirstLabel: false,
-    showLastLabel: false,
+    showFirstLabel: showFirstLabel,
+    showLastLabel: showLastLabel,
     minTickInterval: 5,
     labels: {
       style: {

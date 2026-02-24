@@ -1,5 +1,6 @@
 {
   "hour": "h",
+  "minute": "m",
   "actual": {
     "title": "[{{pointName}}] Nhu cầu thực tế trong {{date}}",
     "comparisonDate": "Chọn ngày so sánh",
@@ -40,7 +41,7 @@
   },
   "comparison": {
     "title": "Chọn ngày so sánh",
-    "today": "Việt nam: {{date}}",
+    "today": "Việt Nam: {{date}}",
     "comparisonIndex": "Ngày so sánh {{index}}",
     "candidateDateSelection": "Chọn ngày đề cử",
     "specifiedDate": "Ngày chỉ định",

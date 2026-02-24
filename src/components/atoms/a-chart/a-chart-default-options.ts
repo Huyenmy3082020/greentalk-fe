@@ -68,7 +68,7 @@ export const getHighchartsLegacyDefaultOptions = (): Highcharts.Options => ({
     spacingBottom: 15,
     spacingLeft: 10,
     style: {
-      fontFamily: '"Lucida Grande", "Lucida Sans Unicode", Verdana, Arial, Helvetica, sans-serif',
+      fontFamily: '"Noto Sans JP", sans-serif',
       fontSize: "12px",
     },
     backgroundColor: "#FFFFFF",

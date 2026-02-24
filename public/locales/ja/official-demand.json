@@ -1,5 +1,6 @@
 {
   "hour": "時",
+  "minute": "分",
   "actual": {
     "title": "[{{pointName}}]{{date}}のデマンド実績",
     "comparisonDate": "比較日時選択",
@@ -8,7 +9,7 @@
   },
   "anticipation": {
     "title": "[{{pointName}}] {{from}}～{{to}} のデマンド予測状況",
-    "time": "{{date}}現在"
+    "time": "{{date}} 現在"
   },
   "power": {
     "title": "[{{pointName}}] 使用電力推移",

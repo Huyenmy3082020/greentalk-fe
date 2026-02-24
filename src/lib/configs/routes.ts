@@ -238,6 +238,7 @@ export const dashboardRouteConfig: RouteConfig[] = [
         menuId: 10,
         path: ROUTES.DASHBOARD.SIMPLE_GRAPH.SIMPLE_DEMAND_NO_LOGIN,
         title: "sidebar.simpleGraph.simpleDemandNoLogin",
+        breadcrumbTitle: "breadcrumb.simpleGraph.simpleDemandNoLogin",
         showInSidebar: false,
         component: OfficialDemandAnyPage,
         noLogin: true,
