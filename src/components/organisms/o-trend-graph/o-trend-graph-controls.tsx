@@ -47,94 +47,96 @@ export const OTrendGraphControls = ({
   const { t } = useTranslation("trend-graph");
 
   return (
-    <div className="flex rounded-lg border border-border bg-white overflow-hidden">
+    <div className="flex gap-4">
       {/* Section 1: Last Updated */}
-      <div className="flex flex-col justify-center px-6 py-4 border-l-4 border-l-primary min-w-[200px]">
-        <Subtitle1 className="text-muted-foreground font-semibold mb-1">
-          {t("lastUpdated")}
-        </Subtitle1>
-        <Subtitle1 className="text-foreground">{lastUpdatedDate ?? "----/--/--"}</Subtitle1>
-        <H5 className="text-primary font-bold">{lastUpdatedTime ?? "--:--:--"}</H5>
+      <div className="flex flex-col justify-center px-6 py-4 border-l-4 border-l-primary min-w-[320px] gap-4 rounded-lg border border-border bg-white">
+        <Subtitle1 className="text-muted-foreground font-semibold">{t("lastUpdated")}</Subtitle1>
+        <div>
+          <Subtitle1 className="text-foreground">{lastUpdatedDate ?? "----/--/--"}</Subtitle1>
+          <H5 className="text-primary font-bold">{lastUpdatedTime ?? "--:--:--"}</H5>
+        </div>
       </div>
 
-      {/* Divider */}
-      <div className="w-px bg-border" />
+      {/* Section 2 + 3 */}
+      <div className="flex flex-1 rounded-lg border border-border bg-white overflow-hidden">
+        {/* Section 2: Display Time */}
+        <div className="flex flex-col justify-center px-6 py-4 flex-1">
+          <Subtitle1 className="text-muted-foreground font-semibold mb-3">
+            {t("displayTime")}
+          </Subtitle1>
+          <ARadio
+            value={timeMode}
+            onValueChange={(val) => onTimeModeChange(val as "current" | "past")}
+            className="gap-2"
+          >
+            {/* Row 1: 現在 radio alone */}
+            <div className="flex items-center gap-3">
+              <ARadioItem value="current" id="timeMode-current" />
+              <Body2>{t("current")}</Body2>
+            </div>
+            {/* Row 2: 過去 radio + time select + 表示 button */}
+            <div className="flex items-center gap-3">
+              <ARadioItem value="past" id="timeMode-past" />
+              <Body2 className="w-[90px]">{t("past")}</Body2>
+              <div className="flex items-center gap-2">
+                <MSelectHour
+                  label={t("time")}
+                  value={selectedTime}
+                  onChange={onTimeChange}
+                  disabled={timeMode !== "past"}
+                  size="xl"
+                  className="w-[192px]"
+                  classNames={{ label: "text-left" }}
+                  options={timeOptions}
+                  placeholder={t("selectTime")}
+                />
+                <AButton onClick={onDisplayClick} className="w-20">
+                  {t("display")}
+                </AButton>
+              </div>
+            </div>
+          </ARadio>
+        </div>
 
-      {/* Section 2: Display Time */}
-      <div className="flex flex-col justify-center px-6 py-4 flex-1">
-        <Subtitle1 className="text-muted-foreground font-semibold mb-3">
-          {t("displayTime")}
-        </Subtitle1>
-        <ARadio
-          value={timeMode}
-          onValueChange={(val) => onTimeModeChange(val as "current" | "past")}
-          className="gap-2"
-        >
-          {/* Row 1: 現在 radio alone */}
-          <div className="flex items-center gap-3">
-            <ARadioItem value="current" id="timeMode-current" />
-            <Body2>{t("current")}</Body2>
-          </div>
-          {/* Row 2: 過去 radio + time select + 表示 button */}
-          <div className="flex items-center gap-3">
-            <ARadioItem value="past" id="timeMode-past" />
-            <Body2>{t("past")}</Body2>
-            <MSelectHour
-              label={t("time")}
-              value={selectedTime}
-              onChange={onTimeChange}
-              disabled={timeMode !== "past"}
-              size="xl"
-              className="w-[192px] bg-background-secondary"
-              classNames={{ label: "bg-background-secondary" }}
-              options={timeOptions}
-              placeholder={t("selectTime")}
-            />
-            <AButton onClick={onDisplayClick} className="w-20">
-              {t("display")}
-            </AButton>
-          </div>
-        </ARadio>
-      </div>
+        {/* Divider */}
+        <div className="w-px bg-border" />
 
-      {/* Divider */}
-      <div className="w-px bg-border" />
-
-      {/* Section 3: Display Method */}
-      <div className="flex flex-col justify-center px-6 py-4 min-w-[280px]">
-        <Subtitle1 className="text-muted-foreground font-semibold mb-3">
-          {t("displayMethod")}
-        </Subtitle1>
-        <ARadio
-          value={displayMethod}
-          onValueChange={(val) => onDisplayMethodChange(val as "pointSelect" | "pointGroup")}
-        >
-          {/* Row 1: ポイント選択 */}
-          <div className="flex items-center gap-3">
-            <ARadioItem value="pointSelect" id="displayMethod-pointSelect" />
-            <MPointSelectPopup
-              isFavorite
-              open={openPointSelectPopup}
-              onOpenChange={setOpenPointSelectPopup}
-              maxPointSelected={MAX_SELECTED_POINTS_TREND}
-              isCheckUnit={false}
-            />
-          </div>
-          {/* Row 2: ポイントグループ */}
-          <div className="flex items-center gap-3">
-            <ARadioItem value="pointGroup" id="displayMethod-pointGroup" />
-            <ASelect
-              label={t("pointGroup")}
-              options={pointGroupOptions}
-              value={selectedPointGroup}
-              onChange={(val) => onPointGroupChange?.(val)}
-              size="md"
-              className="w-[200px]"
-              placeholder={t("selectGroup")}
-              disabled={displayMethod !== "pointGroup"}
-            />
-          </div>
-        </ARadio>
+        {/* Section 3: Display Method */}
+        <div className="flex flex-col justify-center px-6 py-4 min-w-[280px]">
+          <Subtitle1 className="text-muted-foreground font-semibold mb-3">
+            {t("displayMethod")}
+          </Subtitle1>
+          <ARadio
+            value={displayMethod}
+            onValueChange={(val) => onDisplayMethodChange(val as "pointSelect" | "pointGroup")}
+          >
+            {/* Row 1: ポイント選択 */}
+            <div className="flex items-center gap-3">
+              <ARadioItem value="pointSelect" id="displayMethod-pointSelect" />
+              <MPointSelectPopup
+                isFavorite
+                open={openPointSelectPopup}
+                onOpenChange={setOpenPointSelectPopup}
+                maxPointSelected={MAX_SELECTED_POINTS_TREND}
+                isCheckUnit={false}
+              />
+            </div>
+            {/* Row 2: ポイントグループ */}
+            <div className="flex items-center gap-3">
+              <ARadioItem value="pointGroup" id="displayMethod-pointGroup" />
+              <ASelect
+                label={t("pointGroup")}
+                options={pointGroupOptions}
+                value={selectedPointGroup}
+                onChange={(val) => onPointGroupChange?.(val)}
+                size="md"
+                className="w-[200px]"
+                placeholder={t("selectGroup")}
+                disabled={displayMethod !== "pointGroup"}
+              />
+            </div>
+          </ARadio>
+        </div>
       </div>
     </div>
   );

@@ -381,37 +381,41 @@ export const OTrendGraphChart = ({
 
   return (
     <div className="space-y-3">
-      <div className="flex items-end gap-4 flex-wrap rounded-lg border border-border bg-white px-5 py-4">
-        <ASelect
-          label={t("scale")}
-          options={scaleOptions}
-          value={scaleMode}
-          onChange={handleScaleModeChange}
-          size="md"
-          className="w-[180px] bg-background-secondary"
-          classNames={{ wrapper: "w-auto" }}
-        />
-        <AInput
-          label={t("maxValue")}
-          variant="md"
-          className="w-[120px] bg-background-secondary"
-          classNames={{ wrapper: "w-auto" }}
-          value={maxValue}
-          onChange={(e) => setMaxValue(e.target.value)}
-          disabled={!isManual}
-          placeholder={isManual ? "Max" : ""}
-        />
-        <AInput
-          label={t("minValue")}
-          variant="md"
-          className="w-[120px] bg-background-secondary"
-          classNames={{ wrapper: "w-auto" }}
-          value={minValue}
-          onChange={(e) => setMinValue(e.target.value)}
-          disabled={!isManual}
-          placeholder={isManual ? "Min" : ""}
-        />
-        <div className="flex-1" />
+      <div className="flex items-end gap-4 flex-wrap justify-between rounded-lg border border-border bg-white px-5 py-4">
+        <div className="flex items-center gap-4">
+          <ASelect
+            label={t("scale")}
+            options={scaleOptions}
+            value={scaleMode}
+            onChange={handleScaleModeChange}
+            size="md"
+            className="w-[180px] bg-background-secondary"
+            classNames={{ wrapper: "w-auto" }}
+          />
+          <AInput
+            label={t("maxValue")}
+            variant="md"
+            className="w-[120px] bg-background-secondary"
+            classNames={{ wrapper: "w-auto" }}
+            value={maxValue}
+            onChange={(e) => setMaxValue(e.target.value)}
+            disabled={!isManual}
+            placeholder={isManual ? "Max" : ""}
+          />
+          <AInput
+            label={t("minValue")}
+            variant="md"
+            className="w-[120px] bg-background-secondary"
+            classNames={{ wrapper: "w-auto" }}
+            value={minValue}
+            onChange={(e) => setMinValue(e.target.value)}
+            disabled={!isManual}
+            placeholder={isManual ? "Min" : ""}
+          />
+        </div>
+        <div className="flex-1 flex items-center justify-center">
+          <div className="w-px h-[40px] bg-border" />
+        </div>
         <ASelect
           label={t("graduation")}
           options={graduationOptions}
