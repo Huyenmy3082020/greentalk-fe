@@ -30,8 +30,8 @@
   "sidebar": {
     "simpleGraph": {
       "root": "Biểu đồ giản lược",
-      "simpleDemand": "Biểu đồ giản lược",
-      "simpleDemandNoLogin": "Biểu đồ giản lược (Không cần đăng nhập)"
+      "simpleDemand": "Biểu đồ nhu cầu giản lược",
+      "simpleDemandNoLogin": "Biểu đồ nhu cầu giản lược"
     },
     "demandGraph": {
       "root": "Biểu đồ nhu cầu",
@@ -105,7 +105,8 @@
   },
   "breadcrumb": {
     "simpleGraph": {
-      "simpleDemand": "Biểu đồ nhu cầu đơn giản"
+      "simpleDemand": "Biểu đồ nhu cầu giản lược",
+      "simpleDemandNoLogin": "Biểu đồ nhu cầu giản lược"
     },
     "utility": {
       "deviceList": "Danh sách thiết bị",

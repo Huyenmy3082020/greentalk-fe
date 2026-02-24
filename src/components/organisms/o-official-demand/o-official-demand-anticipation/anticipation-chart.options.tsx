@@ -13,6 +13,10 @@ export const getAnticipationChartOptions = ({ categories, series }: Props): High
       marginLeft: 0,
       marginRight: 0,
       spacing: [0, 0, 0, 0],
+      style: {
+        fontFamily: '"Noto Sans JP", sans-serif',
+        fontSize: "12px",
+      },
     },
     title: { text: "" },
     legend: { enabled: false },

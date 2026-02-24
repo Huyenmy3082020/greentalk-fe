@@ -66,7 +66,9 @@ export const ActualChart = ({ data, chartLabels, ref }: Props) => {
     return data?.arrayActualHH?.map((actual) => {
       const hour = formatDateTime(`2026-02-06 ${actual}`, "HOUR");
       const minute = formatDateTime(`2026-02-06 ${actual}`, "MINUTE");
-      return Number(minute) !== 0 ? `${hour}${t("hour")}${minute}` : `${hour}${t("hour")}`;
+      return Number(minute) !== 0
+        ? `${hour}${t("hour")}${minute}${t("minute")}`
+        : `${hour}${t("hour")}`;
     });
   }, [t, data?.arrayActualHH]);
 

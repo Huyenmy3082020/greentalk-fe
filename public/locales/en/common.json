@@ -30,8 +30,8 @@
   "sidebar": {
     "simpleGraph": {
       "root": "Simple Graph",
-      "simpleDemand": "Simple Demand",
-      "simpleDemandNoLogin": "Simple Demand (No Login)"
+      "simpleDemand": "Simplified Demand Graph",
+      "simpleDemandNoLogin": "Simplified Demand Graph"
     },
     "demandGraph": {
       "root": "Demand Graph",
@@ -105,7 +105,8 @@
   },
   "breadcrumb": {
     "simpleGraph": {
-      "simpleDemand": "Simplified Demand Graph"
+      "simpleDemand": "Simplified Demand Graph",
+      "simpleDemandNoLogin": "Simplified Demand Graph"
     },
     "utility": {
       "pointInfoList": "Point List",
@@ -249,7 +250,7 @@
   },
   "timeUnit": {
     "second": "Second",
-    "minute": "Min",
+    "minute": "Minute",
     "hour": "Hour",
     "day": "Day",
     "week": "Week",

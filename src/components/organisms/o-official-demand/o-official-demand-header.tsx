@@ -72,42 +72,44 @@ export const OfficialDemandHeader = ({
 
   return (
     <Card className="py-4 border-none">
-      <CardContent className="flex flex-col sm:flex-row gap-2 items-center justify-between px-4">
-        {isSelectedPoints && (
-          <MPointSelectPopup
-            isFavorite
-            open={openPointSelectPopup}
-            onOpenChange={setOpenPointSelectPopup}
-            classNames={{
-              trigger: "max-sm:self-start",
-            }}
-            isCheckUnit={false}
-            maxPointSelected={MAX_SELECTED_POINTS_OFFICIAL}
-          />
-        )}
-
-        <div
-          className={cn(
-            "border border-gray-200 p-2 rounded-[8px]",
-            hasSelectPoint ? "visible" : "invisible",
+      <CardContent className="flex flex-col sm:flex-row gap-2 items-center justify-between px-4 @max-4xl:items-start">
+        <div className="flex-1 flex items-center gap-4 @max-4xl:flex-col @max-4xl:items-start">
+          {isSelectedPoints && (
+            <MPointSelectPopup
+              isFavorite
+              open={openPointSelectPopup}
+              onOpenChange={setOpenPointSelectPopup}
+              classNames={{
+                trigger: "max-sm:self-start",
+              }}
+              isCheckUnit={false}
+              maxPointSelected={MAX_SELECTED_POINTS_OFFICIAL}
+            />
           )}
-        >
-          <ARadioGroup
-            value={String(currentPointSelected?.pointId)}
-            onValueChange={handleChangePoint}
-            items={pointOptions}
-            variant="horizontal"
-            size="sm"
-            className="flex-wrap"
-            classNames={{
-              itemLabel: "truncate",
-            }}
-          />
+
+          <div
+            className={cn(
+              "flex-1  border border-gray-200 p-2 rounded-[8px] max-md:w-full",
+              hasSelectPoint ? "visible" : "invisible",
+            )}
+          >
+            <ARadioGroup
+              value={String(currentPointSelected?.pointId)}
+              onValueChange={handleChangePoint}
+              items={pointOptions}
+              variant="horizontal"
+              size="sm"
+              className="flex-wrap"
+              classNames={{
+                itemLabel: "truncate",
+              }}
+            />
+          </div>
         </div>
 
         <div
           className={cn(
-            "flex items-stretch rounded-lg overflow-hidden border border-border shadow-sm h-[58px]",
+            "flex items-stretch rounded-lg overflow-hidden border border-border shadow-sm h-[58px] max-md:w-full",
             hasAlert ? "visible" : "invisible",
             border,
           )}
@@ -122,7 +124,7 @@ export const OfficialDemandHeader = ({
           </div>
           <div
             className={cn(
-              "flex items-center px-4 py-[8.5px] bg-card text-sm max-w-xs whitespace-pre-line",
+              "w-full flex items-center px-4 py-[8.5px] bg-card text-sm whitespace-pre-line",
               backgroundMessage,
               color,
             )}

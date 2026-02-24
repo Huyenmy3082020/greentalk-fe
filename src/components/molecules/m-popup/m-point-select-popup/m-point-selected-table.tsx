@@ -91,7 +91,7 @@ export const MPointSelectedTable = ({
       <Body2 className="absolute bg-card -top-2.5 left-6 text-secondary-foreground px-2">
         {t("selectedPoints")}
       </Body2>
-      <CardContent className="px-0 h-[400px]">
+      <CardContent className="px-0 h-96 overflow-auto">
         <ATable
           table={table}
           classNames={{

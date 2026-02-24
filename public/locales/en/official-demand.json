@@ -1,5 +1,6 @@
 {
   "hour": "h",
+  "minute": "m",
   "actual": {
     "title": "[{{pointName}}] Demand performance for {{date}}",
     "comparisonDate": "Select Comparison Date",

@@ -21,6 +21,10 @@ export function useOfficialDemandData() {
     () => pointsByScreen[menuId]?.selectedPoints ?? [],
     [menuId, pointsByScreen],
   );
+  const hasScreenPointState = React.useMemo(
+    () => Boolean(pointsByScreen[menuId]),
+    [menuId, pointsByScreen],
+  );
 
   const { data: favoritePointData, isLoading: isFavoritePointLoading } = useDemandPointsSelectQuery(
     {
@@ -41,13 +45,14 @@ export function useOfficialDemandData() {
   }, [pointsSelected]);
 
   React.useEffect(() => {
-    if (hasInitFavoriteByScreen[menuId]) return;
+    if (hasInitFavoriteByScreen[menuId] && hasScreenPointState) return;
     if (isFavoritePointLoading) return;
 
     const favoritePoints = getFavoritePoints(favoritePointData);
     addPointsByScreen(menuId, favoritePoints);
   }, [
     menuId,
+    hasScreenPointState,
     hasInitFavoriteByScreen,
     favoritePointData,
     isFavoritePointLoading,

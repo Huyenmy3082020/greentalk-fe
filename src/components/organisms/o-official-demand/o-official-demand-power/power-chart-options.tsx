@@ -10,35 +10,43 @@ import {
   getStockNavigatorOptions,
   getStockScrollbarOptions,
 } from "@/components/atoms/a-chart";
-import { formatDateTime, getDateLocale } from "@/lib/helpers";
+import { formatDateTime } from "@/lib/helpers";
 import { type ODProcessedPowerData } from "@/types";
+
+export interface ODPowerChartCategory {
+  timestamp: number;
+  xAxisLabel: string;
+  navigatorLabel: string;
+  tooltipLabel: string;
+}
 
 interface Props {
   t: TFunction;
-  language: string;
   data?: ODProcessedPowerData;
   series: Highcharts.SeriesOptionsType[];
+  categories?: ODPowerChartCategory[];
   onSetExtremes: Highcharts.XAxisEventsOptions["setExtremes"];
 }
 
-const formatNavigatorLabel = (value: number, language: string) => {
-  try {
-    return new Intl.DateTimeFormat(language, { month: "short", day: "numeric" }).format(
-      new Date(value),
-    );
-  } catch {
-    return formatDateTime(value, "MONTH_DATE");
-  }
-};
+const formatTooltipTitle = (timestamp: number, hourLabel: string) =>
+  `${formatDateTime(timestamp, "DISPLAY").replace(/-/g, "/")} ${formatDateTime(timestamp, "HOUR")}${hourLabel}`;
 
 export const getPowerChartOptions = ({
   t,
   data,
   series,
+  categories,
   onSetExtremes,
-  language,
 }: Props): Highcharts.Options => {
-  const locale = getDateLocale(language);
+  const xAxisLabelByTimestamp = new Map<number, string>(
+    categories?.map((item) => [item.timestamp, item.xAxisLabel]) ?? [],
+  );
+  const navigatorLabelByTimestamp = new Map<number, string>(
+    categories?.map((item) => [item.timestamp, item.navigatorLabel]) ?? [],
+  );
+  const tooltipLabelByTimestamp = new Map<number, string>(
+    categories?.map((item) => [item.timestamp, item.tooltipLabel]) ?? [],
+  );
   const yAxisMaxValue = Math.max(...(data?.seriesData?.map((item) => Number(item[1] ?? 0)) ?? [0]));
 
   return {
@@ -49,7 +57,8 @@ export const getPowerChartOptions = ({
       height: OD_POWER_CHART_HEIGHT,
       backgroundColor: "transparent",
       style: {
-        fontFamily: "inherit",
+        fontFamily: '"Noto Sans JP", sans-serif',
+        fontSize: "12px",
       },
       zooming: {
         mouseWheel: {
@@ -74,29 +83,23 @@ export const getPowerChartOptions = ({
       lineWidth: 0,
       tickLength: 0,
       minTickInterval: OD_POWER_HOUR_MS,
-      dateTimeLabelFormats: {
-        second: "%y-%m-%d %H:%M:%S",
-        minute: "%y-%m-%d %H:%M",
-        hour: "%m-%d %H",
-        day: "%m-%d %H",
-        week: "%Y-%m-%d",
-        month: "%Y-%m",
-        year: "%Y",
-      },
       labels: {
+        useHTML: true,
         style: {
           fontSize: "12px",
           color: "var(--secondary-foreground)",
         },
         autoRotation: [-45, -90],
         staggerLines: 1,
-        formatter: function formatter() {
-          const value = this.value as number;
-          return `${formatDateTime(value, "MONTH_DATE", locale)} ${formatDateTime(
-            value,
-            "HOUR",
-            locale,
-          )}${t("hour")}`;
+        formatter: function () {
+          const value = Number(this.value ?? 0);
+          const category = xAxisLabelByTimestamp.get(value);
+          if (category) return category;
+
+          const date = formatDateTime(value, "MONTH_DATE");
+          const hour = formatDateTime(value, "HOUR");
+
+          return `${date}<br/>${hour}${t("hour")}`;
         },
       },
       events: {
@@ -106,6 +109,7 @@ export const getPowerChartOptions = ({
     yAxis: {
       min: 0,
       max: yAxisMaxValue <= 0 ? 1 : undefined,
+      opposite: false,
       lineWidth: 0,
       title: {
         text: data?.unit ?? "",
@@ -113,10 +117,11 @@ export const getPowerChartOptions = ({
           fontSize: "12px",
           color: "var(--color-secondary-foreground)",
         },
-        align: "high",
-        x: 30,
-        y: -10,
+        align: "low",
         rotation: 0,
+        textAlign: "left",
+        x: 0,
+        y: 0,
       },
       labels: {
         style: {
@@ -143,7 +148,9 @@ export const getPowerChartOptions = ({
             value: p.y as number,
             color: p.color as string,
           })) ?? [];
-        const title = formatDateTime(this.category, "DISPLAY_WITH_TIME", locale);
+        const timestamp = Number(this.x ?? this.points?.[0]?.x ?? this.category ?? 0);
+        const title =
+          tooltipLabelByTimestamp.get(timestamp) ?? formatTooltipTitle(timestamp, t("hour"));
         return renderToStaticMarkup(
           <AChartTooltip title={title} items={items} unit={data?.unit ?? ""} />,
         );
@@ -171,7 +178,10 @@ export const getPowerChartOptions = ({
     },
     series,
     navigator: getStockNavigatorOptions({
-      labelFormatter: (value) => formatNavigatorLabel(value, language),
+      labelFormatter: (value) =>
+        navigatorLabelByTimestamp.get(value) ?? formatDateTime(value, "MONTH_DATE"),
+      showFirstLabel: true,
+      showLastLabel: true,
     }),
     scrollbar: getStockScrollbarOptions({}),
     rangeSelector: {

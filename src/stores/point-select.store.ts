@@ -69,10 +69,6 @@ export const usePointSelectStore = create<PointSelectStore>()(
           const points = favoritePoints;
 
           state.selectedPoints = points;
-
-          if (state.pointsByScreen[currentScreenId]) {
-            state.pointsByScreen[currentScreenId].selectedPoints = points;
-          }
         });
       },
 
@@ -80,13 +76,18 @@ export const usePointSelectStore = create<PointSelectStore>()(
         set((state) => {
           const hasInitialized = state.hasInitFavoriteByScreen[currentScreenId];
           const currentPointsByScreen = state.pointsByScreen[currentScreenId] ?? {
+            selectedDate: state.selectedDate,
+            groupId: state.groupId,
+            radioValue: state.radioValue,
             selectedPoints: [],
+            currentScreenId: state.currentScreenId,
           };
           const currentPoints = currentPointsByScreen?.selectedPoints ?? [];
 
           if (hasInitialized && currentPoints.length > 0) return;
 
           currentPointsByScreen.selectedPoints = points;
+          state.pointsByScreen[currentScreenId] = currentPointsByScreen;
           state.hasInitFavoriteByScreen[currentScreenId] = true;
         });
       },
