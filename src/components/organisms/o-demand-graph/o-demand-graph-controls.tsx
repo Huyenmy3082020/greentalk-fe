@@ -36,6 +36,7 @@ export const ODemandGraphControls = ({
           trigger: "max-sm:self-start",
         }}
         maxPointSelected={MAX_SELECTED_POINTS_DEMAND60}
+        isCheckUnit
       />
 
       <div className="h-10 border-l border-border" />

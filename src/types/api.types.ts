@@ -5,6 +5,7 @@
 export type ApiResponse<T = unknown> = {
   status?: number;
   error?: string;
+  invalidField?: string;
   timestamp?: string;
   message?: string;
   data: T;

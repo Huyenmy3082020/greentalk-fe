@@ -89,7 +89,7 @@ export const MPointSelectPopup = ({
           onRemovePoint={removePoint}
           onAddPointsFavorite={addPointsFavorite}
           isFavorite={isFavorite}
-          isCheckUnit={isCheckUnit}
+          isCheckUnit={!!isCheckUnit}
         />
         <MPointAvailableTable
           demandType={demandType}

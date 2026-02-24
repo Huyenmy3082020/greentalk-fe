@@ -17,7 +17,7 @@ import {
   getRoundedTime60,
   mergeAlertLevelArrays,
 } from "@/components/organisms/o-demand-graph/demand-helper";
-import { useGetFavoritePointConfig } from "@/services/hooks";
+import { useDemandPointsSelectQuery } from "@/services/hooks";
 import { useDemandTimeQuery, useOldCycleDemandQuery } from "@/services/hooks/use-demand-time";
 import { usePointSelectStore } from "@/stores";
 import { MenuId, type DemandQueryParams, type OldCycleDemandQueryParams } from "@/types";
@@ -39,29 +39,34 @@ export default function DemandGraph60MinutesPage() {
     () => pointsByScreen[MenuId.DEMAND_60]?.selectedPoints ?? [],
     [pointsByScreen],
   );
-  const { data: favoritePointData } = useGetFavoritePointConfig({
-    demandType: MenuId.DEMAND_60,
+
+  const { data: favoritePointData, isLoading: isFavoriteLoading } = useDemandPointsSelectQuery({
+    queryParams: { demandType: MenuId.DEMAND_60 },
   });
 
   const activePoints = useMemo(() => {
     if (pointSelectedList && pointSelectedList.length > 0) {
       return pointSelectedList;
     }
-    if (favoritePointData) {
+    if (favoritePointData.length > 0) {
       return getFavoritePoints(favoritePointData);
     }
     return [];
   }, [pointSelectedList, favoritePointData]);
 
   useEffect(() => {
-    if (!hasInitFavoriteByScreen[MenuId.DEMAND_60] && favoritePointData) {
+    if (
+      !hasInitFavoriteByScreen[MenuId.DEMAND_60] &&
+      !isFavoriteLoading &&
+      favoritePointData.length > 0
+    ) {
       const favoritePoints = getFavoritePoints(favoritePointData);
       addPointsByScreen(MenuId.DEMAND_60, favoritePoints);
     }
-  }, [hasInitFavoriteByScreen, favoritePointData, addPointsByScreen]);
+  }, [hasInitFavoriteByScreen, favoritePointData, isFavoriteLoading, addPointsByScreen]);
 
   // Check if data is ready for API calls
-  const isDataReady = activePoints.length > 0;
+  const isDataReady = !isFavoriteLoading;
 
   const queryDatetime = timeMode === "past" && selectedTime ? selectedTime : "";
 
@@ -73,7 +78,7 @@ export default function DemandGraph60MinutesPage() {
       typeGraph: timeMode === "past" ? 1 : 0,
     } as DemandQueryParams,
     {
-      refetchInterval: timeMode === "current" ? 60000 : false,
+      refetchInterval: timeMode === "current" ? 15000 : false,
       enabled: isDataReady,
     },
   );
@@ -136,7 +141,7 @@ export default function DemandGraph60MinutesPage() {
     return mergeAlertLevelArrays(alertLevelArrays, 60);
   }, [demandTime]);
 
-  const predictedDemandAlertLevel = mergedAlertLevels[mergedAlertLevels.length - 1] || 0;
+  const predictedDemandAlertLevel = mergedAlertLevels?.[mergedAlertLevels.length - 1] || 0;
 
   const computedSums = useMemo(() => computeDemandSums(demandTime), [demandTime]);
 
@@ -170,7 +175,7 @@ export default function DemandGraph60MinutesPage() {
         viewImageChangeFlag={demandTime?.viewImageChangeFlag}
         predictedDemandAlertLevel={predictedDemandAlertLevel}
         isCurrentInstantWarning={isCurrentInstantWarning}
-        unit={demandTime?.arrayPointUnitBase[0] ?? ""}
+        unit={demandTime?.arrayPointUnitBase?.[0] ?? ""}
       />
 
       <H6 className="text-foreground">{t("trendGraph")}</H6>
@@ -210,7 +215,7 @@ export default function DemandGraph60MinutesPage() {
             demandTime?.arrayAlertLevel4 || [],
             demandTime?.arrayAlertLevel5 || [],
           ].filter((arr) => arr.length > 0)}
-          unit={demandTime?.arrayPointUnitBase[0] ?? ""}
+          unit={demandTime?.arrayPointUnitBase?.[0] ?? ""}
         />
       </div>
     </div>
