@@ -5,6 +5,7 @@ import { useTranslation } from "react-i18next";
 import { useShallow } from "zustand/shallow";
 
 import { H6 } from "@/components/atoms/a-typography";
+import { getFavoritePoints } from "@/components/molecules/m-popup/m-point-select-popup";
 import {
   ODemandGraphChart,
   ODemandGraphControls,
@@ -13,7 +14,6 @@ import {
 } from "@/components/organisms/o-demand-graph";
 import {
   computeDemandSumsFiltered,
-  getFavoritePoints,
   getRoundedTime30,
   mergeAlertLevelArrays,
 } from "@/components/organisms/o-demand-graph/demand-helper";

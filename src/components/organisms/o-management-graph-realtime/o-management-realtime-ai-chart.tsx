@@ -3,17 +3,22 @@ import React from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 
 import {
-  AI_CHART_HEIGHT,
-  AI_Y_AXIS_OFFSET,
-} from "../o-management-graph-history/o-management-graph-history.constant";
+  REALTIME_AI_CHART_HEIGHT,
+  REALTIME_AI_CHART_HEIGHT_WITH_PI,
+  REALTIME_AI_CHART_MIN_HEIGHT,
+  REALTIME_AI_MIN_MARGIN,
+  REALTIME_CHART_MARGIN_OFFSET_BUFFER,
+  REALTIME_CHART_NAVIGATOR_HEIGHT,
+  REALTIME_CHART_SCROLLBAR_HEIGHT,
+  Y_AXIS_OFFSET_ADD_AI,
+} from "./o-management-graph-realtime.constants";
 import {
-  adjustHistoryYAxisOffset,
   getTooltipDateFormat,
   getXAxisLabelFormats,
-  getZoomButtons,
-} from "../o-management-graph-history/o-management-graph-history.helper";
+  adjustYOffset,
+} from "./o-management-graph-realtime.helper";
 
-import type { MGChartBuildOutput, MGPeriodType } from "@/types";
+import type { MGChartBuildOutput, MGPeriodType, MGRealTimeTickModeType } from "@/types";
 import type HighchartsReact from "highcharts-react-official";
 
 import {
@@ -24,22 +29,28 @@ import {
 } from "@/components/atoms/a-chart";
 import { cn } from "@/lib/utils";
 
-type ManagementGraphHistoryAiChartProps = {
+type ManagementGraphAiChartProps = {
   chartRef: React.RefObject<HighchartsReact.RefObject | null>;
   data: MGChartBuildOutput["ai"];
   period: MGPeriodType;
+  hasPi: boolean;
+  tickMode: MGRealTimeTickModeType;
   onSetExtremes: Highcharts.XAxisEventsOptions["setExtremes"];
   forceHorizontal?: boolean;
 };
 
-export const OGraphHistoryAiChart = ({
+export const OManagementRealtimeAiChart = ({
   chartRef,
   data,
   period,
+  hasPi,
+  tickMode,
   onSetExtremes,
   forceHorizontal = false,
-}: ManagementGraphHistoryAiChartProps) => {
+}: ManagementGraphAiChartProps) => {
   const containerRef = React.useRef<HTMLDivElement>(null);
+
+  const chartHeight = hasPi ? REALTIME_AI_CHART_HEIGHT_WITH_PI : REALTIME_AI_CHART_HEIGHT;
 
   const tooltipUnit = React.useMemo(() => {
     const uniqueUnits = Array.from(new Set(data.units.filter(Boolean)));
@@ -55,21 +66,25 @@ export const OGraphHistoryAiChart = ({
       for (let i = 0; i < totalUnits; i++) {
         const candlestickIndex = i * 2;
         const lineIndex = candlestickIndex + 1;
-
         const isVisible =
           Boolean(chart.series[candlestickIndex]?.visible) ||
           Boolean(chart.series[lineIndex]?.visible);
-
         yAxisView.push(isVisible);
       }
 
-      const offsets = adjustHistoryYAxisOffset(data.units, yAxisView, false, AI_Y_AXIS_OFFSET);
+      const offsets = adjustYOffset(
+        data.units,
+        yAxisView,
+        tickMode === "unit",
+        Y_AXIS_OFFSET_ADD_AI,
+      );
       let maxLeftOffset = 0;
       let maxRightOffset = 0;
 
       for (let i = 0; i < offsets.length; i++) {
         const unitName = offsets[i] === 0 ? "" : `(${data.units[i]})`;
         const isOpposite = Boolean(chart.yAxis[i]?.options?.opposite);
+
         if (offsets[i] > 0) {
           if (isOpposite) {
             maxRightOffset = Math.max(maxRightOffset, offsets[i]);
@@ -89,8 +104,14 @@ export const OGraphHistoryAiChart = ({
         );
       }
 
-      const nextMarginLeft = Math.max(120, maxLeftOffset + 72);
-      const nextMarginRight = Math.max(120, maxRightOffset + 72);
+      const nextMarginLeft = Math.max(
+        REALTIME_AI_MIN_MARGIN,
+        maxLeftOffset + REALTIME_CHART_MARGIN_OFFSET_BUFFER,
+      );
+      const nextMarginRight = Math.max(
+        REALTIME_AI_MIN_MARGIN,
+        maxRightOffset + REALTIME_CHART_MARGIN_OFFSET_BUFFER,
+      );
       const currentMarginLeft = chart.options.chart?.marginLeft;
       const currentMarginRight = chart.options.chart?.marginRight;
 
@@ -108,11 +129,10 @@ export const OGraphHistoryAiChart = ({
         );
       }
 
-      // Reflow instead of hard setSize so chart remains responsive to container resize.
       chart.reflow();
       chart.redraw();
     },
-    [data.units],
+    [data.units, tickMode],
   );
 
   React.useEffect(() => {
@@ -132,9 +152,7 @@ export const OGraphHistoryAiChart = ({
       title: { text: "" },
       chart: {
         animation: false,
-        height: forceHorizontal ? undefined : AI_CHART_HEIGHT,
-        // marginLeft: 120,
-        // marginRight: 120,
+        height: forceHorizontal ? undefined : chartHeight,
         backgroundColor: "transparent",
         zooming: {
           mouseWheel: {
@@ -142,13 +160,17 @@ export const OGraphHistoryAiChart = ({
           },
         },
         events: {
-          load: function load() {
+          load: function () {
             updateYAxisByVisibility(this);
           },
         },
       },
-      navigator: getStockNavigatorOptions({}),
-      scrollbar: getStockScrollbarOptions({}),
+      navigator: getStockNavigatorOptions({
+        height: REALTIME_CHART_NAVIGATOR_HEIGHT,
+      }),
+      scrollbar: getStockScrollbarOptions({
+        height: REALTIME_CHART_SCROLLBAR_HEIGHT,
+      }),
       legend: {
         enabled: true,
       },
@@ -160,7 +182,7 @@ export const OGraphHistoryAiChart = ({
         borderWidth: 0,
         shadow: false,
         animation: false,
-        formatter: function () {
+        formatter: function formatter() {
           const timestamp = Number(this.x ?? this.points?.[0]?.x ?? Date.now());
           const title = Highcharts.dateFormat(getTooltipDateFormat(period), timestamp);
           const items =
@@ -172,6 +194,7 @@ export const OGraphHistoryAiChart = ({
                   ? point.color
                   : String(point.series.color ?? "var(--color-slate-500)"),
             })) ?? [];
+
           return renderToStaticMarkup(
             <AChartTooltip title={title} items={items} unit={tooltipUnit} />,
           );
@@ -203,12 +226,12 @@ export const OGraphHistoryAiChart = ({
         },
         series: {
           events: {
-            show: function show(this: Highcharts.Series) {
+            show: function (this: Highcharts.Series) {
               const totalSeries = data.units.length * 2;
               if (this.index >= totalSeries) return;
               updateYAxisByVisibility(this.chart);
             },
-            hide: function hide(this: Highcharts.Series) {
+            hide: function (this: Highcharts.Series) {
               const totalSeries = data.units.length * 2;
               if (this.index >= totalSeries) return;
               updateYAxisByVisibility(this.chart);
@@ -221,46 +244,16 @@ export const OGraphHistoryAiChart = ({
         },
       },
       series: data.series,
-      rangeSelector: {
-        enabled: false,
-        buttonPosition: {
-          align: "left",
-          x: 0,
-          y: 0,
-        },
-
-        verticalAlign: "top",
-
-        floating: false,
-        allButtonsActive: false,
-        selected: 3,
-        buttonTheme: {
-          fill: "#fff",
-          stroke: "#e2e8f0",
-          "stroke-width": 1,
-          r: 6,
-          style: { color: "var(--color-foreground)", fontSize: "12px" },
-          states: {
-            hover: {
-              fill: "var(--color-primary)",
-              stroke: "#cbd5e1",
-              style: { color: "var(--color-white)" },
-            },
-            select: {
-              fill: "var(--color-primary)",
-              stroke: "#ccc",
-              style: { color: "var(--color-white)" },
-            },
-          },
-          width: 57,
-          height: 28,
-        },
-        inputEnabled: false,
-        labelStyle: { color: "var(--color-foreground)", fontSize: "12px" },
-        buttons: getZoomButtons(),
-      },
     }),
-    [data, forceHorizontal, period, tooltipUnit, updateYAxisByVisibility, onSetExtremes],
+    [
+      chartHeight,
+      data,
+      forceHorizontal,
+      onSetExtremes,
+      period,
+      tooltipUnit,
+      updateYAxisByVisibility,
+    ],
   );
 
   return (
@@ -281,7 +274,7 @@ export const OGraphHistoryAiChart = ({
           constructorType="stockChart"
           immutable
           containerProps={{
-            style: { height: AI_CHART_HEIGHT, minHeight: AI_CHART_HEIGHT },
+            style: { height: chartHeight, minHeight: REALTIME_AI_CHART_MIN_HEIGHT },
           }}
         />
       </div>

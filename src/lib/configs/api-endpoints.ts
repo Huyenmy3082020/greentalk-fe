@@ -117,4 +117,7 @@ export const API_ENDPOINTS = {
   TREND: {
     GET_TREND_DATA: "/trend/search",
   },
+  MANAGEMENT_GRAPH: {
+    GET_MANAGEMENT_GRAPH_INFO: "/management/management-graph-info",
+  },
 } as const;

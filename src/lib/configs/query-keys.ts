@@ -15,6 +15,7 @@ import type {
   PointSelectSurvicesQuery,
   MGHistoryRequestBody,
   GraphicGetPointStatusParam,
+  MGRealtimeGraphInfoQueryParams,
 } from "@/types";
 import type { AlarmFilterQuery } from "@/types/alarm.type";
 
@@ -153,5 +154,16 @@ export const QUERY_KEYS = {
   MANAGEMENT_HISTORY: {
     GET_HISTORY: (payload: MGHistoryRequestBody) =>
       ["management-history", "get-management-history", payload] as const,
+  },
+  MANAGEMENT_GRAPH: {
+    GET_REALTIME_INFO: (queryParams: MGRealtimeGraphInfoQueryParams) =>
+      [
+        "management-graph",
+        "management-graph-info",
+        {
+          ...queryParams,
+          pointIds: [...queryParams.pointIds],
+        },
+      ] as const,
   },
 } as const;

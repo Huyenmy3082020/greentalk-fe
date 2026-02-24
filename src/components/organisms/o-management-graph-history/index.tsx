@@ -5,8 +5,6 @@ import { useTranslation } from "react-i18next";
 import { useMediaQuery } from "usehooks-ts";
 import { useShallow } from "zustand/shallow";
 
-import { OGraphHistoryAiChart, OGraphHistoryPiChart } from "../o-management-graph-chart";
-
 import { OManagementGraphHistoryHeader } from "./o-management-graph-history-header";
 import { OManagementGraphHistoryStats } from "./o-management-graph-history-stats";
 import { EMPTY_HISTORY_RESPONSE } from "./o-management-graph-history.constant";
@@ -14,6 +12,8 @@ import {
   buildManagementHistoryCharts,
   buildManagementHistoryParams,
 } from "./o-management-graph-history.helper";
+import { OManagementHistoryAiChart } from "./o-management-history-ai-chart";
+import { OManagementHistoryPiChart } from "./o-management-history-pi-chart";
 
 import type HighchartsReact from "highcharts-react-official";
 
@@ -185,7 +185,7 @@ export const OManagementGraphHistory = ({ selectedPoints }: Props) => {
                 periods={zoomPeriods}
               />
             </div>
-            <OGraphHistoryAiChart
+            <OManagementHistoryAiChart
               chartRef={aiChartRef}
               data={chartData.ai}
               period={period}
@@ -211,7 +211,7 @@ export const OManagementGraphHistory = ({ selectedPoints }: Props) => {
                 periods={zoomPeriods}
               />
             </div>
-            <OGraphHistoryPiChart
+            <OManagementHistoryPiChart
               chartRef={piChartRef}
               data={chartData.pi}
               period={period}

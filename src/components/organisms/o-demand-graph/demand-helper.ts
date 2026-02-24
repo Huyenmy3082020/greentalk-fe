@@ -1,4 +1,4 @@
-import type { DemandPointSelect, DemandResponse } from "@/types";
+import type { DemandResponse } from "@/types";
 
 /**
  * Merge multiple alert level arrays by taking the MAX value at each index
@@ -614,13 +614,3 @@ export function findMatchingTime(timeOptions: string[], currentTime: string): st
   const matchedTime = timeOptions.find((option) => option.includes(currentTime));
   return matchedTime || timeOptions[0] || "";
 }
-
-/**
- * Filter points that are marked as favorite
- * @param points - List of points
- * @returns List of favorite points
- */
-export const getFavoritePoints = (points?: DemandPointSelect[]) => {
-  if (!points) return [];
-  return points.filter((point) => point.isFavorite);
-};

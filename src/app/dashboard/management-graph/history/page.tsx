@@ -1,8 +1,8 @@
 import React from "react";
 import { useShallow } from "zustand/shallow";
 
-import { OManagementGraphHistory } from "@/components/organisms/o-management-graph";
-import { getFavoritePoints } from "@/components/organisms/o-management-graph/o-management-graph-history/o-management-graph-history.helper";
+import { getFavoritePoints } from "@/components/molecules/m-popup/m-point-select-popup";
+import { OManagementGraphHistory } from "@/components/organisms/o-management-graph-history";
 import { useGetFavoritePointConfig } from "@/services/hooks";
 import { usePointSelectStore } from "@/stores";
 import { MenuId } from "@/types";

@@ -7,10 +7,8 @@ import { useShallow } from "zustand/shallow";
 // import { generateMockSeriesData, MOCK_DATA_CARDS } from "./mock";
 import { SERIES_COLORS } from "./mock";
 
-import {
-  getFavoritePoints,
-  getRoundedTime30,
-} from "@/components/organisms/o-demand-graph/demand-helper";
+import { getFavoritePoints } from "@/components/molecules/m-popup/m-point-select-popup";
+import { getRoundedTime30 } from "@/components/organisms/o-demand-graph/demand-helper";
 import {
   OTrendGraphChart,
   OTrendGraphControls,
