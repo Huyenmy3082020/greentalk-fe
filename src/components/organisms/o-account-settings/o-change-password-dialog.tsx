@@ -6,6 +6,9 @@ import { useTranslation } from "react-i18next";
 
 import { changePasswordSchema, type ChangePasswordFormData } from "./o-account-settings-schema";
 
+import type { ApiResponse } from "@/types";
+import type { AxiosError } from "axios";
+
 import { AButton } from "@/components/atoms/a-button";
 import { ButtonText, Subtitle1 } from "@/components/atoms/a-typography";
 import { MInputPassword } from "@/components/molecules/m-input-password";
@@ -77,7 +80,17 @@ export const OChangePasswordDialog = ({ open, onOpenChange }: ChangePasswordDial
         },
       );
     } catch (error) {
-      console.error("Error updating password:", error);
+      const axiosError = error as AxiosError<ApiResponse<null>>;
+      const responseData = axiosError.response?.data;
+      const invalidField = responseData?.invalidField as keyof ChangePasswordFormData | undefined;
+
+      if (invalidField && invalidField in form.getValues()) {
+        form.setError(invalidField, {
+          type: "server",
+          message: responseData?.message || t("changePassword.validation.serverError"),
+        });
+        form.setFocus(invalidField);
+      }
     }
   };
 

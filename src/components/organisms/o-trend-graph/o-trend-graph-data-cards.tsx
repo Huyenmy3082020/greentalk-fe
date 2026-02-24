@@ -1,41 +1,37 @@
+import { SERIES_COLORS } from "@/app/dashboard/trend-graph/view/mock";
 import { Body2, H6 } from "@/components/atoms/a-typography";
 import { Card, CardContent } from "@/components/ui/card";
 
-interface DataCard {
-  label: string;
-  value: string;
+export interface DataCard {
+  label?: string;
+  value?: string;
   color: string;
 }
 
 interface OTrendGraphDataCardsProps {
-  cards: DataCard[];
+  cards?: DataCard[];
 }
 
-export const OTrendGraphDataCards = ({ cards }: OTrendGraphDataCardsProps) => {
+const TOTAL_CARDS = 8;
+
+export const OTrendGraphDataCards = ({ cards = [] }: OTrendGraphDataCardsProps) => {
+  const paddedCards: DataCard[] = Array.from(
+    { length: TOTAL_CARDS },
+    (_, i) => cards[i] ?? { color: SERIES_COLORS[i % SERIES_COLORS.length] },
+  );
+
   return (
-    <div className="grid grid-cols-4 gap-4 bg-white p-4">
-      {/* Row 1: Data cards with label + value */}
-      {cards.map((card, index) => (
-        <Card key={`chart-${index}`} className="shadow-sm overflow-hidden py-0 gap-0">
+    <div className="grid grid-cols-4 gap-4 bg-white py-4">
+      {paddedCards.map((card, index) => (
+        <Card key={index} className="shadow-sm overflow-hidden py-0 gap-0">
           <CardContent className="flex items-stretch p-3 h-[60px]">
             <div className="w-1 rounded-full mr-3" style={{ backgroundColor: card.color }} />
-            <div className="flex flex-col justify-center">
-              <Body2 className="text-muted-foreground">{card.label}</Body2>
-              <H6 className="text-foreground font-bold">{card.value}</H6>
-            </div>
-            <div className="flex-1" />
-          </CardContent>
-        </Card>
-      ))}
-      {/* Row 2: Mini chart placeholder cards */}
-      {cards.map((card, index) => (
-        <Card key={`chart-${index}`} className="shadow-sm overflow-hidden py-0 gap-0">
-          <CardContent className="flex items-stretch p-3 h-[60px]">
-            <div className="w-1 rounded-full mr-3" style={{ backgroundColor: card.color }} />
-            <div className="flex flex-col justify-center">
-              <Body2 className="text-muted-foreground">{card.label}</Body2>
-              <H6 className="text-foreground font-bold">{card.value}</H6>
-            </div>
+            {card.label && (
+              <div className="flex flex-col justify-center">
+                <Body2 className="text-muted-foreground">{card.label}</Body2>
+                <H6 className="text-foreground font-bold">{card.value}</H6>
+              </div>
+            )}
             <div className="flex-1" />
           </CardContent>
         </Card>

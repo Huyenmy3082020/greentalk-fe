@@ -16,7 +16,9 @@ export const emailAlarmConfigSchema = (t: TFunction) =>
       .string()
       .max(256, { message: t("validation.emailMaxLength", { ns: "account" }) })
       .refine(
-        (val) => val === "" || /^[a-z0-9][-a-z0-9._']*[a-z0-9]@[a-z0-9.-]+\.[a-z]{2,}$/.test(val),
+        (val) =>
+          val === "" ||
+          /^[a-zA-Z0-9\-_."*!#$%&'+/=?^`{|}]+@[a-zA-Z0-9\-_."*!#$%&'+/=?^`{|}]+$/.test(val),
         {
           message: t("validation.emailInvalid", { ns: "account" }),
         },

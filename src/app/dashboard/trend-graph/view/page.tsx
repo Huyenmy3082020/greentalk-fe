@@ -1,142 +1,199 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import React, { useCallback, useEffect, useMemo, useState } from "react";
+import { useShallow } from "zustand/shallow";
 
+// Mock data kept for reference/fallback — uncomment to use
+// import { generateMockSeriesData, MOCK_DATA_CARDS } from "./mock";
+import { SERIES_COLORS } from "./mock";
+
+import {
+  getFavoritePoints,
+  getRoundedTime30,
+} from "@/components/organisms/o-demand-graph/demand-helper";
 import {
   OTrendGraphChart,
   OTrendGraphControls,
   OTrendGraphDataCards,
   type TrendSeriesConfig,
 } from "@/components/organisms/o-trend-graph";
-
-// ── Series colors matching Figma ──────────────────────────────
-const SERIES_COLORS = [
-  "#00c950", // テスト1: green (Figma: green/500)
-  "#14b8a6", // テスト2: teal  (Figma: teal/500)
-  "#3b82f6", // テスト3: blue  (Figma: blue/500)
-  "#84cc16", // テスト4: lime  (Figma: lime/500)
-];
-
-// ── Mock data generator following docs.md logic ──────────────
-/**
- * Generate realistic trend data for 4 series:
- * - テスト1 (kW): 50,000 – 180,000 range (power consumption)
- * - テスト2 (kW): 60,000 – 200,000 range (power generation)
- * - テスト3 (A):  200 – 1,800 range   (current)
- * - テスト4 (V):  3,000 – 18,000 range (voltage)
- *
- * Points 1-4 all on LEFT per docs.md (index 0-3 < 4 → opposite: false)
- * But Figma shows Points 3-4 on RIGHT, so we expose yGroupMode for flexibility.
- *
- * Time range: ~3 hours of data at 10-second intervals
- * Navigator shows full range, chart zooms to last 10 minutes by default
- */
-const generateMockSeriesData = (): TrendSeriesConfig[] => {
-  const now = Date.now();
-  const intervalMs = 10_000; // 10 seconds
-  const totalPoints = 1080; // 3 hours = 10800s / 10s = 1080 points
-
-  const wave = (
-    i: number,
-    base: number,
-    amplitude: number,
-    frequency: number,
-    phase: number,
-  ): number => {
-    // Smooth compound sine — no random noise
-    const primary = Math.sin((i / frequency) * Math.PI * 2 + phase);
-    const secondary = 0.3 * Math.sin((i / frequency) * Math.PI * 4 + phase + 1);
-    return base + amplitude * (primary + secondary);
-  };
-
-  const makeData = (
-    base: number,
-    amplitude: number,
-    frequency: number,
-    phase: number,
-  ): [number, number][] =>
-    Array.from({ length: totalPoints }, (_, i) => [
-      now - (totalPoints - i) * intervalMs,
-      Math.round(wave(i, base, amplitude, frequency, phase)),
-    ]);
-
-  return [
-    {
-      name: "テスト1",
-      color: SERIES_COLORS[0],
-      unit: "kW",
-      data: makeData(120000, 60000, 80, 0),
-    },
-    {
-      name: "テスト2",
-      color: SERIES_COLORS[1],
-      unit: "kW",
-      data: makeData(130000, 70000, 100, Math.PI / 3),
-    },
-    {
-      name: "テスト3",
-      color: SERIES_COLORS[2],
-      unit: "A",
-      data: makeData(1000, 700, 60, Math.PI / 2),
-    },
-    {
-      name: "テスト4",
-      color: SERIES_COLORS[3],
-      unit: "V",
-      data: makeData(10000, 7000, 90, Math.PI),
-    },
-  ];
-};
-
-// ── Data cards with latest values ─────────────────────────────
-const MOCK_DATA_CARDS = [
-  { label: "テスト1", value: "17123.5kW", color: SERIES_COLORS[0] },
-  { label: "テスト2", value: "15000kW", color: SERIES_COLORS[1] },
-  { label: "テスト3", value: "500A", color: SERIES_COLORS[2] },
-  { label: "テスト4", value: "10580V", color: SERIES_COLORS[3] },
-];
+import { useDemandPointsSelectQuery } from "@/services/hooks";
+import { usePointGroupQuery } from "@/services/hooks/use-point-group";
+import { useTrendGraph } from "@/services/hooks/use-trend-graph";
+import { usePointSelectStore } from "@/stores";
+import { MenuId, type TrendResponse } from "@/types";
 
 export default function TrendGraphPage() {
+  const { mutate: getTrendData } = useTrendGraph();
   const [timeMode, setTimeMode] = useState<"current" | "past">("current");
   const [selectedTime, setSelectedTime] = useState("");
   const [openPointSelectPopup, setOpenPointSelectPopup] = useState(false);
   const [displayMethod, setDisplayMethod] = useState<"pointSelect" | "pointGroup">("pointSelect");
   const [selectedPointGroup, setSelectedPointGroup] = useState("");
+  const [trendData, setTrendData] = useState<TrendResponse | null>(null);
+  const [yGroupMode, setYGroupMode] = useState<"point" | "unit">("point");
 
-  const mockSeriesData = useMemo(() => generateMockSeriesData(), []);
+  const { pointsByScreen, hasInitFavoriteByScreen, addPointsByScreen } = usePointSelectStore(
+    useShallow((state) => ({
+      pointsByScreen: state.pointsByScreen,
+      hasInitFavoriteByScreen: state.hasInitFavoriteByScreen,
+      addPointsByScreen: state.addPointsByScreen,
+    })),
+  );
+  const pointSelectedList = React.useMemo(
+    () => pointsByScreen[MenuId.TREND]?.selectedPoints ?? [],
+    [pointsByScreen],
+  );
+
+  const { data: favoritePointData, isLoading: isFavoriteLoading } = useDemandPointsSelectQuery({
+    queryParams: { demandType: MenuId.TREND },
+  });
+
+  const activePoints = useMemo(() => {
+    if (pointSelectedList && pointSelectedList.length > 0) {
+      return pointSelectedList;
+    }
+    if (favoritePointData.length > 0) {
+      return getFavoritePoints(favoritePointData);
+    }
+    return [];
+  }, [pointSelectedList, favoritePointData]);
+
+  useEffect(() => {
+    if (
+      !hasInitFavoriteByScreen[MenuId.TREND] &&
+      !isFavoriteLoading &&
+      favoritePointData.length > 0
+    ) {
+      const favoritePoints = getFavoritePoints(favoritePointData);
+      addPointsByScreen(MenuId.TREND, favoritePoints);
+    }
+  }, [hasInitFavoriteByScreen, favoritePointData, isFavoriteLoading, addPointsByScreen]);
+
+  const { data: pointGroups } = usePointGroupQuery();
+
+  const pointGroupOptions = useMemo(
+    () => pointGroups?.map((group) => ({ value: String(group.id), label: group.name })) || [],
+    [pointGroups],
+  );
+
+  const effectivePointGroup = selectedPointGroup || pointGroupOptions[0]?.value || "";
+
+  const timeOptions = useMemo(
+    () =>
+      trendData?.arrayOldCycleVal?.map((val, index) => ({
+        value: val,
+        label: trendData?.arrayOldCycleTxt?.[index] || val,
+      })) || [],
+    [trendData],
+  );
+
+  const handleTimeModeChange = useCallback(
+    (newMode: "current" | "past") => {
+      setTimeMode(newMode);
+      if (newMode === "past") {
+        const arrayOldCycleTxt = trendData?.arrayOldCycleTxt || [];
+        const arrayOldCycleVal = trendData?.arrayOldCycleVal || [];
+        const roundedTime = getRoundedTime30();
+        const matchedIndex = arrayOldCycleTxt.findIndex((txt) => txt.includes(roundedTime));
+        if (matchedIndex >= 0) {
+          setSelectedTime(arrayOldCycleVal[matchedIndex]);
+        } else {
+          setSelectedTime(arrayOldCycleVal[0] || "");
+        }
+      }
+    },
+    [trendData],
+  );
+
+  /**
+   * Transform API listPointData into TrendSeriesConfig[] for the chart.
+   * Each PointData contains listPoint with {time, value} entries.
+   */
+  const seriesData: TrendSeriesConfig[] = useMemo(() => {
+    if (!trendData?.listPointData?.length) return [];
+    return trendData.listPointData.map((point, index) => ({
+      name: point.pointName,
+      color: point.color || SERIES_COLORS[index % SERIES_COLORS.length],
+      unit: point.unitName,
+      hasData: point.listPoint.length + point.listPointNA.length > 0,
+      data: point.listPoint.map(
+        (dp) => [new Date(dp.time).getTime(), dp.value] as [number, number | null],
+      ),
+      naData: point.listPointNA.map((dp) => [new Date(dp.time).getTime(), null] as [number, null]),
+    }));
+  }, [trendData]);
+
+  /**
+   * Transform API listPointData into data cards.
+   * Shows pointName, lastValue + unitName, and color.
+   */
+  const dataCards = useMemo(() => {
+    if (!trendData?.listPointData?.length) return [];
+    return trendData.listPointData.map((point, index) => ({
+      label: point.pointName,
+      value: point.lastValue ? `${point.lastValue}${point.unitName}` : "---",
+      color: point.color || SERIES_COLORS[index % SERIES_COLORS.length],
+    }));
+  }, [trendData]);
+
+  const fetchTrendData = useCallback(() => {
+    const pointIdList =
+      displayMethod === "pointGroup" ? "" : activePoints.map((p) => p.pointId).join(", ");
+
+    getTrendData(
+      {
+        pointIdList,
+        groupId: displayMethod === "pointGroup" ? Number(effectivePointGroup) : null,
+        toDate: timeMode === "past" && selectedTime ? selectedTime : "",
+      },
+      {
+        onSuccess: (response) => {
+          setTrendData(response.data);
+        },
+      },
+    );
+  }, [getTrendData, displayMethod, activePoints, effectivePointGroup, timeMode, selectedTime]);
+
+  const isDataReady = displayMethod === "pointGroup" ? !!effectivePointGroup : !isFavoriteLoading;
+
+  useEffect(() => {
+    if (isDataReady) {
+      fetchTrendData();
+    }
+  }, [isDataReady]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const handleDisplayClick = () => {
-    // TODO: API refetch
+    fetchTrendData();
   };
-
-  const pointGroupOptions = [{ value: "1", label: "サブグループテスト用1" }];
 
   return (
     <div className="flex flex-col gap-4">
-      {/* Controls */}
       <OTrendGraphControls
         timeMode={timeMode}
         selectedTime={selectedTime}
-        timeOptions={[]}
-        onTimeModeChange={setTimeMode}
+        timeOptions={timeOptions}
+        onTimeModeChange={handleTimeModeChange}
         onTimeChange={setSelectedTime}
         onDisplayClick={handleDisplayClick}
         openPointSelectPopup={openPointSelectPopup}
         setOpenPointSelectPopup={setOpenPointSelectPopup}
-        lastUpdatedDate="2025-12-11"
-        lastUpdatedTime="18:10:00"
+        lastUpdatedDate={trendData?.lastDate.split(" ")[0]}
+        lastUpdatedTime={trendData?.nowTimeTo.split(" ")[1]}
         displayMethod={displayMethod}
         onDisplayMethodChange={setDisplayMethod}
         pointGroupOptions={pointGroupOptions}
-        selectedPointGroup={selectedPointGroup}
+        selectedPointGroup={effectivePointGroup}
         onPointGroupChange={setSelectedPointGroup}
       />
 
-      {/* Data Cards */}
-      <OTrendGraphDataCards cards={MOCK_DATA_CARDS} />
+      <OTrendGraphDataCards cards={dataCards} />
 
-      {/* Chart — "point" mode: each series has its own Y axis */}
-      <OTrendGraphChart seriesData={mockSeriesData} yGroupMode="point" />
+      <OTrendGraphChart
+        seriesData={seriesData}
+        yGroupMode={yGroupMode}
+        onYGroupModeChange={setYGroupMode}
+      />
     </div>
   );
 }

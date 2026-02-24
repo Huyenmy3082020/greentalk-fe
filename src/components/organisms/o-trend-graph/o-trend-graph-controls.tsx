@@ -1,10 +1,12 @@
 import { useTranslation } from "react-i18next";
 
 import { AButton } from "@/components/atoms/a-button";
+import { ARadio, ARadioItem } from "@/components/atoms/a-radio";
 import { ASelect } from "@/components/atoms/a-select/a-select";
 import { Body2, H5, Subtitle1 } from "@/components/atoms/a-typography";
 import { MPointSelectPopup } from "@/components/molecules/m-popup/m-point-select-popup";
 import { MSelectHour } from "@/components/molecules/m-select-hour/m-select-hour";
+import { MAX_SELECTED_POINTS_TREND } from "@/lib/constants";
 
 interface OTrendGraphControlsProps {
   timeMode: "current" | "past";
@@ -51,7 +53,7 @@ export const OTrendGraphControls = ({
         <Subtitle1 className="text-muted-foreground font-semibold mb-1">
           {t("lastUpdated")}
         </Subtitle1>
-        <Body2 className="text-foreground">{lastUpdatedDate ?? "----/--/--"}</Body2>
+        <Subtitle1 className="text-foreground">{lastUpdatedDate ?? "----/--/--"}</Subtitle1>
         <H5 className="text-primary font-bold">{lastUpdatedTime ?? "--:--:--"}</H5>
       </div>
 
@@ -63,27 +65,19 @@ export const OTrendGraphControls = ({
         <Subtitle1 className="text-muted-foreground font-semibold mb-3">
           {t("displayTime")}
         </Subtitle1>
-        <div className="flex flex-col gap-2">
+        <ARadio
+          value={timeMode}
+          onValueChange={(val) => onTimeModeChange(val as "current" | "past")}
+          className="gap-2"
+        >
           {/* Row 1: 現在 radio alone */}
           <div className="flex items-center gap-3">
-            <input
-              type="radio"
-              name="timeMode"
-              checked={timeMode === "current"}
-              onChange={() => onTimeModeChange("current")}
-              className="accent-primary w-4 h-4"
-            />
+            <ARadioItem value="current" id="timeMode-current" />
             <Body2>{t("current")}</Body2>
           </div>
           {/* Row 2: 過去 radio + time select + 表示 button */}
           <div className="flex items-center gap-3">
-            <input
-              type="radio"
-              name="timeMode"
-              checked={timeMode === "past"}
-              onChange={() => onTimeModeChange("past")}
-              className="accent-primary w-4 h-4"
-            />
+            <ARadioItem value="past" id="timeMode-past" />
             <Body2>{t("past")}</Body2>
             <MSelectHour
               label={t("time")}
@@ -100,7 +94,7 @@ export const OTrendGraphControls = ({
               {t("display")}
             </AButton>
           </div>
-        </div>
+        </ARadio>
       </div>
 
       {/* Divider */}
@@ -111,32 +105,24 @@ export const OTrendGraphControls = ({
         <Subtitle1 className="text-muted-foreground font-semibold mb-3">
           {t("displayMethod")}
         </Subtitle1>
-        <div className="flex flex-col gap-3">
+        <ARadio
+          value={displayMethod}
+          onValueChange={(val) => onDisplayMethodChange(val as "pointSelect" | "pointGroup")}
+        >
           {/* Row 1: ポイント選択 */}
           <div className="flex items-center gap-3">
-            <input
-              type="radio"
-              name="displayMethod"
-              checked={displayMethod === "pointSelect"}
-              onChange={() => onDisplayMethodChange("pointSelect")}
-              className="accent-primary w-4 h-4"
-            />
+            <ARadioItem value="pointSelect" id="displayMethod-pointSelect" />
             <MPointSelectPopup
               isFavorite
               open={openPointSelectPopup}
               onOpenChange={setOpenPointSelectPopup}
-              maxPointSelected={8}
+              maxPointSelected={MAX_SELECTED_POINTS_TREND}
+              isCheckUnit={false}
             />
           </div>
           {/* Row 2: ポイントグループ */}
           <div className="flex items-center gap-3">
-            <input
-              type="radio"
-              name="displayMethod"
-              checked={displayMethod === "pointGroup"}
-              onChange={() => onDisplayMethodChange("pointGroup")}
-              className="accent-primary w-4 h-4"
-            />
+            <ARadioItem value="pointGroup" id="displayMethod-pointGroup" />
             <ASelect
               label={t("pointGroup")}
               options={pointGroupOptions}
@@ -148,7 +134,7 @@ export const OTrendGraphControls = ({
               disabled={displayMethod !== "pointGroup"}
             />
           </div>
-        </div>
+        </ARadio>
       </div>
     </div>
   );
