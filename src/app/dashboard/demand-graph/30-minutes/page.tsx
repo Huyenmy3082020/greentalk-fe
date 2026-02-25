@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useMemo, useState } from "react";
+import React, { useCallback, useEffect, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useShallow } from "zustand/shallow";
 
@@ -27,6 +27,11 @@ export default function DemandGraph30MinutesPage() {
   const { t } = useTranslation("demand-graph");
   const [timeMode, setTimeMode] = useState<"current" | "past">("current");
   const [selectedTime, setSelectedTime] = useState("");
+  const [plotArea, setPlotArea] = useState<{ plotLeft: number; plotWidth: number } | null>(null);
+
+  const handlePlotAreaChange = useCallback((plotLeft: number, plotWidth: number) => {
+    setPlotArea({ plotLeft, plotWidth });
+  }, []);
   const { pointsByScreen, hasInitFavoriteByScreen, addPointsByScreen } = usePointSelectStore(
     useShallow((state) => ({
       pointsByScreen: state.pointsByScreen,
@@ -44,14 +49,16 @@ export default function DemandGraph30MinutesPage() {
   });
 
   const activePoints = useMemo(() => {
-    if (pointSelectedList && pointSelectedList.length > 0) {
+    // Once the store has been initialized, only use the store's selected points
+    if (hasInitFavoriteByScreen[MenuId.DEMAND_30]) {
       return pointSelectedList;
     }
+    // Before init, fall back to favorite points from API
     if (favoritePointData.length > 0) {
       return getFavoritePoints(favoritePointData);
     }
     return [];
-  }, [pointSelectedList, favoritePointData]);
+  }, [pointSelectedList, favoritePointData, hasInitFavoriteByScreen]);
 
   useEffect(() => {
     if (
@@ -84,11 +91,11 @@ export default function DemandGraph30MinutesPage() {
   const { data: oldCycleDemandTime } = useOldCycleDemandQuery(
     {
       demandType: MenuId.DEMAND_30,
-      pointIds: pointSelectedList?.map((point) => point.pointId) || [],
+      pointIds: activePoints.map((point) => point.pointId) || [],
       typeGraph: timeMode === "past" ? 1 : 0,
     } as OldCycleDemandQueryParams,
     {
-      enabled: isDataReady && (pointSelectedList?.length ?? 0) > 0,
+      enabled: isDataReady,
     },
   );
 
@@ -126,7 +133,6 @@ export default function DemandGraph30MinutesPage() {
       setSelectedTime(arrayOldCycleVal[0] || "");
     }
   }, [oldCycleDemandTime, timeMode, selectedTime]);
-  /* eslint-enable */
 
   const mergedAlertLevels = useMemo(() => {
     const alertLevelArrays = [
@@ -202,14 +208,25 @@ export default function DemandGraph30MinutesPage() {
 
       <div className="bg-white p-4 rounded-lg shadow-sm space-y-4">
         {/* Chart Section */}
-        <div className="">
+        <div
+          style={{
+            visibility: activePoints.length > 0 ? "visible" : "hidden",
+          }}
+        >
           {/* Chart */}
           {/* [MOCK] Uncomment để dùng mock: data={mockData} */}
-          <ODemandGraphChart data={demandTime} duration={30} computedSums={computedSums} />
+          <ODemandGraphChart
+            data={demandTime}
+            duration={30}
+            computedSums={computedSums}
+            onPlotAreaChange={handlePlotAreaChange}
+          />
         </div>
         {/* Status Strip */}
         <ODemandGraphStatusStrip
           duration={30}
+          plotLeft={plotArea?.plotLeft}
+          plotWidth={plotArea?.plotWidth}
           alertLevelArrays={[
             demandTime?.arrayAlertLevel1 || [],
             demandTime?.arrayAlertLevel2 || [],

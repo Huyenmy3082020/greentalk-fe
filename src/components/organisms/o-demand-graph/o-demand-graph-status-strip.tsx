@@ -47,7 +47,12 @@ export const ODemandGraphStatusStrip = ({
   duration,
   alertLevelArrays,
   unit = "",
-}: DemandGraphStatusStripProps) => {
+  plotLeft,
+  plotWidth,
+}: DemandGraphStatusStripProps & {
+  plotLeft?: number;
+  plotWidth?: number;
+}) => {
   const { t } = useTranslation("demand-graph");
 
   // Legend items for the status bar
@@ -74,7 +79,7 @@ export const ODemandGraphStatusStrip = ({
   const cellWidth = `${100 / totalCells}%`;
 
   return (
-    <div className="px-10 pb-4 rounded-lg">
+    <div className="pb-4 rounded-lg" style={{ paddingLeft: plotLeft ?? 40, paddingRight: 16 }}>
       <Caption className="text-foreground mb-2">{t("statusChangeGraph")}</Caption>
 
       {/* Legend */}
@@ -88,7 +93,10 @@ export const ODemandGraphStatusStrip = ({
       </div>
 
       {/* Status Bar */}
-      <div className="flex h-6 w-full mt-2 border border-border rounded overflow-hidden">
+      <div
+        className="flex h-6 mt-2 border border-border rounded overflow-hidden"
+        style={{ width: plotWidth ?? "100%" }}
+      >
         {mergedLevels.map((level, idx) => {
           const statusType = levelToStatusType(level);
           return (
