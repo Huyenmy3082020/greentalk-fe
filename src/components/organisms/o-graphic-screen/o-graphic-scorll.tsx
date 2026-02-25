@@ -24,6 +24,7 @@ export function ScrollText({ data }: { data: ScrollTextGraphicItem }) {
 
     overflow: "hidden",
     whiteSpace: "nowrap",
+    zIndex: data.stackingOrder ?? 0,
   };
 
   return (

@@ -14,6 +14,7 @@ export function StaticText({ data }: { data: StaticTextGraphicItem }) {
         backgroundColor: data.backgroundEnable === "1" ? data.backgroundColor : undefined,
         border: data.borderEnable === "1" ? `1px solid ${data.borderColor}` : undefined,
         zIndex: data.stackingOrder ?? 0,
+        borderStyle: data.borderType === 2 ? "solid" : "dashed",
       }}
     >
       {data.textValue}

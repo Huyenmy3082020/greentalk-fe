@@ -20,5 +20,10 @@
   "zoom": "Zoom",
   "selectTime": "時間を選択",
   "selectGroup": "グループを選択",
-  "min": "分"
+  "min": "分",
+  "validation": {
+    "maxLength": "最大值は7文字以内にしてください。",
+    "integerOnly": "整数のみを入力してください。",
+    "invalidValue": "入力した値を確認してください。"
+  }
 }

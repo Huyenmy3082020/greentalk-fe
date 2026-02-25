@@ -103,7 +103,6 @@ export const OPointDetailMeasurement = ({ measurementInfo, pointStatus }: Measur
           </div>
 
           {/* Measurement Value and Measured/Set Value */}
-          {/* Measurement Value and Measured/Set Value */}
           <div className="flex h-full flex-1 flex-col justify-between gap-4">
             {/* Measurement Value */}
             <div className="flex flex-col gap-2">

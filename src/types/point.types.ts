@@ -184,8 +184,8 @@ export type PointDetailResponse = {
 
   alertInfo: PointAlertInfo;
 
-  pointLock: number | null;
-  pointSecession: number | null;
+  pointLock: PointOperationLock;
+  pointSecession: PointSecession;
 
   maxGenerateValue: string | null;
   minGenerateValue: string | null;
@@ -235,8 +235,8 @@ export type PointBasicInfo = {
   group2: string | null;
 };
 export type PointStatusInfo = {
-  pointLock: unknown | null;
-  pointSecession: number | null;
+  pointLock: PointOperationLock;
+  pointSecession: PointSecession;
 
   di1: PointStatus;
   di2: PointStatus;

@@ -18,7 +18,13 @@ function mapGraphicBase(item: GraphicObject): GraphicObjectBase {
 
     xpoint: item.xpoint,
     ypoint: item.ypoint,
-
+    borderType: item.borderType,
+    borderEnable: item.borderEnable || "0",
+    borderColor: item.borderColor,
+    backgroundEnable: item.backgroundEnable || "0",
+    autoSizeEnable: item.autoSizeEnable || "0",
+    valuePosition: item.valuePosition || 0,
+    backgroundColor: item.backgroundColor,
     width: item.width,
     height: item.height,
 

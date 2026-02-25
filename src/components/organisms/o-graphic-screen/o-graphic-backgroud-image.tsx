@@ -13,8 +13,12 @@ export function BackgroundImage({ data }: { data: BackgroundGraphicItem }) {
       alt=""
       className="absolute inset-0 z-0 w-full h-full"
       style={{
-        objectFit: data.aspectRatio === "1" ? "contain" : "cover",
+        objectFit: data.aspectRatio === "1" ? "contain" : "fill",
         zIndex: data.stackingOrder ?? 0,
+        borderColor: data.borderColor ?? "#000",
+        borderStyle: data.borderType === 2 ? "solid" : "dashed",
+        backgroundColor:
+          data.backgroundEnable === "1" ? (data.backgroundColor ?? "transparent") : "transparent",
       }}
     />
   );

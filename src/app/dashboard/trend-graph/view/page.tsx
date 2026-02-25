@@ -20,7 +20,7 @@ import {
 import { useDemandPointsSelectQuery } from "@/services/hooks";
 import { usePointGroupQuery } from "@/services/hooks/use-point-group";
 import { useTrendGraph } from "@/services/hooks/use-trend-graph";
-import { usePointSelectStore } from "@/stores";
+import { usePointSelectStore, useTrendGraphStore } from "@/stores";
 import { MenuId, type TrendResponse } from "@/types";
 
 export default function TrendGraphPage() {
@@ -31,7 +31,13 @@ export default function TrendGraphPage() {
   const [displayMethod, setDisplayMethod] = useState<"pointSelect" | "pointGroup">("pointSelect");
   const [selectedPointGroup, setSelectedPointGroup] = useState("");
   const [trendData, setTrendData] = useState<TrendResponse | null>(null);
-  const [yGroupMode, setYGroupMode] = useState<"point" | "unit">("point");
+
+  const { yGroupMode, setYGroupMode } = useTrendGraphStore(
+    useShallow((state) => ({
+      yGroupMode: state.yGroupMode,
+      setYGroupMode: state.setYGroupMode,
+    })),
+  );
 
   const { pointsByScreen, hasInitFavoriteByScreen, addPointsByScreen } = usePointSelectStore(
     useShallow((state) => ({
@@ -162,6 +168,13 @@ export default function TrendGraphPage() {
       fetchTrendData();
     }
   }, [isDataReady]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  // Poll every 60s in current mode to update chart data points
+  useEffect(() => {
+    if (timeMode !== "current" || !isDataReady) return;
+    const intervalId = setInterval(fetchTrendData, 60 * 1000);
+    return () => clearInterval(intervalId);
+  }, [timeMode, isDataReady, fetchTrendData]);
 
   const handleDisplayClick = () => {
     fetchTrendData();

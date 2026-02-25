@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 
-import { PointItem } from "./o-point-graphic-item";
+import { PointGraphicItem } from "./o-point-graphic-item";
 
 import type { GraphicGetPointStatusResponse, GraphicObject } from "@/types";
 
@@ -34,7 +34,7 @@ export const PointStatusLayer = ({ dataGraphicObjects, dataPointStatus }: Props)
         if (!status) return null;
 
         return (
-          <PointItem
+          <PointGraphicItem
             key={obj.graphicObjectId}
             obj={obj}
             status={status}
