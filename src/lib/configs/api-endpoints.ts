@@ -108,4 +108,7 @@ export const API_ENDPOINTS = {
   MANAGEMENT_HISTORY: {
     GET_MANAGEMENT_HISTORY: "/management-history/get-management-history",
   },
+  TREND: {
+    GET_TREND_DATA: "/trend/search",
+  },
 } as const;
