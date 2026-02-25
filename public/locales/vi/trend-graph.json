@@ -20,5 +20,10 @@
   "zoom": "Zoom",
   "selectTime": "Chọn thời gian",
   "selectGroup": "Chọn nhóm",
-  "min": "phút"
+  "min": "phút",
+  "validation": {
+    "maxLength": "Tối đa không quá 7 ký tự",
+    "integerOnly": "Vui lòng chỉ nhập số nguyên",
+    "invalidValue": "Vui lòng kiểm tra lại giá trị nhập"
+  }
 }

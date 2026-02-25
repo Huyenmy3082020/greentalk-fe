@@ -1,10 +1,22 @@
+import { zodResolver } from "@hookform/resolvers/zod";
 import Highcharts from "highcharts/highstock";
-import HighchartsReact from "highcharts-react-official";
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef } from "react";
+import { Controller, useForm } from "react-hook-form";
 import { useTranslation } from "react-i18next";
+import { z } from "zod";
+import { useShallow } from "zustand/shallow";
 
+import type HighchartsReact from "highcharts-react-official";
+
+import {
+  AChartWrapper,
+  getStockNavigatorOptions,
+  getStockScrollbarOptions,
+} from "@/components/atoms/a-chart";
+import { AField, AFieldError } from "@/components/atoms/a-field";
 import { AInput } from "@/components/atoms/a-input/a-input";
 import { ASelect } from "@/components/atoms/a-select/a-select";
+import { useTrendGraphStore } from "@/stores";
 
 export interface TrendSeriesConfig {
   name: string;
@@ -207,49 +219,44 @@ const getTrendChartOptions = (
     tooltip: {
       shared: true,
       useHTML: true,
-      headerFormat:
-        '<span style="font-size:12px;font-weight:bold">{point.key:%H:%M:%S}</span><br/>',
-      pointFormat:
-        '<span style="color:{series.color}">●</span> {series.name}: <b>{point.y:.1f}</b><br/>',
+      backgroundColor: "#ffffff",
+      borderColor: "#e2e8f0",
+      borderRadius: 8,
+      shadow: true,
+      formatter() {
+        const points = this.points;
+        if (!points || points.length === 0) return false;
+        const time = Highcharts.dateFormat("%H:%M", this.x as number);
+        let html = `<span style="font-size:12px;font-weight:bold;display:block;margin-bottom:6px">${time}</span>`;
+        html += '<table style="border-spacing:4px 2px">';
+        points.forEach((p) => {
+          if (p.series.name.endsWith("N/A")) return;
+          const matchedSeries = seriesData.find((s) => s.name === p.series.name);
+          const unit = matchedSeries?.unit ?? "";
+          const value = p.y !== null && p.y !== undefined ? Highcharts.numberFormat(p.y, 3) : "N/A";
+          html += `<tr>
+            <td><span style="color:${p.series.color};font-size:14px">●</span></td>
+            <td style="padding-right:12px;color:#475569;font-size:12px">${p.series.name}</td>
+            <td style="text-align:right;font-weight:500;font-size:12px">${value}${unit}</td>
+          </tr>`;
+        });
+        html += "</table>";
+        return html;
+      },
     },
     rangeSelector: { enabled: false },
-    navigator: {
-      enabled: true,
+    navigator: getStockNavigatorOptions({
       height: 20,
       margin: 6,
-      series: { type: "line", lineWidth: 0, color: "transparent" },
-      xAxis: {
-        tickPixelInterval: 80,
-        labels: {
-          style: { fontSize: "11px", color: "#64748b" },
-          format: "{value:%H:%M}",
-        },
-      },
-      handles: {
-        backgroundColor: "#3b82f6",
-        borderColor: "#3b82f6",
-        width: 7,
-        height: 20,
-      },
-      outlineColor: "#cbd5e1",
-      outlineWidth: 1,
-      maskFill: "rgba(59,130,246,0.2)",
-    },
-    scrollbar: {
-      enabled: true,
-      height: 10,
-      barBorderRadius: 5,
-      barBorderWidth: 0,
-      barBackgroundColor: "#94a3b8",
-      buttonArrowColor: "transparent",
-      buttonBackgroundColor: "transparent",
-      buttonBorderWidth: 0,
-      trackBackgroundColor: "#e2e8f0",
-      trackBorderWidth: 0,
-      trackBorderRadius: 5,
-      rifleColor: "transparent",
-      margin: 2,
-    },
+      seriesColor: "transparent",
+      seriesFillColor: "transparent",
+      seriesLineWidth: 0,
+      handleHeight: 28,
+      showFirstLabel: true,
+      showLastLabel: true,
+      labelFormatter: (value) => Highcharts.dateFormat("%H:%M", value),
+    }),
+    scrollbar: getStockScrollbarOptions({}),
     series,
   };
 };
@@ -274,12 +281,29 @@ export const OTrendGraphChart = ({
   onYGroupModeChange,
 }: OTrendGraphChartProps) => {
   const { t } = useTranslation("trend-graph");
-  const chartRef = useRef<HighchartsReact.RefObject>(null);
-  const [activeZoom, setActiveZoom] = useState(10);
+  const chartRef = useRef<HighchartsReact.RefObject | null>(null);
 
-  const [scaleMode, setScaleMode] = useState<"auto" | "manual">("auto");
-  const [maxValue, setMaxValue] = useState("");
-  const [minValue, setMinValue] = useState("");
+  const {
+    scaleMode,
+    maxValue,
+    minValue,
+    zoomKey: activeZoom,
+    setScaleMode,
+    setMaxValue,
+    setMinValue,
+    setZoomKey: setActiveZoom,
+  } = useTrendGraphStore(
+    useShallow((state) => ({
+      scaleMode: state.scaleMode,
+      maxValue: state.maxValue,
+      minValue: state.minValue,
+      zoomKey: state.zoomKey,
+      setScaleMode: state.setScaleMode,
+      setMaxValue: state.setMaxValue,
+      setMinValue: state.setMinValue,
+      setZoomKey: state.setZoomKey,
+    })),
+  );
 
   const isManual = scaleMode === "manual";
   const maxScale = isManual && isValidNumber(maxValue) ? Number(maxValue) : null;
@@ -295,6 +319,52 @@ export const OTrendGraphChart = ({
   ];
 
   const allSeriesEmpty = seriesData.length === 0 || seriesData.every((s) => !s.hasData);
+
+  // Zod schema for scale inputs
+  const scaleSchema = useMemo(
+    () =>
+      z.object({
+        maxValue: z
+          .string()
+          .refine((v) => v.trim() === "" || v.length <= 7, t("validation.maxLength"))
+          .refine((v) => v.trim() === "" || /^-?\d+$/.test(v.trim()), t("validation.integerOnly"))
+          .refine(
+            (v) => v.trim() === "" || Number.isFinite(Number(v)),
+            t("validation.invalidValue"),
+          ),
+        minValue: z
+          .string()
+          .refine((v) => v.trim() === "" || v.length <= 7, t("validation.maxLength"))
+          .refine((v) => v.trim() === "" || /^-?\d+$/.test(v.trim()), t("validation.integerOnly"))
+          .refine(
+            (v) => v.trim() === "" || Number.isFinite(Number(v)),
+            t("validation.invalidValue"),
+          ),
+      }),
+    [t],
+  );
+
+  const scaleForm = useForm<z.infer<typeof scaleSchema>>({
+    resolver: zodResolver(scaleSchema),
+    mode: "onChange",
+    defaultValues: { maxValue, minValue },
+  });
+
+  // Sync form values → Zustand store
+  useEffect(() => {
+    const subscription = scaleForm.watch((values) => {
+      if (values.maxValue !== undefined) setMaxValue(values.maxValue);
+      if (values.minValue !== undefined) setMinValue(values.minValue);
+    });
+    return () => subscription.unsubscribe();
+  }, [scaleForm, setMaxValue, setMinValue]);
+
+  // Reset form when switching to auto mode
+  useEffect(() => {
+    if (!isManual) {
+      scaleForm.reset({ maxValue: "", minValue: "" });
+    }
+  }, [isManual, scaleForm]);
 
   const options = useMemo(
     () => getTrendChartOptions(seriesData, yGroupMode, maxScale, minScale),
@@ -323,17 +393,16 @@ export const OTrendGraphChart = ({
 
   /**
    * Handle scale mode change.
-   * When switching back to "auto", reset maxValue and minValue.
+   * When switching back to "auto", reset maxValue and minValue via store action.
    *
    * @param value - New scale mode ("auto" | "manual")
    */
-  const handleScaleModeChange = useCallback((value: string) => {
-    setScaleMode(value as "auto" | "manual");
-    if (value === "auto") {
-      setMaxValue("");
-      setMinValue("");
-    }
-  }, []);
+  const handleScaleModeChange = useCallback(
+    (value: string) => {
+      setScaleMode(value as "auto" | "manual");
+    },
+    [setScaleMode],
+  );
 
   /**
    * Handle graduation change (group axes by point or by unit).
@@ -358,10 +427,34 @@ export const OTrendGraphChart = ({
     setActiveZoom(minutes);
     const chart = chartRef.current?.chart;
     if (!chart) return;
+
+    const xAxis = chart.xAxis[0];
+
+    // Tick interval mapping: zoom level → label spacing
+    const tickIntervalMap: Record<number, number | undefined> = {
+      5: 30 * 1000, // 30 seconds
+      10: 60 * 1000, // 1 minute
+      30: 5 * 60 * 1000, // 5 minutes
+      0: undefined, // ALL → auto
+    };
+
+    const tickInterval = tickIntervalMap[minutes];
+    const labelFormat = minutes === 5 ? "{value:%H:%M:%S}" : "{value:%H:%M}";
+
+    xAxis.update(
+      {
+        tickInterval: tickInterval,
+        labels: {
+          format: labelFormat,
+          style: { color: "#475569", fontSize: "12px" },
+        },
+      },
+      false,
+    );
+
     if (minutes === 0) {
       chart.zoomOut();
     } else {
-      const xAxis = chart.xAxis[0];
       const extremes = xAxis.getExtremes();
       const max = extremes.dataMax ?? extremes.max ?? 0;
       xAxis.setExtremes(max - minutes * 60 * 1000, max);
@@ -392,25 +485,45 @@ export const OTrendGraphChart = ({
             className="w-[180px] bg-background-secondary"
             classNames={{ wrapper: "w-auto" }}
           />
-          <AInput
-            label={t("maxValue")}
-            variant="md"
-            className="w-[120px] bg-background-secondary"
-            classNames={{ wrapper: "w-auto" }}
-            value={maxValue}
-            onChange={(e) => setMaxValue(e.target.value)}
-            disabled={!isManual}
-            placeholder={isManual ? "Max" : ""}
+          <Controller
+            control={scaleForm.control}
+            name="maxValue"
+            render={({ field, fieldState }) => (
+              <AField data-invalid={fieldState.invalid} className="gap-1 w-auto">
+                <AInput
+                  {...field}
+                  label={t("maxValue")}
+                  variant="md"
+                  className="w-[120px] bg-background-secondary"
+                  classNames={{ wrapper: "w-auto" }}
+                  maxLength={7}
+                  disabled={!isManual}
+                  placeholder={isManual ? "Max" : ""}
+                  aria-invalid={fieldState.invalid}
+                />
+                {fieldState.error && <AFieldError>{fieldState.error.message}</AFieldError>}
+              </AField>
+            )}
           />
-          <AInput
-            label={t("minValue")}
-            variant="md"
-            className="w-[120px] bg-background-secondary"
-            classNames={{ wrapper: "w-auto" }}
-            value={minValue}
-            onChange={(e) => setMinValue(e.target.value)}
-            disabled={!isManual}
-            placeholder={isManual ? "Min" : ""}
+          <Controller
+            control={scaleForm.control}
+            name="minValue"
+            render={({ field, fieldState }) => (
+              <AField data-invalid={fieldState.invalid} className="gap-1 w-auto">
+                <AInput
+                  {...field}
+                  label={t("minValue")}
+                  variant="md"
+                  className="w-[120px] bg-background-secondary"
+                  classNames={{ wrapper: "w-auto" }}
+                  maxLength={7}
+                  disabled={!isManual}
+                  placeholder={isManual ? "Min" : ""}
+                  aria-invalid={fieldState.invalid}
+                />
+                {fieldState.error && <AFieldError>{fieldState.error.message}</AFieldError>}
+              </AField>
+            )}
           />
         </div>
         <div className="flex-1 flex items-center justify-center">
@@ -469,11 +582,11 @@ export const OTrendGraphChart = ({
 
       {!allSeriesEmpty && (
         <div className="w-full">
-          <HighchartsReact
+          <AChartWrapper
             highcharts={Highcharts}
             constructorType="stockChart"
             options={options}
-            ref={chartRef}
+            chartRef={chartRef}
           />
         </div>
       )}
