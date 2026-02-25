@@ -1,6 +1,11 @@
 {
   "selected": {
     "label": "グラフィック名称",
-    "link": "リンク先へ移動"
+    "link": "リンク先へ移動",
+    "control": "制御",
+    "lock": "ロック",
+    "unlock": "アンロック",
+    "secession": "セッション",
+    "restore": "復元"
   }
 }

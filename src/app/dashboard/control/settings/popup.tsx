@@ -131,11 +131,15 @@ export default function ControlSettingsPopupPage() {
             <H6>{t("sections.controlInfo.title")}</H6>
             <Card className="flex flex-col gap-0 rounded-lg border-0 p-0">
               <CardHeader className="grid grid-cols-4 items-center gap-x-4 bg-gray-100 px-4 py-2.5 rounded-t-[4px]">
-                <Subtitle1>{t("sections.controlInfo.controlResult")}</Subtitle1>
-                <Content1>{dataSuccess?.pointResult}</Content1>
+                {/* Control Result */}
+                <Subtitle1 className="col-span-1">
+                  {t("sections.controlInfo.controlResult")}
+                </Subtitle1>
+                <Content1 className="col-span-3">{dataSuccess?.pointResult}</Content1>
 
-                <Subtitle1>{t("sections.controlInfo.remarks")}</Subtitle1>
-                <Content1>{dataSuccess?.pointDetail}</Content1>
+                {/* Remarks */}
+                <Subtitle1 className="col-span-1">{t("sections.controlInfo.remarks")}</Subtitle1>
+                <Content1 className="col-span-3">{dataSuccess?.pointDetail}</Content1>
               </CardHeader>
 
               <CardContent className="grid grid-cols-2 px-4 py-3 bg-slate-50 rounded-b-[4px]">

@@ -29,6 +29,13 @@ export interface GraphicObjectBase {
 
   registTime: string;
   updateTime: string;
+  borderEnable: "0" | "1";
+  borderColor?: string;
+  borderType?: number;
+  backgroundEnable: "0" | "1";
+  autoSizeEnable: "0" | "1";
+  valuePosition: number;
+  backgroundColor?: string;
 }
 export interface TextStyleProps {
   textValue: string | null;
