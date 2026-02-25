@@ -20,5 +20,10 @@
   "zoom": "Zoom",
   "selectTime": "Select Time",
   "selectGroup": "Select Group",
-  "min": "min"
+  "min": "min",
+  "validation": {
+    "maxLength": "Maximum must not exceed 7 characters",
+    "integerOnly": "Please enter only integer",
+    "invalidValue": "Please check again entered value"
+  }
 }

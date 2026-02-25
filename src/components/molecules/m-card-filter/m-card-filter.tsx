@@ -18,7 +18,7 @@ export const MCardFilter = ({
   const { t } = useTranslation("common");
 
   return (
-    <ACollapsible open={open} onOpenChange={onOpenChange}>
+    <ACollapsible className="pt-3" open={open} onOpenChange={onOpenChange}>
       <Card className="flex-row rounded-2xl p-4 border-none items-end">
         <CardContent
           className={cn(

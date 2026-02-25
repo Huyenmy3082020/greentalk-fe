@@ -187,7 +187,7 @@ export const OPointSelectionDialog = ({
     <ADialog
       open={open}
       onOpenChange={onOpenChange}
-      className="w-full max-w-[1280px] sm:max-w-[1280px]"
+      className="w-full max-w-[90vw] sm:max-w-[640px] md:max-w-[900px] lg:max-w-[1100px] xl:max-w-[1280px] max-h-[85vh] overflow-y-auto"
       onCancel={handleCancel}
       onConfirm={handleConfirm}
       cancelText={t("pointSelection.cancel", "中止")}
