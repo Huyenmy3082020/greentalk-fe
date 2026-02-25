@@ -47,9 +47,9 @@ export const OTrendGraphControls = ({
   const { t } = useTranslation("trend-graph");
 
   return (
-    <div className="flex gap-4">
+    <div className="flex flex-col lg:flex-row gap-4">
       {/* Section 1: Last Updated */}
-      <div className="flex flex-col justify-center px-6 py-4 border-l-4 border-l-primary min-w-[320px] gap-4 rounded-lg border border-border bg-white">
+      <div className="flex flex-col justify-center px-6 py-4 border-l-4 border-l-primary gap-4 rounded-lg border border-border bg-white lg:min-w-[320px]">
         <Subtitle1 className="text-muted-foreground font-semibold">{t("lastUpdated")}</Subtitle1>
         <div>
           <Subtitle1 className="text-foreground">{lastUpdatedDate ?? "----/--/--"}</Subtitle1>
@@ -58,7 +58,7 @@ export const OTrendGraphControls = ({
       </div>
 
       {/* Section 2 + 3 */}
-      <div className="flex flex-1 rounded-lg border border-border bg-white overflow-hidden">
+      <div className="flex flex-col md:flex-row flex-1 rounded-lg border border-border bg-white overflow-hidden">
         {/* Section 2: Display Time */}
         <div className="flex flex-col justify-center px-6 py-4 flex-1">
           <Subtitle1 className="text-muted-foreground font-semibold mb-3">
@@ -75,7 +75,7 @@ export const OTrendGraphControls = ({
               <Body2>{t("current")}</Body2>
             </div>
             {/* Row 2: 過去 radio + time select + 表示 button */}
-            <div className="flex items-center gap-3">
+            <div className="flex flex-wrap items-center gap-3">
               <ARadioItem value="past" id="timeMode-past" />
               <Body2 className="w-[90px]">{t("past")}</Body2>
               <div className="flex items-center gap-2">
@@ -98,11 +98,11 @@ export const OTrendGraphControls = ({
           </ARadio>
         </div>
 
-        {/* Divider */}
-        <div className="w-px bg-border" />
+        {/* Divider: horizontal on mobile, vertical on md+ */}
+        <div className="h-px md:h-auto md:w-px bg-border" />
 
         {/* Section 3: Display Method */}
-        <div className="flex flex-col justify-center px-6 py-4 min-w-[280px]">
+        <div className="flex flex-col justify-center px-6 py-4 md:min-w-[280px]">
           <Subtitle1 className="text-muted-foreground font-semibold mb-3">
             {t("displayMethod")}
           </Subtitle1>

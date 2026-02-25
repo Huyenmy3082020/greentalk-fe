@@ -6,6 +6,7 @@ export const STORAGE_KEYS = {
   ALARM_LAST_FETCHED_AT: "alarm-last-fetched-at",
   MG_REAL_TIME_STORAGE: "mg-real-time-storage",
   MG_HISTORY_STORAGE: "mg-history-storage",
+  TREND_GRAPH_STORAGE: "trend-graph-storage",
   THEME: "theme",
   LANGUAGE: "language",
 } as const;

@@ -13,7 +13,7 @@ import {
 } from "@/components/organisms/o-point-detail/o-point-detail-individual-helper";
 import { AfterControlField } from "@/components/organisms/o-point-detail/o-point-detail-individual-render-after-control";
 import { settingValueSchema } from "@/components/organisms/o-point-detail/o-point-detail-individual-schema";
-import { Card, CardHeader } from "@/components/ui/card";
+import { Card } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
 import { searchParams } from "@/lib/configs";
 import {
@@ -137,34 +137,36 @@ export default function ControlSettingsPopupPage() {
               />
             </Card>
           </div>
-
           <div className="flex flex-col text-sm">
             <H6 className="text-base">{t("sections.controlInfo.title")}</H6>
 
-            <Card className="rounded-md border-0 p-0 mt-[2px]">
-              <CardHeader className="grid grid-cols-2 gap-x-4 bg-gray-100 px-3 py-2">
-                <div className="flex flex-col gap-1">
-                  <Subtitle1 className="text-sm">
-                    {t("sections.controlInfo.controlResult")}
-                  </Subtitle1>
-                  <Content1 className="text-base">
-                    {mapResultIndividual(isSuccess, isError, t)}
-                  </Content1>
-                </div>
+            <Card className="rounded-md border-0 overflow-hidden mt-[2px] p-0">
+              <div className="grid grid-cols-2 gap-x-4 bg-gray-50 px-3 pt-1 pb-2">
+                <Subtitle1 className="text-sm font-medium text-gray-800">
+                  {t("sections.controlInfo.controlResult")}
+                </Subtitle1>
 
-                <div className="flex flex-col gap-1">
-                  <Subtitle1 className="text-sm">{t("sections.controlInfo.remarks")}</Subtitle1>
-                  <Content1 className="text-sm text-gray-700">
-                    {messageError ||
-                      mapControlIndividualDecimalLimit(
-                        data?.significantL || "",
-                        data?.significantR || "",
-                        t,
-                        data?.pointTypeName || "",
-                      )}
-                  </Content1>
-                </div>
-              </CardHeader>
+                <Subtitle1 className="text-sm font-medium text-gray-800">
+                  {t("sections.controlInfo.remarks")}
+                </Subtitle1>
+              </div>
+
+              {/* VALUE ROW */}
+              <div className="grid grid-cols-2 gap-x-4 bg-white px-3 pt-1 pb-2">
+                <Content1 className="text-sm text-gray-900">
+                  {mapResultIndividual(isSuccess, isError, t)}
+                </Content1>
+
+                <Content1 className="text-sm text-gray-700">
+                  {messageError ||
+                    mapControlIndividualDecimalLimit(
+                      data?.significantL || "",
+                      data?.significantR || "",
+                      t,
+                      data?.pointTypeName || "",
+                    )}
+                </Content1>
+              </div>
             </Card>
           </div>
         </div>

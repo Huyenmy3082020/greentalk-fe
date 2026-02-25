@@ -13,7 +13,9 @@ interface ColumnChartProps {
 }
 
 const DEFAULT_CONFIG = {
-  graphColor: "var(--chart-6)",
+  graphColor: "hsl(142, 70%, 45%)",
+  graphColorLight: "hsla(142, 70%, 45%, 0.6)", // ✅ thêm màu nhạt đúng chuẩn HSL
+  graphColorHover: "hsl(142, 70%, 40%)", // ✅ hover giống areaspline
   lostDataLabel: "N/A",
 } as const;
 
@@ -24,7 +26,7 @@ export const OPointDetailColumnChart: React.FC<ColumnChartProps> = ({
   pointName,
   pointUnit,
 }) => {
-  const { graphColor, lostDataLabel } = DEFAULT_CONFIG;
+  const { graphColor, graphColorLight, graphColorHover, lostDataLabel } = DEFAULT_CONFIG;
 
   // Map "HH:mm" -> { value, fullDatetime }
   const timeValueMap = React.useMemo(() => {
@@ -74,7 +76,7 @@ export const OPointDetailColumnChart: React.FC<ColumnChartProps> = ({
 
     return arrayTime.map((timeStr) => {
       const cleanTime = timeStr.trim();
-      // arrayTime có thể là "HH:mm" hoặc "YYYY-MM-DD HH:mm:ss"
+
       const timeKey = cleanTime.includes(" ")
         ? cleanTime.split(" ")[1]?.substring(0, 5)
         : cleanTime;
@@ -182,7 +184,6 @@ export const OPointDetailColumnChart: React.FC<ColumnChartProps> = ({
             `;
           }
 
-          // Dùng rawValue gốc thay vì this.y để tránh bị làm tròn
           const displayValue = custom?.rawValue ?? this.y;
 
           return `
@@ -210,6 +211,13 @@ export const OPointDetailColumnChart: React.FC<ColumnChartProps> = ({
           groupPadding: 0.12,
           pointWidth: 20,
           borderWidth: 0,
+
+          states: {
+            hover: {
+              brightness: 0,
+            },
+          },
+
           dataLabels: {
             enabled: true,
             allowOverlap: true,
@@ -233,11 +241,6 @@ export const OPointDetailColumnChart: React.FC<ColumnChartProps> = ({
               return null;
             },
           },
-          states: {
-            hover: {
-              brightness: 0.08,
-            },
-          },
         },
       },
 
@@ -246,17 +249,39 @@ export const OPointDetailColumnChart: React.FC<ColumnChartProps> = ({
           type: "column",
           name: pointName,
           data: chartData,
+
           color: {
             linearGradient: { x1: 0, y1: 0, x2: 0, y2: 1 },
             stops: [
-              [0, graphColor],
-              [1, `${graphColor}B3`],
+              [0, "hsl(142, 70%, 45%)"],
+              [1, "hsla(142, 70%, 45%, 0.6)"],
             ],
+          },
+
+          states: {
+            hover: {
+              color: {
+                linearGradient: { x1: 0, y1: 0, x2: 0, y2: 1 },
+                stops: [
+                  [0, "hsl(142, 70%, 45%)"],
+                  [1, "hsla(142, 70%, 45%, 0.6)"],
+                ],
+              },
+            },
           },
         },
       ],
     };
-  }, [xAxisCategories, chartData, pointName, pointUnit, graphColor, lostDataLabel]);
+  }, [
+    xAxisCategories,
+    chartData,
+    pointName,
+    pointUnit,
+    graphColor,
+    graphColorLight,
+    graphColorHover,
+    lostDataLabel,
+  ]);
 
   return (
     <Card className="w-full">

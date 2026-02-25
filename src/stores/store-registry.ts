@@ -3,6 +3,7 @@ import { useComparisonDateStore } from "./comparison-dates.store";
 import { useMGHistoryStore } from "./management-graph-history.store";
 import { useMGRealTimeStore } from "./management-graph-realtime.store";
 import { usePointSelectStore } from "./point-select.store";
+import { useTrendGraphStore } from "./trend-graph.store";
 
 import { STORAGE_KEYS } from "@/lib/configs";
 
@@ -73,6 +74,11 @@ class StoreRegistry {
     this.register("management-graph-history", () => {
       useMGHistoryStore.getState().clearMGHistoryStorage();
       useMGHistoryStore.persist.clearStorage();
+    });
+
+    this.register("trend-graph", () => {
+      useTrendGraphStore.getState().clearTrendGraphStorage();
+      useTrendGraphStore.persist.clearStorage();
     });
   }
 }
