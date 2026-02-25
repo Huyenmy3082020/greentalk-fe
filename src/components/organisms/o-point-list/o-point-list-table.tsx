@@ -76,7 +76,6 @@ export const OPointListTable = ({ data, isLoading, filter, setFilter }: OPointLi
       typeList: [],
       pointStatus: "",
       alertList: [],
-      keyword: "",
     });
   };
   const [draftFilter, setDraftFilter] = React.useState<PointListQueryParams>(filter);
@@ -108,6 +107,7 @@ export const OPointListTable = ({ data, isLoading, filter, setFilter }: OPointLi
           setFilter={setFilter}
           openFilter={openFilter}
           setOpenFilter={setOpenFilter}
+          setDraftFilter={setDraftFilter}
           draftFilter={draftFilter}
         />
         <div>
