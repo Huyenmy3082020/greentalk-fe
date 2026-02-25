@@ -14,8 +14,8 @@ interface ColumnChartProps {
 
 const DEFAULT_CONFIG = {
   graphColor: "hsl(142, 70%, 45%)",
-  graphColorLight: "hsla(142, 70%, 45%, 0.6)", // ✅ thêm màu nhạt đúng chuẩn HSL
-  graphColorHover: "hsl(142, 70%, 40%)", // ✅ hover giống areaspline
+  graphColorLight: "hsla(142, 70%, 45%, 0.6)",
+  graphColorHover: "hsl(142, 70%, 40%)",
   lostDataLabel: "N/A",
 } as const;
 
