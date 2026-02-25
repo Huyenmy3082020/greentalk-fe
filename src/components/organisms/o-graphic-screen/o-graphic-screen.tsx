@@ -1,31 +1,81 @@
 "use client";
 
-import React from "react";
+import React, { useMemo } from "react";
 import { useTranslation } from "react-i18next";
 
+import { mapGraphicObjectResponse } from "./o-graphic-helper";
 import { GraphicRenderer } from "./o-graphic-render";
+import { OGraphicScreenChartRenderer } from "./o-graphic-screen-chart/o-graphic-screen-render-chart";
+import { PointStatusLayer } from "./o-point-graphic-layer";
 
 import { ASelect } from "@/components/atoms/a-select";
-import { useGraphicQuery } from "@/services/hooks/use-graphic";
+import {
+  useCreateGraphicQueries,
+  useGraphicListQuery,
+  useGraphicPointStatusQueries,
+  useGraphicQuery,
+} from "@/services/hooks/use-graphic";
+import { GraphicItemType } from "@/types";
 
-const GRAPHIC_OPTIONS = [
-  { label: "Loại 1", value: 1 },
-  { label: "Loại 2", value: 2 },
-  { label: "Loại 3", value: 3 },
-  { label: "Loại 4", value: 4 },
-  { label: "Loại 5", value: 5 },
-  { label: "Loại 6", value: 6 },
-];
-
-const graphicOptions = GRAPHIC_OPTIONS.map((item) => ({
-  label: item.label,
-  value: String(item.value),
-}));
 export function OGraphicScreen() {
   const { t } = useTranslation("graphic");
-  const [graphicId, setGraphicId] = React.useState<number>(GRAPHIC_OPTIONS[0].value);
-  const { data } = useGraphicQuery(graphicId);
+  const [graphicObjectId, setGraphicObjectId] = React.useState<number>(1);
+  const { data } = useGraphicQuery(graphicObjectId);
+  const dataGraphicObject = useMemo(() => {
+    if (!data) return null;
+    return data.map((item) => mapGraphicObjectResponse(item));
+  }, [data]);
 
+  const { data: dataGraphicList } = useGraphicListQuery();
+  const graphicListOptions = useMemo(() => {
+    if (!dataGraphicList) return [];
+    return dataGraphicList.map((item) => ({
+      label: item.graphicName,
+      value: String(item.graphicId),
+    }));
+  }, [dataGraphicList]);
+
+  const hasType4 = useMemo(() => {
+    if (!dataGraphicObject) return false;
+    return dataGraphicObject.some((item) => item.graphicItemId === GraphicItemType.POINT_MONITOR);
+  }, [dataGraphicObject]);
+  const hasType6 = useMemo(() => {
+    if (!dataGraphicObject) return false;
+    return dataGraphicObject.some((item) => item.graphicItemId === 6);
+  }, [dataGraphicObject]);
+  const dataGraphicObjectFilter = useMemo(() => {
+    if (!dataGraphicObject) return [];
+
+    return dataGraphicObject.filter(
+      (item) => item.graphicItemId === GraphicItemType.POINT_MONITOR && item.graphicId !== null,
+    );
+  }, [dataGraphicObject]);
+
+  const dataCreateGraphicFilter = useMemo(() => {
+    if (!dataGraphicObject) return [];
+
+    return dataGraphicObject.filter(
+      (item) => item.graphicItemId === GraphicItemType.GRAPH && item.graphicId !== null,
+    );
+  }, [dataGraphicObject]);
+
+  const graphicCreateGraphicParams = useMemo(() => {
+    return dataCreateGraphicFilter.map((item) => ({
+      graphicId: item.graphicId,
+      graphicObjectId: item.graphicObjectId,
+    }));
+  }, [dataCreateGraphicFilter]);
+
+  const createGraphicQueries = useCreateGraphicQueries(graphicCreateGraphicParams, hasType4);
+
+  const graphicPointStatusParams = useMemo(() => {
+    return dataGraphicObjectFilter.map((item) => ({
+      graphicId: item.graphicId,
+      graphicObjectId: item.graphicObjectId,
+    }));
+  }, [dataGraphicObjectFilter]);
+
+  const createPointStatusQueries = useGraphicPointStatusQueries(graphicPointStatusParams, hasType6);
   return (
     <div className="flex h-full w-full flex-col gap-4">
       {/* Select */}
@@ -33,19 +83,31 @@ export function OGraphicScreen() {
         <div className="max-w-sm">
           <ASelect
             label={t("selected.label")}
-            value={String(graphicId)}
-            options={graphicOptions || []}
-            onChange={(val) => setGraphicId(Number(val))}
+            value={String(graphicObjectId)}
+            options={graphicListOptions}
+            onChange={(val) => setGraphicObjectId(Number(val))}
             className="w-full"
             clearable
           />
         </div>
       </div>
 
-      <div className="relative h-[800px] rounded-lg bg-white shadow-sm overflow-hidden">
-        {data?.map((item) => (
-          <GraphicRenderer key={item.graphicId} item={item} />
-        ))}
+      <div className="relative h-[800px] rounded-lg bg-white shadow-sm overflow-hidden p-8">
+        <div className="relative w-full h-full">
+          {dataGraphicObject?.map((item) => (
+            <GraphicRenderer key={item.graphicObjectId} item={item} />
+          ))}
+
+          <OGraphicScreenChartRenderer
+            dataGraphicObjects={dataCreateGraphicFilter}
+            dataGraphics={createGraphicQueries.data}
+          />
+
+          <PointStatusLayer
+            dataPointStatus={createPointStatusQueries.data}
+            dataGraphicObjects={dataGraphicObjectFilter}
+          />
+        </div>
       </div>
     </div>
   );

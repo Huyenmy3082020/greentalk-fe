@@ -92,25 +92,25 @@ export const OPointDetailMeasurement = ({ measurementInfo, pointStatus }: Measur
               <Separator className="bg-gray-200" />
               <div className="flex items-start gap-2">
                 <Body2 className="w-[120px] text-slate-900">{t("detail.measurementInfo.do")}</Body2>
-                <Subtitle1 className="flex-1 text-secondary-foreground">
-                  <Content1 className="flex-1 text-secondary-foreground">
-                    <PointRenderCellDisplay
-                      text={mapPointStatusDi1Di2(pointStatus?.do?.value ?? null, t)}
-                      color={pointStatus?.do?.color}
-                    />
-                  </Content1>
-                </Subtitle1>
+                <Content1 className="flex-1 text-secondary-foreground">
+                  <PointRenderCellDisplay
+                    text={mapPointStatusDi1Di2(pointStatus?.do?.value ?? null, t)}
+                    color={pointStatus?.do?.color}
+                  />
+                </Content1>
               </div>
             </Card>
           </div>
 
           {/* Measurement Value and Measured/Set Value */}
-          <div className="flex flex-1 flex-col justify-center gap-3">
+          {/* Measurement Value and Measured/Set Value */}
+          <div className="flex h-full flex-1 flex-col justify-between gap-4">
             {/* Measurement Value */}
             <div className="flex flex-col gap-2">
-              <Subtitle1 className="flex-1 text-slate-900">
+              <Subtitle1 className="text-slate-900">
                 {t("detail.measurementInfo.measurementValue")}
               </Subtitle1>
+
               <Card className="flex flex-col gap-3 rounded-lg border border-gray-200 bg-white p-4 shadow-none">
                 <div className="flex items-center gap-2">
                   <Body2 className="w-[180px] text-slate-900">
@@ -120,8 +120,10 @@ export const OPointDetailMeasurement = ({ measurementInfo, pointStatus }: Measur
                     {measurementInfo?.pulseValue ?? EMPTY_DATA}
                   </Content1>
                 </div>
+
                 <Separator className="bg-gray-200" />
-                <div className="flex items-start gap-2">
+
+                <div className="flex items-center gap-2">
                   <Body2 className="w-[180px] text-slate-900">
                     {t("detail.measurementInfo.hourlyDifferenceValue")}
                   </Body2>
@@ -129,8 +131,10 @@ export const OPointDetailMeasurement = ({ measurementInfo, pointStatus }: Measur
                     {measurementInfo?.pulseValueHour ?? EMPTY_DATA}
                   </Content1>
                 </div>
+
                 <Separator className="bg-gray-200" />
-                <div className="flex items-start gap-2">
+
+                <div className="flex items-center gap-2">
                   <Body2 className="w-[180px] text-slate-900">
                     {t("detail.measurementInfo.dailyDifferenceValue")}
                   </Body2>
@@ -142,10 +146,11 @@ export const OPointDetailMeasurement = ({ measurementInfo, pointStatus }: Measur
             </div>
 
             {/* Measured/Set Value */}
-            <div className="flex flex-col gap-2 pb-6">
-              <Subtitle1 className="flex-1 text-slate-900">
+            <div className="flex flex-col gap-2">
+              <Subtitle1 className="text-slate-900">
                 {t("detail.measurementInfo.measuredOrSetValue")}
               </Subtitle1>
+
               <Card className="flex flex-col rounded-lg border border-gray-200 bg-white p-4 shadow-none">
                 <div className="flex items-center gap-2">
                   <Body2 className="w-[180px] text-slate-900">
