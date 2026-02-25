@@ -72,7 +72,7 @@ export const OPointDetailAlarmSettings = ({ alarmSettings }: AlarmSettingsProps)
             </Subtitle1>
             <Card className="flex flex-col gap-3 rounded-lg border border-gray-200 bg-white p-4 shadow-none">
               <div className="flex items-center gap-2">
-                <Body2 className="w-26 text-slate-900">
+                <Body2 className="w-32 text-slate-900">
                   {t("detail.alarmSettings.upperOccurrenceValue")}
                 </Body2>
                 <Content1 className="flex-1 text-secondary-foreground">
@@ -80,8 +80,8 @@ export const OPointDetailAlarmSettings = ({ alarmSettings }: AlarmSettingsProps)
                 </Content1>
               </div>
               <Separator className="bg-gray-200" />
-              <div className="flex items-start gap-2">
-                <Body2 className="w-26 text-slate-900">
+              <div className="flex items-center gap-2">
+                <Body2 className="w-32 text-slate-900">
                   {t("detail.alarmSettings.upperRecoveryValue")}
                 </Body2>
                 <Content1 className="flex-1 text-secondary-foreground">
@@ -89,21 +89,21 @@ export const OPointDetailAlarmSettings = ({ alarmSettings }: AlarmSettingsProps)
                 </Content1>
               </div>
               <Separator className="bg-gray-200" />
-              <div className="flex items-start gap-2">
-                <Body2 className="w-26 text-slate-900">
+              <div className="flex items-center gap-2">
+                <Body2 className="w-32 text-slate-900">
                   {t("detail.alarmSettings.lowerOccurrenceValue")}
                 </Body2>
                 <Content1 className="flex-1 text-secondary-foreground">
-                  {alarmSettings?.lowerGenerate ?? EMPTY_DATA}
+                  {selectedSurveillance?.minGenerateValue ?? EMPTY_DATA}
                 </Content1>
               </div>
               <Separator className="bg-gray-200" />
-              <div className="flex items-start gap-2">
-                <Body2 className="w-26 text-slate-900">
+              <div className="flex items-center gap-2">
+                <Body2 className="w-32 text-slate-900">
                   {t("detail.alarmSettings.lowerRecoveryValue")}
                 </Body2>
                 <Content1 className="flex-1 text-secondary-foreground">
-                  {alarmSettings?.lowerRestore ?? EMPTY_DATA}
+                  {selectedSurveillance?.minRestoreValue ?? EMPTY_DATA}
                 </Content1>
               </div>
             </Card>

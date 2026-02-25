@@ -1,5 +1,9 @@
-import { memo, useState } from "react";
+import React, { memo, useState } from "react";
 import { useNavigate } from "react-router";
+
+import { OPointDetailIndividualPopupPortal } from "../o-point-detail/o-point-detail-individual-popup-portal";
+
+import { PointGraphicButtons } from "./o-point-graphic-button";
 
 import type { GraphicGetPointStatusResponse, GraphicObject } from "@/types";
 import type { TFunction } from "i18next";
@@ -32,71 +36,8 @@ const PointText = memo(
     </div>
   ),
 );
-const PointButtons = memo(
-  ({
-    status,
-    obj,
-    onControl,
-    onLockSecession,
-    onLink,
-    t,
-  }: {
-    status: GraphicGetPointStatusResponse;
-    obj: GraphicObject;
-    onControl?: () => void;
-    onLockSecession?: (type: "lock" | "secession") => void;
-    onLink?: () => void;
-    t: TFunction;
-  }) => {
-    const showControl = !!status.controlUrl;
 
-    const showLink = obj.linkId !== null;
-
-    const showSecession = status.secession === 0 || status.secession === 1;
-
-    const showLock = status.lock === 0 || status.lock === 1;
-
-    if (!showControl && !showLink && !showSecession && !showLock) return null;
-
-    return (
-      <div className="mt-2 flex flex-col bg-white border shadow rounded text-sm min-w-[120px]">
-        {/* CONTROL */}
-        {showControl && (
-          <button className="px-4 py-2 hover:bg-gray-100 text-left" onClick={onControl}>
-            {t("control")}
-          </button>
-        )}
-
-        {/* SECESSION */}
-        {showSecession && (
-          <button
-            className="px-4 py-2 hover:bg-gray-100 text-left"
-            onClick={() => onLockSecession?.("secession")}
-          >
-            {status.secession === 1 ? t("restore") : t("secession")}
-          </button>
-        )}
-
-        {showLink && (
-          <button className="px-4 py-2 hover:bg-gray-100 text-left" onClick={onLink}>
-            {t("selected.link")}
-          </button>
-        )}
-
-        {/* LOCK */}
-        {showLock && (
-          <button
-            className="px-4 py-2 hover:bg-gray-100 text-left"
-            onClick={() => onLockSecession?.("lock")}
-          >
-            {status.lock === 1 ? t("unlock") : t("lock")}
-          </button>
-        )}
-      </div>
-    );
-  },
-);
-export const PointItem = memo(({ obj, status, selected, onSelect, t }: PointItemProps) => {
+export const PointGraphicItem = memo(({ obj, status, selected, onSelect, t }: PointItemProps) => {
   const imageUrl = getFullUrl(status.imagePath);
 
   const navigate = useNavigate();
@@ -105,29 +46,57 @@ export const PointItem = memo(({ obj, status, selected, onSelect, t }: PointItem
     x: number;
     y: number;
   } | null>(null);
-
+  const [popupInfo, setPopupInfo] = React.useState<{
+    pointId: string;
+    pointTypeName?: string;
+    trigger: number;
+  } | null>(null);
+  const [localStatus, setLocalStatus] = useState(status);
   const text = <PointText status={status} obj={obj} />;
-  const handleOnClick = (type: "lock" | "secession") => {
+  const handleOnClick = async (type: "lock" | "secession") => {
     let nextStatus: number;
 
     if (type === "lock") {
-      nextStatus = status.lock === 0 ? 1 : 2;
+      nextStatus = localStatus.lock === 0 ? 1 : 0;
     } else {
-      nextStatus = status.secession === 0 ? 3 : 4;
+      nextStatus = localStatus.secession === 0 ? 3 : 2;
     }
 
-    create({
-      graphicId: obj.graphicId,
-      graphicObjectId: obj.graphicObjectId,
-      status: nextStatus,
-    });
+    try {
+      await create({
+        graphicId: obj.graphicId,
+        graphicObjectId: obj.graphicObjectId,
+        status: nextStatus,
+      });
+
+      if (type === "lock") {
+        setLocalStatus((prev) => ({
+          ...prev,
+          lock: prev.lock === 0 ? 1 : 0,
+        }));
+      } else {
+        setLocalStatus((prev) => ({
+          ...prev,
+          secession: prev.secession === 0 ? 1 : 0,
+        }));
+      }
+    } catch (e) {
+      console.error(e);
+    }
 
     setPopupPos(null);
   };
-  const handleOnControl = () => {
-    if (status.controlUrl) {
-      navigate(status.controlUrl);
-    }
+
+  const handleOnControl = (url: string) => {
+    const queryString = url.split("?")[1];
+    const params = new URLSearchParams(queryString);
+    const id = params.get("id");
+    const type = params.get("type");
+    setPopupInfo({
+      pointId: id || "",
+      pointTypeName: type || "",
+      trigger: Date.now(),
+    });
     setPopupPos(null);
   };
 
@@ -152,7 +121,9 @@ export const PointItem = memo(({ obj, status, selected, onSelect, t }: PointItem
       className="object-contain flex-shrink-0"
     />
   );
-
+  const handleClosePopup = () => {
+    setPopupInfo(null);
+  };
   const renderContent = () => {
     const pos = Number(obj.valuePosition);
 
@@ -214,7 +185,6 @@ export const PointItem = memo(({ obj, status, selected, onSelect, t }: PointItem
       }}
     >
       {renderContent()}
-
       {selected && popupPos && (
         <div
           onClick={(e) => e.stopPropagation()}
@@ -225,7 +195,7 @@ export const PointItem = memo(({ obj, status, selected, onSelect, t }: PointItem
             zIndex: 9999,
           }}
         >
-          <PointButtons
+          <PointGraphicButtons
             status={status}
             obj={obj}
             onControl={handleOnControl}
@@ -234,6 +204,14 @@ export const PointItem = memo(({ obj, status, selected, onSelect, t }: PointItem
             t={t}
           />
         </div>
+      )}{" "}
+      {popupInfo && (
+        <OPointDetailIndividualPopupPortal
+          pointId={popupInfo.pointId}
+          type={popupInfo.pointTypeName || ""}
+          trigger={popupInfo.trigger}
+          onClose={handleClosePopup}
+        />
       )}
     </div>
   );

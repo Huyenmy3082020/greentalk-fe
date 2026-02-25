@@ -1,6 +1,11 @@
 {
   "selected": {
     "label": "Tên đồ hoạ",
-    "link": "Đi đến liên kết"
+    "link": "Đi đến liên kết",
+    "control": "Điều khiển",
+    "lock": "Khóa",
+    "unlock": "Mở khóa",
+    "secession": "Phiên",
+    "restore": "Khôi phục"
   }
 }

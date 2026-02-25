@@ -1,6 +1,11 @@
 {
   "selected": {
     "label": "Graphic Name",
-    "link": "Go To Link"
+    "link": "Go To Link",
+    "control": "Control",
+    "lock": "Lock",
+    "unlock": "Unlock",
+    "secession": "Secession",
+    "restore": "Restore"
   }
 }
