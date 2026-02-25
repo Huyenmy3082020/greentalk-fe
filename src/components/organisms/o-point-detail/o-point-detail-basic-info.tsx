@@ -39,7 +39,7 @@ export const OPointDetailBasicInfo = ({ basicInfo }: Props) => {
         <Separator className="bg-gray-200" />
         <div className="flex w-full items-start gap-2">
           <Subtitle1 className="w-[120px] text-slate-900">{t("detail.basicInfo.device")}</Subtitle1>
-          <Content1 className="flex-1 text-secondary-foreground">
+          <Content1 className="text-secondary-foreground font-medium">
             {basicInfo?.device ?? EMPTY_DATA}{" "}
           </Content1>
         </div>

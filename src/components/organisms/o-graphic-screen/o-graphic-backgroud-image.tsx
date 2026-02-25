@@ -1,17 +1,20 @@
-import type { GraphicBackgroundImage } from "@/types/graphic.type";
+import type { BackgroundGraphicItem } from "@/types";
 
-export function BackgroundImage({ data }: { data: GraphicBackgroundImage }) {
+import { getFullUrl } from "@/lib/helpers/get-url-helper";
+
+export function BackgroundImage({ data }: { data: BackgroundGraphicItem }) {
+  const imageUrl = getFullUrl(data.imagePath);
+
+  if (!imageUrl) return null;
+
   return (
     <img
-      src={data.imagePath}
+      src={imageUrl}
       alt=""
-      className="absolute"
+      className="absolute inset-0 z-0 w-full h-full"
       style={{
-        left: data.xPoint ?? 0,
-        top: data.yPoint ?? 0,
-        width: data.width,
-        height: data.height,
-        objectFit: data.aspectRatio === "1" ? "contain" : "fill",
+        objectFit: data.aspectRatio === "1" ? "contain" : "cover",
+        zIndex: data.stackingOrder ?? 0,
       }}
     />
   );

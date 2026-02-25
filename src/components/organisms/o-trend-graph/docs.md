@@ -106,7 +106,7 @@ Nếu chuyển sang chế độ "Unit Group":
 - Trục 2 sẽ biến mất (hoặc ẩn đi).
 - Các trục sau sẽ tự động dồn lại (adjustYOffset).
 
-******************\*\*\*\*******************\_\_\_\_******************\*\*\*\******************* Logic xử lý "Chart settings bar" **************\*\***************\_\_**************\*\***************
+**\*\*\*\***\*\***\*\*\*\***\*\*\*\***\*\*\*\***\*\***\*\*\*\***\_\_\_\_**\*\*\*\***\*\***\*\*\*\***\*\*\*\***\*\*\*\***\*\***\*\*\*\*** Logic xử lý "Chart settings bar" **\*\***\*\***\*\***\*\***\*\***\*\***\*\***\_\_**\*\***\*\***\*\***\*\***\*\***\*\***\*\***
 
 Phần cấu hình "Thủ công" (Manual) và "Tự động" (Auto) mà bạn nhắc đến chính là tính năng Scaling trục Y (Co giãn tỷ lệ vạch chia Y) của biểu đồ.
 
@@ -183,7 +183,7 @@ Khi load dữ liệu lần đầu, trục Y được tạo ra cũng tuân thủ 
   luôn Auto để hiển thị toàn cảnh dữ liệu.
 - Kiểm tra số hợp lệ (`isNumber`): Trước khi áp dụng giá trị Thủ công, code có hàm regex để kiểm tra người dùng có nhập đúng định dạng số (nguyên, âm, thập phân) hay không. Nếu nhập chữ, nó sẽ tự động bị bỏ qua và coi như null.
 
-**************************************\_\_\_************************************** Tính năng chia vạch theo điểm và theo đơn vị bằng select **********************\_**********************
+**\*\*\*\***\*\***\*\*\*\***\*\***\*\*\*\***\*\***\*\*\*\***\_\_\_**\*\*\*\***\*\***\*\*\*\***\*\***\*\*\*\***\*\***\*\*\*\*** Tính năng chia vạch theo điểm và theo đơn vị bằng select \***\*\*\*\*\***\*\*\***\*\*\*\*\***\_\***\*\*\*\*\***\*\*\***\*\*\*\*\***
 
 tính năng chia vạch theo điểm (Point) và theo đơn vị (Unit) chính xác là được điều khiển bởi một thẻ `<select>` khác, nằm ở dropdown có id là #yGroup.
 

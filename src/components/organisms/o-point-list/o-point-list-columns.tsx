@@ -72,10 +72,20 @@ export function getOPointListTableColumn({
       minSize: 124,
       cell: ({ row }) => {
         const pointType = row?.original?.pointTypeName;
+
+        const isUnknown = !pointType || pointType === "unknown";
+
+        const displayPointType = isUnknown ? t("noType") : pointType;
+
         return (
-          <div className="flex justify-between gap-2">
-            <Body2>{pointType ?? TABLE_CONFIG.cellEmpty}</Body2>
-          </div>
+          <Body2
+            style={{
+              color: isUnknown ? "red" : undefined,
+              fontWeight: isUnknown ? 500 : undefined,
+            }}
+          >
+            {displayPointType}
+          </Body2>
         );
       },
     },

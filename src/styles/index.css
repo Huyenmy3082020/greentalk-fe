@@ -109,6 +109,23 @@
      Font family configuration.
      */
   --font-sans: "Noto Sans JP", sans-serif;
+
+  /* ============================================
+     ANIMATIONS
+     ============================================
+     Custom animations for components.
+     */
+  --animate-scroll: scroll 10s linear infinite;
+
+  /* Keyframes */
+  @keyframes scroll {
+    0% {
+      transform: translateX(100%);
+    }
+    100% {
+      transform: translateX(-100%);
+    }
+  }
 }
 
 /**
