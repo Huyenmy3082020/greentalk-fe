@@ -80,8 +80,7 @@ export function getOPointListTableColumn({
         return (
           <Body2
             style={{
-              color: isUnknown ? "red" : undefined,
-              fontWeight: isUnknown ? 500 : undefined,
+              color: isUnknown ? "#FF0000" : undefined,
             }}
           >
             {displayPointType}
