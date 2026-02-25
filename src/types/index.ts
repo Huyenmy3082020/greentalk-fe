@@ -23,3 +23,4 @@ export * from "./comparison-date.types";
 export * from "./demand.types";
 export * from "./management-graph.types";
 export * from "./management-graph-history.types";
+export * from "./trend.types";

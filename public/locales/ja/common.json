@@ -35,8 +35,8 @@
     },
     "demandGraph": {
       "root": "デマンドグラフ",
-      "thirtyMinutes": "デマンドグラフ画面（30分）",
-      "sixtyMinutes": "デマンドグラフ画面（60分）"
+      "thirtyMinutes": "デマンドグラフ（30分）",
+      "sixtyMinutes": "デマンドグラフ（60分）"
     },
     "trendGraph": {
       "root": "トレンドグラフ",
