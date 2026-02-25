@@ -37,11 +37,11 @@ export function OGraphicScreen() {
 
   const hasType4 = useMemo(() => {
     if (!dataGraphicObject) return false;
-    return dataGraphicObject.some((item) => item.graphicItemId === GraphicItemType.POINT_MONITOR);
+    return dataGraphicObject.some((item) => item.graphicItemId === GraphicItemType.GRAPH);
   }, [dataGraphicObject]);
   const hasType6 = useMemo(() => {
     if (!dataGraphicObject) return false;
-    return dataGraphicObject.some((item) => item.graphicItemId === 6);
+    return dataGraphicObject.some((item) => item.graphicItemId === GraphicItemType.POINT_MONITOR);
   }, [dataGraphicObject]);
   const dataGraphicObjectFilter = useMemo(() => {
     if (!dataGraphicObject) return [];
@@ -76,6 +76,8 @@ export function OGraphicScreen() {
   }, [dataGraphicObjectFilter]);
 
   const createPointStatusQueries = useGraphicPointStatusQueries(graphicPointStatusParams, hasType6);
+  console.log("hasType4", hasType4);
+  console.log("hasType6", hasType6);
   return (
     <div className="flex h-full w-full flex-col gap-4">
       {/* Select */}

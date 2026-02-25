@@ -23,29 +23,29 @@ export const OPointDetailBasicInfo = ({ basicInfo }: Props) => {
     <div className="flex flex-col gap-2">
       <H6 className="text-slate-900">{t("detail.basicInfo.title")}</H6>
       <Card className="flex flex-1 flex-col gap-3 rounded-2xl border-0 bg-white p-4">
-        <div className="flex items-center gap-2">
-          <Subtitle1 className="w-[120px] text-slate-900">{t("detail.basicInfo.id")}</Subtitle1>
+        <div className="flex items-center gap-3">
+          <Subtitle1 className="w-[150px] text-slate-900">{t("detail.basicInfo.id")}</Subtitle1>
           <Content1 className="text-secondary-foreground font-medium">
             {basicInfo?.pointId ?? EMPTY_DATA}{" "}
           </Content1>
         </div>
         <Separator className="bg-gray-200" />
-        <div className="flex items-start gap-2">
-          <Subtitle1 className="w-[120px] text-slate-900">{t("detail.basicInfo.name")}</Subtitle1>
+        <div className="flex items-start gap-3">
+          <Subtitle1 className="w-[150px] text-slate-900">{t("detail.basicInfo.name")}</Subtitle1>
           <Content1 className="text-secondary-foreground font-medium">
             {basicInfo?.pointName ?? EMPTY_DATA}{" "}
           </Content1>
         </div>
         <Separator className="bg-gray-200" />
-        <div className="flex w-full items-start gap-2">
-          <Subtitle1 className="w-[120px] text-slate-900">{t("detail.basicInfo.device")}</Subtitle1>
+        <div className="flex w-full items-start gap-3">
+          <Subtitle1 className="w-[150px] text-slate-900">{t("detail.basicInfo.device")}</Subtitle1>
           <Content1 className="text-secondary-foreground font-medium">
             {basicInfo?.device ?? EMPTY_DATA}{" "}
           </Content1>
         </div>
         <Separator className="bg-gray-200" />
-        <div className="flex items-start gap-2">
-          <Subtitle1 className="w-[120px] text-slate-900">
+        <div className="flex items-start gap-3">
+          <Subtitle1 className="w-[150px] text-slate-900">
             {t("detail.basicInfo.measurementType")}
           </Subtitle1>
           <Content1 className="text-secondary-foreground font-medium">
@@ -53,8 +53,8 @@ export const OPointDetailBasicInfo = ({ basicInfo }: Props) => {
           </Content1>
         </div>
         <Separator className="bg-gray-200" />
-        <div className="flex items-start gap-2">
-          <Subtitle1 className="w-[120px] text-slate-900">{t("detail.basicInfo.group")}</Subtitle1>
+        <div className="flex items-start gap-3">
+          <Subtitle1 className="w-[150px] text-slate-900">{t("detail.basicInfo.group")}</Subtitle1>
 
           <Subtitle1 className="flex items-center text-secondary-foreground font-medium">
             {hasGroup1 && hasGroup2 ? (
