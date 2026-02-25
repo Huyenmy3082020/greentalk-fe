@@ -25,7 +25,7 @@ export const OPointDetailStatus = ({ pointLock, pointSecession }: StatusInfoProp
           <Subtitle1 className="w-[120px] text-slate-900">
             {t("detail.statusInfo.operationLock")}
           </Subtitle1>
-          <Content1 className="font-medium text-transparent">
+          <Content1>
             <PointRenderCellDisplay
               text={mapPointLockI18n(Number(pointLock?.pointOperationLock), t) ?? EMPTY_DATA}
               color={pointLock?.color}
@@ -37,7 +37,7 @@ export const OPointDetailStatus = ({ pointLock, pointSecession }: StatusInfoProp
           <Subtitle1 className="w-[120px] text-slate-900">
             {t("detail.statusInfo.departure")}
           </Subtitle1>
-          <Content1 className="font-medium">
+          <Content1>
             <PointRenderCellDisplay
               text={mapPointSecessionDetail(Number(pointSecession?.pointSecession), t)}
               color={pointSecession?.color}
