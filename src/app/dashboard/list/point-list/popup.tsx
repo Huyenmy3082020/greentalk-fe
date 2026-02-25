@@ -112,7 +112,7 @@ export default function ControlSettingsPopupPage() {
           {/* ===== Section 2 ===== */}
           <div className="flex flex-col gap-2">
             <H6>{t("sections.settingInfo.title")}</H6>
-            <Card className="flex flex-col gap-4 rounded-lg border-0 bg-gray-50 p-4">
+            <div className="flex flex-col gap-4 rounded-lg border-0 bg-gray-50 p-4">
               <div className="flex items-center gap-2">
                 <Subtitle1 className="w-[140px]">
                   {t("sections.settingInfo.currentValue")}
@@ -135,13 +135,13 @@ export default function ControlSettingsPopupPage() {
                 t={t}
                 unit={data?.unitName}
               />
-            </Card>
+            </div>
           </div>
           <div className="flex flex-col text-sm">
             <H6 className="text-base">{t("sections.controlInfo.title")}</H6>
-
-            <Card className="rounded-md border-0 overflow-hidden mt-[2px] p-0">
-              <div className="grid grid-cols-2 gap-x-4 bg-gray-50 px-3 pt-1 pb-2">
+            <Card className="rounded-md border-0 overflow-hidden mt-[2px] p-0 w-fit gap-1">
+              {/* header */}
+              <div className="grid grid-cols-[1fr_3fr] gap-x-2 bg-gray-50 px-3 pt-1 pb-2">
                 <Subtitle1 className="text-sm font-medium text-gray-800">
                   {t("sections.controlInfo.controlResult")}
                 </Subtitle1>
@@ -151,8 +151,8 @@ export default function ControlSettingsPopupPage() {
                 </Subtitle1>
               </div>
 
-              {/* VALUE ROW */}
-              <div className="grid grid-cols-2 gap-x-4 bg-white px-3 pt-1 pb-2">
+              {/* content */}
+              <div className="grid grid-cols-[1fr_3fr] gap-x-2 bg-white px-3 pt-1 pb-2">
                 <Content1 className="text-sm text-gray-900">
                   {mapResultIndividual(isSuccess, isError, t)}
                 </Content1>

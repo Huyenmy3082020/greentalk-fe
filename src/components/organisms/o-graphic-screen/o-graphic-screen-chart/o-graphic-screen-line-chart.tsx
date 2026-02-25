@@ -15,9 +15,11 @@ export const OLineChart = ({ series, format }: OLineChartProps) => {
   const chartRef = useRef<HighchartsReact.RefObject>(null);
 
   const options: Highcharts.Options = useMemo(() => {
+    const isPie = format === "pie";
+
     return {
       chart: {
-        type: format as any,
+        type: isPie ? "pie" : "line",
         height: 300,
         backgroundColor: "transparent",
       },
@@ -26,26 +28,64 @@ export const OLineChart = ({ series, format }: OLineChartProps) => {
 
       credits: { enabled: false },
 
-      xAxis: {
-        type: "datetime",
+      xAxis: isPie
+        ? undefined
+        : {
+            type: "datetime",
+          },
+
+      yAxis: isPie
+        ? undefined
+        : {
+            title: { text: "" },
+          },
+
+      tooltip: {
+        pointFormat: "{point.y:,.3f} kWh ({point.percentage:.2f}%)",
       },
 
-      yAxis: {
-        title: { text: "" },
+      plotOptions: {
+        pie: {
+          size: "80%",
+          showInLegend: true,
+
+          borderWidth: 1,
+          borderColor: "#ffffff",
+
+          dataLabels: {
+            enabled: false,
+          },
+
+          states: {
+            hover: {
+              enabled: true,
+
+              halo: {
+                size: 0,
+              },
+
+              brightness: 0.05,
+            },
+
+            inactive: {
+              opacity: 0.6,
+            },
+          },
+        },
       },
 
-      series: series.map((item) => ({
-        type: item.type,
-        name: item.name,
-        data: item.data,
-        color: item.color,
-      })),
+      legend: {
+        enabled: true,
+        align: "center",
+        verticalAlign: "bottom",
+      },
+
+      series: series as any,
     };
   }, [series, format]);
-
   return (
-    <Card className="rounded-2xl border-0 py-4">
-      <CardContent>
+    <Card className="rounded-2xl border-0 py-2">
+      <CardContent className="p-0">
         <HighchartsReact highcharts={Highcharts} options={options} ref={chartRef} />
       </CardContent>
     </Card>

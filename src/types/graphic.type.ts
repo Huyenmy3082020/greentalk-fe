@@ -235,7 +235,7 @@ export interface GraphicCreateReponse {
 }
 export interface GraphicCreateSeries {
   name: string;
-  type: "line" | "column" | "area" | "spline";
+  type: "line" | "column" | "area" | "spline" | "pie";
   color?: string;
   data: [number, number][];
   stack?: string;

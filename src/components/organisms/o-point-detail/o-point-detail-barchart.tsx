@@ -130,7 +130,7 @@ export const OPointDetailColumnChart: React.FC<ColumnChartProps> = ({
       yAxis: {
         min: 0,
         title: {
-          text: pointUnit,
+          text: undefined,
           style: {
             color: "var(--muted-foreground)",
             fontSize: "13px",
