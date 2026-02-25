@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useMemo, useState } from "react";
+import React, { useCallback, useEffect, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useShallow } from "zustand/shallow";
 
@@ -27,6 +27,11 @@ export default function DemandGraph60MinutesPage() {
   const { t } = useTranslation("demand-graph");
   const [timeMode, setTimeMode] = useState<"current" | "past">("current");
   const [selectedTime, setSelectedTime] = useState("");
+  const [plotArea, setPlotArea] = useState<{ plotLeft: number; plotWidth: number } | null>(null);
+
+  const handlePlotAreaChange = useCallback((plotLeft: number, plotWidth: number) => {
+    setPlotArea({ plotLeft, plotWidth });
+  }, []);
   const { pointsByScreen, hasInitFavoriteByScreen, addPointsByScreen } = usePointSelectStore(
     useShallow((state) => ({
       pointsByScreen: state.pointsByScreen,
@@ -45,14 +50,16 @@ export default function DemandGraph60MinutesPage() {
   });
 
   const activePoints = useMemo(() => {
-    if (pointSelectedList && pointSelectedList.length > 0) {
+    // Once the store has been initialized, only use the store's selected points
+    if (hasInitFavoriteByScreen[MenuId.DEMAND_60]) {
       return pointSelectedList;
     }
+    // Before init, fall back to favorite points from API
     if (favoritePointData.length > 0) {
       return getFavoritePoints(favoritePointData);
     }
     return [];
-  }, [pointSelectedList, favoritePointData]);
+  }, [pointSelectedList, favoritePointData, hasInitFavoriteByScreen]);
 
   useEffect(() => {
     if (
@@ -128,7 +135,6 @@ export default function DemandGraph60MinutesPage() {
       setSelectedTime(arrayOldCycleVal[0] || "");
     }
   }, [oldCycleDemandTime, timeMode, selectedTime]);
-  /* eslint-enable */
 
   const mergedAlertLevels = useMemo(() => {
     const alertLevelArrays = [
@@ -201,15 +207,24 @@ export default function DemandGraph60MinutesPage() {
 
       {/* Chart Section */}
       <div className="bg-white p-4 rounded-lg shadow-sm space-y-4">
-        {activePoints.length > 0 && (
-          <div className="">
-            {/* Chart */}
-            <ODemandGraphChart data={demandTime} duration={60} computedSums={computedSums} />
-          </div>
-        )}
+        <div
+          style={{
+            visibility: activePoints.length > 0 ? "visible" : "hidden",
+          }}
+        >
+          {/* Chart */}
+          <ODemandGraphChart
+            data={demandTime}
+            duration={60}
+            computedSums={computedSums}
+            onPlotAreaChange={handlePlotAreaChange}
+          />
+        </div>
         {/* Status Strip */}
         <ODemandGraphStatusStrip
           duration={60}
+          plotLeft={plotArea?.plotLeft}
+          plotWidth={plotArea?.plotWidth}
           alertLevelArrays={[
             demandTime?.arrayAlertLevel1 || [],
             demandTime?.arrayAlertLevel2 || [],
