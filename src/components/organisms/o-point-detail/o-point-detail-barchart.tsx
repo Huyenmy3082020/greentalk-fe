@@ -27,7 +27,6 @@ export const OPointDetailColumnChart: React.FC<ColumnChartProps> = ({
   const { graphColor, lostDataLabel } = DEFAULT_CONFIG;
 
   // Map "HH:mm" -> { value, fullDatetime }
-  // Dùng arrayTime làm trục X chính, map ngược từ dataDate
   const timeValueMap = React.useMemo(() => {
     if (!dataDate || !arrayValue) return new Map<string, { value: number; fullDatetime: string }>();
 
@@ -39,12 +38,11 @@ export const OPointDetailColumnChart: React.FC<ColumnChartProps> = ({
       if (rawValue === null || rawValue === undefined) return;
 
       const cleanDate = date.trim();
-      // Lấy "HH:mm" từ datetime "YYYY-MM-DD HH:mm:ss"
       const timePart = cleanDate.split(" ")[1]?.substring(0, 5);
       if (!timePart) return;
 
       map.set(timePart, {
-        value: rawValue, // giữ nguyên giá trị gốc, không ép kiểu
+        value: rawValue,
         fullDatetime: cleanDate,
       });
     });
@@ -52,7 +50,7 @@ export const OPointDetailColumnChart: React.FC<ColumnChartProps> = ({
     return map;
   }, [dataDate, arrayValue]);
 
-  // Build categories cho trục X
+  // Build categories
   const xAxisCategories = React.useMemo(() => {
     if (!arrayTime || arrayTime.length === 0) return [];
 
@@ -92,7 +90,6 @@ export const OPointDetailColumnChart: React.FC<ColumnChartProps> = ({
         custom: {
           fullDatetime: matched?.fullDatetime || cleanTime,
           isMissing,
-          // Giữ nguyên rawValue gốc để hiển thị không bị làm tròn
           rawValue: matched?.value,
         },
       };
@@ -139,7 +136,6 @@ export const OPointDetailColumnChart: React.FC<ColumnChartProps> = ({
         },
         labels: {
           formatter: function () {
-            // Hiển thị số nguyên nếu là số nguyên, giữ decimal nếu có
             const val = Number(this.value);
             return `${val % 1 === 0 ? val.toFixed(0) : val} ${pointUnit}`;
           },
