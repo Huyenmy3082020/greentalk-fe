@@ -12,12 +12,14 @@ interface Props {
   setFilter: (filter: PointListQueryParams) => void;
   setOpenFilter: React.Dispatch<React.SetStateAction<boolean>>;
   draftFilter: PointListQueryParams;
+  setDraftFilter: (filter: PointListQueryParams) => void;
 }
 export const OPointListToolbarActions = ({
   openFilter,
   setOpenFilter,
   setFilter,
   draftFilter,
+  setDraftFilter,
 }: Props) => {
   const { t } = useTranslation("list");
   const handleToggleFilter = () => {
@@ -40,6 +42,12 @@ export const OPointListToolbarActions = ({
         onSearch={(value) => handleFilter(value as string)}
         className="w-40 lg:w-56"
         maxLength={20}
+        onChange={(e) =>
+          setDraftFilter({
+            ...draftFilter,
+            keyword: e.target.value,
+          })
+        }
       />
 
       <AButtonFilter open={openFilter} onClick={handleToggleFilter} />

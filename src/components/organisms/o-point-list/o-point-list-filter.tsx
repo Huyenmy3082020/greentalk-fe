@@ -50,15 +50,15 @@ export const OPointListFilter = ({
    * Reset filter selections (UI + URL state).
    * @param _unused - No params.
    */
-
   const handleReset = () => {
     setDraftFilter({
-      keyword: "",
+      ...draftFilter,
       groupId: "",
       typeList: [],
       pointStatus: "",
       alertList: [],
     });
+
     onRest();
   };
 
