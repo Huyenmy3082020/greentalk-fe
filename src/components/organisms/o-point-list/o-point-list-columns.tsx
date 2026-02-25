@@ -72,9 +72,21 @@ export function getOPointListTableColumn({
       minSize: 124,
       cell: ({ row }) => {
         const pointType = row?.original?.pointTypeName;
-        const displayPointType = !pointType || pointType === "unknown" ? t("noType") : pointType;
 
-        return <Body2>{displayPointType}</Body2>;
+        const isUnknown = !pointType || pointType === "unknown";
+
+        const displayPointType = isUnknown ? t("noType") : pointType;
+
+        return (
+          <Body2
+            style={{
+              color: isUnknown ? "red" : undefined,
+              fontWeight: isUnknown ? 500 : undefined,
+            }}
+          >
+            {displayPointType}
+          </Body2>
+        );
       },
     },
     {
