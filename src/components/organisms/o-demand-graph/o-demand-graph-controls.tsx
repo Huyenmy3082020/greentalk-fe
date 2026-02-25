@@ -63,7 +63,9 @@ export const ODemandGraphControls = ({
             disabled={timeMode !== "past"}
             size="xl"
             className="w-[192px] text-foreground"
-            classNames={{ label: "text-secondary-foreground" }}
+            classNames={{
+              label: `text-secondary-foreground ${timeMode !== "past" ? "" : "bg-white"}`,
+            }}
             options={timeOptions}
             // placeholder={t("selectTime")}
           />

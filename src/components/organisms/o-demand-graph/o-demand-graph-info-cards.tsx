@@ -56,9 +56,9 @@ export const ODemandGraphInfoCards = ({
     : getPredictedDemandColor(predictedDemandAlertLevel);
 
   return (
-    <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+    <div className="flex flex-col md:flex-row gap-4">
       {/* Demand Cycle Card */}
-      <Card className="border-l-4 border-l-primary shadow-sm py-0">
+      <Card className="border-l-4 border-l-primary shadow-sm py-0 w-full md:w-[302px] shrink-0">
         <CardContent className="flex flex-col justify-center h-full">
           <Subtitle1 className="text-foreground mb-4">{t("demandCycle")}</Subtitle1>
           <Subtitle1 className="text-secondary-foreground">
@@ -69,10 +69,10 @@ export const ODemandGraphInfoCards = ({
       </Card>
 
       {/* Metrics Grid */}
-      <div className="md:col-span-2 grid grid-cols-2 gap-4">
+      <div className="flex-1 grid grid-cols-2 gap-4">
         <Card className={cn("shadow-sm h-[80px] py-4", predictedDemandColor)}>
           <CardContent className="">
-            <Caption className="text-muted-foreground mb-1">
+            <Caption className="text-secondary-foreground mb-1">
               {isPastMode ? t("actualDemand") : t("predictedDemand")}
             </Caption>
             <H6 className="text-foreground">{formatValue(metrics?.demandAnticipationValueSum)}</H6>
@@ -82,7 +82,7 @@ export const ODemandGraphInfoCards = ({
         {/* Current Instant Card - red when aiValueSum > aiDesiredValueSum, white otherwise */}
         <Card className={cn("shadow-sm h-[80px] py-4", currentInstantColor)}>
           <CardContent className="">
-            <Caption className="text-muted-foreground mb-1">{t("currentInstant")}</Caption>
+            <Caption className="text-secondary-foreground mb-1">{t("currentInstant")}</Caption>
             <H6 className="text-foreground">
               {viewImageChangeFlag ? "－" : formatValue(metrics?.demandAiValueSum)}
             </H6>
@@ -91,14 +91,14 @@ export const ODemandGraphInfoCards = ({
 
         <Card className="shadow-sm h-[80px] py-4">
           <CardContent className="">
-            <Caption className="text-muted-foreground mb-1">{t("targetDemand")}</Caption>
+            <Caption className="text-secondary-foreground mb-1">{t("targetDemand")}</Caption>
             <H6 className="text-foreground">{formatValue(metrics?.demandDesiredValueSum || 0)}</H6>
           </CardContent>
         </Card>
 
         <Card className="shadow-sm h-[80px] py-4">
           <CardContent className="">
-            <Caption className="text-muted-foreground mb-1">{t("targetInstant")}</Caption>
+            <Caption className="text-secondary-foreground mb-1">{t("targetInstant")}</Caption>
             <H6 className="text-foreground">
               {viewImageChangeFlag ? "－" : formatValue(metrics?.demandAiDesiredValueSum)}
             </H6>

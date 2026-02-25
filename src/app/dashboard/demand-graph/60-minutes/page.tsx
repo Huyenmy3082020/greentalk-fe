@@ -201,10 +201,12 @@ export default function DemandGraph60MinutesPage() {
 
       {/* Chart Section */}
       <div className="bg-white p-4 rounded-lg shadow-sm space-y-4">
-        <div className="">
-          {/* Chart */}
-          <ODemandGraphChart data={demandTime} duration={60} computedSums={computedSums} />
-        </div>
+        {activePoints.length > 0 && (
+          <div className="">
+            {/* Chart */}
+            <ODemandGraphChart data={demandTime} duration={60} computedSums={computedSums} />
+          </div>
+        )}
         {/* Status Strip */}
         <ODemandGraphStatusStrip
           duration={60}
