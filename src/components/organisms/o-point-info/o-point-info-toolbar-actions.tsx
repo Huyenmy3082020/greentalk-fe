@@ -2,10 +2,12 @@ import { useQueryClient } from "@tanstack/react-query";
 import * as React from "react";
 import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router";
+import { useDebounceValue } from "usehooks-ts";
 
 import type { ATableRowAction } from "@/components/atoms/a-table";
 import type { PointInfo, PointInfoListRequest } from "@/types";
 import type { Table } from "@tanstack/react-table";
+import type { UseQueryStatesKeysMap, UseQueryStatesReturn } from "nuqs";
 
 import { AButtonDeleteRows, AButtonFilter, AButtonCreate } from "@/components/atoms/a-button";
 import { MInputSearch } from "@/components/molecules/m-input-search";
@@ -15,9 +17,9 @@ interface Props {
   table: Table<PointInfo>;
   openFilter: boolean;
   filter: PointInfoListRequest;
-  onSearch: (search: PointInfoListRequest) => void;
   onOpenFilter: React.Dispatch<React.SetStateAction<boolean>>;
   onRowsAction: (action: ATableRowAction<PointInfo>) => void;
+  setFilter: UseQueryStatesReturn<UseQueryStatesKeysMap<PointInfoListRequest>>[1];
 }
 
 export const OPointInfoToolbarActions = ({
@@ -25,12 +27,11 @@ export const OPointInfoToolbarActions = ({
   filter,
   openFilter,
   onOpenFilter,
-  onSearch,
   onRowsAction,
+  setFilter,
 }: Props) => {
   const navigate = useNavigate();
   const queryClient = useQueryClient();
-  const [isFetchingPointInfoList, setIsFetchingPointInfoList] = React.useState(false);
   const { t } = useTranslation("point-info");
 
   const selectedRows = table.getFilteredSelectedRowModel().rows;
@@ -43,34 +44,35 @@ export const OPointInfoToolbarActions = ({
     navigate(ROUTES.DASHBOARD.UTILITY.POINT_INFO_EDIT);
   };
 
-  /**
-   * Handle search point info list
-   * @description If the value is empty, refetch the point info list
-   * @param value - The value of the search input
-   */
-  const handleSearch = async (value: string) => {
-    setIsFetchingPointInfoList(true);
+  const [keyword, setKeyword] = React.useState(filter.keyword ?? "");
 
-    onSearch({ ...filter, keyword: value });
+  // useDebounceValue trả về tuple
+  const [debouncedKeyword] = useDebounceValue(keyword, 1000);
 
-    if (value?.trim()?.length === 0) {
-      await queryClient.refetchQueries({
-        queryKey: QUERY_KEYS.POINT_INFO.GET_LIST({ ...filter, keyword: "" }),
-      });
-    }
-    setIsFetchingPointInfoList(false);
+  React.useEffect(() => {
+    setFilter((prev) => ({
+      ...prev,
+      keyword: debouncedKeyword,
+    }));
+  }, [debouncedKeyword, setFilter]);
+
+  const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    setKeyword(e.target.value);
   };
-
   return (
     <div className="flex flex-1 flex-wrap items-center justify-between p-1 gap-4">
       <MInputSearch
+        onChange={handleChange}
         placeholder={t("pointName")}
-        value={filter.keyword}
-        onSearch={(value) => handleSearch(value as string)}
+        value={keyword}
+        onSearch={() => {
+          queryClient.invalidateQueries({
+            queryKey: QUERY_KEYS.POINT_INFO.GET_LIST(),
+            exact: false,
+          });
+        }}
         className="w-40 lg:w-56"
         maxLength={20}
-        disabled={isFetchingPointInfoList}
-        isLoading={isFetchingPointInfoList}
       />
       <div className="flex items-center gap-2">
         {/* Delete Button - Only show when items are selected */}

@@ -7,6 +7,7 @@ import { OCyclePatternToolbarAction } from "./o-cycle-pattern-toolbar-action";
 
 import type { CyclePattern, CyclePatternRequest } from "@/types";
 import type { ColumnDef } from "@tanstack/react-table";
+import type { UseQueryStatesKeysMap, UseQueryStatesReturn } from "nuqs";
 
 import { ATable, type ATableRowAction } from "@/components/atoms/a-table";
 import { useTable } from "@/hooks";
@@ -14,7 +15,7 @@ interface OCyclePatternTableProps {
   data: CyclePattern[];
   isLoading: boolean;
   filter: CyclePatternRequest;
-  setFilter: (filter: CyclePatternRequest) => void;
+  setFilter: UseQueryStatesReturn<UseQueryStatesKeysMap<CyclePatternRequest>>[1];
 }
 export const OCyclePatternListTable = ({
   data,

@@ -12,6 +12,7 @@ import { initSearchParams } from "./o-point-info.helper";
 
 import type { PointInfo, PointInfoListRequest } from "@/types";
 import type { ColumnDef } from "@tanstack/react-table";
+import type { UseQueryStatesKeysMap, UseQueryStatesReturn } from "nuqs";
 
 import { ATable, type ATableRowAction } from "@/components/atoms/a-table";
 import { useTable } from "@/hooks";
@@ -22,7 +23,7 @@ interface OPointInfoTableProps {
   data: PointInfo[];
   isLoading: boolean;
   queryParams: PointInfoListRequest;
-  setQueryParams: (queryParams: PointInfoListRequest) => void;
+  setQueryParams: UseQueryStatesReturn<UseQueryStatesKeysMap<PointInfoListRequest>>[1];
 }
 export const OPointInfoTable = ({
   data,
@@ -36,7 +37,7 @@ export const OPointInfoTable = ({
   const [openFilter, setOpenFilter] = React.useState<boolean>(false);
   const [rowsAction, setRowsAction] = React.useState<ATableRowAction<PointInfo> | null>(null);
 
-  const [filter, setFilter] = React.useState<PointInfoListRequest>(queryParams);
+  // const [filter, setFilter] = React.useState<PointInfoListRequest>(queryParams);
 
   const handlePrefetchDetail = React.useCallback(
     (pointId: string) => {
@@ -57,22 +58,9 @@ export const OPointInfoTable = ({
     key: K,
     value: PointInfoListRequest[K],
   ) => {
-    setFilter({
-      ...filter,
-      [key]: value,
-    });
-  };
-
-  /**
-   * Sync filter state to URL (nuqs) when user clicks Apply.
-   * @param data - Filter values chosen in the filter UI.
-   */
-  const handleSearch = (data: PointInfoListRequest) => {
     setQueryParams({
-      keyword: data.keyword,
-      group: data.group,
-      typeList: data.typeList,
-      unitIds: data.unitIds,
+      ...queryParams,
+      [key]: value,
     });
   };
 
@@ -83,10 +71,9 @@ export const OPointInfoTable = ({
   const handleResetFilter = () => {
     const defaultFilter: PointInfoListRequest = {
       ...initSearchParams,
-      keyword: filter.keyword,
+      keyword: queryParams.keyword,
     };
     setQueryParams(defaultFilter);
-    setFilter(defaultFilter);
   };
 
   const { table } = useTable<PointInfo>({
@@ -99,23 +86,19 @@ export const OPointInfoTable = ({
     enableRowSelection: true,
   });
 
-  React.useEffect(() => {
-    setFilter(queryParams);
-  }, [queryParams]);
-
   return (
     <>
       <ATable table={table} isLoading={isLoading}>
         <OPointInfoToolbarActions
-          filter={filter as PointInfoListRequest}
+          filter={queryParams as PointInfoListRequest}
           table={table}
           openFilter={openFilter}
           onOpenFilter={(open) => setOpenFilter(open)}
-          onSearch={handleSearch}
           onRowsAction={setRowsAction}
+          setFilter={setQueryParams}
         />
         <OPointInfoFilter
-          filter={filter as PointInfoListRequest}
+          filter={queryParams as PointInfoListRequest}
           onFilter={handleChangeFilter}
           onRest={handleResetFilter}
           open={openFilter}
