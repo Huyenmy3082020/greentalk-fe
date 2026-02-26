@@ -24,7 +24,7 @@ interface OAlarmTableProps {
   data: Alarm[];
   isLoading: boolean;
   filter: AlarmFilterQuery;
-  setFilter: (filter: AlarmFilterQuery) => void;
+  setFilter: React.Dispatch<React.SetStateAction<AlarmFilterQuery>>;
 }
 
 export const OAlarmTable = ({ data, isLoading, filter, setFilter }: OAlarmTableProps) => {
@@ -36,28 +36,12 @@ export const OAlarmTable = ({ data, isLoading, filter, setFilter }: OAlarmTableP
     setOpenConfirm(true);
   };
 
-  // Draft filter for pending changes - not applied until Search is clicked
-  const [draftFilter, setDraftFilter] = React.useState<AlarmFilterQuery>(filter);
-
-  // Sync draftFilter when filter changes from external source
-  React.useEffect(() => {
-    setDraftFilter(filter);
-  }, [filter]);
-
-  const handleApplyFilter = React.useCallback(
-    (filterToApply?: AlarmFilterQuery) => {
-      setFilter(filterToApply ?? draftFilter);
-    },
-    [draftFilter, setFilter],
-  );
-
   const handleResetFilter = React.useCallback(() => {
     const newFilter = {
       ...defaultAlarmFilter,
       toAlertOutbreakTime: filter.toAlertOutbreakTime,
       fromAlertOutbreakTime: filter.fromAlertOutbreakTime,
     } as AlarmFilterQuery;
-    setDraftFilter(newFilter);
     setFilter(newFilter);
   }, [filter.toAlertOutbreakTime, filter.fromAlertOutbreakTime, setFilter]);
 
@@ -98,15 +82,14 @@ export const OAlarmTable = ({ data, isLoading, filter, setFilter }: OAlarmTableP
         <OAlarmToolbarActions
           openFilter={openFilter}
           onOpenFilter={setOpenFilter}
-          draftFilter={draftFilter}
-          onDraftFilterChange={setDraftFilter}
-          onApply={handleApplyFilter}
+          draftFilter={filter}
+          onDraftFilterChange={setFilter}
         />
         <OAlarmFilter
           open={openFilter}
           onOpenChange={setOpenFilter}
-          draftFilter={draftFilter}
-          onDraftFilterChange={setDraftFilter}
+          draftFilter={filter}
+          onDraftFilterChange={setFilter}
           onReset={handleResetFilter}
         />
       </ATable>

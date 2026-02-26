@@ -1,4 +1,4 @@
-import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { keepPreviousData, useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 
 import { userService } from "../api";
 
@@ -37,8 +37,7 @@ export function useListUserQuery(filter: UserFilter) {
   const query = useQuery<UserResponse>({
     queryKey: QUERY_KEYS.USER.LIST(filter),
     queryFn: () => userService.getListUser(filter),
-    staleTime: 5 * 60 * 1000,
-    retry: false,
+    placeholderData: keepPreviousData,
   });
   return {
     data: query.data?.content ?? [],

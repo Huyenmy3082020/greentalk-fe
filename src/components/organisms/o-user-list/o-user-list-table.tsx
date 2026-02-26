@@ -8,6 +8,7 @@ import { getOUserListColumns } from "./o-user-list-columns";
 
 import type { User, UserFilter } from "@/types";
 import type { ColumnDef } from "@tanstack/react-table";
+import type { UseQueryStatesKeysMap, UseQueryStatesReturn } from "nuqs";
 
 import { ATable, type ATableRowAction } from "@/components/atoms/a-table";
 import { useTable } from "@/hooks";
@@ -16,7 +17,7 @@ import { ROUTES } from "@/lib/configs";
 interface OUserListTableProps {
   data: User[];
   filter: UserFilter;
-  setFilter: (filter: UserFilter) => void;
+  setFilter: UseQueryStatesReturn<UseQueryStatesKeysMap<UserFilter>>[1];
   isLoading: boolean;
 }
 

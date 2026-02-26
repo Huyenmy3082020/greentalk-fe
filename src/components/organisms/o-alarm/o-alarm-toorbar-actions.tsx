@@ -7,8 +7,10 @@ import type { AlarmFilterQuery } from "@/types";
 import { AButton, AButtonFilter } from "@/components/atoms/a-button";
 import { ADatePicker } from "@/components/atoms/a-date-picker";
 import { defaultAlarmFilter } from "@/components/organisms/o-alarm/o-alarm-filter-defaults";
+import { QUERY_KEYS } from "@/lib/configs";
 import { handleError } from "@/lib/error-handler";
 import { formatDateTime } from "@/lib/helpers";
+import { queryClient } from "@/providers/query-client";
 import { useAlarmMutations } from "@/services/hooks";
 
 interface OAlarmToolbarActionsProps {
@@ -16,7 +18,6 @@ interface OAlarmToolbarActionsProps {
   onOpenFilter: React.Dispatch<React.SetStateAction<boolean>>;
   draftFilter: AlarmFilterQuery;
   onDraftFilterChange: React.Dispatch<React.SetStateAction<AlarmFilterQuery>>;
-  onApply: (filter?: AlarmFilterQuery) => void;
 }
 
 export const OAlarmToolbarActions = ({
@@ -24,7 +25,6 @@ export const OAlarmToolbarActions = ({
   onOpenFilter,
   draftFilter,
   onDraftFilterChange,
-  onApply,
 }: OAlarmToolbarActionsProps) => {
   const { t } = useTranslation(["alarm", "common"]);
 
@@ -40,26 +40,18 @@ export const OAlarmToolbarActions = ({
       : new Date(defaultAlarmFilter.toAlertOutbreakTime),
   );
 
-  // Sync local date states when draftFilter changes externally
-  React.useEffect(() => {
-    setStartDate(
-      draftFilter.fromAlertOutbreakTime
-        ? new Date(draftFilter.fromAlertOutbreakTime)
-        : new Date(defaultAlarmFilter.fromAlertOutbreakTime),
-    );
-    setEndDate(
-      draftFilter.toAlertOutbreakTime
-        ? new Date(draftFilter.toAlertOutbreakTime)
-        : new Date(defaultAlarmFilter.toAlertOutbreakTime),
-    );
-  }, [draftFilter.fromAlertOutbreakTime, draftFilter.toAlertOutbreakTime]);
-
   // Normalize start date to 00:00:00
   const handleStartDateSelect = (date: Date | undefined) => {
     if (date) {
       date.setHours(0, 0, 0, 0);
     }
     setStartDate(date);
+    const updatedFilter = {
+      ...draftFilter,
+      fromAlertOutbreakTime: date ? formatDateTime(date, "DISPLAY_WITH_TIME") : "",
+    };
+    // Update draftFilter and apply with the updated values
+    onDraftFilterChange(updatedFilter);
   };
 
   // Normalize end date to 23:59:59
@@ -68,16 +60,19 @@ export const OAlarmToolbarActions = ({
       date.setHours(23, 59, 59, 999);
     }
     setEndDate(date);
+    const updatedFilter = {
+      ...draftFilter,
+      toAlertOutbreakTime: date ? formatDateTime(date, "DISPLAY_WITH_TIME") : "",
+    };
+    // Update draftFilter and apply with the updated values
+    onDraftFilterChange(updatedFilter);
   };
 
   const handleSearch = () => {
-    const updatedFilter = {
-      ...draftFilter,
-      fromAlertOutbreakTime: startDate ? formatDateTime(startDate, "DISPLAY_WITH_TIME") : "",
-      toAlertOutbreakTime: endDate ? formatDateTime(endDate, "DISPLAY_WITH_TIME") : "",
-    };
-    onDraftFilterChange(updatedFilter);
-    onApply(updatedFilter);
+    queryClient.invalidateQueries({
+      queryKey: QUERY_KEYS.ALARM.GET_LIST(),
+      exact: false,
+    });
   };
 
   const { downloadAlarm, isLoadingDownload } = useAlarmMutations();
