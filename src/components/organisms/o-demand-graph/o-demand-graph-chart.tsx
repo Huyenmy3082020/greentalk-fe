@@ -29,6 +29,10 @@ export const ODemandGraphChart = ({
   const { t } = useTranslation(["list", "demand-graph"]);
   const chartRef = useRef<HighchartsReact.RefObject>(null);
   const wrapperRef = useRef<HTMLDivElement>(null);
+  /** Track last reported values to skip redundant setState calls */
+  const lastPlotLeft = useRef<number | null>(null);
+  const lastPlotWidth = useRef<number | null>(null);
+
   const handleChartCallback = useCallback(
     (chart: Highcharts.Chart) => {
       if (onPlotAreaChange) {
@@ -91,6 +95,30 @@ export const ODemandGraphChart = ({
 
     updateSumSeries(chart, pointCount, hasVisiblePoints);
   }, [computedSums, data?.arrayPointName?.length, updateSumSeries]);
+
+  /**
+   * Use ResizeObserver to sync plotLeft/plotWidth when the chart container resizes.
+   * Avoids using Highcharts render event which fires during legend clicks and
+   * causes setState mid-click, breaking legend interactivity.
+   */
+  useEffect(() => {
+    const wrapper = wrapperRef.current;
+    if (!wrapper || !onPlotAreaChange) return;
+
+    const observer = new ResizeObserver(() => {
+      const chart = chartRef.current?.chart;
+      if (!chart) return;
+      const { plotLeft, plotWidth } = chart;
+      if (plotLeft !== lastPlotLeft.current || plotWidth !== lastPlotWidth.current) {
+        lastPlotLeft.current = plotLeft;
+        lastPlotWidth.current = plotWidth;
+        onPlotAreaChange(plotLeft, plotWidth);
+      }
+    });
+
+    observer.observe(wrapper);
+    return () => observer.disconnect();
+  }, [onPlotAreaChange]);
 
   const options: Highcharts.Options = {
     chart: {

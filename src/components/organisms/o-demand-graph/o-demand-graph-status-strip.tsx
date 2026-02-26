@@ -88,18 +88,18 @@ export const ODemandGraphStatusStrip = ({
       <Caption className="text-foreground mb-2">{t("statusChangeGraph")}</Caption>
 
       {/* Legend */}
-      <div className="flex flex-wrap gap-4 mb-2">
+      <div className="flex flex-wrap gap-2 md:gap-4 mb-2">
         {legendItems.map((item) => (
-          <div key={item.type} className="flex items-center gap-2">
-            <div className={cn("w-4 h-4", STATUS_COLORS[item.type])} />
+          <div key={item.type} className="flex items-center gap-1.5">
+            <div className={cn("w-3 h-3 md:w-4 md:h-4 shrink-0", STATUS_COLORS[item.type])} />
             <Caption className="text-muted-foreground">{t(item.labelKey, { unit })}</Caption>
           </div>
         ))}
       </div>
 
-      {/* Status Bar */}
+      {/* Status Bar – plotWidth aligns cells with chart; max-w-full prevents overflow on small screens */}
       <div
-        className="flex h-6 mt-2 border border-border rounded overflow-hidden"
+        className="flex h-6 mt-2 mr-2 border border-border rounded overflow-hidden max-w-full"
         style={{ width: plotWidth ?? "100%" }}
       >
         {mergedLevels.map((level, idx) => {
