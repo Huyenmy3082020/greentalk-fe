@@ -36,13 +36,6 @@ export const OAlarmTable = ({ data, isLoading, filter, setFilter }: OAlarmTableP
     setOpenConfirm(true);
   };
 
-  const handleApplyFilter = React.useCallback(
-    (filterToApply?: AlarmFilterQuery) => {
-      setFilter(filterToApply ?? { ...filter });
-    },
-    [filter, setFilter],
-  );
-
   const handleResetFilter = React.useCallback(() => {
     const newFilter = {
       ...defaultAlarmFilter,
@@ -91,7 +84,6 @@ export const OAlarmTable = ({ data, isLoading, filter, setFilter }: OAlarmTableP
           onOpenFilter={setOpenFilter}
           draftFilter={filter}
           onDraftFilterChange={setFilter}
-          onApply={handleApplyFilter}
         />
         <OAlarmFilter
           open={openFilter}

@@ -18,7 +18,6 @@ interface OAlarmToolbarActionsProps {
   onOpenFilter: React.Dispatch<React.SetStateAction<boolean>>;
   draftFilter: AlarmFilterQuery;
   onDraftFilterChange: React.Dispatch<React.SetStateAction<AlarmFilterQuery>>;
-  onApply: (filter?: AlarmFilterQuery) => void;
 }
 
 export const OAlarmToolbarActions = ({
@@ -41,20 +40,6 @@ export const OAlarmToolbarActions = ({
       : new Date(defaultAlarmFilter.toAlertOutbreakTime),
   );
 
-  // Sync local date states when draftFilter changes externally
-  React.useEffect(() => {
-    setStartDate(
-      draftFilter.fromAlertOutbreakTime
-        ? new Date(draftFilter.fromAlertOutbreakTime)
-        : new Date(defaultAlarmFilter.fromAlertOutbreakTime),
-    );
-    setEndDate(
-      draftFilter.toAlertOutbreakTime
-        ? new Date(draftFilter.toAlertOutbreakTime)
-        : new Date(defaultAlarmFilter.toAlertOutbreakTime),
-    );
-  }, [draftFilter.fromAlertOutbreakTime, draftFilter.toAlertOutbreakTime]);
-
   // Normalize start date to 00:00:00
   const handleStartDateSelect = (date: Date | undefined) => {
     if (date) {
@@ -63,7 +48,7 @@ export const OAlarmToolbarActions = ({
     setStartDate(date);
     const updatedFilter = {
       ...draftFilter,
-      fromAlertOutbreakTime: startDate ? formatDateTime(startDate, "DISPLAY_WITH_TIME") : "",
+      fromAlertOutbreakTime: date ? formatDateTime(date, "DISPLAY_WITH_TIME") : "",
     };
     // Update draftFilter and apply with the updated values
     onDraftFilterChange(updatedFilter);
@@ -77,7 +62,7 @@ export const OAlarmToolbarActions = ({
     setEndDate(date);
     const updatedFilter = {
       ...draftFilter,
-      toAlertOutbreakTime: endDate ? formatDateTime(endDate, "DISPLAY_WITH_TIME") : "",
+      toAlertOutbreakTime: date ? formatDateTime(date, "DISPLAY_WITH_TIME") : "",
     };
     // Update draftFilter and apply with the updated values
     onDraftFilterChange(updatedFilter);
