@@ -3,72 +3,67 @@
 import Highcharts from "highcharts/highstock";
 import React from "react";
 import { useTranslation } from "react-i18next";
+import { useMediaQuery } from "usehooks-ts";
 import { useShallow } from "zustand/shallow";
 
-import { ORealtimeAiChart } from "../o-management-graph-chart/o-realtime-ai-chart";
-import { ORealTimePiChart } from "../o-management-graph-chart/o-realtime-pi-chart";
-
+import { OManagementGraphRealtimeHeader } from "./o-management-graph-realtime-header";
+import { OManagementGraphRealtimeStats } from "./o-management-graph-realtime-stats";
 import {
-  buildManagementGraphCharts,
-  createMockManagementGraphData,
   DEFAULT_AVERAGE_COLORS,
   DEFAULT_GRAPH_COLORS,
+  DEFAULT_MANUAL_SCALE,
+  DEFAULT_REFRESH_INTERVAL,
+  DEFAULT_TIMING_HOURLY,
+  DEFAULT_VIEW_DAYS_MONTHS,
+  DEFAULT_VIEW_MONTH_YEARS,
+  DEFAULT_VIEW_TIME_DAYS,
+  REALTIME_MENU_ID,
+  REALTIME_POINT_CLASS_AI,
+  REALTIME_POINT_CLASS_PI,
+} from "./o-management-graph-realtime.constants";
+import {
+  buildManagementGraphCharts,
+  buildManagementGraphRealtimeQueryParams,
+  createMockManagementGraphData,
   getZoomOptions,
   getZoomStart,
+  normalizeManagementGraphRealtimeResponse,
 } from "./o-management-graph-realtime.helper";
+import { OManagementRealtimeAiChart } from "./o-management-realtime-ai-chart";
+import { OManagementRealTimePiChart } from "./o-management-realtime-pi-chart";
 
 import type HighchartsReact from "highcharts-react-official";
 
-import { AButton } from "@/components/atoms/a-button";
-import { ARadioGroup } from "@/components/atoms/a-radio-group";
-import { ASelect } from "@/components/atoms/a-select";
-import { AStat } from "@/components/atoms/a-stat/a-stat";
-import { MPointSelectPopup } from "@/components/molecules/m-popup/m-point-select-popup";
+import { getFavoritePoints } from "@/components/molecules/m-popup/m-point-select-popup";
 import { MTimePeriodSelector } from "@/components/molecules/m-time-period-selector";
 import { Card, CardContent } from "@/components/ui/card";
-import { EMPTY_DATA, MAX_SELECTED_POINTS_MANAGEMENT } from "@/lib/constants";
-import { cn } from "@/lib/utils";
+import { MAX_SELECTED_POINTS_MANAGEMENT } from "@/lib/constants";
 import {
+  useManagementGraphRealtimeQuery,
   useGetFavoritePointConfig,
   useDemandPointsSelectQuery,
   usePointGroupQuery,
 } from "@/services/hooks";
 import { useMGRealTimeStore, usePointSelectStore } from "@/stores";
 import {
-  MenuId,
-  MGPeriod,
   MGRealTimeScaleMode,
   MGSyncMode,
   MGRealTimeTickMode,
   MGRealTimeView,
   type DemandPointSelect,
-  type MGPeriodType,
-  type MGRealTimeScaleModeType,
-  type MGSyncModeType,
-  type MGRealTimeTickModeType,
-  type MGRealTimeViewType,
+  MGChart,
+  type MGChartType,
 } from "@/types";
-
-const DEFAULT_TIMING_HOURLY = 30;
-const DEFAULT_VIEW_TIME_DAYS = 7;
-const DEFAULT_VIEW_DAYS_MONTHS = 100;
-const DEFAULT_VIEW_MONTH_YEARS = 36;
-// TODO: Replace defaults with backend configuration values when available.
-const DEFAULT_MANUAL_SCALE = 0;
-const DEFAULT_REFRESH_INTERVAL = 60;
 
 // Align with legacy behavior: display/compute in local time instead of UTC.
 Highcharts.setOptions({
   global: { useUTC: false } as Highcharts.GlobalOptions,
 });
 
-const getFavoritePoints = (points?: DemandPointSelect[]) => {
-  if (!points) return [];
-  return points.filter((point) => point.isFavorite);
-};
-
 export const OManagementGraphRealtime = () => {
   const { t, i18n } = useTranslation("management-graph");
+  const isMobile = useMediaQuery("(max-width: 640px)");
+  const isPortrait = useMediaQuery("(orientation: portrait)");
   const {
     view,
     period,
@@ -103,7 +98,7 @@ export const OManagementGraphRealtime = () => {
     })),
   );
 
-  const menuId = MenuId.PERFORMANCE;
+  const menuId = REALTIME_MENU_ID;
   const { pointsByScreen, hasInitFavoriteByScreen, addPointsByScreen, initScreen } =
     usePointSelectStore(
       useShallow((state) => ({
@@ -174,7 +169,7 @@ export const OManagementGraphRealtime = () => {
 
   // Normalize point type flags into the legacy-compatible shape.
   const pointProperties = React.useMemo(() => {
-    return activePoints.map((point) => {
+    return activePoints.map((point, index) => {
       // TODO: Ensure API provides pointTypeAi/pointTypePi so classification is accurate.
       const hasAi = point.pointTypeAi !== undefined && point.pointTypeAi !== null;
       const hasPi = point.pointTypePi !== undefined && point.pointTypePi !== null;
@@ -182,8 +177,8 @@ export const OManagementGraphRealtime = () => {
       let pointTypePi = point.pointTypePi;
 
       if (!hasAi && !hasPi) {
-        pointTypeAi = "1";
-        pointTypePi = "0";
+        pointTypeAi = index % 2 === 0 ? "1" : "0";
+        pointTypePi = index % 2 === 0 ? "0" : "1";
       }
 
       return {
@@ -211,72 +206,98 @@ export const OManagementGraphRealtime = () => {
     () => ({
       average: t("average"),
       lostData: t("lostData"),
-      pointClassAi: "Ai",
-      pointClassPi: "Pi",
+      pointClassAi: REALTIME_POINT_CLASS_AI,
+      pointClassPi: REALTIME_POINT_CLASS_PI,
     }),
     [t, i18n.language],
   );
 
-  const viewTypeTimeDays = DEFAULT_VIEW_TIME_DAYS;
-  const viewTypeDaysMonths = DEFAULT_VIEW_DAYS_MONTHS;
-  const viewTypeMonthYears = DEFAULT_VIEW_MONTH_YEARS;
   const [refreshTick, setRefreshTick] = React.useState(0);
 
-  // Temporary data source until realtime API is available.
+  const realtimeQueryParams = React.useMemo(
+    () =>
+      buildManagementGraphRealtimeQueryParams({
+        period,
+        pointIds: activePoints
+          .map((point) => Number(point.pointId))
+          .filter((pointId) => Number.isFinite(pointId)),
+        groupId: view === MGRealTimeView.GROUP ? groupId : undefined,
+        timingHourly: DEFAULT_TIMING_HOURLY,
+        viewTypeTimeDays: DEFAULT_VIEW_TIME_DAYS,
+        viewTypeDaysMonths: DEFAULT_VIEW_DAYS_MONTHS,
+        viewTypeMonthYears: DEFAULT_VIEW_MONTH_YEARS,
+      }),
+    [period, activePoints, view, groupId],
+  );
+
+  const { data: realtimeData, refetch: refetchRealtimeData } = useManagementGraphRealtimeQuery({
+    queryParams: realtimeQueryParams,
+  });
+
+  const normalizedRealtimeData = React.useMemo(
+    () =>
+      normalizeManagementGraphRealtimeResponse({
+        payload: realtimeData,
+        period,
+        fallbackPointProperties: pointProperties,
+        fallbackAnalogPointProperties: analogPointProperties,
+        fallbackPulsePointProperties: pulsePointProperties,
+      }),
+    [realtimeData, period, pointProperties, analogPointProperties, pulsePointProperties],
+  );
+
+  const shouldUseMockData = React.useMemo(
+    () =>
+      normalizedRealtimeData.analogData.length === 0 &&
+      normalizedRealtimeData.pulseData.length === 0,
+    [normalizedRealtimeData.analogData.length, normalizedRealtimeData.pulseData.length],
+  );
+
+  // Fallback mock while realtime API has no records yet.
   const mockData = React.useMemo(() => {
-    // TODO: Replace mock data with management-graph realtime API response once available.
     return createMockManagementGraphData({
       period,
-      pointProperties,
+      pointProperties: normalizedRealtimeData.pointProperties,
       timingHourly: DEFAULT_TIMING_HOURLY,
-      viewTypeTimeDays,
-      viewTypeDaysMonths,
-      viewTypeMonthYears,
+      viewTypeTimeDays: DEFAULT_VIEW_TIME_DAYS,
+      viewTypeDaysMonths: DEFAULT_VIEW_DAYS_MONTHS,
+      viewTypeMonthYears: DEFAULT_VIEW_MONTH_YEARS,
       labels,
     });
-  }, [
-    period,
-    pointProperties,
-    labels,
-    viewTypeTimeDays,
-    viewTypeDaysMonths,
-    viewTypeMonthYears,
-    refreshTick,
-  ]);
+  }, [period, normalizedRealtimeData.pointProperties, labels, refreshTick]);
+
+  const realtimeChartSource = React.useMemo(
+    () => ({
+      pointProperties: normalizedRealtimeData.pointProperties,
+      analogPointProperties: normalizedRealtimeData.analogPointProperties,
+      pulsePointProperties: normalizedRealtimeData.pulsePointProperties,
+      analogData: shouldUseMockData ? mockData.analogData : normalizedRealtimeData.analogData,
+      pulseData: shouldUseMockData ? mockData.pulseData : normalizedRealtimeData.pulseData,
+    }),
+    [normalizedRealtimeData, shouldUseMockData, mockData],
+  );
 
   // Build Highcharts series, axes, and ranges from raw data.
   const chartData = React.useMemo(() => {
     return buildManagementGraphCharts({
       period,
-      pointProperties,
-      analogPointProperties,
-      pulsePointProperties,
-      analogData: mockData.analogData,
-      pulseData: mockData.pulseData,
+      pointProperties: realtimeChartSource.pointProperties,
+      analogPointProperties: realtimeChartSource.analogPointProperties,
+      pulsePointProperties: realtimeChartSource.pulsePointProperties,
+      analogData: realtimeChartSource.analogData,
+      pulseData: realtimeChartSource.pulseData,
       graphColors: DEFAULT_GRAPH_COLORS,
       averageColors: DEFAULT_AVERAGE_COLORS,
       timingHourly: DEFAULT_TIMING_HOURLY,
-      viewTypeTimeDays,
-      viewTypeDaysMonths,
-      viewTypeMonthYears,
+      viewTypeTimeDays: DEFAULT_VIEW_TIME_DAYS,
+      viewTypeDaysMonths: DEFAULT_VIEW_DAYS_MONTHS,
+      viewTypeMonthYears: DEFAULT_VIEW_MONTH_YEARS,
       yGroup: tickMode === MGRealTimeTickMode.UNIT,
       zeroFlag: scaleMode === MGRealTimeScaleMode.MANUAL,
       manualScale: DEFAULT_MANUAL_SCALE,
       labels,
     });
-  }, [
-    period,
-    pointProperties,
-    analogPointProperties,
-    pulsePointProperties,
-    mockData,
-    tickMode,
-    scaleMode,
-    labels,
-    viewTypeTimeDays,
-    viewTypeDaysMonths,
-    viewTypeMonthYears,
-  ]);
+  }, [period, realtimeChartSource, tickMode, scaleMode, labels]);
 
   const zoomOptions = React.useMemo(
     () =>
@@ -308,11 +329,23 @@ export const OManagementGraphRealtime = () => {
 
   const syncRef = React.useRef(syncMode === MGSyncMode.SYNC);
   const syncToggleRef = React.useRef(false);
+  const reflowRealtimeCharts = React.useCallback(() => {
+    aiChartRef.current?.chart?.reflow();
+    piChartRef.current?.chart?.reflow();
+  }, []);
+
+  const forceHorizontalAi = isMobile && isPortrait;
+  const forceHorizontalPi = isMobile && isPortrait;
 
   // Keep sync ref aligned with selected sync mode.
   React.useEffect(() => {
     syncRef.current = syncMode === MGSyncMode.SYNC;
   }, [syncMode]);
+
+  React.useEffect(() => {
+    if (!isMobile) return;
+    requestAnimationFrame(reflowRealtimeCharts);
+  }, [isMobile, isPortrait, reflowRealtimeCharts]);
 
   // Apply zoom window to chart(s) when zoom option changes.
   React.useEffect(() => {
@@ -349,42 +382,21 @@ export const OManagementGraphRealtime = () => {
 
   const zoomLabel = t("zoom");
 
-  const syncOptions = React.useMemo(
-    () => [
-      { value: MGSyncMode.SYNC, label: t("sync") },
-      { value: MGSyncMode.UNSYNC, label: t("unsync") },
-    ],
-    [t, i18n.language],
-  );
-
-  const scaleOptions = React.useMemo(
-    () => [
-      { value: MGRealTimeScaleMode.AUTO, label: t("scaleAuto") },
-      { value: MGRealTimeScaleMode.MANUAL, label: t("scaleManual") },
-    ],
-    [t, i18n.language],
-  );
-
-  const tickOptions = React.useMemo(
-    () => [
-      { value: MGRealTimeTickMode.POINT, label: t("axisPoint") },
-      { value: MGRealTimeTickMode.UNIT, label: t("axisUnit") },
-    ],
-    [t, i18n.language],
-  );
-
-  const handleChangeView = (value: string) => {
-    setView(value as MGRealTimeViewType);
+  const handleSelectPointView = () => {
+    setView(MGRealTimeView.POINT);
+    setRefreshTick((prev) => prev + 1);
   };
 
-  const handleChangePeriod = (value: MGPeriodType) => {
-    setPeriod(value);
+  const handleChangeGroupId = (value?: string) => {
+    setGroupId(value);
+    setView(MGRealTimeView.GROUP);
   };
 
   const handleUpdateGroup = () => {
     setView(MGRealTimeView.GROUP);
     setRefreshTick((prev) => prev + 1);
     groupPointsQuery.onRefetch();
+    refetchRealtimeData();
   };
 
   // Auto refresh: re-fetch group points (if needed) and rebuild chart data.
@@ -394,160 +406,52 @@ export const OManagementGraphRealtime = () => {
       if (view === MGRealTimeView.GROUP) {
         groupPointsQuery.onRefetch();
       }
+      refetchRealtimeData();
     }, DEFAULT_REFRESH_INTERVAL * 1000);
 
     return () => window.clearInterval(intervalId);
-  }, [view, groupPointsQuery.onRefetch]);
+  }, [view, groupPointsQuery.onRefetch, refetchRealtimeData]);
 
   // Sync x-axis range between Ai/Pi charts (when sync mode is enabled).
   const handleSetExtremes = React.useCallback(
-    (target: "ai" | "pi") =>
-      function (this: Highcharts.Axis, e: Highcharts.AxisSetExtremesEventObject) {
-        if (!syncRef.current || syncToggleRef.current) {
-          syncToggleRef.current = false;
-          return;
-        }
-        const otherChart = target === "ai" ? piChartRef.current?.chart : aiChartRef.current?.chart;
-        if (!otherChart || e.min === undefined || e.max === undefined) return;
-        syncToggleRef.current = true;
-        otherChart.xAxis[0].setExtremes(e.min, e.max);
-      },
+    (target: MGChartType) => (e: Highcharts.AxisSetExtremesEventObject) => {
+      if (!syncRef.current || syncToggleRef.current) {
+        syncToggleRef.current = false;
+        return;
+      }
+      const otherChart =
+        target === MGChart.AI ? piChartRef.current?.chart : aiChartRef.current?.chart;
+      if (!otherChart || e.min === undefined || e.max === undefined) return;
+      syncToggleRef.current = true;
+      otherChart.xAxis[0].setExtremes(e.min, e.max);
+    },
     [],
   );
 
-  const summaryCards = React.useMemo(() => {
-    const items = activePoints.slice(0, MAX_SELECTED_POINTS_MANAGEMENT);
-    const fallback = Array.from({
-      length: Math.max(0, MAX_SELECTED_POINTS_MANAGEMENT - items.length),
-    }).map(() => null);
-    return [...items, ...fallback];
-  }, [activePoints]);
-
   return (
     <div className="flex flex-col gap-4">
-      <div className="grid grid-cols-1 xl:grid-cols-2 gap-4">
-        <Card className="border-0 py-4">
-          <CardContent className="px-4">
-            <ARadioGroup
-              value={view}
-              onValueChange={handleChangeView}
-              items={[
-                {
-                  id: MGRealTimeView.POINT,
-                  value: MGRealTimeView.POINT,
-                  renderItem: () => (
-                    <MPointSelectPopup
-                      maxPointSelected={MAX_SELECTED_POINTS_MANAGEMENT}
-                      onSelected={() => {
-                        setView(MGRealTimeView.POINT);
-                        setRefreshTick((prev) => prev + 1);
-                      }}
-                    />
-                  ),
-                },
-                {
-                  id: MGRealTimeView.GROUP,
-                  value: MGRealTimeView.GROUP,
-                  renderItem: () => (
-                    <div className="flex-1 flex items-end gap-4">
-                      <ASelect
-                        label={t("pointGroup")}
-                        placeholder={t("pointGroup")}
-                        options={groupOptions}
-                        value={groupId}
-                        onChange={(value) => {
-                          setGroupId(value ? String(value) : undefined);
-                          setView(MGRealTimeView.GROUP);
-                        }}
-                        disabled={isLoadingGroups}
-                        className="bg-white"
-                      />
-                      <AButton onClick={handleUpdateGroup}>
-                        {t("button.update", { ns: "common" })}
-                      </AButton>
-                    </div>
-                  ),
-                },
-              ]}
-              classNames={{
-                item: "gap-4",
-              }}
-            />
-          </CardContent>
-        </Card>
+      <OManagementGraphRealtimeHeader
+        view={view}
+        groupId={groupId}
+        groupOptions={groupOptions}
+        isLoadingGroups={isLoadingGroups}
+        period={period}
+        syncMode={syncMode}
+        onChangeView={setView}
+        onSelectPointView={handleSelectPointView}
+        onChangeGroupId={handleChangeGroupId}
+        onUpdateGroup={handleUpdateGroup}
+        onChangePeriod={setPeriod}
+        onChangeSyncMode={setSyncMode}
+      />
 
-        <Card className="border-0 py-4">
-          <CardContent className="px-4 flex flex-col gap-4">
-            <MTimePeriodSelector<MGPeriodType>
-              label={t("displayType")}
-              period={period}
-              onPeriodChange={handleChangePeriod}
-              periods={[
-                {
-                  key: MGPeriod.TIME,
-                  label: t("time"),
-                },
-                {
-                  key: MGPeriod.DAY,
-                  label: t("day"),
-                },
-                {
-                  key: MGPeriod.MONTH,
-                  label: t("month"),
-                },
-              ]}
-            />
-            <ASelect
-              label={t("periodSelect")}
-              options={syncOptions}
-              value={syncMode}
-              onChange={(value) => setSyncMode(value as MGSyncModeType)}
-            />
-          </CardContent>
-        </Card>
-      </div>
-      <Card className="p-4 border-none">
-        <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-5 gap-4">
-          {summaryCards.map((point, index) => (
-            <AStat
-              label={point?.pointName ?? EMPTY_DATA}
-              value={point?.unitName}
-              key={index}
-              className={cn(
-                "border border-gray-200 bg-slate-50 rounded-lg p-2 flex items-center gap-4",
-                !point && "opacity-50",
-              )}
-              lineColor={DEFAULT_GRAPH_COLORS[index % DEFAULT_GRAPH_COLORS.length]}
-              classNames={{
-                label: "text-slate-400",
-              }}
-            />
-          ))}
-        </div>
-
-        <div className="bg-slate-50 rounded-xl px-4 py-3 flex flex-col md:flex-row gap-4">
-          <ASelect
-            label={t("scale")}
-            options={scaleOptions}
-            value={scaleMode}
-            onChange={(value) => setScaleMode(value as MGRealTimeScaleModeType)}
-            className="bg-slate-50"
-            classNames={{
-              label: "bg-slate-50!",
-            }}
-          />
-          <ASelect
-            label={t("axisTick")}
-            options={tickOptions}
-            value={tickMode}
-            onChange={(value) => setTickMode(value as MGRealTimeTickModeType)}
-            className="bg-slate-50"
-            classNames={{
-              label: "bg-slate-50!",
-            }}
-          />
-        </div>
-      </Card>
+      <OManagementGraphRealtimeStats
+        activePoints={activePoints}
+        scaleMode={scaleMode}
+        tickMode={tickMode}
+        onChangeScaleMode={setScaleMode}
+        onChangeTickMode={setTickMode}
+      />
 
       <Card className="border-0 p-0">
         <CardContent className="p-4 flex flex-col gap-4">
@@ -566,20 +470,24 @@ export const OManagementGraphRealtime = () => {
           ) : (
             <div className="flex flex-col gap-6">
               {chartData.hasAi && (
-                <ORealtimeAiChart
+                <OManagementRealtimeAiChart
                   chartRef={aiChartRef}
                   data={chartData.ai}
+                  period={period}
                   hasPi={chartData.hasPi}
                   tickMode={tickMode}
-                  onSetExtremes={handleSetExtremes("ai")}
+                  onSetExtremes={handleSetExtremes(MGChart.AI)}
+                  forceHorizontal={forceHorizontalAi}
                 />
               )}
               {chartData.hasPi && (
-                <ORealTimePiChart
+                <OManagementRealTimePiChart
                   chartRef={piChartRef}
                   data={chartData.pi}
+                  period={period}
                   hasAi={chartData.hasAi}
-                  onSetExtremes={handleSetExtremes("pi")}
+                  onSetExtremes={handleSetExtremes(MGChart.PI)}
+                  forceHorizontal={forceHorizontalPi}
                 />
               )}
             </div>

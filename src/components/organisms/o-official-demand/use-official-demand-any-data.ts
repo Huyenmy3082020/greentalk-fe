@@ -1,7 +1,6 @@
 import React, { useState } from "react";
 
-import { getFavoritePoints } from "./o-official-demand.helper";
-
+import { getFavoritePoints } from "@/components/molecules/m-popup/m-point-select-popup";
 import { useDemandPointsSelectQuery } from "@/services/hooks";
 import { MenuId, type DemandPointSelect } from "@/types";
 

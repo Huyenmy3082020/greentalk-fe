@@ -2,16 +2,12 @@ import Highcharts from "highcharts/highstock";
 import React from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 
-import {
-  PI_CHART_HEIGHT,
-  PI_Y_AXIS_OFFSET,
-} from "../o-management-graph-history/o-management-graph-history.constant";
+import { PI_CHART_HEIGHT, PI_Y_AXIS_OFFSET } from "./o-management-graph-history.constant";
 import {
   adjustHistoryYAxisOffset,
   getTooltipDateFormat,
   getXAxisLabelFormats,
-  getZoomButtons,
-} from "../o-management-graph-history/o-management-graph-history.helper";
+} from "./o-management-graph-history.helper";
 
 import type { MGChartBuildOutput, MGPeriodType } from "@/types";
 import type HighchartsReact from "highcharts-react-official";
@@ -32,7 +28,7 @@ type ManagementGraphHistoryPiChartProps = {
   forceHorizontal?: boolean;
 };
 
-export const OGraphHistoryPiChart = ({
+export const OManagementHistoryPiChart = ({
   chartRef,
   data,
   period,
@@ -207,39 +203,6 @@ export const OGraphHistoryPiChart = ({
         },
       },
       series: data.series,
-      rangeSelector: {
-        enabled: false,
-        verticalAlign: "top",
-        x: -100,
-        y: 0,
-        floating: false,
-        allButtonsActive: false,
-        selected: 3,
-        buttonTheme: {
-          fill: "#fff",
-          stroke: "#e2e8f0",
-          "stroke-width": 1,
-          r: 6,
-          style: { color: "var(--color-foreground)", fontSize: "12px" },
-          states: {
-            hover: {
-              fill: "var(--color-primary)",
-              stroke: "#cbd5e1",
-              style: { color: "var(--color-white)" },
-            },
-            select: {
-              fill: "var(--color-primary)",
-              stroke: "#ccc",
-              style: { color: "var(--color-white)" },
-            },
-          },
-          width: 57,
-          height: 28,
-        },
-        inputEnabled: false,
-        labelStyle: { color: "var(--color-foreground)", fontSize: "12px" },
-        buttons: getZoomButtons(),
-      },
     }),
     [data, forceHorizontal, period, tooltipUnit, updateYAxisByVisibility, onSetExtremes],
   );

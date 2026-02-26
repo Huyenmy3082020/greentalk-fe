@@ -1,3 +1,11 @@
+import {
+  DEFAULT_AVERAGE_COLORS,
+  DEFAULT_GRAPH_COLORS,
+  OPPOSITE_ARR,
+  Y_AXIS_OFFSET_ADD_AI,
+  Y_AXIS_OFFSET_ADD_PI,
+} from "./o-management-graph-realtime.constants";
+
 import type Highcharts from "highcharts/highstock";
 
 import {
@@ -6,13 +14,17 @@ import {
   computeMonth,
   computeMonth2,
   computeYear,
+  formatDateTime,
   formatDateString,
   toTimestamp,
 } from "@/lib/helpers/date-helper";
 import {
   type MGAnalogRecord,
+  type MGAnalogPointProperty,
   type MGPointProperty,
+  type MGPulsePointProperty,
   type MGPulseRecord,
+  MGRealTimeDisplay,
   type MGPeriodType,
   type MGRealTimeZoomOption,
   MGPeriod,
@@ -20,27 +32,11 @@ import {
   type MGChartBuildOutput,
   type MGChartBuildInput,
   type MGRealTimeRange,
+  type MGRealtimeGraphInfoQueryParams,
+  type MGRealtimeGraphInfoResponse,
+  type ManagementRealtimeNormalizedData,
   MGRealTimeRangeStep,
 } from "@/types";
-export const DEFAULT_GRAPH_COLORS = [
-  "var(--color-chart-1)",
-  "var(--color-chart-2)",
-  "var(--color-chart-3)",
-  "var(--color-chart-4)",
-  "var(--color-chart-5)",
-];
-
-export const DEFAULT_AVERAGE_COLORS = [
-  "var(--color-chart-1)",
-  "var(--color-chart-2)",
-  "var(--color-chart-3)",
-  "var(--color-chart-4)",
-  "var(--color-chart-5)",
-];
-
-const Y_AXIS_OFFSET_ADD_AI = 45;
-const Y_AXIS_OFFSET_ADD_PI = 60;
-const OPPOSITE_ARR = [false, true, false, true, false];
 
 // Ensure legacy "look back" values are negative (past range).
 const ensureNegative = (value: number, fallback: number) => {
@@ -822,6 +818,170 @@ export const getZoomStart = (maxTime: number, option: MGRealTimeZoomOption) => {
   }
 };
 
+export const mapPeriodToRealtimeTimeType = (period: MGPeriodType) => {
+  if (period === MGPeriod.TIME) return MGRealTimeDisplay.TIME;
+  if (period === MGPeriod.DAY) return MGRealTimeDisplay.DAY;
+  return MGRealTimeDisplay.MONTH;
+};
+
+export const buildManagementGraphRealtimeQueryParams = ({
+  period,
+  pointIds,
+  groupId,
+  timingHourly,
+  viewTypeTimeDays,
+  viewTypeDaysMonths,
+  viewTypeMonthYears,
+  now = new Date(),
+}: {
+  period: MGPeriodType;
+  pointIds: number[];
+  groupId?: string;
+  timingHourly: number;
+  viewTypeTimeDays: number;
+  viewTypeDaysMonths: number;
+  viewTypeMonthYears: number;
+  now?: Date;
+}): MGRealtimeGraphInfoQueryParams => {
+  const range = getTimeRange({
+    period,
+    now,
+    timingHourly,
+    viewTypeTimeDays,
+    viewTypeDaysMonths,
+    viewTypeMonthYears,
+  });
+
+  return {
+    pointIds,
+    dateFrom: formatDateTime(range.oldestDate, "API_WITH_TIME"),
+    dateTo: formatDateTime(range.newestDate, "API_WITH_TIME"),
+    timeType: mapPeriodToRealtimeTimeType(period),
+    groupId,
+  };
+};
+
+export const normalizeManagementGraphRealtimeResponse = ({
+  payload,
+  period,
+  fallbackPointProperties,
+  fallbackAnalogPointProperties,
+  fallbackPulsePointProperties,
+}: {
+  payload?: MGRealtimeGraphInfoResponse;
+  period: MGPeriodType;
+  fallbackPointProperties: MGPointProperty[];
+  fallbackAnalogPointProperties: MGAnalogPointProperty[];
+  fallbackPulsePointProperties: MGPulsePointProperty[];
+}): ManagementRealtimeNormalizedData => {
+  const pointProperties =
+    payload?.pointProperties?.map((point) => ({
+      pointId: Number(point.pointId),
+      pointName: point.pointName ?? "",
+      pointTypeAi: String(point.pointTypeAi ?? ""),
+      pointTypePi: String(point.pointTypePi ?? ""),
+    })) ?? [];
+
+  const analogPointProperties =
+    payload?.analogPointProperty?.map((point) => ({
+      pointId: Number(point.pointId),
+      unitName: point.unitName ?? "",
+    })) ?? [];
+
+  const pulsePointProperties =
+    payload?.pulsePointProperty?.map((point) => ({
+      pointId: Number(point.pointId),
+      unitName: point.unitName ?? "",
+    })) ?? [];
+
+  const analogData = normalizeRealtimeAnalogRecords(payload, period);
+  const pulseData = normalizeRealtimePulseRecords(payload, period);
+
+  return {
+    pointProperties: pointProperties.length > 0 ? pointProperties : fallbackPointProperties,
+    analogPointProperties:
+      analogPointProperties.length > 0 ? analogPointProperties : fallbackAnalogPointProperties,
+    pulsePointProperties:
+      pulsePointProperties.length > 0 ? pulsePointProperties : fallbackPulsePointProperties,
+    analogData,
+    pulseData,
+  };
+};
+
+const normalizeRealtimeAnalogRecords = (
+  payload: MGRealtimeGraphInfoResponse | undefined,
+  period: MGPeriodType,
+): MGAnalogRecord[] => {
+  if (!payload) return [];
+
+  if (period === MGPeriod.TIME) {
+    return flattenRecords(payload.analogDataHourly).map((record) => ({
+      pointId: Number(record.pointId),
+      dataDate: toIsoDateString(record.dataDate),
+      average: Number(record.analogHourlyAverage ?? 0),
+      max: Number(record.analogHourlyMax ?? 0),
+      min: Number(record.analogHourlyMin ?? 0),
+    }));
+  }
+
+  if (period === MGPeriod.DAY) {
+    return flattenRecords(payload.analogDataDaily).map((record) => ({
+      pointId: Number(record.pointId),
+      dataDate: toIsoDateString(record.dataDate),
+      average: Number(record.analogDailyAverage ?? 0),
+      max: Number(record.analogDailyMax ?? 0),
+      min: Number(record.analogDailyMin ?? 0),
+    }));
+  }
+
+  return flattenRecords(payload.analogDataMonthly).map((record) => ({
+    pointId: Number(record.pointId),
+    dataDate: toIsoDateString(record.dataDate),
+    average: Number(record.analogMonthlyAverage ?? 0),
+    max: Number(record.analogMonthlyMax ?? 0),
+    min: Number(record.analogMonthlyMin ?? 0),
+  }));
+};
+
+const normalizeRealtimePulseRecords = (
+  payload: MGRealtimeGraphInfoResponse | undefined,
+  period: MGPeriodType,
+): MGPulseRecord[] => {
+  if (!payload) return [];
+
+  if (period === MGPeriod.TIME) {
+    return flattenRecords(payload.pulseDataHourly).map((record) => ({
+      pointId: Number(record.pointId),
+      dataDate: toIsoDateString(record.dataDate),
+      value: Number(record.pulseValueHour ?? 0),
+    }));
+  }
+
+  if (period === MGPeriod.DAY) {
+    return flattenRecords(payload.pulseDataDaily).map((record) => ({
+      pointId: Number(record.pointId),
+      dataDate: toIsoDateString(record.dataDate),
+      value: Number(record.pulseValueDay ?? 0),
+    }));
+  }
+
+  return flattenRecords(payload.pulseDataMonthly).map((record) => ({
+    pointId: Number(record.pointId),
+    dataDate: toIsoDateString(record.dataDate),
+    value: Number(record.pulseValueMonth ?? 0),
+  }));
+};
+
+const flattenRecords = <T>(records?: T[][]) => {
+  return records?.flatMap((row) => row ?? []) ?? [];
+};
+
+const toIsoDateString = (rawDate: string) => {
+  const parsed = new Date(rawDate);
+  if (!Number.isNaN(parsed.getTime())) return parsed.toISOString();
+  return new Date().toISOString();
+};
+
 // Mock data generator until realtime API is available.
 export const createMockManagementGraphData = ({
   period,
@@ -894,4 +1054,48 @@ export const createMockManagementGraphData = ({
     analogData,
     pulseData,
   };
+};
+
+export const getXAxisLabelFormats = (
+  period: MGPeriodType,
+): Highcharts.AxisDateTimeLabelFormatsOptions => {
+  if (period === MGPeriod.TIME) {
+    return {
+      second: "%H:%M",
+      minute: "%H:%M",
+      hour: "%H",
+      day: "%H",
+      week: "%H",
+      month: "%H",
+      year: "%H",
+    };
+  }
+
+  if (period === MGPeriod.DAY) {
+    return {
+      second: "%d",
+      minute: "%d",
+      hour: "%d",
+      day: "%d",
+      week: "%d",
+      month: "%d",
+      year: "%d",
+    };
+  }
+
+  return {
+    second: "%m",
+    minute: "%m",
+    hour: "%m",
+    day: "%m",
+    week: "%m",
+    month: "%m",
+    year: "%m",
+  };
+};
+
+export const getTooltipDateFormat = (period: MGPeriodType): string => {
+  if (period === MGPeriod.TIME) return "%Y-%m-%d %H:%M";
+  if (period === MGPeriod.DAY) return "%Y-%m-%d";
+  return "%Y-%m";
 };

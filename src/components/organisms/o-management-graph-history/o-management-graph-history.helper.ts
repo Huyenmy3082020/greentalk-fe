@@ -26,18 +26,7 @@ import {
   type MGHistoryChartLabels,
   type ManagementHistoryNormalizedData,
   type ClassAxis,
-  MGHistoryZoom,
 } from "@/types";
-
-/**
- * Hàm dùng để lấy danh sách điểm yêu thích từ cấu hình điểm.
- * @param points - Danh sách điểm có thể chứa cờ yêu thích.
- * @returns Danh sách điểm đã được lọc theo cờ `isFavorite`.
- */
-export const getFavoritePoints = (points?: DemandPointSelect[]) => {
-  if (!points) return [];
-  return points.filter((point) => point.isFavorite);
-};
 
 /**
  * Hàm dùng để chuyển đổi period UI sang displayType theo chuẩn API history.
@@ -998,7 +987,3 @@ export const getXAxisLabelFormats = (
     year: "%m",
   };
 };
-
-export const getZoomButtons = (): Highcharts.RangeSelectorButtonsOptions[] => [
-  { type: MGHistoryZoom.ALL, text: "All" },
-];

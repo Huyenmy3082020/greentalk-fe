@@ -188,3 +188,152 @@ export type MGRealtimeDataPayload = {
   graphColors: string[];
   averageColors: string[];
 };
+
+export const MGRealTimeDisplay = {
+  TIME: 0,
+  DAY: 1,
+  MONTH: 2,
+} as const;
+
+export type MGRealTimeDisplayType = (typeof MGRealTimeDisplay)[keyof typeof MGRealTimeDisplay];
+
+export type MGRealtimeGraphInfoQueryParams = {
+  pointIds: number[];
+  dateFrom: string;
+  dateTo: string;
+  timeType: MGRealTimeDisplayType;
+  groupId?: string;
+};
+
+export type MGRealtimePointProperty = {
+  pointId: number;
+  pointTypeDi1?: string;
+  pointTypeDi2?: string;
+  pointTypeIdi1?: string;
+  pointTypeIdi2?: string;
+  pointTypeIdi3?: string;
+  pointTypeDo?: string;
+  pointTypeAi?: string;
+  pointTypeAo?: string;
+  pointTypeAiEnum?: string;
+  pointTypeAoEnum?: string;
+  pointTypePi?: string;
+  pointName: string;
+  pointDummy?: string;
+  dataTypeNumber?: number;
+  registTime?: string;
+  updateTime?: string;
+};
+
+export type MGRealtimeAnalogPointProperty = {
+  pointId: number;
+  pointSignificantDigits?: string;
+  unitId?: number;
+  unitName?: string;
+  roundingId?: number;
+  dataRequestInterval?: number;
+  dataCalculationInterval?: number;
+  startingTime?: number;
+  registTime?: string;
+  updateTime?: string;
+};
+
+export type MGRealtimePulsePointProperty = {
+  pointId: number;
+  unitId?: number;
+  unitName?: string;
+  pulseValueMax?: number;
+  pointSignificantDigits?: string;
+  roundingId?: number;
+  dataRequestInterval?: number;
+  dataCalculationInterval?: number;
+  startingTime?: number;
+  registTime?: string;
+  updateTime?: string;
+};
+
+export type MGRealtimeAnalogHourlyRecord = {
+  pointId: number;
+  dataDate: string;
+  lastUpdate?: number;
+  analog0minuteValue?: number;
+  analogHourlyAverage?: number;
+  analogHourlyMax?: number;
+  analogHourlyMin?: number;
+  analogMeasurementCount?: number;
+};
+
+export type MGRealtimeAnalogDailyRecord = {
+  pointId: number;
+  dataDate: string;
+  lastUpdate?: number;
+  analogDailyAverage?: number;
+  analogDailyMax?: number;
+  analogDailyMin?: number;
+  analogMeasurementCount?: number;
+};
+
+export type MGRealtimeAnalogMonthlyRecord = {
+  pointId: number;
+  dataDate: string;
+  lastUpdate?: number;
+  analogMonthlyAverage?: number;
+  analogMonthlyMax?: number;
+  analogMonthlyMin?: number;
+  analogMeasurementCount?: number;
+};
+
+export type MGRealtimePulseHourlyRecord = {
+  pointId: number;
+  dataDate: string;
+  lastUpdate?: number;
+  pulseValueHour?: number;
+};
+
+export type MGRealtimePulseDailyRecord = {
+  pointId: number;
+  dataDate: string;
+  lastUpdate?: number;
+  pulseValueDay?: number;
+};
+
+export type MGRealtimePulseMonthlyRecord = {
+  pointId: number;
+  dataDate: string;
+  lastUpdate?: number;
+  pulseValueMonth?: number;
+};
+
+export type MGRealtimeGraphInfoResponse = {
+  pointProperties: MGRealtimePointProperty[];
+  analogPointProperty: MGRealtimeAnalogPointProperty[];
+  pulsePointProperty: MGRealtimePulsePointProperty[];
+  analogDataHourly: MGRealtimeAnalogHourlyRecord[][];
+  analogDataDaily: MGRealtimeAnalogDailyRecord[][];
+  analogDataMonthly: MGRealtimeAnalogMonthlyRecord[][];
+  pulseDataHourly: MGRealtimePulseHourlyRecord[][];
+  pulseDataDaily: MGRealtimePulseDailyRecord[][];
+  pulseDataMonthly: MGRealtimePulseMonthlyRecord[][];
+  lastUpdate?: string;
+  dateYear?: number;
+  dateMonth?: number;
+  dateDay?: number;
+  dateHour?: number;
+  dateMinutes?: number;
+  pointId?: number;
+  analog0minuteValue?: number;
+  analogHourlyAverage?: number;
+  analogHourlyMax?: number;
+  analogHourlyMin?: number;
+  analogMeasurementCount?: number;
+  viewSelect?: string;
+  groupSelect?: string;
+};
+
+export type ManagementRealtimeNormalizedData = {
+  pointProperties: MGPointProperty[];
+  analogPointProperties: MGAnalogPointProperty[];
+  pulsePointProperties: MGPulsePointProperty[];
+  analogData: MGAnalogRecord[];
+  pulseData: MGPulseRecord[];
+};
