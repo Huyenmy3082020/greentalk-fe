@@ -1,4 +1,4 @@
-import { useMutation, useQueries, useQuery, useQueryClient } from "@tanstack/react-query";
+import { useMutation, useQueries, useQuery } from "@tanstack/react-query";
 
 import { graphicService } from "../api";
 
@@ -11,11 +11,14 @@ import type {
 
 import { QUERY_KEYS } from "@/lib/configs/query-keys";
 import { handleError } from "@/lib/error-handler";
+const REFRESH_INTERVAL_MS = 60 * 1000;
 export function useGraphicQuery(graphicId: number) {
   const query = useQuery<GraphicObjectResponse>({
     queryKey: QUERY_KEYS.GRAPHIC.GET_GRAPH(graphicId),
     queryFn: () => graphicService.getGraphicObject({ graphicId }),
     staleTime: Infinity,
+    refetchInterval: REFRESH_INTERVAL_MS,
+    refetchIntervalInBackground: true,
   });
 
   return {
@@ -31,6 +34,8 @@ export function useGraphicListQuery() {
     queryKey: QUERY_KEYS.GRAPHIC.GET_LIST,
     queryFn: () => graphicService.getGraphicList(),
     staleTime: Infinity,
+    refetchInterval: REFRESH_INTERVAL_MS,
+    refetchIntervalInBackground: true,
   });
 
   return {
@@ -51,6 +56,7 @@ export function useCreateGraphicQueries(
       queryKey: [QUERY_KEYS.GRAPHIC.CREATE_GRAPHIC, query.graphicId, query.graphicObjectId],
       queryFn: () => graphicService.getCreateGraphic(query),
       enabled: enabled && !!query.graphicId && !!query.graphicObjectId,
+      refetchInterval: REFRESH_INTERVAL_MS,
     })),
   });
 
@@ -76,6 +82,8 @@ export function useGraphicPointStatusQueries(
       queryKey: [QUERY_KEYS.GRAPHIC.GET_POINT_STATUS, query.graphicId, query.graphicObjectId],
       queryFn: () => graphicService.getGraphicPointStatus(query),
       enabled: enabled && !!query.graphicId && !!query.graphicObjectId,
+      refetchInterval: REFRESH_INTERVAL_MS,
+      refetchIntervalInBackground: true,
     })),
   });
 
@@ -93,20 +101,8 @@ export function useGraphicPointStatusQueries(
 }
 
 export const useLockSecessionMutations = () => {
-  const queryClient = useQueryClient();
-
   const createMutation = useMutation({
     mutationFn: (payload: GraphicGetPointStatusParam) => graphicService.lockSecession(payload),
-
-    onSuccess: (_, variables) => {
-      queryClient.invalidateQueries({
-        queryKey: [
-          QUERY_KEYS.GRAPHIC.GET_POINT_STATUS,
-          variables.graphicId,
-          variables.graphicObjectId,
-        ],
-      });
-    },
 
     onError: (error: AppError) => {
       handleError(error, true);

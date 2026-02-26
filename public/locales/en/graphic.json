@@ -2,10 +2,8 @@
   "selected": {
     "label": "Graphic Name",
     "link": "Go To Link",
+    "detach": "Detach",
     "control": "Control",
-    "lock": "Lock",
-    "unlock": "Unlock",
-    "secession": "Secession",
-    "restore": "Restore"
+    "undoDetach": "Undo Detach"
   }
 }

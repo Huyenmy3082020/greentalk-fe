@@ -54,14 +54,15 @@ export const OPointDetailAlarmSettings = ({ alarmSettings }: AlarmSettingsProps)
         />
 
         {/* Alarm */}
-        <div className="flex items-start gap-2">
-          <Subtitle1 className="w-[120px] text-slate-900">
+        <div className="flex items-center gap-2 align-item">
+          <Subtitle1 className="w-[150px] text-slate-900">
             {t("detail.alarmSettings.alarm")}
           </Subtitle1>
           <PointRenderCellDisplay
             text={mapPointAlertLevelI18n(selectedSurveillance?.alertId ?? null, t)}
-            color={selectedSurveillance?.fontColor}
-            backColor={selectedSurveillance?.backColor}
+            color={selectedSurveillance?.fontColor ?? ""}
+            backColor={selectedSurveillance?.backColor ?? ""}
+            isAlert
           />
         </div>
 
