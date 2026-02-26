@@ -3,9 +3,7 @@
     "label": "グラフィック名称",
     "link": "リンク先へ移動",
     "control": "制御",
-    "lock": "ロック",
-    "unlock": "アンロック",
-    "secession": "セッション",
-    "restore": "復元"
+    "detach": "離脱",
+    "undoDetach": "離脱解除"
   }
 }

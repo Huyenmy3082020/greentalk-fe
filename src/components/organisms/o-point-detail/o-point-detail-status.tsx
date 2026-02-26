@@ -22,7 +22,7 @@ export const OPointDetailStatus = ({ pointLock, pointSecession }: StatusInfoProp
       <H6 className="text-slate-900">{t("detail.statusInfo.title")}</H6>
       <Card className="flex flex-col gap-3 rounded-2xl border-0 bg-white p-4">
         <div className="flex items-center gap-2">
-          <Subtitle1 className="w-[120px] text-slate-900">
+          <Subtitle1 className="w-[150px] text-slate-900">
             {t("detail.statusInfo.operationLock")}
           </Subtitle1>
           <Content1>
@@ -34,7 +34,7 @@ export const OPointDetailStatus = ({ pointLock, pointSecession }: StatusInfoProp
         </div>
         <Separator className="bg-gray-200" />
         <div className="flex items-start gap-2">
-          <Subtitle1 className="w-[120px] text-slate-900">
+          <Subtitle1 className="w-[150px] text-slate-900">
             {t("detail.statusInfo.departure")}
           </Subtitle1>
           <Content1>

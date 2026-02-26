@@ -11,18 +11,25 @@ export interface PointGraphicButtonsProps {
   onLink?: () => void;
   t: TFunction;
 }
-
 export const PointGraphicButtons = memo(
   ({ status, obj, onControl, onLockSecession, onLink, t }: PointGraphicButtonsProps) => {
     const showControl = !!status.controlUrl;
-
     const showLink = obj.linkId !== null;
 
-    const showSecession = status.secession === 0 || status.secession === 1;
+    const secessionConfig =
+      status.secession === 1
+        ? {
+            type: "secession",
+            text: t("selected.undoDetach"),
+          }
+        : status.secession === 0
+          ? {
+              type: "secession",
+              text: t("selected.detach"),
+            }
+          : null;
 
-    const showLock = status.lock === 0 || status.lock === 1;
-
-    if (!showControl && !showLink && !showSecession && !showLock) return null;
+    if (!showControl && !showLink && !secessionConfig) return null;
 
     return (
       <div className="flex flex-col bg-white border shadow rounded text-sm min-w-[120px]">
@@ -35,12 +42,12 @@ export const PointGraphicButtons = memo(
           </button>
         )}
 
-        {showSecession && (
+        {secessionConfig && (
           <button
             className="px-4 py-2 hover:bg-gray-100 text-left"
             onClick={() => onLockSecession?.("secession")}
           >
-            {status.secession === 1 ? t("selected.restore") : t("selected.secession")}
+            {secessionConfig.text}
           </button>
         )}
 
@@ -49,18 +56,7 @@ export const PointGraphicButtons = memo(
             {t("selected.link")}
           </button>
         )}
-
-        {showLock && (
-          <button
-            className="px-4 py-2 hover:bg-gray-100 text-left"
-            onClick={() => onLockSecession?.("lock")}
-          >
-            {status.lock === 1 ? t("selected.unlock") : t("selected.lock")}
-          </button>
-        )}
       </div>
     );
   },
 );
-
-PointGraphicButtons.displayName = "PointGraphicButtons";

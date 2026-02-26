@@ -112,7 +112,7 @@ export const OPointDetailMeasurement = ({ measurementInfo, pointStatus }: Measur
 
               <Card className="flex flex-col gap-3 rounded-lg border border-gray-200 bg-white p-4 shadow-none">
                 <div className="flex items-center gap-2">
-                  <Body2 className="w-[180px] text-slate-900">
+                  <Body2 className="w-[220px] text-slate-900">
                     {t("detail.measurementInfo.totalIntegratedValue")}
                   </Body2>
                   <Content1 className="flex-1 text-secondary-foreground">
@@ -123,7 +123,7 @@ export const OPointDetailMeasurement = ({ measurementInfo, pointStatus }: Measur
                 <Separator className="bg-gray-200" />
 
                 <div className="flex items-center gap-2">
-                  <Body2 className="w-[180px] text-slate-900">
+                  <Body2 className="w-[220px] text-slate-900">
                     {t("detail.measurementInfo.hourlyDifferenceValue")}
                   </Body2>
                   <Content1 className="flex-1 text-secondary-foreground">
@@ -134,7 +134,7 @@ export const OPointDetailMeasurement = ({ measurementInfo, pointStatus }: Measur
                 <Separator className="bg-gray-200" />
 
                 <div className="flex items-center gap-2">
-                  <Body2 className="w-[180px] text-slate-900">
+                  <Body2 className="w-[220px] text-slate-900">
                     {t("detail.measurementInfo.dailyDifferenceValue")}
                   </Body2>
                   <Content1 className="flex-1 text-secondary-foreground">
@@ -152,7 +152,7 @@ export const OPointDetailMeasurement = ({ measurementInfo, pointStatus }: Measur
 
               <Card className="flex flex-col rounded-lg border border-gray-200 bg-white p-4 shadow-none">
                 <div className="flex items-center gap-2">
-                  <Body2 className="w-[180px] text-slate-900">
+                  <Body2 className="w-[220px] text-slate-900">
                     {t("detail.measurementInfo.measuredOrSetValue")}
                   </Body2>
                   <Content1 className="flex-1 text-secondary-foreground">
