@@ -2,19 +2,88 @@ import { useMutation, useQuery, useQueryClient, type UseQueryOptions } from "@ta
 
 import { alarmService } from "../api";
 
-import type {
-  AlarmPopupSearchResponse,
-  AlarmPopupViewParams,
-  ApiResponse,
-  AppError,
-} from "@/types";
-
-import { QUERY_KEYS, STORAGE_KEYS } from "@/lib/configs";
+import { QUERY_KEYS, ROUTES, STORAGE_KEYS, serializeUrl } from "@/lib/configs";
 import { formatDateTime } from "@/lib/helpers";
+import {
+  AlarmStatus,
+  type AlarmStatusType,
+  type AlarmPopupSearchResponse,
+  type AlarmPopupViewParams,
+  type ApiResponse,
+  type AppError,
+} from "@/types";
 
 interface Props {
   options?: Omit<UseQueryOptions<AlarmPopupSearchResponse>, "queryKey" | "queryFn">;
 }
+
+const buildWindowFeatures = ({
+  width,
+  height,
+  left,
+  top,
+}: {
+  width: number;
+  height: number;
+  left: number;
+  top: number;
+}) => {
+  return [
+    `width=${width}`,
+    `height=${height}`,
+    `left=${left}`,
+    `top=${top}`,
+    "menubar=no",
+    "toolbar=no",
+    "location=no",
+    "status=no",
+    "resizable=no",
+    "scrollbars=no",
+  ].join(",");
+};
+
+const openAlarmPopupWindow = (eventId: string, status: AlarmStatusType) => {
+  if (typeof window === "undefined") return null;
+
+  const width = 510;
+  const height = 600;
+  const screenLeft = window.screenLeft ?? window.screenX ?? 0;
+  const screenTop = window.screenTop ?? window.screenY ?? 0;
+  const outerWidth = window.outerWidth ?? window.innerWidth ?? width;
+  const outerHeight = window.outerHeight ?? window.innerHeight ?? height;
+
+  const left = Math.max(screenLeft + (outerWidth - width) / 2, 0);
+  const top = Math.max(screenTop + (outerHeight - height) / 2, 0);
+
+  const features = buildWindowFeatures({
+    width,
+    height,
+    left,
+    top,
+  });
+
+  const popupWindow = window.open(
+    serializeUrl(ROUTES.DASHBOARD.ALARM.POPUP, {
+      eid: eventId,
+      status,
+    }),
+    `${status}-${eventId}-${Date.now()}`,
+    features,
+  );
+
+  popupWindow?.focus();
+  return popupWindow;
+};
+
+const openAlarmPopupWindows = (data: AlarmPopupSearchResponse) => {
+  data.searchEveId?.forEach((eventId) => {
+    openAlarmPopupWindow(eventId, AlarmStatus.EVENT);
+  });
+
+  data.restoreEveId?.forEach((eventId) => {
+    openAlarmPopupWindow(eventId, AlarmStatus.RESTORE);
+  });
+};
 
 /**
  * Hook used to periodically check for alarm popup data.
@@ -53,7 +122,12 @@ export const useAlarmPopupSearchQuery = ({ options }: Props) => {
 
       const lastCheckTime = formatDateTime(lastFetchedAt, "API_WITH_TIME");
 
-      return alarmService.searchAlertPopup({ lastCheckTime });
+      return alarmService.searchAlertPopup({ lastCheckTime }).then((response) => {
+        // Open popup immediately when polling response arrives (legacy behavior).
+        // Safari is stricter when popup opening is deferred to React effects after render.
+        openAlarmPopupWindows(response);
+        return response;
+      });
     },
     refetchInterval: delayTime,
     staleTime: delayTime,
