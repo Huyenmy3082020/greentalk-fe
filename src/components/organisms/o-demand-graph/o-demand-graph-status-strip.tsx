@@ -49,9 +49,12 @@ export const ODemandGraphStatusStrip = ({
   unit = "",
   plotLeft,
   plotWidth,
+  hasData = true,
 }: DemandGraphStatusStripProps & {
   plotLeft?: number;
   plotWidth?: number;
+  /** When false, all cells display white (no data / chart not drawn) */
+  hasData?: boolean;
 }) => {
   const { t } = useTranslation("demand-graph");
 
@@ -66,11 +69,13 @@ export const ODemandGraphStatusStrip = ({
   ];
 
   // Calculate merged status array from alert level arrays
-  // duration = 30 -> 30 cells + 1 transparent cell = 31 cells
-  // duration = 60 -> 60 cells + 1 transparent cell = 61 cells
+  // When hasData is false, fill with -1 (white/null) for all cells
   const mergedLevels = useMemo(() => {
+    if (!hasData) {
+      return Array(duration).fill(-1);
+    }
     return mergeAlertLevelArrays(alertLevelArrays || [], duration);
-  }, [alertLevelArrays, duration]);
+  }, [alertLevelArrays, duration, hasData]);
 
   // Total number of cells (duration + 1 for new cycle indicator)
   const totalCells = duration + 1;
