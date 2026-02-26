@@ -39,8 +39,14 @@ export const ODemandGraphInfoCards = ({
 
   const timeRange = cycleInfo ? `${cycleInfo.startTime}〜${cycleInfo.endTime}` : "--:--〜--:--";
 
-  const formatValue = (value?: number) => {
-    if (value === undefined || value === null) return "---";
+  /**
+   * Format a metric value for display.
+   * Returns "－" when value is null (all visible points returned null from BE).
+   * @param value - Metric value (number, null, or undefined)
+   * @returns Formatted string with unit, or "－" for null/undefined
+   */
+  const formatValue = (value?: number | null) => {
+    if (value === undefined || value === null) return "－";
     const formatted = Number.isInteger(value)
       ? String(value)
       : parseFloat(value.toFixed(4)).toString();
@@ -58,7 +64,7 @@ export const ODemandGraphInfoCards = ({
   return (
     <div className="flex flex-col md:flex-row gap-4">
       {/* Demand Cycle Card */}
-      <Card className="border-l-4 border-l-primary shadow-sm py-0 w-full md:w-[302px] shrink-0">
+      <Card className="border-l-4 border-l-primary shadow-sm py-0 w-full md:w-[28%] shrink-0">
         <CardContent className="flex flex-col justify-center h-full">
           <Subtitle1 className="text-foreground mb-4">{t("demandCycle")}</Subtitle1>
           <Subtitle1 className="text-secondary-foreground">
@@ -92,7 +98,7 @@ export const ODemandGraphInfoCards = ({
         <Card className="shadow-sm h-[80px] py-4">
           <CardContent className="">
             <Caption className="text-secondary-foreground mb-1">{t("targetDemand")}</Caption>
-            <H6 className="text-foreground">{formatValue(metrics?.demandDesiredValueSum || 0)}</H6>
+            <H6 className="text-foreground">{formatValue(metrics?.demandDesiredValueSum)}</H6>
           </CardContent>
         </Card>
 

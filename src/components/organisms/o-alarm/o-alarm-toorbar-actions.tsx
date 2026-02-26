@@ -71,13 +71,11 @@ export const OAlarmToolbarActions = ({
   };
 
   const handleSearch = () => {
-    // Create the updated filter with date values
     const updatedFilter = {
       ...draftFilter,
       fromAlertOutbreakTime: startDate ? formatDateTime(startDate, "DISPLAY_WITH_TIME") : "",
       toAlertOutbreakTime: endDate ? formatDateTime(endDate, "DISPLAY_WITH_TIME") : "",
     };
-    // Update draftFilter and apply with the updated values
     onDraftFilterChange(updatedFilter);
     onApply(updatedFilter);
   };
@@ -110,19 +108,19 @@ export const OAlarmToolbarActions = ({
   today.setHours(23, 59, 59, 999); // End of today
 
   return (
-    <div className="flex w-full flex-col md:flex-row items-start md:items-end gap-4 p-1">
-      <div className="flex w-full flex-1 md:items-end items-start gap-2 md:flex-row flex-col">
-        <div className="flex items-end gap-2 flex-col sm:flex-row w-full md:w-auto">
+    <div className="flex w-full flex-col p-1 gap-3 md:flex-row md:items-end md:gap-4">
+      <div className="flex w-full items-end gap-2 flex-wrap md:flex-1 md:flex-nowrap">
+        <div className="flex items-end gap-2 flex-row flex-wrap sm:flex-nowrap">
           <ADatePicker
             label={t("startDate")}
             selected={startDate}
             onSelect={handleStartDateSelect}
             disabledDay={{ after: endDate ?? today }}
             calendarProps={{ toMonth: today }}
-            className="w-full sm:w-[165px] lg:w-[200px]"
+            className="w-[150px] sm:w-[165px] lg:w-[200px]"
             dateFormat="DISPLAY_WITH_WEEKDAY"
           />
-          <span className="hidden sm:flex w-8 h-10 items-center justify-center text-gray-400 text-base leading-5">
+          <span className="flex w-6 h-10 items-center justify-center text-gray-400 text-base leading-5">
             ～
           </span>
           <ADatePicker
@@ -131,16 +129,30 @@ export const OAlarmToolbarActions = ({
             onSelect={handleEndDateSelect}
             disabledDay={{ before: startDate, after: today }}
             calendarProps={{ toMonth: today }}
-            className="w-full sm:w-[165px] lg:w-[200px]"
+            className="w-[150px] sm:w-[165px] lg:w-[200px]"
             dateFormat="DISPLAY_WITH_WEEKDAY"
           />
         </div>
-        <AButton className="w-full sm:w-auto md:flex-none" onClick={handleSearch}>
-          {t("search")}
-        </AButton>
+
+        <div className="flex items-center gap-2 md:contents">
+          <AButton className="flex-none" onClick={handleSearch}>
+            {t("search")}
+          </AButton>
+
+          <div className="flex items-center gap-2 md:hidden">
+            <AButtonFilter open={openFilter} onClick={() => onOpenFilter((prev) => !prev)} />
+            <AButton
+              loading={isLoadingDownload}
+              onClick={handleDownload}
+              iconLeft={<Download className="size-4" />}
+            >
+              {t("export")}
+            </AButton>
+          </div>
+        </div>
       </div>
 
-      <div className="flex w-full md:w-auto md:ml-auto items-center gap-2">
+      <div className="hidden md:flex md:w-auto md:ml-auto items-center gap-2">
         <AButtonFilter open={openFilter} onClick={() => onOpenFilter((prev) => !prev)} />
         <AButton
           loading={isLoadingDownload}

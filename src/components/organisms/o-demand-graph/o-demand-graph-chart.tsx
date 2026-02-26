@@ -1,6 +1,6 @@
 import Highcharts from "highcharts";
 import HighchartsReact from "highcharts-react-official";
-import { useCallback, useRef } from "react";
+import { useCallback, useEffect, useRef } from "react";
 import { useTranslation } from "react-i18next";
 
 import { getDemandGraphSeries } from "./demand-chart.helper";
@@ -13,17 +13,22 @@ interface ODemandGraphChartProps {
   data?: DemandTimeResponse;
   computedSums?: DemandComputedSums;
   onPlotAreaChange?: (plotLeft: number, plotWidth: number) => void;
+  /** Trạng thái hiển thị từng điểm (từ React state ở page) */
+  visiblePoints?: boolean[];
+  /** Callback khi user bật/tắt điểm trong legend → truyền mảng trạng thái hiển thị */
+  onVisiblePointsChange?: (visiblePoints: boolean[]) => void;
 }
 
 export const ODemandGraphChart = ({
   data,
   computedSums,
+  visiblePoints,
   onPlotAreaChange,
+  onVisiblePointsChange,
 }: ODemandGraphChartProps) => {
   const { t } = useTranslation(["list", "demand-graph"]);
   const chartRef = useRef<HighchartsReact.RefObject>(null);
   const wrapperRef = useRef<HTMLDivElement>(null);
-
   const handleChartCallback = useCallback(
     (chart: Highcharts.Chart) => {
       if (onPlotAreaChange) {
@@ -32,6 +37,60 @@ export const ODemandGraphChart = ({
     },
     [onPlotAreaChange],
   );
+
+  /**
+   * Helper: cập nhật data sum series trực tiếp qua Highcharts API.
+   * Dùng khi React không tự cập nhật chart (do HighchartsReact không re-render series đã tồn tại).
+   * @param chart - Highcharts chart instance
+   * @param pointCount - số điểm đo (để phân biệt với sum series)
+   * @param show - true = hiện data thật, false = xóa data (data: [])
+   */
+  const updateSumSeries = useCallback(
+    (chart: Highcharts.Chart, pointCount: number, show: boolean) => {
+      if (!computedSums) return;
+
+      const sumDataMap: Record<number, number[]> = {
+        [pointCount + 1]: computedSums.aryDemandAnticipationSum,
+        [pointCount + 2]: computedSums.aryDemandDesiredSum,
+        [pointCount + 3]: computedSums.aryDemandAiValueSum,
+        [pointCount + 4]: computedSums.aryAlertLv1ValueSum,
+        [pointCount + 5]: computedSums.aryAlertLv2ValueSum,
+        [pointCount + 6]: computedSums.aryAlertLv3ValueSum,
+        [pointCount + 7]: computedSums.aryAlertLv4ValueSum,
+      };
+
+      for (const s of chart.series) {
+        const li = s.options.legendIndex;
+        if (!li || li <= pointCount) continue;
+        s.setData(show ? (sumDataMap[li] ?? []).map((v) => v ?? 0) : [], false);
+      }
+
+      chart.redraw();
+    },
+    [computedSums],
+  );
+
+  /**
+   * Đồng bộ data sum series khi computedSums thay đổi do data bên ngoài (đổi cycle, load lại).
+   * HighchartsReact KHÔNG tự cập nhật series data khi React re-render.
+   */
+  useEffect(() => {
+    const chart = chartRef.current?.chart;
+    if (!chart || !computedSums) return;
+
+    const pointCount = data?.arrayPointName?.length ?? 0;
+    // Kiểm tra có điểm nào đang visible không qua trạng thái thực của chart
+    const hasVisiblePoints = chart.series.some(
+      (s) =>
+        s.type === "column" &&
+        s.options.legendIndex !== undefined &&
+        s.options.legendIndex >= 1 &&
+        s.options.legendIndex <= pointCount &&
+        s.visible,
+    );
+
+    updateSumSeries(chart, pointCount, hasVisiblePoints);
+  }, [computedSums, data?.arrayPointName?.length, updateSumSeries]);
 
   const options: Highcharts.Options = {
     chart: {
@@ -86,17 +145,13 @@ export const ODemandGraphChart = ({
         const points = this.points;
         if (!points || points.length === 0) return false;
 
-        // Inline SVG markers — same rendering as Highcharts legend
         const svgIcon = (inner: string) =>
           `<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 14 14" style="margin-right:6px;vertical-align:middle;">${inner}</svg>`;
 
-        // Column legend = filled circle
         const columnIcon = (color: string) =>
           svgIcon(`<circle cx="7" cy="7" r="6" fill="${color}"/>`);
 
-        // Line/spline legend = horizontal line + marker in center
         const lineIcon = (color: string, marker: string) => {
-          // Horizontal line using rect (more reliable than <line> in HTML context)
           const line = `<rect x="0" y="6" width="14" height="2" fill="${color}"></rect>`;
           const markerSvg: Record<string, string> = {
             circle: `<circle cx="7" cy="7" r="3" fill="${color}"></circle>`,
@@ -160,26 +215,34 @@ export const ODemandGraphChart = ({
             const wrapper = wrapperRef.current;
             if (!wrapper) return;
 
-            const willBeVisible = !this.visible;
             const pointCount = data?.arrayPointName?.length ?? 0;
+            const clickedIndex = (this.options.legendIndex ?? 0) - 1;
 
-            // Only count actual point columns (legendIndex 1..pointCount)
-            let visiblePointCount = 0;
-            for (const s of chart.series) {
-              if (
-                s.type !== "column" ||
-                !s.options.legendIndex ||
-                s.options.legendIndex > pointCount
-              )
-                continue;
-              if (s === (this as unknown as Highcharts.Series)) {
-                if (willBeVisible) visiblePointCount++;
-              } else if (s.visible) {
-                visiblePointCount++;
-              }
+            /**
+             * Tính newVisiblePoints từ React state (visiblePoints prop) thay vì đọc s.visible từ Highcharts.
+             * Lý do: HighchartsReact gọi chart.update() sau mỗi React re-render khiến
+             * series visibility bị reset về true, dẫn đến s.visible luôn = true.
+             */
+            const currentVisible: boolean[] =
+              visiblePoints && visiblePoints.length === pointCount
+                ? [...visiblePoints]
+                : Array(pointCount).fill(true);
+
+            // Toggle điểm đang được click
+            if (clickedIndex >= 0 && clickedIndex < pointCount) {
+              currentVisible[clickedIndex] = !currentVisible[clickedIndex];
             }
 
-            wrapper.classList.toggle("chart-content-hidden", visiblePointCount === 0);
+            const newVisibleCount = currentVisible.filter(Boolean).length;
+
+            // Ẩn/hiện biểu đồ khi không có điểm nào bật
+            wrapper.classList.toggle("chart-content-hidden", newVisibleCount === 0);
+
+            // Cập nhật sum series ngay lập tức qua Highcharts API
+            updateSumSeries(chart, pointCount, newVisibleCount > 0);
+
+            // Báo về page để cập nhật cards & status strip
+            onVisiblePointsChange?.(currentVisible);
           },
         },
       },
@@ -209,7 +272,7 @@ export const ODemandGraphChart = ({
       t,
       data,
       computedSums,
-      // [MOCK] Để test alert levels, đổi thành: visiblePointCount: 1,
+      visiblePoints,
       visiblePointCount: data?.arrayPointName?.length ?? 0,
     }),
   };

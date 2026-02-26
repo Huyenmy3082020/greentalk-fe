@@ -12,7 +12,7 @@ import {
   ODemandGraphStatusStrip,
 } from "@/components/organisms/o-demand-graph";
 import {
-  computeDemandSums,
+  computeDemandSumsFiltered,
   getFavoritePoints,
   getRoundedTime30,
   mergeAlertLevelArrays,
@@ -28,6 +28,8 @@ export default function DemandGraph30MinutesPage() {
   const [timeMode, setTimeMode] = useState<"current" | "past">("current");
   const [selectedTime, setSelectedTime] = useState("");
   const [plotArea, setPlotArea] = useState<{ plotLeft: number; plotWidth: number } | null>(null);
+  /** Trạng thái hiển thị từng điểm (giống aryGraphVisiblePi trong code JS gốc) */
+  const [visiblePoints, setVisiblePoints] = useState<boolean[]>([]);
 
   const handlePlotAreaChange = useCallback((plotLeft: number, plotWidth: number) => {
     setPlotArea({ plotLeft, plotWidth });
@@ -147,12 +149,27 @@ export default function DemandGraph30MinutesPage() {
 
   const predictedDemandAlertLevel = mergedAlertLevels?.[mergedAlertLevels.length - 1] || 0;
 
+  // Khởi tạo visiblePoints khi data thay đổi (tất cả bật mặc định)
+  useEffect(() => {
+    const pointCount = demandTime?.arrayPointName?.length ?? 0;
+    if (pointCount > 0) {
+      setVisiblePoints((prev) =>
+        prev.length === pointCount ? prev : Array(pointCount).fill(true),
+      );
+    }
+  }, [demandTime?.arrayPointName?.length]);
+
   // [MOCK] Uncomment để dùng mock data, comment dòng dưới:
   // const mockData = mockDemandResponse;
-  // const computedSums = useMemo(() => computeDemandSums(mockData), [mockData]);
-  const computedSums = useMemo(() => computeDemandSums(demandTime), [demandTime]);
+  // const computedSums = useMemo(() => computeDemandSumsFiltered(mockData, visiblePoints), [mockData, visiblePoints]);
+  const computedSums = useMemo(
+    () => computeDemandSumsFiltered(demandTime, visiblePoints),
+    [demandTime, visiblePoints],
+  );
 
   const isCurrentInstantWarning =
+    computedSums.demandAiValueSum !== null &&
+    computedSums.demandAiDesiredValueSum !== null &&
     computedSums.demandAiValueSum > computedSums.demandAiDesiredValueSum;
 
   return (
@@ -219,7 +236,9 @@ export default function DemandGraph30MinutesPage() {
             data={demandTime}
             duration={30}
             computedSums={computedSums}
+            visiblePoints={visiblePoints}
             onPlotAreaChange={handlePlotAreaChange}
+            onVisiblePointsChange={setVisiblePoints}
           />
         </div>
         {/* Status Strip */}
@@ -227,6 +246,7 @@ export default function DemandGraph30MinutesPage() {
           duration={30}
           plotLeft={plotArea?.plotLeft}
           plotWidth={plotArea?.plotWidth}
+          hasData={visiblePoints.some((v) => v) && !!demandTime}
           alertLevelArrays={[
             demandTime?.arrayAlertLevel1 || [],
             demandTime?.arrayAlertLevel2 || [],

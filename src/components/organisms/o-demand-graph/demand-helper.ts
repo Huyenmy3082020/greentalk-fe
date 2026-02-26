@@ -46,6 +46,24 @@ export const sumScalarValues = (values: (number | string | null | undefined)[]):
 };
 
 /**
+ * Sum scalar values with null awareness – returns null when ALL values are null/non-numeric.
+ * Returns a number (including 0) when at least one value is a valid number.
+ * @param values - Array of scalar values (number | string | null | undefined)
+ * @returns Sum of valid values, or null if no valid numeric value exists
+ */
+export const sumScalarNullable = (
+  values: (number | string | null | undefined)[],
+): number | null => {
+  let sum: number | null = null;
+  for (const val of values) {
+    if (val !== null && typeof val === "number") {
+      sum = (Math.round((sum ?? 0) * 10000) + Math.round(val * 10000)) / 10000;
+    }
+  }
+  return sum;
+};
+
+/**
  * Sum multiple arrays element-wise across points
  * Skips null/undefined arrays
  * @param arrays - Array of number arrays (number[] | null | undefined)
@@ -77,11 +95,11 @@ export const sumArrayValues = (arrays: (number[] | null | undefined)[]): number[
  * Computed sum values from DemandResponse data across 5 points
  */
 export interface DemandComputedSums {
-  // Scalar sums
-  demandAiValueSum: number;
-  demandAiDesiredValueSum: number;
-  demandAnticipationValueSum: number;
-  demandDesiredValueSum: number;
+  // Scalar sums (null = all visible points returned null from BE)
+  demandAiValueSum: number | null;
+  demandAiDesiredValueSum: number | null;
+  demandAnticipationValueSum: number | null;
+  demandDesiredValueSum: number | null;
 
   // Array sums
   aryDemandPiValueSum: number[];
@@ -120,10 +138,10 @@ export const adjustMaxValueAry = (arr: number[], maxVal: number): number[] => {
 export const computeDemandSums = (data?: DemandResponse): DemandComputedSums => {
   if (!data) {
     return {
-      demandAiValueSum: 0,
-      demandAiDesiredValueSum: 0,
-      demandAnticipationValueSum: 0,
-      demandDesiredValueSum: 0,
+      demandAiValueSum: null,
+      demandAiDesiredValueSum: null,
+      demandAnticipationValueSum: null,
+      demandDesiredValueSum: null,
       aryDemandPiValueSum: [],
       aryDemandAnticipationSum: [],
       aryDemandDesiredSum: [],
@@ -137,37 +155,44 @@ export const computeDemandSums = (data?: DemandResponse): DemandComputedSums => 
 
   const maxValue = data.maxValue1 ?? Infinity;
 
-  // --- Scalar sums ---
-  let demandAiValueSum = sumScalarValues([
+  // --- Scalar sums (null-aware: returns null when ALL values are null) ---
+  let demandAiValueSum = sumScalarNullable([
     data.demandAiValue1,
     data.demandAiValue2,
     data.demandAiValue3,
     data.demandAiValue4,
     data.demandAiValue5,
   ]);
-  demandAiValueSum = adjustMaxValue(demandAiValueSum, maxValue);
+  if (demandAiValueSum !== null) {
+    demandAiValueSum = adjustMaxValue(demandAiValueSum, maxValue);
+  }
 
-  let demandAiDesiredValueSum = sumScalarValues([
+  let demandAiDesiredValueSum = sumScalarNullable([
     data.demandAiDesiredValue1,
     data.demandAiDesiredValue2,
     data.demandAiDesiredValue3,
     data.demandAiDesiredValue4,
     data.demandAiDesiredValue5,
   ]);
-  demandAiDesiredValueSum = adjustMaxValue(demandAiDesiredValueSum, maxValue);
+  if (demandAiDesiredValueSum !== null) {
+    demandAiDesiredValueSum = adjustMaxValue(demandAiDesiredValueSum, maxValue);
+  }
 
-  let demandAnticipationValueSum = sumScalarValues([
+  let demandAnticipationValueSum = sumScalarNullable([
     data.demandAnticipationValue1,
     data.demandAnticipationValue2,
     data.demandAnticipationValue3,
     data.demandAnticipationValue4,
     data.demandAnticipationValue5,
   ]);
-  demandAnticipationValueSum = adjustMaxValue(demandAnticipationValueSum, maxValue);
+  if (demandAnticipationValueSum !== null) {
+    demandAnticipationValueSum = adjustMaxValue(demandAnticipationValueSum, maxValue);
+  }
 
-  let demandDesiredValueSum = 0;
+  // demandDesiredValue: init as null, only sum if first value is numeric (BE may return "－" string)
+  let demandDesiredValueSum: number | null = null;
   if (typeof data.demandDesiredValue1 === "number") {
-    demandDesiredValueSum = sumScalarValues([
+    demandDesiredValueSum = sumScalarNullable([
       data.demandDesiredValue1,
       data.demandDesiredValue2,
       data.demandDesiredValue3,
@@ -175,7 +200,9 @@ export const computeDemandSums = (data?: DemandResponse): DemandComputedSums => 
       data.demandDesiredValue5,
     ]);
   }
-  demandDesiredValueSum = adjustMaxValue(demandDesiredValueSum, maxValue);
+  if (demandDesiredValueSum !== null) {
+    demandDesiredValueSum = adjustMaxValue(demandDesiredValueSum, maxValue);
+  }
 
   // --- Array sums ---
   const aryDemandPiValueSum = adjustMaxValueAry(
@@ -279,6 +306,278 @@ export const computeDemandSums = (data?: DemandResponse): DemandComputedSums => 
   };
 };
 
+/**
+ * Lọc mảng 5 giá trị theo trạng thái hiển thị của từng điểm.
+ * Chỉ giữ lại giá trị tại vị trí mà visiblePoints[i] === true, còn lại thay bằng null.
+ * @param values - Mảng 5 giá trị (val1..val5)
+ * @param visiblePoints - Mảng boolean trạng thái bật/tắt mỗi điểm
+ * @returns Mảng đã lọc (giá trị tắt → null)
+ */
+const filterByVisibility = <T>(values: T[], visiblePoints: boolean[]): (T | null)[] => {
+  return values.map((val, i) => (visiblePoints[i] ? val : null));
+};
+
+/**
+ * Lọc mảng dữ liệu biểu đồ (number[] | null) theo trạng thái hiển thị.
+ * @param arrays - Mảng 5 mảng dữ liệu (array1..array5)
+ * @param visiblePoints - Mảng boolean trạng thái bật/tắt mỗi điểm
+ * @returns Mảng đã lọc (điểm tắt → null)
+ */
+const filterArraysByVisibility = (
+  arrays: (number[] | null | undefined)[],
+  visiblePoints: boolean[],
+): (number[] | null)[] => {
+  return arrays.map((arr, i) => (visiblePoints[i] ? (arr ?? null) : null));
+};
+
+/**
+ * Tính tổng các giá trị demand CHỈ từ các điểm đang hiển thị (visible).
+ * Giống logic `aryGraphVisiblePi` trong code JS gốc:
+ * - Nếu tất cả điểm đều tắt → scalar = null, array = [] → biểu đồ không vẽ, card hiện "－"
+ * - Nếu ít nhất 1 điểm bật → tính tổng bình thường (bao gồm cả kết quả = 0)
+ *
+ * @param data - DemandResponse từ backend
+ * @param visiblePoints - Mảng boolean cho 5 điểm [point1, point2, ..., point5]
+ * @returns DemandComputedSums với giá trị đã lọc theo visibility
+ */
+export const computeDemandSumsFiltered = (
+  data: DemandResponse | undefined,
+  visiblePoints: boolean[],
+): DemandComputedSums => {
+  // Không có data → trả null cho tất cả
+  if (!data) {
+    return {
+      demandAiValueSum: null,
+      demandAiDesiredValueSum: null,
+      demandAnticipationValueSum: null,
+      demandDesiredValueSum: null,
+      aryDemandPiValueSum: [],
+      aryDemandAnticipationSum: [],
+      aryDemandDesiredSum: [],
+      aryDemandAiValueSum: [],
+      aryAlertLv1ValueSum: [],
+      aryAlertLv2ValueSum: [],
+      aryAlertLv3ValueSum: [],
+      aryAlertLv4ValueSum: [],
+    };
+  }
+
+  const maxValue = data.maxValue1 ?? Infinity;
+
+  // --- Scalar sums (chỉ cộng điểm đang bật) ---
+  let demandAiValueSum = sumScalarNullable(
+    filterByVisibility(
+      [
+        data.demandAiValue1,
+        data.demandAiValue2,
+        data.demandAiValue3,
+        data.demandAiValue4,
+        data.demandAiValue5,
+      ],
+      visiblePoints,
+    ),
+  );
+  if (demandAiValueSum !== null) {
+    demandAiValueSum = adjustMaxValue(demandAiValueSum, maxValue);
+  }
+
+  let demandAiDesiredValueSum = sumScalarNullable(
+    filterByVisibility(
+      [
+        data.demandAiDesiredValue1,
+        data.demandAiDesiredValue2,
+        data.demandAiDesiredValue3,
+        data.demandAiDesiredValue4,
+        data.demandAiDesiredValue5,
+      ],
+      visiblePoints,
+    ),
+  );
+  if (demandAiDesiredValueSum !== null) {
+    demandAiDesiredValueSum = adjustMaxValue(demandAiDesiredValueSum, maxValue);
+  }
+
+  let demandAnticipationValueSum = sumScalarNullable(
+    filterByVisibility(
+      [
+        data.demandAnticipationValue1,
+        data.demandAnticipationValue2,
+        data.demandAnticipationValue3,
+        data.demandAnticipationValue4,
+        data.demandAnticipationValue5,
+      ],
+      visiblePoints,
+    ),
+  );
+  if (demandAnticipationValueSum !== null) {
+    demandAnticipationValueSum = adjustMaxValue(demandAnticipationValueSum, maxValue);
+  }
+
+  // demandDesiredValue: chỉ tính nếu giá trị đầu tiên là số (BE có thể trả "－")
+  let demandDesiredValueSum: number | null = null;
+  const filteredDesired = filterByVisibility(
+    [
+      data.demandDesiredValue1,
+      data.demandDesiredValue2,
+      data.demandDesiredValue3,
+      data.demandDesiredValue4,
+      data.demandDesiredValue5,
+    ],
+    visiblePoints,
+  );
+  // Kiểm tra xem có ít nhất 1 giá trị là số không
+  const hasNumericDesired = filteredDesired.some((v) => v !== null && typeof v === "number");
+  if (hasNumericDesired) {
+    demandDesiredValueSum = sumScalarNullable(filteredDesired);
+  }
+  if (demandDesiredValueSum !== null) {
+    demandDesiredValueSum = adjustMaxValue(demandDesiredValueSum, maxValue);
+  }
+
+  // --- Array sums (chỉ cộng mảng của điểm đang bật) ---
+  const aryDemandPiValueSum = adjustMaxValueAry(
+    sumArrayValues(
+      filterArraysByVisibility(
+        [
+          data.arrayPiValue1,
+          data.arrayPiValue2,
+          data.arrayPiValue3,
+          data.arrayPiValue4,
+          data.arrayPiValue5,
+        ],
+        visiblePoints,
+      ),
+    ),
+    maxValue,
+  );
+
+  const aryDemandAnticipationSum = adjustMaxValueAry(
+    sumArrayValues(
+      filterArraysByVisibility(
+        [
+          data.arrayAnticipation1,
+          data.arrayAnticipation2,
+          data.arrayAnticipation3,
+          data.arrayAnticipation4,
+          data.arrayAnticipation5,
+        ],
+        visiblePoints,
+      ),
+    ),
+    maxValue,
+  );
+
+  const aryDemandDesiredSum = adjustMaxValueAry(
+    sumArrayValues(
+      filterArraysByVisibility(
+        [
+          data.arrayDesired1,
+          data.arrayDesired2,
+          data.arrayDesired3,
+          data.arrayDesired4,
+          data.arrayDesired5,
+        ],
+        visiblePoints,
+      ),
+    ),
+    maxValue,
+  );
+
+  const aryDemandAiValueSum = adjustMaxValueAry(
+    sumArrayValues(
+      filterArraysByVisibility(
+        [
+          data.arrayAiValue1,
+          data.arrayAiValue2,
+          data.arrayAiValue3,
+          data.arrayAiValue4,
+          data.arrayAiValue5,
+        ],
+        visiblePoints,
+      ),
+    ),
+    maxValue,
+  );
+
+  const aryAlertLv1ValueSum = adjustMaxValueAry(
+    sumArrayValues(
+      filterArraysByVisibility(
+        [
+          data.arrayAlertLv1Value1,
+          data.arrayAlertLv1Value2,
+          data.arrayAlertLv1Value3,
+          data.arrayAlertLv1Value4,
+          data.arrayAlertLv1Value5,
+        ],
+        visiblePoints,
+      ),
+    ),
+    maxValue,
+  );
+
+  const aryAlertLv2ValueSum = adjustMaxValueAry(
+    sumArrayValues(
+      filterArraysByVisibility(
+        [
+          data.arrayAlertLv2Value1,
+          data.arrayAlertLv2Value2,
+          data.arrayAlertLv2Value3,
+          data.arrayAlertLv2Value4,
+          data.arrayAlertLv2Value5,
+        ],
+        visiblePoints,
+      ),
+    ),
+    maxValue,
+  );
+
+  const aryAlertLv3ValueSum = adjustMaxValueAry(
+    sumArrayValues(
+      filterArraysByVisibility(
+        [
+          data.arrayAlertLv3Value1,
+          data.arrayAlertLv3Value2,
+          data.arrayAlertLv3Value3,
+          data.arrayAlertLv3Value4,
+          data.arrayAlertLv3Value5,
+        ],
+        visiblePoints,
+      ),
+    ),
+    maxValue,
+  );
+
+  const aryAlertLv4ValueSum = adjustMaxValueAry(
+    sumArrayValues(
+      filterArraysByVisibility(
+        [
+          data.arrayAlertLv4Value1,
+          data.arrayAlertLv4Value2,
+          data.arrayAlertLv4Value3,
+          data.arrayAlertLv4Value4,
+          data.arrayAlertLv4Value5,
+        ],
+        visiblePoints,
+      ),
+    ),
+    maxValue,
+  );
+
+  return {
+    demandAiValueSum,
+    demandAiDesiredValueSum,
+    demandAnticipationValueSum,
+    demandDesiredValueSum,
+    aryDemandPiValueSum,
+    aryDemandAnticipationSum,
+    aryDemandDesiredSum,
+    aryDemandAiValueSum,
+    aryAlertLv1ValueSum,
+    aryAlertLv2ValueSum,
+    aryAlertLv3ValueSum,
+    aryAlertLv4ValueSum,
+  };
+};
 /**
  * Calculate the rounded time to the nearest 30 minutes (floor)
  * Example: 10:00-10:29 → "10:00", 10:30-10:59 → "10:30"

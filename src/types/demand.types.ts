@@ -9,10 +9,10 @@ export interface DemandCycleInfo {
 }
 
 export interface DemandMetrics {
-  demandAnticipationValueSum: number;
-  demandAiValueSum: number;
-  demandDesiredValueSum: number;
-  demandAiDesiredValueSum: number;
+  demandAnticipationValueSum: number | null;
+  demandAiValueSum: number | null;
+  demandDesiredValueSum: number | null;
+  demandAiDesiredValueSum: number | null;
 }
 
 export interface DemandGraphProps {
