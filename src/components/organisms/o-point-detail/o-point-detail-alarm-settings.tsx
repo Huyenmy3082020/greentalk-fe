@@ -59,7 +59,7 @@ export const OPointDetailAlarmSettings = ({ alarmSettings }: AlarmSettingsProps)
             {t("detail.alarmSettings.alarm")}
           </Subtitle1>
           <PointRenderCellDisplay
-            text={mapPointAlertLevelI18n(selectedSurveillance?.alertId || null, t)}
+            text={mapPointAlertLevelI18n(selectedSurveillance?.alertId ?? null, t)}
             color={selectedSurveillance?.fontColor}
             backColor={selectedSurveillance?.backColor}
           />

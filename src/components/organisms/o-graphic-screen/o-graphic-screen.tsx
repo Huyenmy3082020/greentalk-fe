@@ -76,8 +76,6 @@ export function OGraphicScreen() {
   }, [dataGraphicObjectFilter]);
 
   const createPointStatusQueries = useGraphicPointStatusQueries(graphicPointStatusParams, hasType6);
-  console.log("hasType4", hasType4);
-  console.log("hasType6", hasType6);
   return (
     <div className="flex h-full w-full flex-col gap-4">
       {/* Select */}
