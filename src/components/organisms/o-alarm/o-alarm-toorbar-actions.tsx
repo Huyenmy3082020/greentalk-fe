@@ -79,6 +79,7 @@ export const OAlarmToolbarActions = ({
       ...draftFilter,
       toAlertOutbreakTime: endDate ? formatDateTime(endDate, "DISPLAY_WITH_TIME") : "",
     };
+    // Update draftFilter and apply with the updated values
     onDraftFilterChange(updatedFilter);
   };
 
