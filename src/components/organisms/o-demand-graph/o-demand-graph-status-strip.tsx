@@ -48,23 +48,24 @@ export const ODemandGraphStatusStrip = ({
   alertLevelArrays,
   unit = "",
   plotLeft,
-  plotWidth,
   hasData = true,
+  alertLevelSums,
 }: DemandGraphStatusStripProps & {
   plotLeft?: number;
-  plotWidth?: number;
   /** When false, all cells display white (no data / chart not drawn) */
   hasData?: boolean;
+  /** Sum of alertLvXValue1-5 for each level (1-4) */
+  alertLevelSums?: Record<number, number | null>;
 }) => {
   const { t } = useTranslation("demand-graph");
 
   // Legend items for the status bar
-  const legendItems: Array<{ type: DemandStatusItem["type"]; labelKey: string }> = [
+  const legendItems: Array<{ type: DemandStatusItem["type"]; labelKey: string; level?: number }> = [
     { type: "normal", labelKey: "statusNormal" },
-    { type: "level1", labelKey: "statusLevel1" },
-    { type: "level2", labelKey: "statusLevel2" },
-    { type: "level3", labelKey: "statusLevel3" },
-    { type: "level4", labelKey: "statusLevel4" },
+    { type: "level1", labelKey: "statusLevel1", level: 1 },
+    { type: "level2", labelKey: "statusLevel2", level: 2 },
+    { type: "level3", labelKey: "statusLevel3", level: 3 },
+    { type: "level4", labelKey: "statusLevel4", level: 4 },
     { type: "failed", labelKey: "statusFailed" },
   ];
 
@@ -83,8 +84,25 @@ export const ODemandGraphStatusStrip = ({
   // Calculate width for each cell (equal width)
   const cellWidth = `${100 / totalCells}%`;
 
+  /**
+   * Build label text: "Mức cảnh báo X 123.45 (kW)" or "Bình thường (kW)"
+   * @param item - legend item with type, labelKey, and optional level
+   * @returns Formatted label string
+   */
+  const getLegendLabel = (item: (typeof legendItems)[number]) => {
+    const baseLabel = t(item.labelKey, { unit });
+    if (item.level && alertLevelSums) {
+      const sum = alertLevelSums[item.level];
+      if (sum !== undefined && sum !== null) {
+        const unitSuffix = unit ? sum + " " + unit : "";
+        return t(item.labelKey, { unit: unitSuffix }).trim();
+      }
+    }
+    return baseLabel;
+  };
+
   return (
-    <div className="pb-4 rounded-lg" style={{ paddingLeft: plotLeft ?? 40, paddingRight: 16 }}>
+    <div className="pb-4 rounded-lg pr-4" style={{ paddingLeft: plotLeft ?? 40 }}>
       <Caption className="text-foreground mb-2">{t("statusChangeGraph")}</Caption>
 
       {/* Legend */}
@@ -92,16 +110,13 @@ export const ODemandGraphStatusStrip = ({
         {legendItems.map((item) => (
           <div key={item.type} className="flex items-center gap-1.5">
             <div className={cn("w-3 h-3 md:w-4 md:h-4 shrink-0", STATUS_COLORS[item.type])} />
-            <Caption className="text-muted-foreground">{t(item.labelKey, { unit })}</Caption>
+            <Caption className="text-muted-foreground">{getLegendLabel(item)}</Caption>
           </div>
         ))}
       </div>
 
-      {/* Status Bar – plotWidth aligns cells with chart; max-w-full prevents overflow on small screens */}
-      <div
-        className="flex h-6 mt-2 mr-2 border border-border rounded overflow-hidden max-w-full"
-        style={{ width: plotWidth ?? "100%" }}
-      >
+      {/* Status Bar – fills remaining width after plotLeft padding, auto-aligns with chart */}
+      <div className="flex h-6 mt-2 mr-2 border border-border rounded overflow-hidden w-full">
         {mergedLevels.map((level, idx) => {
           const statusType = levelToStatusType(level);
           return (
