@@ -224,7 +224,7 @@ export const OPointSelectionDialog = ({
         /* Grid layout for sections */
         <div className="flex flex-col gap-6">
           {/* First two sections: Each takes full width */}
-          <div className="flex flex-col lg:flex-row gap-6">
+          <div className="flex flex-col md:flex-row gap-6">
             {sections.slice(0, 2).map((section) => (
               <PointSection
                 key={section.id}

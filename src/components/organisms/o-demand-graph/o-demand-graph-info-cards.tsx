@@ -2,7 +2,7 @@ import { useTranslation } from "react-i18next";
 
 import type { DemandGraphInfoCardsProps } from "@/types/demand.types";
 
-import { H6, Subtitle1, Caption, H5 } from "@/components/atoms/a-typography";
+import { H6, Subtitle1, H5, Body2 } from "@/components/atoms/a-typography";
 import { Card, CardContent } from "@/components/ui/card";
 import { cn } from "@/lib/utils";
 
@@ -78,9 +78,9 @@ export const ODemandGraphInfoCards = ({
       <div className="flex-1 grid grid-cols-2 gap-4">
         <Card className={cn("shadow-sm h-[80px] py-4", predictedDemandColor)}>
           <CardContent className="">
-            <Caption className="text-secondary-foreground mb-1">
+            <Body2 className="text-secondary-foreground mb-1">
               {isPastMode ? t("actualDemand") : t("predictedDemand")}
-            </Caption>
+            </Body2>
             <H6 className="text-foreground">{formatValue(metrics?.demandAnticipationValueSum)}</H6>
           </CardContent>
         </Card>
@@ -88,7 +88,7 @@ export const ODemandGraphInfoCards = ({
         {/* Current Instant Card - red when aiValueSum > aiDesiredValueSum, white otherwise */}
         <Card className={cn("shadow-sm h-[80px] py-4", currentInstantColor)}>
           <CardContent className="">
-            <Caption className="text-secondary-foreground mb-1">{t("currentInstant")}</Caption>
+            <Body2 className="text-secondary-foreground mb-1">{t("currentInstant")}</Body2>
             <H6 className="text-foreground">
               {viewImageChangeFlag ? "－" : formatValue(metrics?.demandAiValueSum)}
             </H6>
@@ -97,14 +97,14 @@ export const ODemandGraphInfoCards = ({
 
         <Card className="shadow-sm h-[80px] py-4">
           <CardContent className="">
-            <Caption className="text-secondary-foreground mb-1">{t("targetDemand")}</Caption>
+            <Body2 className="text-secondary-foreground mb-1">{t("targetDemand")}</Body2>
             <H6 className="text-foreground">{formatValue(metrics?.demandDesiredValueSum)}</H6>
           </CardContent>
         </Card>
 
         <Card className="shadow-sm h-[80px] py-4">
           <CardContent className="">
-            <Caption className="text-secondary-foreground mb-1">{t("targetInstant")}</Caption>
+            <Body2 className="text-secondary-foreground mb-1">{t("targetInstant")}</Body2>
             <H6 className="text-foreground">
               {viewImageChangeFlag ? "－" : formatValue(metrics?.demandAiDesiredValueSum)}
             </H6>
