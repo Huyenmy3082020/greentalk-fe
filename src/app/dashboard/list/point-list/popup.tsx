@@ -157,7 +157,7 @@ export default function ControlSettingsPopupPage() {
                   {mapResultIndividual(isSuccess, isError, t)}
                 </Content1>
 
-                <Content1 className="text-sm">
+                <Content1 className="text-sm text-gray-700">
                   {messageError ||
                     mapControlIndividualDecimalLimit(
                       data?.significantL || "",
