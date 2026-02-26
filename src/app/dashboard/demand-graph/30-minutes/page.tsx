@@ -13,6 +13,7 @@ import {
   ODemandGraphStatusStrip,
 } from "@/components/organisms/o-demand-graph";
 import {
+  computeAlertLevelSums,
   computeDemandSumsFiltered,
   getRoundedTime30,
   mergeAlertLevelArrays,
@@ -245,7 +246,6 @@ export default function DemandGraph30MinutesPage() {
         <ODemandGraphStatusStrip
           duration={30}
           plotLeft={plotArea?.plotLeft}
-          plotWidth={plotArea?.plotWidth}
           hasData={visiblePoints.some((v) => v) && !!demandTime}
           alertLevelArrays={[
             demandTime?.arrayAlertLevel1 || [],
@@ -254,6 +254,7 @@ export default function DemandGraph30MinutesPage() {
             demandTime?.arrayAlertLevel4 || [],
             demandTime?.arrayAlertLevel5 || [],
           ].filter((arr) => arr.length > 0)}
+          alertLevelSums={computeAlertLevelSums(demandTime)}
           unit={demandTime?.arrayPointUnitBase?.[0] ?? ""}
         />
       </div>

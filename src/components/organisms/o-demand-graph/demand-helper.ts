@@ -305,7 +305,6 @@ export const computeDemandSums = (data?: DemandResponse): DemandComputedSums => 
     aryAlertLv4ValueSum,
   };
 };
-
 /**
  * Lọc mảng 5 giá trị theo trạng thái hiển thị của từng điểm.
  * Chỉ giữ lại giá trị tại vị trí mà visiblePoints[i] === true, còn lại thay bằng null.
@@ -576,6 +575,46 @@ export const computeDemandSumsFiltered = (
     aryAlertLv2ValueSum,
     aryAlertLv3ValueSum,
     aryAlertLv4ValueSum,
+  };
+};
+
+/**
+ * Compute the sum of alertLvXValue1-5 for each alert level (1-4)
+ * @param data - DemandResponse data from backend
+ * @returns Record mapping level (1-4) to the sum of its scalar values
+ */
+export const computeAlertLevelSums = (data?: DemandResponse): Record<number, number | null> => {
+  if (!data) return {};
+
+  return {
+    1: sumScalarNullable([
+      data.alertLv1Value1,
+      data.alertLv1Value2,
+      data.alertLv1Value3,
+      data.alertLv1Value4,
+      data.alertLv1Value5,
+    ]),
+    2: sumScalarNullable([
+      data.alertLv2Value1,
+      data.alertLv2Value2,
+      data.alertLv2Value3,
+      data.alertLv2Value4,
+      data.alertLv2Value5,
+    ]),
+    3: sumScalarNullable([
+      data.alertLv3Value1,
+      data.alertLv3Value2,
+      data.alertLv3Value3,
+      data.alertLv3Value4,
+      data.alertLv3Value5,
+    ]),
+    4: sumScalarNullable([
+      data.alertLv4Value1,
+      data.alertLv4Value2,
+      data.alertLv4Value3,
+      data.alertLv4Value4,
+      data.alertLv4Value5,
+    ]),
   };
 };
 /**

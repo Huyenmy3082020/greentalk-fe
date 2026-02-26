@@ -98,26 +98,35 @@ export const ODemandGraphChart = ({
 
   /**
    * Use ResizeObserver to sync plotLeft/plotWidth when the chart container resizes.
-   * Avoids using Highcharts render event which fires during legend clicks and
-   * causes setState mid-click, breaking legend interactivity.
+   * Debounced by 200ms to allow Highcharts internal reflow to complete first,
+   * avoiding stale dimension values when switching screens or resizing.
    */
   useEffect(() => {
     const wrapper = wrapperRef.current;
     if (!wrapper || !onPlotAreaChange) return;
 
+    let timerId: ReturnType<typeof setTimeout>;
+
     const observer = new ResizeObserver(() => {
-      const chart = chartRef.current?.chart;
-      if (!chart) return;
-      const { plotLeft, plotWidth } = chart;
-      if (plotLeft !== lastPlotLeft.current || plotWidth !== lastPlotWidth.current) {
-        lastPlotLeft.current = plotLeft;
-        lastPlotWidth.current = plotWidth;
-        onPlotAreaChange(plotLeft, plotWidth);
-      }
+      clearTimeout(timerId);
+      // Wait for Highcharts to finish its own debounced reflow (~150ms internally)
+      timerId = setTimeout(() => {
+        const chart = chartRef.current?.chart;
+        if (!chart) return;
+        const { plotLeft, plotWidth } = chart;
+        if (plotLeft !== lastPlotLeft.current || plotWidth !== lastPlotWidth.current) {
+          lastPlotLeft.current = plotLeft;
+          lastPlotWidth.current = plotWidth;
+          onPlotAreaChange(plotLeft, plotWidth);
+        }
+      }, 200);
     });
 
     observer.observe(wrapper);
-    return () => observer.disconnect();
+    return () => {
+      observer.disconnect();
+      clearTimeout(timerId);
+    };
   }, [onPlotAreaChange]);
 
   const options: Highcharts.Options = {
@@ -165,6 +174,7 @@ export const ODemandGraphChart = ({
       },
       gridLineColor: "var(--muted)",
       min: 0,
+      maxPadding: 0.01,
     },
     tooltip: {
       shared: true,
@@ -198,7 +208,7 @@ export const ODemandGraphChart = ({
           const seriesType = point.series.type;
           const color = point.series.color as string;
           const name = point.series.name;
-          const value = Highcharts.numberFormat(point.y ?? 0, 3);
+          const value = Highcharts.numberFormat(point.y ?? 0, 4);
 
           let icon: string;
           if (seriesType === "column") {
