@@ -8,19 +8,16 @@ import type { DemandResponse } from "@/types";
  */
 export const mergeAlertLevelArrays = (arrays: number[][], length: number): number[] => {
   if (!arrays || arrays.length === 0) {
-    return Array(length).fill(0);
+    return Array(length).fill(-1);
   }
 
   const result: number[] = [];
 
   for (let i = 0; i < length; i++) {
-    let maxLevel = 0;
+    let maxLevel = -1;
     for (const arr of arrays) {
-      if (arr && arr[i] !== undefined) {
+      if (arr && i < arr.length && arr[i] !== undefined) {
         maxLevel = Math.max(maxLevel, arr[i]);
-      }
-      if (arr[i] === undefined) {
-        maxLevel = -1;
       }
     }
     result.push(maxLevel);

@@ -73,10 +73,22 @@ export const ODemandGraphInfoCards = ({
 
   const isPastMode = viewImageChangeFlag === "1";
 
-  const currentInstantBg = isCurrentInstantWarning ? "bg-destructive" : "bg-white";
-  const currentInstantBar = isCurrentInstantWarning ? "var(--destructive)" : "transparent";
+  const hasInstantData =
+    metrics?.demandAiValueSum !== null && metrics?.demandAiValueSum !== undefined;
+  const currentInstantBg =
+    isCurrentInstantWarning && hasInstantData
+      ? "color-mix(in srgb, var(--destructive) 10%, white)"
+      : undefined;
+  const currentInstantBar =
+    isCurrentInstantWarning && hasInstantData ? "var(--destructive)" : "transparent";
 
-  const predictedDemandStyles = getPredictedDemandStyles(predictedDemandAlertLevel);
+  // Only apply alert colors when there is actual data to display
+  const hasMetricData =
+    metrics?.demandAnticipationValueSum !== null &&
+    metrics?.demandAnticipationValueSum !== undefined;
+  const predictedDemandStyles = getPredictedDemandStyles(
+    hasMetricData ? predictedDemandAlertLevel : 0,
+  );
 
   return (
     <div className="flex flex-col md:flex-row gap-4">
@@ -117,7 +129,12 @@ export const ODemandGraphInfoCards = ({
         </Card>
 
         {/* Current Instant Card - red when aiValueSum > aiDesiredValueSum, white otherwise */}
-        <Card className={cn("shadow-sm overflow-hidden h-[80px] py-1 gap-0", currentInstantBg)}>
+        <Card
+          className={cn("shadow-sm overflow-hidden h-[80px] py-1 gap-0")}
+          style={{
+            backgroundColor: currentInstantBg,
+          }}
+        >
           <CardContent className="flex items-stretch p-3">
             <div className="w-1 rounded-full mr-3" style={{ backgroundColor: currentInstantBar }} />
             <div className="flex flex-col justify-center">
