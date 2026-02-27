@@ -19,7 +19,7 @@
   "filterCollapsible": {
     "group": "Nhóm",
     "pointStatusList": "Trạng thái hoạt động (Thiết bị)",
-    "typeList": "Phân loại",
+    "typeList": "Loại điểm",
     "alertList": "Cảnh báo"
   },
   "detail": {

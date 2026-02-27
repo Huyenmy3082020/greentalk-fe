@@ -245,3 +245,6 @@ export interface GraphicCreateResponse {
   data: GraphicCreateSeries[];
   format: string;
 }
+export type GraphicListQuery = {
+  name: string;
+};

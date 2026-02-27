@@ -1,3 +1,5 @@
+import type { GraphicListQuery } from "@/types";
+
 export const API_ENDPOINTS = {
   AUTH: {
     LOGIN: "/auth/login",
@@ -104,12 +106,13 @@ export const API_ENDPOINTS = {
   },
   GRAPHIC: {
     GET: "/graphic/get-graphic-object",
-    GET_LIST: "/graphic/get-graphic-list",
+    GET_LIST: (param?: GraphicListQuery) => `/graphic/get-graphic-list?name=${param?.name ?? ""}`,
     GET_POINT_STATUS: (graphicId: number, graphicObjectId: number) =>
       `/graphic/get-point-status?graphicId=${graphicId}&graphicObjectId=${graphicObjectId}`,
     CREATE: (graphicId: number, graphicObjectId: number) =>
       `/graphic/create-graph?graphicId=${graphicId}&graphicObjectId=${graphicObjectId}`,
     LOCK_SECESSION: `/graphic/lock-secession`,
+    DELETE: `/graphic/delete`,
   },
   MANAGEMENT_HISTORY: {
     GET_MANAGEMENT_HISTORY: "/management-history/get-management-history",

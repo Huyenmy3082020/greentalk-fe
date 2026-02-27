@@ -16,6 +16,7 @@ import type {
   MGHistoryRequestBody,
   GraphicGetPointStatusParam,
   MGRealtimeGraphInfoQueryParams,
+  GraphicListQuery,
 } from "@/types";
 import type { AlarmFilterQuery } from "@/types/alarm.type";
 
@@ -141,7 +142,7 @@ export const QUERY_KEYS = {
   },
   GRAPHIC: {
     GET_GRAPH: (graphicId: number) => ["graphic", "get", graphicId] as const,
-    GET_LIST: ["graphic", "get-list"] as const,
+    GET_LIST: (param?: GraphicListQuery) => ["graphic", "get-list", { ...param }] as const,
     GET_POINT_STATUS: (query: GraphicGetPointStatusParam) =>
       ["graphic", "get-point-status", { ...query }] as const,
     CREATE_GRAPH: (query: GraphicGetPointStatusParam) =>

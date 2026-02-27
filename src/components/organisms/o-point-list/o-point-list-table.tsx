@@ -79,9 +79,7 @@ export const OPointListTable = ({ data, isLoading, filter, setFilter }: OPointLi
     });
   };
   const [draftFilter, setDraftFilter] = React.useState<PointListQueryParams>(filter);
-  React.useEffect(() => {
-    setFilter(draftFilter);
-  }, [draftFilter, setFilter]);
+
   // Table config
   const { table } = useTable<PointListPage>({
     data: data,

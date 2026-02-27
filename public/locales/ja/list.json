@@ -18,7 +18,7 @@
   "filterCollapsible": {
     "group": "グループ",
     "pointStatusList": "動作状態 (状態系機器)",
-    "typeList": "種類",
+    "typeList": "ポイント種別",
     "alertList": "警報"
   },
   "detail": {

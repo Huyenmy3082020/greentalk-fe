@@ -1,16 +1,18 @@
 import queryString from "query-string";
 
 import type {
+  ApiResponse,
   GraphicCreateResponse,
   GraphicGetPointStatusParam,
   GraphicGetPointStatusResponse,
+  GraphicListQuery,
   GraphicListResponse,
   GraphicObjectQueryParams,
   GraphicObjectResponse,
 } from "@/types";
 
 import { API_ENDPOINTS } from "@/lib/configs";
-import { get, post } from "@/services/axios";
+import { del, get, post } from "@/services/axios";
 
 export const graphicService = {
   /**
@@ -36,8 +38,8 @@ export const graphicService = {
   /**
    * GET graphic list
    */
-  async getGraphicList(): Promise<GraphicListResponse> {
-    const response = await get<GraphicListResponse>(`${API_ENDPOINTS.GRAPHIC.GET_LIST}`);
+  async getGraphicList(param?: GraphicListQuery): Promise<GraphicListResponse> {
+    const response = await get<GraphicListResponse>(`${API_ENDPOINTS.GRAPHIC.GET_LIST(param)}`);
     return response.data;
   },
   /**
@@ -55,5 +57,15 @@ export const graphicService = {
   async lockSecession(payload: GraphicGetPointStatusParam): Promise<any> {
     const response = await post<any>(`${API_ENDPOINTS.GRAPHIC.LOCK_SECESSION}`, payload);
     return response.data;
+  },
+  /**
+   * delete graohic
+   */
+  async deleteGraphic(ids: number[]): Promise<ApiResponse<void>> {
+    return await del<void>(API_ENDPOINTS.GRAPHIC.DELETE, {
+      data: {
+        listId: ids,
+      },
+    });
   },
 };

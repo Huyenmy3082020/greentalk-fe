@@ -25,7 +25,6 @@ export function OGraphicScreen() {
     if (!data) return null;
     return data.map((item) => mapGraphicObjectResponse(item));
   }, [data]);
-
   const { data: dataGraphicList } = useGraphicListQuery();
   const graphicListOptions = useMemo(() => {
     if (!dataGraphicList) return [];

@@ -1,5 +1,6 @@
 import React from "react";
 import { useTranslation } from "react-i18next";
+import { useDebounceValue } from "usehooks-ts";
 
 import type { PointListQueryParams, PointListPage } from "@/types";
 import type { Table } from "@tanstack/react-table";
@@ -46,7 +47,15 @@ export const OPointListToolbarActions = ({
    * @description If the value is empty, refetch the point info list
    * @param value - The value of the search input
    */
-  const handleSearch = async (value?: string | number | readonly string[]): Promise<void> => {
+  const [debouncedKeyword] = useDebounceValue(draftFilter.keyword ?? "", 1000);
+
+  React.useEffect(() => {
+    setFilter({
+      ...draftFilter,
+      keyword: debouncedKeyword,
+    });
+  }, [debouncedKeyword]);
+  const handleSearch = async (value?: string | number | readonly string[]) => {
     const keyword = String(value ?? "").trim();
 
     setIsFetchingPointList(true);
@@ -56,6 +65,7 @@ export const OPointListToolbarActions = ({
       keyword,
     };
 
+    setDraftFilter(nextFilter);
     setFilter(nextFilter);
 
     if (!keyword) {

@@ -65,7 +65,7 @@ export function getOPointListTableColumn({
     },
 
     {
-      accessorKey: "pointType",
+      accessorKey: "pointTypeName",
       header: ({ column }) => <ATableColumnHeader column={column} label={t("pointType")} />,
       enableColumnFilter: true,
       enableHiding: false,
