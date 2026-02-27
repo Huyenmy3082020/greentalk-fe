@@ -3,7 +3,7 @@ import { useTranslation } from "react-i18next";
 import { AButton } from "@/components/atoms/a-button";
 import { ARadio, ARadioItem } from "@/components/atoms/a-radio";
 import { ASelect } from "@/components/atoms/a-select/a-select";
-import { Body2, H5, Subtitle1 } from "@/components/atoms/a-typography";
+import { Content1, H5, Subtitle1 } from "@/components/atoms/a-typography";
 import { MPointSelectPopup } from "@/components/molecules/m-popup/m-point-select-popup";
 import { MSelectHour } from "@/components/molecules/m-select-hour/m-select-hour";
 import { MAX_SELECTED_POINTS_TREND } from "@/lib/constants";
@@ -49,7 +49,7 @@ export const OTrendGraphControls = ({
   return (
     <div className="flex flex-col lg:flex-row gap-4">
       {/* Section 1: Last Updated */}
-      <div className="flex flex-col justify-center px-6 py-4 border-l-4 border-l-primary gap-4 rounded-lg border border-border bg-white lg:min-w-[320px]">
+      <div className="flex flex-col justify-center px-6 py-4 border-l-4 border-l-primary gap-4 rounded-lg border border-border bg-white lg:min-w-[25%]">
         <Subtitle1 className="text-muted-foreground font-semibold">{t("lastUpdated")}</Subtitle1>
         <div>
           <Subtitle1 className="text-foreground">{lastUpdatedDate ?? "----/--/--"}</Subtitle1>
@@ -72,12 +72,12 @@ export const OTrendGraphControls = ({
             {/* Row 1: 現在 radio alone */}
             <div className="flex items-center gap-3">
               <ARadioItem value="current" id="timeMode-current" />
-              <Body2>{t("current")}</Body2>
+              <Content1>{t("current")}</Content1>
             </div>
             {/* Row 2: 過去 radio + time select + 表示 button */}
             <div className="flex flex-wrap items-center gap-3">
               <ARadioItem value="past" id="timeMode-past" />
-              <Body2 className="w-[90px]">{t("past")}</Body2>
+              <Content1 className="">{t("past")}</Content1>
               <div className="flex items-center gap-2">
                 <MSelectHour
                   label={t("time")}
@@ -102,13 +102,18 @@ export const OTrendGraphControls = ({
         <div className="h-px md:h-auto md:w-px bg-border" />
 
         {/* Section 3: Display Method */}
-        <div className="flex flex-col justify-center px-6 py-4 md:min-w-[280px]">
+        <div className="flex flex-col justify-center px-6 py-4 flex-1">
           <Subtitle1 className="text-muted-foreground font-semibold mb-3">
             {t("displayMethod")}
           </Subtitle1>
           <ARadio
             value={displayMethod}
-            onValueChange={(val) => onDisplayMethodChange(val as "pointSelect" | "pointGroup")}
+            onValueChange={(val) => {
+              onDisplayMethodChange(val as "pointSelect" | "pointGroup");
+              if (val === "pointSelect") {
+                setOpenPointSelectPopup(true);
+              }
+            }}
           >
             {/* Row 1: ポイント選択 */}
             <div className="flex items-center gap-3">

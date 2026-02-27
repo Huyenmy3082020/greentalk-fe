@@ -28,7 +28,7 @@ const initialState: TrendGraphStoreState = {
   maxValue: "",
   minValue: "",
   yGroupMode: "point",
-  zoomKey: 10,
+  zoomKey: 30,
 };
 
 export const useTrendGraphStore = create<TrendGraphStore>()(
@@ -39,10 +39,6 @@ export const useTrendGraphStore = create<TrendGraphStore>()(
       setScaleMode: (mode: "auto" | "manual") => {
         set((state) => {
           state.scaleMode = mode;
-          if (mode === "auto") {
-            state.maxValue = "";
-            state.minValue = "";
-          }
         });
       },
 

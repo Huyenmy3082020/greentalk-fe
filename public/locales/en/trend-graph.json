@@ -1,6 +1,6 @@
 {
   "title": "Trend Graph",
-  "lastUpdated": "Last Updated",
+  "lastUpdated": "Last Modified",
   "displayTime": "Display Time",
   "current": "Current",
   "past": "Past",
@@ -12,8 +12,8 @@
   "scale": "Scale",
   "auto": "Auto",
   "manual": "Manual",
-  "maxValue": "Max Value",
-  "minValue": "Min Value",
+  "maxValue": "Maximum",
+  "minValue": "Minimum",
   "graduation": "Graduation",
   "byPoint": "By Point",
   "byUnit": "By Unit",
@@ -24,6 +24,8 @@
   "validation": {
     "maxLength": "Maximum must not exceed 7 characters",
     "integerOnly": "Please enter only integer",
-    "invalidValue": "Please check again entered value"
-  }
+    "invalidValue": "Please check again entered value",
+    "maxGreaterThanMin": "Max value must be greater than min value."
+  },
+  "noPointSelected": "No points have been selected."
 }

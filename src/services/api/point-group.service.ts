@@ -8,8 +8,8 @@ export const pointGroupService = {
   /**
    * Get point group list
    */
-  async getPointGroupList(): Promise<PointGroup[]> {
-    const response = await get<PointGroup[]>(API_ENDPOINTS.POINT_GROUP.GET_LIST);
+  async getPointGroupList(isGetAi?: boolean): Promise<PointGroup[]> {
+    const response = await get<PointGroup[]>(API_ENDPOINTS.POINT_GROUP.GET_LIST, { isGetAi });
     return response.data;
   },
   /**
