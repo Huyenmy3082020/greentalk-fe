@@ -10,6 +10,7 @@ import type {
   OldCycleDemandResponse,
 } from "@/types";
 
+import { QUERY_KEYS } from "@/lib/configs/query-keys";
 import { formatDateTime } from "@/lib/helpers";
 
 export const useDemandTimeQuery = (
@@ -20,8 +21,7 @@ export const useDemandTimeQuery = (
 
   const query = useQuery<ApiResponse<DemandTimeResponse>>({
     queryKey: [
-      "demand-30-60",
-      "demand-info",
+      ...QUERY_KEYS.DEMAND_30_60.GET_DEMAND_INFO,
       filter.demandType,
       filter.pointIds,
       filter.datetime,
@@ -57,8 +57,7 @@ export const useOldCycleDemandQuery = (
 ) => {
   const query = useQuery<ApiResponse<OldCycleDemandResponse>>({
     queryKey: [
-      "demand-30-60",
-      "old-cycle-demand",
+      ...QUERY_KEYS.DEMAND_30_60.GET_OLD_CYCLE_DEMAND,
       filter.demandType,
       filter.pointIds,
       filter.typeGraph,

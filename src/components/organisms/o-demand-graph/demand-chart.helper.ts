@@ -9,18 +9,27 @@ interface GetDemandGraphSeriesOptions {
   t: TFunction;
   data?: DemandTimeResponse;
   computedSums?: DemandComputedSums;
-  /** Trạng thái hiển thị từng điểm (từ React state) – giữ Highcharts khỏi reset sau chart.update() */
+  /** Visibility state for each point (from React state) – keeps Highcharts in sync after chart.update() */
   visiblePoints?: boolean[];
-  /** Number of currently visible points (used for alert level visibility) */
+  /** Number of currently visible points (used for sum data visibility) */
   visiblePointCount?: number;
+  /** Visibility state for each alert line (4 levels) */
+  visibleAlertLines?: boolean[];
 }
 
+/**
+ * Build the Highcharts series array for the demand graph.
+ * Includes measurement point columns, sum lines (predicted, target, instant), and alert level lines.
+ * @param options - Configuration including data, computed sums, and visibility states
+ * @returns Array of Highcharts series options
+ */
 export const getDemandGraphSeries = ({
   t,
   data,
   computedSums,
   visiblePoints,
   visiblePointCount,
+  visibleAlertLines,
 }: GetDemandGraphSeriesOptions): Highcharts.SeriesOptionsType[] => {
   if (!data || !computedSums) return [];
 
@@ -38,7 +47,7 @@ export const getDemandGraphSeries = ({
 
   for (let i = 0; i < pointNames.length; i++) {
     const piData = piArrays[i] ?? [];
-    // visible: giữ đồng bộ với React state để Highcharts khỏi reset sau chart.update()
+    // Sync visibility with React state to prevent Highcharts from resetting after chart.update()
     const isVisible = visiblePoints !== undefined ? (visiblePoints[i] ?? true) : true;
     series.push({
       name: pointNames[i],
@@ -51,7 +60,7 @@ export const getDemandGraphSeries = ({
     });
   }
 
-  // Khi không có điểm nào bật → truyền data rỗng cho các series tổng
+  // When no points are enabled, pass empty data for sum series
   const hasSumData = (visiblePointCount ?? 0) > 0;
 
   // 2a. Predicted Demand (Anticipation Sum) — Column
@@ -114,6 +123,7 @@ export const getDemandGraphSeries = ({
   ];
 
   for (const [idx, config] of alertConfigs.entries()) {
+    const isAlertVisible = visibleAlertLines ? visibleAlertLines[idx] : showAlertLevels;
     series.push({
       name: config.name,
       type: "line",
@@ -121,8 +131,8 @@ export const getDemandGraphSeries = ({
       color: config.color,
       marker: { symbol: config.marker, radius: 4 },
       dashStyle: "Solid",
-      visible: showAlertLevels,
-      showInLegend: showAlertLevels,
+      visible: isAlertVisible,
+      showInLegend: true,
       legendIndex: pointNames.length + 4 + idx,
     });
   }

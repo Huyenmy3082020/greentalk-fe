@@ -85,8 +85,8 @@ export const ODemandGraphStatusStrip = ({
   const cellWidth = `${100 / totalCells}%`;
 
   /**
-   * Build label text: "Mức cảnh báo X 123.45 (kW)" or "Bình thường (kW)"
-   * @param item - legend item with type, labelKey, and optional level
+   * Build label text: "Alert Level X 123.45 (kW)" or "Normal (kW)"
+   * @param item - Legend item with type, labelKey, and optional level
    * @returns Formatted label string
    */
   const getLegendLabel = (item: (typeof legendItems)[number]) => {

@@ -23,14 +23,20 @@ import { useDemandTimeQuery, useOldCycleDemandQuery } from "@/services/hooks/use
 import { usePointSelectStore } from "@/stores";
 import { MenuId, type DemandQueryParams, type OldCycleDemandQueryParams } from "@/types";
 
+/**
+ * Page component for the 60-minute demand graph screen.
+ * Manages data fetching, time mode switching, and chart visibility state.
+ */
 export default function DemandGraph60MinutesPage() {
   const [openPointSelectPopup, setOpenPointSelectPopup] = useState(false);
   const { t } = useTranslation("demand-graph");
   const [timeMode, setTimeMode] = useState<"current" | "past">("current");
   const [selectedTime, setSelectedTime] = useState("");
   const [plotArea, setPlotArea] = useState<{ plotLeft: number; plotWidth: number } | null>(null);
-  /** Trạng thái hiển thị từng điểm (giống aryGraphVisiblePi trong code JS gốc) */
+  /** Visibility state for each measurement point (mirrors aryGraphVisiblePi in legacy JS) */
   const [visiblePoints, setVisiblePoints] = useState<boolean[]>([]);
+  /** Visibility state for each alert line (4 levels) */
+  const [visibleAlertLines, setVisibleAlertLines] = useState<boolean[]>([true, true, true, true]);
 
   const handlePlotAreaChange = useCallback((plotLeft: number, plotWidth: number) => {
     setPlotArea({ plotLeft, plotWidth });
@@ -104,10 +110,18 @@ export default function DemandGraph60MinutesPage() {
     },
   );
 
+  /**
+   * Trigger manual data refetch when the display button is clicked.
+   */
   const handleDisplayClick = () => {
     refetch();
   };
 
+  /**
+   * Handle switching between "current" and "past" time modes.
+   * When switching to "past", auto-selects the closest matching old cycle time.
+   * @param newMode - The target time mode
+   */
   const handleTimeModeChange = (newMode: "current" | "past") => {
     setTimeMode(newMode);
     if (newMode === "past") {
@@ -146,13 +160,11 @@ export default function DemandGraph60MinutesPage() {
       demandTime?.arrayAlertLevel3 || [],
       demandTime?.arrayAlertLevel4 || [],
       demandTime?.arrayAlertLevel5 || [],
-    ].filter((arr) => arr.length > 0);
+    ].filter((arr, idx) => arr.length > 0 && (visiblePoints[idx] ?? true));
     return mergeAlertLevelArrays(alertLevelArrays, 60);
-  }, [demandTime]);
+  }, [demandTime, visiblePoints]);
 
-  const predictedDemandAlertLevel = mergedAlertLevels?.[mergedAlertLevels.length - 1] || 0;
-
-  // Khởi tạo visiblePoints khi data thay đổi (tất cả bật mặc định)
+  // Initialize visiblePoints when data changes (all enabled by default)
   useEffect(() => {
     const pointCount = demandTime?.arrayPointName?.length ?? 0;
     if (pointCount > 0) {
@@ -166,6 +178,11 @@ export default function DemandGraph60MinutesPage() {
     () => computeDemandSumsFiltered(demandTime, visiblePoints),
     [demandTime, visiblePoints],
   );
+
+  const predictedDemandAlertLevel =
+    computedSums.demandDesiredValueSum !== null
+      ? mergedAlertLevels?.[mergedAlertLevels.length - 1] || 0
+      : 0;
 
   const isCurrentInstantWarning =
     computedSums.demandAiValueSum !== null &&
@@ -238,6 +255,8 @@ export default function DemandGraph60MinutesPage() {
             visiblePoints={visiblePoints}
             onPlotAreaChange={handlePlotAreaChange}
             onVisiblePointsChange={setVisiblePoints}
+            visibleAlertLines={visibleAlertLines}
+            onVisibleAlertLinesChange={setVisibleAlertLines}
           />
         </div>
         {/* Status Strip */}
