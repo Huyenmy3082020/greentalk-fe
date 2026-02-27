@@ -7,6 +7,7 @@ import type { TFunction } from "i18next";
 import { AButton } from "@/components/atoms/a-button";
 import { ATableColumnHeader } from "@/components/atoms/a-table";
 import { TABLE_CONFIG } from "@/lib/configs";
+import { formatDateTime } from "@/lib/helpers";
 
 interface Props {
   t: TFunction;
@@ -55,6 +56,18 @@ export const getPointSelectPopupColumns = ({
       enableColumnFilter: true,
       enableHiding: false,
       cell: ({ cell }) => cell.getValue<DemandPointSelect["unitName"]>() ?? TABLE_CONFIG.cellEmpty,
+      maxSize: 120,
+    },
+    {
+      id: "date",
+      accessorKey: "date",
+      header: ({ column }) => <ATableColumnHeader column={column} label={t("date")} />,
+      enableColumnFilter: true,
+      enableHiding: false,
+      cell: ({ cell }) => {
+        const date = cell.getValue<DemandPointSelect["date"]>();
+        return date ? formatDateTime(date, "DISPLAY") : TABLE_CONFIG.cellEmpty;
+      },
       maxSize: 120,
     },
     {

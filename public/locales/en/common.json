@@ -15,7 +15,7 @@
     "renew": "Renew",
     "update": "Update",
     "newRegistration": "New Registration",
-    "pointSelection": "Point Selection",
+    "pointSelection": "Select Point",
     "backToLogin": "Back To Login"
   },
   "empty": {
@@ -44,8 +44,8 @@
     },
     "managementGraph": {
       "root": "Management Graph",
-      "realTime": "Real-Time",
-      "history": "History"
+      "realTime": "Real-Time Management",
+      "history": "History Management"
     },
     "list": {
       "root": "List",
@@ -107,6 +107,10 @@
     "simpleGraph": {
       "simpleDemand": "Simplified Demand Graph",
       "simpleDemandNoLogin": "Simplified Demand Graph"
+    },
+    "managementGraph": {
+      "history": "History Management",
+      "realTime": "Real-Time Management"
     },
     "utility": {
       "pointInfoList": "Point List",

@@ -32,7 +32,7 @@ type AChartWrapperProps = {
 
 /**
  * Khởi tạo các thiết lập Highcharts dùng chung cho toàn bộ biểu đồ.
- * - useUTC: false để đồng bộ hiển thị local time như hệ thống cũ.
+ * - time.useUTC: false để đồng bộ hiển thị local time như hệ thống cũ.
  * - navigatorHandleRounded: custom handle dùng cho navigator.
  */
 const ensureChartBootstrap = (highcharts: HighchartsInstance) => {

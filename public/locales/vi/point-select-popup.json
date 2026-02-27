@@ -7,9 +7,10 @@
   "pointId": "ID",
   "pointName": "Tên",
   "unitName": "Đơn vị",
-  "dateAndTime": "Ngày và giờ",
-  "today": "Hôm nay",
-  "dateSpecification": "Chỉ định ngày",
+  "dateAndTime": "Ngày giờ",
+  "today": "Ngày hiện tại",
+  "dateSpecification": "Ngày chỉ định",
   "maxPointSelected": "Bạn chỉ có thể thiết lập tối đa {{number}} điểm đã chọn.",
-  "sameUnit": "Vui lòng chọn các đơn vị tương tự."
+  "sameUnit": "Vui lòng chọn các đơn vị tương tự.",
+  "date": "Ngày"
 }

@@ -1,8 +1,10 @@
 import { ArrowDownIcon, ArrowUpIcon } from "lucide-react";
 
+import { Subtitle1 } from "../a-typography";
+
 import type { AStatProps } from "./a-stat.types";
 
-import { Stat, StatIndicator, StatLabel, StatTrend, StatValue } from "@/components/ui/stat";
+import { Stat, StatIndicator, StatLabel, StatTrend } from "@/components/ui/stat";
 import { cn } from "@/lib/utils";
 
 export const AStat = ({
@@ -34,7 +36,7 @@ export const AStat = ({
             {Icon && <Icon />}
           </StatIndicator>
         )}
-        <StatValue className={cn("min-h-8", classNames?.value)}>{value}</StatValue>
+        <Subtitle1 className={cn("min-h-8 text-foreground", classNames?.value)}>{value}</Subtitle1>
         {trendType && (
           <StatTrend trend={trendType}>
             {trendType === "up" && <ArrowUpIcon />}

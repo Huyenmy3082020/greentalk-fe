@@ -2,6 +2,7 @@ import React from "react";
 import { useTranslation } from "react-i18next";
 
 import { getPointSelectPopupColumns } from "./m-point-select-columns";
+import { getSelectedPointRowKey } from "./m-point-select-popup.helper";
 
 import type { DemandPointSelect, FavoritePointConfig, MenuIdType } from "@/types";
 import type { ColumnDef, Row } from "@tanstack/react-table";
@@ -17,10 +18,11 @@ import { useGetFavoritePointConfig } from "@/services/hooks";
 interface Props {
   isFavorite?: boolean;
   selectedPoints: DemandPointSelect[];
-  onRemovePoint: (pointId: number) => void;
+  onRemovePoint: (rowKey: string) => void;
   onAddPointsFavorite: (point: DemandPointSelect[]) => void;
   demandType: MenuIdType;
   isCheckUnit?: boolean;
+  isSelectDate?: boolean;
 }
 export const MPointSelectedTable = ({
   demandType,
@@ -29,6 +31,7 @@ export const MPointSelectedTable = ({
   onRemovePoint,
   onAddPointsFavorite,
   isCheckUnit,
+  isSelectDate,
 }: Props) => {
   const { t } = useTranslation("point-select-popup");
 
@@ -43,7 +46,9 @@ export const MPointSelectedTable = ({
   const handleDeletePoint = React.useCallback(
     (row: Row<DemandPointSelect>) => {
       const currentPoint = row.original;
-      onRemovePoint(currentPoint?.pointId);
+      const rowKey = getSelectedPointRowKey(currentPoint, row.index);
+
+      onRemovePoint(rowKey);
     },
     [onRemovePoint],
   );
@@ -82,8 +87,10 @@ export const MPointSelectedTable = ({
     initialState: {
       columnVisibility: {
         unitName: !!isCheckUnit,
+        date: !!isSelectDate,
       },
     },
+    getRowId: getSelectedPointRowKey,
   });
 
   return (

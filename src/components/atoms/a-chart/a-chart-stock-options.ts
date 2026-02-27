@@ -3,6 +3,7 @@ import type Highcharts from "highcharts/highstock";
 export type AChartStockNavigatorOptionsProps = {
   height?: number;
   margin?: number;
+  xAxisMinTickInterval?: number;
   maskFill?: string;
   labelColor?: string;
   seriesColor?: string;
@@ -30,6 +31,7 @@ export type AChartStockScrollbarOptionsProps = {
 export const getStockNavigatorOptions = ({
   height = 18,
   margin = 8,
+  xAxisMinTickInterval = 5,
   maskFill = "rgba(59,130,246,0.15)",
   labelColor = "hsl(var(--muted-foreground))",
   seriesColor = "var(--color-red-500)",
@@ -65,7 +67,7 @@ export const getStockNavigatorOptions = ({
     endOnTick: false,
     showFirstLabel: showFirstLabel,
     showLastLabel: showLastLabel,
-    minTickInterval: 5,
+    minTickInterval: xAxisMinTickInterval,
     labels: {
       style: {
         fontSize: "12px",
@@ -75,7 +77,7 @@ export const getStockNavigatorOptions = ({
       formatter: labelFormatter
         ? function () {
             const value = this.value as number;
-            return labelFormatter(value) ?? "";
+            return labelFormatter(value);
           }
         : undefined,
     },

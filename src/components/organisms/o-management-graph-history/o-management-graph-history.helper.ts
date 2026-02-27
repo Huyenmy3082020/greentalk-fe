@@ -7,7 +7,6 @@ import {
 import type Highcharts from "highcharts/highstock";
 
 import { DEMAND_POINT_AVG_COLORS, DEMAND_POINT_SELECTED_COLORS } from "@/lib/configs";
-import { EMPTY_DATA } from "@/lib/constants";
 import { formatDateTime } from "@/lib/helpers";
 import {
   type DemandPointSelect,
@@ -26,6 +25,7 @@ import {
   type MGHistoryChartLabels,
   type ManagementHistoryNormalizedData,
   type ClassAxis,
+  MGHistoryZoom,
 } from "@/types";
 
 /**
@@ -938,10 +938,10 @@ const mapSeriesRange = (series: Highcharts.SeriesOptionsType[]) => {
 };
 
 export const buildPointLabel = (point?: DemandPointSelect | null) => {
-  if (!point) return EMPTY_DATA;
+  if (!point) return "";
   const formattedDate = point.date ? formatDateTime(point.date, "DISPLAY") : "";
   if (formattedDate) return `${point.pointName}(${formattedDate})`;
-  return point.pointName ?? EMPTY_DATA;
+  return point.pointName ?? "";
 };
 
 export const getTooltipDateFormat = (period: MGPeriodType): string => {
@@ -987,3 +987,7 @@ export const getXAxisLabelFormats = (
     year: "%m",
   };
 };
+
+export const getZoomButtons = (): Highcharts.RangeSelectorButtonsOptions[] => [
+  { type: MGHistoryZoom.ALL, text: "All" },
+];

@@ -2,6 +2,7 @@ import { create } from "zustand";
 import { createJSONStorage, persist } from "zustand/middleware";
 import { immer } from "zustand/middleware/immer";
 
+import { getSelectedPointRowKey } from "@/components/molecules/m-popup/m-point-select-popup";
 import { STORAGE_KEYS } from "@/lib/configs";
 import {
   DayRadioValue,
@@ -49,12 +50,15 @@ export const usePointSelectStore = create<PointSelectStore>()(
         return true;
       },
 
-      removePoint: (pointId: number) => {
+      removePoint: (rowKey: string) => {
         const { currentScreenId } = get();
         if (!currentScreenId) return;
 
         set((state) => {
-          const index = state.selectedPoints.findIndex((p) => p.pointId === pointId);
+          const index = state.selectedPoints.findIndex((p, index) => {
+            const currentRowKey = getSelectedPointRowKey(p, index);
+            return currentRowKey === rowKey;
+          });
           if (index !== -1) {
             state.selectedPoints.splice(index, 1);
           }
