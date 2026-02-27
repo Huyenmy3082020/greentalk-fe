@@ -302,9 +302,16 @@ export const ODemandGraphChart = ({
             // Update sum series immediately via Highcharts API
             updateSumSeries(chart, pointCount, newVisibleCount > 0);
 
+            const oldVisibleCount = visiblePoints?.filter(Boolean).length ?? pointCount;
+
             // When all points are turned off, auto-hide all alert lines
             if (newVisibleCount === 0) {
               onVisibleAlertLinesChange?.([false, false, false, false]);
+            }
+
+            // When transitioning from 0 → >0 visible points, restore all alert lines
+            if (oldVisibleCount === 0 && newVisibleCount > 0) {
+              onVisibleAlertLinesChange?.([true, true, true, true]);
             }
 
             // Notify page to update cards & status strip

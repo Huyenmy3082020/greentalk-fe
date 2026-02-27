@@ -159,7 +159,9 @@ export default function DemandGraph30MinutesPage() {
       demandTime?.arrayAlertLevel4 || [],
       demandTime?.arrayAlertLevel5 || [],
     ].filter((arr, idx) => arr.length > 0 && (visiblePoints[idx] ?? true));
-    return mergeAlertLevelArrays(alertLevelArrays, 30);
+    // Use actual data length (not hardcoded duration) so the last element is always valid data
+    const maxLen = Math.max(...alertLevelArrays.map((arr) => arr.length), 0);
+    return mergeAlertLevelArrays(alertLevelArrays, maxLen);
   }, [demandTime, visiblePoints]);
 
   // Initialize visiblePoints when data changes (all enabled by default)
@@ -184,6 +186,13 @@ export default function DemandGraph30MinutesPage() {
     computedSums.demandDesiredValueSum !== null
       ? mergedAlertLevels?.[mergedAlertLevels.length - 1] || 0
       : 0;
+
+  console.log(
+    "predictedDemandAlertLevel",
+    computedSums.demandDesiredValueSum,
+    predictedDemandAlertLevel,
+    mergedAlertLevels,
+  );
 
   const isCurrentInstantWarning =
     computedSums.demandAiValueSum !== null &&

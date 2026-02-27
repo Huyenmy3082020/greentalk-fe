@@ -132,9 +132,9 @@ export const ODemandGraphStatusStrip = ({
           );
         })}
 
-        {/* Last cell - transparent for new cycle indicator */}
+        {/* Last cell - normal color for new cycle indicator */}
         <div
-          className="h-full bg-transparent border-l border-dashed border-gray-200"
+          className={cn(STATUS_COLORS.normal, "h-full border-l border-dashed border-gray-200")}
           style={{ width: cellWidth }}
           title={t("newCycle") || "New Cycle"}
         />
