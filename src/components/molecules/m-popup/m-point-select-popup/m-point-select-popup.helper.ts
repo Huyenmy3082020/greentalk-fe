@@ -8,3 +8,6 @@ export const getFavoritePoints = (points?: DemandPointSelect[]): DemandPointSele
   if (!points) return [];
   return points.filter((point) => point?.isFavorite);
 };
+
+export const getSelectedPointRowKey = (point: DemandPointSelect, index?: number) =>
+  point?.date ? `${point.pointId}-${point.date}-${index}` : `${point.pointId}-${index}`;

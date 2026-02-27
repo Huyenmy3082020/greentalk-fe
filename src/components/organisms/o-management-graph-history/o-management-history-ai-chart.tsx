@@ -7,6 +7,7 @@ import {
   adjustHistoryYAxisOffset,
   getTooltipDateFormat,
   getXAxisLabelFormats,
+  getZoomButtons,
 } from "./o-management-graph-history.helper";
 
 import type { MGChartBuildOutput, MGPeriodType } from "@/types";
@@ -18,6 +19,7 @@ import {
   getStockNavigatorOptions,
   getStockScrollbarOptions,
 } from "@/components/atoms/a-chart";
+import { ALoading } from "@/components/atoms/a-loading";
 import { cn } from "@/lib/utils";
 
 type ManagementGraphHistoryAiChartProps = {
@@ -26,6 +28,7 @@ type ManagementGraphHistoryAiChartProps = {
   period: MGPeriodType;
   onSetExtremes: Highcharts.XAxisEventsOptions["setExtremes"];
   forceHorizontal?: boolean;
+  isLoading?: boolean;
 };
 
 export const OManagementHistoryAiChart = ({
@@ -34,8 +37,10 @@ export const OManagementHistoryAiChart = ({
   period,
   onSetExtremes,
   forceHorizontal = false,
+  isLoading,
 }: ManagementGraphHistoryAiChartProps) => {
   const containerRef = React.useRef<HTMLDivElement>(null);
+  const shouldShowLoading = Boolean(isLoading) && data.series.length === 0;
 
   const tooltipUnit = React.useMemo(() => {
     const uniqueUnits = Array.from(new Set(data.units.filter(Boolean)));
@@ -60,19 +65,9 @@ export const OManagementHistoryAiChart = ({
       }
 
       const offsets = adjustHistoryYAxisOffset(data.units, yAxisView, false, AI_Y_AXIS_OFFSET);
-      let maxLeftOffset = 0;
-      let maxRightOffset = 0;
 
       for (let i = 0; i < offsets.length; i++) {
         const unitName = offsets[i] === 0 ? "" : `(${data.units[i]})`;
-        const isOpposite = Boolean(chart.yAxis[i]?.options?.opposite);
-        if (offsets[i] > 0) {
-          if (isOpposite) {
-            maxRightOffset = Math.max(maxRightOffset, offsets[i]);
-          } else {
-            maxLeftOffset = Math.max(maxLeftOffset, offsets[i]);
-          }
-        }
 
         chart.yAxis[i]?.update(
           {
@@ -81,25 +76,6 @@ export const OManagementHistoryAiChart = ({
               text: unitName,
             },
           },
-          false,
-        );
-      }
-
-      const nextMarginLeft = Math.max(120, maxLeftOffset + 72);
-      const nextMarginRight = Math.max(120, maxRightOffset + 72);
-      const currentMarginLeft = chart.options.chart?.marginLeft;
-      const currentMarginRight = chart.options.chart?.marginRight;
-
-      if (currentMarginLeft !== nextMarginLeft || currentMarginRight !== nextMarginRight) {
-        chart.update(
-          {
-            chart: {
-              marginLeft: nextMarginLeft,
-              marginRight: nextMarginRight,
-            },
-          },
-          false,
-          false,
           false,
         );
       }
@@ -128,18 +104,12 @@ export const OManagementHistoryAiChart = ({
       title: { text: "" },
       chart: {
         animation: false,
+        spacingTop: 12,
         height: forceHorizontal ? undefined : AI_CHART_HEIGHT,
-        // marginLeft: 120,
-        // marginRight: 120,
         backgroundColor: "transparent",
         zooming: {
           mouseWheel: {
             enabled: false,
-          },
-        },
-        events: {
-          load: function load() {
-            updateYAxisByVisibility(this);
           },
         },
       },
@@ -156,6 +126,7 @@ export const OManagementHistoryAiChart = ({
         borderWidth: 0,
         shadow: false,
         animation: false,
+
         formatter: function () {
           const timestamp = Number(this.x ?? this.points?.[0]?.x ?? Date.now());
           const title = Highcharts.dateFormat(getTooltipDateFormat(period), timestamp);
@@ -182,12 +153,7 @@ export const OManagementHistoryAiChart = ({
       },
       yAxis: data.yAxis,
       plotOptions: {
-        candlestick: {
-          lineColor: "var(--color-blue-400)",
-          upLineColor: "var(--color-blue-400)",
-          color: "var(--color-blue-200)",
-          upColor: "var(--color-blue-200)",
-        },
+        candlestick: {},
         line: {
           lineWidth: 2,
           marker: {
@@ -217,6 +183,34 @@ export const OManagementHistoryAiChart = ({
         },
       },
       series: data.series,
+      rangeSelector: {
+        enabled: false,
+        selected: 3,
+        buttonTheme: {
+          fill: "#fff",
+          stroke: "#e2e8f0",
+          "stroke-width": 1,
+          r: 6,
+          style: { color: "var(--color-foreground)", fontSize: "12px" },
+          states: {
+            hover: {
+              fill: "var(--color-primary)",
+              stroke: "#cbd5e1",
+              style: { color: "var(--color-white)" },
+            },
+            select: {
+              fill: "var(--color-primary)",
+              stroke: "#ccc",
+              style: { color: "var(--color-white)" },
+            },
+          },
+          width: 57,
+          height: 28,
+        },
+        inputEnabled: false,
+        labelStyle: { color: "var(--color-foreground)", fontSize: "12px" },
+        buttons: getZoomButtons(),
+      },
     }),
     [data, forceHorizontal, period, tooltipUnit, updateYAxisByVisibility, onSetExtremes],
   );
@@ -232,16 +226,25 @@ export const OManagementHistoryAiChart = ({
             "absolute left-1/2 top-1/2 h-[calc(100vw-96px)] w-[100vh] -translate-x-1/2 -translate-y-1/2 origin-center rotate-90 overflow-auto",
         )}
       >
-        <AChartWrapper
-          highcharts={Highcharts}
-          options={aiOptions}
-          chartRef={chartRef}
-          constructorType="stockChart"
-          immutable
-          containerProps={{
-            style: { height: AI_CHART_HEIGHT, minHeight: AI_CHART_HEIGHT },
-          }}
-        />
+        {shouldShowLoading ? (
+          <div
+            className="flex items-center justify-center"
+            style={{ height: AI_CHART_HEIGHT, minHeight: AI_CHART_HEIGHT }}
+          >
+            <ALoading className="size-8" />
+          </div>
+        ) : (
+          <AChartWrapper
+            highcharts={Highcharts}
+            options={aiOptions}
+            chartRef={chartRef}
+            constructorType="stockChart"
+            immutable
+            containerProps={{
+              style: { height: AI_CHART_HEIGHT, minHeight: AI_CHART_HEIGHT },
+            }}
+          />
+        )}
       </div>
     </div>
   );

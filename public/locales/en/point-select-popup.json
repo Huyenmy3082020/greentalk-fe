@@ -7,9 +7,10 @@
   "pointId": "ID",
   "pointName": "Name",
   "unitName": "Unit",
-  "dateAndTime": "Date and Time",
+  "dateAndTime": "Date Time",
   "today": "Today",
   "dateSpecification": "Date Selection",
   "maxPointSelected": "You can only set up to {{number}} selected points.",
-  "sameUnit": "Please select the same units."
+  "sameUnit": "Please select the same units.",
+  "date": "Date"
 }

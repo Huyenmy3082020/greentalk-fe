@@ -56,9 +56,9 @@ export const MPointSelectPopup = ({
     );
 
   const handleConfirm = () => {
+    onOpenChange?.(false);
     confirmSelection();
     onSelected?.(selectedPoints);
-    onOpenChange?.(false);
   };
 
   React.useEffect(() => {
@@ -90,6 +90,7 @@ export const MPointSelectPopup = ({
           onAddPointsFavorite={addPointsFavorite}
           isFavorite={isFavorite}
           isCheckUnit={!!isCheckUnit}
+          isSelectDate={isSelectDate}
         />
         <MPointAvailableTable
           demandType={demandType}

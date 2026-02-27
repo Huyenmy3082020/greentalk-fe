@@ -108,6 +108,10 @@
     "simpleGraph": {
       "simpleDemand": "デマンドグラフ簡易AP"
     },
+    "managementGraph": {
+      "realTime": "管理グラフ（リアルタイム）",
+      "history": "管理グラフ（履歴）"
+    },
     "utility": {
       "deviceList": "デバイス一覧",
       "userList": "ユーザ一ー覧",

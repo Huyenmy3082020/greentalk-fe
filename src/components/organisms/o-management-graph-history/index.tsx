@@ -62,7 +62,7 @@ export const OManagementGraphHistory = ({ selectedPoints }: Props) => {
   );
   const hasSelectedPoints = requestBody.keys.length > 0;
 
-  const { data: historyData } = useManagementHistoryQuery({
+  const { data: historyData, isLoading } = useManagementHistoryQuery({
     requestBody,
   });
 
@@ -99,6 +99,7 @@ export const OManagementGraphHistory = ({ selectedPoints }: Props) => {
 
   const forceHorizontalAi = isMobile && isPortrait;
   const forceHorizontalPi = isMobile && isPortrait;
+  const shouldShowLoadingChart = isLoading && hasSelectedPoints;
 
   const handleSetExtremes = React.useCallback(
     (target: MGChartType) =>
@@ -107,7 +108,6 @@ export const OManagementGraphHistory = ({ selectedPoints }: Props) => {
           syncToggleRef.current = false;
           return;
         }
-
         const otherChart =
           target === MGChart.AI ? piChartRef.current?.chart : aiChartRef.current?.chart;
         if (!otherChart || e.min === undefined || e.max === undefined) return;
@@ -170,7 +170,7 @@ export const OManagementGraphHistory = ({ selectedPoints }: Props) => {
       />
       <OManagementGraphHistoryStats selectedPoints={selectedPoints} />
 
-      {chartData.hasAi && (
+      {(chartData.hasAi || shouldShowLoadingChart) && (
         <Card className="p-0 border-0">
           <CardContent className="p-4 flex flex-col gap-0">
             <div className="flex items-center justify-between">
@@ -191,12 +191,13 @@ export const OManagementGraphHistory = ({ selectedPoints }: Props) => {
               period={period}
               onSetExtremes={handleSetExtremes(MGChart.AI)}
               forceHorizontal={forceHorizontalAi}
+              isLoading={isLoading}
             />
           </CardContent>
         </Card>
       )}
 
-      {chartData.hasPi && (
+      {(chartData.hasPi || shouldShowLoadingChart) && (
         <Card className="p-0 border-0">
           <CardContent className="p-4 flex flex-col gap-0">
             <div className="flex items-center justify-between">
@@ -217,6 +218,7 @@ export const OManagementGraphHistory = ({ selectedPoints }: Props) => {
               period={period}
               onSetExtremes={handleSetExtremes(MGChart.PI)}
               forceHorizontal={forceHorizontalPi}
+              isLoading={isLoading}
             />
           </CardContent>
         </Card>

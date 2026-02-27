@@ -15,7 +15,7 @@
     "renew": "Gia hạn",
     "update": "Cập nhật",
     "newRegistration": "Tạo mới",
-    "pointSelection": "Lựa chọn điểm",
+    "pointSelection": "Chọn điểm",
     "backToLogin": "Quay lại màn hình đăng nhập"
   },
   "empty": {
@@ -44,8 +44,8 @@
     },
     "managementGraph": {
       "root": "Biểu đồ quản lý",
-      "realTime": "Thời gian thực",
-      "history": "Lịch sử"
+      "realTime": "Biểu đồ thời gian thực",
+      "history": "Biểu đồ lịch sử"
     },
     "list": {
       "root": "Danh sách",
@@ -107,6 +107,10 @@
     "simpleGraph": {
       "simpleDemand": "Biểu đồ nhu cầu giản lược",
       "simpleDemandNoLogin": "Biểu đồ nhu cầu giản lược"
+    },
+    "managementGraph": {
+      "history": "Biểu đồ lịch sử",
+      "realTime": "Biểu đồ thời gian thực"
     },
     "utility": {
       "deviceList": "Danh sách thiết bị",

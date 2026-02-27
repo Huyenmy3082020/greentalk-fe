@@ -1,8 +1,10 @@
+import { isSameDay } from "date-fns";
 import React from "react";
 import { useTranslation } from "react-i18next";
 import { useShallow } from "zustand/shallow";
 
 import { getPointSelectPopupColumns } from "./m-point-select-columns";
+import { getSelectedPointRowKey } from "./m-point-select-popup.helper";
 
 import type { ColumnDef, Row } from "@tanstack/react-table";
 
@@ -60,11 +62,6 @@ export const MPointAvailableTable = ({
     queryParams: { demandType, groupId, date: selectedDate },
   });
 
-  const selectedPointIds = React.useMemo(() => {
-    if (selectedPoints.length === 0) return new Set([]);
-    return new Set(selectedPoints.map((p) => p.pointId));
-  }, [selectedPoints]);
-
   const handleGroupChange = (value: string) => {
     setGroupId(value ? Number(value) : undefined);
   };
@@ -120,8 +117,18 @@ export const MPointAvailableTable = ({
 
   const availablePoints = React.useMemo(() => {
     if (!demandPointData) return [];
-    return demandPointData.filter((p) => !selectedPointIds.has(p.pointId));
-  }, [demandPointData, selectedPointIds]);
+    if (!isSelectDate) {
+      const selectedPointIds = new Set(selectedPoints?.map((p) => p?.pointId));
+      return demandPointData.filter((p) => !selectedPointIds.has(p.pointId));
+    }
+    return demandPointData.filter((demandPoint) => {
+      return !selectedPoints?.some((selectedPoint) => {
+        if (selectedPoint.pointId !== demandPoint.pointId) return false;
+        if (!selectedPoint.date || !demandPoint.date) return false;
+        return isSameDay(new Date(selectedPoint.date), new Date(demandPoint.date));
+      });
+    });
+  }, [isSelectDate, demandPointData, selectedPoints]);
 
   const { table } = useTable({
     data: availablePoints ?? [],
@@ -130,8 +137,10 @@ export const MPointAvailableTable = ({
     initialState: {
       columnVisibility: {
         unitName: !!isCheckUnit,
+        date: !!isSelectDate,
       },
     },
+    getRowId: getSelectedPointRowKey,
   });
 
   return (
@@ -156,8 +165,8 @@ export const MPointAvailableTable = ({
               onChange={handleGroupChange}
             />
             {isSelectDate && (
-              <div className="flex justify-between items-center gap-3">
-                <div className="flex flex-wrap gap-2">
+              <div className="flex justify-between items-center flex-wrap gap-3">
+                <div className="flex-1 flex flex-wrap flex-col gap-2">
                   <Subtitle1>{t("dateAndTime")}</Subtitle1>
                   <ARadioGroup
                     size="sm"
@@ -183,6 +192,9 @@ export const MPointAvailableTable = ({
                   selected={selectedDate}
                   onSelect={handleChangeDate}
                   className="h-11"
+                  disabledDay={{
+                    after: new Date(),
+                  }}
                 />
               </div>
             )}
