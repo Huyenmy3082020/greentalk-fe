@@ -187,13 +187,6 @@ export default function DemandGraph30MinutesPage() {
       ? mergedAlertLevels?.[mergedAlertLevels.length - 1] || 0
       : 0;
 
-  console.log(
-    "predictedDemandAlertLevel",
-    computedSums.demandDesiredValueSum,
-    predictedDemandAlertLevel,
-    mergedAlertLevels,
-  );
-
   const isCurrentInstantWarning =
     computedSums.demandAiValueSum !== null &&
     computedSums.demandAiDesiredValueSum !== null &&
