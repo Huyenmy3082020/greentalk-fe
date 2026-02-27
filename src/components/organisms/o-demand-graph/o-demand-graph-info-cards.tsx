@@ -6,24 +6,42 @@ import { H6, Subtitle1, H5, Body2 } from "@/components/atoms/a-typography";
 import { Card, CardContent } from "@/components/ui/card";
 import { cn } from "@/lib/utils";
 
-// Color mappings for predictedDemand card based on alert level
-const PREDICTED_LEVEL_COLORS: Record<number, string> = {
-  0: "bg-white",
+// Background color mappings for predictedDemand card based on alert level
+const PREDICTED_LEVEL_BG: Record<number, string> = {
+  0: "bg-muted",
   1: "bg-[var(--alarm-1)]",
   2: "bg-[var(--alarm-2)]",
   3: "bg-[var(--alarm-3)]",
   4: "bg-[var(--alarm-4)]",
-  5: "bg-white",
+  5: "bg-muted",
+};
+
+// Left bar color (CSS value) for predictedDemand card based on alert level
+const PREDICTED_LEVEL_BAR: Record<number, string> = {
+  0: "transparent",
+  1: "var(--alarm-1)",
+  2: "var(--alarm-2)",
+  3: "var(--alarm-3)",
+  4: "var(--alarm-4)",
+  5: "transparent",
 };
 
 /**
- * Get background color class for predicted demand card based on alert level
+ * Get bar color and background style for predicted demand card
  * @param level - Alert level (0-5)
- * @returns Tailwind background color class
+ * @returns Object with bar CSS value and bg inline style
  */
-const getPredictedDemandColor = (level: number): string => {
+const getPredictedDemandStyles = (level: number) => {
   const normalizedLevel = Math.min(Math.max(level, 0), 5);
-  return PREDICTED_LEVEL_COLORS[normalizedLevel];
+  const bar = PREDICTED_LEVEL_BAR[normalizedLevel];
+  const bgColor = PREDICTED_LEVEL_BG[normalizedLevel];
+  const isNormal = normalizedLevel === 0 || normalizedLevel === 5;
+  return {
+    bar,
+    bgStyle: {
+      backgroundColor: isNormal ? bgColor : `color-mix(in srgb, ${bar} 10%, white)`,
+    },
+  };
 };
 
 export const ODemandGraphInfoCards = ({
@@ -55,11 +73,10 @@ export const ODemandGraphInfoCards = ({
 
   const isPastMode = viewImageChangeFlag === "1";
 
-  const currentInstantColor = isCurrentInstantWarning ? "bg-destructive" : "bg-white";
+  const currentInstantBg = isCurrentInstantWarning ? "bg-destructive" : "bg-white";
+  const currentInstantBar = isCurrentInstantWarning ? "var(--destructive)" : "transparent";
 
-  const predictedDemandColor = !isPastMode
-    ? "bg-muted"
-    : getPredictedDemandColor(predictedDemandAlertLevel);
+  const predictedDemandStyles = getPredictedDemandStyles(predictedDemandAlertLevel);
 
   return (
     <div className="flex flex-col md:flex-row gap-4">
@@ -76,38 +93,72 @@ export const ODemandGraphInfoCards = ({
 
       {/* Metrics Grid */}
       <div className="flex-1 grid grid-cols-2 gap-4">
-        <Card className={cn("shadow-sm h-[80px] py-4", predictedDemandColor)}>
-          <CardContent className="">
-            <Body2 className="text-secondary-foreground mb-1">
-              {isPastMode ? t("actualDemand") : t("predictedDemand")}
-            </Body2>
-            <H6 className="text-foreground">{formatValue(metrics?.demandAnticipationValueSum)}</H6>
+        <Card
+          className={cn("shadow-sm overflow-hidden h-[80px] py-1 gap-0")}
+          style={{
+            ...predictedDemandStyles.bgStyle,
+          }}
+        >
+          <CardContent className="flex items-stretch p-3">
+            <div
+              className="w-1 rounded-full mr-3"
+              style={{ backgroundColor: predictedDemandStyles.bar }}
+            />
+            <div className="flex flex-col justify-center">
+              <Body2 className="text-muted-foreground">
+                {isPastMode ? t("actualDemand") : t("predictedDemand")}
+              </Body2>
+              <H6 className="text-foreground font-bold">
+                {formatValue(metrics?.demandAnticipationValueSum)}
+              </H6>
+            </div>
+            <div className="flex-1" />
           </CardContent>
         </Card>
 
         {/* Current Instant Card - red when aiValueSum > aiDesiredValueSum, white otherwise */}
-        <Card className={cn("shadow-sm h-[80px] py-4", currentInstantColor)}>
-          <CardContent className="">
-            <Body2 className="text-secondary-foreground mb-1">{t("currentInstant")}</Body2>
-            <H6 className="text-foreground">
-              {viewImageChangeFlag ? "－" : formatValue(metrics?.demandAiValueSum)}
-            </H6>
+        <Card className={cn("shadow-sm overflow-hidden h-[80px] py-1 gap-0", currentInstantBg)}>
+          <CardContent className="flex items-stretch p-3">
+            <div className="w-1 rounded-full mr-3" style={{ backgroundColor: currentInstantBar }} />
+            <div className="flex flex-col justify-center">
+              <Body2 className="text-muted-foreground">{t("currentInstant")}</Body2>
+              <H6 className="text-foreground font-bold">
+                {viewImageChangeFlag ? "－" : formatValue(metrics?.demandAiValueSum)}
+              </H6>
+            </div>
+            <div className="flex-1" />
           </CardContent>
         </Card>
 
-        <Card className="shadow-sm h-[80px] py-4">
-          <CardContent className="">
-            <Body2 className="text-secondary-foreground mb-1">{t("targetDemand")}</Body2>
-            <H6 className="text-foreground">{formatValue(metrics?.demandDesiredValueSum)}</H6>
+        <Card className="shadow-sm overflow-hidden h-[80px] py-1">
+          <CardContent className="flex items-stretch p-3">
+            {/* <div
+              className="w-1 rounded-full mr-3"
+              style={{ backgroundColor: "var(--muted-foreground)" }}
+            /> */}
+            <div className="flex flex-col justify-center pl-4">
+              <Body2 className="text-muted-foreground">{t("targetDemand")}</Body2>
+              <H6 className="text-foreground font-bold">
+                {formatValue(metrics?.demandDesiredValueSum)}
+              </H6>
+            </div>
+            <div className="flex-1" />
           </CardContent>
         </Card>
 
-        <Card className="shadow-sm h-[80px] py-4">
-          <CardContent className="">
-            <Body2 className="text-secondary-foreground mb-1">{t("targetInstant")}</Body2>
-            <H6 className="text-foreground">
-              {viewImageChangeFlag ? "－" : formatValue(metrics?.demandAiDesiredValueSum)}
-            </H6>
+        <Card className="shadow-sm overflow-hidden h-[80px] py-1">
+          <CardContent className="flex items-stretch p-3">
+            {/* <div
+              className="w-1 rounded-full mr-3"
+              style={{ backgroundColor: "var(--muted-foreground)" }}
+            /> */}
+            <div className="flex flex-col justify-center pl-4">
+              <Body2 className="text-muted-foreground">{t("targetInstant")}</Body2>
+              <H6 className="text-foreground font-bold">
+                {viewImageChangeFlag ? "－" : formatValue(metrics?.demandAiDesiredValueSum)}
+              </H6>
+            </div>
+            <div className="flex-1" />
           </CardContent>
         </Card>
       </div>

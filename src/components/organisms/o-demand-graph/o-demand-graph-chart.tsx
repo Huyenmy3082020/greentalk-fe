@@ -13,10 +13,14 @@ interface ODemandGraphChartProps {
   data?: DemandTimeResponse;
   computedSums?: DemandComputedSums;
   onPlotAreaChange?: (plotLeft: number, plotWidth: number) => void;
-  /** Trạng thái hiển thị từng điểm (từ React state ở page) */
+  /** Visibility state for each measurement point (from React state in page) */
   visiblePoints?: boolean[];
-  /** Callback khi user bật/tắt điểm trong legend → truyền mảng trạng thái hiển thị */
+  /** Callback when user toggles a point in the legend */
   onVisiblePointsChange?: (visiblePoints: boolean[]) => void;
+  /** Visibility state for each alert line (4 levels) */
+  visibleAlertLines?: boolean[];
+  /** Callback when user toggles an alert line in the legend */
+  onVisibleAlertLinesChange?: (visibleAlertLines: boolean[]) => void;
 }
 
 export const ODemandGraphChart = ({
@@ -25,6 +29,8 @@ export const ODemandGraphChart = ({
   visiblePoints,
   onPlotAreaChange,
   onVisiblePointsChange,
+  visibleAlertLines,
+  onVisibleAlertLinesChange,
 }: ODemandGraphChartProps) => {
   const { t } = useTranslation(["list", "demand-graph"]);
   const chartRef = useRef<HighchartsReact.RefObject>(null);
@@ -43,11 +49,11 @@ export const ODemandGraphChart = ({
   );
 
   /**
-   * Helper: cập nhật data sum series trực tiếp qua Highcharts API.
-   * Dùng khi React không tự cập nhật chart (do HighchartsReact không re-render series đã tồn tại).
+   * Update sum series data directly via the Highcharts API.
+   * Used when React does not re-render existing series (HighchartsReact limitation).
    * @param chart - Highcharts chart instance
-   * @param pointCount - số điểm đo (để phân biệt với sum series)
-   * @param show - true = hiện data thật, false = xóa data (data: [])
+   * @param pointCount - Number of measurement points (to distinguish from sum series)
+   * @param show - true = show real data, false = clear data (data: [])
    */
   const updateSumSeries = useCallback(
     (chart: Highcharts.Chart, pointCount: number, show: boolean) => {
@@ -75,15 +81,15 @@ export const ODemandGraphChart = ({
   );
 
   /**
-   * Đồng bộ data sum series khi computedSums thay đổi do data bên ngoài (đổi cycle, load lại).
-   * HighchartsReact KHÔNG tự cập nhật series data khi React re-render.
+   * Sync sum series data when computedSums changes due to external data (cycle change, reload).
+   * HighchartsReact does NOT auto-update series data on React re-render.
    */
   useEffect(() => {
     const chart = chartRef.current?.chart;
     if (!chart || !computedSums) return;
 
     const pointCount = data?.arrayPointName?.length ?? 0;
-    // Kiểm tra có điểm nào đang visible không qua trạng thái thực của chart
+    // Check if any measurement point is currently visible via chart state
     const hasVisiblePoints = chart.series.some(
       (s) =>
         s.type === "column" &&
@@ -254,32 +260,54 @@ export const ODemandGraphChart = ({
             if (!wrapper) return;
 
             const pointCount = data?.arrayPointName?.length ?? 0;
-            const clickedIndex = (this.options.legendIndex ?? 0) - 1;
+            const legendIdx = this.options.legendIndex ?? 0;
+            const clickedIndex = legendIdx - 1;
+
+            // Alert line series: legendIndex = pointCount + 4..7 → alertIndex = 0..3
+            const alertStartLegendIdx = pointCount + 4;
+            const alertEndLegendIdx = pointCount + 7;
+            if (legendIdx >= alertStartLegendIdx && legendIdx <= alertEndLegendIdx) {
+              const alertIndex = legendIdx - alertStartLegendIdx;
+              const currentAlerts = visibleAlertLines
+                ? [...visibleAlertLines]
+                : [true, true, true, true];
+              currentAlerts[alertIndex] = !currentAlerts[alertIndex];
+              onVisibleAlertLinesChange?.(currentAlerts);
+              return false;
+            }
+
+            // Sum series (predictedDemand, targetDemand, instantValue): prevent toggle
+            if (clickedIndex < 0 || clickedIndex >= pointCount) {
+              return false;
+            }
 
             /**
-             * Tính newVisiblePoints từ React state (visiblePoints prop) thay vì đọc s.visible từ Highcharts.
-             * Lý do: HighchartsReact gọi chart.update() sau mỗi React re-render khiến
-             * series visibility bị reset về true, dẫn đến s.visible luôn = true.
+             * Compute newVisiblePoints from React state (visiblePoints prop) instead of reading
+             * s.visible from Highcharts. Reason: HighchartsReact calls chart.update() after each
+             * React re-render, resetting series visibility to true.
              */
             const currentVisible: boolean[] =
               visiblePoints && visiblePoints.length === pointCount
                 ? [...visiblePoints]
                 : Array(pointCount).fill(true);
 
-            // Toggle điểm đang được click
-            if (clickedIndex >= 0 && clickedIndex < pointCount) {
-              currentVisible[clickedIndex] = !currentVisible[clickedIndex];
-            }
+            // Toggle the clicked point
+            currentVisible[clickedIndex] = !currentVisible[clickedIndex];
 
             const newVisibleCount = currentVisible.filter(Boolean).length;
 
-            // Ẩn/hiện biểu đồ khi không có điểm nào bật
+            // Hide/show chart content when no points are enabled
             wrapper.classList.toggle("chart-content-hidden", newVisibleCount === 0);
 
-            // Cập nhật sum series ngay lập tức qua Highcharts API
+            // Update sum series immediately via Highcharts API
             updateSumSeries(chart, pointCount, newVisibleCount > 0);
 
-            // Báo về page để cập nhật cards & status strip
+            // When all points are turned off, auto-hide all alert lines
+            if (newVisibleCount === 0) {
+              onVisibleAlertLinesChange?.([false, false, false, false]);
+            }
+
+            // Notify page to update cards & status strip
             onVisiblePointsChange?.(currentVisible);
           },
         },
@@ -312,6 +340,7 @@ export const ODemandGraphChart = ({
       computedSums,
       visiblePoints,
       visiblePointCount: data?.arrayPointName?.length ?? 0,
+      visibleAlertLines,
     }),
   };
 
