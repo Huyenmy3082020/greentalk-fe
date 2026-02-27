@@ -5,5 +5,18 @@
     "control": "制御",
     "detach": "離脱",
     "undoDetach": "離脱解除"
+  },
+  "table": {
+    "graphicId": "ID",
+    "graphicName": "グラフィック名称",
+    "sortNo": "表示順序",
+    "updateTime": "最終更新日時"
+  },
+  "button": {
+    "template": "テンプレート一覧",
+    "newRegistration": "新規登録"
+  },
+  "search": {
+    "placeholder": "検索"
   }
 }

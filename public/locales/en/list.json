@@ -19,7 +19,7 @@
   "filterCollapsible": {
     "group": "Group",
     "pointStatusList": "Operational Status (Device)",
-    "typeList": "Type",
+    "typeList": "Point Type",
     "alertList": "Alert"
   },
   "detail": {

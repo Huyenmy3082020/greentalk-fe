@@ -5,5 +5,18 @@
     "detach": "Detach",
     "control": "Control",
     "undoDetach": "Undo Detach"
+  },
+  "table": {
+    "graphicId": "ID",
+    "graphicName": "Graphic Name",
+    "sortNo": "Display Order",
+    "updateTime": "Last Update"
+  },
+  "button": {
+    "template": "Template List",
+    "newRegistration": "New Registration"
+  },
+  "search": {
+    "placeholder": "Search"
   }
 }

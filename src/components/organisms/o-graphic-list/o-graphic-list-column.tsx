@@ -1,0 +1,111 @@
+import { Trash2Icon } from "lucide-react";
+
+import type { GraphicObjectList } from "@/types";
+import type { ColumnDef } from "@tanstack/react-table";
+import type { TFunction } from "i18next";
+
+import { AButton } from "@/components/atoms/a-button/a-button";
+import { ATableColumnHeader, type ATableRowAction } from "@/components/atoms/a-table";
+import { Body2 } from "@/components/atoms/a-typography";
+
+interface Props {
+  t: TFunction;
+  setRowsAction: (rowsAction: ATableRowAction<GraphicObjectList>) => void;
+}
+
+export function getOGraphicListTableColumn({
+  t,
+  setRowsAction,
+}: Props): ColumnDef<GraphicObjectList>[] {
+  return [
+    {
+      id: "graphicId",
+      accessorKey: "graphicId",
+      minSize: 140,
+      header: ({ column }) => <ATableColumnHeader column={column} label={t("table.graphicId")} />,
+      cell: ({ row }) => {
+        const graphicId = row?.original?.graphicId;
+
+        return (
+          <div className="flex justify-between gap-2">
+            <Body2 className="truncate">{graphicId}</Body2>
+          </div>
+        );
+      },
+      enableColumnFilter: true,
+      enableHiding: false,
+    },
+    {
+      id: "graphicName",
+      accessorKey: "graphicName",
+      minSize: 270,
+      header: ({ column }) => <ATableColumnHeader column={column} label={t("table.graphicName")} />,
+      cell: ({ row }) => {
+        const graphicName = row?.original?.graphicName;
+
+        return (
+          <div className="flex justify-between gap-2">
+            <Body2 className="truncate">{graphicName}</Body2>
+          </div>
+        );
+      },
+      enableColumnFilter: true,
+      enableHiding: false,
+    },
+    {
+      id: "sortNo",
+      accessorKey: "sortNo",
+      minSize: 140,
+      header: ({ column }) => <ATableColumnHeader column={column} label={t("table.sortNo")} />,
+      cell: ({ row }) => {
+        const sortNo = row?.original?.graphicId;
+
+        return (
+          <div className="flex justify-between gap-2">
+            <Body2 className="truncate">{sortNo}</Body2>
+          </div>
+        );
+      },
+      enableColumnFilter: true,
+      enableHiding: false,
+    },
+    {
+      id: "updateTime",
+      accessorKey: "updateTime",
+      minSize: 270,
+      header: ({ column }) => <ATableColumnHeader column={column} label={t("table.updateTime")} />,
+      cell: ({ row }) => {
+        const updateTime = row?.original?.updateTime;
+
+        return (
+          <div className="flex justify-between gap-2">
+            <Body2 className="truncate">{updateTime}</Body2>
+          </div>
+        );
+      },
+      enableColumnFilter: true,
+      enableHiding: false,
+    },
+    {
+      id: "actions",
+      header: () => null,
+      enableColumnFilter: false,
+      enableHiding: false,
+      maxSize: 40,
+      cell: ({ row }) => (
+        <div className="flex items-center justify-end">
+          <AButton
+            variant="ghost"
+            size="icon-sm"
+            onClick={(e) => {
+              e.stopPropagation();
+              setRowsAction({ rows: [row], variant: "delete" });
+            }}
+          >
+            <Trash2Icon className="size-5 text-red-500" />
+          </AButton>
+        </div>
+      ),
+    },
+  ];
+}

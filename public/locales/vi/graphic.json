@@ -5,5 +5,18 @@
     "link": "Đi đến liên kết",
     "detach": "Tách rời",
     "undoDetach": "Hủy tách rời"
+  },
+  "table": {
+    "graphicId": "ID",
+    "graphicName": "Tên đồ hoạ",
+    "sortNo": "Thứ tự hiển thị",
+    "updateTime": "Lần cập nhật gần nhất"
+  },
+  "button": {
+    "template": "Danh sách mẫu",
+    "newRegistration": "Đăng ký mới"
+  },
+  "search": {
+    "placeholder": "Tìm kiếm"
   }
 }

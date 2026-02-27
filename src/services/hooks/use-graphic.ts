@@ -1,16 +1,19 @@
-import { useMutation, useQueries, useQuery } from "@tanstack/react-query";
+import { useMutation, useQueries, useQuery, useQueryClient } from "@tanstack/react-query";
 
 import { graphicService } from "../api";
 
 import type {
+  ApiResponse,
   AppError,
   GraphicGetPointStatusParam,
+  GraphicListQuery,
   GraphicListResponse,
   GraphicObjectResponse,
 } from "@/types";
 
 import { QUERY_KEYS } from "@/lib/configs/query-keys";
 import { handleError } from "@/lib/error-handler";
+import { notification } from "@/lib/notification";
 const REFRESH_INTERVAL_MS = 60 * 1000;
 export function useGraphicQuery(graphicId: number) {
   const query = useQuery<GraphicObjectResponse>({
@@ -29,10 +32,10 @@ export function useGraphicQuery(graphicId: number) {
     refetch: query.refetch,
   };
 }
-export function useGraphicListQuery() {
+export function useGraphicListQuery(param?: GraphicListQuery) {
   const query = useQuery<GraphicListResponse>({
-    queryKey: QUERY_KEYS.GRAPHIC.GET_LIST,
-    queryFn: () => graphicService.getGraphicList(),
+    queryKey: QUERY_KEYS.GRAPHIC.GET_LIST(param),
+    queryFn: () => graphicService.getGraphicList(param),
     staleTime: Infinity,
     refetchInterval: REFRESH_INTERVAL_MS,
     refetchIntervalInBackground: true,
@@ -101,8 +104,20 @@ export function useGraphicPointStatusQueries(
 }
 
 export const useLockSecessionMutations = () => {
+  const queryClient = useQueryClient();
+
+  const invalidateGraphicList = async (param: GraphicGetPointStatusParam) => {
+    await queryClient.invalidateQueries({
+      queryKey: [QUERY_KEYS.GRAPHIC.GET_POINT_STATUS, param.graphicId, param.graphicObjectId],
+    });
+  };
+
   const createMutation = useMutation({
     mutationFn: (payload: GraphicGetPointStatusParam) => graphicService.lockSecession(payload),
+
+    onSuccess: async (_, variables) => {
+      await invalidateGraphicList(variables);
+    },
 
     onError: (error: AppError) => {
       handleError(error, true);
@@ -111,7 +126,35 @@ export const useLockSecessionMutations = () => {
 
   return {
     create: createMutation.mutateAsync,
-    isCreating: createMutation.isPending,
-    createError: createMutation.error,
+  };
+};
+
+export const useGraphicMutations = () => {
+  const queryClient = useQueryClient();
+
+  const invalidateGraphicList = async () => {
+    await queryClient.invalidateQueries({
+      queryKey: QUERY_KEYS.GRAPHIC.GET_LIST(),
+      exact: false,
+    });
+  };
+
+  const deleteManyMutation = useMutation({
+    mutationFn: (graphicIds: number[]) => graphicService.deleteGraphic(graphicIds),
+
+    onSuccess: async (data: ApiResponse<void>) => {
+      await invalidateGraphicList();
+      notification.success(data?.message);
+    },
+
+    onError: (error: AppError) => {
+      handleError(error, true);
+    },
+  });
+
+  return {
+    removeMany: deleteManyMutation.mutateAsync,
+    isDeletingMany: deleteManyMutation.isPending,
+    deleteManyError: deleteManyMutation.error,
   };
 };
