@@ -167,10 +167,17 @@ const getTrendChartOptions = (
   const marginLeft = Math.max(60, leftAxesCount * AXIS_OFFSET + 30);
   const marginRight = Math.max(60, rightAxesCount * AXIS_OFFSET + 30);
 
+  // When points are selected but data arrays are empty, draw flat Y=0 lines
+  const now = Date.now();
+  const emptyFallbackData: [number, number][] = [
+    [now - 5 * 60 * 1000, 0],
+    [now, 0],
+  ];
+
   const mainSeries: Highcharts.SeriesOptionsType[] = seriesData.map((s, i) => ({
     type: "spline" as const,
     name: s.name,
-    data: s.data,
+    data: s.data.length > 0 ? s.data : emptyFallbackData,
     color: s.color,
     visible: s.hasData,
     yAxis: yAxisMapping[i],
@@ -231,7 +238,14 @@ const getTrendChartOptions = (
         second: "%H:%M:%S", // Nếu khoảng cách rất nhỏ (giây)
         minute: "%H:%M", // Nếu khoảng cách lớn hơn (phút)
       },
-      ...(hasAnyData ? {} : { min: Date.now() - 5 * 60 * 1000, max: Date.now() }),
+      ...(hasAnyData
+        ? {}
+        : {
+            min: now - 5 * 60 * 1000,
+            max: now,
+            labels: { enabled: false },
+            tickLength: 0,
+          }),
     },
     yAxis: yAxes.map((axis, idx) => ({
       ...axis,
@@ -264,7 +278,7 @@ const getTrendChartOptions = (
           if (p.series.name.endsWith("N/A")) return;
           const matchedSeries = seriesData.find((s) => s.name === p.series.name);
           const unit = matchedSeries?.unit ?? "";
-          const value = p.y !== null && p.y !== undefined ? Highcharts.numberFormat(p.y, 3) : "N/A";
+          const value = p.y !== null && p.y !== undefined ? String(p.y) : "N/A";
           html += `<tr>
             <td><span style="color:${p.series.color};font-size:14px">●</span></td>
             <td style="padding-right:12px;color:#475569;font-size:12px">${p.series.name}</td>
@@ -384,7 +398,7 @@ export const OTrendGraphChart = ({
           ) {
             ctx.addIssue({
               code: z.ZodIssueCode.custom,
-              message: t("validation.maxGreaterThanMin"),
+              message: t("validation.invalidValue"),
               path: ["minValue"],
             });
           }
