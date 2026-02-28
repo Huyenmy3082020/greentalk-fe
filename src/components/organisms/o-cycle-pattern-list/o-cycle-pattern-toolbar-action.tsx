@@ -2,11 +2,9 @@ import { useQueryClient } from "@tanstack/react-query";
 import React from "react";
 import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router";
-import { useDebounceValue } from "usehooks-ts";
 
 import type { CyclePattern, CyclePatternRequest } from "@/types";
 import type { Table } from "@tanstack/react-table";
-import type { UseQueryStatesKeysMap, UseQueryStatesReturn } from "nuqs";
 
 import { AButtonCreate } from "@/components/atoms/a-button";
 import { ATableToolbar } from "@/components/atoms/a-table";
@@ -16,7 +14,7 @@ import { QUERY_KEYS, ROUTES } from "@/lib/configs";
 interface OCyclePatternToolbarActionProps {
   table: Table<CyclePattern>;
   filter: CyclePatternRequest;
-  setFilter: UseQueryStatesReturn<UseQueryStatesKeysMap<CyclePatternRequest>>[1];
+  setFilter: (filter: CyclePatternRequest) => void;
 }
 export const OCyclePatternToolbarAction = ({
   table,
@@ -26,41 +24,42 @@ export const OCyclePatternToolbarAction = ({
   const { t } = useTranslation("cycle-pattern");
   const navigate = useNavigate();
   const queryClient = useQueryClient();
+  const [isFetchingCycle, setIsFetchingCycle] = React.useState(false);
+
+  const handleFilter = async (value: string) => {
+    setIsFetchingCycle(true);
+
+    setFilter({
+      ...filter,
+      keyword: value,
+    });
+
+    if (value?.trim()?.length === 0) {
+      await queryClient.refetchQueries({
+        queryKey: QUERY_KEYS.CYCLE_PATTERN.GET_LIST({
+          ...filter,
+          keyword: "",
+        }),
+      });
+    }
+
+    setIsFetchingCycle(false);
+  };
 
   const handleNavigateCreatePage = () => {
     navigate(ROUTES.DASHBOARD.UTILITY.CYCLE_PATTERN_EDIT);
-  };
-
-  const [keyword, setKeyword] = React.useState(filter.keyword ?? "");
-
-  // useDebounceValue trả về tuple
-  const [debouncedKeyword] = useDebounceValue(keyword, 1000);
-
-  React.useEffect(() => {
-    setFilter((prev) => ({
-      ...prev,
-      keyword: debouncedKeyword,
-    }));
-  }, [debouncedKeyword, setFilter]);
-
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    setKeyword(e.target.value);
   };
 
   return (
     <div className="flex flex-1 flex-wrap items-center justify-between p-1">
       <MInputSearch
         placeholder={t("cyclePatternName")}
-        value={keyword}
-        onChange={handleChange}
-        onSearch={() => {
-          queryClient.invalidateQueries({
-            queryKey: QUERY_KEYS.CYCLE_PATTERN.GET_LIST(),
-            exact: false,
-          });
-        }}
+        value={filter.keyword}
+        onSearch={(value) => handleFilter(value as string)}
         className="w-40 lg:w-56"
         maxLength={20}
+        disabled={isFetchingCycle}
+        isLoading={isFetchingCycle}
       />
 
       <div className="flex items-center gap-2">

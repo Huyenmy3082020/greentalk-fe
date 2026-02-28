@@ -37,8 +37,6 @@ export const OPointInfoTable = ({
   const [openFilter, setOpenFilter] = React.useState<boolean>(false);
   const [rowsAction, setRowsAction] = React.useState<ATableRowAction<PointInfo> | null>(null);
 
-  // const [filter, setFilter] = React.useState<PointInfoListRequest>(queryParams);
-
   const handlePrefetchDetail = React.useCallback(
     (pointId: string) => {
       queryClient.prefetchQuery({
@@ -53,16 +51,6 @@ export const OPointInfoTable = ({
     () => getOPointInfoTableColumn({ t, setRowsAction, onPrefetchDetail: handlePrefetchDetail }),
     [t, handlePrefetchDetail],
   );
-
-  const handleChangeFilter = <K extends keyof PointInfoListRequest>(
-    key: K,
-    value: PointInfoListRequest[K],
-  ) => {
-    setQueryParams({
-      ...queryParams,
-      [key]: value,
-    });
-  };
 
   /**
    * Reset filter params in URL back to defaults.
@@ -99,9 +87,9 @@ export const OPointInfoTable = ({
         />
         <OPointInfoFilter
           filter={queryParams as PointInfoListRequest}
-          onFilter={handleChangeFilter}
           onRest={handleResetFilter}
           open={openFilter}
+          setFilter={setQueryParams}
           onOpenChange={setOpenFilter}
         />
       </ATable>

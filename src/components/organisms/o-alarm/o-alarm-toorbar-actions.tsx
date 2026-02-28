@@ -46,12 +46,6 @@ export const OAlarmToolbarActions = ({
       date.setHours(0, 0, 0, 0);
     }
     setStartDate(date);
-    const updatedFilter = {
-      ...draftFilter,
-      fromAlertOutbreakTime: date ? formatDateTime(date, "DISPLAY_WITH_TIME") : "",
-    };
-    // Update draftFilter and apply with the updated values
-    onDraftFilterChange(updatedFilter);
   };
 
   // Normalize end date to 23:59:59
@@ -60,15 +54,17 @@ export const OAlarmToolbarActions = ({
       date.setHours(23, 59, 59, 999);
     }
     setEndDate(date);
-    const updatedFilter = {
-      ...draftFilter,
-      toAlertOutbreakTime: date ? formatDateTime(date, "DISPLAY_WITH_TIME") : "",
-    };
-    // Update draftFilter and apply with the updated values
-    onDraftFilterChange(updatedFilter);
   };
 
   const handleSearch = () => {
+    const updatedFilter = {
+      ...draftFilter,
+      fromAlertOutbreakTime: startDate ? formatDateTime(startDate, "DISPLAY_WITH_TIME") : "",
+      toAlertOutbreakTime: endDate ? formatDateTime(endDate, "DISPLAY_WITH_TIME") : "",
+    };
+
+    onDraftFilterChange(updatedFilter);
+
     queryClient.invalidateQueries({
       queryKey: QUERY_KEYS.ALARM.GET_LIST(),
       exact: false,
