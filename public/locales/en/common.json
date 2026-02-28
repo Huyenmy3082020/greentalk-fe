@@ -9,6 +9,7 @@
     "filter": "Filter",
     "reset": "Reset",
     "apply": "Apply",
+    "download": "Download",
     "deleteCount": "Delete ({{count}})",
     "backToList": "Back To List",
     "register": "Registration",

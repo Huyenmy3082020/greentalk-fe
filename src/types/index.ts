@@ -25,3 +25,4 @@ export * from "./management-history.types";
 export * from "./management-realtime.types";
 export * from "./trend.types";
 export * from "./daily-report.type";
+export * from "./report.types";

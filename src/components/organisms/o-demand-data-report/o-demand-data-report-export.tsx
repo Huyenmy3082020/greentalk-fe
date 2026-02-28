@@ -1,0 +1,164 @@
+import { Download } from "lucide-react";
+import { useTranslation } from "react-i18next";
+
+import type { FileFormat, ReportType } from "@/types/report.types";
+
+import { AButton } from "@/components/atoms/a-button";
+import { ADatePicker } from "@/components/atoms/a-date-picker/a-date-picker";
+import { ARadioGroup } from "@/components/atoms/a-radio-group";
+import { Body1, ButtonText, Subtitle2 } from "@/components/atoms/a-typography";
+import { cn } from "@/lib/utils";
+
+/** Report type chip options */
+const REPORT_TYPE_OPTIONS: { value: ReportType; labelKey: string }[] = [
+  { value: "daily", labelKey: "daily" },
+  { value: "weekly", labelKey: "weekly" },
+  { value: "monthly", labelKey: "monthly" },
+  { value: "yearly", labelKey: "yearly" },
+];
+
+interface ODemandDataReportExportProps {
+  startDate: Date | undefined;
+  endDate: Date | undefined;
+  fileFormat: FileFormat;
+  reportType: ReportType;
+  onStartDateChange: (date: Date | undefined) => void;
+  onEndDateChange: (date: Date | undefined) => void;
+  onFileFormatChange: (format: FileFormat) => void;
+  onReportTypeChange: (type: ReportType) => void;
+  onDownload: () => void;
+  isDownloading?: boolean;
+}
+
+/**
+ * Description: Export configuration section for demand data report.
+ * Includes date range pickers, file format radio (PDF/CSV),
+ * report type chips (daily/weekly/monthly/yearly), and download button.
+ * @param {ODemandDataReportExportProps} props - Export config state and handlers.
+ * @returns {JSX.Element} - The rendered export configuration section.
+ */
+export const ODemandDataReportExport = ({
+  startDate,
+  endDate,
+  fileFormat,
+  reportType,
+  onStartDateChange,
+  onEndDateChange,
+  onFileFormatChange,
+  onReportTypeChange,
+  onDownload,
+  isDownloading = false,
+}: ODemandDataReportExportProps) => {
+  const { t } = useTranslation("demand-data-report");
+  const { t: tCommon } = useTranslation("common");
+
+  const today = new Date();
+  today.setHours(23, 59, 59, 999);
+
+  const handleStartDateSelect = (date: Date | undefined) => {
+    if (date) {
+      date.setHours(0, 0, 0, 0);
+    }
+    onStartDateChange(date);
+  };
+
+  const handleEndDateSelect = (date: Date | undefined) => {
+    if (date) {
+      date.setHours(23, 59, 59, 999);
+    }
+    onEndDateChange(date);
+  };
+
+  return (
+    <div className="flex flex-col items-end gap-8 rounded-2xl bg-white p-4">
+      {/* Date range + File format section */}
+      <div className="flex w-full flex-col gap-8">
+        <div className="flex w-full flex-col gap-6">
+          <div className="flex w-full gap-8">
+            {/* Date range pickers */}
+            <div className="flex items-end gap-2 flex-row flex-wrap sm:flex-nowrap">
+              <ADatePicker
+                label={t("startDate")}
+                selected={startDate}
+                onSelect={handleStartDateSelect}
+                disabledDay={{ after: endDate ?? today }}
+                calendarProps={{ toMonth: today }}
+                className="w-[150px] sm:w-[165px] lg:w-[200px]"
+                dateFormat="DISPLAY_WITH_WEEKDAY"
+              />
+              <span className="flex w-6 h-10 items-center justify-center text-gray-400 text-base leading-5">
+                ～
+              </span>
+              <ADatePicker
+                label={t("endDate")}
+                selected={endDate}
+                onSelect={handleEndDateSelect}
+                disabledDay={{ before: startDate, after: today }}
+                calendarProps={{ toMonth: today }}
+                className="w-[150px] sm:w-[165px] lg:w-[200px]"
+                dateFormat="DISPLAY_WITH_WEEKDAY"
+              />
+            </div>
+
+            {/* File format radio */}
+            <div className="flex flex-1 flex-col gap-2">
+              <Subtitle2 className="text-foreground">{t("fileFormat")}</Subtitle2>
+              <ARadioGroup
+                value={fileFormat}
+                onValueChange={(value) => onFileFormatChange(value as FileFormat)}
+                variant="horizontal"
+                items={[
+                  { id: "format-pdf", value: "pdf", label: t("pdf") },
+                  { id: "format-csv", value: "csv", label: t("csv") },
+                ]}
+                classNames={{
+                  item: "flex-1 rounded-lg border border-gray-300 px-4 py-1.5 cursor-pointer has-[[data-state=checked]]:border-primary",
+                }}
+              />
+            </div>
+          </div>
+        </div>
+
+        {/* Report type chips */}
+        <div className="flex flex-col gap-2">
+          <Subtitle2 className="text-foreground">{t("fileOutput")}</Subtitle2>
+          <div className="flex flex-wrap gap-2">
+            {REPORT_TYPE_OPTIONS.map((option) => {
+              const isActive = reportType === option.value;
+              return (
+                <button
+                  key={option.value}
+                  type="button"
+                  onClick={() => onReportTypeChange(option.value)}
+                  className={cn(
+                    "cursor-pointer rounded px-2 py-1.5 border transition-colors",
+                    isActive
+                      ? "border-primary bg-green-100 text-primary"
+                      : "border-gray-200 bg-gray-50 text-gray-400",
+                  )}
+                >
+                  <Body1 className={cn(isActive ? "text-primary" : "text-gray-400")}>
+                    {t(option.labelKey)}
+                  </Body1>
+                </button>
+              );
+            })}
+          </div>
+        </div>
+      </div>
+
+      {/* Separator */}
+      <div className="w-full border-t border-gray-200" />
+
+      {/* Download button */}
+      <AButton
+        onClick={onDownload}
+        loading={isDownloading}
+        loadingText={tCommon("button.download")}
+        iconLeft={<Download className="size-5" />}
+      >
+        <ButtonText>{tCommon("button.download")}</ButtonText>
+      </AButton>
+    </div>
+  );
+};
