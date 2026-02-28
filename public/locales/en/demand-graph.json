@@ -35,5 +35,6 @@
   "alarmLevel2": "Alarm Level 2",
   "alarmLevel3": "Alarm Level 3",
   "alarmLevel4": "Alarm Level 4",
-  "datePlaceholder": "----/--/--"
+  "datePlaceholder": "----/--/--",
+  "statusCellTooltip": "{{minute}} min - $t({{level}})"
 }

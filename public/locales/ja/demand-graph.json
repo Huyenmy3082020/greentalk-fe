@@ -35,5 +35,6 @@
   "alarmLevel2": "警報レベル2",
   "alarmLevel3": "警報レベル3",
   "alarmLevel4": "警報レベル4",
-  "datePlaceholder": "----年--月--日"
+  "datePlaceholder": "----年--月--日",
+  "statusCellTooltip": "{{minute}}分 - $t({{level}})"
 }
