@@ -3,6 +3,7 @@ import queryString from "query-string";
 import { get, post } from "../axios";
 
 import type {
+  MGRealTimeGroupInfo,
   MGHistoryRequestBody,
   MGHistoryResponse,
   MGRealtimeGraphInfoQueryParams,
@@ -17,7 +18,7 @@ export const managementGraphService = {
    */
   async getManagementHistory(params: MGHistoryRequestBody): Promise<MGHistoryResponse> {
     const response = await post<MGHistoryResponse>(
-      API_ENDPOINTS.MANAGEMENT_HISTORY.GET_MANAGEMENT_HISTORY,
+      API_ENDPOINTS.MANAGEMENT_GRAPH.GET_MANAGEMENT_HISTORY,
       params,
     );
 
@@ -33,7 +34,7 @@ export const managementGraphService = {
     const query = queryString.stringify(
       {
         ...queryParams,
-        pointIds: queryParams.pointIds.length > 0 ? queryParams.pointIds : undefined,
+        pointIds: queryParams.pointIds?.length ? queryParams.pointIds : undefined,
       },
       {
         skipNull: true,
@@ -49,7 +50,14 @@ export const managementGraphService = {
 
     return response.data;
   },
-};
 
-// Backward compatibility for existing hooks/components using old service name.
-export const managementHistoryService = managementGraphService;
+  /**
+   * Get Group By RealTime
+   */
+  async getManagementGroupInfo() {
+    const response = await get<MGRealTimeGroupInfo[]>(
+      API_ENDPOINTS.MANAGEMENT_GRAPH.GET_GROUP_INFO,
+    );
+    return response.data;
+  },
+};

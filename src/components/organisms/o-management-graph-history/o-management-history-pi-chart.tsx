@@ -10,7 +10,7 @@ import {
   getZoomButtons,
 } from "./o-management-graph-history.helper";
 
-import type { MGChartBuildOutput, MGPeriodType } from "@/types";
+import type { MGHistoryChartOutput, MGHistoryPeriodType } from "@/types";
 import type HighchartsReact from "highcharts-react-official";
 
 import {
@@ -24,8 +24,8 @@ import { cn } from "@/lib/utils";
 
 type ManagementGraphHistoryPiChartProps = {
   chartRef: React.RefObject<HighchartsReact.RefObject | null>;
-  data: MGChartBuildOutput["pi"];
-  period: MGPeriodType;
+  data: MGHistoryChartOutput["pi"];
+  period: MGHistoryPeriodType;
   onSetExtremes: Highcharts.XAxisEventsOptions["setExtremes"];
   forceHorizontal?: boolean;
   isLoading?: boolean;

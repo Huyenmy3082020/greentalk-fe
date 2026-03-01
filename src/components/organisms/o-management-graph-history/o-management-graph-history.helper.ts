@@ -10,22 +10,22 @@ import { DEMAND_POINT_AVG_COLORS, DEMAND_POINT_SELECTED_COLORS } from "@/lib/con
 import { formatDateTime } from "@/lib/helpers";
 import {
   type DemandPointSelect,
-  type MGAnalogRecord,
-  type MGChartBuildOutput,
+  type MGHistoryAnalogRecord,
+  type MGHistoryChartOutput,
   type MGHistoryRequestBody,
   type MGHistoryRequestKey,
   type MGHistoryResponse,
   type MGPointProperty,
-  type MGPulseRecord,
+  type MGHistoryPulseRecord,
   type MGHistoryDisplayType,
-  type MGPeriodType,
+  type MGHistoryPeriodType,
   MGHistoryDisplay,
-  MGPeriod,
-  type HistoryChartBuildInput,
+  type MGHistoryChartInput,
   type MGHistoryChartLabels,
   type ManagementHistoryNormalizedData,
   type ClassAxis,
   MGHistoryZoom,
+  MGHistoryPeriod,
 } from "@/types";
 
 /**
@@ -33,9 +33,11 @@ import {
  * @param period - Kiểu hiển thị hiện tại của màn hình (`time`, `day`, `month`).
  * @returns Giá trị `displayType` dạng số tương ứng (`0`, `1`, `2`).
  */
-export const mapPeriodToHistoryDisplayType = (period: MGPeriodType): MGHistoryDisplayType => {
-  if (period === MGPeriod.TIME) return MGHistoryDisplay.TIME;
-  if (period === MGPeriod.DAY) return MGHistoryDisplay.DAY;
+export const mapPeriodToHistoryDisplayType = (
+  period: MGHistoryPeriodType,
+): MGHistoryDisplayType => {
+  if (period === MGHistoryPeriod.TIME) return MGHistoryDisplay.TIME;
+  if (period === MGHistoryPeriod.DAY) return MGHistoryDisplay.DAY;
   return MGHistoryDisplay.MONTH;
 };
 
@@ -46,7 +48,7 @@ export const mapPeriodToHistoryDisplayType = (period: MGPeriodType): MGHistoryDi
  * @returns Request body đúng schema API `get-management-history`.
  */
 export const buildManagementHistoryParams = (
-  period: MGPeriodType,
+  period: MGHistoryPeriodType,
   points: DemandPointSelect[],
 ): MGHistoryRequestBody => {
   const keys = points?.map((point) => ({
@@ -179,7 +181,7 @@ export const buildManagementHistoryCharts = ({
   payload,
   requestKeys,
   now = new Date(),
-}: HistoryChartBuildInput): MGChartBuildOutput => {
+}: MGHistoryChartInput): MGHistoryChartOutput => {
   const normalized = normalizeHistoryResponse(payload, period);
   const requestDateMap = buildRequestDateMap(requestKeys);
   const pointColorMap = buildPointColorMap(requestKeys, [...DEMAND_POINT_AVG_COLORS]);
@@ -492,7 +494,7 @@ const normalizeRequestDate = (rawDate?: string) => {
  */
 const normalizeHistoryResponse = (
   payload: MGHistoryResponse,
-  period: MGPeriodType,
+  period: MGHistoryPeriodType,
 ): ManagementHistoryNormalizedData => {
   const pointProperties = payload?.pointProperty?.map((point) => ({
     pointId: point.pointId,
@@ -531,9 +533,9 @@ const normalizeHistoryResponse = (
  */
 const normalizeAnalogRecords = (
   payload: MGHistoryResponse,
-  period: MGPeriodType,
-): MGAnalogRecord[] => {
-  if (period === MGPeriod.TIME) {
+  period: MGHistoryPeriodType,
+): MGHistoryAnalogRecord[] => {
+  if (period === MGHistoryPeriod.TIME) {
     return flattenRecords(payload?.analogDataHourly)?.map((record) => ({
       pointId: Number(record.pointId),
       dataDate: toIsoDateString(record.dataDate),
@@ -543,7 +545,7 @@ const normalizeAnalogRecords = (
     }));
   }
 
-  if (period === MGPeriod.DAY) {
+  if (period === MGHistoryPeriod.DAY) {
     return flattenRecords(payload?.analogDataDaily)?.map((record) => ({
       pointId: Number(record.pointId),
       dataDate: toIsoDateString(record.dataDate),
@@ -570,9 +572,9 @@ const normalizeAnalogRecords = (
  */
 const normalizePulseRecords = (
   payload: MGHistoryResponse,
-  period: MGPeriodType,
-): MGPulseRecord[] => {
-  if (period === MGPeriod.TIME) {
+  period: MGHistoryPeriodType,
+): MGHistoryPulseRecord[] => {
+  if (period === MGHistoryPeriod.TIME) {
     return flattenRecords(payload.pulseDataHourly)?.map((record) => ({
       pointId: Number(record.pointId),
       dataDate: toIsoDateString(record.dataDate),
@@ -580,7 +582,7 @@ const normalizePulseRecords = (
     }));
   }
 
-  if (period === MGPeriod.DAY) {
+  if (period === MGHistoryPeriod.DAY) {
     return flattenRecords(payload.pulseDataDaily)?.map((record) => ({
       pointId: Number(record.pointId),
       dataDate: toIsoDateString(record.dataDate),
@@ -674,11 +676,11 @@ const buildPointColorMap = (keys: MGHistoryRequestKey[], colors: string[]) => {
  * @param now - Thời điểm hiện tại để xác định vùng quá khứ/tương lai.
  * @returns Trục timestamp chuẩn và hàm kiểm tra slot quá khứ.
  */
-const buildClassAxis = (period: MGPeriodType, classDates: Date[], now: Date): ClassAxis => {
+const buildClassAxis = (period: MGHistoryPeriodType, classDates: Date[], now: Date): ClassAxis => {
   const fallbackDate = classDates[0] ?? now;
   const baseDate = getAxisBaseDate(classDates, fallbackDate);
 
-  if (period === MGPeriod.TIME) {
+  if (period === MGHistoryPeriod.TIME) {
     const timestamps: number[] = [];
     for (let hour = 0; hour <= 23; hour++) {
       timestamps.push(
@@ -706,7 +708,7 @@ const buildClassAxis = (period: MGPeriodType, classDates: Date[], now: Date): Cl
     };
   }
 
-  if (period === MGPeriod.DAY) {
+  if (period === MGHistoryPeriod.DAY) {
     const maxLastDay = classDates.reduce(
       (max, date) => {
         const lastDay = new Date(date.getFullYear(), date.getMonth() + 1, 0).getDate();
@@ -786,11 +788,11 @@ const getAxisBaseDate = (dates: Date[], fallbackDate: Date) => {
  * @returns Data cho candlestick, line average và lost timestamps.
  */
 const buildAnalogPointSeries = (
-  records: MGAnalogRecord[],
-  period: MGPeriodType,
+  records: MGHistoryAnalogRecord[],
+  period: MGHistoryPeriodType,
   axis: ClassAxis,
 ) => {
-  const slotMap = new Map<number, MGAnalogRecord>();
+  const slotMap = new Map<number, MGHistoryAnalogRecord>();
 
   records.forEach((record) => {
     const slotIndex = getSlotIndex(record.dataDate, period);
@@ -841,8 +843,12 @@ const buildAnalogPointSeries = (
  * @param axis - Trục class đã được chuẩn hoá theo compare.js.
  * @returns Data cho cột và danh sách lost timestamps.
  */
-const buildPulsePointSeries = (records: MGPulseRecord[], period: MGPeriodType, axis: ClassAxis) => {
-  const slotMap = new Map<number, MGPulseRecord>();
+const buildPulsePointSeries = (
+  records: MGHistoryPulseRecord[],
+  period: MGHistoryPeriodType,
+  axis: ClassAxis,
+) => {
+  const slotMap = new Map<number, MGHistoryPulseRecord>();
 
   records.forEach((record) => {
     const slotIndex = getSlotIndex(record.dataDate, period);
@@ -888,12 +894,12 @@ const buildPulsePointSeries = (records: MGPulseRecord[], period: MGPeriodType, a
  * @param period - Kiểu hiển thị hiện tại.
  * @returns Slot index tương ứng trên trục chuẩn của period.
  */
-const getSlotIndex = (rawDate: string, period: MGPeriodType) => {
+const getSlotIndex = (rawDate: string, period: MGHistoryPeriodType) => {
   const parsed = new Date(rawDate);
   if (Number.isNaN(parsed.getTime())) return -1;
 
-  if (period === MGPeriod.TIME) return parsed.getHours();
-  if (period === MGPeriod.DAY) return parsed.getDate() - 1;
+  if (period === MGHistoryPeriod.TIME) return parsed.getHours();
+  if (period === MGHistoryPeriod.DAY) return parsed.getDate() - 1;
   return parsed.getMonth();
 };
 
@@ -944,16 +950,16 @@ export const buildPointLabel = (point?: DemandPointSelect | null) => {
   return point.pointName ?? "";
 };
 
-export const getTooltipDateFormat = (period: MGPeriodType): string => {
-  if (period === MGPeriod.TIME) return "%Y-%m-%d %H:%M";
-  if (period === MGPeriod.DAY) return "%Y-%m-%d";
+export const getTooltipDateFormat = (period: MGHistoryPeriodType): string => {
+  if (period === MGHistoryPeriod.TIME) return "%Y-%m-%d %H:%M";
+  if (period === MGHistoryPeriod.DAY) return "%Y-%m-%d";
   return "%Y-%m";
 };
 
 export const getXAxisLabelFormats = (
-  period: MGPeriodType,
+  period: MGHistoryPeriodType,
 ): Highcharts.AxisDateTimeLabelFormatsOptions => {
-  if (period === MGPeriod.TIME) {
+  if (period === MGHistoryPeriod.TIME) {
     return {
       second: "%H:%M",
       minute: "%H:%M",
@@ -965,7 +971,7 @@ export const getXAxisLabelFormats = (
     };
   }
 
-  if (period === MGPeriod.DAY) {
+  if (period === MGHistoryPeriod.DAY) {
     return {
       second: "%d",
       minute: "%d",

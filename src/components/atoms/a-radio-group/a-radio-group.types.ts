@@ -9,6 +9,7 @@ export type ARadioItem = {
   id: string;
   label?: string;
   value: string;
+  disabled?: boolean;
   renderItem?: () => React.ReactNode;
 };
 /**

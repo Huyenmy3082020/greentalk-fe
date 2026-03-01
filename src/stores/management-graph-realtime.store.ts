@@ -4,28 +4,30 @@ import { immer } from "zustand/middleware/immer";
 
 import { STORAGE_KEYS } from "@/lib/configs";
 import {
-  MGPeriod,
+  MGRealTimePeriod,
   MGRealTimeScaleMode,
-  MGSyncMode,
+  MGRealTimeSyncMode,
   MGRealTimeTickMode,
   MGRealTimeView,
-  type MGPeriodType,
+  type MGRealTimePeriodType,
   type MGRealTimeScaleModeType,
-  type MGSyncModeType,
+  type MGRealTimeSyncModeType,
   type MGRealTimeTickModeType,
   type MGRealTimeViewType,
   type MGRealTimeStore,
   type MGRealTimeStoreState,
+  type DemandPointSelect,
 } from "@/types";
 
 const initialState: MGRealTimeStoreState = {
   view: MGRealTimeView.POINT,
-  period: MGPeriod.TIME,
+  period: MGRealTimePeriod.TIME,
   groupId: undefined,
-  syncMode: MGSyncMode.SYNC,
+  syncMode: MGRealTimeSyncMode.SYNC,
   scaleMode: MGRealTimeScaleMode.MANUAL,
   tickMode: MGRealTimeTickMode.POINT,
   zoomKey: "0",
+  currentPoints: [],
 };
 
 export const useMGRealTimeStore = create<MGRealTimeStore>()(
@@ -39,7 +41,7 @@ export const useMGRealTimeStore = create<MGRealTimeStore>()(
         });
       },
 
-      setPeriod: (period: MGPeriodType) => {
+      setPeriod: (period: MGRealTimePeriodType) => {
         set((state) => {
           state.period = period;
         });
@@ -51,7 +53,7 @@ export const useMGRealTimeStore = create<MGRealTimeStore>()(
         });
       },
 
-      setSyncMode: (syncMode: MGSyncModeType) => {
+      setSyncMode: (syncMode: MGRealTimeSyncModeType) => {
         set((state) => {
           state.syncMode = syncMode;
         });
@@ -72,6 +74,12 @@ export const useMGRealTimeStore = create<MGRealTimeStore>()(
       setZoomKey: (zoomKey: string) => {
         set((state) => {
           state.zoomKey = zoomKey;
+        });
+      },
+
+      setCurrentPoints: (currentPoints: DemandPointSelect[]) => {
+        set((state) => {
+          state.currentPoints = currentPoints;
         });
       },
 

@@ -21,6 +21,7 @@ import type {
   PointGroupUpperGroupsParams,
   PointGroupMainGroupsParams,
   PointRegisterListParams,
+  MGRealTimeViewType,
 } from "@/types";
 import type { AlarmFilterQuery } from "@/types/alarm.type";
 
@@ -173,19 +174,18 @@ export const QUERY_KEYS = {
     CREATE_GRAPHIC: (query: GraphicGetPointStatusParam) =>
       ["graphic", "create-graphic", { ...query }] as const,
   },
-  MANAGEMENT_HISTORY: {
-    GET_HISTORY: (payload: MGHistoryRequestBody) =>
-      ["management-history", "get-management-history", payload] as const,
-  },
   MANAGEMENT_GRAPH: {
-    GET_REALTIME_INFO: (queryParams: MGRealtimeGraphInfoQueryParams) =>
+    GET_REALTIME_INFO: (queryParams: MGRealtimeGraphInfoQueryParams, view: MGRealTimeViewType) =>
       [
         "management-graph",
         "management-graph-info",
         {
           ...queryParams,
-          pointIds: [...queryParams.pointIds],
+          view,
         },
       ] as const,
+    GET_HISTORY: (payload: MGHistoryRequestBody) =>
+      ["management-history", "get-management-history", payload] as const,
+    GET_GROUP_INFO: ["management-graph", "management-real-time", "group"],
   },
 } as const;

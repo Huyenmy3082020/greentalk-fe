@@ -8,7 +8,7 @@ import { usePointSelectStore } from "@/stores";
 import { MenuId } from "@/types";
 
 export default function ManagementGraphHistoryPage() {
-  const menuId = MenuId.MANAGEMENT_HISTORY;
+  const menuId = MenuId.MANAGEMENT_GRAPH;
 
   const { pointsByScreen, hasInitFavoriteByScreen, addPointsByScreen, initScreen } =
     usePointSelectStore(

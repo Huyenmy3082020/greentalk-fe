@@ -1,10 +1,28 @@
-import type {
-  MGAnalogRecord,
-  MGPeriodType,
-  MGPointProperty,
-  MGPulseRecord,
-  MGSyncModeType,
-} from "./management-graph.types";
+export const MGHistoryPeriod = {
+  TIME: "time",
+  DAY: "day",
+  MONTH: "month",
+} as const;
+export type MGHistoryPeriodType = (typeof MGHistoryPeriod)[keyof typeof MGHistoryPeriod];
+
+export const MGHistorySyncMode = {
+  SYNC: "sync",
+  UNSYNC: "unsync",
+} as const;
+export type MGHistorySyncModeType = (typeof MGHistorySyncMode)[keyof typeof MGHistorySyncMode];
+
+export const MGHistoryChart = {
+  AI: "ai",
+  PI: "pi",
+};
+export type MGHistoryChartType = (typeof MGHistoryChart)[keyof typeof MGHistoryChart];
+
+export type MGPointProperty = {
+  pointTypeAi?: string;
+  pointTypePi?: string;
+  pointName: string;
+  pointId: number;
+};
 
 export const MGHistoryZoom = {
   NONE: "none",
@@ -21,15 +39,15 @@ export const MGHistoryRange = {
 export type MGHistoryRangeType = (typeof MGHistoryRange)[keyof typeof MGHistoryRange];
 
 export type MGHistoryStoreState = {
-  period: MGPeriodType;
+  period: MGHistoryPeriodType;
   zoomKey: MGHistoryZoomType;
-  syncMode: MGSyncModeType;
+  syncMode: MGHistorySyncModeType;
 };
 
 export type MGHistoryStoreActions = {
-  setPeriod: (period: MGPeriodType) => void;
+  setPeriod: (period: MGHistoryPeriodType) => void;
   setZoomKey: (zoomKey: MGHistoryZoomType) => void;
-  setSyncMode: (syncMode: MGSyncModeType) => void;
+  setSyncMode: (syncMode: MGHistorySyncModeType) => void;
   clearMGHistoryStorage: () => void;
 };
 
@@ -131,12 +149,26 @@ export type MGHistoryChartLabels = {
   pointClassPi: string;
 };
 
+export type MGHistoryAnalogRecord = {
+  pointId: number;
+  dataDate: string;
+  average: number;
+  max: number;
+  min: number;
+};
+
+export type MGHistoryPulseRecord = {
+  pointId: number;
+  dataDate: string;
+  value: number;
+};
+
 export type ManagementHistoryNormalizedData = {
   pointProperties: MGPointProperty[];
   analogPointProperties: Array<{ pointId: number; unitName: string }>;
   pulsePointProperties: Array<{ pointId: number; unitName: string }>;
-  analogData: MGAnalogRecord[];
-  pulseData: MGPulseRecord[];
+  analogData: MGHistoryAnalogRecord[];
+  pulseData: MGHistoryPulseRecord[];
 };
 
 export type ClassAxis = {
@@ -144,10 +176,29 @@ export type ClassAxis = {
   isPastSlot: (timestamp: number) => boolean;
 };
 
-export type HistoryChartBuildInput = {
-  period: MGPeriodType;
+export type MGHistoryChartInput = {
+  period: MGHistoryPeriodType;
   labels: MGHistoryChartLabels;
   payload: MGHistoryResponse;
   requestKeys: MGHistoryRequestKey[];
   now?: Date;
+};
+
+export type MGHistoryChartOutput = {
+  ai: {
+    series: Highcharts.SeriesOptionsType[];
+    yAxis: Highcharts.YAxisOptions[];
+    units: string[];
+  };
+  pi: {
+    series: Highcharts.SeriesOptionsType[];
+    yAxis: Highcharts.YAxisOptions[];
+    units: string[];
+  };
+  range: {
+    min?: number;
+    max?: number;
+  };
+  hasAi: boolean;
+  hasPi: boolean;
 };

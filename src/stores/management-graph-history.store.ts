@@ -5,19 +5,19 @@ import { immer } from "zustand/middleware/immer";
 import { STORAGE_KEYS } from "@/lib/configs";
 import {
   MGHistoryZoom,
-  MGPeriod,
-  MGSyncMode,
+  MGHistoryPeriod,
+  MGHistorySyncMode,
   type MGHistoryStore,
   type MGHistoryStoreState,
   type MGHistoryZoomType,
-  type MGPeriodType,
-  type MGSyncModeType,
+  type MGHistoryPeriodType,
+  type MGHistorySyncModeType,
 } from "@/types";
 
 const initialState: MGHistoryStoreState = {
-  period: MGPeriod.TIME,
+  period: MGHistoryPeriod.TIME,
   zoomKey: MGHistoryZoom.ALL,
-  syncMode: MGSyncMode.SYNC,
+  syncMode: MGHistorySyncMode.SYNC,
 };
 
 export const useMGHistoryStore = create<MGHistoryStore>()(
@@ -25,7 +25,7 @@ export const useMGHistoryStore = create<MGHistoryStore>()(
     immer((set) => ({
       ...initialState,
 
-      setPeriod: (period: MGPeriodType) => {
+      setPeriod: (period: MGHistoryPeriodType) => {
         set((state) => {
           state.period = period;
         });
@@ -37,7 +37,7 @@ export const useMGHistoryStore = create<MGHistoryStore>()(
         });
       },
 
-      setSyncMode: (syncMode: MGSyncModeType) => {
+      setSyncMode: (syncMode: MGHistorySyncModeType) => {
         set((state) => {
           state.syncMode = syncMode;
         });

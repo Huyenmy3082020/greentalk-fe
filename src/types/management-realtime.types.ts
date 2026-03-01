@@ -1,103 +1,40 @@
-/**
- * Management Graph Type Common
- */
-export const MGPeriod = {
+import type { DemandPointSelect } from "./point-select.types";
+
+export const MGRealTimePeriod = {
   TIME: "time",
   DAY: "day",
   MONTH: "month",
 } as const;
-export type MGPeriodType = (typeof MGPeriod)[keyof typeof MGPeriod];
+export type MGRealTimePeriodType = (typeof MGRealTimePeriod)[keyof typeof MGRealTimePeriod];
 
-export const MGSyncMode = {
+export const MGRealTimeSyncMode = {
   SYNC: "sync",
   UNSYNC: "unsync",
 } as const;
-export type MGSyncModeType = (typeof MGSyncMode)[keyof typeof MGSyncMode];
+export type MGRealTimeSyncModeType = (typeof MGRealTimeSyncMode)[keyof typeof MGRealTimeSyncMode];
 
-export const MGChart = {
+export const MGRealTimeChart = {
   AI: "ai",
   PI: "pi",
 };
-export type MGChartType = (typeof MGChart)[keyof typeof MGChart];
+export type MGRealTimeChartType = (typeof MGRealTimeChart)[keyof typeof MGRealTimeChart];
 
-export type MGPointProperty = {
+export type MGRealTimePointProperty = {
   pointTypeAi?: string;
   pointTypePi?: string;
   pointName: string;
   pointId: number;
 };
 
-export type MGAnalogPointProperty = {
-  pointId: number;
-  unitName: string;
+export type MGRealTimeGroupInfo = {
+  groupName: string;
+  groupId: number;
 };
 
-export type MGPulsePointProperty = {
-  pointId: number;
-  unitName: string;
+export type MGRealTimeFillEmpty = {
+  emptyPoints: { ts: number; isLost: boolean }[];
 };
 
-export type MGAnalogRecord = {
-  pointId: number;
-  dataDate: string;
-  average: number;
-  max: number;
-  min: number;
-};
-
-export type MGPulseRecord = {
-  pointId: number;
-  dataDate: string;
-  value: number;
-};
-
-export type MGChartBuildInput = {
-  period: MGPeriodType;
-  pointProperties: MGPointProperty[];
-  analogPointProperties: MGAnalogPointProperty[];
-  pulsePointProperties: MGPulsePointProperty[];
-  analogData: MGAnalogRecord[];
-  pulseData: MGPulseRecord[];
-  graphColors: string[];
-  averageColors: string[];
-  timingHourly: number;
-  viewTypeTimeDays: number;
-  viewTypeDaysMonths: number;
-  viewTypeMonthYears: number;
-  yGroup: boolean;
-  zeroFlag: boolean;
-  manualScale: number;
-  labels: {
-    average: string;
-    lostData: string;
-    pointClassAi: string;
-    pointClassPi: string;
-  };
-  now?: Date;
-};
-
-export type MGChartBuildOutput = {
-  ai: {
-    series: Highcharts.SeriesOptionsType[];
-    yAxis: Highcharts.YAxisOptions[];
-    units: string[];
-  };
-  pi: {
-    series: Highcharts.SeriesOptionsType[];
-    yAxis: Highcharts.YAxisOptions[];
-    units: string[];
-  };
-  range: {
-    min?: number;
-    max?: number;
-  };
-  hasAi: boolean;
-  hasPi: boolean;
-};
-
-/**
- * Management Graph Real Time Type
- */
 export const MGRealTimeView = {
   POINT: "point",
   GROUP: "group",
@@ -153,33 +90,33 @@ export type MGRealTimeRange = {
 
 export type MGRealTimeStoreState = {
   view: MGRealTimeViewType;
-  period: MGPeriodType;
+  period: MGRealTimePeriodType;
   groupId?: string;
-  syncMode: MGSyncModeType;
+  syncMode: MGRealTimeSyncModeType;
   scaleMode: MGRealTimeScaleModeType;
   tickMode: MGRealTimeTickModeType;
   zoomKey: string;
+  currentPoints: DemandPointSelect[];
 };
 
 export type MGRealTimeStoreActions = {
   setView: (view: MGRealTimeViewType) => void;
-  setPeriod: (period: MGPeriodType) => void;
+  setPeriod: (period: MGRealTimePeriodType) => void;
   setGroupId: (groupId?: string) => void;
-  setSyncMode: (syncMode: MGSyncModeType) => void;
+  setSyncMode: (syncMode: MGRealTimeSyncModeType) => void;
   setScaleMode: (scaleMode: MGRealTimeScaleModeType) => void;
   setTickMode: (tickMode: MGRealTimeTickModeType) => void;
   setZoomKey: (zoomKey: string) => void;
   clearMGRealTimeStorage: () => void;
+  setCurrentPoints: (currentPoints: DemandPointSelect[]) => void;
 };
 
 export type MGRealTimeStore = MGRealTimeStoreState & MGRealTimeStoreActions;
 
 export type MGRealtimeDataPayload = {
-  pointProperties: MGPointProperty[];
-  analogPointProperties: MGAnalogPointProperty[];
-  pulsePointProperties: MGPulsePointProperty[];
-  analogData: MGAnalogRecord[];
-  pulseData: MGPulseRecord[];
+  pointProperties: MGRealTimePointProperty[];
+  analogPointProperties: MGRealtimeAnalogPointProperty[];
+  pulsePointProperties: MGRealtimePulsePointProperty[];
   timingHourly: number;
   viewTypeTimeDays: number;
   viewTypeDaysMonths: number;
@@ -198,11 +135,11 @@ export const MGRealTimeDisplay = {
 export type MGRealTimeDisplayType = (typeof MGRealTimeDisplay)[keyof typeof MGRealTimeDisplay];
 
 export type MGRealtimeGraphInfoQueryParams = {
-  pointIds: number[];
-  dateFrom: string;
-  dateTo: string;
+  pointIds?: number[];
   timeType: MGRealTimeDisplayType;
-  groupId?: string;
+  groupId?: number;
+  dateFrom?: string;
+  dateTo?: string;
 };
 
 export type MGRealtimePointProperty = {
@@ -223,13 +160,14 @@ export type MGRealtimePointProperty = {
   dataTypeNumber?: number;
   registTime?: string;
   updateTime?: string;
+  unitName?: string;
 };
 
 export type MGRealtimeAnalogPointProperty = {
   pointId: number;
   pointSignificantDigits?: string;
   unitId?: number;
-  unitName?: string;
+  unitName: string;
   roundingId?: number;
   dataRequestInterval?: number;
   dataCalculationInterval?: number;
@@ -330,10 +268,113 @@ export type MGRealtimeGraphInfoResponse = {
   groupSelect?: string;
 };
 
-export type ManagementRealtimeNormalizedData = {
-  pointProperties: MGPointProperty[];
-  analogPointProperties: MGAnalogPointProperty[];
-  pulsePointProperties: MGPulsePointProperty[];
-  analogData: MGAnalogRecord[];
-  pulseData: MGPulseRecord[];
+export type YAxisConfigResult = {
+  /** Danh sách cấu hình trục Y cho Highcharts */
+  yAxisOptions: Highcharts.YAxisOptions[];
+  /** Danh sách đơn vị theo index point — dùng cho adjustYOffset */
+  units: string[];
+  /**
+   * Map từ index point → index trục Y thực tế trong yAxisOptions
+   * Dùng cho buildSeriesConfig để biết series gắn vào trục nào
+   * Tương đương yAxisNo trong code gốc
+   */
+  yAxisIndexMap: number[];
+};
+
+export type MGRealTimeAnalogRecord = {
+  pointId: number;
+  dataDate: string;
+  average: number;
+  max: number;
+  min: number;
+};
+
+export type MGRealTimePulseRecord = {
+  pointId: number;
+  dataDate: string;
+  value: number;
+};
+
+export type MGChartBuildInput = {
+  period: MGRealTimePeriodType;
+  pointProperties: MGRealTimePointProperty[];
+  analogPointProperties: MGRealtimeAnalogPointProperty[];
+  pulsePointProperties: MGRealtimePulsePointProperty[];
+  graphColors: string[];
+  averageColors: string[];
+  tickMode: MGRealTimeTickModeType;
+  scaleMode: MGRealTimeScaleModeType;
+  manualScale: number;
+  labels: {
+    average: string;
+    lostData: string;
+    pointClassAi: string;
+    pointClassPi: string;
+  };
+  zeroFlag?: boolean;
+  yGroup?: boolean;
+  analogData?: MGRealTimeAnalogRecord[];
+  pulseData?: MGRealTimePulseRecord[];
+};
+
+export type AiSeriesConfigResult = {
+  series: Highcharts.SeriesOptionsType[];
+  yAxisResult: YAxisConfigResult;
+};
+
+export type PiSeriesConfigResult = {
+  series: Highcharts.SeriesOptionsType[];
+  yAxisResult: YAxisConfigResult;
+};
+
+export type AdjustYOffsetResult = {
+  /**
+   * Danh sách offset mới theo index point
+   * offset = 0  → trục ẩn
+   * offset > 0  → trục hiện, giá trị = vị trí tính từ plot area
+   */
+  offsets: number[];
+  /**
+   * Danh sách title mới theo index point
+   * "" khi offset = 0, "(unit)" khi offset > 0
+   */
+  titles: string[];
+};
+
+export type MGRealTimeChartOutput = {
+  ai: {
+    series: Highcharts.SeriesOptionsType[];
+    yAxis: Highcharts.YAxisOptions[];
+    units: string[];
+  };
+  pi: {
+    series: Highcharts.SeriesOptionsType[];
+    yAxis: Highcharts.YAxisOptions[];
+    units: string[];
+  };
+  range: {
+    min?: number;
+    max?: number;
+  };
+  xRange: {
+    min: number;
+    max: number;
+  };
+  hasAi: boolean;
+  hasPi: boolean;
+};
+
+export type MGRealTimeOHLCPoint = [number, number, number, number, number];
+
+export type MGRealTimeLinePoint = [number, number];
+
+export type MGRealTimeAiSeriesResult = {
+  candlestick: MGRealTimeOHLCPoint[];
+  average: MGRealTimeLinePoint[];
+  lostTimestamps: number[];
+};
+
+export type MGRealTimePiSeriesResult = {
+  column: MGRealTimeLinePoint[];
+  lostTimestamps: number[];
 };
