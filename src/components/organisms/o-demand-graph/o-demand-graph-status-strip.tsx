@@ -61,12 +61,14 @@ export const ODemandGraphStatusStrip = ({
   plotLeft,
   hasData = true,
   alertLevelSums,
+  mode,
 }: DemandGraphStatusStripProps & {
   plotLeft?: number;
   /** When false, all cells display white (no data / chart not drawn) */
   hasData?: boolean;
   /** Sum of alertLvXValue1-5 for each level (1-4) */
   alertLevelSums?: Record<number, number | null>;
+  mode: "current" | "past";
 }) => {
   const { t } = useTranslation("demand-graph");
 
@@ -136,7 +138,7 @@ export const ODemandGraphStatusStrip = ({
               key={idx}
               className={cn(
                 isNewCycleCell
-                  ? hasData && alertLevelArrays?.length
+                  ? hasData && alertLevelArrays?.length && mode === "past"
                     ? STATUS_COLORS.normal
                     : "bg-white"
                   : STATUS_COLORS[statusType],

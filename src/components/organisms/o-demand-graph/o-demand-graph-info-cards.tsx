@@ -9,7 +9,7 @@ import { cn } from "@/lib/utils";
 
 // Background color mappings for predictedDemand card based on alert level
 const PREDICTED_LEVEL_BG: Record<number, string> = {
-  0: "var(--muted)",
+  0: "white",
   1: "var(--alarm-1)",
   2: "var(--alarm-2)",
   3: "var(--alarm-3)",
