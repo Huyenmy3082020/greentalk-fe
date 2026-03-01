@@ -1,8 +1,9 @@
-import React, { memo, useState } from "react";
+import { memo, useEffect, useState } from "react";
 import { useNavigate } from "react-router";
 
 import { OPointDetailIndividualPopupPortal } from "../o-point-detail/o-point-detail-individual-popup-portal";
 
+import { buildPointStatusTextStyle } from "./o-graphic-helper";
 import { PointGraphicButtons } from "./o-point-graphic-button";
 
 import type { GraphicGetPointStatusResponse, GraphicObject } from "@/types";
@@ -19,139 +20,131 @@ interface PointItemProps {
   onSelect: () => void;
   t: TFunction;
 }
-const PointText = memo(
-  ({ status, obj }: { status: GraphicGetPointStatusResponse; obj: GraphicObject }) => (
-    <div
-      className="text-xs text-center whitespace-nowrap"
-      style={{
-        color: obj.fontColor ?? undefined,
-        fontSize: obj.fontSize ?? undefined,
-      }}
-    >
-      <div className="font-semibold">{status.pointName}</div>
+const PointGraphicText = memo(
+  ({ status, obj }: { status: GraphicGetPointStatusResponse; obj: GraphicObject }) => {
+    const style = buildPointStatusTextStyle(obj);
 
-      {status.values?.map((v, i) => (
-        <div key={i}>{v}</div>
-      ))}
-    </div>
-  ),
+    return (
+      <div style={style}>
+        <div className="relative">{status.pointName}</div>
+
+        {status.values?.map((v, i) => (
+          <div key={i}>{v}</div>
+        ))}
+      </div>
+    );
+  },
 );
-
 export const PointGraphicItem = memo(({ obj, status, selected, onSelect, t }: PointItemProps) => {
-  const imageUrl = getFullUrl(status.imagePath);
-
   const navigate = useNavigate();
   const { create } = useLockSecessionMutations();
-  const [popupPos, setPopupPos] = useState<{
-    x: number;
-    y: number;
-  } | null>(null);
-  const [popupInfo, setPopupInfo] = React.useState<{
+
+  const [toggle, setToggle] = useState(false);
+  const [popupPos, setPopupPos] = useState<{ x: number; y: number } | null>(null);
+  const [popupInfo, setPopupInfo] = useState<{
     pointId: string;
     pointTypeName?: string;
     trigger: number;
   } | null>(null);
+
   const [localStatus, setLocalStatus] = useState(status);
-  const text = <PointText status={status} obj={obj} />;
+
+  useEffect(() => {
+    setLocalStatus(status);
+  }, [status]);
+
+  useEffect(() => {
+    if (!localStatus.lockImagePath) return;
+    const interval = setInterval(() => {
+      setToggle((prev) => !prev);
+    }, 2000);
+    return () => clearInterval(interval);
+  }, [localStatus.lockImagePath]);
+
+  const mainImageUrl = getFullUrl(localStatus.imagePath);
+  const lockImageUrl = getFullUrl(localStatus.lockImagePath);
+
+  const finalImageUrl = toggle && lockImageUrl ? lockImageUrl : mainImageUrl;
+
+  //
+  // width/height set only when template has value, to keep original image ratio if template doesn't set width/height
+  //
+  const hasImage = localStatus.imagePath !== null || localStatus.lockImagePath !== null;
+  const imageWidth = hasImage ? (obj.template?.width ?? null) : null;
+  const imageHeight = hasImage ? (obj.template?.height ?? null) : null;
+
+  const text = <PointGraphicText status={localStatus} obj={obj} />;
+
+  const image = finalImageUrl ? (
+    <img
+      src={finalImageUrl}
+      style={{
+        ...(imageWidth !== null && { width: imageWidth }),
+        ...(imageHeight !== null && { height: imageHeight }),
+      }}
+      className="object-contain flex-shrink-0"
+    />
+  ) : null;
+
   const handleOnClick = async (type: "lock" | "secession") => {
     let nextStatus: number;
-
     if (type === "lock") {
       nextStatus = localStatus.lock === 0 ? 1 : 0;
     } else {
       nextStatus = localStatus.secession === 0 ? 3 : 2;
     }
-
     try {
       await create({
         graphicId: obj.graphicId,
         graphicObjectId: obj.graphicObjectId,
         status: nextStatus,
       });
-
-      if (type === "lock") {
-        setLocalStatus((prev) => ({
-          ...prev,
-          lock: prev.lock === 0 ? 1 : 0,
-        }));
-      } else {
-        setLocalStatus((prev) => ({
-          ...prev,
-          secession: prev.secession === 0 ? 1 : 0,
-        }));
-      }
+      setLocalStatus((prev) => ({
+        ...prev,
+        lock: type === "lock" ? (prev.lock === 0 ? 1 : 0) : prev.lock,
+        secession: type === "secession" ? (prev.secession === 0 ? 1 : 0) : prev.secession,
+      }));
     } catch (e) {
       console.error(e);
     }
-
     setPopupPos(null);
   };
 
   const handleOnControl = (url: string) => {
     const queryString = url.split("?")[1];
     const params = new URLSearchParams(queryString);
-    const id = params.get("id");
-    const type = params.get("type");
     setPopupInfo({
-      pointId: id || "",
-      pointTypeName: type || "",
+      pointId: params.get("id") || "",
+      pointTypeName: params.get("type") || "",
       trigger: Date.now(),
     });
     setPopupPos(null);
   };
 
   const handleOnLink = () => {
-    if (obj.linkId) {
-      if (obj.linkId === 1) {
-        navigate(ROUTES.DASHBOARD.DEMAND_GRAPH.THIRTY_MINUTES);
-      } else if (obj.linkId === 2) {
-        navigate(ROUTES.DASHBOARD.DEMAND_GRAPH.SIXTY_MINUTES);
-      }
-    }
+    if (obj.linkId === 1) navigate(ROUTES.DASHBOARD.DEMAND_GRAPH.THIRTY_MINUTES);
+    else if (obj.linkId === 2) navigate(ROUTES.DASHBOARD.DEMAND_GRAPH.SIXTY_MINUTES);
     setPopupPos(null);
   };
 
-  const image = (
-    <img
-      src={imageUrl}
-      style={{
-        width: obj.width ?? 160,
-        height: obj.height ?? 160,
-      }}
-      className="object-contain flex-shrink-0"
-    />
-  );
-  const handleClosePopup = () => {
-    setPopupInfo(null);
-  };
+  const handleClosePopup = () => setPopupInfo(null);
+
   const renderContent = () => {
+    if (!image) return text;
+
     const pos = Number(obj.valuePosition);
 
     switch (pos) {
-      case 4:
-        return (
-          <div className="flex items-start gap-2">
-            {image}
-            {text}
-          </div>
-        );
-
-      case 3:
-        return (
-          <div className="flex items-start gap-2">
-            {text}
-            {image}
-          </div>
-        );
-
       case 1:
         return (
-          <div className="flex flex-col items-start gap-1">
+          <div
+            className="flex flex-col items-start"
+            style={{ gap: obj.borderEnable === "1" ? "6px" : "0px" }}
+          >
             {text}
             {image}
           </div>
         );
-
       case 2:
         return (
           <div className="flex flex-col items-start gap-1">
@@ -159,7 +152,23 @@ export const PointGraphicItem = memo(({ obj, status, selected, onSelect, t }: Po
             {text}
           </div>
         );
-
+      case 3:
+        return (
+          <div
+            className="flex items-start"
+            style={{ gap: obj.borderEnable === "1" ? "6px" : "0px" }}
+          >
+            {text}
+            {image}
+          </div>
+        );
+      case 4:
+        return (
+          <div className="flex items-start gap-2">
+            {image}
+            {text}
+          </div>
+        );
       default:
         return image;
     }
@@ -172,31 +181,20 @@ export const PointGraphicItem = memo(({ obj, status, selected, onSelect, t }: Po
         left: obj.xpoint,
         top: obj.ypoint,
         zIndex: obj.stackingOrder ?? 0,
+        whiteSpace: "nowrap",
       }}
       onClick={(e) => {
         e.stopPropagation();
-
-        setPopupPos({
-          x: e.clientX,
-          y: e.clientY,
-        });
-
+        setPopupPos({ x: e.clientX, y: e.clientY });
         onSelect();
       }}
     >
       {renderContent()}
+
       {selected && popupPos && (
-        <div
-          onClick={(e) => e.stopPropagation()}
-          style={{
-            position: "fixed",
-            left: popupPos.x,
-            top: popupPos.y,
-            zIndex: 9999,
-          }}
-        >
+        <div onClick={(e) => e.stopPropagation()}>
           <PointGraphicButtons
-            status={status}
+            status={localStatus}
             obj={obj}
             onControl={handleOnControl}
             onLockSecession={handleOnClick}
@@ -204,7 +202,8 @@ export const PointGraphicItem = memo(({ obj, status, selected, onSelect, t }: Po
             t={t}
           />
         </div>
-      )}{" "}
+      )}
+
       {popupInfo && (
         <OPointDetailIndividualPopupPortal
           pointId={popupInfo.pointId}

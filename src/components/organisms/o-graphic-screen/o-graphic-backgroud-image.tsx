@@ -1,6 +1,11 @@
+import { BuildBackgroundImageStyle } from "./o-graphic-helper";
+
 import type { BackgroundGraphicItem } from "@/types";
 
 import { getFullUrl } from "@/lib/helpers/get-url-helper";
+
+const MAX_WIDTH = 1600;
+const MAX_HEIGHT = 740;
 
 export function BackgroundImage({ data }: { data: BackgroundGraphicItem }) {
   const imageUrl = getFullUrl(data.imagePath);
@@ -11,14 +16,9 @@ export function BackgroundImage({ data }: { data: BackgroundGraphicItem }) {
     <img
       src={imageUrl}
       alt=""
-      className="absolute inset-0 z-0 w-full h-full"
       style={{
-        objectFit: data.aspectRatio === "1" ? "contain" : "fill",
+        ...BuildBackgroundImageStyle(data, MAX_WIDTH, MAX_HEIGHT),
         zIndex: data.stackingOrder ?? 0,
-        borderColor: data.borderColor ?? "#000",
-        borderStyle: data.borderType === 2 ? "solid" : "dashed",
-        backgroundColor:
-          data.backgroundEnable === "1" ? (data.backgroundColor ?? "transparent") : "transparent",
       }}
     />
   );

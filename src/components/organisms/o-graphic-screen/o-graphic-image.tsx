@@ -6,12 +6,10 @@ import type { ImageGraphicItem } from "@/types";
 
 import { ROUTES } from "@/lib/configs";
 import { getFullUrl } from "@/lib/helpers/get-url-helper";
-
 export function ImageItem({ item }: { item: ImageGraphicItem }) {
   const navigate = useNavigate();
-  const imageUrl = getFullUrl(item.imagePath);
 
-  if (!imageUrl) return null;
+  const imageUrl = getFullUrl(item.imagePath);
 
   const handleClick = () => {
     if (item.linkId === 1) {
@@ -24,19 +22,25 @@ export function ImageItem({ item }: { item: ImageGraphicItem }) {
   const isClickable = item.linkId === 1 || item.linkId === 2;
 
   return (
-    <img
-      src={imageUrl}
-      alt=""
-      onClick={isClickable ? handleClick : undefined}
-      className="absolute"
+    <div
       style={{
-        left: item.xpoint,
-        top: item.ypoint,
-        width: item.width,
-        height: item.height,
+        position: "absolute",
+        top: item.ypoint ?? 0,
+        left: item.xpoint ?? 0,
+        display: "inline",
         zIndex: item.stackingOrder ?? 0,
-        cursor: isClickable ? "pointer" : "default",
       }}
-    />
+    >
+      <img
+        src={imageUrl}
+        alt=""
+        onClick={isClickable ? handleClick : undefined}
+        style={{
+          width: item.width ?? undefined,
+          height: item.height ?? undefined,
+          cursor: isClickable ? "pointer" : "default",
+        }}
+      />
+    </div>
   );
 }
