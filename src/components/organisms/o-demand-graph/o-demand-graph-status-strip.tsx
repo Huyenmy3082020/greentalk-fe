@@ -128,38 +128,37 @@ export const ODemandGraphStatusStrip = ({
 
       {/* Status Bar – fills remaining width after plotLeft padding, auto-aligns with chart */}
       <div className="flex h-6 mt-2 mr-2 border border-border rounded overflow-hidden w-full">
-        {mergedLevels.map((level, idx) => {
+        {[...mergedLevels, 0].map((level, idx) => {
+          const isNewCycleCell = idx === mergedLevels.length;
           const statusType = levelToStatusType(level);
           return (
             <div
               key={idx}
               className={cn(
-                STATUS_COLORS[statusType],
-                "h-full border-r border-gray-100 last:border-r-0",
+                isNewCycleCell
+                  ? hasData && alertLevelArrays?.length
+                    ? STATUS_COLORS.normal
+                    : "bg-white"
+                  : STATUS_COLORS[statusType],
+                "h-full",
+                isNewCycleCell
+                  ? "border-l border-dashed border-gray-200"
+                  : "border-r border-gray-100 last:border-r-0",
               )}
               style={{ width: cellWidth }}
               title={
                 statusType === "null"
                   ? undefined
-                  : t("statusCellTooltip", {
-                      minute: idx + 1,
-                      level: STATUS_TYPE_I18N_KEY[statusType],
-                    })
+                  : isNewCycleCell
+                    ? t(STATUS_TYPE_I18N_KEY["normal"]) || t("newCycle")
+                    : t("statusCellTooltip", {
+                        minute: idx + 1,
+                        level: STATUS_TYPE_I18N_KEY[statusType],
+                      })
               }
             />
           );
         })}
-
-        {/* Last cell - normal color for new cycle indicator */}
-        <div
-          className={cn(
-            hasData && alertLevelArrays?.length ? STATUS_COLORS.normal : "bg-white",
-            "h-full border-l border-dashed border-gray-100",
-          )}
-          style={{ width: cellWidth }}
-          // title={t("newCycle") || "New Cycle"}
-          title={t(STATUS_TYPE_I18N_KEY["normal"]) || t("newCycle")}
-        />
       </div>
     </div>
   );
