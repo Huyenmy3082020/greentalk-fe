@@ -1,10 +1,11 @@
 {
   "pointGroup": "Nhóm điểm",
   "search": "Tìm kiếm",
-  "groupId": "Mã nhóm",
+  "groupId": "ID",
   "groupName": "Tên nhóm",
-  "groupKind": "Loại nhóm",
-  "notes": "Ghi chú",
+  "groupKind": "Phân loại",
+  "registeredPointCount": "Số điểm đăng ký",
+  "notes": "Mô tả",
   "fields": {
     "groupType": "Loại nhóm",
     "mainGroup": "Nhóm chính",
@@ -34,8 +35,8 @@
     "unit": "Đơn vị",
     "dataType": "Loại dữ liệu"
   },
-
   "title": "Thông tin nhóm",
+  "titleEdit": "Cập nhật nhóm điểm",
   "pointRegistrationTitle": "Thông tin đăng ký điểm",
   "labels": {
     "pointGroupSelect": "Chọn nhóm điểm",

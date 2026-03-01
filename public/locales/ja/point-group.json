@@ -1,10 +1,11 @@
 {
   "pointGroup": "ポイントグループ",
   "search": "検索",
-  "groupId": "グループID",
+  "groupId": "ID",
   "groupName": "グループ名",
-  "groupKind": "グループ種別",
-  "notes": "備考",
+  "groupKind": "種類",
+  "registeredPointCount": "登録ポイント数",
+  "notes": "説明",
   "fields": {
     "groupType": "グループ種類",
     "mainGroup": "メイングループ名",
@@ -36,6 +37,7 @@
     "empty": "データがありません"
   },
   "title": "ポイントグループ編集",
+  "titleEdit": "ポイントグループ更新",
   "pointRegistrationTitle": "ポイント登録情報",
   "labels": {
     "pointGroupSelect": "ポイントグループ選択",
