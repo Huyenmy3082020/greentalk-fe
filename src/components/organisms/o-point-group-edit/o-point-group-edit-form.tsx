@@ -12,6 +12,7 @@ import { H6 } from "@/components/atoms/a-typography";
 import { Card, CardContent } from "@/components/ui/card";
 import { FieldGroup } from "@/components/ui/field";
 import { useI18nForm } from "@/hooks";
+
 interface Props {
   mode: "register" | "edit";
 }
@@ -36,21 +37,25 @@ export const OPointGroupForm = ({ mode }: Props) => {
     // TODO: handle submit
   };
 
+  /** Title changes based on mode: register vs edit */
+  const pageTitle = mode === "edit" ? t("titleEdit") : t("title");
+
   return (
     <div>
-      <H6 className="mb-4">{t("title")}</H6>
+      <H6 className="mb-4">{pageTitle}</H6>
 
       <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
         {/* ===== BASIC FORM ===== */}
         <Card>
-          <CardContent className="px-4 py-6">
+          <CardContent className="px-4">
             <FieldGroup className="gap-4">
-              <OPointGroupBasicFields form={form} />
+              <OPointGroupBasicFields form={form} mode={mode} />
 
               <OPointGroupParentSelect form={form} disabled={groupType === "main"} />
             </FieldGroup>
           </CardContent>
         </Card>
+
         {mode === "edit" && <OPointGroupInformation />}
 
         <OPointGroupActions />

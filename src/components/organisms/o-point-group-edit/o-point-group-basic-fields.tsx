@@ -7,35 +7,48 @@ import { AField, AFieldError } from "@/components/atoms/a-field";
 import { AInput } from "@/components/atoms/a-input";
 import { ARadioGroup } from "@/components/atoms/a-radio-group";
 import { ATextarea } from "@/components/atoms/a-textarea";
-import { Subtitle1 } from "@/components/atoms/a-typography";
+import { Content1, Subtitle1 } from "@/components/atoms/a-typography";
 
 interface Props {
   form: UseFormReturn<PointGroupFormData>;
+  mode: "register" | "edit";
 }
 
-export const OPointGroupBasicFields = ({ form }: Props) => {
+export const OPointGroupBasicFields = ({ form, mode }: Props) => {
   const { t } = useTranslation("point-group");
+
+  const groupTypeValue = form.watch("groupType");
+
+  /** Maps groupType value to its display label */
+  const groupTypeLabel = groupTypeValue === "main" ? t("fields.mainGroup") : t("fields.subGroup");
 
   return (
     <>
-      <Controller
-        name="groupType"
-        control={form.control}
-        render={({ field }) => (
-          <AField className="grid grid-cols-[120px_1fr]">
-            <Subtitle1>{t("fields.groupType")} :</Subtitle1>
-            <ARadioGroup
-              value={field.value}
-              onValueChange={field.onChange}
-              items={[
-                { id: "main", value: "main", label: t("fields.mainGroup") },
-                { id: "sub", value: "sub", label: t("fields.subGroup") },
-              ]}
-              className="grid-cols-2 gap-6 w-max!"
-            />
-          </AField>
-        )}
-      />
+      {mode === "edit" ? (
+        <div className="flex items-center gap-8">
+          <Subtitle1>{t("fields.groupType")}:</Subtitle1>
+          <Content1>{groupTypeLabel}</Content1>
+        </div>
+      ) : (
+        <Controller
+          name="groupType"
+          control={form.control}
+          render={({ field }) => (
+            <AField className="grid grid-cols-[120px_1fr]">
+              <Subtitle1>{t("fields.groupType")} :</Subtitle1>
+              <ARadioGroup
+                value={field.value}
+                onValueChange={field.onChange}
+                items={[
+                  { id: "main", value: "main", label: t("fields.mainGroup") },
+                  { id: "sub", value: "sub", label: t("fields.subGroup") },
+                ]}
+                className="grid-cols-2 gap-6 w-max!"
+              />
+            </AField>
+          )}
+        />
+      )}
 
       <Controller
         name="groupName"

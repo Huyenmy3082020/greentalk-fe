@@ -1,7 +1,7 @@
 import { SquarePenIcon, Trash2Icon } from "lucide-react";
 import { Link } from "react-router";
 
-import type { PointGroupList } from "@/types";
+import type { PointGroupInfoResponse } from "@/types";
 import type { ColumnDef } from "@tanstack/react-table";
 import type { TFunction } from "i18next";
 
@@ -12,15 +12,18 @@ import { ATree } from "@/components/atoms/a-tree";
 import { Body2 } from "@/components/atoms/a-typography";
 import { ROUTES, serializeUrl, TABLE_CONFIG } from "@/lib/configs";
 
+/** Default group (ID = 0) cannot be edited or deleted */
+const DEFAULT_GROUP_ID = 0;
+
 interface GetOPointGroupTableColumnProps {
   t: TFunction;
-  setRowsAction: (rowsAction: ATableRowAction<PointGroupList>) => void;
+  setRowsAction: (rowsAction: ATableRowAction<PointGroupInfoResponse>) => void;
 }
 
 export function getOPointGroupTableColumn({
   t,
   setRowsAction,
-}: GetOPointGroupTableColumnProps): ColumnDef<PointGroupList>[] {
+}: GetOPointGroupTableColumnProps): ColumnDef<PointGroupInfoResponse>[] {
   return [
     {
       id: "select",
@@ -50,46 +53,9 @@ export function getOPointGroupTableColumn({
 
     {
       accessorKey: "groupId",
-      minSize: 120,
+      maxSize: 70,
       header: ({ column }) => <ATableColumnHeader column={column} label={t("groupId")} />,
       cell: ({ row }) => <Body2>{row.original.groupId ?? TABLE_CONFIG.cellEmpty}</Body2>,
-    },
-
-    {
-      accessorKey: "groupName",
-      minSize: 260,
-      header: ({ column }) => <ATableColumnHeader column={column} label={t("groupName")} />,
-      cell: ({ row }) => {
-        const { groupId, groupName, children } = row.original;
-
-        if (children && children.length > 0) {
-          return (
-            <ATree
-              items={[
-                {
-                  id: groupId,
-                  label: (
-                    <div className="flex items-center gap-2">
-                      <Body2>{groupName}</Body2>
-                      <Link
-                        to={serializeUrl(ROUTES.DASHBOARD.UTILITY.POINT_GROUP_EDIT, {
-                          gid: groupId,
-                        })}
-                      >
-                        <SquarePenIcon className="size-5 text-primary" />
-                      </Link>
-                    </div>
-                  ),
-                  children: children.map((child) => ({
-                    id: child.groupId,
-                    label: <Body2>{child.groupName}</Body2>,
-                  })),
-                },
-              ]}
-            />
-          );
-        }
-      },
     },
 
     {
@@ -100,14 +66,73 @@ export function getOPointGroupTableColumn({
     },
 
     {
-      accessorKey: "notes",
+      accessorKey: "groupName",
+      minSize: 260,
+      header: ({ column }) => <ATableColumnHeader column={column} label={t("groupName")} />,
+      cell: ({ row }) => {
+        const { groupId, groupName, registerPointList } = row.original;
+        const isDefaultGroup = groupId === DEFAULT_GROUP_ID;
+
+        const editLink = !isDefaultGroup ? (
+          <Link
+            to={serializeUrl(ROUTES.DASHBOARD.UTILITY.POINT_GROUP_EDIT, {
+              gid: String(groupId),
+            })}
+          >
+            <SquarePenIcon className="size-5 text-primary" />
+          </Link>
+        ) : null;
+
+        if (registerPointList && registerPointList.length > 0) {
+          return (
+            <ATree
+              items={[
+                {
+                  id: String(groupId),
+                  label: (
+                    <div className="flex items-center gap-2">
+                      <Body2>{groupName}</Body2>
+                      {editLink}
+                    </div>
+                  ),
+                  children: registerPointList.map((child) => ({
+                    id: String(child.pointId),
+                    label: <Body2>{child.pointName}</Body2>,
+                  })),
+                },
+              ]}
+            />
+          );
+        }
+
+        return (
+          <div className="flex items-center gap-2">
+            <Body2>{groupName}</Body2>
+            {editLink}
+          </div>
+        );
+      },
+    },
+
+    {
+      accessorKey: "registerPointNumber",
+      minSize: 180,
+      enableSorting: true,
+      header: ({ column }) => (
+        <ATableColumnHeader column={column} label={t("registeredPointCount")} />
+      ),
+      cell: ({ row }) => (
+        <Body2>{row.original.registerPointNumber || TABLE_CONFIG.cellEmpty}</Body2>
+      ),
+    },
+
+    {
+      accessorKey: "note",
       minSize: 300,
       enableSorting: false,
       header: ({ column }) => <ATableColumnHeader column={column} label={t("notes")} />,
       cell: ({ row }) => (
-        <Body2 className="whitespace-pre-line">
-          {row.original.notes || TABLE_CONFIG.cellEmpty}
-        </Body2>
+        <Body2 className="whitespace-pre-line">{row.original.note || TABLE_CONFIG.cellEmpty}</Body2>
       ),
     },
     {
@@ -118,6 +143,11 @@ export function getOPointGroupTableColumn({
       enableHiding: false,
       maxSize: 64,
       cell: ({ row }) => {
+        const isDefaultGroup = row.original.groupId === DEFAULT_GROUP_ID;
+
+        /** Default group cannot be deleted */
+        if (isDefaultGroup) return null;
+
         return (
           <div className="flex items-center justify-end">
             <AButton

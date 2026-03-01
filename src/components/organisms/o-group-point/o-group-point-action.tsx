@@ -1,52 +1,57 @@
 import React from "react";
 import { useTranslation } from "react-i18next";
 
-import type { PointGroupList } from "@/types";
+import type { GroupMasterResponse, PointGroupInfoResponse } from "@/types";
 import type { Table } from "@tanstack/react-table";
 
 import { AButton, AButtonCreate } from "@/components/atoms/a-button";
 import { ASelect } from "@/components/atoms/a-select";
 
-const POINT_TYPE_OPTIONS = [
-  { label: "Analog", value: "ANALOG" },
-  { label: "Digital", value: "DIGITAL" },
-  { label: "Counter", value: "COUNTER" },
-  { label: "Status", value: "STATUS" },
-];
-
 interface OPointGroupToolbarActionsProps {
-  table: Table<PointGroupList>;
+  table: Table<PointGroupInfoResponse>;
   onClickCreate?: () => void;
-  onApply?: () => void;
+  onSearch?: (groupId: number | undefined) => void;
+  mainGroups?: GroupMasterResponse[];
 }
 export const OPointGroupToolbarActions = ({
-  table,
+  table: _table,
   onClickCreate,
-  onApply,
+  onSearch,
+  mainGroups = [],
 }: OPointGroupToolbarActionsProps) => {
   const { t } = useTranslation("point-group");
-  const column = table.getColumn("groupKind");
 
-  const [draftGroupKind, setDraftGroupKind] = React.useState<string | undefined>(
-    column?.getFilterValue() as string | undefined,
+  /** Map main groups from API to select options */
+  const groupOptions = React.useMemo(
+    () =>
+      mainGroups.map((group) => ({
+        label: group.name,
+        value: String(group.id),
+      })),
+    [mainGroups],
   );
+
+  const [draftGroupId, setDraftGroupId] = React.useState<string | undefined>(undefined);
 
   return (
     <div className="flex items-center justify-between mb-4">
       <div className="flex items-center gap-2">
         <ASelect
-          id="groupKind"
-          options={POINT_TYPE_OPTIONS}
+          id="groupId"
+          options={groupOptions}
           placeholder={t("pointGroup")}
-          value={draftGroupKind}
-          onChange={(value) => setDraftGroupKind(value)}
+          value={draftGroupId}
+          onChange={(value) => setDraftGroupId(value)}
+          classNames={{
+            wrapper: "lg:w-[350px]",
+          }}
           size={"lg"}
         />
 
         <AButton
           onClick={() => {
-            column?.setFilterValue(draftGroupKind);
-            onApply?.();
+            const groupId = draftGroupId ? Number(draftGroupId) : undefined;
+            onSearch?.(groupId);
           }}
         >
           {t("search")}

@@ -1,10 +1,11 @@
 {
   "pointGroup": "Point Group",
   "search": "Search",
-  "groupId": "Group ID",
+  "groupId": "ID",
   "groupName": "Group Name",
-  "groupKind": "Group Kind",
-  "notes": "Notes",
+  "groupKind": "Group Type",
+  "registeredPointCount": "Number Of Registered Point",
+  "notes": "Description",
   "fields": {
     "groupType": "Group Type",
     "mainGroup": "Main Group",
@@ -36,6 +37,7 @@
     "empty": "No Data"
   },
   "title": "Point Group Information",
+  "titleEdit": "Update Point Group",
   "pointRegistrationTitle": "Point Registration Information",
   "labels": {
     "pointGroupSelect": "Point Group Select",

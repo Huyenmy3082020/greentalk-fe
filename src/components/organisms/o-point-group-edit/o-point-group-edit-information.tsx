@@ -4,7 +4,7 @@ import { useNavigate } from "react-router";
 import { OPointGroupTable } from "./o-point-group-edit-table";
 
 import { AButton } from "@/components/atoms/a-button";
-import { H6, Subtitle1 } from "@/components/atoms/a-typography";
+import { Content1, H6 } from "@/components/atoms/a-typography";
 import { ROUTES } from "@/lib/configs";
 import { usePointGroupPointsQuery } from "@/services/hooks";
 
@@ -18,15 +18,11 @@ export const OPointGroupInformation = () => {
   };
   const { data, isLoading } = usePointGroupPointsQuery();
   return (
-    <div className="space-y-3">
-      <div className="flex items-start justify-between">
-        <div className="space-y-1">
-          <H6 className="font-semibold">{t("information.title", {})}</H6>
+    <div className="space-y-2">
+      <H6>{t("information.title")}</H6>
 
-          <Subtitle1 className="font-normal text-muted-foreground">
-            {t("information.description")}
-          </Subtitle1>
-        </div>
+      <div className="flex items-center justify-between">
+        <Content1 className="text-secondary-foreground">{t("information.description")}</Content1>
 
         <AButton
           type="button"
@@ -35,7 +31,7 @@ export const OPointGroupInformation = () => {
           className="text-primary border-primary"
           onClick={handeOnConnect}
         >
-          {t("actions.relationSetting", {})}
+          {t("actions.relationSetting")}
         </AButton>
       </div>
 

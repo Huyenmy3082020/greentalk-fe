@@ -2,13 +2,6 @@ export type PointGroup = {
   id: number;
   name: string;
 };
-export type PointGroupList = {
-  groupId: string;
-  groupKind: string;
-  groupName: string;
-  notes: string;
-  children?: PointGroupList[];
-};
 export type PointGroupFormData = {
   groupType: "main" | "sub";
   groupName: string;
@@ -26,4 +19,95 @@ export interface PointTableRow {
   pointName: string;
   dataType: string;
   unit: string;
+}
+
+/** Request body for create/update point group */
+export interface PointGroupRegistrationRequest {
+  groupId?: number;
+  groupKind?: string;
+  groupName: string;
+  note?: string;
+  mainGroupId?: number;
+  upperGroupId?: number;
+  delete?: string;
+}
+
+/** Response from create/update point group */
+export interface PointGroupRegistrationResponse {
+  groupId: number;
+  groupKind: string;
+  groupName: string;
+  note: string;
+  mainGroupId: number;
+  upperGroupId: number;
+  delete: string;
+}
+
+/** Request body for registering points to a group */
+export interface PointListRegisterRequest {
+  groupId: number;
+  pointIds: number[];
+}
+
+/** Query params for searching point groups */
+export interface PointGroupSearchParams {
+  groupId?: number;
+  groupName?: string;
+}
+
+/** Response item from point group search */
+export interface PointGroupInfoResponse {
+  groupId: number;
+  groupKind: string;
+  groupName: string;
+  registerPointNumber: number;
+  delete: number;
+  registerPointList: PointInfoResponse[];
+  note: string;
+}
+
+/** Query params for getting upper groups */
+export interface PointGroupUpperGroupsParams {
+  mainGroupId?: number;
+  groupId?: number;
+  create?: boolean;
+}
+
+/** Group master response (used for main groups and upper groups) */
+export interface GroupMasterResponse {
+  id: number;
+  name: string;
+}
+
+/** Query params for getting point register list */
+export interface PointRegisterListParams {
+  groupId: number;
+  pointName?: string;
+  dataTypeNumber?: number;
+}
+
+/** Response item from point register list */
+export interface GroupPointResponse {
+  pointId: number;
+  pointName: string;
+  pointType: string;
+  pointUnit: string;
+}
+
+/** Point info response */
+export interface PointInfoResponse {
+  pointId: number;
+  pointName: string;
+}
+
+/** Query params for getting main groups */
+export interface PointGroupMainGroupsParams {
+  create?: boolean;
+  groupId?: number;
+}
+
+/** Data type response from point-group/get-data-type-list */
+export interface PointGroupDataTypeResponse {
+  dataTypeNumber: number;
+  dataTypeName: string;
 }

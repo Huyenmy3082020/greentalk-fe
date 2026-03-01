@@ -17,6 +17,10 @@ import type {
   GraphicGetPointStatusParam,
   MGRealtimeGraphInfoQueryParams,
   GraphicListQuery,
+  PointGroupSearchParams,
+  PointGroupUpperGroupsParams,
+  PointGroupMainGroupsParams,
+  PointRegisterListParams,
 } from "@/types";
 import type { AlarmFilterQuery } from "@/types/alarm.type";
 
@@ -48,6 +52,8 @@ import type { AlarmFilterQuery } from "@/types/alarm.type";
  *    DETAIL: (id: string) => ['user', 'detail', id] as const,
  * }
  */
+const POINT_GROUP_KEY = "point-group" as const;
+
 export const QUERY_KEYS = {
   AUTH: {
     MENU: ["auth", "menu"] as const,
@@ -100,8 +106,20 @@ export const QUERY_KEYS = {
     GET_DETAIL: (cyclePatternId: string) => ["cycle-pattern", "detail", cyclePatternId] as const,
   },
   POINT_GROUP: {
-    GET_LIST: ["point-group", "lists"] as const,
-    GET_POINTS: ["point-group", "points"] as const,
+    GET_LIST: [POINT_GROUP_KEY, "lists"] as const,
+    GET_POINTS: [POINT_GROUP_KEY, "points"] as const,
+    SEARCH: (params?: PointGroupSearchParams) =>
+      [POINT_GROUP_KEY, "search", { ...params }] as const,
+    GET_UPPER_GROUPS: (params?: PointGroupUpperGroupsParams) =>
+      [POINT_GROUP_KEY, "upper-groups", { ...params }] as const,
+    GET_POINT_REGISTER_LIST: (params: PointRegisterListParams) =>
+      [POINT_GROUP_KEY, "point-register-list", { ...params }] as const,
+    GET_POINT_LIST: (groupId: number) => [POINT_GROUP_KEY, "point-list", groupId] as const,
+    GET_MAIN_GROUPS: (params?: PointGroupMainGroupsParams) =>
+      [POINT_GROUP_KEY, "main-groups", { ...params }] as const,
+    GET_SUB_GROUP_LIST: (groupId: number) => [POINT_GROUP_KEY, "sub-group-list", groupId] as const,
+    GET_DATA_TYPE_LIST: [POINT_GROUP_KEY, "data-type-list"] as const,
+    DETAIL: (groupId: number) => [POINT_GROUP_KEY, "detail", groupId] as const,
   },
   DATA_TYPE: {
     GET_LIST: ["data-type", "lists"] as const,
