@@ -1,6 +1,6 @@
 {
   "title": "Biểu đồ xu hướng",
-  "lastUpdated": "Cập nhật lần cuối",
+  "lastUpdated": "Ngày sửa đổi cuối cùng",
   "displayTime": "Thời gian hiển thị",
   "current": "Hiện tại",
   "past": "Quá khứ",
@@ -12,8 +12,8 @@
   "scale": "Thang đo",
   "auto": "Tự động",
   "manual": "Thủ công",
-  "maxValue": "Giá trị lớn nhất",
-  "minValue": "Giá trị nhỏ nhất",
+  "maxValue": "Tối đa",
+  "minValue": "Tối thiểu",
   "graduation": "Vạch chia",
   "byPoint": "Theo điểm",
   "byUnit": "Theo đơn vị",
@@ -24,6 +24,8 @@
   "validation": {
     "maxLength": "Tối đa không quá 7 ký tự",
     "integerOnly": "Vui lòng chỉ nhập số nguyên",
-    "invalidValue": "Vui lòng kiểm tra lại giá trị nhập"
-  }
+    "invalidValue": "Vui lòng kiểm tra lại giá trị nhập",
+    "maxGreaterThanMin": "Giá trị lớn nhất phải lớn hơn giá trị nhỏ nhất."
+  },
+  "noPointSelected": "Chưa chọn điểm nào."
 }

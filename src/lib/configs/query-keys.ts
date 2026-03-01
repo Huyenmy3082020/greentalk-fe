@@ -132,6 +132,9 @@ export const QUERY_KEYS = {
     GET_DEMAND_INFO: ["demand-30-60", "demand-info"] as const,
     GET_OLD_CYCLE_DEMAND: ["demand-30-60", "old-cycle-demand"] as const,
   },
+  TREND_GRAPH: {
+    GET_TREND_DATA: ["trend-graph", "trend-data"] as const,
+  },
   OFFICIAL_DEMAND: {
     GET_BASE: (pathParams: ODPathParams) => ["simple-demand", "base", { ...pathParams }] as const,
     GET_ANTICIPATION: (pathParams: ODPathParams) =>

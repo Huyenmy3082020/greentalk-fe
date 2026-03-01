@@ -1,6 +1,6 @@
 import { zodResolver } from "@hookform/resolvers/zod";
 import Highcharts from "highcharts/highstock";
-import { useCallback, useEffect, useMemo, useRef } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Controller, useForm } from "react-hook-form";
 import { useTranslation } from "react-i18next";
 import { z } from "zod";
@@ -81,12 +81,20 @@ const buildYAxes = (
           x: isRight ? 20 : -20,
           style: { color: s.color, fontSize: "12px" },
         },
-        labels: { style: { color: s.color, fontSize: "12px" } },
+        labels: {
+          align: isRight ? "left" : "right",
+          x: isRight ? 8 : -8,
+          style: { color: s.color, fontSize: "12px" },
+          y: 4,
+        },
         opposite: isRight,
         offset: sideCount * AXIS_OFFSET,
         max: maxScale,
         min: minScale,
-        gridLineWidth: 1,
+        tickAmount: 6,
+        startOnTick: true,
+        endOnTick: true,
+        gridLineWidth: axisIdx === 0 ? 1 : 0,
         gridLineDashStyle: "Solid",
         gridLineColor: "#e5e7eb",
         lineWidth: 0,
@@ -113,12 +121,20 @@ const buildYAxes = (
         x: isRight ? 20 : -20,
         style: { color: s.color, fontSize: "12px" },
       },
-      labels: { style: { color: s.color, fontSize: "12px" } },
+      labels: {
+        align: isRight ? "left" : "right",
+        x: isRight ? 20 : -20,
+        style: { color: s.color, fontSize: "12px" },
+        y: 4,
+      },
       opposite: isRight,
       offset: sideCount * AXIS_OFFSET,
       max: maxScale,
       min: minScale,
-      gridLineWidth: 1,
+      tickAmount: 6,
+      startOnTick: true,
+      endOnTick: true,
+      gridLineWidth: index === 0 ? 1 : 0,
       gridLineDashStyle: "Solid",
       gridLineColor: "#e5e7eb",
       lineWidth: 0,
@@ -151,10 +167,17 @@ const getTrendChartOptions = (
   const marginLeft = Math.max(60, leftAxesCount * AXIS_OFFSET + 30);
   const marginRight = Math.max(60, rightAxesCount * AXIS_OFFSET + 30);
 
+  // When points are selected but data arrays are empty, draw flat Y=0 lines
+  const now = Date.now();
+  const emptyFallbackData: [number, number][] = [
+    [now - 5 * 60 * 1000, 0],
+    [now, 0],
+  ];
+
   const mainSeries: Highcharts.SeriesOptionsType[] = seriesData.map((s, i) => ({
     type: "spline" as const,
     name: s.name,
-    data: s.data,
+    data: s.data.length > 0 ? s.data : emptyFallbackData,
     color: s.color,
     visible: s.hasData,
     yAxis: yAxisMapping[i],
@@ -181,6 +204,9 @@ const getTrendChartOptions = (
 
   const series: Highcharts.SeriesOptionsType[] = [...mainSeries, ...naSeries];
 
+  // Check if any series has actual data points
+  const hasAnyData = seriesData.some((s) => s.data.length > 0 || s.naData.length > 0);
+
   return {
     chart: {
       type: "spline",
@@ -191,6 +217,7 @@ const getTrendChartOptions = (
       marginLeft,
       marginRight,
       animation: false,
+      alignTicks: true,
       zooming: { mouseWheel: { enabled: false } },
     },
     title: { text: undefined },
@@ -205,8 +232,26 @@ const getTrendChartOptions = (
         format: "{value:%H:%M}",
         style: { color: "#475569", fontSize: "12px" },
       },
+      minRange: 300000,
+      dateTimeLabelFormats: {
+        // Format hiển thị giờ trên vạch chia
+        second: "%H:%M:%S", // Nếu khoảng cách rất nhỏ (giây)
+        minute: "%H:%M", // Nếu khoảng cách lớn hơn (phút)
+      },
+      ...(hasAnyData
+        ? {}
+        : {
+            min: now - 5 * 60 * 1000,
+            max: now,
+            labels: { enabled: false },
+            tickLength: 0,
+          }),
     },
-    yAxis: yAxes,
+    yAxis: yAxes.map((axis, idx) => ({
+      ...axis,
+      ...(hasAnyData ? {} : { min: 0, max: 100 }),
+      ...(idx > 0 ? { linkedTo: 0 } : {}),
+    })),
     plotOptions: {
       spline: {
         marker: { enabled: false },
@@ -233,7 +278,7 @@ const getTrendChartOptions = (
           if (p.series.name.endsWith("N/A")) return;
           const matchedSeries = seriesData.find((s) => s.name === p.series.name);
           const unit = matchedSeries?.unit ?? "";
-          const value = p.y !== null && p.y !== undefined ? Highcharts.numberFormat(p.y, 3) : "N/A";
+          const value = p.y !== null && p.y !== undefined ? String(p.y) : "N/A";
           html += `<tr>
             <td><span style="color:${p.series.color};font-size:14px">●</span></td>
             <td style="padding-right:12px;color:#475569;font-size:12px">${p.series.name}</td>
@@ -282,6 +327,7 @@ export const OTrendGraphChart = ({
 }: OTrendGraphChartProps) => {
   const { t } = useTranslation("trend-graph");
   const chartRef = useRef<HighchartsReact.RefObject | null>(null);
+  const [hiddenSeries, setHiddenSeries] = useState<Set<number>>(new Set());
 
   const {
     scaleMode,
@@ -318,29 +364,45 @@ export const OTrendGraphChart = ({
     { value: "byUnit", label: t("byUnit") },
   ];
 
-  const allSeriesEmpty = seriesData.length === 0 || seriesData.every((s) => !s.hasData);
-
   // Zod schema for scale inputs
   const scaleSchema = useMemo(
     () =>
-      z.object({
-        maxValue: z
-          .string()
-          .refine((v) => v.trim() === "" || v.length <= 7, t("validation.maxLength"))
-          .refine((v) => v.trim() === "" || /^-?\d+$/.test(v.trim()), t("validation.integerOnly"))
-          .refine(
-            (v) => v.trim() === "" || Number.isFinite(Number(v)),
-            t("validation.invalidValue"),
-          ),
-        minValue: z
-          .string()
-          .refine((v) => v.trim() === "" || v.length <= 7, t("validation.maxLength"))
-          .refine((v) => v.trim() === "" || /^-?\d+$/.test(v.trim()), t("validation.integerOnly"))
-          .refine(
-            (v) => v.trim() === "" || Number.isFinite(Number(v)),
-            t("validation.invalidValue"),
-          ),
-      }),
+      z
+        .object({
+          maxValue: z
+            .string()
+            .refine((v) => v.trim() === "" || v.length <= 7, t("validation.maxLength"))
+            .refine((v) => v.trim() === "" || /^-?\d+$/.test(v.trim()), t("validation.integerOnly"))
+            .refine(
+              (v) => v.trim() === "" || Number.isFinite(Number(v)),
+              t("validation.invalidValue"),
+            ),
+          minValue: z
+            .string()
+            .refine((v) => v.trim() === "" || v.length <= 7, t("validation.maxLength"))
+            .refine((v) => v.trim() === "" || /^-?\d+$/.test(v.trim()), t("validation.integerOnly"))
+            .refine(
+              (v) => v.trim() === "" || Number.isFinite(Number(v)),
+              t("validation.invalidValue"),
+            ),
+        })
+        .superRefine((data, ctx) => {
+          const maxTrimmed = data.maxValue.trim();
+          const minTrimmed = data.minValue.trim();
+          if (
+            maxTrimmed !== "" &&
+            minTrimmed !== "" &&
+            Number.isFinite(Number(maxTrimmed)) &&
+            Number.isFinite(Number(minTrimmed)) &&
+            Number(maxTrimmed) <= Number(minTrimmed)
+          ) {
+            ctx.addIssue({
+              code: z.ZodIssueCode.custom,
+              message: t("validation.invalidValue"),
+              path: ["minValue"],
+            });
+          }
+        }),
     [t],
   );
 
@@ -350,29 +412,28 @@ export const OTrendGraphChart = ({
     defaultValues: { maxValue, minValue },
   });
 
-  // Sync form values → Zustand store
+  // Sync form values → Zustand store & trigger cross-field validation
   useEffect(() => {
     const subscription = scaleForm.watch((values) => {
       if (values.maxValue !== undefined) setMaxValue(values.maxValue);
       if (values.minValue !== undefined) setMinValue(values.minValue);
+      // Trigger full schema validation (including superRefine max > min)
+      scaleForm.trigger();
     });
     return () => subscription.unsubscribe();
   }, [scaleForm, setMaxValue, setMinValue]);
 
-  // Reset form when switching to auto mode
-  useEffect(() => {
-    if (!isManual) {
-      scaleForm.reset({ maxValue: "", minValue: "" });
-    }
-  }, [isManual, scaleForm]);
-
+  // Options without scale — scale is applied imperatively via applyScaleToChart
+  // to avoid full chart re-render (and progressive layout shrinking) on every keystroke
   const options = useMemo(
-    () => getTrendChartOptions(seriesData, yGroupMode, maxScale, minScale),
-    [seriesData, yGroupMode, maxScale, minScale],
+    () => getTrendChartOptions(seriesData, yGroupMode, null, null),
+    [seriesData, yGroupMode],
   );
 
   /**
-   * Apply max/min to all Y-axes without full chart redraw.
+   * Apply max/min to all Y-axes using setExtremes (not axis.update).
+   * setExtremes only changes the data range without triggering full axis reconfiguration,
+   * preventing progressive chart shrinking from repeated layout recalculations.
    * Skips navigator axis.
    */
   const applyScaleToChart = useCallback(() => {
@@ -382,7 +443,7 @@ export const OTrendGraphChart = ({
       const axis = chart.yAxis[i];
       const isNavigator = axis.userOptions?.className?.includes("highcharts-navigator");
       if (isNavigator) continue;
-      axis.update({ max: maxScale, min: minScale }, false);
+      axis.setExtremes(minScale ?? undefined, maxScale ?? undefined, false);
     }
     chart.redraw();
   }, [maxScale, minScale]);
@@ -418,59 +479,89 @@ export const OTrendGraphChart = ({
   );
 
   /**
-   * Handle chart zoom by number of minutes.
-   * If minutes = 0, zoom out to show all data.
-   *
+   * Apply zoom to chart via imperative Highcharts API (no state change).
+   * Called from useEffect AFTER render completes to avoid conflicts.
    * @param minutes - Number of minutes to zoom (0 = ALL)
    */
-  const handleZoom = (minutes: number) => {
-    setActiveZoom(minutes);
+  const applyZoom = useCallback((minutes: number) => {
     const chart = chartRef.current?.chart;
     if (!chart) return;
 
     const xAxis = chart.xAxis[0];
-
-    // Tick interval mapping: zoom level → label spacing
-    const tickIntervalMap: Record<number, number | undefined> = {
-      5: 30 * 1000, // 30 seconds
-      10: 60 * 1000, // 1 minute
-      30: 5 * 60 * 1000, // 5 minutes
-      0: undefined, // ALL → auto
-    };
-
-    const tickInterval = tickIntervalMap[minutes];
-    const labelFormat = minutes === 5 ? "{value:%H:%M:%S}" : "{value:%H:%M}";
-
-    xAxis.update(
-      {
-        tickInterval: tickInterval,
-        labels: {
-          format: labelFormat,
-          style: { color: "#475569", fontSize: "12px" },
-        },
-      },
-      false,
-    );
+    if (!xAxis) return;
 
     if (minutes === 0) {
+      // ALL: reset zoom, let Highcharts auto-calculate tick interval
+      xAxis.update(
+        {
+          tickInterval: undefined,
+          labels: {
+            format: "{value:%H:%M}",
+            style: { color: "#475569", fontSize: "12px" },
+          },
+        },
+        false,
+      );
       chart.zoomOut();
     } else {
+      // Zoom to last N minutes
       const extremes = xAxis.getExtremes();
       const max = extremes.dataMax ?? extremes.max ?? 0;
-      xAxis.setExtremes(max - minutes * 60 * 1000, max);
+      if (max <= 0) return;
+
+      const min = max - minutes * 60 * 1000;
+
+      // Tick interval mapping: zoom level → label spacing
+      const tickIntervalMap: Record<number, number> = {
+        5: 30 * 1000, // 30 seconds
+        10: 60 * 1000, // 1 minute
+        30: 5 * 60 * 1000, // 5 minutes
+      };
+      const tickInterval = tickIntervalMap[minutes] ?? 60 * 1000;
+      const labelFormat = minutes === 5 ? "{value:%H:%M:%S}" : "{value:%H:%M}";
+
+      // Set extremes first (no redraw)
+      xAxis.setExtremes(min, max, false);
+
+      // Then update axis config with redraw to render labels correctly
+      // Use minTickInterval (not tickInterval) so Highcharts auto-spaces
+      // labels wider when chart area is narrow, preventing overlap
+      xAxis.update(
+        {
+          tickInterval: undefined,
+          minTickInterval: tickInterval,
+          labels: {
+            format: labelFormat,
+            style: { color: "#475569", fontSize: "12px" },
+          },
+        },
+        true,
+      );
     }
-  };
+  }, []);
 
   /**
-   * Apply initial zoom after chart mounts so the navigator,
-   * scrollbar, and chart view are in sync with the active zoom button.
+   * Handle zoom button click — only sets state.
+   * The actual chart manipulation is done by the useEffect below.
+   * @param minutes - Number of minutes to zoom (0 = ALL)
+   */
+  const handleZoom = useCallback(
+    (minutes: number) => {
+      setActiveZoom(minutes);
+    },
+    [setActiveZoom],
+  );
+
+  /**
+   * Apply zoom AFTER render completes whenever activeZoom or seriesData changes.
+   * Uses setTimeout to ensure the chart has been fully rendered by Highcharts.
    */
   useEffect(() => {
     const timer = setTimeout(() => {
-      handleZoom(activeZoom);
-    }, 100);
+      applyZoom(activeZoom);
+    }, 150);
     return () => clearTimeout(timer);
-  }, [seriesData]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [activeZoom, seriesData, applyZoom]);
 
   return (
     <div className="space-y-3">
@@ -482,7 +573,7 @@ export const OTrendGraphChart = ({
             value={scaleMode}
             onChange={handleScaleModeChange}
             size="md"
-            className="w-[180px] bg-background-secondary"
+            className="w-[250px]"
             classNames={{ wrapper: "w-auto" }}
           />
           <Controller
@@ -494,7 +585,7 @@ export const OTrendGraphChart = ({
                   {...field}
                   label={t("maxValue")}
                   variant="md"
-                  className="w-[120px] bg-background-secondary"
+                  className="w-[120px]"
                   classNames={{ wrapper: "w-auto" }}
                   maxLength={7}
                   disabled={!isManual}
@@ -509,20 +600,26 @@ export const OTrendGraphChart = ({
             control={scaleForm.control}
             name="minValue"
             render={({ field, fieldState }) => (
-              <AField data-invalid={fieldState.invalid} className="gap-1 w-auto">
-                <AInput
-                  {...field}
-                  label={t("minValue")}
-                  variant="md"
-                  className="w-[120px] bg-background-secondary"
-                  classNames={{ wrapper: "w-auto" }}
-                  maxLength={7}
-                  disabled={!isManual}
-                  placeholder={isManual ? "Min" : ""}
-                  aria-invalid={fieldState.invalid}
-                />
-                {fieldState.error && <AFieldError>{fieldState.error.message}</AFieldError>}
-              </AField>
+              <div className="flex items-center gap-2">
+                <AField data-invalid={fieldState.invalid} className="gap-1 w-auto">
+                  <AInput
+                    {...field}
+                    label={t("minValue")}
+                    variant="md"
+                    className="w-[120px]"
+                    classNames={{ wrapper: "w-auto" }}
+                    maxLength={7}
+                    disabled={!isManual}
+                    placeholder={isManual ? "Min" : ""}
+                    aria-invalid={fieldState.invalid}
+                  />
+                </AField>
+                {fieldState.error && (
+                  <AFieldError className="whitespace-nowrap">
+                    {fieldState.error.message}
+                  </AFieldError>
+                )}
+              </div>
             )}
           />
         </div>
@@ -535,61 +632,86 @@ export const OTrendGraphChart = ({
           value={yGroupMode === "unit" ? "byUnit" : "byPoint"}
           onChange={handleGraduationChange}
           size="md"
-          className="w-[200px] bg-background-secondary"
+          className="w-[250px]"
           classNames={{ wrapper: "w-auto" }}
         />
       </div>
 
-      <div className="flex items-center justify-between">
-        <div className="flex items-center gap-4 bg-[#f1f5f9] rounded-lg pl-[18px] pr-1 py-1">
-          <span className="text-[12px] text-[#0f172a] tracking-[0.4px]">{t("zoom")}</span>
-          <div className="flex items-center bg-white rounded p-0.5">
-            {ZOOM_OPTIONS.map((opt) => {
-              const isActive = activeZoom === opt.value;
+      <div className="bg-white rounded-2xl p-7">
+        <div className="flex items-center justify-between mb-6">
+          <div className="flex items-center gap-4 bg-[#f1f5f9] rounded-lg pl-[18px] pr-1 py-1">
+            <span className="text-[12px] text-[#0f172a] tracking-[0.4px]">{t("zoom")}</span>
+            <div className="flex items-center bg-white rounded p-0.5">
+              {ZOOM_OPTIONS.map((opt) => {
+                const isActive = activeZoom === opt.value;
+                return (
+                  <button
+                    key={opt.value}
+                    onClick={() => handleZoom(opt.value)}
+                    className={`px-[18px] py-[2px] text-[14px] rounded transition-colors tracking-[0.25px] leading-5 ${
+                      isActive ? "bg-[#178d23] text-white" : "text-[#94a3b8] hover:text-[#64748b]"
+                    }`}
+                  >
+                    {opt.label === "ALL" ? "ALL" : opt.label + t("min")}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
+          <div className="flex items-center gap-4 h-6 bg-white">
+            {seriesData.map((s, index) => {
+              const isHidden = hiddenSeries.has(index);
               return (
                 <button
-                  key={opt.value}
-                  onClick={() => handleZoom(opt.value)}
-                  className={`px-[18px] py-[2px] text-[14px] rounded transition-colors tracking-[0.25px] leading-5 ${
-                    isActive ? "bg-[#178d23] text-white" : "text-[#94a3b8] hover:text-[#64748b]"
-                  }`}
+                  key={s.name}
+                  type="button"
+                  className="flex items-center gap-1.5 cursor-pointer transition-opacity"
+                  style={{ opacity: isHidden ? 0.3 : 1 }}
+                  onClick={() => {
+                    const chart = chartRef.current?.chart;
+                    if (!chart || !chart.series[index]) return;
+                    const series = chart.series[index];
+                    series.setVisible(!series.visible);
+                    setHiddenSeries((prev) => {
+                      const next = new Set(prev);
+                      if (next.has(index)) next.delete(index);
+                      else next.add(index);
+                      return next;
+                    });
+                  }}
                 >
-                  {opt.label === "ALL" ? "ALL" : opt.label + t("min")}
+                  <span
+                    className="w-3 h-3 rounded-full inline-block shrink-0"
+                    style={{ backgroundColor: s.color }}
+                  />
+                  <span className="text-[12px] text-[#475569] tracking-[0.4px] leading-4">
+                    {s.name}
+                  </span>
                 </button>
               );
             })}
           </div>
         </div>
 
-        <div className="flex items-center gap-4 h-4 bg-white">
-          {seriesData.map((s) => (
-            <div
-              key={s.name}
-              className="flex items-center gap-1"
-              style={{ opacity: s.hasData ? 1 : 0.35 }}
-            >
-              <span
-                className="w-4 h-4 rounded-full inline-block shrink-0"
-                style={{ backgroundColor: s.color }}
-              />
-              <span className="text-[12px] text-[#475569] tracking-[0.4px] leading-4">
-                {s.name}
-              </span>
-            </div>
-          ))}
-        </div>
+        {seriesData.length === 0 ? (
+          <div
+            className="w-full flex items-center justify-center rounded-lg border border-border bg-white"
+            style={{ height: 420 }}
+          >
+            <span className="text-sm text-muted-foreground">{t("noPointSelected")}</span>
+          </div>
+        ) : (
+          <div className="w-full">
+            <AChartWrapper
+              highcharts={Highcharts}
+              constructorType="stockChart"
+              options={options}
+              chartRef={chartRef}
+            />
+          </div>
+        )}
       </div>
-
-      {!allSeriesEmpty && (
-        <div className="w-full">
-          <AChartWrapper
-            highcharts={Highcharts}
-            constructorType="stockChart"
-            options={options}
-            chartRef={chartRef}
-          />
-        </div>
-      )}
     </div>
   );
 };

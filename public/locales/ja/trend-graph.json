@@ -24,6 +24,8 @@
   "validation": {
     "maxLength": "最大值は7文字以内にしてください。",
     "integerOnly": "整数のみを入力してください。",
-    "invalidValue": "入力した値を確認してください。"
-  }
+    "invalidValue": "入力した値を確認してください。",
+    "maxGreaterThanMin": "最大値は最小値より大きくしてください。"
+  },
+  "noPointSelected": "ポイントが選択されていません。"
 }

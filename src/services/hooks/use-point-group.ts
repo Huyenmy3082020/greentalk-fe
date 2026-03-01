@@ -6,10 +6,10 @@ import type { PointGroup, PointGroupPoint } from "@/types";
 
 import { QUERY_KEYS } from "@/lib/configs";
 
-export const usePointGroupQuery = () => {
+export const usePointGroupQuery = (queryParamsPointGroup?: { isGetAi: boolean }) => {
   const listQuery = useQuery<PointGroup[]>({
     queryKey: QUERY_KEYS.POINT_GROUP.GET_LIST,
-    queryFn: () => pointGroupService.getPointGroupList(),
+    queryFn: () => pointGroupService.getPointGroupList(queryParamsPointGroup?.isGetAi),
   });
 
   return {
