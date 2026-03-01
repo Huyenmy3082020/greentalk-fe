@@ -14,10 +14,8 @@ export interface GraphicObjectBase {
   graphicId: number;
   graphicObjectId: number;
   graphicItemId: GraphicItem;
+
   stackingOrder: number;
-  fontColor: string | null;
-  fontSize: number | null;
-  textValue: string | null;
 
   xpoint: number;
   ypoint: number;
@@ -27,15 +25,12 @@ export interface GraphicObjectBase {
 
   linkId?: number | null;
 
+  borderEnable: "0" | "1";
+  backgroundEnable: "0" | "1";
+  valuePosition: number;
+
   registTime: string;
   updateTime: string;
-  borderEnable: "0" | "1";
-  borderColor?: string;
-  borderType?: number;
-  backgroundEnable: "0" | "1";
-  autoSizeEnable: "0" | "1";
-  valuePosition: number;
-  backgroundColor?: string;
 }
 export interface TextStyleProps {
   textValue: string | null;
@@ -82,11 +77,9 @@ export interface BackgroundGraphicItem extends GraphicObjectBase {
   aspectRatio: string;
   imagePath: string;
 }
-export interface StaticTextGraphicItem extends GraphicObjectBase, TextStyleProps {
-  graphicItemId: typeof GraphicItemType.STATIC_TEXT;
-}
-export interface ScrollTextGraphicItem extends GraphicObjectBase, TextStyleProps {
-  graphicItemId: typeof GraphicItemType.SCROLL_TEXT;
+
+export interface TextGraphicItem extends GraphicObjectBase, TextStyleProps {
+  graphicItemId: typeof GraphicItemType.STATIC_TEXT | typeof GraphicItemType.SCROLL_TEXT;
 }
 export interface ChartGraphicItem extends GraphicObjectBase {
   graphicItemId: typeof GraphicItemType.GRAPH;
@@ -122,7 +115,6 @@ export interface PointGraphicItem extends GraphicObjectBase {
   valuePosition: number;
 }
 export interface GraphicObject {
-  // ===== base =====
   graphicId: number;
   graphicObjectId: number;
   graphicItemId: GraphicItem;
@@ -197,8 +189,7 @@ export type GraphicObjectResponse = ApiListData<GraphicObject>;
 export type GraphicListResponse = ApiListData<GraphicObjectList>;
 export type GraphicItemUnion =
   | BackgroundGraphicItem
-  | StaticTextGraphicItem
-  | ScrollTextGraphicItem
+  | TextGraphicItem
   | ChartGraphicItem
   | ImageGraphicItem
   | PointGraphicItem;

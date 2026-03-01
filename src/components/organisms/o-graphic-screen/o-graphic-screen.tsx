@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useMemo } from "react";
+import React, { useEffect, useMemo, useRef } from "react";
 import { useTranslation } from "react-i18next";
 
 import { mapGraphicObjectResponse } from "./o-graphic-helper";
@@ -17,10 +17,16 @@ import {
 } from "@/services/hooks/use-graphic";
 import { GraphicItemType } from "@/types";
 
+const BASE_WIDTH = 1600;
+const BASE_HEIGHT = 740;
+
 export function OGraphicScreen() {
   const { t } = useTranslation("graphic");
   const [graphicObjectId, setGraphicObjectId] = React.useState<number>(1);
+  const canvasRef = useRef<HTMLDivElement>(null);
+
   const { data } = useGraphicQuery(graphicObjectId);
+
   const dataGraphicObject = useMemo(() => {
     if (!data) return null;
     return data.map((item) => mapGraphicObjectResponse(item));
@@ -75,6 +81,27 @@ export function OGraphicScreen() {
   }, [dataGraphicObjectFilter]);
 
   const createPointStatusQueries = useGraphicPointStatusQueries(graphicPointStatusParams, hasType6);
+
+  //
+  // test object fit for background image and image
+  //
+  useEffect(() => {
+    if (!canvasRef.current) return;
+    const objects = canvasRef.current.querySelectorAll<HTMLElement>(".object");
+
+    objects.forEach((el) => {
+      const x = BASE_WIDTH - (el.offsetWidth + el.offsetLeft);
+      if (x < 0) {
+        el.style.left = `${el.offsetLeft + x}px`;
+      }
+
+      const y = BASE_HEIGHT - (el.offsetHeight + el.offsetTop);
+      if (y < 0) {
+        el.style.top = `${el.offsetTop + y}px`;
+      }
+    });
+  }, [dataGraphicObject]);
+
   return (
     <div className="flex h-full w-full flex-col gap-4">
       {/* Select */}
@@ -91,8 +118,15 @@ export function OGraphicScreen() {
         </div>
       </div>
 
-      <div className="relative h-[800px] rounded-lg bg-white shadow-sm overflow-hidden p-8">
-        <div className="relative w-full h-full">
+      <div className="rounded-lg bg-white shadow-sm overflow-auto p-4">
+        <div
+          ref={canvasRef}
+          style={{
+            width: BASE_WIDTH,
+            height: BASE_HEIGHT,
+            position: "relative",
+          }}
+        >
           {dataGraphicObject?.map((item) => (
             <GraphicRenderer key={item.graphicObjectId} item={item} />
           ))}

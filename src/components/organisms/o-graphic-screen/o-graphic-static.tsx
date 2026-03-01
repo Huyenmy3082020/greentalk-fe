@@ -1,20 +1,13 @@
-import type { StaticTextGraphicItem } from "@/types";
+import { BuildTextStyle } from "./o-graphic-helper";
 
-export function StaticText({ data }: { data: StaticTextGraphicItem }) {
+import type { TextGraphicItem } from "@/types";
+
+export function StaticText({ data }: { data: TextGraphicItem }) {
   return (
     <div
-      className="absolute flex items-center justify-center"
       style={{
-        left: data.xpoint ?? 0,
-        top: data.ypoint ?? 0,
-        width: data.width,
-        height: data.height,
-        fontSize: data.fontSize ?? 12,
-        color: data.fontColor ?? "#000",
-        backgroundColor: data.backgroundEnable === "1" ? data.backgroundColor : undefined,
-        border: data.borderEnable === "1" ? `1px solid ${data.borderColor}` : undefined,
+        ...BuildTextStyle(data, false),
         zIndex: data.stackingOrder ?? 0,
-        borderStyle: data.borderType === 2 ? "solid" : "dashed",
       }}
     >
       {data.textValue}

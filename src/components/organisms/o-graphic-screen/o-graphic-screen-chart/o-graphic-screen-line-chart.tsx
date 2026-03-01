@@ -1,93 +1,100 @@
 import Highcharts from "highcharts/highstock";
 import HighchartsReact from "highcharts-react-official";
-import { useRef, useMemo } from "react";
-
-import type { GraphicCreateSeries } from "@/types";
-
-import { Card, CardContent } from "@/components/ui/card";
+import { useEffect, useMemo } from "react";
 
 interface OLineChartProps {
-  series: GraphicCreateSeries[];
+  series: any;
   format: string;
+  width?: number;
+  height?: number;
 }
 
-export const OLineChart = ({ series, format }: OLineChartProps) => {
-  const chartRef = useRef<HighchartsReact.RefObject>(null);
+export const OLineChart = ({ series, format, width = 400, height = 300 }: OLineChartProps) => {
+  useEffect(() => {
+    Highcharts.setOptions({});
+  }, []);
 
   const options: Highcharts.Options = useMemo(() => {
-    const isPie = format === "pie";
-
     return {
       chart: {
-        type: isPie ? "pie" : "line",
-        height: 300,
-        backgroundColor: "transparent",
+        width,
+        height,
+        animation: true,
       },
 
-      title: { text: undefined },
+      credits: {
+        enabled: false,
+      },
 
-      credits: { enabled: false },
+      navigator: {
+        enabled: false,
+      },
 
-      xAxis: isPie
-        ? undefined
-        : {
-            type: "datetime",
-          },
+      rangeSelector: {
+        enabled: false,
+      },
 
-      yAxis: isPie
-        ? undefined
-        : {
-            title: { text: "" },
-          },
+      scrollbar: {
+        enabled: false,
+      },
+
+      yAxis: {
+        offset: 50,
+      },
 
       tooltip: {
-        pointFormat: "{point.y:,.3f} kWh ({point.percentage:.2f}%)",
+        enabled: true,
+        xDateFormat: format,
+      },
+
+      xAxis: {
+        type: "datetime",
+        dateTimeLabelFormats: {
+          second: "%H:%M:%S",
+          minute: "%H:%M",
+          hour: "%H:%M",
+          day: "%d",
+          week: "%d",
+          month: "%m",
+          year: "%Y",
+        },
       },
 
       plotOptions: {
+        column: {
+          stacking: "normal",
+        },
+
         pie: {
-          size: "80%",
-          showInLegend: true,
-
-          borderWidth: 1,
-          borderColor: "#ffffff",
-
           dataLabels: {
             enabled: false,
           },
-
-          states: {
-            hover: {
-              enabled: true,
-
-              halo: {
-                size: 0,
-              },
-
-              brightness: 0.05,
+          showInLegend: true,
+          tooltip: {
+            pointFormat: "<b>{point.y}({point.percentage:.2f}%)</b><br/>",
+          },
+          point: {
+            events: {
+              legendItemClick: () => false,
             },
+          },
+        },
 
-            inactive: {
-              opacity: 0.6,
-            },
+        series: {
+          animation: false,
+          events: {
+            legendItemClick: () => false,
           },
         },
       },
 
       legend: {
         enabled: true,
-        align: "center",
-        verticalAlign: "bottom",
       },
 
-      series: series as any,
+      series: series ?? [],
     };
-  }, [series, format]);
-  return (
-    <Card className="rounded-2xl border-0 py-2">
-      <CardContent className="p-0">
-        <HighchartsReact highcharts={Highcharts} options={options} ref={chartRef} />
-      </CardContent>
-    </Card>
-  );
+  }, [series, format, width, height]);
+
+  return <HighchartsReact highcharts={Highcharts} constructorType="stockChart" options={options} />;
 };

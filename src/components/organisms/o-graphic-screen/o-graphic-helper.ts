@@ -1,8 +1,12 @@
+import type { CSSProperties } from "react";
+
 import {
   GraphicItemType,
+  type BackgroundGraphicItem,
   type GraphicObject,
   type GraphicObjectBase,
   type GraphicTemplate,
+  type TextGraphicItem,
 } from "@/types";
 
 function mapGraphicBase(item: GraphicObject): GraphicObjectBase {
@@ -12,19 +16,11 @@ function mapGraphicBase(item: GraphicObject): GraphicObjectBase {
     graphicItemId: item.graphicItemId,
     stackingOrder: item.stackingOrder,
 
-    fontColor: item.fontColor || "#000",
-    fontSize: item.fontSize || 12,
-    textValue: item.textValue || "",
-
     xpoint: item.xpoint,
     ypoint: item.ypoint,
-    borderType: item.borderType,
     borderEnable: item.borderEnable || "0",
-    borderColor: item.borderColor,
     backgroundEnable: item.backgroundEnable || "0",
-    autoSizeEnable: item.autoSizeEnable || "0",
     valuePosition: item.valuePosition || 0,
-    backgroundColor: item.backgroundColor,
     width: item.width,
     height: item.height,
 
@@ -39,7 +35,7 @@ export function mapGraphicObjectResponse(item: GraphicObject) {
   const base = mapGraphicBase(item);
 
   switch (item.graphicItemId) {
-    // ===== BACKGROUND IMAGE =====
+    // background image and image have same properties
     case GraphicItemType.BACKGROUND_IMAGE:
       return {
         ...base,
@@ -47,13 +43,14 @@ export function mapGraphicObjectResponse(item: GraphicObject) {
         aspectRatio: item.aspectRatio ?? "",
         imagePath: item.imagePath ?? "",
       };
-
-    // ===== STATIC TEXT =====
+    // static text and scroll text have same properties,
     case GraphicItemType.STATIC_TEXT:
       return {
         ...base,
         graphicItemId: GraphicItemType.STATIC_TEXT,
-
+        textValue: item.textValue ?? "",
+        fontSize: item.fontSize ?? 12,
+        fontColor: item.fontColor ?? "#000",
         backgroundEnable: item.backgroundEnable ?? "0",
         backgroundColor: item.backgroundColor,
 
@@ -67,11 +64,14 @@ export function mapGraphicObjectResponse(item: GraphicObject) {
         valuePosition: item.valuePosition ?? 0,
       };
 
-    // ===== SCROLL TEXT =====
+    // scroll text has same properties as static text
     case GraphicItemType.SCROLL_TEXT:
       return {
         ...base,
         graphicItemId: GraphicItemType.SCROLL_TEXT,
+        textValue: item.textValue ?? "",
+        fontSize: item.fontSize ?? 12,
+        fontColor: item.fontColor ?? "#000",
 
         backgroundEnable: item.backgroundEnable ?? "0",
         backgroundColor: item.backgroundColor,
@@ -86,7 +86,7 @@ export function mapGraphicObjectResponse(item: GraphicObject) {
         valuePosition: item.valuePosition ?? 0,
       };
 
-    // ===== GRAPH =====
+    // graph has same properties as point monitor
     case GraphicItemType.GRAPH:
       return {
         ...base,
@@ -94,7 +94,7 @@ export function mapGraphicObjectResponse(item: GraphicObject) {
         graphId: item.graphId ?? 0,
       };
 
-    // ===== IMAGE =====
+    // image has same properties as background image
     case GraphicItemType.IMAGE:
       return {
         ...base,
@@ -102,7 +102,7 @@ export function mapGraphicObjectResponse(item: GraphicObject) {
         imagePath: item.imagePath ?? "",
       };
 
-    // ===== POINT MONITOR =====
+    // point monitor has same properties as graph
     case GraphicItemType.POINT_MONITOR:
       return {
         ...base,
@@ -134,4 +134,107 @@ export function mapGraphicObjectResponse(item: GraphicObject) {
     default:
       throw new Error(`Unsupported graphicItemId: ${item.graphicItemId}`);
   }
+}
+
+export function BuildBackgroundImageStyle(
+  data: BackgroundGraphicItem,
+  maxWidth: number,
+  maxHeight: number,
+): CSSProperties {
+  if (data.aspectRatio !== "1") {
+    return {
+      width: "100%",
+      height: "100%",
+    };
+  }
+
+  const originalWidth = data.width ?? maxWidth;
+  const originalHeight = data.height ?? maxHeight;
+
+  const scaleX = maxWidth / originalWidth;
+  const scaleY = maxHeight / originalHeight;
+  const scale = Math.min(scaleX, scaleY);
+
+  return {
+    width: originalWidth * scale,
+    height: originalHeight * scale,
+  };
+}
+
+export function buildPointStatusTextStyle(obj: GraphicObject): CSSProperties {
+  const style: CSSProperties = {
+    position: "absolute",
+    top: 0,
+    left: 0,
+    fontSize: obj.fontSize ? `${obj.fontSize}px` : undefined,
+    color: obj.fontColor ?? undefined,
+  };
+
+  if (obj.borderEnable === "1") {
+    style.borderColor = obj.borderColor;
+    style.borderStyle = obj.borderType === 1 ? "solid" : "double";
+    style.borderWidth = "1px";
+  }
+
+  return style;
+}
+
+export function BuildTextStyle(data: TextGraphicItem, isScroll: boolean = false): CSSProperties {
+  const style: CSSProperties = {
+    position: "absolute",
+    top: data.ypoint,
+    left: data.xpoint,
+    color: data.fontColor ?? "#000",
+    fontSize: data.fontSize ?? 12,
+    zIndex: data.stackingOrder ?? 0,
+  };
+
+  if (data.backgroundEnable === "1") {
+    style.backgroundColor = data.backgroundColor;
+  }
+
+  if (isScroll) {
+    style.width = data.width;
+    if (data.autoSizeEnable !== "1") {
+      style.height = data.height;
+    }
+    style.overflow = "hidden";
+    style.whiteSpace = "nowrap";
+  } else {
+    if (data.autoSizeEnable === "1") {
+      style.display = "inline";
+    } else {
+      style.width = data.width;
+      style.height = data.height;
+      style.lineHeight = `${data.height}px`;
+    }
+  }
+
+  if (data.borderEnable === "1") {
+    style.borderColor = data.borderColor;
+    style.borderStyle = data.borderType === 1 ? "solid" : "double";
+  }
+
+  // ===== Font Style =====
+  if (data.valueType === 1) {
+    style.fontWeight = "bold";
+  } else if (data.valueType === 2) {
+    style.fontFamily = "ＭＳ ゴシック, sans-serif";
+    style.fontStyle = "italic";
+  } else if (data.valueType === 3) {
+    style.fontFamily = "ＭＳ ゴシック, sans-serif";
+    style.fontWeight = "bold";
+    style.fontStyle = "italic";
+  }
+
+  // ===== Text Align =====
+  if (data.valuePosition === 0) {
+    style.textAlign = "left";
+  } else if (data.valuePosition === 1) {
+    style.textAlign = "center";
+  } else if (data.valuePosition === 2) {
+    style.textAlign = "right";
+  }
+
+  return style;
 }
