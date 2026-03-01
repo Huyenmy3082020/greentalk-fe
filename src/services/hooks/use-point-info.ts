@@ -1,5 +1,4 @@
 import {
-  keepPreviousData,
   useMutation,
   useQuery,
   useQueryClient,
@@ -24,7 +23,7 @@ export const usePointInfoListQuery = (payload?: PointInfoListRequest) => {
   const listQuery = useQuery<PointInfoListResponse>({
     queryKey: QUERY_KEYS.POINT_INFO.GET_LIST(payload),
     queryFn: () => pointInfoService.getPointInfoList(payload),
-    placeholderData: keepPreviousData,
+    // placeholderData: keepPreviousData,
   });
 
   return {
@@ -36,13 +35,12 @@ export const usePointInfoListQuery = (payload?: PointInfoListRequest) => {
       softPointLength: listQuery.data?.softPointLength ?? 0,
     },
     data: listQuery.data?.content ?? [],
-    isLoading: listQuery.isLoading || listQuery.isFetching || listQuery.isPending,
+    isLoading: listQuery.isLoading || listQuery.isFetching,
     isError: listQuery.isError,
     error: listQuery.error,
     refetch: listQuery.refetch,
   };
 };
-
 interface PointInfoDetailQueryProps {
   pointInfoId: string;
   options?: Omit<UseQueryOptions<PointInfo>, "queryKey" | "queryFn" | "enabled">;
@@ -68,7 +66,7 @@ export const usePointInfoMutations = () => {
   const queryClient = useQueryClient();
 
   /**
-   * Invalidate point-info list cache để refetch data mới nhất
+   * Invalidate point-info list cache
    */
   const invalidatePointInfoList = async () => {
     await queryClient.invalidateQueries({
@@ -131,7 +129,7 @@ export const usePointInfoMutations = () => {
     isDeleting: deleteMutation.isPending,
     deleteError: deleteMutation.error,
 
-    // Tổng hợp trạng thái
+    // Common
     isMutating: createMutation.isPending || updateMutation.isPending || deleteMutation.isPending,
   };
 };

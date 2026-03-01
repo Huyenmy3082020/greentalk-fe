@@ -14,15 +14,15 @@ interface OPointListFilterProps {
   open?: boolean;
   onRest: () => void;
   onOpenChange?: (open: boolean) => void;
-  draftFilter: PointListQueryParams;
-  setDraftFilter: (filter: PointListQueryParams) => void;
+  filter: PointListQueryParams;
+  setFilter: (filter: PointListQueryParams) => void;
 }
 export const OPointListFilter = ({
   open,
   onRest,
   onOpenChange,
-  draftFilter,
-  setDraftFilter,
+  filter,
+  setFilter,
 }: OPointListFilterProps) => {
   const { t } = useTranslation("list");
 
@@ -51,8 +51,8 @@ export const OPointListFilter = ({
    * @param _unused - No params.
    */
   const handleReset = () => {
-    setDraftFilter({
-      ...draftFilter,
+    setFilter({
+      ...filter,
       groupId: "",
       typeList: [],
       pointStatus: "",
@@ -63,6 +63,7 @@ export const OPointListFilter = ({
   };
 
   const STATUS = useMemo(() => getDigitalStatusOptions(t), [t]);
+
   return (
     <MCardFilter
       open={open}
@@ -74,8 +75,8 @@ export const OPointListFilter = ({
         id="groupId"
         label={t("filterCollapsible.group")}
         placeholder={t("filterCollapsible.group")}
-        value={draftFilter.groupId}
-        onChange={(value) => setDraftFilter({ ...draftFilter, groupId: value })}
+        value={filter.groupId}
+        onChange={(value) => setFilter({ ...filter, groupId: value })}
         options={pointGroupOptions}
         clearable
       />
@@ -83,8 +84,8 @@ export const OPointListFilter = ({
         id="pointStatusList"
         label={t("filterCollapsible.pointStatusList")}
         placeholder={t("filterCollapsible.pointStatusList")}
-        value={draftFilter.pointStatus}
-        onChange={(value) => setDraftFilter({ ...draftFilter, pointStatus: value })}
+        value={filter.pointStatus}
+        onChange={(value) => setFilter({ ...filter, pointStatus: value })}
         options={STATUS}
         clearable
       />
@@ -92,8 +93,8 @@ export const OPointListFilter = ({
         id="pointType"
         label={t("filterCollapsible.typeList")}
         placeholder={t("filterCollapsible.typeList")}
-        onChange={(selected: string[]) => setDraftFilter({ ...draftFilter, typeList: selected })}
-        selected={draftFilter.typeList}
+        onChange={(selected: string[]) => setFilter({ ...filter, typeList: selected })}
+        selected={filter.typeList}
         options={pointTypeOptions}
         showSearch={false}
       />

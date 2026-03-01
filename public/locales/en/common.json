@@ -249,8 +249,8 @@
   },
   "initialize": "Initialize",
   "confirmDelete": {
-    "title": "Are You Sure You Want To Delete The Selected Data?",
-    "message": "This Action Cannot Be Undone. The Deleted Data Will Be Permanently Removed From The Server."
+    "title": "Are you sure you want to delete the selected data?",
+    "message": "This action cannot be undone. The deleted data will be permanently removed from the server."
   },
   "timeUnit": {
     "second": "Second",

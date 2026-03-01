@@ -1,11 +1,9 @@
 import { useQueryClient } from "@tanstack/react-query";
 import * as React from "react";
 import { useTranslation } from "react-i18next";
-import { useDebounceValue } from "usehooks-ts";
 
 import type { User, UserFilter } from "@/types";
 import type { Table } from "@tanstack/react-table";
-import type { UseQueryStatesKeysMap, UseQueryStatesReturn } from "nuqs";
 
 import { AButtonDeleteRows, AButtonCreate } from "@/components/atoms/a-button";
 import { MInputSearch } from "@/components/molecules/m-input-search";
@@ -16,7 +14,7 @@ interface OUserToolbarActionsProps {
   filter: UserFilter;
   onClickCreate?: () => void;
   onClickDelete?: () => void;
-  setFilter: UseQueryStatesReturn<UseQueryStatesKeysMap<UserFilter>>[1];
+  setFilter: (filter: UserFilter) => void;
   isLoading?: boolean;
 }
 
@@ -30,38 +28,38 @@ export const OUserToorbarAction = ({
   const queryClient = useQueryClient();
   const { t } = useTranslation("user");
 
+  const [isFetchUser, setIsFetchUser] = React.useState(false);
+
   const selectedRows = table.getFilteredSelectedRowModel().rows;
 
-  const [keyword, setKeyword] = React.useState(filter.keyword ?? "");
+  /**
+   * Handle filter device list
+   * @description If keyword is empty, refetch list
+   */
+  const handleFilter = async (value: string) => {
+    setIsFetchUser(true);
 
-  // useDebounceValue trả về tuple
-  const [debouncedKeyword] = useDebounceValue(keyword, 1000);
+    const newFilter = { ...filter, keyword: value };
+    setFilter(newFilter);
 
-  React.useEffect(() => {
-    setFilter((prev) => ({
-      ...prev,
-      keyword: debouncedKeyword,
-    }));
-  }, [debouncedKeyword, setFilter]);
+    await queryClient.refetchQueries({
+      queryKey: QUERY_KEYS.USER.LIST(newFilter),
+    });
 
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    setKeyword(e.target.value);
+    setIsFetchUser(false);
   };
+
   return (
     <div className="flex flex-1 flex-wrap items-center justify-between p-1 gap-4">
       {/*  Search input – LEFT */}
       <MInputSearch
         placeholder={t("userName")}
-        value={keyword}
-        onChange={handleChange}
-        onSearch={() => {
-          queryClient.invalidateQueries({
-            queryKey: QUERY_KEYS.USER.LIST(),
-            exact: false,
-          });
-        }}
+        value={filter.keyword}
+        onSearch={(value) => handleFilter(value as string)}
         className="w-40 lg:w-56"
         maxLength={20}
+        disabled={isFetchUser}
+        isLoading={isFetchUser}
       />
 
       {/*  Actions – RIGHT */}

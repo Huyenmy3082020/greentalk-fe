@@ -12,12 +12,12 @@ import { usePointGroupQuery, useUnitListQuery, usePointTypeListQuery } from "@/s
 interface Props {
   open?: boolean;
   filter: PointInfoListRequest;
-  onFilter: <K extends keyof PointInfoListRequest>(key: K, value: PointInfoListRequest[K]) => void;
   onRest: () => void;
+  setFilter: (filter: PointInfoListRequest) => void;
   onOpenChange?: (open: boolean) => void;
 }
 
-export const OPointInfoFilter = ({ filter, open, onFilter, onRest, onOpenChange }: Props) => {
+export const OPointInfoFilter = ({ filter, open, onRest, setFilter, onOpenChange }: Props) => {
   const { t } = useTranslation("point-info");
 
   const { data: pointGroups } = usePointGroupQuery();
@@ -75,7 +75,7 @@ export const OPointInfoFilter = ({ filter, open, onFilter, onRest, onOpenChange 
         label={t("group")}
         placeholder={t("group")}
         value={filter.group}
-        onChange={(value) => onFilter("group", value)}
+        onChange={(value) => setFilter({ ...filter, group: value })}
         options={pointGroupOptions}
         clearable
         classNames={{
@@ -86,26 +86,29 @@ export const OPointInfoFilter = ({ filter, open, onFilter, onRest, onOpenChange 
         id="typeList"
         label={t("pointType")}
         placeholder={t("pointType")}
-        onChange={(selected: string[]) => {
-          const typeList = selected.map((type) => parseInt(type));
-          onFilter("typeList", typeList);
+        selected={filter.typeList.map(String)}
+        onChange={(selected) => {
+          const typeList = selected.map(Number);
+          setFilter({
+            ...filter,
+            typeList,
+          });
         }}
-        selected={filter.typeList.map((type) => type.toString())}
         options={pointTypeOptions}
         showSearch={false}
-        classNames={{
-          label: "bg-card",
-        }}
       />
       <AMultiSelect
         id="unitIds"
         label={t("unit")}
         placeholder={t("unit")}
-        onChange={(selected: string[]) => {
-          const unitIds = selected.map((unitId) => parseInt(unitId));
-          onFilter("unitIds", unitIds);
+        selected={filter.unitIds.map(String)}
+        onChange={(selected) => {
+          const unitIds = selected.map(Number);
+          setFilter({
+            ...filter,
+            unitIds,
+          });
         }}
-        selected={filter.unitIds.map((unitId) => unitId.toString())}
         options={unitOptions}
         showSearch={false}
         classNames={{
