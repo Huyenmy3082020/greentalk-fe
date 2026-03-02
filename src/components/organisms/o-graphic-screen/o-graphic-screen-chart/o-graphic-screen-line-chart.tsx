@@ -5,11 +5,9 @@ import { useEffect, useMemo } from "react";
 interface OLineChartProps {
   series: any;
   format: string;
-  width?: number;
-  height?: number;
 }
 
-export const OLineChart = ({ series, format, width = 400, height = 300 }: OLineChartProps) => {
+export const OLineChart = ({ series, format }: OLineChartProps) => {
   useEffect(() => {
     Highcharts.setOptions({});
   }, []);
@@ -17,8 +15,6 @@ export const OLineChart = ({ series, format, width = 400, height = 300 }: OLineC
   const options: Highcharts.Options = useMemo(() => {
     return {
       chart: {
-        width,
-        height,
         animation: true,
       },
 
@@ -94,7 +90,7 @@ export const OLineChart = ({ series, format, width = 400, height = 300 }: OLineC
 
       series: series ?? [],
     };
-  }, [series, format, width, height]);
+  }, [series, format]);
 
   return <HighchartsReact highcharts={Highcharts} constructorType="stockChart" options={options} />;
 };
