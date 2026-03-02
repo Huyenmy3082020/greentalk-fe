@@ -14,19 +14,21 @@ import { QUERY_KEYS } from "@/lib/configs";
 type UseManagementGraphRealtimeQueryProps = {
   view: MGRealTimeViewType;
   queryParams: MGRealtimeGraphInfoQueryParams;
+  queryKeyMeta?: Readonly<Record<string, unknown>>;
   options?: Omit<UseQueryOptions<MGRealtimeGraphInfoResponse>, "queryKey" | "queryFn">;
 };
 
 export const useManagementRealtimeQuery = ({
   view,
   queryParams,
+  queryKeyMeta,
   options,
 }: UseManagementGraphRealtimeQueryProps) => {
   const hasPointIds = (queryParams?.pointIds?.length ?? 0) > 0;
   const hasGroupId =
     typeof queryParams.groupId === "number" && Number.isFinite(queryParams.groupId);
   const query = useQuery<MGRealtimeGraphInfoResponse>({
-    queryKey: QUERY_KEYS.MANAGEMENT_GRAPH.GET_REALTIME_INFO(queryParams, view),
+    queryKey: QUERY_KEYS.MANAGEMENT_GRAPH.GET_REALTIME_INFO(queryParams, view, queryKeyMeta),
     queryFn: () => managementGraphService.getManagementGraphInfo(queryParams),
     enabled: hasPointIds || hasGroupId,
     staleTime: 0,

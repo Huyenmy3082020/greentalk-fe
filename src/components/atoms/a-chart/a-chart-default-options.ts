@@ -194,6 +194,7 @@ export const getHighchartsLegacyDefaultOptions = (): Highcharts.Options => ({
       style: {
         color: "#6D869F",
         fontWeight: "bold",
+        fontSize: "12px",
       },
     },
   },
@@ -213,7 +214,7 @@ export const getHighchartsLegacyDefaultOptions = (): Highcharts.Options => ({
       y: 3,
       style: {
         color: "#666",
-        fontSize: "11px",
+        fontSize: "12px",
       },
     },
     title: {
@@ -221,13 +222,14 @@ export const getHighchartsLegacyDefaultOptions = (): Highcharts.Options => ({
       style: {
         color: "#6D869F",
         fontWeight: "bold",
+        fontSize: "12px",
       },
     },
     stackLabels: {
       enabled: false,
       style: {
         color: "#666",
-        fontSize: "11px",
+        fontSize: "12px",
       },
     },
   },

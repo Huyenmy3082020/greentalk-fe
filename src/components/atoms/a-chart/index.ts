@@ -1,4 +1,5 @@
 export { getHighchartsLegacyDefaultOptions } from "./a-chart-default-options";
+export { ensureHighchartsBootstrap } from "./a-chart-bootstrap";
 export {
   applyHighchartsLegacyRuntimeConfig,
   chartDateFormat,
@@ -10,8 +11,6 @@ export {
 export { getStockNavigatorOptions, getStockScrollbarOptions } from "./a-chart-stock-options";
 export { AChartTooltip } from "./a-chart-tooltip";
 export { AChartWrapper } from "./a-chart-wrapper";
-export { AChartLegend, type AChartLegendItem } from "./a-chart-legend";
-export { AChartRangeSelector, type ARangeSelectorButton } from "./a-chart-range-selector";
 export type {
   AChartLegacyLang,
   AChartNormalizedTimeTick,

@@ -175,7 +175,11 @@ export const QUERY_KEYS = {
       ["graphic", "create-graphic", { ...query }] as const,
   },
   MANAGEMENT_GRAPH: {
-    GET_REALTIME_INFO: (queryParams: MGRealtimeGraphInfoQueryParams, view: MGRealTimeViewType) =>
+    GET_REALTIME_INFO: (
+      queryParams: MGRealtimeGraphInfoQueryParams,
+      view: MGRealTimeViewType,
+      queryKeyMeta?: Readonly<Record<string, unknown>>,
+    ) =>
       [
         "management-graph",
         "management-graph-info",
@@ -183,6 +187,7 @@ export const QUERY_KEYS = {
           ...queryParams,
           view,
         },
+        queryKeyMeta ?? null,
       ] as const,
     GET_HISTORY: (payload: MGHistoryRequestBody) =>
       ["management-history", "get-management-history", payload] as const,

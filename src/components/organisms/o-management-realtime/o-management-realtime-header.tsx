@@ -31,6 +31,8 @@ export const OManagementRealtimeHeader = ({
   onRefetchRealTime,
 }: Props) => {
   const { t } = useTranslation("management-graph");
+
+  const [open, setOpen] = React.useState<boolean>(false);
   const {
     data: groups,
     isLoading: isLoadingGroupInfo,
@@ -103,6 +105,8 @@ export const OManagementRealtimeHeader = ({
                 value: MGRealTimeView.POINT,
                 renderItem: () => (
                   <MPointSelectPopup
+                    open={open}
+                    onOpenChange={setOpen}
                     maxPointSelected={MAX_SELECTED_POINTS_MANAGEMENT}
                     disabled={isLoading || isRefetching || isLoadingGroupInfo}
                   />

@@ -190,7 +190,7 @@ export type MGRealtimePulsePointProperty = {
   updateTime?: string;
 };
 
-export type MGRealtimeAnalogHourlyRecord = {
+export type MGRealtimeAnalogHourly = {
   pointId: number;
   dataDate: string;
   lastUpdate?: number;
@@ -201,7 +201,7 @@ export type MGRealtimeAnalogHourlyRecord = {
   analogMeasurementCount?: number;
 };
 
-export type MGRealtimeAnalogDailyRecord = {
+export type MGRealtimeAnalogDaily = {
   pointId: number;
   dataDate: string;
   lastUpdate?: number;
@@ -211,7 +211,7 @@ export type MGRealtimeAnalogDailyRecord = {
   analogMeasurementCount?: number;
 };
 
-export type MGRealtimeAnalogMonthlyRecord = {
+export type MGRealtimeAnalogMonthly = {
   pointId: number;
   dataDate: string;
   lastUpdate?: number;
@@ -221,37 +221,45 @@ export type MGRealtimeAnalogMonthlyRecord = {
   analogMeasurementCount?: number;
 };
 
-export type MGRealtimePulseHourlyRecord = {
+export type MGRealtimePulseHourly = {
   pointId: number;
   dataDate: string;
   lastUpdate?: number;
   pulseValueHour?: number;
 };
 
-export type MGRealtimePulseDailyRecord = {
+export type MGRealtimePulseDaily = {
   pointId: number;
   dataDate: string;
   lastUpdate?: number;
   pulseValueDay?: number;
 };
 
-export type MGRealtimePulseMonthlyRecord = {
+export type MGRealtimePulseMonthly = {
   pointId: number;
   dataDate: string;
   lastUpdate?: number;
   pulseValueMonth?: number;
 };
 
+// Backward-compatible aliases for realtime helper naming.
+export type MGRealtimeAnalogHourlyRecord = MGRealtimeAnalogHourly;
+export type MGRealtimeAnalogDailyRecord = MGRealtimeAnalogDaily;
+export type MGRealtimeAnalogMonthlyRecord = MGRealtimeAnalogMonthly;
+export type MGRealtimePulseHourlyRecord = MGRealtimePulseHourly;
+export type MGRealtimePulseDailyRecord = MGRealtimePulseDaily;
+export type MGRealtimePulseMonthlyRecord = MGRealtimePulseMonthly;
+
 export type MGRealtimeGraphInfoResponse = {
   pointProperties: MGRealtimePointProperty[];
   analogPointProperty: MGRealtimeAnalogPointProperty[];
   pulsePointProperty: MGRealtimePulsePointProperty[];
-  analogDataHourly: MGRealtimeAnalogHourlyRecord[][];
-  analogDataDaily: MGRealtimeAnalogDailyRecord[][];
-  analogDataMonthly: MGRealtimeAnalogMonthlyRecord[][];
-  pulseDataHourly: MGRealtimePulseHourlyRecord[][];
-  pulseDataDaily: MGRealtimePulseDailyRecord[][];
-  pulseDataMonthly: MGRealtimePulseMonthlyRecord[][];
+  analogDataHourly: MGRealtimeAnalogHourly[][];
+  analogDataDaily: MGRealtimeAnalogDaily[][];
+  analogDataMonthly: MGRealtimeAnalogMonthly[][];
+  pulseDataHourly: MGRealtimePulseHourly[][];
+  pulseDataDaily: MGRealtimePulseDaily[][];
+  pulseDataMonthly: MGRealtimePulseMonthly[][];
   lastUpdate?: string;
   dateYear?: number;
   dateMonth?: number;
@@ -266,6 +274,14 @@ export type MGRealtimeGraphInfoResponse = {
   analogMeasurementCount?: number;
   viewSelect?: string;
   groupSelect?: string;
+  timingHourly?: number;
+  viewTypeTimeDays?: number;
+  viewTypeDaysMonths?: number;
+  viewTypeMonthYears?: number;
+  manualScale?: number;
+  graphColors?: string[];
+  averageColors?: string[];
+  interval?: number;
 };
 
 export type YAxisConfigResult = {

@@ -59,7 +59,9 @@ export const OFunctionSettingsTab = ({
   // Fetch data using React Query hooks
   const demandGraph30minQuery = useGetFavoritePointConfig({ demandType: MenuId.DEMAND_30 });
   const demandGraph60minQuery = useGetFavoritePointConfig({ demandType: MenuId.DEMAND_60 });
-  const managementGraphQuery = useGetFavoritePointConfig({ demandType: MenuId.PERFORMANCE });
+  const managementGraphQuery = useGetFavoritePointConfig({
+    demandType: MenuId.MANAGEMENT_REALTIME,
+  });
   const trendGraphQuery = useGetFavoritePointConfig({ demandType: MenuId.TREND });
   const officialDemandQuery = useGetFavoritePointConfig({ demandType: MenuId.OFFICIAL_DEMAND });
   const simpleGraphQuery = useGetSimpleGraphPointConfig();

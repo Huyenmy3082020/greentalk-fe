@@ -239,7 +239,6 @@ export const OManagementHistoryAiChart = ({
             options={aiOptions}
             chartRef={chartRef}
             constructorType="stockChart"
-            immutable
             containerProps={{
               style: { height: AI_CHART_HEIGHT, minHeight: AI_CHART_HEIGHT },
             }}

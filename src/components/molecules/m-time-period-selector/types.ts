@@ -8,4 +8,5 @@ export type MTimePeriodSelectorProps<T> = {
   onPeriodChange?: (period: T) => void;
   period?: T;
   periods: MTimePeriodSelectorItem<T>[];
+  disabled?: boolean;
 };

@@ -231,7 +231,6 @@ export const OManagementHistoryPiChart = ({
             options={piOptions}
             chartRef={chartRef}
             constructorType="stockChart"
-            immutable
             containerProps={{
               style: { height: PI_CHART_HEIGHT, minHeight: PI_CHART_HEIGHT },
             }}

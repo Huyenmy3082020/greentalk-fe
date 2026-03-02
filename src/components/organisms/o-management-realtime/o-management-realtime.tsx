@@ -9,18 +9,10 @@ interface Props {
   selectedPoints: DemandPointSelect[];
 }
 export const OManagementRealtime = ({ selectedPoints }: Props) => {
-  const {
-    data,
-    chartOutput,
-    rangeSelectorConfig,
-    syncMode,
-    tickMode,
-    isChartLoading,
-    isRefetching,
-    refetchRealTime,
-  } = useManagementRealtimeData({
-    selectedPoints,
-  });
+  const { data, chartOutput, isChartLoading, isRefetching, refetchRealTime } =
+    useManagementRealtimeData({
+      selectedPoints,
+    });
   return (
     <div className="flex flex-col gap-4">
       <OManagementRealtimeHeader
@@ -29,13 +21,7 @@ export const OManagementRealtime = ({ selectedPoints }: Props) => {
         onRefetchRealTime={refetchRealTime}
       />
       <OManagementRealtimeStats data={data} />
-      <OManagementRealtimeChartContainer
-        chartOutput={chartOutput}
-        rangeSelectorConfig={rangeSelectorConfig}
-        isChartLoading={isChartLoading}
-        syncMode={syncMode}
-        tickMode={tickMode}
-      />
+      <OManagementRealtimeChartContainer chartOutput={chartOutput} isLoading={isChartLoading} />
     </div>
   );
 };

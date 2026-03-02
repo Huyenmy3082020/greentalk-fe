@@ -23,11 +23,11 @@ import { EMPTY_SERIES } from "@/lib/constants";
 import { useManagementHistoryQuery } from "@/services/hooks";
 import { useMGHistoryStore } from "@/stores";
 import {
-  MGChart,
+  MGHistoryChart,
   MGHistoryZoom,
-  MGSyncMode,
+  MGHistorySyncMode,
   type DemandPointSelect,
-  type MGChartType,
+  type MGHistoryChartType,
   type MGHistoryZoomType,
 } from "@/types";
 
@@ -53,7 +53,7 @@ export const OManagementGraphHistory = ({ selectedPoints }: Props) => {
 
   const aiChartRef = React.useRef<HighchartsReact.RefObject>(null);
   const piChartRef = React.useRef<HighchartsReact.RefObject>(null);
-  const syncRef = React.useRef(syncMode === MGSyncMode.SYNC);
+  const syncRef = React.useRef(syncMode === MGHistorySyncMode.SYNC);
   const syncToggleRef = React.useRef(false);
 
   const requestBody = React.useMemo(
@@ -89,7 +89,7 @@ export const OManagementGraphHistory = ({ selectedPoints }: Props) => {
     [period, labels, historyData, requestBody.keys, hasSelectedPoints],
   );
   React.useEffect(() => {
-    syncRef.current = syncMode === MGSyncMode.SYNC;
+    syncRef.current = syncMode === MGHistorySyncMode.SYNC;
   }, [syncMode]);
 
   const reflowHistoryCharts = React.useCallback(() => {
@@ -102,14 +102,14 @@ export const OManagementGraphHistory = ({ selectedPoints }: Props) => {
   const shouldShowLoadingChart = isLoading && hasSelectedPoints;
 
   const handleSetExtremes = React.useCallback(
-    (target: MGChartType) =>
+    (target: MGHistoryChartType) =>
       function handleSetExtremes(this: Highcharts.Axis, e: Highcharts.AxisSetExtremesEventObject) {
         if (!syncRef.current || syncToggleRef.current) {
           syncToggleRef.current = false;
           return;
         }
         const otherChart =
-          target === MGChart.AI ? piChartRef.current?.chart : aiChartRef.current?.chart;
+          target === MGHistoryChart.AI ? piChartRef.current?.chart : aiChartRef.current?.chart;
         if (!otherChart || e.min === undefined || e.max === undefined) return;
 
         syncToggleRef.current = true;
@@ -189,7 +189,7 @@ export const OManagementGraphHistory = ({ selectedPoints }: Props) => {
               chartRef={aiChartRef}
               data={chartData.ai}
               period={period}
-              onSetExtremes={handleSetExtremes(MGChart.AI)}
+              onSetExtremes={handleSetExtremes(MGHistoryChart.AI)}
               forceHorizontal={forceHorizontalAi}
               isLoading={isLoading}
             />
@@ -216,7 +216,7 @@ export const OManagementGraphHistory = ({ selectedPoints }: Props) => {
               chartRef={piChartRef}
               data={chartData.pi}
               period={period}
-              onSetExtremes={handleSetExtremes(MGChart.PI)}
+              onSetExtremes={handleSetExtremes(MGHistoryChart.PI)}
               forceHorizontal={forceHorizontalPi}
               isLoading={isLoading}
             />
