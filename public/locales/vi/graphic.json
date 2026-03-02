@@ -21,7 +21,7 @@
   },
   "point": {
     "valueType": {
-      "similar": "Giá trị tương tự",
+      "similar": "Giá trị analog",
       "demandTarget": "Giá trị mục tiêu nhu cầu",
       "demandForecast": "Giá trị dự báo nhu cầu",
       "dayDifferential": "Giá trị tích lũy chênh lệch 1 ngày",

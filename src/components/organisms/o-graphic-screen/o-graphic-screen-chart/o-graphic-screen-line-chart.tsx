@@ -5,9 +5,11 @@ import { useEffect, useMemo } from "react";
 interface OLineChartProps {
   series: any;
   format: string;
+  width?: number;
+  height?: number;
 }
 
-export const OLineChart = ({ series, format }: OLineChartProps) => {
+export const OLineChart = ({ series, format, width, height }: OLineChartProps) => {
   useEffect(() => {
     Highcharts.setOptions({});
   }, []);
@@ -16,6 +18,8 @@ export const OLineChart = ({ series, format }: OLineChartProps) => {
     return {
       chart: {
         animation: true,
+        width: width,
+        height: height,
       },
 
       credits: {
@@ -60,7 +64,6 @@ export const OLineChart = ({ series, format }: OLineChartProps) => {
         column: {
           stacking: "normal",
         },
-
         pie: {
           dataLabels: {
             enabled: false,

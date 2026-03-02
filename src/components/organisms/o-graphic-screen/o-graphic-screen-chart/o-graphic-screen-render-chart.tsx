@@ -1,3 +1,5 @@
+import { LinkableGraphicWrapper } from "../o-graphic-screen-chart-render-link";
+
 import { OLineChart } from "./o-graphic-screen-line-chart";
 
 import type { GraphicCreateResponse, GraphicObject } from "@/types";
@@ -6,6 +8,7 @@ interface RendererProps {
   dataGraphicObjects: GraphicObject[];
   dataGraphics: (GraphicCreateResponse | undefined)[];
 }
+
 export const OGraphicScreenChartRenderer = ({
   dataGraphicObjects,
   dataGraphics,
@@ -17,26 +20,26 @@ export const OGraphicScreenChartRenderer = ({
         if (!graphicData) return null;
 
         return (
-          <div
+          <LinkableGraphicWrapper
             key={obj.graphicObjectId}
-            style={{
-              position: "absolute",
-              top: obj.ypoint ?? 0,
-              left: obj.xpoint ?? 0,
-              width: obj.width ?? 400,
-              height: obj.height ?? 300,
-              zIndex: obj.stackingOrder ?? 0,
-            }}
+            linkId={obj.linkId ?? undefined}
+            zIndex={obj.stackingOrder}
           >
             <div
               style={{
-                width: "100%",
-                height: "100%",
+                position: "absolute",
+                top: obj.ypoint ?? 0,
+                left: obj.xpoint ?? 0,
               }}
             >
-              <OLineChart series={graphicData.data} format={graphicData.format} />
+              <OLineChart
+                series={graphicData.data}
+                format={graphicData.format}
+                width={obj.width}
+                height={obj.height}
+              />
             </div>
-          </div>
+          </LinkableGraphicWrapper>
         );
       })}
     </>
