@@ -32,10 +32,10 @@ export const PointGraphicButtons = memo(
     if (!showControl && !showLink && !secessionConfig) return null;
 
     return (
-      <div className="flex flex-col bg-white border shadow rounded text-sm min-w-[120px]">
+      <div className="flex flex-col bg-white border rounded-md text-sm min-w-[120px]">
         {showControl && (
           <button
-            className="px-4 py-2 hover:bg-gray-100 text-left"
+            className="px-4 py-2 hover:bg-gray-100 text-left m-1 rounded"
             onClick={() => onControl?.(status.controlUrl)}
           >
             {t("selected.control")}
@@ -44,7 +44,7 @@ export const PointGraphicButtons = memo(
 
         {secessionConfig && (
           <button
-            className="px-4 py-2 hover:bg-gray-100 text-left"
+            className="px-4 py-2 hover:bg-gray-100 text-left m-1 rounded"
             onClick={() => onLockSecession?.("secession")}
           >
             {secessionConfig.text}
@@ -52,7 +52,7 @@ export const PointGraphicButtons = memo(
         )}
 
         {showLink && (
-          <button className="px-4 py-2 hover:bg-gray-100 text-left" onClick={onLink}>
+          <button className="px-4 py-2 hover:bg-gray-100 text-left m-1 rounded" onClick={onLink}>
             {t("selected.link")}
           </button>
         )}
@@ -60,3 +60,17 @@ export const PointGraphicButtons = memo(
     );
   },
 );
+interface PointGraphicLinkButtonProps {
+  onLink: () => void;
+  t: (key: string) => string;
+}
+
+export const PointGraphicLinkButton = ({ onLink, t }: PointGraphicLinkButtonProps) => {
+  return (
+    <div className="flex flex-col bg-white border rounded-md text-sm min-w-[120px] shadow-md">
+      <button className="px-4 py-2 hover:bg-gray-100 text-left m-1 rounded" onClick={onLink}>
+        {t("selected.link")}
+      </button>
+    </div>
+  );
+};
