@@ -72,12 +72,12 @@ export function mapGraphicObjectResponse(item: GraphicObject) {
         textValue: item.textValue ?? "",
         fontSize: item.fontSize ?? 12,
         fontColor: item.fontColor ?? "#000",
-
         backgroundEnable: item.backgroundEnable ?? "0",
         backgroundColor: item.backgroundColor,
 
         borderEnable: item.borderEnable ?? "0",
         borderColor: item.borderColor,
+
         borderType: item.borderType,
 
         autoSizeEnable: item.autoSizeEnable ?? "0",
@@ -110,6 +110,11 @@ export function mapGraphicObjectResponse(item: GraphicObject) {
 
         templateId: item.templateId ?? 0,
         template: item.template as GraphicTemplate,
+        fontSize: item.fontSize ?? 12,
+        fontColor: item.fontColor ?? "#000",
+        borderColor: item.borderColor,
+        borderType: item.borderType,
+        borderEnable: item.borderEnable ?? "0",
 
         normalImagePath: item?.normalImagePath,
         widthTemplate: item?.widthTemplate,
@@ -226,7 +231,11 @@ export function BuildTextStyle(data: TextGraphicItem, isScroll: boolean = false)
     style.fontWeight = "bold";
     style.fontStyle = "italic";
   }
-
+  if (data.borderEnable === "1") {
+    style.border = `1px ${
+      data.borderType === 1 ? "solid" : "double"
+    } ${data.borderColor ?? "#000"}`;
+  }
   // ===== Text Align =====
   if (data.valuePosition === 0) {
     style.textAlign = "left";

@@ -1,4 +1,5 @@
-import { Trash2Icon } from "lucide-react";
+import { SquarePenIcon, Trash2Icon } from "lucide-react";
+import { Link } from "react-router";
 
 import type { GraphicObjectList } from "@/types";
 import type { ColumnDef } from "@tanstack/react-table";
@@ -7,6 +8,7 @@ import type { TFunction } from "i18next";
 import { AButton } from "@/components/atoms/a-button/a-button";
 import { ATableColumnHeader, type ATableRowAction } from "@/components/atoms/a-table";
 import { Body2 } from "@/components/atoms/a-typography";
+import { ROUTES, serializeUrl, TABLE_CONFIG } from "@/lib/configs";
 
 interface Props {
   t: TFunction;
@@ -28,7 +30,7 @@ export function getOGraphicListTableColumn({
 
         return (
           <div className="flex justify-between gap-2">
-            <Body2 className="truncate">{graphicId}</Body2>
+            <Body2 className="truncate">{graphicId ?? TABLE_CONFIG.cellEmpty}</Body2>
           </div>
         );
       },
@@ -44,8 +46,16 @@ export function getOGraphicListTableColumn({
         const graphicName = row?.original?.graphicName;
 
         return (
-          <div className="flex justify-between gap-2">
-            <Body2 className="truncate">{graphicName}</Body2>
+          <div className="flex items-center justify-between">
+            <span>{graphicName ?? TABLE_CONFIG.cellEmpty}</span>
+
+            <Link
+              to={serializeUrl(ROUTES.DASHBOARD.GRAPHIC.EDIT, {
+                grid: String(row.original.graphicId),
+              })}
+            >
+              <SquarePenIcon className="size-5 text-primary" />
+            </Link>
           </div>
         );
       },
@@ -62,7 +72,7 @@ export function getOGraphicListTableColumn({
 
         return (
           <div className="flex justify-between gap-2">
-            <Body2 className="truncate">{sortNo}</Body2>
+            <Body2 className="truncate">{sortNo ?? TABLE_CONFIG.cellEmpty}</Body2>
           </div>
         );
       },
@@ -79,7 +89,7 @@ export function getOGraphicListTableColumn({
 
         return (
           <div className="flex justify-between gap-2">
-            <Body2 className="truncate">{updateTime}</Body2>
+            <Body2 className="truncate">{updateTime ?? TABLE_CONFIG.cellEmpty}</Body2>
           </div>
         );
       },

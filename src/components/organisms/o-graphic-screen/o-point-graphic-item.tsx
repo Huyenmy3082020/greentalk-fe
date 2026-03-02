@@ -192,7 +192,15 @@ export const PointGraphicItem = memo(({ obj, status, selected, onSelect, t }: Po
       {renderContent()}
 
       {selected && popupPos && (
-        <div onClick={(e) => e.stopPropagation()}>
+        <div
+          style={{
+            position: "fixed",
+            left: popupPos.x,
+            top: popupPos.y,
+            zIndex: 9999,
+          }}
+          onClick={(e) => e.stopPropagation()}
+        >
           <PointGraphicButtons
             status={localStatus}
             obj={obj}
@@ -203,7 +211,6 @@ export const PointGraphicItem = memo(({ obj, status, selected, onSelect, t }: Po
           />
         </div>
       )}
-
       {popupInfo && (
         <OPointDetailIndividualPopupPortal
           pointId={popupInfo.pointId}
