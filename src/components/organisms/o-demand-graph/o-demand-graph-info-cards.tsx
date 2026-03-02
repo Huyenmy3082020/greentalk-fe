@@ -78,10 +78,10 @@ export const ODemandGraphInfoCards = ({
     metrics?.demandAiValueSum !== null && metrics?.demandAiValueSum !== undefined;
   const currentInstantBg =
     isCurrentInstantWarning && hasInstantData
-      ? "color-mix(in srgb, var(--destructive) 10%, white)"
+      ? "color-mix(in srgb, var(--alarm-4) 10%, white)"
       : undefined;
   const currentInstantBar =
-    isCurrentInstantWarning && hasInstantData ? "var(--destructive)" : "transparent";
+    isCurrentInstantWarning && hasInstantData ? "var(--alarm-4)" : "transparent";
 
   // Only apply alert colors when there is actual data to display
   const hasMetricData =
@@ -96,7 +96,7 @@ export const ODemandGraphInfoCards = ({
   return (
     <div className="flex flex-col md:flex-row gap-4">
       {/* Demand Cycle Card */}
-      <Card className="border-l-4 border-l-primary shadow-sm py-0 w-full md:w-[28%] shrink-0">
+      <Card className="border-l-4 border-l-primary shadow-sm lg:py-0 py-4 w-full md:w-[28%] shrink-0">
         <CardContent className="flex flex-col justify-center h-full">
           <Subtitle1 className="text-foreground mb-4">{t("demandCycle")}</Subtitle1>
           <Subtitle1 className="text-secondary-foreground">

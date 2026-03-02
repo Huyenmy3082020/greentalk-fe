@@ -251,6 +251,19 @@ export const ODemandGraphChart = ({
       symbolPadding: 8,
       itemDistance: 20,
     },
+    responsive: {
+      rules: [
+        {
+          condition: { maxWidth: 1024 },
+          chartOptions: {
+            legend: {
+              align: "left",
+              width: "100%",
+            },
+          },
+        },
+      ],
+    },
     plotOptions: {
       series: {
         events: {

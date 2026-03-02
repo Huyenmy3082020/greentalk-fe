@@ -4,9 +4,6 @@ import type { Row } from "@tanstack/react-table";
 import { MConfirmDeleteDialog } from "@/components/molecules/m-dialog/m-confirm-delete-dialog";
 import { usePointGroupMutations } from "@/services/hooks/use-point-group";
 
-/** Default group (ID = 0) cannot be deleted */
-const DEFAULT_GROUP_ID = 0;
-
 interface OGroupPointDeleteProps {
   open?: boolean;
   onOpenChange?: (open: boolean) => void;
@@ -28,8 +25,8 @@ export const OGroupPointDelete = ({
   const handleDeleteGroup = async () => {
     if (!groups.length) return;
 
-    /** Filter out default groups which cannot be deleted */
-    const deletableGroups = groups.filter((g) => g.original.groupId !== DEFAULT_GROUP_ID);
+    /** Filter out groups that cannot be deleted (delete === 0) */
+    const deletableGroups = groups.filter((g) => g.original.delete !== 0);
 
     await Promise.all(deletableGroups.map((g) => deleteGroup(g.original.groupId)));
 

@@ -170,7 +170,9 @@ export default function TrendGraphPage() {
     if (!trendData?.listPointData?.length) return [];
     return trendData.listPointData.map((point, index) => ({
       label: point.pointName,
-      value: point.lastValue ? `${point.lastValue}${point.unitName}` : "---",
+      value: point.lastValue
+        ? `${point.lastValue}${point.unitName || ""}`
+        : "--- " + point.unitName,
       color: point.color || SERIES_COLORS[index % SERIES_COLORS.length],
     }));
   }, [trendData]);

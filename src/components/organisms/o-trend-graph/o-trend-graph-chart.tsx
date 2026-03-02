@@ -264,7 +264,7 @@ const getTrendChartOptions = (
     tooltip: {
       shared: true,
       useHTML: true,
-      backgroundColor: "#ffffff",
+      backgroundColor: "white",
       borderColor: "#e2e8f0",
       borderRadius: 8,
       shadow: true,
@@ -638,28 +638,30 @@ export const OTrendGraphChart = ({
       </div>
 
       <div className="bg-white rounded-2xl p-7">
-        <div className="flex items-center justify-between mb-6">
-          <div className="flex items-center gap-4 bg-[#f1f5f9] rounded-lg pl-[18px] pr-1 py-1">
-            <span className="text-[12px] text-[#0f172a] tracking-[0.4px]">{t("zoom")}</span>
-            <div className="flex items-center bg-white rounded p-0.5">
-              {ZOOM_OPTIONS.map((opt) => {
-                const isActive = activeZoom === opt.value;
-                return (
-                  <button
-                    key={opt.value}
-                    onClick={() => handleZoom(opt.value)}
-                    className={`px-[18px] py-[2px] text-[14px] rounded transition-colors tracking-[0.25px] leading-5 ${
-                      isActive ? "bg-[#178d23] text-white" : "text-[#94a3b8] hover:text-[#64748b]"
-                    }`}
-                  >
-                    {opt.label === "ALL" ? "ALL" : opt.label + t("min")}
-                  </button>
-                );
-              })}
+        <div className="flex flex-col gap-4 mb-6">
+          <div className="flex items-center justify-between">
+            <div className="flex items-center gap-4 bg-[#f1f5f9] rounded-lg pl-[18px] pr-1 py-1">
+              <span className="text-[12px] text-[#0f172a] tracking-[0.4px]">{t("zoom")}</span>
+              <div className="flex items-center bg-white rounded p-0.5">
+                {ZOOM_OPTIONS.map((opt) => {
+                  const isActive = activeZoom === opt.value;
+                  return (
+                    <button
+                      key={opt.value}
+                      onClick={() => handleZoom(opt.value)}
+                      className={`px-[18px] py-[2px] text-[14px] rounded transition-colors tracking-[0.25px] leading-5 ${
+                        isActive ? "bg-[#178d23] text-white" : "text-[#94a3b8] hover:text-[#64748b]"
+                      }`}
+                    >
+                      {opt.label === "ALL" ? "ALL" : opt.label + t("min")}
+                    </button>
+                  );
+                })}
+              </div>
             </div>
           </div>
 
-          <div className="flex items-center gap-4 h-6 bg-white">
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
             {seriesData.map((s, index) => {
               const isHidden = hiddenSeries.has(index);
               return (
