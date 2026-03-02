@@ -25,7 +25,7 @@ interface Props {
   data?: ODProcessedPowerData;
   series: Highcharts.SeriesOptionsType[];
   categories?: ODPowerChartCategory[];
-  onSetExtremes: Highcharts.XAxisEventsOptions["setExtremes"];
+  onSetExtremes: Highcharts.XAxisEventsOptions["afterSetExtremes"];
 }
 
 const formatTooltipTitle = (timestamp: number, hourLabel: string) =>
@@ -103,7 +103,7 @@ export const getPowerChartOptions = ({
         },
       },
       events: {
-        setExtremes: onSetExtremes,
+        afterSetExtremes: onSetExtremes,
       },
     },
     yAxis: {

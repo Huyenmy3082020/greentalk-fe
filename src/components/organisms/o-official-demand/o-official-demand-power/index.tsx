@@ -30,13 +30,16 @@ const ODPowerPeriod = {
 } as const;
 
 type ODPowerPeriodType = (typeof ODPowerPeriod)[keyof typeof ODPowerPeriod];
+type ODPowerRangeAnchor = "left" | "right";
 
 export const OfficialDemandPower = ({ currentPointSelected }: Props) => {
   const { t, i18n } = useTranslation("official-demand");
   const chartRef = React.useRef<HighchartsReact.RefObject>(null);
+  const initialOneDayAppliedRef = React.useRef<string | null>(null);
   const selectedPointId = currentPointSelected?.pointId;
   const [period, setPeriod] = React.useState<ODPowerPeriodType | undefined>(ODPowerPeriod.ONE_DAY);
   const [showChart, setShowChart] = React.useState(true);
+  const navigatorRangeRef = React.useRef<{ min: number; max: number } | null>(null);
 
   const { data, isLoading, isFetching } = useODPowerQuery({
     pathParams: {
@@ -55,18 +58,56 @@ export const OfficialDemandPower = ({ currentPointSelected }: Props) => {
     return processPowerData(data, Number.isFinite(timingHourly) ? timingHourly : 0);
   }, [data]);
 
-  const getOneDayRange = React.useCallback(() => {
-    const totalPoints = chartData?.seriesData.length ?? 0;
-    if (totalPoints === 0) return null;
+  const getOneDayRange = React.useCallback(
+    (anchor: ODPowerRangeAnchor = "right") => {
+      const chart = chartRef.current?.chart;
+      if (!chart) return null;
 
-    const lastTimestamp = chartData?.seriesData[totalPoints - 1]?.[0];
-    if (!lastTimestamp) return null;
+      const totalPoints = chartData?.seriesData.length ?? 0;
+      if (totalPoints === 0) return null;
 
-    return {
-      min: lastTimestamp - OD_POWER_ONE_DAY_MS,
-      max: lastTimestamp,
-    };
-  }, [chartData?.seriesData]);
+      const firstTimestamp = chartData?.seriesData[0]?.[0];
+      const lastTimestamp = chartData?.seriesData[totalPoints - 1]?.[0];
+      if (!firstTimestamp || !lastTimestamp) return null;
+
+      const xAxis = chart.xAxis[0];
+      if (!xAxis) return null;
+      const extremes = xAxis.getExtremes();
+
+      const dataMin = Number.isFinite(extremes.dataMin) ? extremes.dataMin : firstTimestamp;
+      const dataMax = Number.isFinite(extremes.dataMax) ? extremes.dataMax : lastTimestamp;
+      if (!Number.isFinite(dataMin) || !Number.isFinite(dataMax)) return null;
+
+      const currentRange = navigatorRangeRef.current;
+      const currentMinRaw =
+        currentRange?.min && Number.isFinite(currentRange?.min) ? currentRange.min : extremes.min;
+      const currentMaxRaw =
+        currentRange?.max && Number.isFinite(currentRange?.max) ? currentRange.max : extremes.max;
+
+      const currentMin = Number.isFinite(currentMinRaw) ? currentMinRaw : dataMin;
+      const currentMax = Number.isFinite(currentMaxRaw) ? currentMaxRaw : dataMax;
+      const clampedMin = Math.min(Math.max(currentMin, dataMin), dataMax);
+      const clampedMax = Math.min(Math.max(currentMax, dataMin), dataMax);
+
+      let min = anchor === "left" ? clampedMin : clampedMax - OD_POWER_ONE_DAY_MS;
+      let max = anchor === "left" ? clampedMin + OD_POWER_ONE_DAY_MS : clampedMax;
+
+      if (min < dataMin) {
+        min = dataMin;
+        max = Math.min(dataMin + OD_POWER_ONE_DAY_MS, dataMax);
+      }
+      if (max > dataMax) {
+        max = dataMax;
+        min = Math.max(dataMax - OD_POWER_ONE_DAY_MS, dataMin);
+      }
+
+      return {
+        min,
+        max,
+      };
+    },
+    [chartData?.seriesData],
+  );
 
   const periods: MTimePeriodSelectorItem<ODPowerPeriodType>[] = React.useMemo(
     () => [
@@ -79,23 +120,30 @@ export const OfficialDemandPower = ({ currentPointSelected }: Props) => {
   );
 
   const handleSetExtremes = React.useCallback((e: Highcharts.AxisSetExtremesEventObject) => {
-    if (e.min === undefined || e.max === undefined) return;
+    if (!Number.isFinite(e.min) || !Number.isFinite(e.max)) return;
 
+    navigatorRangeRef.current = {
+      min: e.min,
+      max: e.max,
+    };
     const rangeMs = e.max - e.min;
     if (rangeMs > OD_POWER_ONE_DAY_MS) {
-      setPeriod(undefined);
+      setPeriod((prev) => (prev === undefined ? prev : undefined));
     }
   }, []);
 
-  const handleApplyOneDayZoom = React.useCallback(() => {
-    const chart = chartRef.current?.chart;
-    const oneDayRange = getOneDayRange();
-    if (!chart || !oneDayRange) return;
+  const handleApplyOneDayZoom = React.useCallback(
+    (anchor: ODPowerRangeAnchor = "right") => {
+      const chart = chartRef.current?.chart;
+      const oneDayRange = getOneDayRange(anchor);
+      if (!chart || !oneDayRange) return;
 
-    chart.xAxis[0].setExtremes(oneDayRange.min, oneDayRange.max, false);
-    chart.redraw();
-    setPeriod(ODPowerPeriod.ONE_DAY);
-  }, [getOneDayRange]);
+      chart.xAxis[0].setExtremes(oneDayRange.min, oneDayRange.max, false);
+      chart.redraw();
+      setPeriod(ODPowerPeriod.ONE_DAY);
+    },
+    [getOneDayRange],
+  );
 
   const isChartLoading = isLoading || isFetching;
 
@@ -115,25 +163,59 @@ export const OfficialDemandPower = ({ currentPointSelected }: Props) => {
   }, [selectedPointId]);
 
   React.useEffect(() => {
+    initialOneDayAppliedRef.current = null;
+  }, [selectedPointId, i18n.language]);
+
+  React.useLayoutEffect(() => {
     if (period !== ODPowerPeriod.ONE_DAY) return;
+    if (!showChart) return;
+    if (!chartData) return;
+    if (!selectedPointId) return;
+    const initKey = `${selectedPointId}-${i18n.language}`;
+    if (initialOneDayAppliedRef.current === initKey) return;
+
+    handleApplyOneDayZoom();
+    initialOneDayAppliedRef.current = initKey;
+  }, [period, showChart, chartData, handleApplyOneDayZoom, selectedPointId, i18n.language]);
+
+  React.useEffect(() => {
+    if (period !== undefined) return;
     if (!showChart) return;
     if (!chartData) return;
     if (!selectedPointId || data?.pointId !== selectedPointId) return;
 
+    const chart = chartRef.current?.chart;
+    const axis = chart?.xAxis[0];
+    const savedRange = navigatorRangeRef.current;
+    if (!chart || !axis || !savedRange) return;
+
+    const extremes = axis.getExtremes();
+    const dataMin = Number.isFinite(extremes.dataMin) ? extremes.dataMin : savedRange.min;
+    const dataMax = Number.isFinite(extremes.dataMax) ? extremes.dataMax : savedRange.max;
+
+    const clampedMin = Math.min(Math.max(savedRange.min, dataMin), dataMax);
+    const clampedMax = Math.min(Math.max(savedRange.max, dataMin), dataMax);
+    if (clampedMax <= clampedMin) return;
+
+    const currentMin = Number.isFinite(extremes.min) ? extremes.min : undefined;
+    const currentMax = Number.isFinite(extremes.max) ? extremes.max : undefined;
+    const EPSILON_MS = 1;
+    if (
+      currentMin !== undefined &&
+      currentMax !== undefined &&
+      Math.abs(currentMin - clampedMin) <= EPSILON_MS &&
+      Math.abs(currentMax - clampedMax) <= EPSILON_MS
+    ) {
+      return;
+    }
+
     const rafId = requestAnimationFrame(() => {
-      handleApplyOneDayZoom();
+      axis.setExtremes(clampedMin, clampedMax, false);
+      chart.redraw();
     });
 
     return () => cancelAnimationFrame(rafId);
-  }, [
-    period,
-    showChart,
-    chartData,
-    handleApplyOneDayZoom,
-    selectedPointId,
-    data?.pointId,
-    i18n.language,
-  ]);
+  }, [period, showChart, chartData, selectedPointId, data?.pointId, i18n.language]);
 
   return (
     <div className="space-y-2">
@@ -159,7 +241,9 @@ export const OfficialDemandPower = ({ currentPointSelected }: Props) => {
                 key={period ?? "none"}
                 label={t("power.zoom")}
                 period={period}
-                onPeriodChange={() => handleApplyOneDayZoom()}
+                onPeriodChange={() =>
+                  handleApplyOneDayZoom(period === undefined ? "left" : "right")
+                }
                 periods={periods}
               />
             </CardAction>
