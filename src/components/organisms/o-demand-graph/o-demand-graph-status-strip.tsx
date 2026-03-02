@@ -28,6 +28,17 @@ const LEVEL_TO_STATUS: Record<number, DemandStatusItem["type"]> = {
   4: "level4",
 };
 
+// Map status type to i18n key for tooltip labels
+const STATUS_TYPE_I18N_KEY: Record<DemandStatusItem["type"], string> = {
+  normal: "statusNormal",
+  level1: "alarmLevel1",
+  level2: "alarmLevel2",
+  level3: "alarmLevel3",
+  level4: "alarmLevel4",
+  failed: "statusFailed",
+  null: "",
+};
+
 /**
  * Convert numeric level to status type
  * @param level - Numeric alert level (0-4)
@@ -50,12 +61,14 @@ export const ODemandGraphStatusStrip = ({
   plotLeft,
   hasData = true,
   alertLevelSums,
+  mode,
 }: DemandGraphStatusStripProps & {
   plotLeft?: number;
   /** When false, all cells display white (no data / chart not drawn) */
   hasData?: boolean;
   /** Sum of alertLvXValue1-5 for each level (1-4) */
   alertLevelSums?: Record<number, number | null>;
+  mode: "current" | "past";
 }) => {
   const { t } = useTranslation("demand-graph");
 
@@ -90,7 +103,7 @@ export const ODemandGraphStatusStrip = ({
    * @returns Formatted label string
    */
   const getLegendLabel = (item: (typeof legendItems)[number]) => {
-    const baseLabel = t(item.labelKey, { unit });
+    const baseLabel = t(item.labelKey, { unit: unit || "..." });
     if (item.level && alertLevelSums) {
       const sum = alertLevelSums[item.level];
       if (sum !== undefined && sum !== null) {
@@ -117,27 +130,37 @@ export const ODemandGraphStatusStrip = ({
 
       {/* Status Bar – fills remaining width after plotLeft padding, auto-aligns with chart */}
       <div className="flex h-6 mt-2 mr-2 border border-border rounded overflow-hidden w-full">
-        {mergedLevels.map((level, idx) => {
+        {[...mergedLevels, 0].map((level, idx) => {
+          const isNewCycleCell = idx === mergedLevels.length;
           const statusType = levelToStatusType(level);
           return (
             <div
               key={idx}
               className={cn(
-                STATUS_COLORS[statusType],
-                "h-full border-r border-gray-100 last:border-r-0",
+                isNewCycleCell
+                  ? hasData && alertLevelArrays?.length && mode === "past"
+                    ? STATUS_COLORS.normal
+                    : "bg-white"
+                  : STATUS_COLORS[statusType],
+                "h-full",
+                isNewCycleCell
+                  ? "border-l border-dashed border-gray-200"
+                  : "border-r border-gray-100 last:border-r-0",
               )}
               style={{ width: cellWidth }}
-              title={`${idx + 1}分 - Level ${level}`}
+              title={
+                statusType === "null"
+                  ? undefined
+                  : isNewCycleCell
+                    ? t(STATUS_TYPE_I18N_KEY["normal"]) || t("newCycle")
+                    : t("statusCellTooltip", {
+                        minute: idx + 1,
+                        level: STATUS_TYPE_I18N_KEY[statusType],
+                      })
+              }
             />
           );
         })}
-
-        {/* Last cell - normal color for new cycle indicator */}
-        <div
-          className={cn(STATUS_COLORS.normal, "h-full border-l border-dashed border-gray-200")}
-          style={{ width: cellWidth }}
-          title={t("newCycle") || "New Cycle"}
-        />
       </div>
     </div>
   );

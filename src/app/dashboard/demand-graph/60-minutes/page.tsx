@@ -263,6 +263,7 @@ export default function DemandGraph60MinutesPage() {
         </div>
         {/* Status Strip */}
         <ODemandGraphStatusStrip
+          mode={timeMode}
           duration={60}
           plotLeft={plotArea?.plotLeft}
           hasData={visiblePoints.some((v) => v) && !!demandTime}

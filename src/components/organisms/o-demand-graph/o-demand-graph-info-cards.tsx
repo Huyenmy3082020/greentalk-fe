@@ -1,3 +1,4 @@
+import { useMemo } from "react";
 import { useTranslation } from "react-i18next";
 
 import type { DemandGraphInfoCardsProps } from "@/types/demand.types";
@@ -8,12 +9,12 @@ import { cn } from "@/lib/utils";
 
 // Background color mappings for predictedDemand card based on alert level
 const PREDICTED_LEVEL_BG: Record<number, string> = {
-  0: "bg-muted",
-  1: "bg-[var(--alarm-1)]",
-  2: "bg-[var(--alarm-2)]",
-  3: "bg-[var(--alarm-3)]",
-  4: "bg-[var(--alarm-4)]",
-  5: "bg-muted",
+  0: "white",
+  1: "var(--alarm-1)",
+  2: "var(--alarm-2)",
+  3: "var(--alarm-3)",
+  4: "var(--alarm-4)",
+  5: "var(--muted)",
 };
 
 // Left bar color (CSS value) for predictedDemand card based on alert level
@@ -32,7 +33,7 @@ const PREDICTED_LEVEL_BAR: Record<number, string> = {
  * @returns Object with bar CSS value and bg inline style
  */
 const getPredictedDemandStyles = (level: number) => {
-  const normalizedLevel = Math.min(Math.max(level, 0), 5);
+  const normalizedLevel = Math.min(Math.max(level, 0), 5); // min: 0, max: 5
   const bar = PREDICTED_LEVEL_BAR[normalizedLevel];
   const bgColor = PREDICTED_LEVEL_BG[normalizedLevel];
   const isNormal = normalizedLevel === 0 || normalizedLevel === 5;
@@ -86,8 +87,10 @@ export const ODemandGraphInfoCards = ({
   const hasMetricData =
     metrics?.demandAnticipationValueSum !== null &&
     metrics?.demandAnticipationValueSum !== undefined;
-  const predictedDemandStyles = getPredictedDemandStyles(
-    hasMetricData ? predictedDemandAlertLevel : 0,
+
+  const predictedDemandStyles = useMemo(
+    () => getPredictedDemandStyles(hasMetricData ? predictedDemandAlertLevel : 0),
+    [hasMetricData, predictedDemandAlertLevel],
   );
 
   return (
@@ -106,9 +109,10 @@ export const ODemandGraphInfoCards = ({
       {/* Metrics Grid */}
       <div className="flex-1 grid grid-cols-2 gap-4">
         <Card
-          className={cn("shadow-sm overflow-hidden h-[80px] py-1 gap-0")}
+          className={cn("shadow-sm overflow-hidden h-[80px] py-1 gap-0 border")}
           style={{
             ...predictedDemandStyles.bgStyle,
+            borderColor: predictedDemandStyles.bar,
           }}
         >
           <CardContent className="flex items-stretch p-3">
@@ -130,9 +134,10 @@ export const ODemandGraphInfoCards = ({
 
         {/* Current Instant Card - red when aiValueSum > aiDesiredValueSum, white otherwise */}
         <Card
-          className={cn("shadow-sm overflow-hidden h-[80px] py-1 gap-0")}
+          className={cn("shadow-sm overflow-hidden h-[80px] py-1 gap-0 border")}
           style={{
             backgroundColor: currentInstantBg,
+            borderColor: currentInstantBar,
           }}
         >
           <CardContent className="flex items-stretch p-3">

@@ -35,5 +35,6 @@
   "alarmLevel2": "Mức cảnh báo 2",
   "alarmLevel3": "Mức cảnh báo 3",
   "alarmLevel4": "Mức cảnh báo 4",
-  "datePlaceholder": "----/--/--"
+  "datePlaceholder": "----/--/--",
+  "statusCellTooltip": "Phút {{minute}} - $t({{level}})"
 }
