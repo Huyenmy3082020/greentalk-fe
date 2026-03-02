@@ -72,8 +72,8 @@ export const OfficialDemandHeader = ({
 
   return (
     <Card className="py-4 border-none">
-      <CardContent className="flex flex-col sm:flex-row gap-2 items-center justify-between px-4 @max-4xl:items-start">
-        <div className="flex-1 flex items-center gap-4 @max-4xl:flex-col @max-4xl:items-start">
+      <CardContent className="flex flex-col sm:flex-row gap-2 items-center justify-between px-4">
+        <div className="flex-1 flex items-center gap-4 flex-wrap">
           {isSelectedPoints && (
             <MPointSelectPopup
               isFavorite
@@ -89,7 +89,7 @@ export const OfficialDemandHeader = ({
 
           <div
             className={cn(
-              "flex-1  border border-gray-200 p-2 rounded-[8px] max-md:w-full",
+              "border border-gray-200 p-2 rounded-[8px] w-fit",
               hasSelectPoint ? "visible" : "invisible",
             )}
           >
@@ -109,7 +109,7 @@ export const OfficialDemandHeader = ({
 
         <div
           className={cn(
-            "flex items-stretch rounded-lg overflow-hidden border border-border shadow-sm h-[58px] max-md:w-full",
+            "flex items-stretch rounded-lg overflow-hidden border border-border shadow-sm h-[58px] w-fit",
             hasAlert ? "visible" : "invisible",
             border,
           )}

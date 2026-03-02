@@ -19,9 +19,9 @@ export const getHighchartsLegacyDefaultOptions = (): Highcharts.Options => ({
     "#A47D7C",
     "#B5CA92",
   ],
-  global: {
+  time: {
     useUTC: false,
-  } as Highcharts.GlobalOptions,
+  } as Highcharts.TimeOptions,
   lang: {
     loading: "Loading...",
     months: [

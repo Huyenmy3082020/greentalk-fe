@@ -101,6 +101,7 @@ export type ODPowerDateParts = {
   month: number;
   day: number;
   hour: number;
+  minute: number;
 };
 
 export interface ODProcessedPowerData {

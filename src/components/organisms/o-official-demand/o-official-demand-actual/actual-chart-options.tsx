@@ -69,13 +69,14 @@ export const getActualChartOptions = ({
       min: 0,
       lineWidth: 0,
       title: {
-        text: data?.unitActual ?? "",
+        text: data?.unitActual ? `(${data?.unitActual})` : "()",
         style: {
           fontSize: "12px",
           color: "var(--color-secondary-foreground)",
         },
         align: "low",
         rotation: 0,
+        offset: 30,
       },
       labels: {
         style: {
@@ -84,6 +85,7 @@ export const getActualChartOptions = ({
         },
         autoRotation: [-45, -90],
       },
+      showFirstLabel: false,
     },
     tooltip: {
       shared: true,

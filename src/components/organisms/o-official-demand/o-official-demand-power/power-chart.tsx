@@ -20,7 +20,7 @@ interface Props {
 }
 
 Highcharts.setOptions({
-  global: { useUTC: false } as Highcharts.GlobalOptions,
+  time: { useUTC: false } as Highcharts.TimeOptions,
 });
 
 const PowerChartComponent = React.forwardRef<HighchartsReact.RefObject, Props>(

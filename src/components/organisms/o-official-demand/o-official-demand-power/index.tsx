@@ -12,6 +12,7 @@ import type { DemandPointSelect } from "@/types";
 import type Highcharts from "highcharts/highstock";
 import type HighchartsReact from "highcharts-react-official";
 
+import { ALoading } from "@/components/atoms/a-loading";
 import { H6 } from "@/components/atoms/a-typography";
 import {
   MTimePeriodSelector,
@@ -53,9 +54,13 @@ export const OfficialDemandPower = ({ currentPointSelected }: Props) => {
   });
 
   const chartData = React.useMemo(() => {
-    if (!data) return null;
-    const timingHourly = Number(data.timingHourly);
-    return processPowerData(data, Number.isFinite(timingHourly) ? timingHourly : 0);
+    if (!data?.data) return null;
+    const timingHourly = Number(data.data.timingHourly);
+    return processPowerData(
+      data.data,
+      Number.isFinite(timingHourly) ? timingHourly : 0,
+      data?.timestamp,
+    );
   }, [data]);
 
   const getOneDayRange = React.useCallback(
@@ -133,14 +138,15 @@ export const OfficialDemandPower = ({ currentPointSelected }: Props) => {
   }, []);
 
   const handleApplyOneDayZoom = React.useCallback(
-    (anchor: ODPowerRangeAnchor = "right") => {
+    (anchor: ODPowerRangeAnchor = "right"): boolean => {
       const chart = chartRef.current?.chart;
       const oneDayRange = getOneDayRange(anchor);
-      if (!chart || !oneDayRange) return;
+      if (!chart || !oneDayRange) return false;
 
       chart.xAxis[0].setExtremes(oneDayRange.min, oneDayRange.max, false);
       chart.redraw();
       setPeriod(ODPowerPeriod.ONE_DAY);
+      return true;
     },
     [getOneDayRange],
   );
@@ -174,15 +180,32 @@ export const OfficialDemandPower = ({ currentPointSelected }: Props) => {
     const initKey = `${selectedPointId}-${i18n.language}`;
     if (initialOneDayAppliedRef.current === initKey) return;
 
-    handleApplyOneDayZoom();
-    initialOneDayAppliedRef.current = initKey;
+    let rafId = 0;
+    let retryCount = 0;
+    const MAX_RETRIES = 10;
+
+    const applyInitialOneDay = () => {
+      const applied = handleApplyOneDayZoom();
+      if (applied) {
+        initialOneDayAppliedRef.current = initKey;
+        return;
+      }
+
+      if (retryCount >= MAX_RETRIES) return;
+      retryCount += 1;
+      rafId = requestAnimationFrame(applyInitialOneDay);
+    };
+
+    rafId = requestAnimationFrame(applyInitialOneDay);
+
+    return () => cancelAnimationFrame(rafId);
   }, [period, showChart, chartData, handleApplyOneDayZoom, selectedPointId, i18n.language]);
 
   React.useEffect(() => {
     if (period !== undefined) return;
     if (!showChart) return;
     if (!chartData) return;
-    if (!selectedPointId || data?.pointId !== selectedPointId) return;
+    if (!selectedPointId || data?.data?.pointId !== selectedPointId) return;
 
     const chart = chartRef.current?.chart;
     const axis = chart?.xAxis[0];
@@ -215,7 +238,7 @@ export const OfficialDemandPower = ({ currentPointSelected }: Props) => {
     });
 
     return () => cancelAnimationFrame(rafId);
-  }, [period, showChart, chartData, selectedPointId, data?.pointId, i18n.language]);
+  }, [period, showChart, chartData, selectedPointId, data?.data?.pointId, i18n.language]);
 
   return (
     <div className="space-y-2">
@@ -252,12 +275,18 @@ export const OfficialDemandPower = ({ currentPointSelected }: Props) => {
             className="px-4"
             style={{ height: OD_POWER_CHART_HEIGHT, minHeight: OD_POWER_CHART_HEIGHT }}
           >
-            <PowerChart
-              key={`${selectedPointId ?? "od-power-empty"}-${i18n.language}`}
-              ref={chartRef}
-              data={chartData}
-              onSetExtremes={handleSetExtremes}
-            />
+            {isLoading ? (
+              <div className="w-full h-full flex items-center justify-center">
+                <ALoading className="size-8" />
+              </div>
+            ) : (
+              <PowerChart
+                key={`${selectedPointId ?? "od-power-empty"}-${i18n.language}`}
+                ref={chartRef}
+                data={chartData}
+                onSetExtremes={handleSetExtremes}
+              />
+            )}
           </CardContent>
         </Card>
       ) : null}
