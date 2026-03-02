@@ -1,3 +1,4 @@
+import type { TFunction } from "i18next";
 import type { CSSProperties } from "react";
 
 import {
@@ -72,12 +73,12 @@ export function mapGraphicObjectResponse(item: GraphicObject) {
         textValue: item.textValue ?? "",
         fontSize: item.fontSize ?? 12,
         fontColor: item.fontColor ?? "#000",
-
         backgroundEnable: item.backgroundEnable ?? "0",
         backgroundColor: item.backgroundColor,
 
         borderEnable: item.borderEnable ?? "0",
         borderColor: item.borderColor,
+
         borderType: item.borderType,
 
         autoSizeEnable: item.autoSizeEnable ?? "0",
@@ -110,6 +111,11 @@ export function mapGraphicObjectResponse(item: GraphicObject) {
 
         templateId: item.templateId ?? 0,
         template: item.template as GraphicTemplate,
+        fontSize: item.fontSize ?? 12,
+        fontColor: item.fontColor ?? "#000",
+        borderColor: item.borderColor,
+        borderType: item.borderType,
+        borderEnable: item.borderEnable ?? "0",
 
         normalImagePath: item?.normalImagePath,
         widthTemplate: item?.widthTemplate,
@@ -163,7 +169,6 @@ export function BuildBackgroundImageStyle(
 
 export function buildPointStatusTextStyle(obj: GraphicObject): CSSProperties {
   const style: CSSProperties = {
-    position: "absolute",
     top: 0,
     left: 0,
     fontSize: obj.fontSize ? `${obj.fontSize}px` : undefined,
@@ -171,9 +176,18 @@ export function buildPointStatusTextStyle(obj: GraphicObject): CSSProperties {
   };
 
   if (obj.borderEnable === "1") {
-    style.borderColor = obj.borderColor;
-    style.borderStyle = obj.borderType === 1 ? "solid" : "double";
-    style.borderWidth = "1px";
+    const count = Number(obj.borderType || 1);
+    const color = obj.borderColor || "#000";
+    const borderWidth = 1;
+    const gap = 1;
+
+    style.border = `${borderWidth}px solid ${color}`;
+    style.padding = "1px 1px";
+
+    if (count > 1) {
+      style.outline = `${borderWidth}px solid ${color}`;
+      style.outlineOffset = `${gap}px`;
+    }
   }
 
   return style;
@@ -226,7 +240,11 @@ export function BuildTextStyle(data: TextGraphicItem, isScroll: boolean = false)
     style.fontWeight = "bold";
     style.fontStyle = "italic";
   }
-
+  if (data.borderEnable === "1") {
+    style.border = `1px ${
+      data.borderType === 1 ? "solid" : "double"
+    } ${data.borderColor ?? "#000"}`;
+  }
   // ===== Text Align =====
   if (data.valuePosition === 0) {
     style.textAlign = "left";
@@ -236,5 +254,39 @@ export function BuildTextStyle(data: TextGraphicItem, isScroll: boolean = false)
     style.textAlign = "right";
   }
 
+  if (data.borderEnable === "1") {
+    const count = Number(data.borderType || 1);
+    const color = data.borderColor || "#000";
+    const borderWidth = 1;
+    const gap = 1;
+
+    style.border = `${borderWidth}px solid ${color}`;
+    style.padding = "1px 2px";
+
+    if (count > 1) {
+      style.outline = `${borderWidth}px solid ${color}`;
+      style.outlineOffset = `${gap}px`;
+    }
+  }
   return style;
 }
+export const getPointValueLabel = (valueType: number, t: TFunction): string => {
+  switch (valueType) {
+    case 1:
+      return t("point.valueType.similar");
+    case 2:
+      return t("point.valueType.demandTarget");
+    case 3:
+      return t("point.valueType.demandForecast");
+    case 4:
+      return t("point.valueType.dayDifferential");
+    case 5:
+      return t("point.valueType.hourDifferential");
+    case 6:
+      return t("point.valueType.previousCumulativeDiff");
+    case 7:
+      return t("point.valueType.cumulative");
+    default:
+      return "";
+  }
+};

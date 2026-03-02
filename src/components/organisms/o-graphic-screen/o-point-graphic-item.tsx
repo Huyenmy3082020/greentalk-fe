@@ -3,7 +3,7 @@ import { useNavigate } from "react-router";
 
 import { OPointDetailIndividualPopupPortal } from "../o-point-detail/o-point-detail-individual-popup-portal";
 
-import { buildPointStatusTextStyle } from "./o-graphic-helper";
+import { buildPointStatusTextStyle, getPointValueLabel } from "./o-graphic-helper";
 import { PointGraphicButtons } from "./o-point-graphic-button";
 
 import type { GraphicGetPointStatusResponse, GraphicObject } from "@/types";
@@ -21,16 +21,33 @@ interface PointItemProps {
   t: TFunction;
 }
 const PointGraphicText = memo(
-  ({ status, obj }: { status: GraphicGetPointStatusResponse; obj: GraphicObject }) => {
+  ({
+    status,
+    obj,
+    t,
+  }: {
+    status: GraphicGetPointStatusResponse;
+    obj: GraphicObject;
+    t: TFunction;
+  }) => {
     const style = buildPointStatusTextStyle(obj);
 
     return (
       <div style={style}>
         <div className="relative">{status.pointName}</div>
 
-        {status.values?.map((v, i) => (
-          <div key={i}>{v}</div>
-        ))}
+        {status.values?.map((v, i) => {
+          const [typeStr, rawValue] = v.split(":");
+          const valueType = Number(typeStr?.trim());
+          const value = rawValue?.trim();
+
+          return (
+            <div key={i} className="flex gap-1">
+              <span>{getPointValueLabel(valueType, t)}:</span>
+              <span>{value}</span>
+            </div>
+          );
+        })}
       </div>
     );
   },
@@ -73,7 +90,7 @@ export const PointGraphicItem = memo(({ obj, status, selected, onSelect, t }: Po
   const imageWidth = hasImage ? (obj.template?.width ?? null) : null;
   const imageHeight = hasImage ? (obj.template?.height ?? null) : null;
 
-  const text = <PointGraphicText status={localStatus} obj={obj} />;
+  const text = <PointGraphicText status={localStatus} obj={obj} t={t} />;
 
   const image = finalImageUrl ? (
     <img
@@ -82,7 +99,7 @@ export const PointGraphicItem = memo(({ obj, status, selected, onSelect, t }: Po
         ...(imageWidth !== null && { width: imageWidth }),
         ...(imageHeight !== null && { height: imageHeight }),
       }}
-      className="object-contain flex-shrink-0"
+      className="flex-shrink-0"
     />
   ) : null;
 
@@ -192,7 +209,15 @@ export const PointGraphicItem = memo(({ obj, status, selected, onSelect, t }: Po
       {renderContent()}
 
       {selected && popupPos && (
-        <div onClick={(e) => e.stopPropagation()}>
+        <div
+          style={{
+            position: "fixed",
+            left: popupPos.x,
+            top: popupPos.y,
+            zIndex: 9999,
+          }}
+          onClick={(e) => e.stopPropagation()}
+        >
           <PointGraphicButtons
             status={localStatus}
             obj={obj}
@@ -203,7 +228,6 @@ export const PointGraphicItem = memo(({ obj, status, selected, onSelect, t }: Po
           />
         </div>
       )}
-
       {popupInfo && (
         <OPointDetailIndividualPopupPortal
           pointId={popupInfo.pointId}

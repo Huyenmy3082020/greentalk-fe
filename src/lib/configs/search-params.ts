@@ -23,6 +23,8 @@ export const searchParams = {
   eid: parseAsString.withDefault(""),
   /** Status of OBJ */
   status: parseAsString.withDefault(""),
+  /** Graphic ID */
+  grid: parseAsString.withDefault(""),
 };
 
 export type SearchParamKey = keyof typeof searchParams;

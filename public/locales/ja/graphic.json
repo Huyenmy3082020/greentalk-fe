@@ -18,5 +18,16 @@
   },
   "search": {
     "placeholder": "検索"
+  },
+  "point": {
+    "valueType": {
+      "similar": "アナログ値",
+      "demandTarget": "デマンド目標値",
+      "demandForecast": "デマンド予想値",
+      "dayDifferential": "1日の差分積算値",
+      "hourDifferential": "1時間の差分積算値",
+      "previousCumulativeDiff": "前回からの積算差分値",
+      "cumulative": "積算値"
+    }
   }
 }

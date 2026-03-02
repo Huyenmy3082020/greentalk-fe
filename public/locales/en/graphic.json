@@ -18,5 +18,16 @@
   },
   "search": {
     "placeholder": "Search"
+  },
+  "point": {
+    "valueType": {
+      "similar": "Similar value",
+      "demandTarget": "Demand target value",
+      "demandForecast": "Demand forecast value",
+      "dayDifferential": "1-day differential cumulative value",
+      "hourDifferential": "1-hour differential cumulative value",
+      "previousCumulativeDiff": "Cumulative difference from previous value",
+      "cumulative": "Cumulative value"
+    }
   }
 }

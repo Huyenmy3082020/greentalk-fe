@@ -61,6 +61,7 @@ const ReportsRawDataPage = lazy(() => import("@/app/dashboard/reports/demand-dat
 const ReportsDemandDataPage = lazy(() => import("@/app/dashboard/reports/demand-data/page"));
 const GraphicViewPage = lazy(() => import("@/app/dashboard/graphic/view/page"));
 const GraphicListPage = lazy(() => import("@/app/dashboard/graphic/list/page"));
+const GraphicEditPage = lazy(() => import("@/app/dashboard/graphic/edit/page"));
 const ControlSettingsPage = lazy(() => import("@/app/dashboard/control/settings/page"));
 const ControlSettingsPopupPage = lazy(() => import("@/app/dashboard/list/point-list/popup"));
 const PcsStatusPage = lazy(() => import("@/app/dashboard/solar-view-r/pcs-status/page"));
@@ -421,7 +422,7 @@ export const dashboardRouteConfig: RouteConfig[] = [
         path: ROUTES.DASHBOARD.GRAPHIC.EDIT,
         title: "sidebar.graphic.edit",
         showInSidebar: false,
-        component: PlaceholderPage,
+        component: GraphicEditPage,
       },
       {
         id: 9013,
