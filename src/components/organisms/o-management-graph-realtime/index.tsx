@@ -57,7 +57,7 @@ import {
 
 // Align with legacy behavior: display/compute in local time instead of UTC.
 Highcharts.setOptions({
-  global: { useUTC: false } as Highcharts.GlobalOptions,
+  time: { useUTC: false } as Highcharts.TimeOptions,
 });
 
 export const OManagementGraphRealtime = () => {

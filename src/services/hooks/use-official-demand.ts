@@ -3,6 +3,7 @@ import { keepPreviousData, useQuery, type UseQueryOptions } from "@tanstack/reac
 import { officialDemandService } from "../api";
 
 import type {
+  ApiResponse,
   ODActualData,
   ODActualRequestBody,
   ODAnticipationData,
@@ -53,10 +54,10 @@ export const useODAnticipationQuery = ({ pathParams, options }: UseODAnticipatio
 
 interface UseODPowerQueryProps {
   pathParams: ODPathParams;
-  options?: Omit<UseQueryOptions<ODPowerData>, "queryKey" | "queryFn">;
+  options?: Omit<UseQueryOptions<ApiResponse<ODPowerData>>, "queryKey" | "queryFn">;
 }
 export const useODPowerQuery = ({ pathParams, options }: UseODPowerQueryProps) => {
-  const { data, isLoading, isFetching, refetch } = useQuery<ODPowerData>({
+  const { data, isLoading, isFetching, refetch } = useQuery<ApiResponse<ODPowerData>>({
     queryKey: QUERY_KEYS.OFFICIAL_DEMAND.GET_POWER(pathParams),
     queryFn: () => officialDemandService.getODPower(pathParams),
     ...options,

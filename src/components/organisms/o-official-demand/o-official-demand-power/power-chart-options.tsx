@@ -112,7 +112,7 @@ export const getPowerChartOptions = ({
       opposite: false,
       lineWidth: 0,
       title: {
-        text: data?.unit ?? "",
+        text: data?.unit ? `(${data?.unit})` : "()",
         style: {
           fontSize: "12px",
           color: "var(--color-secondary-foreground)",

@@ -7,6 +7,7 @@ import type {
   ODPowerData,
   ODActualData,
   ODActualRequestBody,
+  ApiResponse,
 } from "@/types";
 
 import { API_ENDPOINTS } from "@/lib/configs";
@@ -35,11 +36,8 @@ export const officialDemandService = {
   /**
    * Get Electric Chart Data
    */
-  async getODPower(pathParams: ODPathParams): Promise<ODPowerData> {
-    const response = await get<ODPowerData>(
-      API_ENDPOINTS.OFFICIAL_DEMAND.GET_POWER(pathParams.pointId),
-    );
-    return response.data;
+  async getODPower(pathParams: ODPathParams): Promise<ApiResponse<ODPowerData>> {
+    return await get<ODPowerData>(API_ENDPOINTS.OFFICIAL_DEMAND.GET_POWER(pathParams.pointId));
   },
 
   /**

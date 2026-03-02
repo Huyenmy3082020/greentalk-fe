@@ -9,6 +9,7 @@ import { StatsPanel } from "./stats-panel";
 import type { DemandPointSelect } from "@/types";
 import type HighchartsReact from "highcharts-react-official";
 
+import { ALoading } from "@/components/atoms/a-loading";
 import { H6 } from "@/components/atoms/a-typography";
 import { Card, CardContent } from "@/components/ui/card";
 import { formatDateTime } from "@/lib/helpers";
@@ -39,17 +40,6 @@ export const OfficialDemandAnticipation = ({ currentPointSelected }: Props) => {
     });
   }, [t, data?.curDate]);
 
-  React.useEffect(() => {
-    const chart = chartRef.current?.chart;
-    if (!chart) return;
-
-    if (isLoading) {
-      chart.showLoading(t("chart.loadingData", { ns: "common" }));
-    } else {
-      chart.hideLoading();
-    }
-  }, [t, isLoading]);
-
   return (
     <div className="space-y-2">
       <div className="flex justify-between">
@@ -65,7 +55,13 @@ export const OfficialDemandAnticipation = ({ currentPointSelected }: Props) => {
       <Card className="py-4 h-auto">
         <CardContent className="px-4 flex flex-col items-center @3xl:flex-row gap-6 ">
           <div className="w-full @3xl:max-w-[calc(100%-274px-24px)]">
-            <AnticipationChart chartRef={chartRef} data={data} />
+            {isLoading ? (
+              <div className="w-full h-[300px] flex items-center justify-center">
+                <ALoading className="size-8" />
+              </div>
+            ) : (
+              <AnticipationChart chartRef={chartRef} data={data} />
+            )}
           </div>
           <div className="w-full @3xl:w-[274px] h-fit">
             <StatsPanel data={data} />

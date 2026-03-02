@@ -18,6 +18,7 @@ function splitDate(rawDate: string): ODPowerDateParts {
     month: parseInt(rawDate.substring(5, 7), 10),
     day: parseInt(rawDate.substring(8, 10), 10),
     hour: parseInt(rawDate.substring(11, 13), 10),
+    minute: parseInt(rawDate.substring(14, 16), 10),
   };
 }
 
@@ -106,9 +107,10 @@ export function createEmptyChartData(pointName: string, unit: string): ODProcess
 export function processPowerData(
   data: ODPowerData,
   timingHourly: number = 0,
+  timestamp?: string,
 ): ODProcessedPowerData {
   const { pointName, arrayPulseDataHourlyDataDate, compensationData, unitElectric } = data;
-  const now = new Date();
+  const now = timestamp ? new Date(timestamp.replace(" ", "T")) : new Date();
 
   if (!arrayPulseDataHourlyDataDate?.length || !compensationData?.length) {
     return createEmptyChartData(pointName, unitElectric);

@@ -10,6 +10,7 @@ import { ActualChart } from "./actual-chart";
 import type HighchartsReact from "highcharts-react-official";
 
 import { AButton } from "@/components/atoms/a-button";
+import { ALoading } from "@/components/atoms/a-loading";
 import { H6 } from "@/components/atoms/a-typography";
 import {
   getComparisonDates,
@@ -72,17 +73,6 @@ export const OfficialDemandActual = ({ currentPointSelected, menuId }: Props) =>
     setOpenComparisonDate(true);
   };
 
-  React.useEffect(() => {
-    const chart = chartRef.current?.chart;
-    if (!chart) return;
-
-    if (isLoading) {
-      chart.showLoading(t("chart.loadingData", { ns: "common" }));
-    } else {
-      chart.hideLoading();
-    }
-  }, [t, isLoading]);
-
   return (
     <div className="space-y-2">
       <div className="flex justify-between" onClick={() => setShowChart(!showChart)}>
@@ -106,7 +96,13 @@ export const OfficialDemandActual = ({ currentPointSelected, menuId }: Props) =>
           </CardAction>
         </CardHeader>
         <CardContent className="px-4 h-[430px]">
-          <ActualChart ref={chartRef} data={data} chartLabels={chartLabels} />
+          {isLoading ? (
+            <div className="w-full h-full flex items-center justify-center">
+              <ALoading className="size-8" />
+            </div>
+          ) : (
+            <ActualChart ref={chartRef} data={data} chartLabels={chartLabels} />
+          )}
         </CardContent>
       </Card>
       <MComparisonDatesPopup open={openComparisonDate} onOpenChange={setOpenComparisonDate} />
