@@ -8,13 +8,15 @@ import { MenuId, type DemandPointSelect } from "@/types";
 
 export function useOfficialDemandData() {
   const menuId = MenuId.OFFICIAL_DEMAND;
-  const { pointsByScreen, hasInitFavoriteByScreen, addPointsByScreen } = usePointSelectStore(
-    useShallow((state) => ({
-      pointsByScreen: state.pointsByScreen,
-      hasInitFavoriteByScreen: state.hasInitFavoriteByScreen,
-      addPointsByScreen: state.addPointsByScreen,
-    })),
-  );
+  const { pointsByScreen, hasInitFavoriteByScreen, addPointsByScreen, initScreen } =
+    usePointSelectStore(
+      useShallow((state) => ({
+        pointsByScreen: state.pointsByScreen,
+        hasInitFavoriteByScreen: state.hasInitFavoriteByScreen,
+        addPointsByScreen: state.addPointsByScreen,
+        initScreen: state.initScreen,
+      })),
+    );
 
   const pointsSelected = React.useMemo(
     () => pointsByScreen[menuId]?.selectedPoints ?? [],
@@ -34,6 +36,10 @@ export function useOfficialDemandData() {
   );
 
   const [currentPointSelected, setCurrentPointSelected] = useState<DemandPointSelect>();
+
+  React.useEffect(() => {
+    initScreen(menuId);
+  }, [menuId, initScreen]);
 
   React.useEffect(() => {
     if (pointsSelected?.length > 0) {

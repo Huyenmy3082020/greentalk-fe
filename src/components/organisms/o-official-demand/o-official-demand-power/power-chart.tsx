@@ -16,14 +16,14 @@ import { ODChartColor, type ODProcessedPowerData } from "@/types";
 
 interface Props {
   data: ODProcessedPowerData | null;
-  onSetExtremes: Highcharts.XAxisEventsOptions["setExtremes"];
+  onSetExtremes: Highcharts.XAxisEventsOptions["afterSetExtremes"];
 }
 
 Highcharts.setOptions({
   global: { useUTC: false } as Highcharts.GlobalOptions,
 });
 
-export const PowerChart = React.forwardRef<HighchartsReact.RefObject, Props>(
+const PowerChartComponent = React.forwardRef<HighchartsReact.RefObject, Props>(
   ({ data, onSetExtremes }, ref) => {
     const { t, i18n } = useTranslation("official-demand");
     const innerRef = React.useRef<HighchartsReact.RefObject>(null);
@@ -125,7 +125,6 @@ export const PowerChart = React.forwardRef<HighchartsReact.RefObject, Props>(
           options={options}
           chartRef={composedRef}
           constructorType="stockChart"
-          immutable
           updateArgs={[true, true, false]}
           containerProps={{
             style: { height: OD_POWER_CHART_HEIGHT, minHeight: OD_POWER_CHART_HEIGHT },
@@ -135,3 +134,7 @@ export const PowerChart = React.forwardRef<HighchartsReact.RefObject, Props>(
     );
   },
 );
+
+PowerChartComponent.displayName = "PowerChart";
+
+export const PowerChart = React.memo(PowerChartComponent);
