@@ -143,10 +143,9 @@ export function getOPointGroupTableColumn({
       enableHiding: false,
       maxSize: 64,
       cell: ({ row }) => {
-        const isDefaultGroup = row.original.groupId === DEFAULT_GROUP_ID;
+        const canDelete = row.original.delete !== 0;
 
-        /** Default group cannot be deleted */
-        if (isDefaultGroup) return null;
+        if (!canDelete) return null;
 
         return (
           <div className="flex items-center justify-end">

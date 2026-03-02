@@ -103,8 +103,18 @@ export const ODemandGraphStatusStrip = ({
    * @returns Formatted label string
    */
   const getLegendLabel = (item: (typeof legendItems)[number]) => {
-    const baseLabel = t(item.labelKey, { unit: unit || "..." });
-    if (item.level && alertLevelSums) {
+    const baseLabel = t(item.labelKey, {
+      unit:
+        unit && mergeAlertLevelArrays(alertLevelArrays || [], duration)?.length > 0 && hasData
+          ? unit
+          : "...",
+    });
+    if (
+      item.level &&
+      alertLevelSums &&
+      mergeAlertLevelArrays(alertLevelArrays || [], duration)?.length > 0 &&
+      hasData
+    ) {
       const sum = alertLevelSums[item.level];
       if (sum !== undefined && sum !== null) {
         const unitSuffix = unit ? sum + " " + unit : "";
@@ -154,7 +164,7 @@ export const ODemandGraphStatusStrip = ({
                   : isNewCycleCell
                     ? t(STATUS_TYPE_I18N_KEY["normal"]) || t("newCycle")
                     : t("statusCellTooltip", {
-                        minute: idx + 1,
+                        minute: idx,
                         level: STATUS_TYPE_I18N_KEY[statusType],
                       })
               }

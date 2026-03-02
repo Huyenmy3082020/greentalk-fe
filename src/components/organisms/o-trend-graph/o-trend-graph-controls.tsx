@@ -47,9 +47,9 @@ export const OTrendGraphControls = ({
   const { t } = useTranslation("trend-graph");
 
   return (
-    <div className="flex flex-col lg:flex-row gap-4">
+    <div className="flex flex-col min-[1180px]:flex-row gap-4">
       {/* Section 1: Last Updated */}
-      <div className="flex flex-col justify-center px-6 py-4 border-l-4 border-l-primary gap-4 rounded-lg border border-border bg-white lg:min-w-[25%]">
+      <div className="flex flex-col justify-center px-6 py-4 border-l-4 border-l-primary gap-4 rounded-lg border border-border bg-white min-[1180px]:min-w-[25%]">
         <Subtitle1 className="text-muted-foreground font-semibold">{t("lastUpdated")}</Subtitle1>
         <div>
           <Subtitle1 className="text-foreground">{lastUpdatedDate ?? "----/--/--"}</Subtitle1>
@@ -85,10 +85,10 @@ export const OTrendGraphControls = ({
                   onChange={onTimeChange}
                   disabled={timeMode !== "past"}
                   size="xl"
-                  className="w-[192px]"
+                  className="lg:w-[192px] w-[150px]"
                   classNames={{ label: "text-left" }}
                   options={timeOptions}
-                  placeholder={t("selectTime")}
+                  // placeholder={t("selectTime")}
                 />
                 <AButton onClick={onDisplayClick} className="w-20">
                   {t("display")}
@@ -102,7 +102,7 @@ export const OTrendGraphControls = ({
         <div className="h-px md:h-auto md:w-px bg-border" />
 
         {/* Section 3: Display Method */}
-        <div className="flex flex-col justify-center px-6 py-4 flex-1">
+        <div className="flex flex-col justify-start px-6 py-4 flex-1">
           <Subtitle1 className="text-muted-foreground font-semibold mb-3">
             {t("displayMethod")}
           </Subtitle1>
@@ -135,7 +135,7 @@ export const OTrendGraphControls = ({
                 value={selectedPointGroup}
                 onChange={(val) => onPointGroupChange?.(val)}
                 size="md"
-                className="w-[200px]"
+                className="lg:w-[200px] w-[150px]"
                 placeholder={t("selectGroup")}
                 disabled={displayMethod !== "pointGroup"}
               />

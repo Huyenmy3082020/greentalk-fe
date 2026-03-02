@@ -46,8 +46,8 @@ const MainGroupSchema = (t: TFunction) =>
     groupType: z.literal("main"),
     ...BasePointGroupFields(t),
 
-    mainGroupId: z.undefined().optional(),
-    parentGroupId: z.undefined().optional(),
+    mainGroupId: z.union([z.undefined(), z.literal("")]).optional(),
+    parentGroupId: z.union([z.undefined(), z.literal("")]).optional(),
   });
 
 /**
