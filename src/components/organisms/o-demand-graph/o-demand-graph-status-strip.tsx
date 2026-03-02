@@ -88,7 +88,7 @@ export const ODemandGraphStatusStrip = ({
     if (!hasData) {
       return Array(duration).fill(-1);
     }
-    return mergeAlertLevelArrays(alertLevelArrays || [], duration);
+    return mergeAlertLevelArrays(alertLevelArrays || [], duration + 1);
   }, [alertLevelArrays, duration, hasData]);
 
   // Total number of cells (duration + 1 for new cycle indicator)
@@ -140,15 +140,17 @@ export const ODemandGraphStatusStrip = ({
 
       {/* Status Bar – fills remaining width after plotLeft padding, auto-aligns with chart */}
       <div className="flex h-6 mt-2 mr-2 border border-border rounded overflow-hidden w-full">
-        {[...mergedLevels, 0].map((level, idx) => {
-          const isNewCycleCell = idx === mergedLevels.length;
+        {mergedLevels.map((level, idx) => {
+          const isNewCycleCell = idx === mergedLevels.length - 1;
           const statusType = levelToStatusType(level);
           return (
             <div
               key={idx}
               className={cn(
                 isNewCycleCell
-                  ? hasData && alertLevelArrays?.length && mergedLevels[mergedLevels.length] >= 0
+                  ? hasData &&
+                    alertLevelArrays?.length &&
+                    mergedLevels[mergedLevels.length - 1] >= 0
                     ? STATUS_COLORS.normal
                     : "bg-white"
                   : STATUS_COLORS[statusType],
