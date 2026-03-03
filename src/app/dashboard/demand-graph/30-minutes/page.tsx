@@ -193,7 +193,9 @@ export default function DemandGraph30MinutesPage() {
     computedSums.demandAiValueSum > computedSums.demandAiDesiredValueSum;
 
   const isNewCycle =
-    mergedAlertLevels.length > 0 && mergedAlertLevels[mergedAlertLevels.length - 1] >= 0;
+    mergedAlertLevels.length > 0 &&
+    mergedAlertLevels[mergedAlertLevels.length - 1] >= 0 &&
+    mergedAlertLevels.length === 31;
 
   return (
     <div className="flex flex-col gap-4">

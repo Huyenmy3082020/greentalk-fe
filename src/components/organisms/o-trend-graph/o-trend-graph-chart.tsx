@@ -199,10 +199,15 @@ const getTrendChartOptions = (
   // When points are selected but data arrays are empty, draw flat Y=0 lines
   const now = Date.now();
   const fallbackRange = (zoomMinutes || 30) * 60 * 1000;
-  const emptyFallbackData: [number, number][] = [
-    [now - fallbackRange, 0],
-    [now, 0],
-  ];
+  /** Dùng khung Dummy Series nếu có, fallback về now */
+  const frameStart = dummySeries.length > 0 ? dummySeries[0][0] : now - fallbackRange;
+  const frameEnd = dummySeries.length > 0 ? dummySeries[1][0] : now;
+  /** Tạo data points Y=0 mỗi phút để tooltip hiển thị đúng cho series rỗng */
+  const emptyFallbackData: [number, number][] = [];
+  const MINUTE_MS = 60 * 1000;
+  for (let t = frameStart; t <= frameEnd; t += MINUTE_MS) {
+    emptyFallbackData.push([t, 0]);
+  }
 
   const mainSeries: Highcharts.SeriesOptionsType[] = seriesData.map((s, i) => ({
     type: "spline" as const,
@@ -307,8 +312,8 @@ const getTrendChartOptions = (
             tickAmount: undefined,
             startOnTick: false,
             endOnTick: false,
+            ...(idx > 0 ? { linkedTo: 0 } : {}),
           }),
-      ...(idx > 0 ? { linkedTo: 0 } : {}),
     })),
     plotOptions: {
       spline: {
@@ -665,7 +670,6 @@ export const OTrendGraphChart = ({
                   variant="md"
                   className="w-[120px]"
                   classNames={{ wrapper: "w-auto", label: "bg-white" }}
-                  // maxLength={7}
                   disabled={!isManual}
                   placeholder={isManual ? "Max" : ""}
                   aria-invalid={fieldState.invalid}
@@ -687,7 +691,6 @@ export const OTrendGraphChart = ({
                   variant="md"
                   className="w-[120px]"
                   classNames={{ wrapper: "w-auto", label: "bg-white" }}
-                  // maxLength={7}
                   disabled={!isManual}
                   placeholder={isManual ? "Min" : ""}
                   aria-invalid={fieldState.invalid}

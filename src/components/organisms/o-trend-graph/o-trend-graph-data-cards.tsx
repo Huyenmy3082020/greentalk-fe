@@ -1,6 +1,6 @@
-import { SERIES_COLORS } from "@/app/dashboard/trend-graph/view/mock";
 import { Body2, Subtitle1 } from "@/components/atoms/a-typography";
 import { Card, CardContent } from "@/components/ui/card";
+import { DEMAND_POINT_SELECTED_COLORS } from "@/lib/configs";
 
 export interface DataCard {
   label?: string;
@@ -17,7 +17,8 @@ const TOTAL_CARDS = 8;
 export const OTrendGraphDataCards = ({ cards = [] }: OTrendGraphDataCardsProps) => {
   const paddedCards: DataCard[] = Array.from(
     { length: TOTAL_CARDS },
-    (_, i) => cards[i] ?? { color: SERIES_COLORS[i % SERIES_COLORS.length] },
+    (_, i) =>
+      cards[i] ?? { color: DEMAND_POINT_SELECTED_COLORS[i % DEMAND_POINT_SELECTED_COLORS.length] },
   );
 
   return (
