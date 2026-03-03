@@ -5,7 +5,7 @@ import { useShallow } from "zustand/shallow";
 
 // Mock data kept for reference/fallback — uncomment to use
 // import { generateMockSeriesData, MOCK_DATA_CARDS } from "./mock";
-import { SERIES_COLORS } from "./mock";
+// import { SERIES_COLORS } from "./mock";
 
 import { getFavoritePoints } from "@/components/molecules/m-popup/m-point-select-popup";
 import { getRoundedTime30 } from "@/components/organisms/o-demand-graph/demand-helper";
@@ -15,6 +15,7 @@ import {
   OTrendGraphDataCards,
   type TrendSeriesConfig,
 } from "@/components/organisms/o-trend-graph";
+import { DEMAND_POINT_SELECTED_COLORS } from "@/lib/configs";
 import { useDemandPointsSelectQuery } from "@/services/hooks";
 import { usePointGroupQuery } from "@/services/hooks/use-point-group";
 import { useTrendGraphQuery } from "@/services/hooks/use-trend-graph";
@@ -154,7 +155,8 @@ export default function TrendGraphPage() {
 
     return trendData.listPointData.map((point, index) => ({
       name: point.pointName,
-      color: point.color || SERIES_COLORS[index % SERIES_COLORS.length],
+      color:
+        point.color || DEMAND_POINT_SELECTED_COLORS[index % DEMAND_POINT_SELECTED_COLORS.length],
       unit: point.unitName,
       hasData: true,
       data: point.listPoint.map(
@@ -174,7 +176,7 @@ export default function TrendGraphPage() {
       return Array.from({ length: 8 }, (_, i) => ({
         label: "",
         value: "",
-        color: SERIES_COLORS[i % SERIES_COLORS.length],
+        color: DEMAND_POINT_SELECTED_COLORS[i % DEMAND_POINT_SELECTED_COLORS.length],
       }));
     }
     return trendData.listPointData.map((point, index) => ({
@@ -182,7 +184,8 @@ export default function TrendGraphPage() {
       value: point.lastValue
         ? `${point.lastValue}${point.unitName || ""}`
         : "--- " + (point.unitName ?? ""),
-      color: point.color || SERIES_COLORS[index % SERIES_COLORS.length],
+      color:
+        point.color || DEMAND_POINT_SELECTED_COLORS[index % DEMAND_POINT_SELECTED_COLORS.length],
     }));
   }, [trendData]);
 
