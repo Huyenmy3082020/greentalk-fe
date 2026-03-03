@@ -149,6 +149,7 @@ export const ensureHighchartsBootstrap = (
       },
     },
     xAxis: {
+      ordinal: false,
       endOnTick: false,
       gridLineColor: "#C0C0C0",
       lineColor: "var(--color-gray-200)",

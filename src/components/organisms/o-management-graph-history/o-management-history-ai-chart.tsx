@@ -1,3 +1,5 @@
+"use client";
+
 import Highcharts from "highcharts/highstock";
 import React from "react";
 
@@ -10,7 +12,6 @@ import {
   adjustHistoryYAxisOffset,
   buildHistoryAiTooltipFormatter,
   getXAxisLabelFormats,
-  getZoomButtons,
 } from "./o-management-graph-history.helper";
 
 import type { MGHistoryChartOutput, MGHistoryPeriodType } from "@/types";
@@ -22,30 +23,28 @@ import { ALoading } from "@/components/atoms/a-loading";
 type ManagementGraphHistoryAiChartProps = {
   chartRef: React.RefObject<HighchartsReact.RefObject | null>;
   data: MGHistoryChartOutput["ai"];
+  range: MGHistoryChartOutput["range"];
   period: MGHistoryPeriodType;
   onSetExtremes: Highcharts.XAxisEventsOptions["setExtremes"];
   hasPi?: boolean;
   isLoading?: boolean;
 };
 
-export const OManagementHistoryAiChart = ({
+export const OManagementHistoryAiChart = React.memo(function OManagementHistoryAiChart({
   chartRef,
   data,
   period,
   onSetExtremes,
   hasPi = false,
   isLoading,
-}: ManagementGraphHistoryAiChartProps) => {
+  range,
+}: ManagementGraphHistoryAiChartProps) {
   const containerRef = React.useRef<HTMLDivElement>(null);
-  const shouldShowLoading = Boolean(isLoading) && data.series.length === 0;
   const chartHeight = hasPi ? AI_CHART_HEIGHT_SPLIT : AI_CHART_HEIGHT;
+  const shouldShowLoading = Boolean(isLoading) && data.series.length === 0;
 
   const tooltipFormatter = React.useMemo(
-    () =>
-      buildHistoryAiTooltipFormatter({
-        units: data.units,
-        period,
-      }),
+    () => buildHistoryAiTooltipFormatter({ units: data.units, period }),
     [data.units, period],
   );
 
@@ -54,35 +53,19 @@ export const OManagementHistoryAiChart = ({
       const totalUnits = data.units.length;
       if (totalUnits === 0) return;
 
-      const yAxisView: boolean[] = [];
-      for (let i = 0; i < totalUnits; i++) {
+      const yAxisView = data.units.map((_, i) => {
         const candlestickIndex = i * 2;
         const lineIndex = candlestickIndex + 1;
-
-        const isVisible =
-          Boolean(chart.series[candlestickIndex]?.visible) ||
-          Boolean(chart.series[lineIndex]?.visible);
-
-        yAxisView.push(isVisible);
-      }
+        return !!(chart.series[candlestickIndex]?.visible || chart.series[lineIndex]?.visible);
+      });
 
       const offsets = adjustHistoryYAxisOffset(data.units, yAxisView, false, AI_Y_AXIS_OFFSET);
 
-      for (let i = 0; i < offsets.length; i++) {
-        const unitName = offsets[i] === 0 ? "" : `(${data.units[i]})`;
+      offsets.forEach((offset, i) => {
+        const unitName = offset === 0 ? "" : `(${data.units[i]})`;
+        chart.yAxis[i]?.update({ offset, title: { text: unitName } }, false);
+      });
 
-        chart.yAxis[i]?.update(
-          {
-            offset: offsets[i],
-            title: {
-              text: unitName,
-            },
-          },
-          false,
-        );
-      }
-
-      // Reflow instead of hard setSize so chart remains responsive to container resize.
       chart.reflow();
       chart.redraw();
     },
@@ -90,14 +73,9 @@ export const OManagementHistoryAiChart = ({
   );
 
   React.useEffect(() => {
-    const container = containerRef.current;
-    if (!container || typeof ResizeObserver === "undefined") return;
-
-    const observer = new ResizeObserver(() => {
-      chartRef.current?.chart?.reflow();
-    });
-
-    observer.observe(container);
+    if (!containerRef.current || typeof ResizeObserver === "undefined") return;
+    const observer = new ResizeObserver(() => chartRef.current?.chart?.reflow());
+    observer.observe(containerRef.current);
     return () => observer.disconnect();
   }, [chartRef]);
 
@@ -109,107 +87,60 @@ export const OManagementHistoryAiChart = ({
         spacingTop: 12,
         height: chartHeight,
         backgroundColor: "transparent",
-        zooming: {
-          mouseWheel: {
-            enabled: false,
-          },
-        },
+        zooming: { mouseWheel: { enabled: false } },
       },
-      navigator: {
-        enabled: true,
-      },
-      scrollbar: {
-        enabled: true,
-      },
-      legend: {
-        enabled: true,
-      },
-      tooltip: {
-        enabled: true,
-        useHTML: true,
-        formatter: tooltipFormatter,
-      },
+      navigator: { enabled: true },
+      scrollbar: { enabled: true },
+      legend: { enabled: true },
+      tooltip: { enabled: true, useHTML: true, formatter: tooltipFormatter },
       xAxis: {
         type: "datetime",
-        showEmpty: true,
         dateTimeLabelFormats: getXAxisLabelFormats(period),
-        events: {
-          setExtremes: onSetExtremes,
-        },
+        events: { setExtremes: onSetExtremes },
+        min: range?.min,
+        max: range?.max,
+        showEmpty: true,
         showFirstLabel: true,
         showLastLabel: true,
+        // Cài đặt quan trọng để logic Zoom All chính xác:
+        ordinal: false, // Trục thời gian tuyến tính
+        startOnTick: false, // Không bo tròn điểm đầu
+        endOnTick: false, // Không bo tròn điểm cuối
+        minRange: 1000 * 60, // Zoom tối thiểu 1 phút
       },
       yAxis: data.yAxis,
       plotOptions: {
-        candlestick: {},
-        line: {
-          lineWidth: 2,
-          marker: {
-            symbol: "circle",
-            radius: 3,
-            enabled: true,
-            fillColor: "var(--color-white)",
+        series: {
+          dataGrouping: { enabled: false },
+          animation: false,
+          events: {
+            show: function () {
+              const totalSeries = data.units.length * 2;
+              if (this.index >= totalSeries) return;
+              updateYAxisByVisibility(this.chart);
+            },
+            hide: function () {
+              const totalSeries = data.units.length * 2;
+              if (this.index >= totalSeries) return;
+              updateYAxisByVisibility(this.chart);
+            },
           },
         },
-        series: {
-          events: {
-            show: function show(this: Highcharts.Series) {
-              const totalSeries = data.units.length * 2;
-              if (this.index >= totalSeries) return;
-              updateYAxisByVisibility(this.chart);
-            },
-            hide: function hide(this: Highcharts.Series) {
-              const totalSeries = data.units.length * 2;
-              if (this.index >= totalSeries) return;
-              updateYAxisByVisibility(this.chart);
-            },
-          },
-          dataGrouping: {
-            enabled: false,
-          },
-          animation: false,
+        line: {
+          lineWidth: 2,
+          marker: { symbol: "circle", radius: 3, enabled: true, fillColor: "var(--color-white)" },
         },
       },
       series: data.series,
-      rangeSelector: {
-        enabled: false,
-        selected: 3,
-        buttonTheme: {
-          fill: "#fff",
-          stroke: "#e2e8f0",
-          "stroke-width": 1,
-          r: 6,
-          style: { color: "var(--color-foreground)", fontSize: "12px" },
-          states: {
-            hover: {
-              fill: "var(--color-primary)",
-              stroke: "#cbd5e1",
-              style: { color: "var(--color-white)" },
-            },
-            select: {
-              fill: "var(--color-primary)",
-              stroke: "#ccc",
-              style: { color: "var(--color-white)" },
-            },
-          },
-          width: 57,
-          height: 28,
-        },
-        inputEnabled: false,
-        labelStyle: { color: "var(--color-foreground)", fontSize: "12px" },
-        buttons: getZoomButtons(),
-      },
+      rangeSelector: { enabled: false }, // Dùng custom selector bên ngoài
     }),
-    [chartHeight, data, period, updateYAxisByVisibility, onSetExtremes, tooltipFormatter],
+    [chartHeight, data, period, range, updateYAxisByVisibility, onSetExtremes, tooltipFormatter],
   );
 
   return (
     <div className="h-full" ref={containerRef}>
       {shouldShowLoading ? (
-        <div
-          className="flex items-center justify-center"
-          style={{ height: chartHeight, minHeight: chartHeight }}
-        >
+        <div className="flex items-center justify-center" style={{ height: chartHeight }}>
           <ALoading className="size-8" />
         </div>
       ) : (
@@ -219,11 +150,9 @@ export const OManagementHistoryAiChart = ({
           chartRef={chartRef}
           constructorType="stockChart"
           immutable
-          containerProps={{
-            style: { height: chartHeight, minHeight: chartHeight },
-          }}
+          containerProps={{ style: { height: chartHeight, minHeight: chartHeight } }}
         />
       )}
     </div>
   );
-};
+});

@@ -10,7 +10,6 @@ import {
   adjustHistoryYAxisOffset,
   buildHistoryPiTooltipFormatter,
   getXAxisLabelFormats,
-  getZoomButtons,
 } from "./o-management-graph-history.helper";
 
 import type { MGHistoryChartOutput, MGHistoryPeriodType } from "@/types";
@@ -22,30 +21,28 @@ import { ALoading } from "@/components/atoms/a-loading";
 type ManagementGraphHistoryPiChartProps = {
   chartRef: React.RefObject<HighchartsReact.RefObject | null>;
   data: MGHistoryChartOutput["pi"];
+  range: MGHistoryChartOutput["range"];
   period: MGHistoryPeriodType;
   onSetExtremes: Highcharts.XAxisEventsOptions["setExtremes"];
   hasAi?: boolean;
   isLoading?: boolean;
 };
 
-export const OManagementHistoryPiChart = ({
+export const OManagementHistoryPiChart = React.memo(function OManagementHistoryPiChart({
   chartRef,
   data,
   period,
   onSetExtremes,
   hasAi = false,
   isLoading,
-}: ManagementGraphHistoryPiChartProps) => {
+  range,
+}: ManagementGraphHistoryPiChartProps) {
   const containerRef = React.useRef<HTMLDivElement>(null);
   const shouldShowLoading = Boolean(isLoading) && data.series.length === 0;
   const chartHeight = hasAi ? PI_CHART_HEIGHT_SPLIT : PI_CHART_HEIGHT;
 
   const tooltipFormatter = React.useMemo(
-    () =>
-      buildHistoryPiTooltipFormatter({
-        units: data.units,
-        period,
-      }),
+    () => buildHistoryPiTooltipFormatter({ units: data.units, period }),
     [data.units, period],
   );
 
@@ -54,26 +51,14 @@ export const OManagementHistoryPiChart = ({
       const totalUnits = data.units.length;
       if (totalUnits === 0) return;
 
-      const yAxisView: boolean[] = [];
-      for (let i = 0; i < totalUnits; i++) {
-        yAxisView.push(Boolean(chart.series[i]?.visible));
-      }
+      const yAxisView = data.units.map((_, i) => Boolean(chart.series[i]?.visible));
 
       const offsets = adjustHistoryYAxisOffset(data.units, yAxisView, true, PI_Y_AXIS_OFFSET);
 
-      for (let i = 0; i < offsets.length; i++) {
-        const unitName = offsets[i] === 0 ? "" : `(${data.units[i]})`;
-
-        chart.yAxis[i]?.update(
-          {
-            offset: offsets[i],
-            title: {
-              text: unitName,
-            },
-          },
-          false,
-        );
-      }
+      offsets.forEach((offset, i) => {
+        const unitName = offset === 0 ? "" : `(${data.units[i]})`;
+        chart.yAxis[i]?.update({ offset, title: { text: unitName } }, false);
+      });
 
       // Reflow instead of hard setSize so chart remains responsive to container resize.
       chart.reflow();
@@ -125,13 +110,19 @@ export const OManagementHistoryPiChart = ({
       },
       xAxis: {
         type: "datetime",
-        showEmpty: true,
         dateTimeLabelFormats: getXAxisLabelFormats(period),
         events: {
           setExtremes: onSetExtremes,
         },
+        min: range?.min,
+        max: range?.max,
+        showEmpty: true,
         showFirstLabel: true,
         showLastLabel: true,
+        ordinal: false,
+        startOnTick: false,
+        endOnTick: false,
+        minRange: 1000 * 60,
       },
       yAxis: data.yAxis,
       plotOptions: {
@@ -160,39 +151,9 @@ export const OManagementHistoryPiChart = ({
         },
       },
       series: data.series,
-      rangeSelector: {
-        enabled: false,
-        verticalAlign: "top",
-        floating: true,
-        allButtonsActive: false,
-        selected: 3,
-        buttonTheme: {
-          fill: "#fff",
-          stroke: "#e2e8f0",
-          "stroke-width": 1,
-          r: 6,
-          style: { color: "var(--color-foreground)", fontSize: "12px" },
-          states: {
-            hover: {
-              fill: "var(--color-primary)",
-              stroke: "#cbd5e1",
-              style: { color: "var(--color-white)" },
-            },
-            select: {
-              fill: "var(--color-primary)",
-              stroke: "#ccc",
-              style: { color: "var(--color-white)" },
-            },
-          },
-          width: 57,
-          height: 28,
-        },
-        inputEnabled: false,
-        labelStyle: { color: "var(--color-foreground)", fontSize: "12px" },
-        buttons: getZoomButtons(),
-      },
+      rangeSelector: { enabled: false },
     }),
-    [chartHeight, data, period, updateYAxisByVisibility, onSetExtremes, tooltipFormatter],
+    [chartHeight, data, period, range, updateYAxisByVisibility, onSetExtremes, tooltipFormatter],
   );
 
   return (
@@ -218,4 +179,4 @@ export const OManagementHistoryPiChart = ({
       )}
     </div>
   );
-};
+});
