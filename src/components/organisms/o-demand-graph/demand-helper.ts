@@ -640,27 +640,29 @@ export const computeAlertLevelSums = (
   };
 };
 /**
- * Calculate the rounded time to the nearest 30 minutes (floor)
- * Example: 10:00-10:29 → "10:00", 10:30-10:59 → "10:30"
+ * Calculate the rounded time to the nearest 30 minutes (floor), shifted back by 30 minutes
+ * Example: cycle 10:00-10:30 → "09:30", cycle 10:30-11:00 → "10:00"
  * @param date - The date to round (defaults to current time)
  * @returns Time string in "HH:mm" format
  */
 export function getRoundedTime30(date: Date = new Date()): string {
-  const hours = date.getHours();
-  const minutes = date.getMinutes();
+  const shifted = new Date(date.getTime() - 30 * 60 * 1000);
+  const hours = shifted.getHours();
+  const minutes = shifted.getMinutes();
   const roundedMinutes = minutes < 30 ? "00" : "30";
   const formattedHours = hours.toString().padStart(2, "0");
   return `${formattedHours}:${roundedMinutes}`;
 }
 
 /**
- * Calculate the rounded time to the nearest 60 minutes (floor)
- * Example: 10:00-10:59 → "10:00", 11:00-11:59 → "11:00"
+ * Calculate the rounded time to the nearest 60 minutes (floor), shifted back by 60 minutes
+ * Example: cycle 7:00-8:00 → "06:00", cycle 8:00-9:00 → "07:00"
  * @param date - The date to round (defaults to current time)
  * @returns Time string in "HH:mm" format
  */
 export function getRoundedTime60(date: Date = new Date()): string {
-  const hours = date.getHours();
+  const shifted = new Date(date.getTime() - 60 * 60 * 1000);
+  const hours = shifted.getHours();
   const formattedHours = hours.toString().padStart(2, "0");
   return `${formattedHours}:00`;
 }

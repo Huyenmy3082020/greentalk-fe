@@ -76,16 +76,17 @@ const buildYAxes = (
         visible: isVisible,
         title: {
           text: s.unit,
-          align: "high",
+          align: "low",
+          textAlign: "center",
           rotation: 0,
           offset: 0,
-          y: -10,
+          y: 22,
           x: isRight ? 20 : -20,
           style: { color: s.color, fontSize: "12px" },
         },
         labels: {
           align: isRight ? "left" : "right",
-          x: isRight ? 8 : -8,
+          x: isRight ? 20 : -20,
           style: { color: s.color, fontSize: "12px" },
           y: 4,
         },
@@ -96,12 +97,16 @@ const buildYAxes = (
         tickAmount: 6,
         startOnTick: true,
         endOnTick: true,
-        gridLineWidth: axisIdx === 0 ? 1 : 0,
+        gridLineWidth: 0,
         gridLineDashStyle: "Solid",
         gridLineColor: "#e5e7eb",
         lineWidth: 0,
       });
     });
+
+    // Gán gridline cho trục visible đầu tiên
+    const firstVisibleIdx = yAxes.findIndex((a) => a.visible);
+    if (firstVisibleIdx >= 0) yAxes[firstVisibleIdx].gridLineWidth = 1;
 
     return { yAxes, yAxisMapping };
   }
@@ -117,16 +122,17 @@ const buildYAxes = (
       visible: isVisible,
       title: {
         text: s.unit,
-        align: "high",
+        align: "low",
+        textAlign: "center",
         rotation: 0,
         offset: 0,
-        y: -10,
-        x: isRight ? 20 : -20,
+        y: 22,
+        x: isRight ? 40 : -40,
         style: { color: s.color, fontSize: "12px" },
       },
       labels: {
         align: isRight ? "left" : "right",
-        x: isRight ? 20 : -20,
+        x: isRight ? 35 : -35,
         style: { color: s.color, fontSize: "12px" },
         y: 4,
       },
@@ -137,12 +143,16 @@ const buildYAxes = (
       tickAmount: 6,
       startOnTick: true,
       endOnTick: true,
-      gridLineWidth: index === 0 ? 1 : 0,
+      gridLineWidth: 0,
       gridLineDashStyle: "Solid",
       gridLineColor: "#e5e7eb",
       lineWidth: 0,
     };
   });
+
+  // Gán gridline cho trục visible đầu tiên
+  const firstVisibleIdx = yAxes.findIndex((a) => a.visible);
+  if (firstVisibleIdx >= 0) yAxes[firstVisibleIdx].gridLineWidth = 1;
 
   const yAxisMapping = seriesData.map((_, i) => i);
   return { yAxes, yAxisMapping };
@@ -259,6 +269,9 @@ const getTrendChartOptions = (
   const hasAnyData =
     seriesData.some((s) => s.data.length > 0 || s.naData.length > 0) || dummySeries.length > 0;
 
+  /** Kiểm tra có series VISIBLE nào có data thực (không phải fallback Y=0) */
+  const hasVisibleRealData = seriesData.some((s, i) => !hiddenSeries.has(i) && s.data.length > 0);
+
   return {
     chart: {
       type: "spline",
@@ -302,9 +315,8 @@ const getTrendChartOptions = (
     },
     yAxis: yAxes.map((axis, idx) => ({
       ...axis,
-      ...(hasAnyData
-        ? {}
-        : {
+      ...(!hasAnyData
+        ? {
             visible: true,
             min: -2,
             max: 2,
@@ -313,7 +325,17 @@ const getTrendChartOptions = (
             startOnTick: false,
             endOnTick: false,
             ...(idx > 0 ? { linkedTo: 0 } : {}),
-          }),
+          }
+        : !hasVisibleRealData
+          ? {
+              min: -2,
+              max: 2,
+              tickPositions: [0],
+              tickAmount: undefined,
+              startOnTick: false,
+              endOnTick: false,
+            }
+          : {}),
     })),
     plotOptions: {
       spline: {
@@ -500,16 +522,13 @@ export const OTrendGraphChart = ({
     defaultValues: { maxValue, minValue },
   });
 
-  // Sync form values → Zustand store & trigger cross-field validation
-  useEffect(() => {
-    const subscription = scaleForm.watch((values) => {
-      if (values.maxValue !== undefined) setMaxValue(values.maxValue);
-      if (values.minValue !== undefined) setMinValue(values.minValue);
-      // Trigger full schema validation (including superRefine max > min)
-      scaleForm.trigger();
-    });
-    return () => subscription.unsubscribe();
-  }, [scaleForm, setMaxValue, setMinValue]);
+  /** Sync form value → Zustand store on blur & trigger cross-field validation */
+  const handleScaleBlur = () => {
+    const values = scaleForm.getValues();
+    if (values.maxValue !== undefined) setMaxValue(values.maxValue);
+    if (values.minValue !== undefined) setMinValue(values.minValue);
+    scaleForm.trigger();
+  };
 
   /**
    * Compute xAxis zoom range declaratively from seriesData timestamps.
@@ -550,30 +569,35 @@ export const OTrendGraphChart = ({
 
   /**
    * Compute xAxis zoom range dựa trên dataDateFrom/dataDateTo (Dummy Series frame).
-   * Zoom luôn neo bên phải tại dataDateTo, lùi về trái theo số phút.
+   * Ưu tiên scroll viewport về vùng có data thực (dataMax).
+   * Nếu không có data thực → fallback về frameTo (dataDateTo).
    * ALL → hiển thị toàn bộ từ dataDateFrom đến dataDateTo.
    */
   const xAxisZoomRange = useMemo(() => {
-    // Nếu có khung Dummy Series → dùng nó làm chuẩn
-    if (frameTo !== null && frameFrom !== null) {
-      if (activeZoom === 0) {
-        // ALL: hiển thị toàn bộ khung
-        return { min: frameFrom, max: frameTo };
-      }
-      return {
-        min: frameTo - activeZoom * 60 * 1000,
-        max: frameTo,
-      };
-    }
-
-    // Fallback: logic cũ khi không có dataDateFrom/dataDateTo
-    if (activeZoom === 0) return { min: undefined, max: undefined };
+    // Tìm timestamp lớn nhất của data thực
     let dataMax = 0;
     for (const s of seriesData) {
       for (const point of s.data) {
         if (point[0] > dataMax) dataMax = point[0];
       }
     }
+
+    // Nếu có khung Dummy Series → dùng nó làm chuẩn
+    if (frameTo !== null && frameFrom !== null) {
+      if (activeZoom === 0) {
+        // ALL: hiển thị toàn bộ khung
+        return { min: frameFrom, max: frameTo };
+      }
+      // Neo bên phải: ưu tiên vùng có data, fallback về frameTo
+      const anchor = dataMax > 0 ? dataMax : frameTo;
+      return {
+        min: anchor - activeZoom * 60 * 1000,
+        max: anchor,
+      };
+    }
+
+    // Fallback: logic cũ khi không có dataDateFrom/dataDateTo
+    if (activeZoom === 0) return { min: undefined, max: undefined };
     if (dataMax <= 0) return { min: undefined, max: undefined };
     return {
       min: dataMax - activeZoom * 60 * 1000,
@@ -666,6 +690,10 @@ export const OTrendGraphChart = ({
               <AField data-invalid={fieldState.invalid} className="gap-1 w-auto">
                 <AInput
                   {...field}
+                  onBlur={() => {
+                    field.onBlur();
+                    handleScaleBlur();
+                  }}
                   label={t("maxValue")}
                   variant="md"
                   className="w-[120px]"
@@ -687,6 +715,10 @@ export const OTrendGraphChart = ({
               <AField data-invalid={fieldState.invalid} className="gap-1 w-auto">
                 <AInput
                   {...field}
+                  onBlur={() => {
+                    field.onBlur();
+                    handleScaleBlur();
+                  }}
                   label={t("minValue")}
                   variant="md"
                   className="w-[120px]"
