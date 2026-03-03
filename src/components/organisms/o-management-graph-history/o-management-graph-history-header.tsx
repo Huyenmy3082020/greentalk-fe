@@ -61,7 +61,7 @@ export const OManagementGraphHistoryHeader = ({
             onPeriodChange={onChangePeriod}
             periods={displayPeriods}
           />
-          <div className="w-full lg:w-[270px]">
+          <div className="w-[270px]">
             <ASelect
               label={t("periodSelect")}
               options={syncOptions}

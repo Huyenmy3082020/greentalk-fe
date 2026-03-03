@@ -134,6 +134,57 @@ export const ensureHighchartsBootstrap = (
         zIndex: 99999,
       },
     },
+    navigator: {
+      accessibility: {
+        enabled: true,
+      },
+      adaptToUpdatedData: false,
+      height: 18,
+      margin: 8,
+      series: {
+        type: "areaspline",
+        color: "var(--color-red-500)",
+        fillColor: "var(--color-gray-200)",
+        lineWidth: 0,
+      },
+      xAxis: {
+        minPadding: 0,
+        maxPadding: 0,
+        startOnTick: false,
+        endOnTick: false,
+        showFirstLabel: true,
+        showLastLabel: true,
+        labels: {
+          style: {
+            fontSize: "12px",
+            color: "hsl(var(--muted-foreground))",
+          },
+          overflow: "justify",
+        },
+      },
+
+      handles: {
+        backgroundColor: "var(--color-blue-500)",
+        borderColor: "var(--color-blue-200)",
+        symbols: ["navigatorHandleRounded", "navigatorHandleRounded"],
+        height: 28,
+      },
+      outlineColor: "transparent",
+      outlineWidth: 0,
+      maskFill: "rgba(59,130,246,0.15)",
+    },
+    scrollbar: {
+      buttonsEnabled: false,
+      height: 8,
+      margin: 8,
+      barBorderWidth: 0,
+      barBackgroundColor: "var(--color-gray-400)",
+      barBorderRadius: 4,
+      rifleColor: "transparent",
+      trackBackgroundColor: "var(--color-gray-100)",
+      trackBorderColor: "var(--color-gray-100)",
+      trackBorderWidth: 0,
+    },
   });
 
   const symbols = highcharts.SVGRenderer.prototype.symbols as NavigatorHandleSymbols;

@@ -5,11 +5,7 @@ import { OD_POWER_CHART_HEIGHT, OD_POWER_HOUR_MS } from "./power-chart.constants
 import type Highcharts from "highcharts/highstock";
 import type { TFunction } from "i18next";
 
-import {
-  AChartTooltip,
-  getStockNavigatorOptions,
-  getStockScrollbarOptions,
-} from "@/components/atoms/a-chart";
+import { AChartTooltip } from "@/components/atoms/a-chart";
 import { formatDateTime } from "@/lib/helpers";
 import { type ODProcessedPowerData } from "@/types";
 
@@ -177,13 +173,19 @@ export const getPowerChartOptions = ({
       },
     },
     series,
-    navigator: getStockNavigatorOptions({
-      labelFormatter: (value) =>
-        navigatorLabelByTimestamp.get(value) ?? formatDateTime(value, "MONTH_DATE"),
-      showFirstLabel: true,
-      showLastLabel: true,
-    }),
-    scrollbar: getStockScrollbarOptions({}),
+    navigator: {
+      xAxis: {
+        labels: {
+          formatter: function () {
+            const value = Number(this.value ?? 0);
+            return navigatorLabelByTimestamp.get(value) ?? formatDateTime(value, "MONTH_DATE");
+          },
+        },
+      },
+    },
+    scrollbar: {
+      enabled: true,
+    },
     rangeSelector: {
       enabled: false,
     },

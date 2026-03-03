@@ -182,7 +182,7 @@ interface Props {
  * Query realtime payload and convert it into optimized chart input/output structures.
  */
 export const useManagementRealtimeData = ({ selectedPoints }: Props) => {
-  const { t, i18n } = useTranslation("management-graph");
+  const { t } = useTranslation("management-graph");
   const { groupId, view, period, scaleMode, tickMode, syncMode } = useMGRealTimeStore(
     useShallow((state) => ({
       view: state.view,
@@ -226,11 +226,10 @@ export const useManagementRealtimeData = ({ selectedPoints }: Props) => {
 
   const queryKeyMeta = React.useMemo(() => {
     return {
-      language: i18n.resolvedLanguage ?? i18n.language,
       scaleMode,
       tickMode,
     };
-  }, [i18n.language, i18n.resolvedLanguage, scaleMode, tickMode]);
+  }, [scaleMode, tickMode]);
 
   const { data, isLoading, isFetching, refetch } = useManagementRealtimeQuery({
     view,
