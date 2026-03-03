@@ -155,9 +155,10 @@ export const ODemandGraphStatusStrip = ({
                     : "bg-white"
                   : STATUS_COLORS[statusType],
                 "h-full",
-                isNewCycleCell
-                  ? "border-l border-dashed border-gray-200"
-                  : "border-r border-gray-100 last:border-r-0",
+                // isNewCycleCell
+                //   ? "border-l border-dashed border-gray-200"
+                //   : "border-r border-gray-100 last:border-r-0",
+                "border-r border-gray-100 last:border-r-0",
               )}
               style={{ width: cellWidth }}
               title={

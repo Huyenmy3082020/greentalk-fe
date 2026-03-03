@@ -52,6 +52,7 @@ export const ODemandGraphInfoCards = ({
   viewImageChangeFlag,
   predictedDemandAlertLevel = 0,
   isCurrentInstantWarning = false,
+  isNewCycle = false,
   unit,
 }: DemandGraphInfoCardsProps) => {
   const { t } = useTranslation("demand-graph");
@@ -102,7 +103,7 @@ export const ODemandGraphInfoCards = ({
           <Subtitle1 className="text-secondary-foreground">
             {cycleInfo?.date ?? t("datePlaceholder")}
           </Subtitle1>
-          <H5 className="text-primary">{timeRange}</H5>
+          <H5 className="text-primary text-xl lg:text-2xl">{timeRange}</H5>
         </CardContent>
       </Card>
 
@@ -122,7 +123,7 @@ export const ODemandGraphInfoCards = ({
             />
             <div className="flex flex-col justify-center">
               <Body2 className="text-muted-foreground">
-                {isPastMode ? t("actualDemand") : t("predictedDemand")}
+                {isPastMode || isNewCycle ? t("actualDemand") : t("predictedDemand")}
               </Body2>
               <H6 className="text-foreground font-bold">
                 {formatValue(metrics?.demandAnticipationValueSum)}

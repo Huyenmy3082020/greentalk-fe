@@ -39,7 +39,7 @@ export const ODemandGraphControls = ({
         isCheckUnit
       />
 
-      <div className="h-10 border-l border-border" />
+      <div className="h-10 border-l border-border lg:block hidden" />
 
       <div className="flex items-center gap-6">
         <div className="flex items-center gap-2">

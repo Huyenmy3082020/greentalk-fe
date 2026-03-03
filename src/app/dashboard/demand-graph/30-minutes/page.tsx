@@ -192,6 +192,9 @@ export default function DemandGraph30MinutesPage() {
     computedSums.demandAiDesiredValueSum !== null &&
     computedSums.demandAiValueSum > computedSums.demandAiDesiredValueSum;
 
+  const isNewCycle =
+    mergedAlertLevels.length > 0 && mergedAlertLevels[mergedAlertLevels.length - 1] >= 0;
+
   return (
     <div className="flex flex-col gap-4">
       {/* Info Cards */}
@@ -219,6 +222,7 @@ export default function DemandGraph30MinutesPage() {
         viewImageChangeFlag={demandTime?.viewImageChangeFlag}
         predictedDemandAlertLevel={predictedDemandAlertLevel}
         isCurrentInstantWarning={isCurrentInstantWarning}
+        isNewCycle={isNewCycle}
         unit={demandTime?.arrayPointUnitBase?.[0] ?? ""}
       />
 
@@ -276,7 +280,7 @@ export default function DemandGraph30MinutesPage() {
             demandTime?.arrayAlertLevel4 || [],
             demandTime?.arrayAlertLevel5 || [],
           ].filter((arr, idx) => arr.length > 0 && (visiblePoints[idx] ?? true))}
-          alertLevelSums={computeAlertLevelSums(demandTime)}
+          alertLevelSums={computeAlertLevelSums(demandTime, visiblePoints)}
           unit={demandTime?.arrayPointUnitBase?.[0] ?? ""}
         />
       </div>
