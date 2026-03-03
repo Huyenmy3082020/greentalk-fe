@@ -126,13 +126,12 @@ export const API_ENDPOINTS = {
     LOCK_SECESSION: `/graphic/lock-secession`,
     DELETE: `/graphic/delete`,
   },
-  MANAGEMENT_HISTORY: {
-    GET_MANAGEMENT_HISTORY: "/management-history/get-management-history",
-  },
   TREND: {
     GET_TREND_DATA: "/trend/search",
   },
   MANAGEMENT_GRAPH: {
+    GET_MANAGEMENT_HISTORY: "/management-history/get-management-history",
     GET_MANAGEMENT_GRAPH_INFO: "/management/management-graph-info",
+    GET_GROUP_INFO: "/management/group-info",
   },
 } as const;

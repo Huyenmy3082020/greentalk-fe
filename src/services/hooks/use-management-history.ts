@@ -1,4 +1,4 @@
-import { keepPreviousData, useQuery, type UseQueryOptions } from "@tanstack/react-query";
+import { useQuery, type UseQueryOptions } from "@tanstack/react-query";
 
 import { managementGraphService } from "../api";
 
@@ -16,11 +16,10 @@ export const useManagementHistoryQuery = ({
   options,
 }: UseManagementHistoryQueryProps) => {
   const query = useQuery<MGHistoryResponse>({
-    queryKey: QUERY_KEYS.MANAGEMENT_HISTORY.GET_HISTORY(requestBody),
+    queryKey: QUERY_KEYS.MANAGEMENT_GRAPH.GET_HISTORY(requestBody),
     queryFn: () => managementGraphService.getManagementHistory(requestBody),
     enabled: requestBody.keys.length > 0,
-    staleTime: 60 * 1000,
-    placeholderData: keepPreviousData,
+    staleTime: 0,
     ...options,
   });
 

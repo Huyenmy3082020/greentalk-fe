@@ -1,4 +1,5 @@
 export { getHighchartsLegacyDefaultOptions } from "./a-chart-default-options";
+export { ensureHighchartsBootstrap } from "./a-chart-bootstrap";
 export {
   applyHighchartsLegacyRuntimeConfig,
   chartDateFormat,

@@ -61,7 +61,7 @@ export const MenuId = {
   DEMAND_30: 2010,
   DEMAND_60: 2020,
   TREND: 3010,
-  PERFORMANCE: 4010,
+  MANAGEMENT_REALTIME: 4010,
   MANAGEMENT_HISTORY: 4020,
   OFFICIAL_DEMAND: 1010,
   OFFICIAL_DEMAND_ANY: 1050,
@@ -79,7 +79,7 @@ export const SectionToMenuId: Record<string, MenuIdType> = {
   demandGraph30min: MenuId.DEMAND_30,
   demandGraph60min: MenuId.DEMAND_60,
   trendGraph: MenuId.TREND,
-  managementGraph: MenuId.PERFORMANCE,
+  managementGraph: MenuId.MANAGEMENT_REALTIME,
   officialDemand: MenuId.OFFICIAL_DEMAND,
   simpleGraph: MenuId.SIMPLE_GRAPH,
 };

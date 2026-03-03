@@ -6,13 +6,18 @@ import { MPointSelectPopup } from "@/components/molecules/m-popup/m-point-select
 import { MTimePeriodSelector } from "@/components/molecules/m-time-period-selector";
 import { Card, CardContent } from "@/components/ui/card";
 import { MAX_SELECTED_POINTS_MANAGEMENT } from "@/lib/constants";
-import { MGPeriod, MGSyncMode, type MGPeriodType, type MGSyncModeType } from "@/types";
+import {
+  MGHistoryPeriod,
+  MGHistorySyncMode,
+  type MGHistoryPeriodType,
+  type MGHistorySyncModeType,
+} from "@/types";
 
 interface Props {
-  syncMode: MGSyncModeType;
-  period: MGPeriodType;
-  onChangePeriod?: (period: MGPeriodType) => void;
-  onChangeSyncMode?: (syncMode: MGSyncModeType) => void;
+  syncMode: MGHistorySyncModeType;
+  period: MGHistoryPeriodType;
+  onChangePeriod?: (period: MGHistoryPeriodType) => void;
+  onChangeSyncMode?: (syncMode: MGHistorySyncModeType) => void;
 }
 export const OManagementGraphHistoryHeader = ({
   syncMode,
@@ -25,24 +30,24 @@ export const OManagementGraphHistoryHeader = ({
 
   const displayPeriods = React.useMemo(
     () => [
-      { key: MGPeriod.TIME, label: t("time") },
-      { key: MGPeriod.DAY, label: t("day") },
-      { key: MGPeriod.MONTH, label: t("month") },
+      { key: MGHistoryPeriod.TIME, label: t("time") },
+      { key: MGHistoryPeriod.DAY, label: t("day") },
+      { key: MGHistoryPeriod.MONTH, label: t("month") },
     ],
     [t],
   );
 
   const syncOptions = React.useMemo(
     () => [
-      { value: MGSyncMode.SYNC, label: t("sync") },
-      { value: MGSyncMode.UNSYNC, label: t("unsync") },
+      { value: MGHistorySyncMode.SYNC, label: t("sync") },
+      { value: MGHistorySyncMode.UNSYNC, label: t("unsync") },
     ],
     [t],
   );
   return (
     <Card className="py-4 border-0">
       <CardContent className="px-4">
-        <div className="h-full flex flex-col gap-4  justify-between md:flex-row items-center max-sm:items-start">
+        <div className="h-full flex flex-col gap-4  justify-between md:flex-row items-center max-md:items-start">
           <MPointSelectPopup
             open={open}
             onOpenChange={setOpen}
@@ -50,7 +55,7 @@ export const OManagementGraphHistoryHeader = ({
             isSelectDate
             isCheckUnit={false}
           />
-          <MTimePeriodSelector<MGPeriodType>
+          <MTimePeriodSelector<MGHistoryPeriodType>
             label={t("displayType")}
             period={period}
             onPeriodChange={onChangePeriod}

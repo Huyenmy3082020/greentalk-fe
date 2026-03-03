@@ -1,45 +1,45 @@
 import React from "react";
 import { useTranslation } from "react-i18next";
-
-import { DEFAULT_GRAPH_COLORS } from "./o-management-graph-realtime.constants";
+import { useShallow } from "zustand/shallow";
 
 import { ASelect } from "@/components/atoms/a-select";
-import { AStat } from "@/components/atoms/a-stat/a-stat";
+import { AStat } from "@/components/atoms/a-stat";
 import { Card } from "@/components/ui/card";
-import { EMPTY_DATA, MAX_SELECTED_POINTS_MANAGEMENT } from "@/lib/constants";
+import { DEMAND_POINT_SELECTED_COLORS } from "@/lib/configs";
+import { MAX_SELECTED_POINTS_MANAGEMENT } from "@/lib/constants";
 import { cn } from "@/lib/utils";
+import { useMGRealTimeStore } from "@/stores";
 import {
   MGRealTimeScaleMode,
   MGRealTimeTickMode,
-  type DemandPointSelect,
+  type MGRealtimeGraphInfoResponse,
   type MGRealTimeScaleModeType,
   type MGRealTimeTickModeType,
 } from "@/types";
 
 interface Props {
-  activePoints: DemandPointSelect[];
-  scaleMode: MGRealTimeScaleModeType;
-  tickMode: MGRealTimeTickModeType;
-  onChangeScaleMode: (scaleMode: MGRealTimeScaleModeType) => void;
-  onChangeTickMode: (tickMode: MGRealTimeTickModeType) => void;
+  data?: MGRealtimeGraphInfoResponse;
 }
-
-export const OManagementGraphRealtimeStats = ({
-  activePoints,
-  scaleMode,
-  tickMode,
-  onChangeScaleMode,
-  onChangeTickMode,
-}: Props) => {
+export const OManagementRealtimeStats = ({ data }: Props) => {
   const { t } = useTranslation("management-graph");
 
+  const { scaleMode, tickMode, setScaleMode, setTickMode } = useMGRealTimeStore(
+    useShallow((state) => ({
+      scaleMode: state.scaleMode,
+      tickMode: state.tickMode,
+
+      setScaleMode: state.setScaleMode,
+      setTickMode: state.setTickMode,
+    })),
+  );
+
   const summaryCards = React.useMemo(() => {
-    const items = activePoints.slice(0, MAX_SELECTED_POINTS_MANAGEMENT);
+    const items = data?.pointProperties?.slice(0, MAX_SELECTED_POINTS_MANAGEMENT) ?? [];
     const fallback = Array.from({
       length: Math.max(0, MAX_SELECTED_POINTS_MANAGEMENT - items.length),
     }).map(() => null);
     return [...items, ...fallback];
-  }, [activePoints]);
+  }, [data]);
 
   const scaleOptions = React.useMemo(
     () => [
@@ -62,14 +62,14 @@ export const OManagementGraphRealtimeStats = ({
       <div className="grid grid-cols-1 md:grid-cols-5 gap-4">
         {summaryCards.map((point, index) => (
           <AStat
-            label={point?.pointName ?? EMPTY_DATA}
+            label={point?.pointName ?? ""}
             value={point?.unitName}
             key={index}
             className={cn(
               "border border-gray-200 bg-slate-50 rounded-lg p-2 flex items-center gap-4",
               !point && "opacity-50",
             )}
-            lineColor={DEFAULT_GRAPH_COLORS[index % DEFAULT_GRAPH_COLORS.length]}
+            lineColor={DEMAND_POINT_SELECTED_COLORS[index % DEMAND_POINT_SELECTED_COLORS.length]}
             classNames={{
               label: "text-slate-400",
             }}
@@ -82,7 +82,7 @@ export const OManagementGraphRealtimeStats = ({
           label={t("scale")}
           options={scaleOptions}
           value={scaleMode}
-          onChange={(value) => onChangeScaleMode(value as MGRealTimeScaleModeType)}
+          onChange={(value) => setScaleMode(value as MGRealTimeScaleModeType)}
           className="bg-slate-50"
           classNames={{
             label: "bg-slate-50!",
@@ -92,7 +92,7 @@ export const OManagementGraphRealtimeStats = ({
           label={t("axisTick")}
           options={tickOptions}
           value={tickMode}
-          onChange={(value) => onChangeTickMode(value as MGRealTimeTickModeType)}
+          onChange={(value) => setTickMode(value as MGRealTimeTickModeType)}
           className="bg-slate-50"
           classNames={{
             label: "bg-slate-50!",

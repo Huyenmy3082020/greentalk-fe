@@ -21,4 +21,4 @@ export * from "./use-config-account";
 export * from "./use-official-demand";
 export * from "./use-config-account";
 export * from "./use-management-history";
-export * from "./use-management-graph-realtime";
+export * from "./use-management-realtime";

@@ -166,7 +166,7 @@ export const MPointAvailableTable = ({
             />
             {isSelectDate && (
               <div className="flex justify-between items-center flex-wrap gap-3">
-                <div className="flex-1 flex flex-wrap flex-col gap-2">
+                <div className="flex-1 flex flex-wrap justify-between gap-2">
                   <Subtitle1>{t("dateAndTime")}</Subtitle1>
                   <ARadioGroup
                     size="sm"

@@ -23,6 +23,7 @@ type MPointSelectPopupProps = {
   isSelectDate?: boolean;
   maxPointSelected: number;
   isCheckUnit?: boolean; // true: display unit columns and check duplicate unit
+  disabled?: boolean;
 } & ADialogProps;
 
 export const MPointSelectPopup = ({
@@ -34,6 +35,7 @@ export const MPointSelectPopup = ({
   isSelectDate = false,
   isCheckUnit,
   maxPointSelected = 0,
+  disabled,
   ...props
 }: MPointSelectPopupProps) => {
   const location = useLocation();
@@ -79,7 +81,11 @@ export const MPointSelectPopup = ({
         "max-w-[calc(100%-32px)] sm:max-w-[min(90vw,1214px)] max-h-[calc(100vh-32px)] overflow-auto min-h-[566px] flex flex-col",
         className,
       )}
-      trigger={<AButton className="w-fit">{t("button.pointSelection", { ns: "common" })}</AButton>}
+      trigger={
+        <AButton className="w-fit" disabled={disabled}>
+          {t("button.pointSelection", { ns: "common" })}
+        </AButton>
+      }
       {...props}
     >
       <div className="flex-1 flex gap-4 flex-col lg:flex-row">

@@ -1,33 +1,34 @@
 import Highcharts from "highcharts/highstock";
 import React from "react";
-import { renderToStaticMarkup } from "react-dom/server";
 
-import { AI_CHART_HEIGHT, AI_Y_AXIS_OFFSET } from "./o-management-graph-history.constant";
+import {
+  AI_CHART_HEIGHT,
+  AI_CHART_HEIGHT_SPLIT,
+  AI_Y_AXIS_OFFSET,
+} from "./o-management-graph-history.constant";
 import {
   adjustHistoryYAxisOffset,
-  getTooltipDateFormat,
+  buildHistoryAiTooltipFormatter,
   getXAxisLabelFormats,
   getZoomButtons,
 } from "./o-management-graph-history.helper";
 
-import type { MGChartBuildOutput, MGPeriodType } from "@/types";
+import type { MGHistoryChartOutput, MGHistoryPeriodType } from "@/types";
 import type HighchartsReact from "highcharts-react-official";
 
 import {
-  AChartTooltip,
   AChartWrapper,
   getStockNavigatorOptions,
   getStockScrollbarOptions,
 } from "@/components/atoms/a-chart";
 import { ALoading } from "@/components/atoms/a-loading";
-import { cn } from "@/lib/utils";
 
 type ManagementGraphHistoryAiChartProps = {
   chartRef: React.RefObject<HighchartsReact.RefObject | null>;
-  data: MGChartBuildOutput["ai"];
-  period: MGPeriodType;
+  data: MGHistoryChartOutput["ai"];
+  period: MGHistoryPeriodType;
   onSetExtremes: Highcharts.XAxisEventsOptions["setExtremes"];
-  forceHorizontal?: boolean;
+  hasPi?: boolean;
   isLoading?: boolean;
 };
 
@@ -36,16 +37,21 @@ export const OManagementHistoryAiChart = ({
   data,
   period,
   onSetExtremes,
-  forceHorizontal = false,
+  hasPi = false,
   isLoading,
 }: ManagementGraphHistoryAiChartProps) => {
   const containerRef = React.useRef<HTMLDivElement>(null);
   const shouldShowLoading = Boolean(isLoading) && data.series.length === 0;
+  const chartHeight = hasPi ? AI_CHART_HEIGHT_SPLIT : AI_CHART_HEIGHT;
 
-  const tooltipUnit = React.useMemo(() => {
-    const uniqueUnits = Array.from(new Set(data.units.filter(Boolean)));
-    return uniqueUnits.length === 1 ? uniqueUnits[0] : "";
-  }, [data.units]);
+  const tooltipFormatter = React.useMemo(
+    () =>
+      buildHistoryAiTooltipFormatter({
+        units: data.units,
+        period,
+      }),
+    [data.units, period],
+  );
 
   const updateYAxisByVisibility = React.useCallback(
     (chart: Highcharts.Chart) => {
@@ -97,7 +103,7 @@ export const OManagementHistoryAiChart = ({
 
     observer.observe(container);
     return () => observer.disconnect();
-  }, [chartRef, forceHorizontal]);
+  }, [chartRef]);
 
   const aiOptions: Highcharts.Options = React.useMemo(
     () => ({
@@ -105,7 +111,7 @@ export const OManagementHistoryAiChart = ({
       chart: {
         animation: false,
         spacingTop: 12,
-        height: forceHorizontal ? undefined : AI_CHART_HEIGHT,
+        height: chartHeight,
         backgroundColor: "transparent",
         zooming: {
           mouseWheel: {
@@ -120,36 +126,18 @@ export const OManagementHistoryAiChart = ({
       },
       tooltip: {
         enabled: true,
-        shared: true,
         useHTML: true,
-        backgroundColor: "transparent",
-        borderWidth: 0,
-        shadow: false,
-        animation: false,
-
-        formatter: function () {
-          const timestamp = Number(this.x ?? this.points?.[0]?.x ?? Date.now());
-          const title = Highcharts.dateFormat(getTooltipDateFormat(period), timestamp);
-          const items =
-            this.points?.map((point) => ({
-              name: point.series.name,
-              value: Number(point.y ?? 0),
-              color:
-                typeof point.color === "string"
-                  ? point.color
-                  : String(point.series.color ?? "var(--color-slate-500)"),
-            })) ?? [];
-          return renderToStaticMarkup(
-            <AChartTooltip title={title} items={items} unit={tooltipUnit} />,
-          );
-        },
+        formatter: tooltipFormatter,
       },
       xAxis: {
         type: "datetime",
+        showEmpty: true,
         dateTimeLabelFormats: getXAxisLabelFormats(period),
         events: {
           setExtremes: onSetExtremes,
         },
+        showFirstLabel: true,
+        showLastLabel: true,
       },
       yAxis: data.yAxis,
       plotOptions: {
@@ -212,40 +200,29 @@ export const OManagementHistoryAiChart = ({
         buttons: getZoomButtons(),
       },
     }),
-    [data, forceHorizontal, period, tooltipUnit, updateYAxisByVisibility, onSetExtremes],
+    [chartHeight, data, period, updateYAxisByVisibility, onSetExtremes, tooltipFormatter],
   );
 
   return (
-    <div
-      className={cn("h-full", forceHorizontal && "relative h-[100vh] w-full overflow-hidden")}
-      ref={containerRef}
-    >
-      <div
-        className={cn(
-          forceHorizontal &&
-            "absolute left-1/2 top-1/2 h-[calc(100vw-96px)] w-[100vh] -translate-x-1/2 -translate-y-1/2 origin-center rotate-90 overflow-auto",
-        )}
-      >
-        {shouldShowLoading ? (
-          <div
-            className="flex items-center justify-center"
-            style={{ height: AI_CHART_HEIGHT, minHeight: AI_CHART_HEIGHT }}
-          >
-            <ALoading className="size-8" />
-          </div>
-        ) : (
-          <AChartWrapper
-            highcharts={Highcharts}
-            options={aiOptions}
-            chartRef={chartRef}
-            constructorType="stockChart"
-            immutable
-            containerProps={{
-              style: { height: AI_CHART_HEIGHT, minHeight: AI_CHART_HEIGHT },
-            }}
-          />
-        )}
-      </div>
+    <div className="h-full" ref={containerRef}>
+      {shouldShowLoading ? (
+        <div
+          className="flex items-center justify-center"
+          style={{ height: chartHeight, minHeight: chartHeight }}
+        >
+          <ALoading className="size-8" />
+        </div>
+      ) : (
+        <AChartWrapper
+          highcharts={Highcharts}
+          options={aiOptions}
+          chartRef={chartRef}
+          constructorType="stockChart"
+          containerProps={{
+            style: { height: chartHeight, minHeight: chartHeight },
+          }}
+        />
+      )}
     </div>
   );
 };
