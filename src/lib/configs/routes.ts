@@ -57,7 +57,7 @@ const PointDetailPage = lazy(() => import("@/app/dashboard/list/point-list/detai
 const AlarmHistoryPage = lazy(() => import("@/app/dashboard/alarm/history/page"));
 const AlertPopupPage = lazy(() => import("@/app/dashboard/alarm/alert-popup/page"));
 const ReportsDailyPage = lazy(() => import("@/app/dashboard/reports/daily-monthly-yearly/page"));
-const ReportsRawDataPage = lazy(() => import("@/app/dashboard/reports/demand-data/page"));
+const ReportsRawDataPage = lazy(() => import("@/app/dashboard/reports/raw-data/page"));
 const ReportsDemandDataPage = lazy(() => import("@/app/dashboard/reports/demand-data/page"));
 const GraphicViewPage = lazy(() => import("@/app/dashboard/graphic/view/page"));
 const GraphicListPage = lazy(() => import("@/app/dashboard/graphic/list/page"));
