@@ -1041,9 +1041,20 @@ export const buildPointLabel = (point?: DemandPointSelect | null) => {
   return point.pointName ?? "";
 };
 
-export const getTooltipDateFormat = (period: MGHistoryPeriodType): string => {
+export const getTooltipDateFormat = (period: MGHistoryPeriodType, locale: string): string => {
   if (period === MGHistoryPeriod.TIME) return "%H:%M";
-  if (period === MGHistoryPeriod.DAY) return "%d";
+
+  if (period === MGHistoryPeriod.DAY) {
+    if (locale === "ja") return "%d日";
+    if (locale === "vi") return "Ngày %d";
+    if (locale === "en") return "Day %d";
+    return "%d";
+  }
+
+  // MONTH
+  if (locale === "ja") return "%m月";
+  if (locale === "vi") return "Tháng %m";
+  if (locale === "en") return "Month %d";
   return "%m";
 };
 
@@ -1053,16 +1064,18 @@ export const getTooltipDateFormat = (period: MGHistoryPeriodType): string => {
 export const buildHistoryAiTooltipFormatter = ({
   unitsRef,
   period,
+  locale,
 }: {
   unitsRef: React.RefObject<string[]>;
   period: MGHistoryPeriodType;
+  locale: string;
 }): Highcharts.TooltipFormatterCallbackFunction => {
   return function historyAiTooltipFormatter() {
     if (!this.points || this.points.length === 0) return false;
     const units = unitsRef.current ?? [];
 
     const timestamp = Number(this.x ?? this.points[0]?.x ?? Date.now());
-    const dateLabel = Highcharts.dateFormat(getTooltipDateFormat(period), timestamp);
+    const dateLabel = Highcharts.dateFormat(getTooltipDateFormat(period, locale), timestamp);
 
     const rowsByIndex = new Map<
       string,
@@ -1171,16 +1184,18 @@ export const buildHistoryAiTooltipFormatter = ({
 export const buildHistoryPiTooltipFormatter = ({
   unitsRef,
   period,
+  locale,
 }: {
   unitsRef: React.RefObject<string[]>;
   period: MGHistoryPeriodType;
+  locale: string;
 }): Highcharts.TooltipFormatterCallbackFunction => {
   return function historyPiTooltipFormatter() {
     if (!this.points || this.points.length === 0) return false;
     const units = unitsRef.current ?? [];
 
     const timestamp = Number(this.x ?? this.points[0]?.x ?? Date.now());
-    const dateLabel = Highcharts.dateFormat(getTooltipDateFormat(period), timestamp);
+    const dateLabel = Highcharts.dateFormat(getTooltipDateFormat(period, locale), timestamp);
 
     const rowsHtml = this.points
       .filter((tooltipPoint) => tooltipPoint.series.type !== "flags")
