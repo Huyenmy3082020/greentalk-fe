@@ -1,0 +1,20 @@
+{
+  "table": {
+    "pointName": "ポイント名称",
+    "groupOne": "グループ1",
+    "groupTwo": "グループ2"
+  },
+  "comparisonDate": "比較日",
+  "dailyReport": "日報：",
+  "monthlyReport": "月報：",
+  "annualReport": "年報：",
+
+  "dailyReportCheckbox": "時間毎の最大・最小を出力",
+  "monthlyReportCheckbox": "日毎の最大・最小を出力",
+  "annualReportCheckbox": "月毎の最大・最小を出力",
+
+  "fileType": "ファイル形式:",
+  "startDate": "開始日",
+  "endDate": "終了日",
+  "Export": "ダウンロード"
+}

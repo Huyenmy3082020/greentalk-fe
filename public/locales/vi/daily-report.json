@@ -1,0 +1,20 @@
+{
+  "table": {
+    "pointName": "Tên điểm",
+    "groupOne": "Nhóm 1",
+    "groupTwo": "Nhóm 2"
+  },
+  "comparisonDate": "Ngày so sánh",
+  "dailyReport": "Báo cáo ngày:",
+  "monthlyReport": "Báo cáo tháng:",
+  "annualReport": "Báo cáo năm:",
+
+  "dailyReportCheckbox": "Xuất giá trị cực trị cho mỗi giờ",
+  "monthlyReportCheckbox": "Xuất giá trị cực trị cho mỗi ngày",
+  "annualReportCheckbox": "Xuất giá trị cực trị cho mỗi tháng",
+
+  "fileType": "Định dạng tệp tin:",
+  "startDate": "Ngày bắt đầu",
+  "endDate": "Ngày kết thúc",
+  "Export": "Tải xuống"
+}

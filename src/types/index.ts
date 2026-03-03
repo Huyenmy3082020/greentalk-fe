@@ -24,3 +24,4 @@ export * from "./demand.types";
 export * from "./management-graph-history.types";
 export * from "./management-realtime.types";
 export * from "./trend.types";
+export * from "./daily-report.type";

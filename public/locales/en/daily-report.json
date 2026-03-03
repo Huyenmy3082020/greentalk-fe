@@ -1,0 +1,20 @@
+{
+  "table": {
+    "pointName": "Point Name",
+    "groupOne": "Group 1",
+    "groupTwo": "Group 2"
+  },
+  "comparisonDate": "Comparison Date",
+  "dailyReport": "Daily Report:",
+  "monthlyReport": "Monthly Report:",
+  "annualReport": "Yearly Report:",
+
+  "dailyReportCheckbox": "Export extremum value for each hour",
+  "monthlyReportCheckbox": "Export Extremum Value For Each Day",
+  "annualReportCheckbox": "Export Extremum Value For Each Month",
+
+  "fileType": "File Format:",
+  "startDate": "Start Date",
+  "endDate": "End Date",
+  "Export": "Download"
+}

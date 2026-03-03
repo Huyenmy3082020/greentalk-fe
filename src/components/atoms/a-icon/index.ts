@@ -17,3 +17,5 @@ export { JapanIcon } from "./japan-icon";
 export { DotIcon } from "./dot-icon";
 export { AlarmCheckIcon } from "./alarm-check";
 export { AlarmWarningIcon } from "./alarm-warning";
+export { PDFIcon } from "./pdf-icon";
+export { CSVIcon } from "./csv-Icon";
