@@ -5,7 +5,7 @@ import {
   OPPOSITE_ARR,
   PI_Y_AXIS_OFFSET,
   TIMING_HOURLY,
-} from "./o-management-graph-history.constant";
+} from "./o-management-history.constant";
 
 import { DEMAND_POINT_AVG_COLORS, DEMAND_POINT_SELECTED_COLORS } from "@/lib/configs";
 import { formatDateTime } from "@/lib/helpers";

@@ -2,14 +2,11 @@ import React from "react";
 import { useTranslation } from "react-i18next";
 import { useShallow } from "zustand/shallow";
 
-import {
-  EMPTY_HISTORY_RESPONSE,
-  HISTORY_ALL_RANGE_EPSILON,
-} from "./o-management-graph-history.constant";
+import { EMPTY_HISTORY_RESPONSE, HISTORY_ALL_RANGE_EPSILON } from "./o-management-history.constant";
 import {
   buildManagementHistoryCharts,
   buildManagementHistoryParams,
-} from "./o-management-graph-history.helper";
+} from "./o-management-history.helper";
 
 import type HighchartsReact from "highcharts-react-official";
 
@@ -112,7 +109,6 @@ export const useManagementHistory = ({ selectedPoints }: Props) => {
       }),
     [period, labels, historyData, requestKeys, hasSelectedPoints],
   );
-  console.log("chartData", chartData);
 
   const [lastVisibleCharts, setLastVisibleCharts] = React.useState({
     hasAi: false,
