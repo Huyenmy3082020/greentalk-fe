@@ -82,6 +82,12 @@ export const OManagementGraphHistory = ({ selectedPoints }: Props) => {
     [t],
   );
 
+  const requestKeys = React.useMemo(
+    () => requestBody.keys,
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [JSON.stringify(requestBody.keys)],
+  );
+
   const chartData = React.useMemo(
     () =>
       buildManagementHistoryCharts({
@@ -90,9 +96,9 @@ export const OManagementGraphHistory = ({ selectedPoints }: Props) => {
         payload: hasSelectedPoints
           ? (historyData ?? EMPTY_HISTORY_RESPONSE)
           : EMPTY_HISTORY_RESPONSE,
-        requestKeys: hasSelectedPoints ? requestBody.keys : [],
+        requestKeys: hasSelectedPoints ? requestKeys : [],
       }),
-    [period, labels, historyData, requestBody.keys, hasSelectedPoints],
+    [period, labels, historyData, requestKeys, hasSelectedPoints],
   );
 
   const [lastVisibleCharts, setLastVisibleCharts] = React.useState({
@@ -112,15 +118,19 @@ export const OManagementGraphHistory = ({ selectedPoints }: Props) => {
     });
   }, [historyData, chartData.hasAi, chartData.hasPi]);
 
+  const rangeRef = React.useRef(chartData.range);
+  React.useEffect(() => {
+    rangeRef.current = chartData.range;
+  }, [chartData.range]);
+
   const handleSetExtremes = React.useCallback(
     (target: MGHistoryChartType) =>
       function (this: Highcharts.Axis, e: Highcharts.AxisSetExtremesEventObject) {
         // Nếu e.trigger undefined và đang sync -> bỏ qua để tránh loop
         if (!e.trigger && syncToggleRef.current) return;
 
-        const rangeMin = Number(chartData.range.min);
-        const rangeMax = Number(chartData.range.max);
-
+        const rangeMin = Number(rangeRef.current.min);
+        const rangeMax = Number(rangeRef.current.max);
         if (!Number.isFinite(rangeMin) || !Number.isFinite(rangeMax)) return;
 
         const nextMin = e.min ?? rangeMin;
@@ -153,7 +163,7 @@ export const OManagementGraphHistory = ({ selectedPoints }: Props) => {
           });
         }
       },
-    [chartData.range.max, chartData.range.min, setZoomKey],
+    [setZoomKey],
   );
 
   const handleAiSetExtremes = React.useMemo(

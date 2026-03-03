@@ -671,7 +671,10 @@ const buildPointContexts = (
     };
   });
 
-  const contextDates: Date[] = Array.from({ length: points.length }, () => fallbackDate);
+  const contextDates: Date[] = Array.from(
+    { length: points.length },
+    () => new Date(fallbackDate.getTime()),
+  );
   const contextDateTexts: string[] = Array.from({ length: points.length }, () => fallbackDateText);
   const queueByPointId = new Map<number, Array<{ date: Date; text: string }>>();
 
@@ -878,13 +881,13 @@ const getAxisBaseDate = (dates: Date[], fallbackDate: Date) => {
   let selected = dates[0];
   let selectedLastDay = new Date(selected.getFullYear(), selected.getMonth() + 1, 0).getDate();
 
-  dates.forEach((date) => {
-    const lastDay = new Date(date.getFullYear(), date.getMonth() + 1, 0).getDate();
+  for (let i = 1; i < dates.length; i++) {
+    const lastDay = new Date(dates[i].getFullYear(), dates[i].getMonth() + 1, 0).getDate();
     if (lastDay > selectedLastDay) {
-      selected = date;
+      selected = dates[i];
       selectedLastDay = lastDay;
     }
-  });
+  }
 
   return selected;
 };
