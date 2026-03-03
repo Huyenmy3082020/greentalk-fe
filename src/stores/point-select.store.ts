@@ -37,13 +37,43 @@ export const usePointSelectStore = create<PointSelectStore>()(
       },
 
       addPoint: (point: DemandPointSelect) => {
-        const { currentScreenId } = get();
+        const { currentScreenId, selectedPoints } = get();
         if (!currentScreenId) return false;
 
-        set((state) => {
-          state.selectedPoints = [...state.selectedPoints, { ...point, isFavorite: true }].sort(
-            (a, b) => String(a.pointId).localeCompare(String(b.pointId)),
-          );
+        // tạo list mới
+        const nextPoints = [
+          ...selectedPoints,
+          {
+            ...point,
+            isFavorite: true,
+          },
+        ].sort((a, b) => {
+          // 1️⃣ sort pointId dạng TEXT
+          const pid = String(a.pointId).localeCompare(String(b.pointId));
+          if (pid !== 0) return pid;
+
+          // 2️⃣ cùng pointId → quá khứ đứng trước
+          const aHas = a.date !== null && a.date !== "";
+          const bHas = b.date !== null && b.date !== "";
+
+          if (aHas !== bHas) return aHas ? -1 : 1;
+          if (!aHas && !bHas) return 0;
+
+          const at = new Date(a.date as any).getTime();
+          const bt = new Date(b.date as any).getTime();
+
+          const aValid = Number.isFinite(at);
+          const bValid = Number.isFinite(bt);
+
+          if (aValid !== bValid) return aValid ? -1 : 1;
+          if (!aValid && !bValid) return 0;
+
+          return at - bt; // quá khứ trước
+        });
+
+        // ✅ chỉ update sau khi đã sort
+        set({
+          selectedPoints: nextPoints,
         });
 
         return true;
