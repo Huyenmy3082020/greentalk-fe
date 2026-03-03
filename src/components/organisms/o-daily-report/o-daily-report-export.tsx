@@ -1,3 +1,4 @@
+import { Download } from "lucide-react";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 
@@ -99,7 +100,7 @@ export function ODailyReportExport() {
 
       {/* Action */}
       <div className="mt-6 flex justify-end">
-        <AButton type="button" variant="default" size="lg" onClick={handleDownload}>
+        <AButton iconLeft={<Download />} size="lg" onClick={handleDownload}>
           {t("Export")}
         </AButton>
       </div>
