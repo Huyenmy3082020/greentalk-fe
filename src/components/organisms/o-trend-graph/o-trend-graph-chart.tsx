@@ -8,11 +8,7 @@ import { useShallow } from "zustand/shallow";
 
 import type HighchartsReact from "highcharts-react-official";
 
-import {
-  AChartWrapper,
-  getStockNavigatorOptions,
-  getStockScrollbarOptions,
-} from "@/components/atoms/a-chart";
+import { AChartWrapper } from "@/components/atoms/a-chart";
 import { AField, AFieldError } from "@/components/atoms/a-field";
 import { AInput } from "@/components/atoms/a-input/a-input";
 import { ASelect } from "@/components/atoms/a-select/a-select";
@@ -290,18 +286,27 @@ const getTrendChartOptions = (
       },
     },
     rangeSelector: { enabled: false },
-    navigator: getStockNavigatorOptions({
+    navigator: {
       height: 20,
       margin: 6,
-      seriesColor: "transparent",
-      seriesFillColor: "transparent",
-      seriesLineWidth: 0,
-      handleHeight: 28,
-      showFirstLabel: true,
-      showLastLabel: true,
-      labelFormatter: (value) => Highcharts.dateFormat("%H:%M", value),
-    }),
-    scrollbar: getStockScrollbarOptions({}),
+      series: {
+        type: "areaspline",
+        color: "transparent",
+        fillColor: "transparent",
+        lineWidth: 0,
+      },
+      xAxis: {
+        labels: {
+          formatter: function () {
+            const value = this.value as number;
+            return Highcharts.dateFormat("%H:%M", value);
+          },
+        },
+      },
+    },
+    scrollbar: {
+      enabled: true,
+    },
     series,
   };
 };

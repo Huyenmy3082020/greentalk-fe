@@ -7,7 +7,6 @@ import {
 import type { XAxisProps } from "@highcharts/react/options/XAxis";
 import type Highcharts from "highcharts/highstock";
 
-import { getStockNavigatorOptions, getStockScrollbarOptions } from "@/components/atoms/a-chart";
 import { MGRealTimePeriod, type MGRealTimePeriodType } from "@/types";
 
 export const chartDateTimeLabelFormats: NonNullable<XAxisProps["dateTimeLabelFormats"]> = {
@@ -124,15 +123,12 @@ export const createRealtimeStockBaseOptions = ({
   accessibility: { enabled: false },
   credits: { enabled: false },
   navigator: {
-    ...getStockNavigatorOptions({
-      adaptToUpdatedData: true,
-      showFirstLabel: true,
-      showLastLabel: true,
-    }),
+    enabled: true,
+    adaptToUpdatedData: true,
     accessibility: { enabled: false },
   },
   scrollbar: {
-    ...getStockScrollbarOptions({}),
+    enabled: true,
     liveRedraw,
   },
   xAxis: {

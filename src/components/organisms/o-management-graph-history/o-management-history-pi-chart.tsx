@@ -16,11 +16,7 @@ import {
 import type { MGHistoryChartOutput, MGHistoryPeriodType } from "@/types";
 import type HighchartsReact from "highcharts-react-official";
 
-import {
-  AChartWrapper,
-  getStockNavigatorOptions,
-  getStockScrollbarOptions,
-} from "@/components/atoms/a-chart";
+import { AChartWrapper } from "@/components/atoms/a-chart";
 import { ALoading } from "@/components/atoms/a-loading";
 
 type ManagementGraphHistoryPiChartProps = {
@@ -113,8 +109,12 @@ export const OManagementHistoryPiChart = ({
         },
       },
       credits: { enabled: false },
-      navigator: getStockNavigatorOptions({}),
-      scrollbar: getStockScrollbarOptions({}),
+      navigator: {
+        enabled: true,
+      },
+      scrollbar: {
+        enabled: true,
+      },
       legend: {
         enabled: true,
       },
@@ -210,6 +210,7 @@ export const OManagementHistoryPiChart = ({
           options={piOptions}
           chartRef={chartRef}
           constructorType="stockChart"
+          immutable
           containerProps={{
             style: { height: chartHeight, minHeight: chartHeight },
           }}
