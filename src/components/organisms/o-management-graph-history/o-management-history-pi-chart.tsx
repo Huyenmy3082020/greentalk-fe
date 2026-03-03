@@ -21,7 +21,6 @@ import { ALoading } from "@/components/atoms/a-loading";
 type ManagementGraphHistoryPiChartProps = {
   chartRef: React.RefObject<HighchartsReact.RefObject | null>;
   data: MGHistoryChartOutput["pi"];
-  range: MGHistoryChartOutput["range"];
   period: MGHistoryPeriodType;
   onSetExtremes: Highcharts.XAxisEventsOptions["setExtremes"];
   hasAi?: boolean;
@@ -35,49 +34,59 @@ export const OManagementHistoryPiChart = React.memo(function OManagementHistoryP
   onSetExtremes,
   hasAi = false,
   isLoading,
-  range,
 }: ManagementGraphHistoryPiChartProps) {
   const containerRef = React.useRef<HTMLDivElement>(null);
+  const totalPiSeriesRef = React.useRef(data.units.length);
+  const unitsRef = React.useRef(data.units);
+
   const shouldShowLoading = Boolean(isLoading) && data.series.length === 0;
   const chartHeight = hasAi ? PI_CHART_HEIGHT_SPLIT : PI_CHART_HEIGHT;
 
   const tooltipFormatter = React.useMemo(
-    () => buildHistoryPiTooltipFormatter({ units: data.units, period }),
-    [data.units, period],
+    () => buildHistoryPiTooltipFormatter({ unitsRef, period }),
+    [period],
   );
 
-  const updateYAxisByVisibility = React.useCallback(
-    (chart: Highcharts.Chart) => {
-      const totalUnits = data.units.length;
-      if (totalUnits === 0) return;
+  const updateYAxisByVisibility = React.useCallback((chart: Highcharts.Chart) => {
+    const totalUnits = Number(totalPiSeriesRef.current);
+    const units = unitsRef.current;
+    if (totalUnits === 0) return;
 
-      const yAxisView = data.units.map((_, i) => Boolean(chart.series[i]?.visible));
+    const yAxisView = units.map((_, i) => Boolean(chart.series[i]?.visible));
 
-      const offsets = adjustHistoryYAxisOffset(data.units, yAxisView, true, PI_Y_AXIS_OFFSET);
+    const offsets = adjustHistoryYAxisOffset(units, yAxisView, true, PI_Y_AXIS_OFFSET);
 
-      offsets.forEach((offset, i) => {
-        const unitName = offset === 0 ? "" : `(${data.units[i]})`;
-        chart.yAxis[i]?.update({ offset, title: { text: unitName } }, false);
-      });
+    offsets.forEach((offset, i) => {
+      const unitName = offset === 0 ? "" : `(${units[i]})`;
+      chart.yAxis[i]?.update({ offset, title: { text: unitName } }, false);
+    });
 
-      // Reflow instead of hard setSize so chart remains responsive to container resize.
-      chart.reflow();
-      chart.redraw();
-    },
-    [data.units],
-  );
+    chart.redraw();
+  }, []);
 
   React.useEffect(() => {
     const container = containerRef.current;
     if (!container || typeof ResizeObserver === "undefined") return;
 
+    let rafId: number;
     const observer = new ResizeObserver(() => {
-      chartRef.current?.chart?.reflow();
+      cancelAnimationFrame(rafId);
+      rafId = requestAnimationFrame(() => {
+        chartRef.current?.chart?.reflow();
+      });
     });
 
     observer.observe(container);
-    return () => observer.disconnect();
+    return () => {
+      observer.disconnect();
+      cancelAnimationFrame(rafId);
+    };
   }, [chartRef]);
+
+  React.useEffect(() => {
+    totalPiSeriesRef.current = data.units.length;
+    unitsRef.current = data.units;
+  }, [data.units]);
 
   const piOptions: Highcharts.Options = React.useMemo(
     () => ({
@@ -114,8 +123,8 @@ export const OManagementHistoryPiChart = React.memo(function OManagementHistoryP
         events: {
           setExtremes: onSetExtremes,
         },
-        min: range?.min,
-        max: range?.max,
+        min: data.xRange.min,
+        max: data.xRange.max,
         showEmpty: true,
         showFirstLabel: true,
         showLastLabel: true,
@@ -133,13 +142,13 @@ export const OManagementHistoryPiChart = React.memo(function OManagementHistoryP
         },
         series: {
           events: {
-            show: function show(this: Highcharts.Series) {
-              const totalSeries = data.units.length;
+            show: function () {
+              const totalSeries = Number(totalPiSeriesRef.current);
               if (this.index >= totalSeries) return;
               updateYAxisByVisibility(this.chart);
             },
-            hide: function hide(this: Highcharts.Series) {
-              const totalSeries = data.units.length;
+            hide: function () {
+              const totalSeries = Number(totalPiSeriesRef.current);
               if (this.index >= totalSeries) return;
               updateYAxisByVisibility(this.chart);
             },
@@ -153,7 +162,7 @@ export const OManagementHistoryPiChart = React.memo(function OManagementHistoryP
       series: data.series,
       rangeSelector: { enabled: false },
     }),
-    [chartHeight, data, period, range, updateYAxisByVisibility, onSetExtremes, tooltipFormatter],
+    [chartHeight, data, period, updateYAxisByVisibility, onSetExtremes, tooltipFormatter],
   );
 
   return (
@@ -171,7 +180,7 @@ export const OManagementHistoryPiChart = React.memo(function OManagementHistoryP
           options={piOptions}
           chartRef={chartRef}
           constructorType="stockChart"
-          immutable
+          immutable={false}
           containerProps={{
             style: { height: chartHeight, minHeight: chartHeight },
           }}

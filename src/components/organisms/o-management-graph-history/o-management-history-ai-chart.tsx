@@ -23,7 +23,6 @@ import { ALoading } from "@/components/atoms/a-loading";
 type ManagementGraphHistoryAiChartProps = {
   chartRef: React.RefObject<HighchartsReact.RefObject | null>;
   data: MGHistoryChartOutput["ai"];
-  range: MGHistoryChartOutput["range"];
   period: MGHistoryPeriodType;
   onSetExtremes: Highcharts.XAxisEventsOptions["setExtremes"];
   hasPi?: boolean;
@@ -37,47 +36,62 @@ export const OManagementHistoryAiChart = React.memo(function OManagementHistoryA
   onSetExtremes,
   hasPi = false,
   isLoading,
-  range,
 }: ManagementGraphHistoryAiChartProps) {
   const containerRef = React.useRef<HTMLDivElement>(null);
+  const totalAiSeriesRef = React.useRef(data.units.length * 2);
+  const unitsRef = React.useRef(data.units);
   const chartHeight = hasPi ? AI_CHART_HEIGHT_SPLIT : AI_CHART_HEIGHT;
   const shouldShowLoading = Boolean(isLoading) && data.series.length === 0;
 
   const tooltipFormatter = React.useMemo(
-    () => buildHistoryAiTooltipFormatter({ units: data.units, period }),
-    [data.units, period],
+    () => buildHistoryAiTooltipFormatter({ unitsRef, period }),
+    [period],
   );
 
-  const updateYAxisByVisibility = React.useCallback(
-    (chart: Highcharts.Chart) => {
-      const totalUnits = data.units.length;
-      if (totalUnits === 0) return;
+  const updateYAxisByVisibility = React.useCallback((chart: Highcharts.Chart) => {
+    const totalUnits = Number(totalAiSeriesRef.current);
+    const units = unitsRef.current;
+    if (totalUnits === 0) return;
 
-      const yAxisView = data.units.map((_, i) => {
-        const candlestickIndex = i * 2;
-        const lineIndex = candlestickIndex + 1;
-        return !!(chart.series[candlestickIndex]?.visible || chart.series[lineIndex]?.visible);
-      });
+    const yAxisView = units.map((_, i) => {
+      const candlestickIndex = i * 2;
+      const lineIndex = candlestickIndex + 1;
+      return !!(chart.series[candlestickIndex]?.visible || chart.series[lineIndex]?.visible);
+    });
 
-      const offsets = adjustHistoryYAxisOffset(data.units, yAxisView, false, AI_Y_AXIS_OFFSET);
+    const offsets = adjustHistoryYAxisOffset(units, yAxisView, false, AI_Y_AXIS_OFFSET);
 
-      offsets.forEach((offset, i) => {
-        const unitName = offset === 0 ? "" : `(${data.units[i]})`;
-        chart.yAxis[i]?.update({ offset, title: { text: unitName } }, false);
-      });
+    offsets.forEach((offset, i) => {
+      const unitName = offset === 0 ? "" : `(${units[i]})`;
+      chart.yAxis[i]?.update({ offset, title: { text: unitName } }, false);
+    });
 
-      chart.reflow();
-      chart.redraw();
-    },
-    [data.units],
-  );
+    chart.redraw();
+  }, []);
 
   React.useEffect(() => {
-    if (!containerRef.current || typeof ResizeObserver === "undefined") return;
-    const observer = new ResizeObserver(() => chartRef.current?.chart?.reflow());
-    observer.observe(containerRef.current);
-    return () => observer.disconnect();
+    const container = containerRef.current;
+    if (!container || typeof ResizeObserver === "undefined") return;
+
+    let rafId: number;
+    const observer = new ResizeObserver(() => {
+      cancelAnimationFrame(rafId);
+      rafId = requestAnimationFrame(() => {
+        chartRef.current?.chart?.reflow();
+      });
+    });
+
+    observer.observe(container);
+    return () => {
+      observer.disconnect();
+      cancelAnimationFrame(rafId);
+    };
   }, [chartRef]);
+
+  React.useEffect(() => {
+    totalAiSeriesRef.current = data.units.length * 2;
+    unitsRef.current = data.units;
+  }, [data.units]);
 
   const aiOptions: Highcharts.Options = React.useMemo(
     () => ({
@@ -97,8 +111,8 @@ export const OManagementHistoryAiChart = React.memo(function OManagementHistoryA
         type: "datetime",
         dateTimeLabelFormats: getXAxisLabelFormats(period),
         events: { setExtremes: onSetExtremes },
-        min: range?.min,
-        max: range?.max,
+        min: data.xRange?.min,
+        max: data.xRange?.max,
         showEmpty: true,
         showFirstLabel: true,
         showLastLabel: true,
@@ -115,12 +129,12 @@ export const OManagementHistoryAiChart = React.memo(function OManagementHistoryA
           animation: false,
           events: {
             show: function () {
-              const totalSeries = data.units.length * 2;
+              const totalSeries = Number(totalAiSeriesRef.current);
               if (this.index >= totalSeries) return;
               updateYAxisByVisibility(this.chart);
             },
             hide: function () {
-              const totalSeries = data.units.length * 2;
+              const totalSeries = Number(totalAiSeriesRef.current);
               if (this.index >= totalSeries) return;
               updateYAxisByVisibility(this.chart);
             },
@@ -134,7 +148,7 @@ export const OManagementHistoryAiChart = React.memo(function OManagementHistoryA
       series: data.series,
       rangeSelector: { enabled: false }, // Dùng custom selector bên ngoài
     }),
-    [chartHeight, data, period, range, updateYAxisByVisibility, onSetExtremes, tooltipFormatter],
+    [chartHeight, data, period, updateYAxisByVisibility, onSetExtremes, tooltipFormatter],
   );
 
   return (
@@ -149,7 +163,7 @@ export const OManagementHistoryAiChart = React.memo(function OManagementHistoryA
           options={aiOptions}
           chartRef={chartRef}
           constructorType="stockChart"
-          immutable
+          immutable={false}
           containerProps={{ style: { height: chartHeight, minHeight: chartHeight } }}
         />
       )}

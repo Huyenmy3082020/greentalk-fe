@@ -189,11 +189,19 @@ export type MGHistoryChartOutput = {
     series: Highcharts.SeriesOptionsType[];
     yAxis: Highcharts.YAxisOptions[];
     units: string[];
+    xRange: {
+      min?: number;
+      max?: number;
+    };
   };
   pi: {
     series: Highcharts.SeriesOptionsType[];
     yAxis: Highcharts.YAxisOptions[];
     units: string[];
+    xRange: {
+      min?: number;
+      max?: number;
+    };
   };
   range: {
     min?: number;
