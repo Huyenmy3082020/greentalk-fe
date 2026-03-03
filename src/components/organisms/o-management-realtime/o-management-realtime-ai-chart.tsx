@@ -36,6 +36,7 @@ import {
 interface Props {
   chartRef: React.RefObject<HighchartsReactRefObject | null>;
   data: MGRealTimeChartOutput["ai"];
+  xRange: MGRealTimeChartOutput["xRange"] | null;
   period: MGRealTimePeriodType;
   tickMode: MGRealTimeTickModeType;
   hasPi: boolean;
@@ -65,6 +66,7 @@ export const OManagementRealtimeAiChart = React.memo(
   function OManagementRealtimeAiChart({
     chartRef,
     data,
+    xRange,
     period,
     tickMode,
     hasPi,
@@ -228,7 +230,7 @@ export const OManagementRealtimeAiChart = React.memo(
 
       observer.observe(container);
       return () => observer.disconnect();
-    }, [chartHeight, chartRef]);
+    }, [chartRef]);
 
     React.useEffect(() => {
       return () => {
@@ -322,8 +324,13 @@ export const OManagementRealtimeAiChart = React.memo(
                 />
                 <XAxis
                   type="datetime"
+                  min={xRange?.min}
+                  max={xRange?.max}
                   minTickInterval={getMinTickInterval(period)}
                   dateTimeLabelFormats={chartDateTimeLabelFormats as never}
+                  ordinal={false}
+                  startOnTick={false}
+                  endOnTick={false}
                   events={{
                     setExtremes: onSetExtremes,
                   }}
@@ -351,6 +358,8 @@ export const OManagementRealtimeAiChart = React.memo(
   },
   (prev, next) =>
     prev.data === next.data &&
+    prev.xRange?.min === next.xRange?.min &&
+    prev.xRange?.max === next.xRange?.max &&
     prev.period === next.period &&
     prev.tickMode === next.tickMode &&
     prev.hasPi === next.hasPi &&

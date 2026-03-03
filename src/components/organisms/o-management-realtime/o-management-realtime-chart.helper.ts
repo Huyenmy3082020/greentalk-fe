@@ -267,22 +267,15 @@ export const adjustYOffset = (
   return offsets;
 };
 
-const getTimeRangeByPeriod = (
-  period: MGRealTimePeriodType,
-  response: MGRealtimeGraphInfoResponse,
-): MGRealTimeRange => {
+const getTimeRangeByPeriod = (period: MGRealTimePeriodType): MGRealTimeRange => {
   const now = new Date();
-  const timingHourly = toFiniteNumber(response.timingHourly, TIMING_HOURLY);
-  const viewTypeTimeDays = Math.abs(toFiniteNumber(response.viewTypeTimeDays, VIEW_TIME_DAYS));
-  const viewTypeDaysMonths = Math.abs(
-    toFiniteNumber(response.viewTypeDaysMonths, VIEW_DAYS_MONTHS),
-  );
-  const viewTypeMonthYears = Math.abs(
-    toFiniteNumber(response.viewTypeMonthYears, VIEW_MONTH_YEARS),
-  );
+  const timingHourly = TIMING_HOURLY;
+  const viewTypeTimeDays = VIEW_TIME_DAYS;
+  const viewTypeDaysMonths = VIEW_DAYS_MONTHS;
+  const viewTypeMonthYears = VIEW_MONTH_YEARS;
 
   if (period === MGRealTimePeriod.TIME) {
-    const baseHour = now.getMinutes() > timingHourly ? now.getHours() : now.getHours() - 1;
+    const baseHour = now.getMinutes() > TIMING_HOURLY ? now.getHours() : now.getHours() - 1;
 
     const oldestDate = computeDay2(
       now.getFullYear(),
@@ -292,7 +285,7 @@ const getTimeRangeByPeriod = (
       viewTypeTimeDays * -1,
     );
 
-    const newestHour = now.getMinutes() > 30 ? now.getHours() + 1 : now.getHours();
+    const newestHour = now.getMinutes() > TIMING_HOURLY ? now.getHours() + 1 : now.getHours();
     const newestDate = new Date(now.getFullYear(), now.getMonth(), now.getDate(), newestHour, 0, 0);
 
     const limitDate =
@@ -332,11 +325,13 @@ const getTimeRangeByPeriod = (
   }
 
   if (period === MGRealTimePeriod.DAY) {
+    // Legacy day-range logic uses current hour, except exactly at minute 0 then uses previous hour.
+    const baseHour = now.getMinutes() > 0 ? now.getHours() : now.getHours() - 1;
     const oldestDateRaw = computeDay2(
       now.getFullYear(),
       now.getMonth() + 1,
       now.getDate(),
-      0,
+      baseHour,
       viewTypeDaysMonths * -1,
     );
 
@@ -1038,7 +1033,7 @@ export const buildChartConfig = (
     DEFAULT_MANUAL_SCALE,
   );
 
-  const range = getTimeRangeByPeriod(input.period, response);
+  const range = getTimeRangeByPeriod(input.period);
   const timeline = createTimeline(range, input.period);
   const timestampCache = new Map<string, number>();
 
