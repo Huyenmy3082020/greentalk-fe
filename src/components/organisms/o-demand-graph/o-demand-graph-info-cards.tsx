@@ -102,7 +102,7 @@ export const ODemandGraphInfoCards = ({
           <Subtitle1 className="text-secondary-foreground">
             {cycleInfo?.date ?? t("datePlaceholder")}
           </Subtitle1>
-          <H5 className="text-primary">{timeRange}</H5>
+          <H5 className="text-primary text-xl lg:text-2xl">{timeRange}</H5>
         </CardContent>
       </Card>
 

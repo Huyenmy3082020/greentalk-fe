@@ -52,14 +52,16 @@ export default function TrendGraphPage() {
   });
 
   const activePoints = useMemo(() => {
-    if (pointSelectedList && pointSelectedList.length > 0) {
-      return pointSelectedList;
+    // After init, always respect user's selection (even if empty = no points)
+    if (hasInitFavoriteByScreen[MenuId.TREND]) {
+      return pointSelectedList ?? [];
     }
+    // Before init: fallback to favorite points from API
     if (favoritePointData.length > 0) {
       return getFavoritePoints(favoritePointData);
     }
     return [];
-  }, [pointSelectedList, favoritePointData]);
+  }, [pointSelectedList, favoritePointData, hasInitFavoriteByScreen]);
 
   useEffect(() => {
     if (
@@ -172,7 +174,7 @@ export default function TrendGraphPage() {
       label: point.pointName,
       value: point.lastValue
         ? `${point.lastValue}${point.unitName || ""}`
-        : "--- " + point.unitName,
+        : "--- " + (point.unitName ?? ""),
       color: point.color || SERIES_COLORS[index % SERIES_COLORS.length],
     }));
   }, [trendData]);

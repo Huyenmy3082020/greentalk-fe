@@ -1,12 +1,12 @@
 import { zodResolver } from "@hookform/resolvers/zod";
 import Highcharts from "highcharts/highstock";
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import { Controller, useForm } from "react-hook-form";
 import { useTranslation } from "react-i18next";
 import { z } from "zod";
 import { useShallow } from "zustand/shallow";
 
-import type HighchartsReact from "highcharts-react-official";
+// import type HighchartsReact from "highcharts-react-official";
 
 import { AChartWrapper } from "@/components/atoms/a-chart";
 import { AField, AFieldError } from "@/components/atoms/a-field";
@@ -45,6 +45,7 @@ const buildYAxes = (
   yGroupMode: "point" | "unit",
   maxScale: number | null = null,
   minScale: number | null = null,
+  hiddenSeries: Set<number> = new Set(),
 ): { yAxes: Highcharts.YAxisOptions[]; yAxisMapping: number[] } => {
   const halfIndex = Math.ceil(seriesData.length / 2);
   if (yGroupMode === "unit") {
@@ -63,11 +64,12 @@ const buildYAxes = (
       unitToAxisIndex.set(s.unit, axisIdx);
       yAxisMapping.push(axisIdx);
 
+      const isVisible = s.hasData && !hiddenSeries.has(seriesIdx);
       const isRight = seriesIdx >= halfIndex;
-      const sideCount = isRight ? rightCount++ : leftCount++;
+      const sideCount = isVisible ? (isRight ? rightCount++ : leftCount++) : 0;
 
       yAxes.push({
-        visible: s.hasData,
+        visible: isVisible,
         title: {
           text: s.unit,
           align: "high",
@@ -103,11 +105,12 @@ const buildYAxes = (
   let leftCount = 0;
   let rightCount = 0;
   const yAxes: Highcharts.YAxisOptions[] = seriesData.map((s, index) => {
+    const isVisible = s.hasData && !hiddenSeries.has(index);
     const isRight = index >= halfIndex;
-    const sideCount = isRight ? rightCount++ : leftCount++;
+    const sideCount = isVisible ? (isRight ? rightCount++ : leftCount++) : 0;
 
     return {
-      visible: s.hasData,
+      visible: isVisible,
       title: {
         text: s.unit,
         align: "high",
@@ -154,19 +157,45 @@ const getTrendChartOptions = (
   yGroupMode: "point" | "unit",
   maxScale: number | null = null,
   minScale: number | null = null,
+  zoomMinutes: number = 30,
+  xAxisZoomRange: { min: number | undefined; max: number | undefined } = {
+    min: undefined,
+    max: undefined,
+  },
+  hiddenSeries: Set<number> = new Set(),
 ): Highcharts.Options => {
-  const { yAxes, yAxisMapping } = buildYAxes(seriesData, yGroupMode, maxScale, minScale);
+  // Tính minTickInterval và label format theo zoom level (declarative)
+  // để tránh phải gọi xAxis.update() imperative (gây progressive shrinking)
+  const tickIntervalMap: Record<number, number> = {
+    5: 30 * 1000,
+    10: 60 * 1000,
+    30: 5 * 60 * 1000,
+  };
+  const xMinTickInterval = zoomMinutes > 0 ? (tickIntervalMap[zoomMinutes] ?? 60_000) : 60_000;
+  const xLabelFormat = zoomMinutes === 5 ? "{value:%H:%M:%S}" : "{value:%H:%M}";
+  const { yAxes, yAxisMapping } = buildYAxes(
+    seriesData,
+    yGroupMode,
+    maxScale,
+    minScale,
+    hiddenSeries,
+  );
 
   const halfIdx = Math.ceil(seriesData.length / 2);
-  const leftAxesCount = seriesData.filter((_, i) => i < halfIdx).length;
-  const rightAxesCount = seriesData.filter((_, i) => i >= halfIdx).length;
-  const marginLeft = Math.max(60, leftAxesCount * AXIS_OFFSET + 30);
-  const marginRight = Math.max(60, rightAxesCount * AXIS_OFFSET + 30);
+  const leftAxesCount = seriesData.filter(
+    (_, i) => i < halfIdx && !hiddenSeries.has(i) && seriesData[i].hasData,
+  ).length;
+  const rightAxesCount = seriesData.filter(
+    (_, i) => i >= halfIdx && !hiddenSeries.has(i) && seriesData[i].hasData,
+  ).length;
+  const marginLeft = Math.max(40, leftAxesCount * AXIS_OFFSET + 10);
+  const marginRight = Math.max(40, rightAxesCount * AXIS_OFFSET + 10);
 
   // When points are selected but data arrays are empty, draw flat Y=0 lines
   const now = Date.now();
+  const fallbackRange = (zoomMinutes || 30) * 60 * 1000;
   const emptyFallbackData: [number, number][] = [
-    [now - 5 * 60 * 1000, 0],
+    [now - fallbackRange, 0],
     [now, 0],
   ];
 
@@ -175,7 +204,7 @@ const getTrendChartOptions = (
     name: s.name,
     data: s.data.length > 0 ? s.data : emptyFallbackData,
     color: s.color,
-    visible: s.hasData,
+    visible: s.hasData && !hiddenSeries.has(i),
     yAxis: yAxisMapping[i],
     marker: { enabled: false },
     connectNulls: false,
@@ -220,32 +249,43 @@ const getTrendChartOptions = (
     credits: { enabled: false },
     xAxis: {
       type: "datetime",
-      minTickInterval: 60_000,
+      minTickInterval: xMinTickInterval,
       gridLineWidth: 0,
       lineColor: "#e5e7eb",
       tickColor: "#e5e7eb",
+      ordinal: false,
       labels: {
-        format: "{value:%H:%M}",
+        format: xLabelFormat,
         style: { color: "#475569", fontSize: "12px" },
       },
       minRange: 300000,
       dateTimeLabelFormats: {
-        // Format hiển thị giờ trên vạch chia
-        second: "%H:%M:%S", // Nếu khoảng cách rất nhỏ (giây)
-        minute: "%H:%M", // Nếu khoảng cách lớn hơn (phút)
+        second: "%H:%M:%S",
+        minute: "%H:%M",
       },
       ...(hasAnyData
-        ? {}
+        ? {
+            min: xAxisZoomRange.min,
+            max: xAxisZoomRange.max,
+          }
         : {
-            min: now - 5 * 60 * 1000,
+            min: now - fallbackRange,
             max: now,
-            labels: { enabled: false },
-            tickLength: 0,
           }),
     },
     yAxis: yAxes.map((axis, idx) => ({
       ...axis,
-      ...(hasAnyData ? {} : { min: 0, max: 100 }),
+      ...(hasAnyData
+        ? {}
+        : {
+            visible: true,
+            min: -2,
+            max: 2,
+            tickPositions: [0],
+            tickAmount: undefined,
+            startOnTick: false,
+            endOnTick: false,
+          }),
       ...(idx > 0 ? { linkedTo: 0 } : {}),
     })),
     plotOptions: {
@@ -254,7 +294,7 @@ const getTrendChartOptions = (
         lineWidth: 2,
         connectNulls: false,
       },
-      series: { animation: false },
+      series: { animation: false, dataGrouping: { enabled: false } },
     },
     legend: { enabled: false },
     tooltip: {
@@ -331,7 +371,6 @@ export const OTrendGraphChart = ({
   onYGroupModeChange,
 }: OTrendGraphChartProps) => {
   const { t } = useTranslation("trend-graph");
-  const chartRef = useRef<HighchartsReact.RefObject | null>(null);
   const [hiddenSeries, setHiddenSeries] = useState<Set<number>>(new Set());
 
   const {
@@ -359,6 +398,21 @@ export const OTrendGraphChart = ({
   const isManual = scaleMode === "manual";
   const maxScale = isManual && isValidNumber(maxValue) ? Number(maxValue) : null;
   const minScale = isManual && isValidNumber(minValue) ? Number(minValue) : null;
+
+  /**
+   * Debounced scale values to pass into chart options.
+   * Avoids full chart re-render on every keystroke while user types Max/Min.
+   */
+  const [debouncedMaxScale, setDebouncedMaxScale] = useState<number | null>(maxScale);
+  const [debouncedMinScale, setDebouncedMinScale] = useState<number | null>(minScale);
+
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      setDebouncedMaxScale(maxScale);
+      setDebouncedMinScale(minScale);
+    }, 300);
+    return () => clearTimeout(timer);
+  }, [maxScale, minScale]);
 
   const scaleOptions = [
     { value: "auto", label: t("auto") },
@@ -428,41 +482,56 @@ export const OTrendGraphChart = ({
     return () => subscription.unsubscribe();
   }, [scaleForm, setMaxValue, setMinValue]);
 
-  // Options without scale — scale is applied imperatively via applyScaleToChart
-  // to avoid full chart re-render (and progressive layout shrinking) on every keystroke
+  /**
+   * Compute xAxis zoom range declaratively from seriesData timestamps.
+   * This avoids imperative setExtremes() calls that cause additional layout recalculations.
+   */
+  const xAxisZoomRange = useMemo(() => {
+    if (activeZoom === 0) return { min: undefined, max: undefined };
+
+    // Find the maximum timestamp across all series
+    let dataMax = 0;
+    for (const s of seriesData) {
+      for (const point of s.data) {
+        if (point[0] > dataMax) dataMax = point[0];
+      }
+    }
+    if (dataMax <= 0) return { min: undefined, max: undefined };
+
+    return {
+      min: dataMax - activeZoom * 60 * 1000,
+      max: dataMax,
+    };
+  }, [seriesData, activeZoom]);
+
+  /**
+   * Single source of truth for chart options.
+   * ALL config (scale, zoom, tick intervals) is declarative — no imperative chart manipulation.
+   * This ensures only ONE chart.update() per data refetch, preventing progressive shrinking.
+   */
   const options = useMemo(
-    () => getTrendChartOptions(seriesData, yGroupMode, null, null),
-    [seriesData, yGroupMode],
+    () =>
+      getTrendChartOptions(
+        seriesData,
+        yGroupMode,
+        debouncedMaxScale,
+        debouncedMinScale,
+        activeZoom,
+        xAxisZoomRange,
+        hiddenSeries,
+      ),
+    [
+      seriesData,
+      yGroupMode,
+      debouncedMaxScale,
+      debouncedMinScale,
+      activeZoom,
+      xAxisZoomRange,
+      hiddenSeries,
+    ],
   );
 
-  /**
-   * Apply max/min to all Y-axes using setExtremes (not axis.update).
-   * setExtremes only changes the data range without triggering full axis reconfiguration,
-   * preventing progressive chart shrinking from repeated layout recalculations.
-   * Skips navigator axis.
-   */
-  const applyScaleToChart = useCallback(() => {
-    const chart = chartRef.current?.chart;
-    if (!chart) return;
-    for (let i = 0; i < chart.yAxis.length; i++) {
-      const axis = chart.yAxis[i];
-      const isNavigator = axis.userOptions?.className?.includes("highcharts-navigator");
-      if (isNavigator) continue;
-      axis.setExtremes(minScale ?? undefined, maxScale ?? undefined, false);
-    }
-    chart.redraw();
-  }, [maxScale, minScale]);
-
-  useEffect(() => {
-    applyScaleToChart();
-  }, [applyScaleToChart]);
-
-  /**
-   * Handle scale mode change.
-   * When switching back to "auto", reset maxValue and minValue via store action.
-   *
-   * @param value - New scale mode ("auto" | "manual")
-   */
+  /** @param value - New scale mode ("auto" | "manual") */
   const handleScaleModeChange = useCallback(
     (value: string) => {
       setScaleMode(value as "auto" | "manual");
@@ -470,11 +539,7 @@ export const OTrendGraphChart = ({
     [setScaleMode],
   );
 
-  /**
-   * Handle graduation change (group axes by point or by unit).
-   *
-   * @param value - Dropdown value ("byPoint" | "byUnit")
-   */
+  /** @param value - Dropdown value ("byPoint" | "byUnit") */
   const handleGraduationChange = useCallback(
     (value: string) => {
       const mode = value === "byUnit" ? "unit" : "point";
@@ -483,90 +548,13 @@ export const OTrendGraphChart = ({
     [onYGroupModeChange],
   );
 
-  /**
-   * Apply zoom to chart via imperative Highcharts API (no state change).
-   * Called from useEffect AFTER render completes to avoid conflicts.
-   * @param minutes - Number of minutes to zoom (0 = ALL)
-   */
-  const applyZoom = useCallback((minutes: number) => {
-    const chart = chartRef.current?.chart;
-    if (!chart) return;
-
-    const xAxis = chart.xAxis[0];
-    if (!xAxis) return;
-
-    if (minutes === 0) {
-      // ALL: reset zoom, let Highcharts auto-calculate tick interval
-      xAxis.update(
-        {
-          tickInterval: undefined,
-          labels: {
-            format: "{value:%H:%M}",
-            style: { color: "#475569", fontSize: "12px" },
-          },
-        },
-        false,
-      );
-      chart.zoomOut();
-    } else {
-      // Zoom to last N minutes
-      const extremes = xAxis.getExtremes();
-      const max = extremes.dataMax ?? extremes.max ?? 0;
-      if (max <= 0) return;
-
-      const min = max - minutes * 60 * 1000;
-
-      // Tick interval mapping: zoom level → label spacing
-      const tickIntervalMap: Record<number, number> = {
-        5: 30 * 1000, // 30 seconds
-        10: 60 * 1000, // 1 minute
-        30: 5 * 60 * 1000, // 5 minutes
-      };
-      const tickInterval = tickIntervalMap[minutes] ?? 60 * 1000;
-      const labelFormat = minutes === 5 ? "{value:%H:%M:%S}" : "{value:%H:%M}";
-
-      // Set extremes first (no redraw)
-      xAxis.setExtremes(min, max, false);
-
-      // Then update axis config with redraw to render labels correctly
-      // Use minTickInterval (not tickInterval) so Highcharts auto-spaces
-      // labels wider when chart area is narrow, preventing overlap
-      xAxis.update(
-        {
-          tickInterval: undefined,
-          minTickInterval: tickInterval,
-          labels: {
-            format: labelFormat,
-            style: { color: "#475569", fontSize: "12px" },
-          },
-        },
-        true,
-      );
-    }
-  }, []);
-
-  /**
-   * Handle zoom button click — only sets state.
-   * The actual chart manipulation is done by the useEffect below.
-   * @param minutes - Number of minutes to zoom (0 = ALL)
-   */
+  /** Handle zoom button click — only sets state, chart updates via options. */
   const handleZoom = useCallback(
     (minutes: number) => {
       setActiveZoom(minutes);
     },
     [setActiveZoom],
   );
-
-  /**
-   * Apply zoom AFTER render completes whenever activeZoom or seriesData changes.
-   * Uses setTimeout to ensure the chart has been fully rendered by Highcharts.
-   */
-  useEffect(() => {
-    const timer = setTimeout(() => {
-      applyZoom(activeZoom);
-    }, 150);
-    return () => clearTimeout(timer);
-  }, [activeZoom, seriesData, applyZoom]);
 
   return (
     <div className="space-y-3">
@@ -676,10 +664,6 @@ export const OTrendGraphChart = ({
                   className="flex items-center gap-1.5 cursor-pointer transition-opacity"
                   style={{ opacity: isHidden ? 0.3 : 1 }}
                   onClick={() => {
-                    const chart = chartRef.current?.chart;
-                    if (!chart || !chart.series[index]) return;
-                    const series = chart.series[index];
-                    series.setVisible(!series.visible);
                     setHiddenSeries((prev) => {
                       const next = new Set(prev);
                       if (next.has(index)) next.delete(index);
@@ -709,12 +693,12 @@ export const OTrendGraphChart = ({
             <span className="text-sm text-muted-foreground">{t("noPointSelected")}</span>
           </div>
         ) : (
-          <div className="w-full">
+          <div className="w-full" style={{ minHeight: 420 }}>
             <AChartWrapper
               highcharts={Highcharts}
               constructorType="stockChart"
               options={options}
-              chartRef={chartRef}
+              immutable
             />
           </div>
         )}

@@ -274,7 +274,7 @@ export default function DemandGraph60MinutesPage() {
             demandTime?.arrayAlertLevel4 || [],
             demandTime?.arrayAlertLevel5 || [],
           ].filter((arr, idx) => arr.length > 0 && (visiblePoints[idx] ?? true))}
-          alertLevelSums={computeAlertLevelSums(demandTime)}
+          alertLevelSums={computeAlertLevelSums(demandTime, visiblePoints)}
           unit={demandTime?.arrayPointUnitBase?.[0] ?? ""}
         />
       </div>
