@@ -1021,15 +1021,9 @@ const toFiniteOrNull = (value: unknown): number | null => {
   return Number.isFinite(numeric) ? numeric : null;
 };
 
-const formatMetricValue = (value: number | null): string => {
-  if (value === null) return "-";
-  const normalized = Object.is(value, -0) ? 0 : value;
-  return Highcharts.numberFormat(normalized, 2);
-};
-
 const formatMetricWithUnit = (value: number | null, unit: string): string => {
   if (value === null) return "-";
-  return `${formatMetricValue(value)}${unit}`;
+  return `${value}${unit}`;
 };
 
 export const buildPointLabel = (point?: DemandPointSelect | null) => {

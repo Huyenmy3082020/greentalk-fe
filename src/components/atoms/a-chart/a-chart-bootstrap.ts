@@ -10,6 +10,85 @@ type NavigatorHandleSymbols = Highcharts.SVGRenderer["symbols"] & {
   navigatorHandleRounded?: (x: number, y: number, w: number, h: number) => Highcharts.SVGPathArray;
 };
 
+const TOOLTIP_MIN_LEFT = 7;
+const TOOLTIP_TOP_PADDING = 5;
+const TOOLTIP_POINTER_LIFT = 6;
+const TOOLTIP_DEFAULT_DISTANCE = 12;
+
+/**
+ * Shared tooltip positioner based on legacy Highcharts behavior:
+ * prefer showing tooltip above the hover point/cursor and keep it inside plot bounds.
+ */
+const getGlobalTooltipPositioner = (): Highcharts.TooltipPositionerCallbackFunction => {
+  return function globalTooltipPositioner(labelWidth, labelHeight, point) {
+    const chart = this.chart;
+    const plotLeft = chart.plotLeft;
+    const plotTop = chart.plotTop;
+    const plotWidth = chart.plotWidth;
+    const plotHeight = chart.plotHeight;
+
+    const pointer = chart.pointer as { chartX?: number; chartY?: number } | undefined;
+    const pointerX = Number(pointer?.chartX);
+    const pointerY = Number(pointer?.chartY);
+
+    const pointX = Number.isFinite(pointerX)
+      ? pointerX - plotLeft
+      : Number.isFinite(point?.plotX)
+        ? point.plotX
+        : plotWidth / 2;
+    const pointY = Number.isFinite(pointerY)
+      ? pointerY - plotTop
+      : Number.isFinite(point?.plotY)
+        ? point.plotY
+        : plotHeight / 2;
+
+    const distance = Math.max(0, Number(this.options.distance ?? TOOLTIP_DEFAULT_DISTANCE));
+
+    let x = pointX + plotLeft - labelWidth - distance;
+    let y = pointY - labelHeight + plotTop + TOOLTIP_POINTER_LIFT;
+    let alignedRight = false;
+
+    if (x < TOOLTIP_MIN_LEFT) {
+      x = plotLeft + Math.max(pointX, 0) + distance;
+    }
+
+    if (x + labelWidth > plotLeft + plotWidth) {
+      x -= x + labelWidth - (plotLeft + plotWidth);
+      y = pointY - labelHeight + plotTop - distance;
+      alignedRight = true;
+    }
+
+    if (y < plotTop + TOOLTIP_TOP_PADDING) {
+      y = plotTop + TOOLTIP_TOP_PADDING;
+      if (alignedRight && pointY >= y - plotTop && pointY <= y - plotTop + labelHeight) {
+        y = pointY + plotTop + distance;
+      }
+    }
+
+    if (y + labelHeight > plotTop + plotHeight) {
+      y = Math.max(plotTop, plotTop + plotHeight - labelHeight - distance);
+    }
+
+    // Prevent outside tooltips from extending the page and creating browser scrollbars.
+    if (this.outside) {
+      const doc = chart.container?.ownerDocument ?? document;
+      const viewportWidth = doc.documentElement.clientWidth;
+      const viewportHeight = doc.documentElement.clientHeight;
+      const chartPosition = chart.pointer.getChartPosition();
+
+      const viewportMinX = distance - chartPosition.left;
+      const viewportMaxX = viewportWidth - labelWidth + distance - chartPosition.left;
+      const viewportMinY = distance - chartPosition.top;
+      const viewportMaxY = viewportHeight - labelHeight + distance - chartPosition.top;
+
+      x = Math.max(viewportMinX, Math.min(viewportMaxX, x));
+      y = Math.max(viewportMinY, Math.min(viewportMaxY, y));
+    }
+
+    return { x, y };
+  };
+};
+
 /**
  * Initialize shared Highcharts runtime defaults and custom symbols once per instance.
  */
@@ -128,11 +207,8 @@ export const ensureHighchartsBootstrap = (
       outside: true,
       split: false,
       animation: false,
-      style: {
-        position: "relative",
-        top: "-100px",
-        zIndex: 99999,
-      },
+      distance: TOOLTIP_DEFAULT_DISTANCE,
+      positioner: getGlobalTooltipPositioner(),
     },
     navigator: {
       accessibility: {
@@ -154,6 +230,7 @@ export const ensureHighchartsBootstrap = (
         endOnTick: false,
         showFirstLabel: true,
         showLastLabel: true,
+        minTickInterval: 5,
         labels: {
           style: {
             fontSize: "12px",
