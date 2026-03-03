@@ -4,6 +4,7 @@ import {
   AI_Y_AXIS_OFFSET,
   OPPOSITE_ARR,
   PI_Y_AXIS_OFFSET,
+  TIMING_HOURLY,
 } from "./o-management-graph-history.constant";
 
 import { DEMAND_POINT_AVG_COLORS, DEMAND_POINT_SELECTED_COLORS } from "@/lib/configs";
@@ -197,6 +198,9 @@ export const buildManagementHistoryCharts = ({
 
   const aiAxis = buildClassAxis(period, aiPointDates, now);
   const piAxis = buildClassAxis(period, piPointDates, now);
+
+  const aiXRange = getAxisRange(aiAxis.timestamps);
+  const piXRange = getAxisRange(piAxis.timestamps);
 
   const analogUnitMap = new Map<number, string>();
   normalized.analogPointProperties?.forEach((item) => {
@@ -417,13 +421,11 @@ export const buildManagementHistoryCharts = ({
   aiSeries.push(...aiFlags);
   piSeries.push(...piFlags);
 
-  const aiRange = mapSeriesRange(aiSeries);
-  const piRange = mapSeriesRange(piSeries);
-  const minCandidates = [aiRange.min, piRange.min].filter(
-    (value): value is number => typeof value === "number",
+  const minCandidates = [aiXRange.min, piXRange.min].filter(
+    (v): v is number => typeof v === "number",
   );
-  const maxCandidates = [aiRange.max, piRange.max].filter(
-    (value): value is number => typeof value === "number",
+  const maxCandidates = [aiXRange.max, piXRange.max].filter(
+    (v): v is number => typeof v === "number",
   );
 
   return {
@@ -431,11 +433,13 @@ export const buildManagementHistoryCharts = ({
       series: aiSeries,
       yAxis: aiYAxis,
       units: aiUnits,
+      xRange: aiXRange,
     },
     pi: {
       series: piSeries,
       yAxis: piYAxis,
       units: piUnits,
+      xRange: piXRange,
     },
     range: {
       min: minCandidates.length > 0 ? Math.min(...minCandidates) : undefined,
@@ -734,16 +738,35 @@ const buildPointContextKey = (pointId: number, requestDateText: string, index: n
 };
 
 /**
+ * Hàm dùng để lấy min/max timestamp trực tiếp từ trục đã build.
+ * Hiệu quả hơn mapSeriesRange vì không cần duyệt qua toàn bộ data points.
+ * @param timestamps - Danh sách timestamp đã được build theo period.
+ * @returns min/max timestamp của trục X.
+ */
+const getAxisRange = (
+  timestamps: number[],
+): { min: number | undefined; max: number | undefined } => {
+  if (timestamps.length === 0) return { min: undefined, max: undefined };
+
+  return {
+    min: timestamps[0],
+    max: timestamps[timestamps.length - 1],
+  };
+};
+
+/**
  * Hàm dùng để xây dựng trục thời gian chuẩn theo logic compare.js cho từng class Ai/Pi.
  * @param period - Kiểu hiển thị hiện tại (`time`, `day`, `month`).
  * @param classDates - Danh sách ngày tham chiếu của các point cùng class.
  * @param now - Thời điểm hiện tại để xác định vùng quá khứ/tương lai.
+ * @param timingHourly - Ngưỡng phút để xác định giờ hiện tại (lấy từ config, default 30).
  * @returns Trục timestamp chuẩn và hàm kiểm tra slot quá khứ.
  */
 const buildClassAxis = (period: MGHistoryPeriodType, classDates: Date[], now: Date): ClassAxis => {
   const fallbackDate = classDates[0] ?? now;
   const baseDate = getAxisBaseDate(classDates, fallbackDate);
 
+  // ─── TIME (radioVal = 0): 24 slots, mỗi slot là 1 giờ ───────────────────
   if (period === MGHistoryPeriod.TIME) {
     const timestamps: number[] = [];
     for (let hour = 0; hour <= 23; hour++) {
@@ -762,24 +785,31 @@ const buildClassAxis = (period: MGHistoryPeriodType, classDates: Date[], now: Da
     return {
       timestamps,
       isPastSlot: (timestamp) => {
-        const threshold =
-          now.getMinutes() > 30
-            ? new Date(now.getFullYear(), now.getMonth(), now.getDate(), now.getHours(), 0, 0)
-            : new Date(now.getFullYear(), now.getMonth(), now.getDate(), now.getHours() - 1, 0, 0);
+        // Logic gốc compare.js:
+        //   nếu now.getMinutes() > timingHourly → ngưỡng = giờ hiện tại
+        //   ngược lại                           → ngưỡng = giờ hiện tại - 1
+        const thresholdHour =
+          now.getMinutes() > TIMING_HOURLY ? now.getHours() : now.getHours() - 1;
+
+        const threshold = new Date(
+          now.getFullYear(),
+          now.getMonth(),
+          now.getDate(),
+          thresholdHour,
+          0,
+          0,
+        );
 
         return threshold.getTime() > timestamp;
       },
     };
   }
 
+  // ─── DAY (radioVal = 1): slots từ ngày 1 → lastDay của tháng lớn nhất ───
   if (period === MGHistoryPeriod.DAY) {
-    const maxLastDay = classDates.reduce(
-      (max, date) => {
-        const lastDay = new Date(date.getFullYear(), date.getMonth() + 1, 0).getDate();
-        return Math.max(max, lastDay);
-      },
-      new Date(baseDate.getFullYear(), baseDate.getMonth() + 1, 0).getDate(),
-    );
+    // Logic gốc: chọn maxLastDate từ tháng có số ngày cuối tháng LỚN NHẤT.
+    // baseDate đã được getAxisBaseDate() chọn đúng rồi, chỉ cần tính lastDay từ nó.
+    const maxLastDay = new Date(baseDate.getFullYear(), baseDate.getMonth() + 1, 0).getDate();
 
     const timestamps: number[] = [];
     for (let day = 1; day <= maxLastDay; day++) {
@@ -791,17 +821,25 @@ const buildClassAxis = (period: MGHistoryPeriodType, classDates: Date[], now: Da
     return {
       timestamps,
       isPastSlot: (timestamp) => {
+        // Logic gốc compare.js:
+        //   baseDate (ngưỡng) = ngày 1 của tháng hiện tại
+        //   targetDate        = ngày 1 của tháng chứa slot
+        //
+        //   past nếu: baseDate > targetDate
+        //          OR (baseDate == targetDate AND slotDay < now.getDate())
         const slotDate = new Date(timestamp);
-        const baseMonthDate = new Date(now.getFullYear(), now.getMonth(), 1, 0, 0, 0);
-        const slotMonthDate = new Date(slotDate.getFullYear(), slotDate.getMonth(), 1, 0, 0, 0);
+        const baseMonthStart = new Date(now.getFullYear(), now.getMonth(), 1, 0, 0, 0);
+        const slotMonthStart = new Date(slotDate.getFullYear(), slotDate.getMonth(), 1, 0, 0, 0);
 
-        if (baseMonthDate.getTime() > slotMonthDate.getTime()) return true;
-        if (baseMonthDate.getTime() < slotMonthDate.getTime()) return false;
+        if (baseMonthStart.getTime() > slotMonthStart.getTime()) return true;
+        if (baseMonthStart.getTime() < slotMonthStart.getTime()) return false;
+        // Cùng tháng → so sánh ngày
         return slotDate.getDate() < now.getDate();
       },
     };
   }
 
+  // ─── MONTH (radioVal = 2): 12 slots cố định, mỗi slot là ngày 1 của tháng ─
   const timestamps: number[] = [];
   for (let month = 0; month <= 11; month++) {
     timestamps.push(new Date(baseDate.getFullYear(), month, 1, 0, 0, 0).getTime());
@@ -810,12 +848,19 @@ const buildClassAxis = (period: MGHistoryPeriodType, classDates: Date[], now: Da
   return {
     timestamps,
     isPastSlot: (timestamp) => {
+      // Logic gốc compare.js:
+      //   baseDate (ngưỡng) = ngày 1/1 của năm hiện tại
+      //   targetDate        = ngày 1/1 của năm chứa slot
+      //
+      //   past nếu: baseYear > slotYear
+      //          OR (baseYear == slotYear AND slotMonth < now.getMonth()+1)
       const slotDate = new Date(timestamp);
-      const baseYearDate = new Date(now.getFullYear(), 0, 1, 0, 0, 0);
-      const slotYearDate = new Date(slotDate.getFullYear(), 0, 1, 0, 0, 0);
+      const baseYearStart = new Date(now.getFullYear(), 0, 1, 0, 0, 0);
+      const slotYearStart = new Date(slotDate.getFullYear(), 0, 1, 0, 0, 0);
 
-      if (baseYearDate.getTime() > slotYearDate.getTime()) return true;
-      if (baseYearDate.getTime() < slotYearDate.getTime()) return false;
+      if (baseYearStart.getTime() > slotYearStart.getTime()) return true;
+      if (baseYearStart.getTime() < slotYearStart.getTime()) return false;
+      // Cùng năm → so sánh tháng (1-based)
       return slotDate.getMonth() + 1 < now.getMonth() + 1;
     },
   };
@@ -965,46 +1010,6 @@ const getSlotIndex = (rawDate: string, period: MGHistoryPeriodType) => {
   if (period === MGHistoryPeriod.TIME) return parsed.getHours();
   if (period === MGHistoryPeriod.DAY) return parsed.getDate() - 1;
   return parsed.getMonth();
-};
-
-/**
- * Hàm dùng để lấy min/max timestamp từ danh sách series Highcharts.
- * @param series - Danh sách series đã build cho chart.
- * @returns Khoảng thời gian min/max dùng để reset zoom.
- */
-const mapSeriesRange = (series: Highcharts.SeriesOptionsType[]) => {
-  let min = Number.POSITIVE_INFINITY;
-  let max = Number.NEGATIVE_INFINITY;
-
-  series.forEach((item) => {
-    if (item.type === "flags") return;
-    const rawData = "data" in item ? item.data : undefined;
-    if (!Array.isArray(rawData)) return;
-
-    rawData.forEach((point) => {
-      if (Array.isArray(point)) {
-        const timestamp = point[0];
-        if (typeof timestamp === "number") {
-          min = Math.min(min, timestamp);
-          max = Math.max(max, timestamp);
-        }
-        return;
-      }
-
-      if (typeof point === "object" && point !== null) {
-        const timestamp = (point as Highcharts.PointOptionsObject).x;
-        if (typeof timestamp === "number") {
-          min = Math.min(min, timestamp);
-          max = Math.max(max, timestamp);
-        }
-      }
-    });
-  });
-
-  return {
-    min: Number.isFinite(min) ? min : undefined,
-    max: Number.isFinite(max) ? max : undefined,
-  };
 };
 
 const stripAverageName = (seriesName: string): string => {

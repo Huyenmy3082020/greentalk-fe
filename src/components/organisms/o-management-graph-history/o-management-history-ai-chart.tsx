@@ -23,7 +23,6 @@ import { ALoading } from "@/components/atoms/a-loading";
 type ManagementGraphHistoryAiChartProps = {
   chartRef: React.RefObject<HighchartsReact.RefObject | null>;
   data: MGHistoryChartOutput["ai"];
-  range: MGHistoryChartOutput["range"];
   period: MGHistoryPeriodType;
   onSetExtremes: Highcharts.XAxisEventsOptions["setExtremes"];
   hasPi?: boolean;
@@ -37,7 +36,6 @@ export const OManagementHistoryAiChart = React.memo(function OManagementHistoryA
   onSetExtremes,
   hasPi = false,
   isLoading,
-  range,
 }: ManagementGraphHistoryAiChartProps) {
   const containerRef = React.useRef<HTMLDivElement>(null);
   const chartHeight = hasPi ? AI_CHART_HEIGHT_SPLIT : AI_CHART_HEIGHT;
@@ -97,8 +95,8 @@ export const OManagementHistoryAiChart = React.memo(function OManagementHistoryA
         type: "datetime",
         dateTimeLabelFormats: getXAxisLabelFormats(period),
         events: { setExtremes: onSetExtremes },
-        min: range?.min,
-        max: range?.max,
+        min: data.xRange?.min,
+        max: data.xRange?.max,
         showEmpty: true,
         showFirstLabel: true,
         showLastLabel: true,
@@ -134,7 +132,7 @@ export const OManagementHistoryAiChart = React.memo(function OManagementHistoryA
       series: data.series,
       rangeSelector: { enabled: false }, // Dùng custom selector bên ngoài
     }),
-    [chartHeight, data, period, range, updateYAxisByVisibility, onSetExtremes, tooltipFormatter],
+    [chartHeight, data, period, updateYAxisByVisibility, onSetExtremes, tooltipFormatter],
   );
 
   return (

@@ -21,7 +21,6 @@ import { ALoading } from "@/components/atoms/a-loading";
 type ManagementGraphHistoryPiChartProps = {
   chartRef: React.RefObject<HighchartsReact.RefObject | null>;
   data: MGHistoryChartOutput["pi"];
-  range: MGHistoryChartOutput["range"];
   period: MGHistoryPeriodType;
   onSetExtremes: Highcharts.XAxisEventsOptions["setExtremes"];
   hasAi?: boolean;
@@ -35,7 +34,6 @@ export const OManagementHistoryPiChart = React.memo(function OManagementHistoryP
   onSetExtremes,
   hasAi = false,
   isLoading,
-  range,
 }: ManagementGraphHistoryPiChartProps) {
   const containerRef = React.useRef<HTMLDivElement>(null);
   const shouldShowLoading = Boolean(isLoading) && data.series.length === 0;
@@ -114,8 +112,8 @@ export const OManagementHistoryPiChart = React.memo(function OManagementHistoryP
         events: {
           setExtremes: onSetExtremes,
         },
-        min: range?.min,
-        max: range?.max,
+        min: data.xRange.min,
+        max: data.xRange.max,
         showEmpty: true,
         showFirstLabel: true,
         showLastLabel: true,
@@ -153,7 +151,7 @@ export const OManagementHistoryPiChart = React.memo(function OManagementHistoryP
       series: data.series,
       rangeSelector: { enabled: false },
     }),
-    [chartHeight, data, period, range, updateYAxisByVisibility, onSetExtremes, tooltipFormatter],
+    [chartHeight, data, period, updateYAxisByVisibility, onSetExtremes, tooltipFormatter],
   );
 
   return (

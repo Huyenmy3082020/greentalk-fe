@@ -228,7 +228,6 @@ export const OManagementGraphHistory = ({ selectedPoints }: Props) => {
               onSetExtremes={handleAiSetExtremes}
               hasPi={shouldShowPiChart}
               isLoading={isChartLoading}
-              range={chartData.range}
             />
           </CardContent>
         </Card>
@@ -255,7 +254,6 @@ export const OManagementGraphHistory = ({ selectedPoints }: Props) => {
               onSetExtremes={handlePiSetExtremes}
               hasAi={shouldShowAiChart}
               isLoading={isChartLoading}
-              range={chartData.range}
             />
           </CardContent>
         </Card>
