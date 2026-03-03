@@ -92,12 +92,12 @@ export function LinkableGraphicWrapper({
               left,
             }),
         zIndex: zIndex ?? 0,
-        cursor: linkId !== null ? "pointer" : "default",
+        cursor: linkId !== null && linkId !== undefined ? "pointer" : "default",
       }}
     >
       {children}
 
-      {showMenu && linkId !== null && menuPos && (
+      {showMenu && linkId !== null && linkId !== undefined && menuPos && (
         <div
           style={{
             position: "fixed",

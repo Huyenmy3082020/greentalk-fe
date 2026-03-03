@@ -4,8 +4,14 @@ import type { TextGraphicItem } from "@/types";
 
 export function ScrollText({ data }: { data: TextGraphicItem }) {
   return (
-    <div style={BuildTextStyle(data, true)}>
-      <div className="animate-scroll">{data.textValue}</div>
+    <div
+      style={{
+        ...BuildTextStyle(data, true),
+        display: "flex",
+        alignItems: "center",
+      }}
+    >
+      <div className="scroll-text">{data.textValue}</div>
     </div>
   );
 }
