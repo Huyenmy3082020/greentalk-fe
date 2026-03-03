@@ -11,6 +11,10 @@ export interface PointGraphicButtonsProps {
   onLink?: () => void;
   t: TFunction;
 }
+interface PointGraphicLinkButtonProps {
+  onLink: () => void;
+  t: TFunction;
+}
 export const PointGraphicButtons = memo(
   ({ status, obj, onControl, onLockSecession, onLink, t }: PointGraphicButtonsProps) => {
     const showControl = !!status.controlUrl;
@@ -60,10 +64,6 @@ export const PointGraphicButtons = memo(
     );
   },
 );
-interface PointGraphicLinkButtonProps {
-  onLink: () => void;
-  t: (key: string) => string;
-}
 
 export const PointGraphicLinkButton = ({ onLink, t }: PointGraphicLinkButtonProps) => {
   return (

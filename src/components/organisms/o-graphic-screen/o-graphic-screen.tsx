@@ -1,7 +1,8 @@
 "use client";
 
-import React, { useEffect, useMemo, useRef } from "react";
+import { useEffect, useMemo, useRef } from "react";
 import { useTranslation } from "react-i18next";
+import { useSearchParams, useNavigate } from "react-router";
 
 import { mapGraphicObjectResponse } from "./o-graphic-helper";
 import { GraphicRenderer } from "./o-graphic-render";
@@ -9,6 +10,7 @@ import { OGraphicScreenChartRenderer } from "./o-graphic-screen-chart/o-graphic-
 import { PointStatusLayer } from "./o-point-graphic-layer";
 
 import { ASelect } from "@/components/atoms/a-select";
+import { ROUTES } from "@/lib/configs";
 import {
   useCreateGraphicQueries,
   useGraphicListQuery,
@@ -22,8 +24,11 @@ const BASE_HEIGHT = 740;
 
 export function OGraphicScreen() {
   const { t } = useTranslation("graphic");
-  const [graphicObjectId, setGraphicObjectId] = React.useState<number>(1);
+  const [searchParams] = useSearchParams();
+  const navigate = useNavigate();
   const canvasRef = useRef<HTMLDivElement>(null);
+
+  const graphicObjectId = Number(searchParams.get("grid")) || 1;
 
   const { data } = useGraphicQuery(graphicObjectId);
 
@@ -33,6 +38,7 @@ export function OGraphicScreen() {
   }, [data]);
 
   const { data: dataGraphicList } = useGraphicListQuery();
+
   const graphicListOptions = useMemo(() => {
     if (!dataGraphicList) return [];
     return dataGraphicList.map((item) => ({
@@ -42,26 +48,29 @@ export function OGraphicScreen() {
   }, [dataGraphicList]);
 
   const hasType4 = useMemo(() => {
-    if (!dataGraphicObject) return false;
-    return dataGraphicObject.some((item) => item.graphicItemId === GraphicItemType.GRAPH);
+    return dataGraphicObject?.some((item) => item.graphicItemId === GraphicItemType.GRAPH) ?? false;
   }, [dataGraphicObject]);
-  const hasType6 = useMemo(() => {
-    if (!dataGraphicObject) return false;
-    return dataGraphicObject.some((item) => item.graphicItemId === GraphicItemType.POINT_MONITOR);
-  }, [dataGraphicObject]);
-  const dataGraphicObjectFilter = useMemo(() => {
-    if (!dataGraphicObject) return [];
 
-    return dataGraphicObject.filter(
-      (item) => item.graphicItemId === GraphicItemType.POINT_MONITOR && item.graphicId !== null,
+  const hasType6 = useMemo(() => {
+    return (
+      dataGraphicObject?.some((item) => item.graphicItemId === GraphicItemType.POINT_MONITOR) ??
+      false
+    );
+  }, [dataGraphicObject]);
+
+  const dataGraphicObjectFilter = useMemo(() => {
+    return (
+      dataGraphicObject?.filter(
+        (item) => item.graphicItemId === GraphicItemType.POINT_MONITOR && item.graphicId !== null,
+      ) ?? []
     );
   }, [dataGraphicObject]);
 
   const dataCreateGraphicFilter = useMemo(() => {
-    if (!dataGraphicObject) return [];
-
-    return dataGraphicObject.filter(
-      (item) => item.graphicItemId === GraphicItemType.GRAPH && item.graphicId !== null,
+    return (
+      dataGraphicObject?.filter(
+        (item) => item.graphicItemId === GraphicItemType.GRAPH && item.graphicId !== null,
+      ) ?? []
     );
   }, [dataGraphicObject]);
 
@@ -83,9 +92,7 @@ export function OGraphicScreen() {
 
   const createPointStatusQueries = useGraphicPointStatusQueries(graphicPointStatusParams, hasType6);
 
-  //
-  // test object fit for background image and image
-  //
+  // Fix object overflow
   useEffect(() => {
     if (!canvasRef.current) return;
     const objects = canvasRef.current.querySelectorAll<HTMLElement>(".object");
@@ -112,7 +119,9 @@ export function OGraphicScreen() {
             label={t("selected.label")}
             value={String(graphicObjectId)}
             options={graphicListOptions}
-            onChange={(val) => setGraphicObjectId(Number(val))}
+            onChange={(val) => {
+              navigate(`${ROUTES.DASHBOARD.GRAPHIC.VIEW}?grid=${val}`);
+            }}
             className="w-full"
             clearable
           />

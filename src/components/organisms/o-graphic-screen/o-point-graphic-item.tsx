@@ -9,7 +9,7 @@ import { PointGraphicButtons } from "./o-point-graphic-button";
 import type { GraphicGetPointStatusResponse, GraphicObject } from "@/types";
 import type { TFunction } from "i18next";
 
-import { ROUTES } from "@/lib/configs";
+import { ROUTES, serializeUrl } from "@/lib/configs";
 import { getFullUrl } from "@/lib/helpers/get-url-helper";
 import { useLockSecessionMutations } from "@/services/hooks/use-graphic";
 
@@ -34,7 +34,7 @@ const PointGraphicText = memo(
 
     return (
       <div style={style}>
-        <div className="relative">{status.pointName}</div>
+        <div className="relative font-bold">{status.pointName}</div>
 
         {status.values?.map((v, i) => {
           const [typeStr, rawValue] = v.split(":");
@@ -53,7 +53,6 @@ const PointGraphicText = memo(
   },
 );
 export const PointGraphicItem = memo(({ obj, status, selected, onSelect, t }: PointItemProps) => {
-  const navigate = useNavigate();
   const { create } = useLockSecessionMutations();
 
   const [toggle, setToggle] = useState(false);
@@ -138,9 +137,30 @@ export const PointGraphicItem = memo(({ obj, status, selected, onSelect, t }: Po
     setPopupPos(null);
   };
 
+  const navigate = useNavigate();
   const handleOnLink = () => {
-    if (obj.linkId === 1) navigate(ROUTES.DASHBOARD.DEMAND_GRAPH.THIRTY_MINUTES);
-    else if (obj.linkId === 2) navigate(ROUTES.DASHBOARD.DEMAND_GRAPH.SIXTY_MINUTES);
+    const linkId = obj.linkId;
+
+    const numericLinkId = Number(linkId);
+    if (Number.isNaN(numericLinkId)) return;
+
+    const finalLinkId = numericLinkId >= 100000 ? numericLinkId - 100000 : numericLinkId;
+
+    if (numericLinkId === 1) {
+      navigate(ROUTES.DASHBOARD.DEMAND_GRAPH.THIRTY_MINUTES);
+    } else if (numericLinkId === 2) {
+      navigate(ROUTES.DASHBOARD.DEMAND_GRAPH.SIXTY_MINUTES);
+    } else if (numericLinkId === 3) {
+      navigate(ROUTES.DASHBOARD.MANAGEMENT_GRAPH.REAL_TIME);
+    } else if (numericLinkId === 4) {
+      navigate(ROUTES.DASHBOARD.MANAGEMENT_GRAPH.HISTORY);
+    } else {
+      navigate(
+        serializeUrl(ROUTES.DASHBOARD.GRAPHIC.VIEW, {
+          grid: String(finalLinkId),
+        }),
+      );
+    }
     setPopupPos(null);
   };
 

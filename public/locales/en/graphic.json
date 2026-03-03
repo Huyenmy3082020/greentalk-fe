@@ -29,5 +29,16 @@
       "previousCumulativeDiff": "Last Time Cumulative Differential Cumulative Value",
       "cumulative": "Cumulative Value"
     }
+  },
+  "graph": {
+    "alert": {
+      "demandForecast": "Demand Forecast Value",
+      "demandTarget": "Demand Target Value",
+      "average": "Average",
+      "level1": "Alert level 1",
+      "level2": "Alert level 2",
+      "level3": "Alert level 3",
+      "level4": "Alert level 4"
+    }
   }
 }

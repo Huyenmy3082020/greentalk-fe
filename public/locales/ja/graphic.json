@@ -29,5 +29,16 @@
       "previousCumulativeDiff": "前回からの積算差分値",
       "cumulative": "積算値"
     }
+  },
+  "graph": {
+    "alert": {
+      "demandForecast": "デマンド予想値",
+      "demandTarget": "デマンド目標値",
+      "average": "平均",
+      "level1": "警報レベル1",
+      "level2": "警報レベル2",
+      "level3": "警報レベル3",
+      "level4": "警報レベル4"
+    }
   }
 }

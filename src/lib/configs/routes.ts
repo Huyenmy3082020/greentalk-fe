@@ -164,7 +164,7 @@ export const ROUTES = {
     // Graphic
     GRAPHIC: {
       ROOT: "/graphicView",
-      VIEW: "/graphicView/graphic",
+      VIEW: "/graphicView/graphic/",
       LIST: "/graphicView/graphicList",
       EDIT: "/graphicView/graphicEdit",
       TEMPLATE_LIST: "/graphicView/graphicTemplateList",

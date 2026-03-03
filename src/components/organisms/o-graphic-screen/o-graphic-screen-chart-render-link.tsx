@@ -1,13 +1,17 @@
 import { useState, useRef, useEffect, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
+import { useNavigate } from "react-router";
 
 import { PointGraphicLinkButton } from "./o-point-graphic-button";
+
+import { ROUTES, serializeUrl } from "@/lib/configs";
 
 interface LinkableGraphicWrapperProps {
   linkId?: number;
   zIndex?: number;
   top?: number;
   left?: number;
+  isStatic?: boolean;
   children: ReactNode;
 }
 export function LinkableGraphicWrapper({
@@ -15,6 +19,7 @@ export function LinkableGraphicWrapper({
   zIndex,
   top,
   left,
+  isStatic = false,
   children,
 }: LinkableGraphicWrapperProps) {
   const { t } = useTranslation("graphic");
@@ -22,6 +27,7 @@ export function LinkableGraphicWrapper({
   const [menuPos, setMenuPos] = useState<{ x: number; y: number } | null>(null);
 
   const wrapperRef = useRef<HTMLDivElement>(null);
+  const navigate = useNavigate();
 
   useEffect(() => {
     const handleClickOutside = (e: MouseEvent) => {
@@ -37,7 +43,7 @@ export function LinkableGraphicWrapper({
 
   const handleClick = (e: React.MouseEvent) => {
     e.stopPropagation();
-    if (!linkId) return;
+    if (linkId === null) return;
 
     setShowMenu(true);
     setMenuPos({
@@ -46,23 +52,52 @@ export function LinkableGraphicWrapper({
     });
   };
 
-  const handleOnLink = () => {};
+  const handleOnLink = () => {
+    if (linkId === null) return;
+
+    const numericLinkId = Number(linkId);
+    if (Number.isNaN(numericLinkId)) return;
+
+    const finalLinkId = numericLinkId >= 100000 ? numericLinkId - 100000 : numericLinkId;
+
+    if (numericLinkId === 1) {
+      navigate(ROUTES.DASHBOARD.DEMAND_GRAPH.THIRTY_MINUTES);
+    } else if (numericLinkId === 2) {
+      navigate(ROUTES.DASHBOARD.DEMAND_GRAPH.SIXTY_MINUTES);
+    } else if (numericLinkId === 3) {
+      navigate(ROUTES.DASHBOARD.MANAGEMENT_GRAPH.REAL_TIME);
+    } else if (numericLinkId === 4) {
+      navigate(ROUTES.DASHBOARD.MANAGEMENT_GRAPH.HISTORY);
+    } else {
+      navigate(
+        serializeUrl(ROUTES.DASHBOARD.GRAPHIC.VIEW, {
+          grid: String(finalLinkId),
+        }),
+      );
+    }
+
+    setShowMenu(false);
+  };
 
   return (
     <div
       ref={wrapperRef}
       onClick={handleClick}
       style={{
-        position: "absolute",
+        ...(isStatic
+          ? {}
+          : {
+              position: "absolute",
+              top,
+              left,
+            }),
         zIndex: zIndex ?? 0,
-        cursor: linkId ? "pointer" : "default",
-        top,
-        left,
+        cursor: linkId !== null ? "pointer" : "default",
       }}
     >
       {children}
 
-      {showMenu && linkId && menuPos && (
+      {showMenu && linkId !== null && menuPos && (
         <div
           style={{
             position: "fixed",
