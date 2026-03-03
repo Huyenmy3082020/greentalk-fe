@@ -1051,14 +1051,15 @@ export const getTooltipDateFormat = (period: MGHistoryPeriodType): string => {
  * Build AI tooltip formatter with the same visual direction as realtime chart.
  */
 export const buildHistoryAiTooltipFormatter = ({
-  units,
+  unitsRef,
   period,
 }: {
-  units: string[];
+  unitsRef: React.RefObject<string[]>;
   period: MGHistoryPeriodType;
 }): Highcharts.TooltipFormatterCallbackFunction => {
   return function historyAiTooltipFormatter() {
     if (!this.points || this.points.length === 0) return false;
+    const units = unitsRef.current ?? [];
 
     const timestamp = Number(this.x ?? this.points[0]?.x ?? Date.now());
     const dateLabel = Highcharts.dateFormat(getTooltipDateFormat(period), timestamp);
@@ -1168,14 +1169,15 @@ export const buildHistoryAiTooltipFormatter = ({
  * Build PI tooltip formatter with the same visual direction as realtime chart.
  */
 export const buildHistoryPiTooltipFormatter = ({
-  units,
+  unitsRef,
   period,
 }: {
-  units: string[];
+  unitsRef: React.RefObject<string[]>;
   period: MGHistoryPeriodType;
 }): Highcharts.TooltipFormatterCallbackFunction => {
   return function historyPiTooltipFormatter() {
     if (!this.points || this.points.length === 0) return false;
+    const units = unitsRef.current ?? [];
 
     const timestamp = Number(this.x ?? this.points[0]?.x ?? Date.now());
     const dateLabel = Highcharts.dateFormat(getTooltipDateFormat(period), timestamp);

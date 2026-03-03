@@ -176,14 +176,13 @@ export const OManagementGraphHistory = ({ selectedPoints }: Props) => {
   );
 
   const handleResetZoom = React.useCallback(() => {
-    const { min, max } = chartData.range;
+    const { min, max } = rangeRef.current; // ← đọc từ ref
     if (min === undefined || max === undefined) return;
 
     syncToggleRef.current = true;
     const aiChart = aiChartRef.current?.chart;
     const piChart = piChartRef.current?.chart;
 
-    // Set extremes đồng thời cho cả 2 để mượt hơn
     aiChart?.xAxis[0].setExtremes(min, max, false);
     piChart?.xAxis[0].setExtremes(min, max, false);
 
@@ -193,7 +192,15 @@ export const OManagementGraphHistory = ({ selectedPoints }: Props) => {
     requestAnimationFrame(() => {
       syncToggleRef.current = false;
     });
-  }, [chartData.range]);
+  }, []);
+
+  const handleZoomChange = React.useCallback(
+    (value: MGHistoryZoomType) => {
+      setZoomKey(value);
+      if (value === MGHistoryZoom.ALL) handleResetZoom();
+    },
+    [setZoomKey, handleResetZoom], // handleResetZoom giờ stable → không recreate
+  );
 
   // Cập nhật zoom khi đổi period
   React.useEffect(() => {
@@ -224,10 +231,7 @@ export const OManagementGraphHistory = ({ selectedPoints }: Props) => {
               <MTimePeriodSelector<MGHistoryZoomType>
                 label={t("zoom")}
                 period={zoomKey}
-                onPeriodChange={(value) => {
-                  setZoomKey(value);
-                  if (value === MGHistoryZoom.ALL) handleResetZoom();
-                }}
+                onPeriodChange={handleZoomChange}
                 periods={zoomPeriods}
               />
             </div>
@@ -250,10 +254,7 @@ export const OManagementGraphHistory = ({ selectedPoints }: Props) => {
               <MTimePeriodSelector<MGHistoryZoomType>
                 label={t("zoom")}
                 period={zoomKey}
-                onPeriodChange={(value) => {
-                  setZoomKey(value);
-                  if (value === MGHistoryZoom.ALL) handleResetZoom();
-                }}
+                onPeriodChange={handleZoomChange}
                 periods={zoomPeriods}
               />
             </div>
