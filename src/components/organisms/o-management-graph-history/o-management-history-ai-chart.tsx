@@ -2,6 +2,7 @@
 
 import Highcharts from "highcharts/highstock";
 import React from "react";
+import { useTranslation } from "react-i18next";
 
 import {
   AI_CHART_HEIGHT,
@@ -37,6 +38,7 @@ export const OManagementHistoryAiChart = React.memo(function OManagementHistoryA
   hasPi = false,
   isLoading,
 }: ManagementGraphHistoryAiChartProps) {
+  const { i18n } = useTranslation();
   const containerRef = React.useRef<HTMLDivElement>(null);
   const totalAiSeriesRef = React.useRef(data.units.length * 2);
   const unitsRef = React.useRef(data.units);
@@ -44,8 +46,8 @@ export const OManagementHistoryAiChart = React.memo(function OManagementHistoryA
   const shouldShowLoading = Boolean(isLoading) && data.series.length === 0;
 
   const tooltipFormatter = React.useMemo(
-    () => buildHistoryAiTooltipFormatter({ unitsRef, period }),
-    [period],
+    () => buildHistoryAiTooltipFormatter({ unitsRef, period, locale: i18n.language }),
+    [period, i18n.language],
   );
 
   const updateYAxisByVisibility = React.useCallback((chart: Highcharts.Chart) => {
@@ -163,7 +165,7 @@ export const OManagementHistoryAiChart = React.memo(function OManagementHistoryA
           options={aiOptions}
           chartRef={chartRef}
           constructorType="stockChart"
-          immutable={false}
+          immutable
           containerProps={{ style: { height: chartHeight, minHeight: chartHeight } }}
         />
       )}

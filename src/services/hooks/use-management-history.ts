@@ -19,13 +19,14 @@ export const useManagementHistoryQuery = ({
     queryKey: QUERY_KEYS.MANAGEMENT_GRAPH.GET_HISTORY(requestBody),
     queryFn: () => managementGraphService.getManagementHistory(requestBody),
     enabled: requestBody.keys.length > 0,
-    staleTime: 0,
+    staleTime: 5 * 60 * 1000,
     ...options,
   });
 
   return {
     data: query.data,
-    isLoading: query.isLoading || query.isFetching || query.isPending,
+    isLoading: query.isLoading,
+    isFetching: query.isFetching,
     isError: query.isError,
     error: query.error,
     refetch: query.refetch,

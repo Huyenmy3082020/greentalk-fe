@@ -59,8 +59,10 @@ export const MPointSelectPopup = ({
 
   const handleConfirm = () => {
     onOpenChange?.(false);
-    confirmSelection();
-    onSelected?.(selectedPoints);
+    React.startTransition(() => {
+      confirmSelection();
+      onSelected?.(selectedPoints);
+    });
   };
 
   React.useEffect(() => {
