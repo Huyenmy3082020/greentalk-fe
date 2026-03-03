@@ -167,8 +167,8 @@ export type ManagementHistoryNormalizedData = {
   pointProperties: MGPointProperty[];
   analogPointProperties: Array<{ pointId: number; unitName: string }>;
   pulsePointProperties: Array<{ pointId: number; unitName: string }>;
-  analogData: MGHistoryAnalogRecord[];
-  pulseData: MGHistoryPulseRecord[];
+  analogData: MGHistoryAnalogRecord[][];
+  pulseData: MGHistoryPulseRecord[][];
 };
 
 export type ClassAxis = {

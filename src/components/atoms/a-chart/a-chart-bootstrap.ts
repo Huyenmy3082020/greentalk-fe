@@ -1,5 +1,3 @@
-import { getHighchartsLegacyDefaultOptions } from "./a-chart-default-options";
-
 import type Highcharts from "highcharts";
 
 export type HighchartsBootstrapInstance = {
@@ -23,7 +21,120 @@ export const ensureHighchartsBootstrap = (
   const chartGlobal = highcharts as HighchartsBootstrapInstance;
   if (chartGlobal.__gtChartBootstrapped__) return;
 
-  highcharts.setOptions(getHighchartsLegacyDefaultOptions());
+  highcharts.setOptions({
+    global: {
+      useUTC: false,
+    } as Highcharts.GlobalOptions,
+    time: { useUTC: false } as Highcharts.TimeOptions,
+    credits: { enabled: false },
+    chart: {
+      style: {
+        fontFamily: '"Noto Sans JP", sans-serif',
+        fontSize: "12px",
+      },
+    },
+    legend: {
+      enabled: false,
+      shadow: false,
+      borderWidth: 0,
+      align: "right",
+      verticalAlign: "top",
+      layout: "horizontal",
+      borderRadius: 0,
+      symbolWidth: 16,
+      symbolPadding: 0,
+      x: 0,
+      y: 0,
+      itemStyle: { fontSize: "12px", color: "var(--color-slate-600)" },
+      margin: 30,
+      backgroundColor: "transparent",
+      floating: false,
+    },
+    yAxis: {
+      endOnTick: true,
+      gridLineWidth: 1,
+      tickPixelInterval: 72,
+      showLastLabel: true,
+      lineWidth: 0,
+      maxPadding: 0.05,
+      minPadding: 0.05,
+      startOnTick: true,
+      tickWidth: 0,
+      labels: {
+        align: "right",
+        x: 0,
+        y: 0,
+        style: {
+          fontSize: "12px",
+        },
+      },
+    },
+    xAxis: {
+      endOnTick: false,
+      gridLineColor: "#C0C0C0",
+      lineColor: "var(--color-gray-200)",
+      tickColor: "var(--color-gray-200)",
+      lineWidth: 1,
+      minPadding: 0.01,
+      maxPadding: 0.01,
+      minorGridLineColor: "#E0E0E0",
+      minorGridLineWidth: 1,
+      minorTickColor: "#A0A0A0",
+      minorTickLength: 2,
+      minorTickPosition: "outside",
+      startOfWeek: 1,
+      startOnTick: false,
+      showFirstLabel: true,
+      showLastLabel: true,
+      tickLength: 5,
+      tickmarkPlacement: "between",
+      tickPixelInterval: 100,
+      tickPosition: "outside",
+      tickWidth: 1,
+      type: "linear",
+      crosshair: true,
+      labels: {
+        style: {
+          color: "var(--color-slate-500)",
+          fontSize: "12px",
+        },
+      },
+      title: {
+        align: "middle",
+        style: {
+          color: "#6D869F",
+          fontWeight: "bold",
+          fontSize: "12px",
+        },
+      },
+      dateTimeLabelFormats: {
+        millisecond: "%H:%M:%S.%L",
+        second: "%H:%M:%S",
+        minute: "%H:%M",
+        hour: "%H:%M",
+        day: "%e. %b",
+        week: "%e. %b",
+        month: "%b '%y",
+        year: "%Y",
+      },
+    },
+    tooltip: {
+      enabled: true,
+      shared: true,
+      useHTML: true,
+      backgroundColor: "transparent",
+      borderWidth: 0,
+      shadow: false,
+      outside: true,
+      split: false,
+      animation: false,
+      style: {
+        position: "relative",
+        top: "-100px",
+        zIndex: 99999,
+      },
+    },
+  });
 
   const symbols = highcharts.SVGRenderer.prototype.symbols as NavigatorHandleSymbols;
   if (!symbols.navigatorHandleRounded) {

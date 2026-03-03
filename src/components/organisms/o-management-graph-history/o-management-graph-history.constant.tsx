@@ -2,8 +2,10 @@ import type { MGHistoryResponse } from "@/types";
 
 export const AI_Y_AXIS_OFFSET = 45;
 export const PI_Y_AXIS_OFFSET = 60;
-export const AI_CHART_HEIGHT = 450;
-export const PI_CHART_HEIGHT = 450;
+export const AI_CHART_HEIGHT = 560;
+export const PI_CHART_HEIGHT = 560;
+export const AI_CHART_HEIGHT_SPLIT = 280;
+export const PI_CHART_HEIGHT_SPLIT = 280;
 export const OPPOSITE_ARR = [false, true, false, true, false];
 
 export const EMPTY_HISTORY_RESPONSE: MGHistoryResponse = {

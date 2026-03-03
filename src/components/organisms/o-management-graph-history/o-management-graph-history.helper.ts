@@ -1,10 +1,10 @@
+import Highcharts from "highcharts/highstock";
+
 import {
   AI_Y_AXIS_OFFSET,
   OPPOSITE_ARR,
   PI_Y_AXIS_OFFSET,
 } from "./o-management-graph-history.constant";
-
-import type Highcharts from "highcharts/highstock";
 
 import { DEMAND_POINT_AVG_COLORS, DEMAND_POINT_SELECTED_COLORS } from "@/lib/configs";
 import { formatDateTime } from "@/lib/helpers";
@@ -51,10 +51,13 @@ export const buildManagementHistoryParams = (
   period: MGHistoryPeriodType,
   points: DemandPointSelect[],
 ): MGHistoryRequestBody => {
-  const keys = points?.map((point) => ({
-    pointId: Number(point.pointId),
-    date: normalizeRequestDate(point.date),
-  }));
+  const keys = points?.map((point) => {
+    const date = normalizeRequestDate(point.date);
+    return {
+      pointId: Number(point.pointId),
+      date,
+    };
+  });
 
   return {
     displayType: mapPeriodToHistoryDisplayType(period),
@@ -183,19 +186,14 @@ export const buildManagementHistoryCharts = ({
   now = new Date(),
 }: MGHistoryChartInput): MGHistoryChartOutput => {
   const normalized = normalizeHistoryResponse(payload, period);
-  const requestDateMap = buildRequestDateMap(requestKeys);
-  const pointColorMap = buildPointColorMap(requestKeys, [...DEMAND_POINT_AVG_COLORS]);
-  const pointAvgColorMap = buildPointColorMap(requestKeys, [...DEMAND_POINT_SELECTED_COLORS]);
+  const pointContexts = buildPointContexts(normalized.pointProperties, requestKeys, now);
 
-  const analogByPoint = groupRecordsByPoint(normalized.analogData);
-  const pulseByPoint = groupRecordsByPoint(normalized.pulseData);
-
-  const aiPointDates = normalized?.pointProperties
-    ?.filter((point) => isAiPoint(point, labels))
-    ?.map((point) => requestDateMap.get(point.pointId) ?? now);
-  const piPointDates = normalized?.pointProperties
-    ?.filter((point) => isPiPoint(point, labels))
-    ?.map((point) => requestDateMap.get(point.pointId) ?? now);
+  const aiPointDates = pointContexts
+    .filter((context) => isAiPoint(context.point, labels))
+    .map((context) => context.requestDate);
+  const piPointDates = pointContexts
+    .filter((context) => isPiPoint(context.point, labels))
+    .map((context) => context.requestDate);
 
   const aiAxis = buildClassAxis(period, aiPointDates, now);
   const piAxis = buildClassAxis(period, piPointDates, now);
@@ -222,26 +220,33 @@ export const buildManagementHistoryCharts = ({
   let aiGraphIndex = 0;
   let aiLeftOffset = 0;
   let aiRightOffset = 0;
+  let aiRecordRowIndex = 0;
 
   let piGraphIndex = 0;
   let piLeftOffset = 0;
   let piRightOffset = 0;
+  let piRecordRowIndex = 0;
 
   const piUnitList: string[] = [];
 
-  normalized.pointProperties.forEach((point) => {
+  pointContexts.forEach((context, pointIndex) => {
+    const { point } = context;
+
     if (isAiPoint(point, labels)) {
-      const pointRecords = analogByPoint.get(point.pointId) ?? [];
+      const pointRecords = normalized.analogData[aiRecordRowIndex] ?? [];
+      aiRecordRowIndex++;
       const unit = analogUnitMap.get(point.pointId) ?? "";
-      const graphColor = pointColorMap.get(point.pointId);
-      const averageColor = pointAvgColorMap.get(point.pointId);
+      const graphColor =
+        DEMAND_POINT_SELECTED_COLORS[pointIndex % DEMAND_POINT_SELECTED_COLORS.length];
+      const averageColor = DEMAND_POINT_AVG_COLORS[pointIndex % DEMAND_POINT_AVG_COLORS.length];
+      const averageSeriesId = `history-ave-${context.key}`;
       const yAxisIndex = aiYAxis.length;
 
       aiUnits.push(unit);
 
       const axisStep = aiGraphIndex % 2 === 0 ? ++aiLeftOffset : ++aiRightOffset;
       aiYAxis.push({
-        id: point.pointName,
+        id: context.key,
         title: {
           rotation: 0,
           text: unit ? `(${unit})` : "",
@@ -257,6 +262,7 @@ export const buildManagementHistoryCharts = ({
         },
         offset: axisStep * AI_Y_AXIS_OFFSET,
         opposite: OPPOSITE_ARR[aiGraphIndex] ?? false,
+        showEmpty: true,
         showLastLabel: true,
         showFirstLabel: false,
       });
@@ -265,6 +271,7 @@ export const buildManagementHistoryCharts = ({
 
       aiSeries.push({
         type: "candlestick",
+        id: `history-candle-${context.key}`,
         name: point.pointName,
         color: graphColor,
         upColor: graphColor,
@@ -276,7 +283,7 @@ export const buildManagementHistoryCharts = ({
 
       aiSeries.push({
         type: "line",
-        id: `history-ave-${point.pointId}`,
+        id: averageSeriesId,
         name: `${point.pointName}${labels.average}`,
         color: averageColor,
         yAxis: yAxisIndex,
@@ -306,7 +313,7 @@ export const buildManagementHistoryCharts = ({
               color: graphColor,
             },
           ],
-          onSeries: `history-ave-${point.pointId}`,
+          onSeries: averageSeriesId,
           shape: "squarepin",
           enableMouseTracking: false,
         });
@@ -317,9 +324,12 @@ export const buildManagementHistoryCharts = ({
     }
 
     if (isPiPoint(point, labels)) {
-      const pointRecords = pulseByPoint.get(point.pointId) ?? [];
+      const pointRecords = normalized.pulseData[piRecordRowIndex] ?? [];
+      piRecordRowIndex++;
       const unit = pulseUnitMap.get(point.pointId) ?? "";
-      const graphColor = pointColorMap.get(point.pointId);
+      const graphColor =
+        DEMAND_POINT_SELECTED_COLORS[pointIndex % DEMAND_POINT_SELECTED_COLORS.length];
+
       const axisStep = piGraphIndex % 2 === 0 ? ++piLeftOffset : ++piRightOffset;
 
       piUnits.push(unit);
@@ -345,6 +355,7 @@ export const buildManagementHistoryCharts = ({
         min: 0,
         offset: axisStep * PI_Y_AXIS_OFFSET,
         opposite: OPPOSITE_ARR[piGraphIndex] ?? false,
+        showEmpty: true,
         showLastLabel: true,
         showFirstLabel: false,
       });
@@ -372,6 +383,7 @@ export const buildManagementHistoryCharts = ({
 
       piSeries.push({
         type: "column",
+        id: `history-pi-${context.key}`,
         name: point.pointName,
         color: graphColor,
         yAxis: yAxisNo,
@@ -486,6 +498,12 @@ const normalizeRequestDate = (rawDate?: string) => {
   return formatDateTime(new Date(), "DISPLAY");
 };
 
+type PointContext = {
+  point: MGPointProperty;
+  requestDate: Date;
+  key: string;
+};
+
 /**
  * Hàm dùng để convert response API history về format dữ liệu chart chuẩn nội bộ.
  * @param payload - Payload API gốc trả về từ backend.
@@ -496,22 +514,25 @@ const normalizeHistoryResponse = (
   payload: MGHistoryResponse,
   period: MGHistoryPeriodType,
 ): ManagementHistoryNormalizedData => {
-  const pointProperties = payload?.pointProperty?.map((point) => ({
-    pointId: point.pointId,
-    pointName: point.pointName,
-    pointTypeAi: String(point.pointTypeAi ?? ""),
-    pointTypePi: String(point.pointTypePi ?? ""),
-  }));
+  const pointProperties =
+    payload?.pointProperty?.map((point) => ({
+      pointId: point.pointId,
+      pointName: point.pointName,
+      pointTypeAi: String(point.pointTypeAi ?? ""),
+      pointTypePi: String(point.pointTypePi ?? ""),
+    })) ?? [];
 
-  const analogPointProperties = payload?.analogPointProperty?.map((point) => ({
-    pointId: point.pointId,
-    unitName: point.unitName ?? "",
-  }));
+  const analogPointProperties =
+    payload?.analogPointProperty?.map((point) => ({
+      pointId: point.pointId,
+      unitName: point.unitName ?? "",
+    })) ?? [];
 
-  const pulsePointProperties = payload?.pulsePointProperty?.map((point) => ({
-    pointId: point.pointId,
-    unitName: point.unitName ?? "",
-  }));
+  const pulsePointProperties =
+    payload?.pulsePointProperty?.map((point) => ({
+      pointId: point.pointId,
+      unitName: point.unitName ?? "",
+    })) ?? [];
 
   const analogData = normalizeAnalogRecords(payload, period);
   const pulseData = normalizePulseRecords(payload, period);
@@ -529,14 +550,14 @@ const normalizeHistoryResponse = (
  * Hàm dùng để chuẩn hoá record analog theo display type.
  * @param payload - Payload API gốc chứa analog records theo từng period.
  * @param period - Kiểu hiển thị hiện tại của màn hình.
- * @returns Danh sách analog record chuẩn nội bộ (`average`, `max`, `min`).
+ * @returns Danh sách analog record theo từng point instance trong request.
  */
 const normalizeAnalogRecords = (
   payload: MGHistoryResponse,
   period: MGHistoryPeriodType,
-): MGHistoryAnalogRecord[] => {
+): MGHistoryAnalogRecord[][] => {
   if (period === MGHistoryPeriod.TIME) {
-    return flattenRecords(payload?.analogDataHourly)?.map((record) => ({
+    return mapRecordRows(payload?.analogDataHourly, (record) => ({
       pointId: Number(record.pointId),
       dataDate: toIsoDateString(record.dataDate),
       average: Number(record.analogHourlyAverage ?? 0),
@@ -546,7 +567,7 @@ const normalizeAnalogRecords = (
   }
 
   if (period === MGHistoryPeriod.DAY) {
-    return flattenRecords(payload?.analogDataDaily)?.map((record) => ({
+    return mapRecordRows(payload?.analogDataDaily, (record) => ({
       pointId: Number(record.pointId),
       dataDate: toIsoDateString(record.dataDate),
       average: Number(record.analogDailyAverage ?? 0),
@@ -555,7 +576,7 @@ const normalizeAnalogRecords = (
     }));
   }
 
-  return flattenRecords(payload.analogDataMonthly)?.map((record) => ({
+  return mapRecordRows(payload?.analogDataMonthly, (record) => ({
     pointId: Number(record.pointId),
     dataDate: toIsoDateString(record.dataDate),
     average: Number(record.analogMonthlyAverage ?? 0),
@@ -568,14 +589,14 @@ const normalizeAnalogRecords = (
  * Hàm dùng để chuẩn hoá record pulse theo display type.
  * @param payload - Payload API gốc chứa pulse records theo từng period.
  * @param period - Kiểu hiển thị hiện tại của màn hình.
- * @returns Danh sách pulse record chuẩn nội bộ (`value`).
+ * @returns Danh sách pulse record theo từng point instance trong request.
  */
 const normalizePulseRecords = (
   payload: MGHistoryResponse,
   period: MGHistoryPeriodType,
-): MGHistoryPulseRecord[] => {
+): MGHistoryPulseRecord[][] => {
   if (period === MGHistoryPeriod.TIME) {
-    return flattenRecords(payload.pulseDataHourly)?.map((record) => ({
+    return mapRecordRows(payload?.pulseDataHourly, (record) => ({
       pointId: Number(record.pointId),
       dataDate: toIsoDateString(record.dataDate),
       value: Number(record.pulseValueHour ?? 0),
@@ -583,14 +604,14 @@ const normalizePulseRecords = (
   }
 
   if (period === MGHistoryPeriod.DAY) {
-    return flattenRecords(payload.pulseDataDaily)?.map((record) => ({
+    return mapRecordRows(payload?.pulseDataDaily, (record) => ({
       pointId: Number(record.pointId),
       dataDate: toIsoDateString(record.dataDate),
       value: Number(record.pulseValueDay ?? 0),
     }));
   }
 
-  return flattenRecords(payload.pulseDataMonthly)?.map((record) => ({
+  return mapRecordRows(payload?.pulseDataMonthly, (record) => ({
     pointId: Number(record.pointId),
     dataDate: toIsoDateString(record.dataDate),
     value: Number(record.pulseValueMonth ?? 0),
@@ -598,12 +619,16 @@ const normalizePulseRecords = (
 };
 
 /**
- * Hàm dùng để làm phẳng mảng records dạng `T[][]` từ API.
+ * Hàm dùng để map dữ liệu record 2 chiều từ API mà vẫn giữ nguyên cấu trúc theo row.
  * @param records - Mảng 2 chiều record trả về từ backend.
- * @returns Mảng 1 chiều record đã được flatten.
+ * @param mapper - Hàm chuẩn hoá mỗi record.
+ * @returns Mảng record 2 chiều đã chuẩn hoá.
  */
-const flattenRecords = <T>(records: T[][]) => {
-  return records?.flatMap((row) => row ?? []);
+const mapRecordRows = <TInput, TOutput>(
+  records: TInput[][] | undefined,
+  mapper: (record: TInput) => TOutput,
+) => {
+  return records?.map((row) => (row ?? []).map((record) => mapper(record))) ?? [];
 };
 
 /**
@@ -618,55 +643,94 @@ const toIsoDateString = (rawDate: string) => {
 };
 
 /**
- * Hàm dùng để gom record theo pointId.
- * @param records - Danh sách record đã chuẩn hoá.
- * @returns Map `pointId -> record[]`.
+ * Hàm dùng để dựng ngữ cảnh point instance theo request key tương ứng.
+ * Response history không trả về date, nên date phải lấy từ request keys.
+ * @param points - Danh sách point trả về từ API.
+ * @param requestKeys - Danh sách key đã gửi lên API.
+ * @param now - Thời điểm hiện tại dùng làm fallback.
+ * @returns Danh sách point context chứa date tham chiếu và key duy nhất từng instance.
  */
-const groupRecordsByPoint = <T extends { pointId: number }>(records: T[]) => {
-  const result = new Map<number, T[]>();
-  records?.forEach((record) => {
-    const list = result.get(record?.pointId) ?? [];
-    list.push(record);
-    result.set(record.pointId, list);
+const buildPointContexts = (
+  points: MGPointProperty[],
+  requestKeys: MGHistoryRequestKey[],
+  now: Date,
+): PointContext[] => {
+  const fallbackDateText = formatDateTime(now, "DISPLAY");
+  const fallbackDate = new Date(now.getTime());
+
+  const parsedRequestKeys = requestKeys.map((key) => {
+    const requestDate = parseRequestKeyDate(key.date) ?? fallbackDate;
+    return {
+      pointId: Number(key.pointId),
+      requestDate,
+      requestDateText: formatDateTime(requestDate, "DISPLAY") || fallbackDateText,
+    };
   });
-  return result;
+
+  const contextDates: Date[] = Array.from({ length: points.length }, () => fallbackDate);
+  const contextDateTexts: string[] = Array.from({ length: points.length }, () => fallbackDateText);
+  const queueByPointId = new Map<number, Array<{ date: Date; text: string }>>();
+
+  parsedRequestKeys.forEach((requestKey) => {
+    const queue = queueByPointId.get(requestKey.pointId) ?? [];
+    queue.push({
+      date: requestKey.requestDate,
+      text: requestKey.requestDateText,
+    });
+    queueByPointId.set(requestKey.pointId, queue);
+  });
+
+  points.forEach((point, index) => {
+    const queue = queueByPointId.get(Number(point.pointId));
+    const matched = queue?.shift();
+    if (!matched) return;
+
+    contextDates[index] = matched.date;
+    contextDateTexts[index] = matched.text;
+  });
+
+  return points.map((point, index) => ({
+    point,
+    requestDate: contextDates[index],
+    key: buildPointContextKey(Number(point.pointId), contextDateTexts[index], index),
+  }));
 };
 
 /**
- * Hàm dùng để tạo map `pointId -> date` từ request keys.
- * @param keys - Danh sách key trong request body API history.
- * @returns Map ngày tham chiếu của từng point.
+ * Hàm parse date từ request key theo local date (yyyy-MM-dd).
+ * @param rawDate - Chuỗi date trong request key.
+ * @returns Date hợp lệ hoặc undefined nếu parse lỗi.
  */
-const buildRequestDateMap = (keys: MGHistoryRequestKey[]) => {
-  const map = new Map<number, Date>();
+const parseRequestKeyDate = (rawDate?: string) => {
+  if (!rawDate) return undefined;
 
-  keys.forEach((key) => {
-    const parsed = new Date(key.date);
-    if (!Number.isNaN(parsed.getTime())) {
-      map.set(Number(key.pointId), parsed);
+  const normalized = rawDate.trim().replace(/\//g, "-");
+  const matched = normalized.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+
+  if (matched) {
+    const year = Number(matched[1]);
+    const month = Number(matched[2]);
+    const day = Number(matched[3]);
+    if (Number.isFinite(year) && Number.isFinite(month) && Number.isFinite(day)) {
+      return new Date(year, month - 1, day, 0, 0, 0, 0);
     }
-  });
+  }
 
-  return map;
+  const parsed = new Date(rawDate);
+  if (Number.isNaN(parsed.getTime())) return undefined;
+  return new Date(parsed.getFullYear(), parsed.getMonth(), parsed.getDate(), 0, 0, 0, 0);
 };
 
 /**
- * Hàm dùng để map màu series theo đúng thứ tự điểm trong request keys.
- * @param keys - Danh sách key request theo thứ tự điểm đã chọn trên màn hình.
- * @returns Map `pointId -> color` lấy từ danh sách màu config trong `color.ts`.
+ * Hàm tạo key duy nhất cho từng point instance để tránh trùng series id.
+ * @param pointId - Point ID của record.
+ * @param requestDateText - Date tương ứng từ request keys.
+ * @param index - Vị trí point trong danh sách response.
+ * @returns Key duy nhất cho point instance.
  */
-const buildPointColorMap = (keys: MGHistoryRequestKey[], colors: string[]) => {
-  const map = new Map<number, string>();
-
-  keys.forEach((key, index) => {
-    const pointId = Number(key.pointId);
-    if (Number.isNaN(pointId) || map.has(pointId)) return;
-
-    const color = colors[index % colors.length];
-    map.set(pointId, color);
-  });
-
-  return map;
+const buildPointContextKey = (pointId: number, requestDateText: string, index: number) => {
+  const safeDateText = requestDateText.replace(/[^0-9A-Za-z_-]/g, "-");
+  return `${pointId}-${safeDateText}-${index}`;
 };
 
 /**
@@ -943,6 +1007,31 @@ const mapSeriesRange = (series: Highcharts.SeriesOptionsType[]) => {
   };
 };
 
+const stripAverageName = (seriesName: string): string => {
+  return seriesName
+    .replace(/\s*\(average\)\s*$/i, "")
+    .replace(/\s*\(avg\)\s*$/i, "")
+    .replace(/\s*（平均）\s*$/i, "")
+    .replace(/\s*\(trung bình\)\s*$/i, "")
+    .trim();
+};
+
+const toFiniteOrNull = (value: unknown): number | null => {
+  const numeric = Number(value);
+  return Number.isFinite(numeric) ? numeric : null;
+};
+
+const formatMetricValue = (value: number | null): string => {
+  if (value === null) return "-";
+  const normalized = Object.is(value, -0) ? 0 : value;
+  return Highcharts.numberFormat(normalized, 2);
+};
+
+const formatMetricWithUnit = (value: number | null, unit: string): string => {
+  if (value === null) return "-";
+  return `${formatMetricValue(value)}${unit}`;
+};
+
 export const buildPointLabel = (point?: DemandPointSelect | null) => {
   if (!point) return "";
   const formattedDate = point.date ? formatDateTime(point.date, "DISPLAY") : "";
@@ -951,9 +1040,171 @@ export const buildPointLabel = (point?: DemandPointSelect | null) => {
 };
 
 export const getTooltipDateFormat = (period: MGHistoryPeriodType): string => {
-  if (period === MGHistoryPeriod.TIME) return "%Y-%m-%d %H:%M";
-  if (period === MGHistoryPeriod.DAY) return "%Y-%m-%d";
-  return "%Y-%m";
+  if (period === MGHistoryPeriod.TIME) return "%H:%M";
+  if (period === MGHistoryPeriod.DAY) return "%d";
+  return "%m";
+};
+
+/**
+ * Build AI tooltip formatter with the same visual direction as realtime chart.
+ */
+export const buildHistoryAiTooltipFormatter = ({
+  units,
+  period,
+}: {
+  units: string[];
+  period: MGHistoryPeriodType;
+}): Highcharts.TooltipFormatterCallbackFunction => {
+  return function historyAiTooltipFormatter() {
+    if (!this.points || this.points.length === 0) return false;
+
+    const timestamp = Number(this.x ?? this.points[0]?.x ?? Date.now());
+    const dateLabel = Highcharts.dateFormat(getTooltipDateFormat(period), timestamp);
+
+    const rowsByIndex = new Map<
+      string,
+      {
+        pointLabel: string;
+        averageLabel: string;
+        pointColor: string;
+        averageColor: string;
+        avg: number | null;
+        high: number | null;
+        low: number | null;
+        yAxisIndex: number;
+      }
+    >();
+
+    for (const tooltipPoint of this.points) {
+      if (tooltipPoint.series.type === "flags") continue;
+
+      const series = tooltipPoint.series;
+      const yAxisIndex = Number(series.options.yAxis ?? 0);
+      const baseLabel = stripAverageName(series.name);
+      const key = `${yAxisIndex}:${baseLabel}`;
+
+      if (!rowsByIndex.has(key)) {
+        rowsByIndex.set(key, {
+          pointLabel: baseLabel || series.name,
+          averageLabel: series.name,
+          pointColor: String(series.color ?? "#000000"),
+          averageColor: String(series.color ?? "#000000"),
+          avg: null,
+          high: null,
+          low: null,
+          yAxisIndex,
+        });
+      }
+
+      const row = rowsByIndex.get(key);
+      if (!row) continue;
+
+      const seriesColor = String(series.color ?? "#000000");
+      row.yAxisIndex = yAxisIndex;
+
+      if (series.type === "candlestick") {
+        const point = tooltipPoint as unknown as { high?: number; low?: number };
+        row.pointLabel = baseLabel || series.name;
+        row.pointColor = seriesColor;
+        row.high = toFiniteOrNull(point.high);
+        row.low = toFiniteOrNull(point.low);
+      } else {
+        row.averageLabel = series.name;
+        row.averageColor = seriesColor;
+        row.avg = toFiniteOrNull(tooltipPoint.y);
+      }
+    }
+
+    if (rowsByIndex.size === 0) return false;
+
+    const rowsHtml = Array.from(rowsByIndex.values())
+      .map((row) => {
+        const unit = units[row.yAxisIndex] ?? "";
+        const avgValue = formatMetricWithUnit(row.avg, unit);
+        const lowValue = formatMetricWithUnit(row.low, unit);
+        const highValue = formatMetricWithUnit(row.high, unit);
+        const rangeValue =
+          row.low === null && row.high === null ? "-" : `${lowValue} - ${highValue}`;
+
+        const pointRow =
+          row.low !== null || row.high !== null
+            ? `<tr>
+          <td style="padding:3px 8px 3px 0;white-space:nowrap;color:#0f172a">
+            <span style="display:inline-block;width:8px;height:8px;border-radius:9999px;background:${row.pointColor};margin-right:6px;vertical-align:middle"></span>
+            <span style="font-weight:500">${row.pointLabel}</span>
+          </td>
+          <td style="padding:3px 0 3px 10px;text-align:right;white-space:nowrap;color:#334155;font-weight:500">${rangeValue}</td>
+        </tr>`
+            : "";
+
+        const averageRow =
+          row.avg !== null
+            ? `<tr>
+          <td style="padding:3px 8px 3px 0;white-space:nowrap;color:#0f172a">
+            <span style="position:relative;display:inline-block;width:10px;height:8px;margin-right:6px;vertical-align:middle">
+              <span style="position:absolute;left:0;right:0;top:50%;height:2px;background:${row.averageColor};transform:translateY(-50%)"></span>
+              <span style="position:absolute;left:50%;top:50%;width:6px;height:6px;border-radius:9999px;background:${row.averageColor};transform:translate(-50%,-50%)"></span>
+            </span>
+            <span style="font-weight:500">${row.averageLabel}</span>
+          </td>
+          <td style="padding:3px 0 3px 10px;text-align:right;white-space:nowrap;color:#334155;font-weight:500">${avgValue}</td>
+        </tr>`
+            : "";
+
+        return `${pointRow}${averageRow}`;
+      })
+      .join("");
+
+    return `<div style="min-width:230px;max-height:min(70vh,420px);overflow-y:auto;background:#fff;border:1px solid #d1d5db;border-radius:8px;box-shadow:0 6px 16px rgba(15,23,42,0.14);padding:8px 10px;font-size:11px;line-height:1.35">
+      <div style="margin-bottom:6px;padding-bottom:6px;border-bottom:1px solid #e2e8f0;font-weight:700;color:#0f172a">${dateLabel}</div>
+      <table style="border-collapse:collapse;width:100%">${rowsHtml}</table>
+    </div>`;
+  };
+};
+
+/**
+ * Build PI tooltip formatter with the same visual direction as realtime chart.
+ */
+export const buildHistoryPiTooltipFormatter = ({
+  units,
+  period,
+}: {
+  units: string[];
+  period: MGHistoryPeriodType;
+}): Highcharts.TooltipFormatterCallbackFunction => {
+  return function historyPiTooltipFormatter() {
+    if (!this.points || this.points.length === 0) return false;
+
+    const timestamp = Number(this.x ?? this.points[0]?.x ?? Date.now());
+    const dateLabel = Highcharts.dateFormat(getTooltipDateFormat(period), timestamp);
+
+    const rowsHtml = this.points
+      .filter((tooltipPoint) => tooltipPoint.series.type !== "flags")
+      .map((tooltipPoint) => {
+        const series = tooltipPoint.series;
+        const yAxisIndex = Number(series.options.yAxis ?? 0);
+        const unit = units[yAxisIndex] ?? "";
+        const color = String(series.color ?? "#000000");
+        const value = toFiniteOrNull(tooltipPoint.y);
+        const displayValue = formatMetricWithUnit(value, unit);
+
+        return `<tr>
+          <td style="padding:3px 8px 3px 0;white-space:nowrap;color:#0f172a">
+            <span style="display:inline-block;width:8px;height:8px;border-radius:9999px;background:${color};margin-right:6px;vertical-align:middle"></span>
+            <span style="font-weight:600">${series.name}</span>
+          </td>
+          <td style="padding:3px 6px;text-align:right;white-space:nowrap;color:#334155;font-weight:500">${displayValue}</td>
+        </tr>`;
+      })
+      .join("");
+
+    if (!rowsHtml) return false;
+
+    return `<div style="min-width:240px;max-height:min(70vh,420px);overflow-y:auto;background:#fff;border:1px solid #e2e8f0;border-radius:10px;box-shadow:0 12px 24px rgba(15,23,42,0.16);padding:8px 10px;font-size:11px;line-height:1.35">
+      <div style="margin-bottom:6px;padding-bottom:6px;border-bottom:1px solid #e2e8f0;font-weight:700;color:#0f172a">${dateLabel}</div>
+      <table style="border-collapse:collapse;width:100%">${rowsHtml}</table>
+    </div>`;
+  };
 };
 
 export const getXAxisLabelFormats = (

@@ -29,14 +29,14 @@ export const AStat = ({
           }}
         />
       )}
-      <div>
+      <div className="h-full flex flex-col justify-between">
         {label && <StatLabel className={classNames?.label}>{label}</StatLabel>}
         {icon && (
           <StatIndicator variant="icon" color={color}>
             {Icon && <Icon />}
           </StatIndicator>
         )}
-        <Subtitle1 className={cn("min-h-8 text-foreground", classNames?.value)}>{value}</Subtitle1>
+        <Subtitle1 className={cn("text-foreground", classNames?.value)}>{value}</Subtitle1>
         {trendType && (
           <StatTrend trend={trendType}>
             {trendType === "up" && <ArrowUpIcon />}

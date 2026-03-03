@@ -2,7 +2,6 @@
 
 import React from "react";
 import { useTranslation } from "react-i18next";
-import { useMediaQuery } from "usehooks-ts";
 import { useShallow } from "zustand/shallow";
 
 import { OManagementGraphHistoryHeader } from "./o-management-graph-history-header";
@@ -37,8 +36,6 @@ interface Props {
 
 export const OManagementGraphHistory = ({ selectedPoints }: Props) => {
   const { t } = useTranslation("management-graph");
-  const isMobile = useMediaQuery("(max-width: 640px)");
-  const isPortrait = useMediaQuery("(orientation: portrait)");
 
   const { period, syncMode, zoomKey, setPeriod, setSyncMode, setZoomKey } = useMGHistoryStore(
     useShallow((state) => ({
@@ -88,18 +85,33 @@ export const OManagementGraphHistory = ({ selectedPoints }: Props) => {
       }),
     [period, labels, historyData, requestBody.keys, hasSelectedPoints],
   );
+
+  const [lastVisibleCharts, setLastVisibleCharts] = React.useState<{
+    hasAi: boolean;
+    hasPi: boolean;
+  }>({
+    hasAi: false,
+    hasPi: false,
+  });
+
   React.useEffect(() => {
     syncRef.current = syncMode === MGHistorySyncMode.SYNC;
   }, [syncMode]);
 
-  const reflowHistoryCharts = React.useCallback(() => {
-    aiChartRef.current?.chart?.reflow();
-    piChartRef.current?.chart?.reflow();
-  }, []);
+  React.useEffect(() => {
+    if (!historyData) return;
+    setLastVisibleCharts({
+      hasAi: chartData.hasAi,
+      hasPi: chartData.hasPi,
+    });
+  }, [historyData, chartData.hasAi, chartData.hasPi]);
 
-  const forceHorizontalAi = isMobile && isPortrait;
-  const forceHorizontalPi = isMobile && isPortrait;
-  const shouldShowLoadingChart = isLoading && hasSelectedPoints;
+  const hasAi = chartData.hasAi;
+  const hasPi = chartData.hasPi;
+  const isChartLoading = hasSelectedPoints && isLoading && !historyData;
+  const shouldShowAiChart =
+    hasAi || (isChartLoading && (lastVisibleCharts.hasAi || !lastVisibleCharts.hasPi));
+  const shouldShowPiChart = hasPi || (isChartLoading && lastVisibleCharts.hasPi);
 
   const handleSetExtremes = React.useCallback(
     (target: MGHistoryChartType) =>
@@ -143,11 +155,6 @@ export const OManagementGraphHistory = ({ selectedPoints }: Props) => {
   }, [zoomKey, handleResetZoom]);
 
   React.useEffect(() => {
-    if (!isMobile) return;
-    requestAnimationFrame(reflowHistoryCharts);
-  }, [isMobile, isPortrait, reflowHistoryCharts]);
-
-  React.useEffect(() => {
     setZoomKey(MGHistoryZoom.ALL);
   }, [period, setZoomKey]);
 
@@ -170,7 +177,7 @@ export const OManagementGraphHistory = ({ selectedPoints }: Props) => {
       />
       <OManagementGraphHistoryStats selectedPoints={selectedPoints} />
 
-      {(chartData.hasAi || shouldShowLoadingChart) && (
+      {shouldShowAiChart && (
         <Card className="p-0 border-0">
           <CardContent className="p-4 flex flex-col gap-0">
             <div className="flex items-center justify-between">
@@ -190,14 +197,14 @@ export const OManagementGraphHistory = ({ selectedPoints }: Props) => {
               data={chartData.ai}
               period={period}
               onSetExtremes={handleSetExtremes(MGHistoryChart.AI)}
-              forceHorizontal={forceHorizontalAi}
-              isLoading={isLoading}
+              hasPi={shouldShowPiChart}
+              isLoading={isChartLoading}
             />
           </CardContent>
         </Card>
       )}
 
-      {(chartData.hasPi || shouldShowLoadingChart) && (
+      {shouldShowPiChart && (
         <Card className="p-0 border-0">
           <CardContent className="p-4 flex flex-col gap-0">
             <div className="flex items-center justify-between">
@@ -217,8 +224,8 @@ export const OManagementGraphHistory = ({ selectedPoints }: Props) => {
               data={chartData.pi}
               period={period}
               onSetExtremes={handleSetExtremes(MGHistoryChart.PI)}
-              forceHorizontal={forceHorizontalPi}
-              isLoading={isLoading}
+              hasAi={shouldShowAiChart}
+              isLoading={isChartLoading}
             />
           </CardContent>
         </Card>

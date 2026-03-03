@@ -47,7 +47,7 @@ export const OManagementGraphHistoryHeader = ({
   return (
     <Card className="py-4 border-0">
       <CardContent className="px-4">
-        <div className="h-full flex flex-col gap-4  justify-between md:flex-row items-center max-sm:items-start">
+        <div className="h-full flex flex-col gap-4  justify-between md:flex-row items-center max-md:items-start">
           <MPointSelectPopup
             open={open}
             onOpenChange={setOpen}
