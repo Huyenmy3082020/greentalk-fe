@@ -6,7 +6,10 @@ import { useShallow } from "zustand/shallow";
 
 import { OManagementGraphHistoryHeader } from "./o-management-graph-history-header";
 import { OManagementGraphHistoryStats } from "./o-management-graph-history-stats";
-import { EMPTY_HISTORY_RESPONSE } from "./o-management-graph-history.constant";
+import {
+  EMPTY_HISTORY_RESPONSE,
+  HISTORY_ALL_RANGE_EPSILON,
+} from "./o-management-graph-history.constant";
 import {
   buildManagementHistoryCharts,
   buildManagementHistoryParams,
@@ -53,6 +56,12 @@ export const OManagementGraphHistory = ({ selectedPoints }: Props) => {
   const syncRef = React.useRef(syncMode === MGHistorySyncMode.SYNC);
   const syncToggleRef = React.useRef(false);
 
+  // Dùng Ref để hàm handleSetExtremes không bị phụ thuộc vào zoomKey state
+  const zoomKeyRef = React.useRef(zoomKey);
+  React.useEffect(() => {
+    zoomKeyRef.current = zoomKey;
+  }, [zoomKey]);
+
   const requestBody = React.useMemo(
     () => buildManagementHistoryParams(period, selectedPoints),
     [period, selectedPoints],
@@ -86,10 +95,7 @@ export const OManagementGraphHistory = ({ selectedPoints }: Props) => {
     [period, labels, historyData, requestBody.keys, hasSelectedPoints],
   );
 
-  const [lastVisibleCharts, setLastVisibleCharts] = React.useState<{
-    hasAi: boolean;
-    hasPi: boolean;
-  }>({
+  const [lastVisibleCharts, setLastVisibleCharts] = React.useState({
     hasAi: false,
     hasPi: false,
   });
@@ -106,67 +112,91 @@ export const OManagementGraphHistory = ({ selectedPoints }: Props) => {
     });
   }, [historyData, chartData.hasAi, chartData.hasPi]);
 
-  const hasAi = chartData.hasAi;
-  const hasPi = chartData.hasPi;
-  const isChartLoading = hasSelectedPoints && isLoading && !historyData;
-  const shouldShowAiChart =
-    hasAi || (isChartLoading && (lastVisibleCharts.hasAi || !lastVisibleCharts.hasPi));
-  const shouldShowPiChart = hasPi || (isChartLoading && lastVisibleCharts.hasPi);
-
   const handleSetExtremes = React.useCallback(
     (target: MGHistoryChartType) =>
-      function handleSetExtremes(this: Highcharts.Axis, e: Highcharts.AxisSetExtremesEventObject) {
-        if (!syncRef.current || syncToggleRef.current) {
-          syncToggleRef.current = false;
-          return;
+      function (this: Highcharts.Axis, e: Highcharts.AxisSetExtremesEventObject) {
+        // Nếu e.trigger undefined và đang sync -> bỏ qua để tránh loop
+        if (!e.trigger && syncToggleRef.current) return;
+
+        const rangeMin = Number(chartData.range.min);
+        const rangeMax = Number(chartData.range.max);
+
+        if (!Number.isFinite(rangeMin) || !Number.isFinite(rangeMax)) return;
+
+        const nextMin = e.min ?? rangeMin;
+        const nextMax = e.max ?? rangeMax;
+
+        // 1. Kiểm tra trạng thái Button Zoom "All"
+        const isAllRange =
+          Math.abs(nextMin - rangeMin) <= HISTORY_ALL_RANGE_EPSILON &&
+          Math.abs(nextMax - rangeMax) <= HISTORY_ALL_RANGE_EPSILON;
+
+        const nextZoomKey = isAllRange ? MGHistoryZoom.ALL : MGHistoryZoom.NONE;
+
+        if (zoomKeyRef.current !== nextZoomKey) {
+          setZoomKey(nextZoomKey);
         }
+
+        // 2. Đồng bộ các Chart
+        if (!syncRef.current) return;
+
         const otherChart =
           target === MGHistoryChart.AI ? piChartRef.current?.chart : aiChartRef.current?.chart;
-        if (!otherChart || e.min === undefined || e.max === undefined) return;
 
-        syncToggleRef.current = true;
-        otherChart.xAxis[0].setExtremes(e.min, e.max);
+        if (otherChart && e.min !== undefined && e.max !== undefined) {
+          syncToggleRef.current = true;
+          // Đồng bộ navigator và main axis
+          otherChart.xAxis[0].setExtremes(e.min, e.max, true, false);
+
+          requestAnimationFrame(() => {
+            syncToggleRef.current = false;
+          });
+        }
       },
-    [],
+    [chartData.range.max, chartData.range.min, setZoomKey],
+  );
+
+  const handleAiSetExtremes = React.useMemo(
+    () => handleSetExtremes(MGHistoryChart.AI),
+    [handleSetExtremes],
+  );
+  const handlePiSetExtremes = React.useMemo(
+    () => handleSetExtremes(MGHistoryChart.PI),
+    [handleSetExtremes],
   );
 
   const handleResetZoom = React.useCallback(() => {
     const { min, max } = chartData.range;
     if (min === undefined || max === undefined) return;
 
+    syncToggleRef.current = true;
     const aiChart = aiChartRef.current?.chart;
     const piChart = piChartRef.current?.chart;
 
-    if (aiChart) {
-      aiChart.xAxis[0].setExtremes(min, max, false);
-    }
-
-    if (piChart) {
-      piChart.xAxis[0].setExtremes(min, max, false);
-    }
+    // Set extremes đồng thời cho cả 2 để mượt hơn
+    aiChart?.xAxis[0].setExtremes(min, max, false);
+    piChart?.xAxis[0].setExtremes(min, max, false);
 
     aiChart?.redraw();
     piChart?.redraw();
+
+    requestAnimationFrame(() => {
+      syncToggleRef.current = false;
+    });
   }, [chartData.range]);
 
-  React.useEffect(() => {
-    if (zoomKey !== MGHistoryZoom.ALL) return;
-    handleResetZoom();
-  }, [zoomKey, handleResetZoom]);
-
+  // Cập nhật zoom khi đổi period
   React.useEffect(() => {
     setZoomKey(MGHistoryZoom.ALL);
   }, [period, setZoomKey]);
 
-  const zoomPeriods = React.useMemo(
-    () => [
-      {
-        key: MGHistoryZoom.ALL,
-        label: "All",
-      },
-    ],
-    [],
-  );
+  const zoomPeriods = React.useMemo(() => [{ key: MGHistoryZoom.ALL, label: "All" }], []);
+  const isChartLoading = hasSelectedPoints && isLoading && !historyData;
+
+  const shouldShowAiChart =
+    chartData.hasAi || (isChartLoading && (lastVisibleCharts.hasAi || !lastVisibleCharts.hasPi));
+  const shouldShowPiChart = chartData.hasPi || (isChartLoading && lastVisibleCharts.hasPi);
+
   return (
     <div className="flex flex-col gap-4">
       <OManagementGraphHistoryHeader
@@ -182,12 +212,11 @@ export const OManagementGraphHistory = ({ selectedPoints }: Props) => {
           <CardContent className="p-4 flex flex-col gap-0">
             <div className="flex items-center justify-between">
               <MTimePeriodSelector<MGHistoryZoomType>
-                key={zoomKey}
                 label={t("zoom")}
                 period={zoomKey}
                 onPeriodChange={(value) => {
                   setZoomKey(value);
-                  handleResetZoom();
+                  if (value === MGHistoryZoom.ALL) handleResetZoom();
                 }}
                 periods={zoomPeriods}
               />
@@ -196,9 +225,10 @@ export const OManagementGraphHistory = ({ selectedPoints }: Props) => {
               chartRef={aiChartRef}
               data={chartData.ai}
               period={period}
-              onSetExtremes={handleSetExtremes(MGHistoryChart.AI)}
+              onSetExtremes={handleAiSetExtremes}
               hasPi={shouldShowPiChart}
               isLoading={isChartLoading}
+              range={chartData.range}
             />
           </CardContent>
         </Card>
@@ -209,12 +239,11 @@ export const OManagementGraphHistory = ({ selectedPoints }: Props) => {
           <CardContent className="p-4 flex flex-col gap-0">
             <div className="flex items-center justify-between">
               <MTimePeriodSelector<MGHistoryZoomType>
-                key={zoomKey}
                 label={t("zoom")}
                 period={zoomKey}
                 onPeriodChange={(value) => {
                   setZoomKey(value);
-                  handleResetZoom();
+                  if (value === MGHistoryZoom.ALL) handleResetZoom();
                 }}
                 periods={zoomPeriods}
               />
@@ -223,9 +252,10 @@ export const OManagementGraphHistory = ({ selectedPoints }: Props) => {
               chartRef={piChartRef}
               data={chartData.pi}
               period={period}
-              onSetExtremes={handleSetExtremes(MGHistoryChart.PI)}
+              onSetExtremes={handlePiSetExtremes}
               hasAi={shouldShowAiChart}
               isLoading={isChartLoading}
+              range={chartData.range}
             />
           </CardContent>
         </Card>

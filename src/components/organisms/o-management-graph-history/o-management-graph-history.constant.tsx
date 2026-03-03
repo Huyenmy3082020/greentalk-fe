@@ -6,6 +6,7 @@ export const AI_CHART_HEIGHT = 560;
 export const PI_CHART_HEIGHT = 560;
 export const AI_CHART_HEIGHT_SPLIT = 280;
 export const PI_CHART_HEIGHT_SPLIT = 280;
+export const HISTORY_ALL_RANGE_EPSILON = 1000;
 export const OPPOSITE_ARR = [false, true, false, true, false];
 
 export const EMPTY_HISTORY_RESPONSE: MGHistoryResponse = {
