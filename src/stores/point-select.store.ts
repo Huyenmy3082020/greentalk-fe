@@ -41,10 +41,9 @@ export const usePointSelectStore = create<PointSelectStore>()(
         if (!currentScreenId) return false;
 
         set((state) => {
-          state.selectedPoints.push({
-            ...point,
-            isFavorite: true,
-          });
+          state.selectedPoints = [...state.selectedPoints, { ...point, isFavorite: true }].sort(
+            (a, b) => String(a.pointId).localeCompare(String(b.pointId)),
+          );
         });
 
         return true;

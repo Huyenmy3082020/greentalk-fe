@@ -8,12 +8,12 @@ import {
   AI_CHART_HEIGHT,
   AI_CHART_HEIGHT_SPLIT,
   AI_Y_AXIS_OFFSET,
-} from "./o-management-graph-history.constant";
+} from "./o-management-history.constant";
 import {
   adjustHistoryYAxisOffset,
   buildHistoryAiTooltipFormatter,
   getXAxisLabelFormats,
-} from "./o-management-graph-history.helper";
+} from "./o-management-history.helper";
 
 import type { MGHistoryChartOutput, MGHistoryPeriodType } from "@/types";
 import type HighchartsReact from "highcharts-react-official";

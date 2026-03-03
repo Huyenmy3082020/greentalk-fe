@@ -1,6 +1,6 @@
 import React from "react";
 
-import { buildPointLabel } from "./o-management-graph-history.helper";
+import { buildPointLabel } from "./o-management-history.helper";
 
 import type { DemandPointSelect } from "@/types";
 

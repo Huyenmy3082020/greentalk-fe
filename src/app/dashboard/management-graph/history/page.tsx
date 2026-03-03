@@ -1,7 +1,7 @@
 import React from "react";
 import { useShallow } from "zustand/shallow";
 
-import { OManagementGraphHistory } from "@/components/organisms/o-management-graph-history";
+import { OManagementGraphHistory } from "@/components/organisms/o-management-history/o-management-history";
 import { usePointSelectStore } from "@/stores";
 import { MenuId, type DemandPointSelect } from "@/types";
 const EMPTY_POINTS: DemandPointSelect[] = [];

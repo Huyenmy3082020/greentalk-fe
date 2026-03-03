@@ -1,9 +1,9 @@
 import { useTranslation } from "react-i18next";
 
-import { OManagementGraphHistoryHeader } from "./o-management-graph-history-header";
-import { OManagementGraphHistoryStats } from "./o-management-graph-history-stats";
 import { OManagementHistoryAiChart } from "./o-management-history-ai-chart";
+import { OManagementGraphHistoryHeader } from "./o-management-history-header";
 import { OManagementHistoryPiChart } from "./o-management-history-pi-chart";
+import { OManagementGraphHistoryStats } from "./o-management-history-stats";
 import { useManagementHistory } from "./use-management-history-data";
 
 import { MTimePeriodSelector } from "@/components/molecules/m-time-period-selector";

@@ -12,6 +12,7 @@ import type Highcharts from "highcharts/highstock";
 import { useMGRealTimeStore } from "@/stores";
 import {
   MGRealTimeChart,
+  MGRealTimePeriod,
   MGRealTimeSyncMode,
   MGRealTimeZoom,
   type MGRealTimeChartOutput,
@@ -22,14 +23,18 @@ import {
 type Props = {
   chartOutput: MGRealTimeChartOutput | null;
   isLoading?: boolean;
+  shouldShowAiChart: boolean;
+  shouldShowPiChart: boolean;
 };
 
 type ZoomApplyTrigger = "zoom-button" | "period-change" | "initial-load" | "language-change";
 
-type PendingZoomApplyState = {
+type PendingZoomApplyItem = {
   zoomKey: string;
   trigger: ZoomApplyTrigger;
 };
+
+type PendingZoomApplyState = Partial<Record<MGRealTimeChartType, PendingZoomApplyItem>>;
 
 /**
  * Calculate lower bound from a zoom option and max timestamp.
@@ -61,13 +66,18 @@ const getZoomRangeMin = (max: number, option: MGRealTimeZoomOption): number => {
 /**
  * Coordinate AI/PI charts and keep zoom + sync behavior consistent.
  */
-export const OManagementRealtimeChartContainer = ({ chartOutput, isLoading }: Props) => {
+export const OManagementRealtimeChartContainer = ({
+  chartOutput,
+  isLoading,
+  shouldShowAiChart,
+  shouldShowPiChart,
+}: Props) => {
   const { t, i18n } = useTranslation("management-graph");
   const aiChartRef = React.useRef<HighchartsReactRefObject | null>(null);
   const piChartRef = React.useRef<HighchartsReactRefObject | null>(null);
   const syncRef = React.useRef(true);
   const syncToggleRef = React.useRef(false);
-  const pendingZoomApplyRef = React.useRef<PendingZoomApplyState | null>(null);
+  const pendingZoomApplyRef = React.useRef<PendingZoomApplyState>({});
   const previousPeriodRef = React.useRef<string | null>(null);
   const previousLanguageRef = React.useRef<string | null>(null);
   const pendingLanguageDataReflowRef = React.useRef(false);
@@ -85,30 +95,26 @@ export const OManagementRealtimeChartContainer = ({ chartOutput, isLoading }: Pr
 
   const hasAi = Boolean(chartOutput?.hasAi);
   const hasPi = Boolean(chartOutput?.hasPi);
-  const [lastVisibleCharts, setLastVisibleCharts] = React.useState<{
-    hasAi: boolean;
-    hasPi: boolean;
-  }>({
-    hasAi: false,
-    hasPi: false,
-  });
-  const shouldShowAiChart =
-    hasAi ||
-    (Boolean(isLoading) && !chartOutput && (lastVisibleCharts.hasAi || !lastVisibleCharts.hasPi));
-  const shouldShowPiChart =
-    hasPi || (Boolean(isLoading) && !chartOutput && lastVisibleCharts.hasPi);
+  const [aiZoomKey, setAiZoomKey] = React.useState<string>(zoomKey);
+  const [piZoomKey, setPiZoomKey] = React.useState<string>(zoomKey);
+  const aiZoomKeyRef = React.useRef(aiZoomKey);
+  const piZoomKeyRef = React.useRef(piZoomKey);
+
+  React.useEffect(() => {
+    aiZoomKeyRef.current = aiZoomKey;
+  }, [aiZoomKey]);
+
+  React.useEffect(() => {
+    piZoomKeyRef.current = piZoomKey;
+  }, [piZoomKey]);
 
   React.useEffect(() => {
     syncRef.current = syncMode === MGRealTimeSyncMode.SYNC;
-  }, [syncMode]);
-
-  React.useEffect(() => {
-    if (!chartOutput) return;
-    setLastVisibleCharts({
-      hasAi: chartOutput.hasAi,
-      hasPi: chartOutput.hasPi,
-    });
-  }, [chartOutput]);
+    if (syncMode === MGRealTimeSyncMode.SYNC) {
+      setAiZoomKey(zoomKey);
+      setPiZoomKey(zoomKey);
+    }
+  }, [syncMode, zoomKey]);
 
   const zoomLabels = React.useMemo(
     () => ({
@@ -132,116 +138,179 @@ export const OManagementRealtimeChartContainer = ({ chartOutput, isLoading }: Pr
     piChartRef.current?.chart?.reflow();
   }, []);
 
+  const getZoomKeyByTarget = React.useCallback(
+    (target: MGRealTimeChartType): string =>
+      target === MGRealTimeChart.AI ? aiZoomKeyRef.current : piZoomKeyRef.current,
+    [],
+  );
+
+  const applyZoomKey = React.useCallback(
+    (target: MGRealTimeChartType, nextZoomKey: string) => {
+      if (syncRef.current) {
+        if (aiZoomKeyRef.current !== nextZoomKey) setAiZoomKey(nextZoomKey);
+        if (piZoomKeyRef.current !== nextZoomKey) setPiZoomKey(nextZoomKey);
+      } else if (target === MGRealTimeChart.AI) {
+        if (aiZoomKeyRef.current !== nextZoomKey) setAiZoomKey(nextZoomKey);
+      } else if (piZoomKeyRef.current !== nextZoomKey) {
+        setPiZoomKey(nextZoomKey);
+      }
+
+      setZoomKey(nextZoomKey);
+    },
+    [setZoomKey],
+  );
+
   /**
-   * Apply zoom preset to active chart and mirror to peer chart in unsynced mode.
+   * Apply zoom preset to target chart and mirror to peer chart when sync mode is active.
    */
   const applyZoomByKey = React.useCallback(
-    (nextZoomKey: string, trigger: ZoomApplyTrigger = "zoom-button"): boolean => {
+    (
+      target: MGRealTimeChartType,
+      nextZoomKey: string,
+      trigger: ZoomApplyTrigger = "zoom-button",
+    ): boolean => {
       if (zoomOptions.length === 0) return false;
 
       const option = zoomOptions.find((zoom) => zoom.key === nextZoomKey) ?? zoomOptions[0];
       const aiChart = aiChartRef.current?.chart;
       const piChart = piChartRef.current?.chart;
-      if ((hasAi && !aiChart) || (hasPi && !piChart)) return false;
+      const targetChart = target === MGRealTimeChart.AI ? aiChart : piChart;
+      const otherChart = target === MGRealTimeChart.AI ? piChart : aiChart;
+      if (!targetChart) return false;
 
-      const primaryChart = aiChart ?? piChart;
-      if (!primaryChart) return false;
-
-      const xAxis = primaryChart.xAxis[0] as Highcharts.Axis & {
+      const xAxis = targetChart.xAxis[0] as Highcharts.Axis & {
         dataMin?: number;
         dataMax?: number;
       };
 
-      const rangeMin = Number(chartOutput?.xRange.min ?? xAxis.dataMin ?? xAxis.min);
-      const rangeMax = Number(chartOutput?.xRange.max ?? xAxis.dataMax ?? xAxis.max ?? Date.now());
-      if (!Number.isFinite(rangeMin) || !Number.isFinite(rangeMax) || rangeMin >= rangeMax) {
+      const axisExtremes = xAxis.getExtremes();
+      const fullRangeMin = Number(
+        chartOutput?.xRange.min ?? axisExtremes.dataMin ?? xAxis.dataMin ?? axisExtremes.min,
+      );
+      const fullRangeMax = Number(
+        chartOutput?.xRange.max ?? axisExtremes.dataMax ?? xAxis.dataMax ?? axisExtremes.max,
+      );
+      if (
+        !Number.isFinite(fullRangeMin) ||
+        !Number.isFinite(fullRangeMax) ||
+        fullRangeMin >= fullRangeMax
+      ) {
         return false;
       }
 
-      const maxValue = rangeMax;
-      let minValue = getZoomRangeMin(maxValue, option);
-      minValue = Number.isFinite(minValue) ? Math.max(rangeMin, minValue) : Number.NaN;
-      if (minValue >= maxValue) minValue = rangeMin;
+      const currentAxisMax = Number(axisExtremes.max ?? xAxis.max);
+      const anchorMax =
+        trigger === "zoom-button" && Number.isFinite(currentAxisMax)
+          ? currentAxisMax
+          : fullRangeMax;
+
+      if (!Number.isFinite(anchorMax) || anchorMax <= fullRangeMin) return false;
+
+      const isLargestPreset = zoomOptions[zoomOptions.length - 1]?.key === option.key;
+      const shouldUseFullRange =
+        trigger === "zoom-button" && period === MGRealTimePeriod.TIME && isLargestPreset;
+
+      const maxValue = shouldUseFullRange ? fullRangeMax : Math.min(fullRangeMax, anchorMax);
+      let minValue = shouldUseFullRange ? fullRangeMin : getZoomRangeMin(maxValue, option);
+      minValue = Number.isFinite(minValue) ? Math.max(fullRangeMin, minValue) : Number.NaN;
+      if (minValue >= maxValue) minValue = fullRangeMin;
 
       if (!Number.isFinite(minValue) || !Number.isFinite(maxValue) || minValue >= maxValue) {
         return false;
       }
 
-      if (zoomKey !== option.key) {
-        setZoomKey(option.key);
+      applyZoomKey(target, option.key);
+
+      if (syncRef.current && otherChart) {
+        syncToggleRef.current = true;
       }
 
-      primaryChart.xAxis[0].setExtremes(minValue, maxValue, true, false, {
+      targetChart.xAxis[0].setExtremes(minValue, maxValue, true, false, {
         trigger,
         zoomKey: option.key,
       } as unknown as Highcharts.AxisSetExtremesEventObject);
 
-      if (!syncRef.current) {
-        const secondaryChart = primaryChart === aiChart ? piChart : aiChart;
-        secondaryChart?.xAxis[0].setExtremes(minValue, maxValue, true, false, {
-          trigger: `${trigger}-peer`,
+      if (syncRef.current && otherChart) {
+        otherChart.xAxis[0].setExtremes(minValue, maxValue, true, false, {
+          trigger: `${trigger}-sync`,
           zoomKey: option.key,
         } as unknown as Highcharts.AxisSetExtremesEventObject);
+
+        if (typeof window === "undefined") {
+          syncToggleRef.current = false;
+        } else {
+          window.requestAnimationFrame(() => {
+            syncToggleRef.current = false;
+          });
+        }
       }
 
       return true;
     },
-    [
-      chartOutput?.xRange.max,
-      chartOutput?.xRange.min,
-      hasAi,
-      hasPi,
-      setZoomKey,
-      zoomKey,
-      zoomOptions,
-    ],
+    [applyZoomKey, chartOutput?.xRange.max, chartOutput?.xRange.min, period, zoomOptions],
   );
 
   /**
-   * Run delayed zoom request when chart instance becomes available.
+   * Run delayed zoom request when a chart instance becomes available.
    */
   const flushPendingZoomApply = React.useCallback(
-    (phase: "load" | "redraw") => {
+    (target: MGRealTimeChartType, phase: "load" | "redraw") => {
       if (phase !== "load") return;
 
-      const pending = pendingZoomApplyRef.current;
+      const pending = pendingZoomApplyRef.current[target];
       if (!pending) return;
 
-      const applied = applyZoomByKey(pending.zoomKey, pending.trigger);
-      if (applied) pendingZoomApplyRef.current = null;
+      const applied = applyZoomByKey(target, pending.zoomKey, pending.trigger);
+      if (applied) {
+        delete pendingZoomApplyRef.current[target];
+      }
     },
     [applyZoomByKey],
   );
 
   const requestZoomApply = React.useCallback(
-    (nextZoomKey: string, trigger: ZoomApplyTrigger) => {
-      pendingZoomApplyRef.current = { zoomKey: nextZoomKey, trigger };
-      const applied = applyZoomByKey(nextZoomKey, trigger);
-      if (applied) pendingZoomApplyRef.current = null;
+    (target: MGRealTimeChartType, nextZoomKey: string, trigger: ZoomApplyTrigger) => {
+      pendingZoomApplyRef.current[target] = { zoomKey: nextZoomKey, trigger };
+      const applied = applyZoomByKey(target, nextZoomKey, trigger);
+      if (applied) {
+        delete pendingZoomApplyRef.current[target];
+      }
     },
     [applyZoomByKey],
   );
 
   const handleAiChartLifecycle = React.useCallback(
     (phase: "load" | "redraw") => {
-      flushPendingZoomApply(phase);
+      flushPendingZoomApply(MGRealTimeChart.AI, phase);
     },
     [flushPendingZoomApply],
   );
 
   const handlePiChartLifecycle = React.useCallback(
     (phase: "load" | "redraw") => {
-      flushPendingZoomApply(phase);
+      flushPendingZoomApply(MGRealTimeChart.PI, phase);
     },
     [flushPendingZoomApply],
   );
 
   React.useEffect(() => {
     if (zoomOptions.length === 0) return;
-    const exists = zoomOptions.some((option) => option.key === zoomKey);
-    if (exists) return;
+    const fallbackZoomKey = zoomOptions[0]?.key ?? "0";
+    const isValidZoomKey = (key: string) => zoomOptions.some((option) => option.key === key);
+    const normalizedZoomKey = isValidZoomKey(zoomKey) ? zoomKey : fallbackZoomKey;
 
-    setZoomKey(zoomOptions[0]?.key ?? "0");
+    if (!isValidZoomKey(zoomKey)) {
+      setZoomKey(fallbackZoomKey);
+    }
+
+    if (syncRef.current) {
+      if (aiZoomKeyRef.current !== normalizedZoomKey) setAiZoomKey(normalizedZoomKey);
+      if (piZoomKeyRef.current !== normalizedZoomKey) setPiZoomKey(normalizedZoomKey);
+      return;
+    }
+
+    if (!isValidZoomKey(aiZoomKeyRef.current)) setAiZoomKey(fallbackZoomKey);
+    if (!isValidZoomKey(piZoomKeyRef.current)) setPiZoomKey(fallbackZoomKey);
   }, [setZoomKey, zoomKey, zoomOptions]);
 
   React.useEffect(() => {
@@ -251,16 +320,34 @@ export const OManagementRealtimeChartContainer = ({ chartOutput, isLoading }: Pr
     if (previousPeriod === period) return;
     if (!chartOutput) return;
 
-    requestZoomApply(zoomKey, "period-change");
-  }, [chartOutput, period, requestZoomApply, zoomKey]);
+    if (hasAi) {
+      requestZoomApply(MGRealTimeChart.AI, getZoomKeyByTarget(MGRealTimeChart.AI), "period-change");
+    }
+    if (hasPi) {
+      requestZoomApply(MGRealTimeChart.PI, getZoomKeyByTarget(MGRealTimeChart.PI), "period-change");
+    }
+  }, [chartOutput, getZoomKeyByTarget, hasAi, hasPi, period, requestZoomApply]);
 
   React.useEffect(() => {
     const hasChartOutput = Boolean(chartOutput);
     if (hasChartOutput && !hadChartOutputRef.current) {
-      requestZoomApply(zoomKey, "initial-load");
+      if (hasAi) {
+        requestZoomApply(
+          MGRealTimeChart.AI,
+          getZoomKeyByTarget(MGRealTimeChart.AI),
+          "initial-load",
+        );
+      }
+      if (hasPi) {
+        requestZoomApply(
+          MGRealTimeChart.PI,
+          getZoomKeyByTarget(MGRealTimeChart.PI),
+          "initial-load",
+        );
+      }
     }
     hadChartOutputRef.current = hasChartOutput;
-  }, [chartOutput, requestZoomApply, zoomKey]);
+  }, [chartOutput, getZoomKeyByTarget, hasAi, hasPi, requestZoomApply]);
 
   React.useEffect(() => {
     const language = i18n.resolvedLanguage ?? i18n.language;
@@ -275,7 +362,20 @@ export const OManagementRealtimeChartContainer = ({ chartOutput, isLoading }: Pr
     pendingLanguageDataReflowRef.current = true;
 
     if (chartOutput) {
-      requestZoomApply(zoomKey, "language-change");
+      if (hasAi) {
+        requestZoomApply(
+          MGRealTimeChart.AI,
+          getZoomKeyByTarget(MGRealTimeChart.AI),
+          "language-change",
+        );
+      }
+      if (hasPi) {
+        requestZoomApply(
+          MGRealTimeChart.PI,
+          getZoomKeyByTarget(MGRealTimeChart.PI),
+          "language-change",
+        );
+      }
     }
 
     let frame1: number | null = null;
@@ -297,11 +397,13 @@ export const OManagementRealtimeChartContainer = ({ chartOutput, isLoading }: Pr
     };
   }, [
     chartOutput,
+    getZoomKeyByTarget,
+    hasAi,
+    hasPi,
     i18n.language,
     i18n.resolvedLanguage,
     reflowRealtimeCharts,
     requestZoomApply,
-    zoomKey,
   ]);
 
   React.useEffect(() => {
@@ -334,10 +436,8 @@ export const OManagementRealtimeChartContainer = ({ chartOutput, isLoading }: Pr
    */
   const handleSetExtremes = React.useCallback(
     (target: MGRealTimeChartType) => (event: Highcharts.AxisSetExtremesEventObject) => {
-      if (!syncRef.current || syncToggleRef.current) {
-        syncToggleRef.current = false;
-        return;
-      }
+      if (syncToggleRef.current) return;
+      if (!syncRef.current) return;
 
       const otherChart =
         target === MGRealTimeChart.AI ? piChartRef.current?.chart : aiChartRef.current?.chart;
@@ -347,6 +447,14 @@ export const OManagementRealtimeChartContainer = ({ chartOutput, isLoading }: Pr
       otherChart.xAxis[0].setExtremes(event.min, event.max, true, false, {
         trigger: "sync-peer",
       } as unknown as Highcharts.AxisSetExtremesEventObject);
+
+      if (typeof window === "undefined") {
+        syncToggleRef.current = false;
+      } else {
+        window.requestAnimationFrame(() => {
+          syncToggleRef.current = false;
+        });
+      }
     },
     [],
   );
@@ -361,10 +469,19 @@ export const OManagementRealtimeChartContainer = ({ chartOutput, isLoading }: Pr
   );
 
   const handleZoomChange = React.useCallback(
-    (nextZoomKey: string) => {
-      applyZoomByKey(nextZoomKey);
+    (target: MGRealTimeChartType) => (nextZoomKey: string) => {
+      applyZoomByKey(target, nextZoomKey);
     },
     [applyZoomByKey],
+  );
+
+  const handleAiZoomChange = React.useMemo(
+    () => handleZoomChange(MGRealTimeChart.AI),
+    [handleZoomChange],
+  );
+  const handlePiZoomChange = React.useMemo(
+    () => handleZoomChange(MGRealTimeChart.PI),
+    [handleZoomChange],
   );
 
   return (
@@ -373,6 +490,7 @@ export const OManagementRealtimeChartContainer = ({ chartOutput, isLoading }: Pr
         <OManagementRealtimeAiChart
           chartRef={aiChartRef}
           data={chartOutput?.ai ?? { series: [], yAxis: [], units: [] }}
+          xRange={chartOutput?.xRange ?? null}
           period={period}
           tickMode={tickMode}
           hasPi={shouldShowPiChart}
@@ -380,8 +498,8 @@ export const OManagementRealtimeChartContainer = ({ chartOutput, isLoading }: Pr
           onSetExtremes={handleAiSetExtremes}
           zoomLabel={zoomSelectorLabel}
           zoomOptions={zoomOptions}
-          zoomKey={zoomKey}
-          onZoomChange={handleZoomChange}
+          zoomKey={aiZoomKey}
+          onZoomChange={handleAiZoomChange}
           onChartLifecycle={handleAiChartLifecycle}
         />
       )}
@@ -390,14 +508,15 @@ export const OManagementRealtimeChartContainer = ({ chartOutput, isLoading }: Pr
         <OManagementRealtimePiChart
           chartRef={piChartRef}
           data={chartOutput?.pi ?? { series: [], yAxis: [], units: [] }}
+          xRange={chartOutput?.xRange ?? null}
           period={period}
           hasAi={shouldShowAiChart}
           isLoading={isLoading}
           onSetExtremes={handlePiSetExtremes}
           zoomLabel={zoomSelectorLabel}
           zoomOptions={zoomOptions}
-          zoomKey={zoomKey}
-          onZoomChange={handleZoomChange}
+          zoomKey={piZoomKey}
+          onZoomChange={handlePiZoomChange}
           onChartLifecycle={handlePiChartLifecycle}
         />
       )}

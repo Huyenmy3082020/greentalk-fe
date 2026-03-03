@@ -5,23 +5,39 @@ import { useManagementRealtimeData } from "./use-management-realtime-data";
 
 import type { DemandPointSelect } from "@/types";
 
+import HighchartsProvider from "@/providers/highcharts";
+
 interface Props {
   selectedPoints: DemandPointSelect[];
 }
 export const OManagementRealtime = ({ selectedPoints }: Props) => {
-  const { data, chartOutput, isChartLoading, isRefetching, refetchRealTime } =
-    useManagementRealtimeData({
-      selectedPoints,
-    });
+  const {
+    data,
+    chartOutput,
+    shouldShowAiChart,
+    shouldShowPiChart,
+    isChartLoading,
+    isRefetching,
+    refetchRealTime,
+  } = useManagementRealtimeData({
+    selectedPoints,
+  });
   return (
-    <div className="flex flex-col gap-4">
-      <OManagementRealtimeHeader
-        isLoading={isChartLoading}
-        isRefetching={isRefetching}
-        onRefetchRealTime={refetchRealTime}
-      />
-      <OManagementRealtimeStats data={data} />
-      <OManagementRealtimeChartContainer chartOutput={chartOutput} isLoading={isChartLoading} />
-    </div>
+    <HighchartsProvider>
+      <div className="flex flex-col gap-4">
+        <OManagementRealtimeHeader
+          isLoading={isChartLoading}
+          isRefetching={isRefetching}
+          onRefetchRealTime={refetchRealTime}
+        />
+        <OManagementRealtimeStats data={data} />
+        <OManagementRealtimeChartContainer
+          chartOutput={chartOutput}
+          shouldShowAiChart={shouldShowAiChart}
+          shouldShowPiChart={shouldShowPiChart}
+          isLoading={isChartLoading}
+        />
+      </div>
+    </HighchartsProvider>
   );
 };

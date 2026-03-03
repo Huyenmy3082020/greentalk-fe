@@ -109,6 +109,8 @@ export const OManagementRealtimeHeader = ({
                     onOpenChange={setOpen}
                     maxPointSelected={MAX_SELECTED_POINTS_MANAGEMENT}
                     disabled={isLoading || isRefetching || isLoadingGroupInfo}
+                    isFavorite
+                    onSelected={() => setView(MGRealTimeView.POINT)}
                   />
                 ),
               },

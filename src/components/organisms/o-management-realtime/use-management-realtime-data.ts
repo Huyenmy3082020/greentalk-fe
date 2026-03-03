@@ -321,6 +321,26 @@ export const useManagementRealtimeData = ({ selectedPoints }: Props) => {
 
   const isChartLoading = hasQueryTarget && isLoading && chartOutput === null;
   const isRefetching = hasQueryTarget && isFetching && !isLoading;
+  const hasAiChart = Boolean(chartOutput?.hasAi);
+  const hasPiChart = Boolean(chartOutput?.hasPi);
+
+  const [lastVisibleCharts, setLastVisibleCharts] = React.useState({
+    hasAi: false,
+    hasPi: false,
+  });
+
+  React.useEffect(() => {
+    if (!data) return;
+
+    setLastVisibleCharts({
+      hasAi: hasAiChart,
+      hasPi: hasPiChart,
+    });
+  }, [data, hasAiChart, hasPiChart]);
+
+  const shouldShowAiChart =
+    hasAiChart || (isChartLoading && (lastVisibleCharts.hasAi || !lastVisibleCharts.hasPi));
+  const shouldShowPiChart = hasPiChart || (isChartLoading && lastVisibleCharts.hasPi);
 
   return {
     data,
@@ -328,6 +348,8 @@ export const useManagementRealtimeData = ({ selectedPoints }: Props) => {
     tickMode,
     period,
     chartOutput,
+    shouldShowAiChart,
+    shouldShowPiChart,
     isChartLoading,
     isRefetching,
     refetchRealTime: refetch,
