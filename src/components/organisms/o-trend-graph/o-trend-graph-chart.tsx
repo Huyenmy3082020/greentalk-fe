@@ -25,6 +25,10 @@ export interface TrendSeriesConfig {
 
 interface OTrendGraphChartProps {
   seriesData: TrendSeriesConfig[];
+  /** Thời gian bắt đầu khung trục X từ API */
+  dataDateFrom?: string | null;
+  /** Thời gian kết thúc khung trục X từ API */
+  dataDateTo?: string | null;
 
   yGroupMode?: "point" | "unit";
   onYGroupModeChange?: (mode: "point" | "unit") => void;
@@ -163,6 +167,7 @@ const getTrendChartOptions = (
     max: undefined,
   },
   hiddenSeries: Set<number> = new Set(),
+  dummySeries: [number, null][] = [],
 ): Highcharts.Options => {
   // Tính minTickInterval và label format theo zoom level (declarative)
   // để tránh phải gọi xAxis.update() imperative (gây progressive shrinking)
@@ -227,10 +232,27 @@ const getTrendChartOptions = (
       stackDistance: 20,
     }));
 
-  const series: Highcharts.SeriesOptionsType[] = [...mainSeries, ...naSeries];
+  /** Dummy Series tàng hình để kéo căng trục X theo dataDateFrom/dataDateTo */
+  const dummySeriesConfig: Highcharts.SeriesOptionsType[] =
+    dummySeries.length > 0
+      ? [
+          {
+            type: "spline" as const,
+            name: "__dummy__",
+            data: dummySeries,
+            visible: false,
+            showInLegend: false,
+            enableMouseTracking: false,
+            yAxis: 0,
+          },
+        ]
+      : [];
 
-  // Check if any series has actual data points
-  const hasAnyData = seriesData.some((s) => s.data.length > 0 || s.naData.length > 0);
+  const series: Highcharts.SeriesOptionsType[] = [...mainSeries, ...naSeries, ...dummySeriesConfig];
+
+  // Check if any series has actual data points or Dummy Series frame
+  const hasAnyData =
+    seriesData.some((s) => s.data.length > 0 || s.naData.length > 0) || dummySeries.length > 0;
 
   return {
     chart: {
@@ -311,14 +333,14 @@ const getTrendChartOptions = (
         let html = `<span style="font-size:12px;font-weight:bold;display:block;margin-bottom:6px">${time}</span>`;
         html += '<table style="border-spacing:4px 2px">';
         points.forEach((p) => {
-          if (p.series.name.endsWith("N/A")) return;
+          if (p.series.name.endsWith("N/A") || p.series.name === "__dummy__") return;
           const matchedSeries = seriesData.find((s) => s.name === p.series.name);
           const unit = matchedSeries?.unit ?? "";
           const value = p.y !== null && p.y !== undefined ? String(p.y) : "N/A";
           html += `<tr>
             <td><span style="color:${p.series.color};font-size:14px">●</span></td>
             <td style="padding-right:12px;color:#475569;font-size:12px">${p.series.name}</td>
-            <td style="text-align:right;font-weight:500;font-size:12px">${value}${unit}</td>
+            <td style="text-align:right;font-weight:500;font-size:12px">${value} ${unit}</td>
           </tr>`;
         });
         html += "</table>";
@@ -367,6 +389,8 @@ const isValidNumber = (val: string): boolean => /^-?\d+(\.\d+)?$/.test(val.trim(
 
 export const OTrendGraphChart = ({
   seriesData,
+  dataDateFrom,
+  dataDateTo,
   yGroupMode = "point",
   onYGroupModeChange,
 }: OTrendGraphChartProps) => {
@@ -486,10 +510,59 @@ export const OTrendGraphChart = ({
    * Compute xAxis zoom range declaratively from seriesData timestamps.
    * This avoids imperative setExtremes() calls that cause additional layout recalculations.
    */
-  const xAxisZoomRange = useMemo(() => {
-    if (activeZoom === 0) return { min: undefined, max: undefined };
+  /**
+   * Parse API time string as UTC.
+   * "2026-03-03 14:11:00.0" → UTC epoch ms
+   */
+  const parseTimeAsUTC = useCallback(
+    (timeStr: string): number => new Date(timeStr.replace(" ", "T").replace(/\.0$/, "Z")).getTime(),
+    [],
+  );
 
-    // Find the maximum timestamp across all series
+  /** Timestamp đã parse của dataDateFrom/dataDateTo */
+  const frameTo = useMemo(
+    () => (dataDateTo ? parseTimeAsUTC(dataDateTo) : null),
+    [dataDateTo, parseTimeAsUTC],
+  );
+  const frameFrom = useMemo(
+    () => (dataDateFrom ? parseTimeAsUTC(dataDateFrom) : null),
+    [dataDateFrom, parseTimeAsUTC],
+  );
+
+  /**
+   * Dummy Series: 2 điểm tàng hình tại dataDateFrom và dataDateTo
+   * để kéo căng trục X theo khung thời gian từ API
+   */
+  const dummySeries: [number, null][] = useMemo(() => {
+    if (frameFrom !== null && frameTo !== null) {
+      return [
+        [frameFrom, null],
+        [frameTo, null],
+      ];
+    }
+    return [];
+  }, [frameFrom, frameTo]);
+
+  /**
+   * Compute xAxis zoom range dựa trên dataDateFrom/dataDateTo (Dummy Series frame).
+   * Zoom luôn neo bên phải tại dataDateTo, lùi về trái theo số phút.
+   * ALL → hiển thị toàn bộ từ dataDateFrom đến dataDateTo.
+   */
+  const xAxisZoomRange = useMemo(() => {
+    // Nếu có khung Dummy Series → dùng nó làm chuẩn
+    if (frameTo !== null && frameFrom !== null) {
+      if (activeZoom === 0) {
+        // ALL: hiển thị toàn bộ khung
+        return { min: frameFrom, max: frameTo };
+      }
+      return {
+        min: frameTo - activeZoom * 60 * 1000,
+        max: frameTo,
+      };
+    }
+
+    // Fallback: logic cũ khi không có dataDateFrom/dataDateTo
+    if (activeZoom === 0) return { min: undefined, max: undefined };
     let dataMax = 0;
     for (const s of seriesData) {
       for (const point of s.data) {
@@ -497,12 +570,11 @@ export const OTrendGraphChart = ({
       }
     }
     if (dataMax <= 0) return { min: undefined, max: undefined };
-
     return {
       min: dataMax - activeZoom * 60 * 1000,
       max: dataMax,
     };
-  }, [seriesData, activeZoom]);
+  }, [seriesData, activeZoom, frameFrom, frameTo]);
 
   /**
    * Single source of truth for chart options.
@@ -519,6 +591,7 @@ export const OTrendGraphChart = ({
         activeZoom,
         xAxisZoomRange,
         hiddenSeries,
+        dummySeries,
       ),
     [
       seriesData,
@@ -528,6 +601,7 @@ export const OTrendGraphChart = ({
       activeZoom,
       xAxisZoomRange,
       hiddenSeries,
+      dummySeries,
     ],
   );
 
@@ -535,8 +609,19 @@ export const OTrendGraphChart = ({
   const handleScaleModeChange = useCallback(
     (value: string) => {
       setScaleMode(value as "auto" | "manual");
+      // Reset only invalid fields, keep valid values
+      const { errors } = scaleForm.formState;
+      if (errors.maxValue) {
+        scaleForm.setValue("maxValue", "", { shouldValidate: false });
+        setMaxValue("");
+      }
+      if (errors.minValue) {
+        scaleForm.setValue("minValue", "", { shouldValidate: false });
+        setMinValue("");
+      }
+      scaleForm.clearErrors();
     },
-    [setScaleMode],
+    [setScaleMode, scaleForm, setMaxValue, setMinValue],
   );
 
   /** @param value - Dropdown value ("byPoint" | "byUnit") */
@@ -558,16 +643,16 @@ export const OTrendGraphChart = ({
 
   return (
     <div className="space-y-3">
-      <div className="flex items-end gap-4 flex-wrap justify-between rounded-lg border border-border bg-white px-5 py-4">
-        <div className="flex items-center gap-4">
+      <div className="flex items-start gap-4 flex-wrap justify-between rounded-lg border border-border bg-white px-5 py-4">
+        <div className="flex items-start gap-4">
           <ASelect
             label={t("scale")}
             options={scaleOptions}
             value={scaleMode}
             onChange={handleScaleModeChange}
             size="md"
-            className="w-[250px]"
-            classNames={{ wrapper: "w-auto" }}
+            className="lg:w-[250px] w-[150px]"
+            classNames={{ wrapper: "w-auto", label: "bg-white" }}
           />
           <Controller
             control={scaleForm.control}
@@ -579,13 +664,15 @@ export const OTrendGraphChart = ({
                   label={t("maxValue")}
                   variant="md"
                   className="w-[120px]"
-                  classNames={{ wrapper: "w-auto" }}
-                  maxLength={7}
+                  classNames={{ wrapper: "w-auto", label: "bg-white" }}
+                  // maxLength={7}
                   disabled={!isManual}
                   placeholder={isManual ? "Max" : ""}
                   aria-invalid={fieldState.invalid}
                 />
-                {fieldState.error && <AFieldError>{fieldState.error.message}</AFieldError>}
+                {fieldState.error && (
+                  <AFieldError className="!w-[120px]">{fieldState.error.message}</AFieldError>
+                )}
               </AField>
             )}
           />
@@ -593,30 +680,26 @@ export const OTrendGraphChart = ({
             control={scaleForm.control}
             name="minValue"
             render={({ field, fieldState }) => (
-              <div className="flex items-center gap-2">
-                <AField data-invalid={fieldState.invalid} className="gap-1 w-auto">
-                  <AInput
-                    {...field}
-                    label={t("minValue")}
-                    variant="md"
-                    className="w-[120px]"
-                    classNames={{ wrapper: "w-auto" }}
-                    maxLength={7}
-                    disabled={!isManual}
-                    placeholder={isManual ? "Min" : ""}
-                    aria-invalid={fieldState.invalid}
-                  />
-                </AField>
+              <AField data-invalid={fieldState.invalid} className="gap-1 w-auto">
+                <AInput
+                  {...field}
+                  label={t("minValue")}
+                  variant="md"
+                  className="w-[120px]"
+                  classNames={{ wrapper: "w-auto", label: "bg-white" }}
+                  // maxLength={7}
+                  disabled={!isManual}
+                  placeholder={isManual ? "Min" : ""}
+                  aria-invalid={fieldState.invalid}
+                />
                 {fieldState.error && (
-                  <AFieldError className="whitespace-nowrap">
-                    {fieldState.error.message}
-                  </AFieldError>
+                  <AFieldError className="!w-[120px]">{fieldState.error.message}</AFieldError>
                 )}
-              </div>
+              </AField>
             )}
           />
         </div>
-        <div className="flex-1 flex items-center justify-center">
+        <div className="flex-1 lg:flex items-center justify-center hidden">
           <div className="w-px h-[40px] bg-border" />
         </div>
         <ASelect
@@ -625,8 +708,8 @@ export const OTrendGraphChart = ({
           value={yGroupMode === "unit" ? "byUnit" : "byPoint"}
           onChange={handleGraduationChange}
           size="md"
-          className="w-[250px]"
-          classNames={{ wrapper: "w-auto" }}
+          className="lg:w-[250px] w-[150px]"
+          classNames={{ wrapper: "w-auto", label: "bg-white" }}
         />
       </div>
 

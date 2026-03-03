@@ -123,7 +123,7 @@ export function OGraphicScreen() {
               navigate(`${ROUTES.DASHBOARD.GRAPHIC.VIEW}?grid=${val}`);
             }}
             className="w-full"
-            clearable
+            classNames={{ label: "bg-white" }}
           />
         </div>
       </div>

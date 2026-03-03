@@ -55,6 +55,7 @@ export interface DemandGraphInfoCardsProps {
   viewImageChangeFlag?: string;
   predictedDemandAlertLevel?: number;
   isCurrentInstantWarning?: boolean;
+  isNewCycle?: boolean;
   unit?: string;
 }
 

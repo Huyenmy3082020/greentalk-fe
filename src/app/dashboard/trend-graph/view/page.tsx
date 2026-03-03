@@ -169,7 +169,14 @@ export default function TrendGraphPage() {
    * Shows pointName, lastValue + unitName, and color.
    */
   const dataCards = useMemo(() => {
-    if (!trendData?.listPointData?.length) return [];
+    if (!trendData?.listPointData?.length) {
+      /** Placeholder 8 cards khi chưa có data */
+      return Array.from({ length: 8 }, (_, i) => ({
+        label: "",
+        value: "",
+        color: SERIES_COLORS[i % SERIES_COLORS.length],
+      }));
+    }
     return trendData.listPointData.map((point, index) => ({
       label: point.pointName,
       value: point.lastValue
@@ -212,6 +219,8 @@ export default function TrendGraphPage() {
         seriesData={seriesData}
         yGroupMode={yGroupMode}
         onYGroupModeChange={setYGroupMode}
+        dataDateFrom={trendData?.dataDateFrom ?? null}
+        dataDateTo={trendData?.dataDateTo ?? null}
       />
     </div>
   );
