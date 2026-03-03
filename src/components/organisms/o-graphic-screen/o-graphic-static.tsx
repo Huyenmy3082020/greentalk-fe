@@ -1,23 +1,24 @@
 import { BuildTextStyle } from "./o-graphic-helper";
+import { LinkableGraphicWrapper } from "./o-graphic-screen-chart-render-link";
 
 import type { TextGraphicItem } from "@/types";
 
 interface StaticTextProps {
   data: TextGraphicItem;
-  onClick?: () => void;
 }
 
-export function StaticText({ data, onClick }: StaticTextProps) {
+export function StaticText({ data }: StaticTextProps) {
   return (
-    <div
-      onClick={onClick}
-      style={{
-        ...BuildTextStyle(data, false),
-        zIndex: data.stackingOrder ?? 0,
-        cursor: onClick ? "pointer" : "default",
-      }}
-    >
-      {data.textValue}
-    </div>
+    <LinkableGraphicWrapper linkId={data.linkId ?? undefined} zIndex={data.stackingOrder} isStatic>
+      <div
+        style={{
+          ...BuildTextStyle(data, false),
+          zIndex: data.stackingOrder ?? 0,
+          cursor: data.linkId ? "pointer" : "default",
+        }}
+      >
+        {data.textValue}
+      </div>
+    </LinkableGraphicWrapper>
   );
 }

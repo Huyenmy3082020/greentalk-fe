@@ -29,5 +29,16 @@
       "previousCumulativeDiff": "Giá trị tích lũy chênh lệch từ lần trước",
       "cumulative": "Giá trị tích lũy"
     }
+  },
+  "graph": {
+    "alert": {
+      "demandForecast": "Giá trị dự đoán nhu cầu",
+      "demandTarget": "Giá trị mục tiêu nhu cầu",
+      "average": "Trung bình",
+      "level1": "Mức độ cảnh báo 1",
+      "level2": "Mức độ cảnh báo 2",
+      "level3": "Mức độ cảnh báo 3",
+      "level4": "Mức độ cảnh báo 4"
+    }
   }
 }

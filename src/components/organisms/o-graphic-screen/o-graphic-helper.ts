@@ -290,3 +290,30 @@ export const getPointValueLabel = (valueType: number, t: TFunction): string => {
       return "";
   }
 };
+export const getAlertGraphValueLabel = (valueType: number, t: TFunction): string => {
+  switch (valueType) {
+    case 1:
+      return t("graph.alert.demandForecast");
+
+    case 2:
+      return t("graph.alert.demandTarget");
+
+    case 3:
+      return t("graph.alert.average");
+
+    case 5:
+      return t("graph.alert.level1");
+
+    case 6:
+      return t("graph.alert.level2");
+
+    case 7:
+      return t("graph.alert.level3");
+
+    case 8:
+      return t("graph.alert.level4");
+
+    default:
+      return "";
+  }
+};
