@@ -119,7 +119,7 @@ export const OManagementRealtimeHeader = ({
                 value: MGRealTimeView.GROUP,
                 disabled: groupOptions.length === 0,
                 renderItem: () => (
-                  <div className="flex-1 flex items-end gap-4">
+                  <div className="w-full flex-1 flex items-end gap-4 flex-col @4xl:flex-row">
                     <ASelect
                       label={t("pointGroup")}
                       placeholder={t("pointGroup")}

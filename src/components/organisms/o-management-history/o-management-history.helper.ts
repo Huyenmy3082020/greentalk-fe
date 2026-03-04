@@ -253,9 +253,9 @@ export const buildManagementHistoryCharts = ({
         id: context.key,
         title: {
           rotation: 0,
-          text: unit ? `(${unit})` : "",
+          text: unit ? `(${unit})` : "()",
           align: "low",
-          offset: 0,
+          offset: OPPOSITE_ARR[aiGraphIndex] ? 5 : 15,
           margin: 0,
           style: { color: averageColor, fontSize: "12px" },
         },
@@ -342,9 +342,9 @@ export const buildManagementHistoryCharts = ({
         gridLineWidth: 1,
         title: {
           rotation: 0,
-          text: unit ? `(${unit})` : "",
+          text: unit ? `(${unit})` : "()",
           align: "low",
-          offset: -15,
+          offset: OPPOSITE_ARR[piGraphIndex] ? 5 : 15,
           margin: 0,
           style: {
             color: graphColor,
