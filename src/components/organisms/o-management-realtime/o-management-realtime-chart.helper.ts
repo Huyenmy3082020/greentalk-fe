@@ -657,7 +657,7 @@ const createAiYAxis = (
 
   for (let index = 0; index < pointProperties.length; index += 1) {
     const pointProperty = pointProperties[index];
-    const unit = pointProperty.unitName ?? "";
+    const unit = pointProperty?.unitName;
     const color = colors[index] ?? "#000000";
 
     const shouldReuseAxis = yGroup && unitToAxisIndex.has(unit);
@@ -684,9 +684,9 @@ const createAiYAxis = (
       id: `ai-${index}`,
       title: {
         rotation: 0,
-        text: `(${unit})`,
+        text: unit ? `(${unit})` : "()",
         align: "low",
-        offset: -15,
+        offset: isOpposite ? 20 : 15,
         margin: 0,
         style: {
           color,
@@ -762,9 +762,9 @@ const createPiYAxis = (
       gridLineWidth: 1,
       title: {
         rotation: 0,
-        text: `(${unit})`,
+        text: unit ? `(${unit})` : "()",
         align: "low",
-        offset: -15,
+        offset: isOpposite ? 10 : 15,
         margin: 0,
         style: {
           color,

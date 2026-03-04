@@ -170,7 +170,6 @@ export const createRealtimeStockBaseOptions = ({
       },
     },
     candlestick: {
-      opacity: 0.5,
       dataGrouping: {
         enabled: true,
         approximation: "ohlc" as const,
