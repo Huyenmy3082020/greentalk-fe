@@ -1,4 +1,5 @@
 import type { DemandPointSelect } from "./point-select.types";
+import type { REALTIME_ZOOM_APPLY_TRIGGER } from "@/components/organisms/o-management-realtime/o-management-realtime.constant";
 
 export const MGRealTimePeriod = {
   TIME: "time",
@@ -393,4 +394,21 @@ export type MGRealTimeAiSeriesResult = {
 export type MGRealTimePiSeriesResult = {
   column: MGRealTimeLinePoint[];
   lostTimestamps: number[];
+};
+
+export type MGRealTimeZoomTrigger =
+  (typeof REALTIME_ZOOM_APPLY_TRIGGER)[keyof typeof REALTIME_ZOOM_APPLY_TRIGGER];
+
+export type MGRealTimePendingZoomApply = {
+  zoomKey: string;
+  trigger: MGRealTimeZoomTrigger;
+};
+
+export type PendingZoomApplyState = Partial<
+  Record<MGRealTimeChartType, MGRealTimePendingZoomApply>
+>;
+
+export type MGRealTimeVisibleAxisRange = {
+  min: number;
+  max: number;
 };
