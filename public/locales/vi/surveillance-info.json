@@ -1,0 +1,15 @@
+{
+  "title": "Danh sách giám sát",
+  "pointId": "ID điểm",
+  "pointKind": "Loại điểm",
+  "pointName": "Tên điểm",
+  "surveillanceControl": "Giám sát điều khiển",
+  "group": "Nhóm",
+  "pointType": "Loại điểm",
+  "messages": {
+    "deleteSuccess": "Đã xóa {{count}} điểm giám sát.",
+    "deletePartial": "Đã xóa {{success}} điểm, {{failed}} điểm thất bại.",
+    "deleteSkipped": "Bỏ qua {{count}} điểm vì không thể xóa.",
+    "deleteFailed": "Xóa điểm giám sát thất bại."
+  }
+}

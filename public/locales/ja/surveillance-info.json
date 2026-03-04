@@ -1,0 +1,15 @@
+{
+  "title": "監視一覧",
+  "pointId": "ポイントID",
+  "pointKind": "ポイント種別",
+  "pointName": "ポイント名称",
+  "surveillanceControl": "監視制御",
+  "group": "グループ",
+  "pointType": "ポイント種別",
+  "messages": {
+    "deleteSuccess": "{{count}}件の監視ポイントを削除しました。",
+    "deletePartial": "{{success}}件削除、{{failed}}件失敗しました。",
+    "deleteSkipped": "{{count}}件は削除対象外のためスキップしました。",
+    "deleteFailed": "監視ポイントの削除に失敗しました。"
+  }
+}

@@ -124,7 +124,9 @@
       "pointInfoUpdate": "ポイント更新",
       "cyclePatternList": "サイクルパターン一覧",
       "cyclePatternCreate": "サイクルパターン登録",
-      "cyclePatternEdit": "サイクルパターン更新"
+      "cyclePatternEdit": "サイクルパターン更新",
+      "surveillanceInfoList": "監視一覧",
+      "surveillanceInfoDetail": "監視詳細"
     }
   },
   "header": {

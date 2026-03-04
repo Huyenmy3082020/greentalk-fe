@@ -22,6 +22,7 @@ import type {
   PointGroupMainGroupsParams,
   PointRegisterListParams,
   MGRealTimeViewType,
+  SurveillanceInfoListRequest,
 } from "@/types";
 import type { AlarmFilterQuery } from "@/types/alarm.type";
 import type {
@@ -100,6 +101,10 @@ export const QUERY_KEYS = {
     GET_DETAIL: (pointId: string) => ["point-control", "detail", pointId] as const,
     GET_MONITORING: (pointId: string) => ["point-control", "monitoring", pointId] as const,
     GET_SETTINGS: (pointId: string) => ["point-control", "settings", pointId] as const,
+  },
+  SURVEILLANCE_INFO: {
+    GET_LIST: (payload?: SurveillanceInfoListRequest) =>
+      ["surveillance-info", "lists", { ...payload }] as const,
   },
   USER: {
     LIST: (filter?: UserFilter) => ["user", "list", { ...filter }] as const,

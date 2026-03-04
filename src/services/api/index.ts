@@ -21,3 +21,4 @@ export * from "./management-graph.service";
 export * from "./report-data.service.ts";
 export * from "./report-demand.service.ts";
 export * from "./database-construction.service.ts";
+export * from "./surveillance-info.service";
