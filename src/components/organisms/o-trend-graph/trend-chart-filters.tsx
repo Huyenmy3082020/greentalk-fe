@@ -2,6 +2,7 @@ import { Controller, type UseFormReturn } from "react-hook-form";
 import { useTranslation } from "react-i18next";
 
 import type { ScaleFormValues } from "./trend-chart-schema";
+import type { TrendYGroupMode } from "./trend-chart.types";
 
 import { AField, AFieldError } from "@/components/atoms/a-field";
 import { AInput } from "@/components/atoms/a-input/a-input";
@@ -11,7 +12,7 @@ interface TrendChartFiltersProps {
   scaleMode: string;
   isManual: boolean;
   scaleForm: UseFormReturn<ScaleFormValues>;
-  yGroupMode: "point" | "unit";
+  yGroupMode: TrendYGroupMode;
   onScaleModeChange: (value: string) => void;
   onScaleBlur: () => void;
   onGraduationChange: (value: string) => void;

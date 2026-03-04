@@ -11,7 +11,7 @@ import { createScaleSchema } from "./trend-chart-schema";
 import { TrendChartToolbar } from "./trend-chart-toolbar";
 import { ZOOM_OPTIONS, isValidNumber } from "./trend-chart.constants";
 
-import type { OTrendGraphChartProps } from "./trend-chart.types";
+import type { OTrendGraphChartProps, TrendScaleMode } from "./trend-chart.types";
 import type { z } from "zod";
 
 import { AChartWrapper } from "@/components/atoms/a-chart";
@@ -26,6 +26,7 @@ export const OTrendGraphChart = ({
   dataDateTo,
   yGroupMode = "point",
   onYGroupModeChange,
+  hasSelectedPoints = true,
 }: OTrendGraphChartProps) => {
   const { t } = useTranslation("trend-graph");
   const [hiddenSeries, setHiddenSeries] = useState<Set<number>>(new Set());
@@ -267,7 +268,7 @@ export const OTrendGraphChart = ({
   /** @param value - New scale mode ("auto" | "manual") */
   const handleScaleModeChange = useCallback(
     (value: string) => {
-      setScaleMode(value as "auto" | "manual");
+      setScaleMode(value as TrendScaleMode);
       // Reset only invalid fields, keep valid values
       const { errors } = scaleForm.formState;
       if (errors.maxValue) {
@@ -348,7 +349,7 @@ export const OTrendGraphChart = ({
           onToggleSeries={handleToggleSeries}
         />
 
-        {seriesData.length === 0 ? (
+        {!hasSelectedPoints || !seriesData.some((s) => s.data.length > 0) ? (
           <div
             className="w-full flex items-center justify-center rounded-lg border border-border bg-white"
             style={{ height: 420 }}
