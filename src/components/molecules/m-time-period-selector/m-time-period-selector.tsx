@@ -24,8 +24,8 @@ export function MTimePeriodSelector<T>({
   };
 
   return (
-    <div className="w-max flex items-center gap-4 p-1 bg-slate-100 rounded-[8px]">
-      {label && <Caption className="pl-3">{label}</Caption>}
+    <div className="w-max flex items-center gap-3 p-1 bg-slate-100 rounded-[8px]">
+      {label && <Caption className="pl-2">{label}</Caption>}
       <div className="flex gap-0 bg-gray-100 p-0.5 rounded-[4px]" aria-disabled={disabled}>
         {periods.map((period) => (
           <div

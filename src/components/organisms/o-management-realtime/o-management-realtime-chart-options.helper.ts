@@ -98,11 +98,6 @@ export const createRealtimeStockBaseOptions = ({
     marginRight,
     height: chartHeight,
     backgroundColor: "transparent",
-    zooming: {
-      mouseWheel: {
-        enabled: false,
-      },
-    },
     style: {
       fontFamily: "Noto Sans JP",
       fontSize: "16px",

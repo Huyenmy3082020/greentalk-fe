@@ -36,13 +36,16 @@ export const usePointSelectStore = create<PointSelectStore>()(
         });
       },
 
-      addPoint: (point: DemandPointSelect) => {
+      addPoint: (point: DemandPointSelect, sortType?: "string" | "number") => {
         const { currentScreenId } = get();
         if (!currentScreenId) return false;
 
         set((state) => {
           state.selectedPoints = [...state.selectedPoints, { ...point, isFavorite: true }].sort(
-            (a, b) => String(a.pointId).localeCompare(String(b.pointId)),
+            (a, b) =>
+              sortType === "number"
+                ? Number(a.pointId) - Number(b.pointId)
+                : String(a.pointId).localeCompare(String(b.pointId)),
           );
         });
 

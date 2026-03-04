@@ -6,8 +6,8 @@ export const AI_Y_AXIS_OFFSET = 45;
 export const PI_Y_AXIS_OFFSET = 45;
 export const AI_CHART_HEIGHT = 560;
 export const PI_CHART_HEIGHT = 560;
-export const AI_CHART_HEIGHT_SPLIT = 280;
-export const PI_CHART_HEIGHT_SPLIT = 280;
+export const AI_CHART_HEIGHT_SPLIT = 560;
+export const PI_CHART_HEIGHT_SPLIT = 560;
 export const HISTORY_ALL_RANGE_EPSILON = 1000;
 export const OPPOSITE_ARR = [false, true, false, true, false];
 

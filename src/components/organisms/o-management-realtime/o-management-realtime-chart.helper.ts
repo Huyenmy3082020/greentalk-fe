@@ -693,12 +693,6 @@ const createAiYAxis = (
         },
       },
       labels: {
-        formatter(): string {
-          const numericValue = Number(this.value);
-          if (!Number.isFinite(numericValue)) return "0";
-          return String(Object.is(numericValue, -0) ? 0 : numericValue);
-        },
-        reserveSpace: true,
         style: { color },
       },
       ...(zeroFlag ? { min: manualScale } : { softMin: 0 }),
@@ -771,12 +765,6 @@ const createPiYAxis = (
         },
       },
       labels: {
-        formatter(): string {
-          const numericValue = Number(this.value);
-          if (!Number.isFinite(numericValue)) return "0";
-          return String(Object.is(numericValue, -0) ? 0 : numericValue);
-        },
-        reserveSpace: true,
         style: { color },
       },
       min: 0,
@@ -1085,15 +1073,9 @@ const toFiniteOrNull = (value: unknown): number | null => {
   return Number.isFinite(numeric) ? numeric : null;
 };
 
-const formatMetricValue = (value: number | null): string => {
-  if (value === null) return "-";
-  const normalized = Object.is(value, -0) ? 0 : value;
-  return Highcharts.numberFormat(normalized, 2);
-};
-
 const formatMetricWithUnit = (value: number | null, unit: string): string => {
   if (value === null) return "-";
-  return `${formatMetricValue(value)}${unit}`;
+  return `${Highcharts.numberFormat(value, -1)}${unit}`;
 };
 
 /**
@@ -1233,7 +1215,7 @@ export const buildPiTooltipFormatter = (
             <span style="display:inline-block;width:8px;height:8px;border-radius:9999px;background:${color};margin-right:6px;vertical-align:middle"></span>
             <span style="font-weight:600">${series.name}</span>
           </td>
-          <td style="padding:3px 6px;text-align:right;white-space:nowrap;color:#334155"><b style="color:#0f172a">${Highcharts.numberFormat(value, 2)}</b>${unit}</td>
+          <td style="padding:3px 6px;text-align:right;white-space:nowrap;color:#334155"><b style="color:#0f172a">${Highcharts.numberFormat(value, -1)}</b>${unit}</td>
         </tr>`;
       })
       .join("");
