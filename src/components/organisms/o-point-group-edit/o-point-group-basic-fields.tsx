@@ -1,17 +1,16 @@
 import { Controller, type UseFormReturn } from "react-hook-form";
 import { useTranslation } from "react-i18next";
 
-import type { PointGroupFormData } from "@/types";
-
 import { AField, AFieldError } from "@/components/atoms/a-field";
 import { AInput } from "@/components/atoms/a-input";
 import { ARadioGroup } from "@/components/atoms/a-radio-group";
 import { ATextarea } from "@/components/atoms/a-textarea";
 import { Content1, Subtitle1 } from "@/components/atoms/a-typography";
+import { GroupTypeValue, type PointGroupEditModType, type PointGroupFormData } from "@/types";
 
 interface Props {
   form: UseFormReturn<PointGroupFormData>;
-  mode: "register" | "edit";
+  mode: PointGroupEditModType;
 }
 
 export const OPointGroupBasicFields = ({ form, mode }: Props) => {
@@ -20,7 +19,8 @@ export const OPointGroupBasicFields = ({ form, mode }: Props) => {
   const groupTypeValue = form.watch("groupType");
 
   /** Maps groupType value to its display label */
-  const groupTypeLabel = groupTypeValue === "main" ? t("fields.mainGroup") : t("fields.subGroup");
+  const groupTypeLabel =
+    groupTypeValue === GroupTypeValue.main ? t("fields.mainGroup") : t("fields.subGroup");
 
   return (
     <>
@@ -40,8 +40,16 @@ export const OPointGroupBasicFields = ({ form, mode }: Props) => {
                 value={field.value}
                 onValueChange={field.onChange}
                 items={[
-                  { id: "main", value: "main", label: t("fields.mainGroup") },
-                  { id: "sub", value: "sub", label: t("fields.subGroup") },
+                  {
+                    id: GroupTypeValue.main,
+                    value: GroupTypeValue.main,
+                    label: t("fields.mainGroup"),
+                  },
+                  {
+                    id: GroupTypeValue.sub,
+                    value: GroupTypeValue.sub,
+                    label: t("fields.subGroup"),
+                  },
                 ]}
                 className="grid-cols-2 gap-6 w-max!"
               />
