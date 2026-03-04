@@ -1,5 +1,6 @@
 "use client";
 
+import { useQueryClient } from "@tanstack/react-query";
 import * as React from "react";
 import { useTranslation } from "react-i18next";
 
@@ -15,6 +16,8 @@ import type { UseQueryStatesKeysMap, UseQueryStatesReturn } from "nuqs";
 
 import { ATable, type ATableRowAction } from "@/components/atoms/a-table";
 import { useTable } from "@/hooks";
+import { QUERY_KEYS } from "@/lib/configs";
+import { surveillanceInfoService } from "@/services/api";
 
 interface OSurveillanceInfoTableProps {
   data: SurveillanceInfo[];
@@ -29,6 +32,7 @@ export const OSurveillanceInfoTable = ({
   queryParams,
   setQueryParams,
 }: OSurveillanceInfoTableProps) => {
+  const queryClient = useQueryClient();
   const { t } = useTranslation("surveillance-info");
 
   const [openFilter, setOpenFilter] = React.useState<boolean>(false);
@@ -36,9 +40,20 @@ export const OSurveillanceInfoTable = ({
     null,
   );
 
+  const handlePrefetchDetail = React.useCallback(
+    (pointId: number) => {
+      queryClient.prefetchQuery({
+        queryKey: QUERY_KEYS.SURVEILLANCE_INFO.GET_DETAIL(pointId),
+        queryFn: () => surveillanceInfoService.getSurveillanceInfoDetail(pointId),
+      });
+    },
+    [queryClient],
+  );
+
   const columns = React.useMemo<ColumnDef<SurveillanceInfo>[]>(
-    () => getOSurveillanceInfoTableColumn({ t, setRowsAction }),
-    [t],
+    () =>
+      getOSurveillanceInfoTableColumn({ t, setRowsAction, onPrefetchDetail: handlePrefetchDetail }),
+    [t, handlePrefetchDetail],
   );
 
   const handleSetFilter = React.useCallback(

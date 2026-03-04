@@ -11,5 +11,49 @@
     "deletePartial": "Đã xóa {{success}} điểm, {{failed}} điểm thất bại.",
     "deleteSkipped": "Bỏ qua {{count}} điểm vì không thể xóa.",
     "deleteFailed": "Xóa điểm giám sát thất bại."
+  },
+  "detail": {
+    "title": "Thông tin giám sát chi tiết",
+    "invalidPointId": "Không tìm thấy thông tin điểm giám sát.",
+    "actions": {
+      "deleteSelected": "Xóa giám sát đã chọn"
+    },
+    "pointInfo": {
+      "pointId": "ID điểm",
+      "pointName": "Tên điểm",
+      "deviceName": "Thiết bị",
+      "measureType": "Loại đo"
+    },
+    "surveillanceTable": {
+      "title": "Danh sách cài đặt giám sát",
+      "select": "Chọn giám sát",
+      "surveillanceType": "Loại giám sát",
+      "surveillanceName": "Tên giám sát",
+      "desiredValue": "Giá trị mục tiêu",
+      "level1": "Cấp độ 1",
+      "level2": "Cấp độ 2",
+      "level3": "Cấp độ 3",
+      "level4": "Cấp độ 4",
+      "upperOccurrence": "Ngưỡng trên phát sinh",
+      "upperRecovery": "Ngưỡng trên phục hồi",
+      "lowerOccurrence": "Ngưỡng dưới phát sinh",
+      "lowerRecovery": "Ngưỡng dưới phục hồi",
+      "startTime": "Thời gian bắt đầu",
+      "endTime": "Thời gian kết thúc"
+    },
+    "alertTable": {
+      "title": "Lịch sử phát sinh cảnh báo",
+      "outbreakTime": "Thời điểm phát sinh",
+      "demandAnticipation": "Giá trị dự báo demand",
+      "alertValue": "Giá trị cảnh báo",
+      "alertType": "Loại cảnh báo",
+      "alertLevel": "Mức cảnh báo",
+      "restorationTime": "Thời điểm phục hồi"
+    },
+    "messages": {
+      "deleteSuccess": "Xóa cài đặt giám sát thành công.",
+      "deleteFailed": "Xóa cài đặt giám sát thất bại.",
+      "deleteNotSelected": "Vui lòng chọn một cài đặt giám sát để xóa."
+    }
   }
 }

@@ -23,6 +23,7 @@ import type {
   PointRegisterListParams,
   MGRealTimeViewType,
   SurveillanceInfoListRequest,
+  SurveillanceInfoAlertHistoryRequest,
 } from "@/types";
 import type { AlarmFilterQuery } from "@/types/alarm.type";
 import type {
@@ -105,6 +106,9 @@ export const QUERY_KEYS = {
   SURVEILLANCE_INFO: {
     GET_LIST: (payload?: SurveillanceInfoListRequest) =>
       ["surveillance-info", "lists", { ...payload }] as const,
+    GET_DETAIL: (pointId?: number) => ["surveillance-info", "detail", pointId] as const,
+    GET_ALERT_HISTORY: (payload?: SurveillanceInfoAlertHistoryRequest) =>
+      ["surveillance-info", "alert-history", { ...payload }] as const,
   },
   USER: {
     LIST: (filter?: UserFilter) => ["user", "list", { ...filter }] as const,

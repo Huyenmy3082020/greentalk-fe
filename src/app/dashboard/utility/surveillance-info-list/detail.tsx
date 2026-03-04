@@ -1,5 +1,5 @@
-import React from "react";
+import { OSurveillanceInfoDetail } from "@/components/organisms/o-surveillance-info-detail";
 
 export default function SurveillanceInfoDetailPage() {
-  return <div />;
+  return <OSurveillanceInfoDetail />;
 }

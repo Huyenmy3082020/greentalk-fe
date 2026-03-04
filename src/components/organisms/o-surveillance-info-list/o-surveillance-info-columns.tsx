@@ -1,4 +1,4 @@
-import { Trash2Icon } from "lucide-react";
+import { SquarePenIcon, Trash2Icon } from "lucide-react";
 import { Link } from "react-router";
 
 import type { SurveillanceInfo } from "@/types";
@@ -15,11 +15,13 @@ import { ROUTES, serializeUrl, TABLE_CONFIG } from "@/lib/configs";
 interface GetOSurveillanceInfoTableColumnProps {
   t: TFunction;
   setRowsAction: (rowsAction: ATableRowAction<SurveillanceInfo>) => void;
+  onPrefetchDetail: (pointId: number) => void;
 }
 
 export const getOSurveillanceInfoTableColumn = ({
   t,
   setRowsAction,
+  onPrefetchDetail,
 }: GetOSurveillanceInfoTableColumnProps): ColumnDef<SurveillanceInfo>[] => {
   return [
     {
@@ -73,7 +75,30 @@ export const getOSurveillanceInfoTableColumn = ({
       header: ({ column }) => <ATableColumnHeader column={column} label={t("pointName")} />,
       enableColumnFilter: true,
       enableHiding: false,
-      cell: ({ cell }) => cell.getValue<SurveillanceInfo["pointName"]>() ?? TABLE_CONFIG.cellEmpty,
+      cell: ({ cell, row }) => {
+        const pointName = cell.getValue<SurveillanceInfo["pointName"]>() ?? TABLE_CONFIG.cellEmpty;
+        const pointId = row.original.pointId;
+
+        return (
+          <div className="flex items-center justify-between gap-2">
+            <span className="truncate" title={pointName}>
+              {pointName}
+            </span>
+
+            {pointId > 0 && (
+              <Link
+                to={serializeUrl(ROUTES.DASHBOARD.UTILITY.SURVEILLANCE_INFO_DETAIL, {
+                  pid: String(pointId),
+                })}
+                onMouseEnter={() => onPrefetchDetail(pointId)}
+                onClick={(event) => event.stopPropagation()}
+              >
+                <SquarePenIcon className="size-5 text-primary" />
+              </Link>
+            )}
+          </div>
+        );
+      },
       maxSize: 320,
     },
     {

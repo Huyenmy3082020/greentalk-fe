@@ -11,5 +11,49 @@
     "deletePartial": "{{success}}件削除、{{failed}}件失敗しました。",
     "deleteSkipped": "{{count}}件は削除対象外のためスキップしました。",
     "deleteFailed": "監視ポイントの削除に失敗しました。"
+  },
+  "detail": {
+    "title": "監視詳細",
+    "invalidPointId": "監視ポイント情報が見つかりません。",
+    "actions": {
+      "deleteSelected": "選択した監視を削除"
+    },
+    "pointInfo": {
+      "pointId": "ポイントID",
+      "pointName": "ポイント名称",
+      "deviceName": "機器",
+      "measureType": "計測種類"
+    },
+    "surveillanceTable": {
+      "title": "監視設定一覧",
+      "select": "監視設定を選択",
+      "surveillanceType": "監視種別",
+      "surveillanceName": "監視名称",
+      "desiredValue": "目標値",
+      "level1": "軽注意報",
+      "level2": "重注意報",
+      "level3": "軽警報",
+      "level4": "重警報",
+      "upperOccurrence": "上限発生値",
+      "upperRecovery": "上限復旧値",
+      "lowerOccurrence": "下限発生値",
+      "lowerRecovery": "下限復旧値",
+      "startTime": "開始時刻",
+      "endTime": "終了時刻"
+    },
+    "alertTable": {
+      "title": "警報発生情報",
+      "outbreakTime": "発生時刻",
+      "demandAnticipation": "デマンド予想値",
+      "alertValue": "警報発生値",
+      "alertType": "警報タイプ",
+      "alertLevel": "警報レベル",
+      "restorationTime": "復旧時刻"
+    },
+    "messages": {
+      "deleteSuccess": "監視設定を削除しました。",
+      "deleteFailed": "監視設定の削除に失敗しました。",
+      "deleteNotSelected": "削除する監視設定を選択してください。"
+    }
   }
 }
