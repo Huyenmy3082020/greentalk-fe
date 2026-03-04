@@ -23,7 +23,7 @@ export const AStat = ({
     <Stat className={cn("min-h-[68px] max-h-fit", className)}>
       {lineColor && (
         <div
-          className="w-1 h-full rounded-full"
+          className="min-w-1 h-full rounded-full"
           style={{
             backgroundColor: lineColor,
           }}
@@ -33,7 +33,7 @@ export const AStat = ({
         {label && (
           <StatLabel
             className={cn(
-              "text-sm font-medium leading-[20px] tracking-[1.25px]",
+              "text-sm font-medium leading-[20px] tracking-[1.25px] line-clamp-2",
               classNames?.label,
             )}
           >

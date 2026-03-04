@@ -21,7 +21,7 @@ export * from "./point-select.types";
 export * from "./graphic.type";
 export * from "./comparison-date.types";
 export * from "./demand.types";
-export * from "./management-graph-history.types";
+export * from "./management-history.types";
 export * from "./management-realtime.types";
 export * from "./trend.types";
 export * from "./daily-report.type";

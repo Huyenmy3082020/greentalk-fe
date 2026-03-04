@@ -27,9 +27,9 @@ export const getPointSelectPopupColumns = ({
       enableColumnFilter: true,
       enableHiding: false,
       cell: ({ cell }) => (
-        <div className="w-[80px]">{cell.getValue<DemandPointSelect["pointId"]>()}</div>
+        <div className="w-10">{cell.getValue<DemandPointSelect["pointId"]>()}</div>
       ),
-      maxSize: 120,
+      maxSize: 100,
     },
     {
       id: "pointName",
@@ -39,7 +39,7 @@ export const getPointSelectPopupColumns = ({
         const pointName = cell.getValue<DemandPointSelect["pointName"]>();
         return (
           <div className="flex justify-between">
-            <span className="truncate" title={pointName}>
+            <span className="max-w-28 truncate" title={pointName}>
               {pointName}
             </span>
           </div>

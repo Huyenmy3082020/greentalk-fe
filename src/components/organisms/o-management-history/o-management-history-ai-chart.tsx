@@ -103,7 +103,6 @@ export const OManagementHistoryAiChart = React.memo(function OManagementHistoryA
         spacingTop: 12,
         height: chartHeight,
         backgroundColor: "transparent",
-        zooming: { mouseWheel: { enabled: false } },
       },
       navigator: { enabled: true },
       scrollbar: { enabled: true },

@@ -93,7 +93,7 @@ export const OManagementRealtimeHeader = ({
   }, [groupOptions, setGroupId]);
 
   return (
-    <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+    <div className="grid grid-cols-1 @4xl:grid-cols-2 gap-4">
       <Card className="border-0 py-4">
         <CardContent className="px-4">
           <ARadioGroup
@@ -120,26 +120,22 @@ export const OManagementRealtimeHeader = ({
                 value: MGRealTimeView.GROUP,
                 disabled: groupOptions.length === 0,
                 renderItem: () => (
-                  <div className="flex-1 grid grid-cols-5 items-end gap-4">
-                    <div className="col-span-3">
-                      <ASelect
-                        label={t("pointGroup")}
-                        placeholder={t("pointGroup")}
-                        options={groupOptions}
-                        value={groupId}
-                        onChange={(value: string) => handleChangeGroupId(value)}
-                        disabled={isLoading || isRefetching || isLoadingGroupInfo}
-                        className="bg-white"
-                      />
-                    </div>
-                    <div className="col-span-2">
-                      <AButton
-                        onClick={handleUpdateData}
-                        disabled={isLoading || isRefetching || isLoadingGroupInfo}
-                      >
-                        {t("button.update", { ns: "common" })}
-                      </AButton>
-                    </div>
+                  <div className="flex-1 flex items-end gap-4">
+                    <ASelect
+                      label={t("pointGroup")}
+                      placeholder={t("pointGroup")}
+                      options={groupOptions}
+                      value={groupId}
+                      onChange={(value: string) => handleChangeGroupId(value)}
+                      disabled={isLoading || isRefetching || isLoadingGroupInfo}
+                      className="bg-white"
+                    />
+                    <AButton
+                      onClick={handleUpdateData}
+                      disabled={isLoading || isRefetching || isLoadingGroupInfo}
+                    >
+                      {t("button.update", { ns: "common" })}
+                    </AButton>
                   </div>
                 ),
               },
@@ -152,7 +148,7 @@ export const OManagementRealtimeHeader = ({
       </Card>
 
       <Card className="border-0 py-4">
-        <CardContent className="px-4 flex flex-row lg:flex-col gap-4">
+        <CardContent className="px-4 flex flex-row @4xl:flex-col gap-4">
           <MTimePeriodSelector<MGRealTimePeriodType>
             label={t("displayType")}
             period={period}

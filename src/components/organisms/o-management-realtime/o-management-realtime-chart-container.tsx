@@ -3,8 +3,21 @@ import { useTranslation } from "react-i18next";
 import { useShallow } from "zustand/shallow";
 
 import { OManagementRealtimeAiChart } from "./o-management-realtime-ai-chart";
+import {
+  getAxisExtremesFromEvent,
+  getResolvedVisibleAxisRange,
+  getSetExtremesTrigger,
+  getZoomRangeMin,
+  isRangeMatchingZoomOption,
+  isUserZoomTrigger,
+} from "./o-management-realtime-chart-container.helper";
 import { getZoomOptions } from "./o-management-realtime-chart.helper";
 import { OManagementRealtimePiChart } from "./o-management-realtime-pi-chart";
+import {
+  REALTIME_SET_EXTREMES_TRIGGER,
+  REALTIME_ZOOM_APPLY_TRIGGER,
+  REALTIME_ZOOM_SYNC_TRIGGER_SUFFIX,
+} from "./o-management-realtime.constant";
 
 import type { HighchartsReactRefObject } from "@highcharts/react";
 import type Highcharts from "highcharts/highstock";
@@ -14,58 +27,18 @@ import {
   MGRealTimeChart,
   MGRealTimePeriod,
   MGRealTimeSyncMode,
-  MGRealTimeZoom,
   type MGRealTimeChartOutput,
   type MGRealTimeChartType,
-  type MGRealTimeZoomOption,
+  type PendingZoomApplyState,
+  type MGRealTimeZoomTrigger,
 } from "@/types";
 
-type Props = {
+export type Props = {
   chartOutput: MGRealTimeChartOutput | null;
   isLoading?: boolean;
   shouldShowAiChart: boolean;
   shouldShowPiChart: boolean;
 };
-
-type ZoomApplyTrigger = "zoom-button" | "period-change" | "initial-load" | "language-change";
-
-type PendingZoomApplyItem = {
-  zoomKey: string;
-  trigger: ZoomApplyTrigger;
-};
-
-type PendingZoomApplyState = Partial<Record<MGRealTimeChartType, PendingZoomApplyItem>>;
-
-/**
- * Calculate lower bound from a zoom option and max timestamp.
- */
-const getZoomRangeMin = (max: number, option: MGRealTimeZoomOption): number => {
-  const target = new Date(max);
-
-  if (option.type === MGRealTimeZoom.MINUTE) {
-    target.setMinutes(target.getMinutes() - option.count);
-    return target.getTime();
-  }
-  if (option.type === MGRealTimeZoom.DAY) {
-    target.setDate(target.getDate() - option.count);
-    return target.getTime();
-  }
-  if (option.type === MGRealTimeZoom.WEEK) {
-    target.setDate(target.getDate() - option.count * 7);
-    return target.getTime();
-  }
-  if (option.type === MGRealTimeZoom.MONTH) {
-    target.setMonth(target.getMonth() - option.count);
-    return target.getTime();
-  }
-
-  target.setFullYear(target.getFullYear() - option.count);
-  return target.getTime();
-};
-
-/**
- * Coordinate AI/PI charts and keep zoom + sync behavior consistent.
- */
 export const OManagementRealtimeChartContainer = ({
   chartOutput,
   isLoading,
@@ -160,6 +133,43 @@ export const OManagementRealtimeChartContainer = ({
     [setZoomKey],
   );
 
+  const deactivateZoomPreset = React.useCallback((target: MGRealTimeChartType) => {
+    const shouldClearAi = syncRef.current || target === MGRealTimeChart.AI;
+    const shouldClearPi = syncRef.current || target === MGRealTimeChart.PI;
+
+    if (shouldClearAi && aiZoomKeyRef.current !== "") setAiZoomKey("");
+    if (shouldClearPi && piZoomKeyRef.current !== "") setPiZoomKey("");
+  }, []);
+
+  const isRangeMatchingActiveZoom = React.useCallback(
+    (target: MGRealTimeChartType, event: Highcharts.AxisSetExtremesEventObject): boolean => {
+      const activeZoomKey = getZoomKeyByTarget(target);
+      if (!activeZoomKey) return true;
+
+      const activeZoomOption = zoomOptions.find((option) => option.key === activeZoomKey);
+      if (!activeZoomOption) return true;
+
+      const nextRange = getResolvedVisibleAxisRange(event);
+      if (!nextRange) return true;
+
+      const axisExtremes = getAxisExtremesFromEvent(event);
+      const rawFullRangeMin = Number(chartOutput?.xRange.min ?? axisExtremes?.dataMin);
+      const rawFullRangeMax = Number(chartOutput?.xRange.max ?? axisExtremes?.dataMax);
+      const fullRangeMin = Number.isFinite(rawFullRangeMin) ? rawFullRangeMin : null;
+      const fullRangeMax = Number.isFinite(rawFullRangeMax) ? rawFullRangeMax : null;
+
+      return isRangeMatchingZoomOption({
+        activeZoomOption,
+        nextRange,
+        fullRangeMin,
+        fullRangeMax,
+        period,
+        zoomOptions,
+      });
+    },
+    [chartOutput?.xRange.max, chartOutput?.xRange.min, getZoomKeyByTarget, period, zoomOptions],
+  );
+
   /**
    * Apply zoom preset to target chart and mirror to peer chart when sync mode is active.
    */
@@ -167,7 +177,7 @@ export const OManagementRealtimeChartContainer = ({
     (
       target: MGRealTimeChartType,
       nextZoomKey: string,
-      trigger: ZoomApplyTrigger = "zoom-button",
+      trigger: MGRealTimeZoomTrigger = REALTIME_ZOOM_APPLY_TRIGGER.ZOOM_BUTTON,
     ): boolean => {
       if (zoomOptions.length === 0) return false;
 
@@ -200,7 +210,7 @@ export const OManagementRealtimeChartContainer = ({
 
       const currentAxisMax = Number(axisExtremes.max ?? xAxis.max);
       const anchorMax =
-        trigger === "zoom-button" && Number.isFinite(currentAxisMax)
+        trigger === REALTIME_ZOOM_APPLY_TRIGGER.ZOOM_BUTTON && Number.isFinite(currentAxisMax)
           ? currentAxisMax
           : fullRangeMax;
 
@@ -208,7 +218,9 @@ export const OManagementRealtimeChartContainer = ({
 
       const isLargestPreset = zoomOptions[zoomOptions.length - 1]?.key === option.key;
       const shouldUseFullRange =
-        trigger === "zoom-button" && period === MGRealTimePeriod.TIME && isLargestPreset;
+        trigger === REALTIME_ZOOM_APPLY_TRIGGER.ZOOM_BUTTON &&
+        period === MGRealTimePeriod.TIME &&
+        isLargestPreset;
 
       const maxValue = shouldUseFullRange ? fullRangeMax : Math.min(fullRangeMax, anchorMax);
       let minValue = shouldUseFullRange ? fullRangeMin : getZoomRangeMin(maxValue, option);
@@ -232,7 +244,7 @@ export const OManagementRealtimeChartContainer = ({
 
       if (syncRef.current && otherChart) {
         otherChart.xAxis[0].setExtremes(minValue, maxValue, true, false, {
-          trigger: `${trigger}-sync`,
+          trigger: `${trigger}${REALTIME_ZOOM_SYNC_TRIGGER_SUFFIX}`,
           zoomKey: option.key,
         } as unknown as Highcharts.AxisSetExtremesEventObject);
 
@@ -269,7 +281,7 @@ export const OManagementRealtimeChartContainer = ({
   );
 
   const requestZoomApply = React.useCallback(
-    (target: MGRealTimeChartType, nextZoomKey: string, trigger: ZoomApplyTrigger) => {
+    (target: MGRealTimeChartType, nextZoomKey: string, trigger: MGRealTimeZoomTrigger) => {
       pendingZoomApplyRef.current[target] = { zoomKey: nextZoomKey, trigger };
       const applied = applyZoomByKey(target, nextZoomKey, trigger);
       if (applied) {
@@ -321,10 +333,18 @@ export const OManagementRealtimeChartContainer = ({
     if (!chartOutput) return;
 
     if (hasAi) {
-      requestZoomApply(MGRealTimeChart.AI, getZoomKeyByTarget(MGRealTimeChart.AI), "period-change");
+      requestZoomApply(
+        MGRealTimeChart.AI,
+        getZoomKeyByTarget(MGRealTimeChart.AI),
+        REALTIME_ZOOM_APPLY_TRIGGER.PERIOD_CHANGE,
+      );
     }
     if (hasPi) {
-      requestZoomApply(MGRealTimeChart.PI, getZoomKeyByTarget(MGRealTimeChart.PI), "period-change");
+      requestZoomApply(
+        MGRealTimeChart.PI,
+        getZoomKeyByTarget(MGRealTimeChart.PI),
+        REALTIME_ZOOM_APPLY_TRIGGER.PERIOD_CHANGE,
+      );
     }
   }, [chartOutput, getZoomKeyByTarget, hasAi, hasPi, period, requestZoomApply]);
 
@@ -335,14 +355,14 @@ export const OManagementRealtimeChartContainer = ({
         requestZoomApply(
           MGRealTimeChart.AI,
           getZoomKeyByTarget(MGRealTimeChart.AI),
-          "initial-load",
+          REALTIME_ZOOM_APPLY_TRIGGER.INITIAL_LOAD,
         );
       }
       if (hasPi) {
         requestZoomApply(
           MGRealTimeChart.PI,
           getZoomKeyByTarget(MGRealTimeChart.PI),
-          "initial-load",
+          REALTIME_ZOOM_APPLY_TRIGGER.INITIAL_LOAD,
         );
       }
     }
@@ -366,14 +386,14 @@ export const OManagementRealtimeChartContainer = ({
         requestZoomApply(
           MGRealTimeChart.AI,
           getZoomKeyByTarget(MGRealTimeChart.AI),
-          "language-change",
+          REALTIME_ZOOM_APPLY_TRIGGER.LANGUAGE_CHANGE,
         );
       }
       if (hasPi) {
         requestZoomApply(
           MGRealTimeChart.PI,
           getZoomKeyByTarget(MGRealTimeChart.PI),
-          "language-change",
+          REALTIME_ZOOM_APPLY_TRIGGER.LANGUAGE_CHANGE,
         );
       }
     }
@@ -436,6 +456,11 @@ export const OManagementRealtimeChartContainer = ({
    */
   const handleSetExtremes = React.useCallback(
     (target: MGRealTimeChartType) => (event: Highcharts.AxisSetExtremesEventObject) => {
+      const trigger = getSetExtremesTrigger(event);
+      if (isUserZoomTrigger(trigger) && !isRangeMatchingActiveZoom(target, event)) {
+        deactivateZoomPreset(target);
+      }
+
       if (syncToggleRef.current) return;
       if (!syncRef.current) return;
 
@@ -445,7 +470,7 @@ export const OManagementRealtimeChartContainer = ({
 
       syncToggleRef.current = true;
       otherChart.xAxis[0].setExtremes(event.min, event.max, true, false, {
-        trigger: "sync-peer",
+        trigger: REALTIME_SET_EXTREMES_TRIGGER.SYNC_PEER,
       } as unknown as Highcharts.AxisSetExtremesEventObject);
 
       if (typeof window === "undefined") {
@@ -456,7 +481,7 @@ export const OManagementRealtimeChartContainer = ({
         });
       }
     },
-    [],
+    [deactivateZoomPreset, isRangeMatchingActiveZoom],
   );
 
   const handleAiSetExtremes = React.useMemo(

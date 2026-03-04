@@ -98,11 +98,6 @@ export const OManagementHistoryPiChart = React.memo(function OManagementHistoryP
         spacingTop: 12,
         height: chartHeight,
         backgroundColor: "transparent",
-        zooming: {
-          mouseWheel: {
-            enabled: false,
-          },
-        },
       },
       credits: { enabled: false },
       navigator: {
