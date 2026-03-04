@@ -13,7 +13,9 @@ import {
   OTrendGraphChart,
   OTrendGraphControls,
   OTrendGraphDataCards,
+  type TrendDisplayMethod,
   type TrendSeriesConfig,
+  type TrendTimeMode,
 } from "@/components/organisms/o-trend-graph";
 import { DEMAND_POINT_SELECTED_COLORS } from "@/lib/configs";
 import { useDemandPointsSelectQuery } from "@/services/hooks";
@@ -23,11 +25,17 @@ import { usePointSelectStore, useTrendGraphStore } from "@/stores";
 import { MenuId } from "@/types";
 
 export default function TrendGraphPage() {
-  const [timeMode, setTimeMode] = useState<"current" | "past">("current");
+  const [timeMode, setTimeMode] = useState<TrendTimeMode>("current");
   const [selectedTime, setSelectedTime] = useState("");
   const [openPointSelectPopup, setOpenPointSelectPopup] = useState(false);
-  const [displayMethod, setDisplayMethod] = useState<"pointSelect" | "pointGroup">("pointSelect");
+  const [displayMethod, setDisplayMethod] = useState<TrendDisplayMethod>("pointSelect");
   const [selectedPointGroup, setSelectedPointGroup] = useState("");
+
+  /** Khi mở popup chọn điểm, đồng thời switch radio về "pointSelect" */
+  const handleOpenPointSelectPopup = (open: boolean) => {
+    setOpenPointSelectPopup(open);
+    if (open) setDisplayMethod("pointSelect");
+  };
 
   const { yGroupMode, setYGroupMode } = useTrendGraphStore(
     useShallow((state) => ({
@@ -206,7 +214,7 @@ export default function TrendGraphPage() {
         onTimeChange={setSelectedTime}
         onDisplayClick={handleDisplayClick}
         openPointSelectPopup={openPointSelectPopup}
-        setOpenPointSelectPopup={setOpenPointSelectPopup}
+        setOpenPointSelectPopup={handleOpenPointSelectPopup}
         lastUpdatedDate={trendData?.lastDate.split(" ")[0]}
         lastUpdatedTime={trendData?.nowTimeTo.split(" ")[1]}
         displayMethod={displayMethod}
@@ -224,6 +232,9 @@ export default function TrendGraphPage() {
         onYGroupModeChange={setYGroupMode}
         dataDateFrom={trendData?.dataDateFrom ?? null}
         dataDateTo={trendData?.dataDateTo ?? null}
+        hasSelectedPoints={
+          displayMethod === "pointGroup" ? !!effectivePointGroup : activePoints.length > 0
+        }
       />
     </div>
   );

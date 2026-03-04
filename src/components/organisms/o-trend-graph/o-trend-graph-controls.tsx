@@ -86,7 +86,7 @@ export const OTrendGraphControls = ({
                   disabled={timeMode !== "past"}
                   size="xl"
                   className="lg:w-[192px] w-[150px]"
-                  classNames={{ label: "text-left" }}
+                  classNames={{ label: "text-left bg-white" }}
                   options={timeOptions}
                   // placeholder={t("selectTime")}
                 />
@@ -116,7 +116,10 @@ export const OTrendGraphControls = ({
             }}
           >
             {/* Row 1: ポイント選択 */}
-            <div className="flex items-center gap-3">
+            <div
+              className="flex items-center gap-3"
+              onClick={() => onDisplayMethodChange("pointSelect")}
+            >
               <ARadioItem value="pointSelect" id="displayMethod-pointSelect" />
               <MPointSelectPopup
                 isFavorite
@@ -136,6 +139,9 @@ export const OTrendGraphControls = ({
                 onChange={(val) => onPointGroupChange?.(val)}
                 size="md"
                 className="lg:w-[200px] w-[150px]"
+                classNames={{
+                  label: "bg-white",
+                }}
                 placeholder={t("selectGroup")}
                 disabled={displayMethod !== "pointGroup"}
               />
