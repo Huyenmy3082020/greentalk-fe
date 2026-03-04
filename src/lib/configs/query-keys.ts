@@ -174,6 +174,9 @@ export const QUERY_KEYS = {
     CREATE_GRAPHIC: (query: GraphicGetPointStatusParam) =>
       ["graphic", "create-graphic", { ...query }] as const,
   },
+  GRAPHIC_TEMPLATE: {
+    GET_LIST: () => ["graphic-template", "get-list"] as const,
+  },
   MANAGEMENT_GRAPH: {
     GET_REALTIME_INFO: (
       queryParams: MGRealtimeGraphInfoQueryParams,

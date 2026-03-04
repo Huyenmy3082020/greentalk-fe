@@ -1,0 +1,11 @@
+{
+  "button": {
+    "listGraphic": "Graphics List",
+    "newRegistration": "New Registration"
+  },
+  "table": {
+    "templateId": "ID",
+    "templateName": "Template Name",
+    "updateTime": "Last Updated Date and Time"
+  }
+}
