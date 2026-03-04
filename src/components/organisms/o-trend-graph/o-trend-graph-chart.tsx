@@ -72,21 +72,24 @@ const buildYAxes = (
       const isRight = seriesIdx >= halfIndex;
       const sideCount = isVisible ? (isRight ? rightCount++ : leftCount++) : 0;
 
+      const labelX = isRight ? 20 : -20;
+      const titleX = isRight ? 25 : -25;
+
       yAxes.push({
         visible: isVisible,
         title: {
-          text: s.unit,
+          text: isVisible ? "(" + s.unit + ")" : "",
           align: "low",
           textAlign: "center",
           rotation: 0,
           offset: 0,
           y: 22,
-          x: isRight ? 20 : -20,
+          x: titleX,
           style: { color: s.color, fontSize: "12px" },
         },
         labels: {
           align: isRight ? "left" : "right",
-          x: isRight ? 20 : -20,
+          x: labelX,
           style: { color: s.color, fontSize: "12px" },
           y: 4,
         },
@@ -118,21 +121,25 @@ const buildYAxes = (
     const isRight = index >= halfIndex;
     const sideCount = isVisible ? (isRight ? rightCount++ : leftCount++) : 0;
 
+    /** Title/label x nằm cách axis line một khoảng cố định */
+    const labelX = isRight ? 20 : -20;
+    const titleX = isRight ? 25 : -25;
+
     return {
       visible: isVisible,
       title: {
-        text: s.unit,
+        text: isVisible ? "(" + s.unit + ")" : "",
         align: "low",
         textAlign: "center",
         rotation: 0,
         offset: 0,
         y: 22,
-        x: isRight ? 40 : -40,
+        x: titleX,
         style: { color: s.color, fontSize: "12px" },
       },
       labels: {
         align: isRight ? "left" : "right",
-        x: isRight ? 35 : -35,
+        x: labelX,
         style: { color: s.color, fontSize: "12px" },
         y: 4,
       },
@@ -172,13 +179,16 @@ const getTrendChartOptions = (
   maxScale: number | null = null,
   minScale: number | null = null,
   zoomMinutes: number = 30,
-  xAxisZoomRange: { min: number | undefined; max: number | undefined } = {
+  xAxisZoomRange: { min: number | undefined; max: number | undefined } | null = {
     min: undefined,
     max: undefined,
   },
   hiddenSeries: Set<number> = new Set(),
   dummySeries: [number, null][] = [],
+  onNavigatorZoom?: (newMin: number, newMax: number) => void,
 ): Highcharts.Options => {
+  // xAxisZoomRange = null means user is manually zooming, don't set min/max
+  const shouldSetXExtremes = xAxisZoomRange !== null;
   // Tính minTickInterval và label format theo zoom level (declarative)
   // để tránh phải gọi xAxis.update() imperative (gây progressive shrinking)
   const tickIntervalMap: Record<number, number> = {
@@ -303,15 +313,17 @@ const getTrendChartOptions = (
         second: "%H:%M:%S",
         minute: "%H:%M",
       },
-      ...(hasAnyData
-        ? {
-            min: xAxisZoomRange.min,
-            max: xAxisZoomRange.max,
-          }
-        : {
-            min: now - fallbackRange,
-            max: now,
-          }),
+      ...(shouldSetXExtremes
+        ? hasAnyData
+          ? {
+              min: xAxisZoomRange.min,
+              max: xAxisZoomRange.max,
+            }
+          : {
+              min: now - fallbackRange,
+              max: now,
+            }
+        : {}),
     },
     yAxis: yAxes.map((axis, idx) => ({
       ...axis,
@@ -391,6 +403,11 @@ const getTrendChartOptions = (
             return Highcharts.dateFormat("%H:%M", value);
           },
         },
+        events: {
+          afterSetExtremes(e: Highcharts.AxisSetExtremesEventObject) {
+            onNavigatorZoom?.(e.min, e.max);
+          },
+        },
       },
     },
     scrollbar: {
@@ -413,6 +430,9 @@ const ZOOM_OPTIONS = [
  * @returns true nếu chuỗi là số hợp lệ
  */
 const isValidNumber = (val: string): boolean => /^-?\d+(\.\d+)?$/.test(val.trim());
+
+/** Debounce timer cho navigator zoom detection (module-level) */
+let zoomDebounceTimer: ReturnType<typeof setTimeout> | null = null;
 
 export const OTrendGraphChart = ({
   seriesData,
@@ -539,7 +559,7 @@ export const OTrendGraphChart = ({
    * "2026-03-03 14:11:00.0" → UTC epoch ms
    */
   const parseTimeAsUTC = useCallback(
-    (timeStr: string): number => new Date(timeStr.replace(" ", "T").replace(/\.0$/, "Z")).getTime(),
+    (timeStr: string): number => new Date(timeStr.replace(" ", "T").replace(/\.0$/, "")).getTime(),
     [],
   );
 
@@ -574,6 +594,9 @@ export const OTrendGraphChart = ({
    * ALL → hiển thị toàn bộ từ dataDateFrom đến dataDateTo.
    */
   const xAxisZoomRange = useMemo(() => {
+    // Custom zoom → Highcharts tự quản lý viewport, không set min/max
+    if (activeZoom === -1) return null;
+
     // Tìm timestamp lớn nhất của data thực
     let dataMax = 0;
     for (const s of seriesData) {
@@ -610,6 +633,46 @@ export const OTrendGraphChart = ({
    * ALL config (scale, zoom, tick intervals) is declarative — no imperative chart manipulation.
    * This ensures only ONE chart.update() per data refetch, preventing progressive shrinking.
    */
+
+  /**
+   * Debounced handler cho navigator/scrollbar zoom.
+   * Dùng module-level timer để tránh React state update liên tục khi kéo.
+   */
+  const handleNavigatorZoom = useCallback(
+    (newMin: number, newMax: number) => {
+      if (zoomDebounceTimer) {
+        clearTimeout(zoomDebounceTimer);
+      }
+      zoomDebounceTimer = setTimeout(() => {
+        const durationMs = newMax - newMin;
+        const tolerance = 30 * 1000;
+
+        // Kiểm tra có khớp full range (ALL) không
+        if (frameFrom !== null && frameTo !== null) {
+          const fullRange = frameTo - frameFrom;
+          if (Math.abs(durationMs - fullRange) < tolerance) {
+            setActiveZoom(0);
+            return;
+          }
+        }
+
+        // Kiểm tra có khớp zoom option nào không (5, 10, 30 phút)
+        for (const opt of ZOOM_OPTIONS) {
+          if (opt.value === 0) continue;
+          const optMs = opt.value * 60 * 1000;
+          if (Math.abs(durationMs - optMs) < tolerance) {
+            setActiveZoom(opt.value);
+            return;
+          }
+        }
+
+        // Không khớp option nào → non-active
+        setActiveZoom(-1);
+      }, 300);
+    },
+    [setActiveZoom, frameFrom, frameTo],
+  );
+
   const options = useMemo(
     () =>
       getTrendChartOptions(
@@ -621,6 +684,7 @@ export const OTrendGraphChart = ({
         xAxisZoomRange,
         hiddenSeries,
         dummySeries,
+        handleNavigatorZoom,
       ),
     [
       seriesData,
@@ -631,6 +695,7 @@ export const OTrendGraphChart = ({
       xAxisZoomRange,
       hiddenSeries,
       dummySeries,
+      handleNavigatorZoom,
     ],
   );
 
@@ -748,7 +813,7 @@ export const OTrendGraphChart = ({
         />
       </div>
 
-      <div className="bg-white rounded-2xl p-7">
+      <div className="bg-white border border-border shadow-sm rounded-2xl p-7">
         <div className="flex flex-col gap-4 mb-6">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-4 bg-[#f1f5f9] rounded-lg pl-[18px] pr-1 py-1">
@@ -815,8 +880,8 @@ export const OTrendGraphChart = ({
             <AChartWrapper
               highcharts={Highcharts}
               constructorType="stockChart"
-              options={options}
               immutable
+              options={options}
             />
           </div>
         )}

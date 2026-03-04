@@ -151,7 +151,7 @@ export default function TrendGraphPage() {
      * @returns UTC timestamp in milliseconds
      */
     const parseTimeAsUTC = (timeStr: string): number =>
-      new Date(timeStr.replace(" ", "T").replace(/\.0$/, "Z")).getTime();
+      new Date(timeStr.replace(" ", "T").replace(/\.0$/, "")).getTime();
 
     return trendData.listPointData.map((point, index) => ({
       name: point.pointName,
