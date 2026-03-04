@@ -2,6 +2,7 @@ import type { GraphicTemplate } from "@/types/graphic-template";
 import type { Row } from "@tanstack/react-table";
 
 import { MConfirmDeleteDialog } from "@/components/molecules/m-dialog";
+import { useGraphicTemplateMutations } from "@/services/hooks/use-graphic-template";
 
 interface OGraphicTemplateDeleteDialogProps {
   open?: boolean;
@@ -16,17 +17,17 @@ export const OGraphicTemplateDeleteDialog = ({
   onOpenChange,
   onSuccess,
 }: OGraphicTemplateDeleteDialogProps) => {
-  // const { removeMany, isDeletingMany } = useGraphicTemplateMutations();
+  const { removeMany, isDeletingMany } = useGraphicTemplateMutations();
   const handleDelete = async () => {
     if (!graphicsTemplate.length) return;
-    // await removeMany(graphicsTemplate.map((g) => Number(g.templateId)));
+    await removeMany(graphicsTemplate.map((g) => Number(g.templateId)));
     onSuccess?.();
     onOpenChange?.(false);
   };
   return (
     <MConfirmDeleteDialog
       open={open}
-      isLoading={false}
+      isLoading={isDeletingMany}
       onDelete={handleDelete}
       onOpenChange={onOpenChange}
     />
