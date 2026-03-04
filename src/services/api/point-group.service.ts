@@ -3,6 +3,7 @@ import queryString from "query-string";
 import { del, get, post, put } from "../axios";
 
 import type {
+  ApiResponse,
   GroupMasterResponse,
   GroupPointResponse,
   PointGroup,
@@ -17,7 +18,6 @@ import type {
   PointInfoResponse,
   PointListRegisterRequest,
   PointRegisterListParams,
-  ApiResponse,
 } from "@/types";
 
 import { API_ENDPOINTS } from "@/lib/configs";

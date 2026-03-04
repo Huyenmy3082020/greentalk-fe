@@ -1,3 +1,4 @@
+import { useQueryStates } from "nuqs";
 import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router";
 
@@ -7,25 +8,32 @@ import { OPointGroupInformation } from "./o-point-group-edit-information";
 import { OPointGroupParentSelect } from "./o-point-group-select";
 import { pointGroupSchema } from "./point-group-edit-schema";
 
-import type { PointGroupFormData } from "@/types";
-
 import { H6 } from "@/components/atoms/a-typography";
 import { Card, CardContent } from "@/components/ui/card";
 import { FieldGroup } from "@/components/ui/field";
 import { useI18nForm } from "@/hooks";
-import { ROUTES } from "@/lib/configs";
+import { ROUTES, searchParams, serializeUrl } from "@/lib/configs";
+import { usePointGroupMutations } from "@/services/hooks";
+import {
+  GroupTypeValue,
+  PointGroupEditMod,
+  type PointGroupEditModType,
+  type PointGroupFormData,
+} from "@/types";
 
-interface Props {
-  mode: "register" | "edit";
-}
+export const OPointGroupForm = () => {
+  const [params] = useQueryStates(searchParams);
+  const pointGroupId = params.gid;
+  const mode: PointGroupEditModType = pointGroupId
+    ? PointGroupEditMod.edit
+    : PointGroupEditMod.register;
 
-export const OPointGroupForm = ({ mode }: Props) => {
   const { t } = useTranslation("point-group");
 
   const form = useI18nForm<PointGroupFormData>({
     schema: pointGroupSchema(t),
     defaultValues: {
-      groupType: "sub",
+      groupType: GroupTypeValue.main,
       groupName: "",
       groupDescription: "",
       mainGroupId: "",
@@ -36,15 +44,29 @@ export const OPointGroupForm = ({ mode }: Props) => {
   const navigate = useNavigate();
 
   const groupType = form.watch("groupType");
-  console.log("groupType: ", groupType);
 
-  const onSubmit = (_data: PointGroupFormData) => {
-    console.log(_data);
+  const { create } = usePointGroupMutations();
+  const onSubmit = (data: PointGroupFormData) => {
+    create({
+      note: data.groupDescription,
+      groupName: data.groupName,
+      mainGroupId: data.mainGroupId ? +data.mainGroupId : undefined,
+      upperGroupId: data.parentGroupId ? +data.parentGroupId : undefined,
+    }).then((data) => {
+      if (data) {
+        navigate(
+          serializeUrl(ROUTES.DASHBOARD.UTILITY.POINT_GROUP_EDIT, {
+            gid: String(data.data.groupId),
+          }),
+        );
+      }
+    });
+
     // TODO: handle submit
   };
 
   /** Title changes based on mode: register vs edit */
-  const pageTitle = mode === "edit" ? t("titleEdit") : t("title");
+  const pageTitle = mode === PointGroupEditMod.edit ? t("titleEdit") : t("title");
 
   return (
     <div>
@@ -60,12 +82,12 @@ export const OPointGroupForm = ({ mode }: Props) => {
             <FieldGroup className="gap-4">
               <OPointGroupBasicFields form={form} mode={mode} />
 
-              <OPointGroupParentSelect form={form} disabled={groupType === "main"} />
+              <OPointGroupParentSelect form={form} mode={mode} disabled={groupType === "main"} />
             </FieldGroup>
           </CardContent>
         </Card>
 
-        {mode === "edit" && <OPointGroupInformation />}
+        {mode === PointGroupEditMod.edit && <OPointGroupInformation />}
 
         <OPointGroupActions onCancel={() => navigate(ROUTES.DASHBOARD.UTILITY.POINT_GROUP_LIST)} />
       </form>

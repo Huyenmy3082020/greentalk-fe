@@ -1,14 +1,5 @@
-import { useQueryStates } from "nuqs";
-
 import { OPointGroupForm } from "@/components/organisms/o-point-group-edit/o-point-group-edit-form";
-import { searchParams } from "@/lib/configs";
-
-type Mode = "register" | "edit";
 
 export default function PointGroupSettingsPage() {
-  const [params] = useQueryStates(searchParams);
-  const pointGroupId = params.gid;
-  const mode: Mode = pointGroupId ? "edit" : "register";
-
-  return <OPointGroupForm mode={mode} />;
+  return <OPointGroupForm />;
 }

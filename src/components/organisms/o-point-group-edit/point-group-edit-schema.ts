@@ -6,33 +6,34 @@ import type { TFunction } from "i18next";
  * Base fields common point group
  */
 const prohibitedRegex = /[<>;"']/;
+const POINT_GROUP_NS = "point-group";
 
 const BasePointGroupFields = (t: TFunction) => ({
   groupName: z
     .string()
     .min(1, {
-      error: t("validation.groupNameRequired", { ns: "point-group" }),
+      error: t("validation.groupNameRequired", { ns: POINT_GROUP_NS }),
     })
     .max(20, {
-      error: t("validation.groupNameMaxLength", { ns: "point-group" }),
+      error: t("validation.groupNameMaxLength", { ns: POINT_GROUP_NS }),
     })
     .refine((v) => !v.includes("\n"), {
-      error: t("validation.groupNameNoNewLine", { ns: "point-group" }),
+      error: t("validation.groupNameNoNewLine", { ns: POINT_GROUP_NS }),
     })
     .refine((v) => !prohibitedRegex.test(v), {
-      error: t("validation.groupNameProhibition", { ns: "point-group" }),
+      error: t("validation.groupNameProhibition", { ns: POINT_GROUP_NS }),
     }),
 
   groupDescription: z
     .string()
     .max(50, {
-      error: t("validation.groupDescriptionMaxLength", { ns: "point-group" }),
+      error: t("validation.groupDescriptionMaxLength", { ns: POINT_GROUP_NS }),
     })
     .refine((v) => v.split("\n").length <= 10, {
-      error: t("validation.groupDescriptionLineOver", { ns: "point-group" }),
+      error: t("validation.groupDescriptionLineOver", { ns: POINT_GROUP_NS }),
     })
     .refine((v) => !prohibitedRegex.test(v), {
-      error: t("validation.groupDescriptionProhibition", { ns: "point-group" }),
+      error: t("validation.groupDescriptionProhibition", { ns: POINT_GROUP_NS }),
     })
     .default(""),
 });
@@ -46,8 +47,13 @@ const MainGroupSchema = (t: TFunction) =>
     groupType: z.literal("main"),
     ...BasePointGroupFields(t),
 
-    mainGroupId: z.union([z.undefined(), z.literal("")]).optional(),
-    parentGroupId: z.union([z.undefined(), z.literal("")]).optional(),
+    mainGroupId: z.string().min(1, {
+      error: t("validation.mainGroupRequired", { ns: POINT_GROUP_NS }),
+    }),
+
+    parentGroupId: z.string().min(1, {
+      error: t("validation.parentGroupRequired", { ns: POINT_GROUP_NS }),
+    }),
   });
 
 /**
@@ -60,11 +66,11 @@ const SubGroupSchema = (t: TFunction) =>
     ...BasePointGroupFields(t),
 
     mainGroupId: z.string().min(1, {
-      error: t("validation.mainGroupRequired", { ns: "point-group" }),
+      error: t("validation.mainGroupRequired", { ns: POINT_GROUP_NS }),
     }),
 
     parentGroupId: z.string().min(1, {
-      error: t("validation.parentGroupRequired", { ns: "point-group" }),
+      error: t("validation.parentGroupRequired", { ns: POINT_GROUP_NS }),
     }),
   });
 

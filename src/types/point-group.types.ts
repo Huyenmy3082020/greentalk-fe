@@ -3,7 +3,7 @@ export type PointGroup = {
   name: string;
 };
 export type PointGroupFormData = {
-  groupType: "main" | "sub";
+  groupType: GroupTypeValueType;
   groupName: string;
   groupDescription: string;
   mainGroupId?: string;
@@ -111,3 +111,15 @@ export interface PointGroupDataTypeResponse {
   dataTypeNumber: number;
   dataTypeName: string;
 }
+
+export const PointGroupEditMod = {
+  register: "register",
+  edit: "edit",
+};
+export const GroupTypeValue = {
+  sub: "sub",
+  main: "main",
+};
+export type GroupTypeValueType = (typeof GroupTypeValue)[keyof typeof GroupTypeValue];
+
+export type PointGroupEditModType = (typeof PointGroupEditMod)[keyof typeof PointGroupEditMod];
