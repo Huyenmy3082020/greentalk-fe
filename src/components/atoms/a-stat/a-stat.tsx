@@ -1,5 +1,6 @@
 import { ArrowDownIcon, ArrowUpIcon } from "lucide-react";
 
+import { ATooltip } from "../a-tooltip";
 import { Subtitle1 } from "../a-typography";
 
 import type { AStatProps } from "./a-stat.types";
@@ -20,10 +21,10 @@ export const AStat = ({
 }: AStatProps) => {
   const Icon = icon;
   return (
-    <Stat className={cn("min-h-[68px] max-h-fit", className)}>
+    <Stat className={cn("min-h-[68px] max-h-fit gap-2!", className)}>
       {lineColor && (
         <div
-          className="min-w-1 h-full rounded-full"
+          className="min-w-1 h-full max-w-1 rounded-full flex-1"
           style={{
             backgroundColor: lineColor,
           }}
@@ -31,14 +32,16 @@ export const AStat = ({
       )}
       <div className="h-full flex flex-col justify-between">
         {label && (
-          <StatLabel
-            className={cn(
-              "text-sm font-medium leading-[20px] tracking-[1.25px] line-clamp-2",
-              classNames?.label,
-            )}
-          >
-            {label}
-          </StatLabel>
+          <ATooltip content={label}>
+            <StatLabel
+              className={cn(
+                "text-sm font-medium leading-[20px] tracking-[1.25px] line-clamp-2",
+                classNames?.label,
+              )}
+            >
+              {label}
+            </StatLabel>
+          </ATooltip>
         )}
         {icon && (
           <StatIndicator variant="icon" color={color}>
