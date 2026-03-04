@@ -695,14 +695,11 @@ const createAiYAxis = (
       labels: {
         style: { color },
       },
-      ...(zeroFlag ? { min: manualScale } : { softMin: 0 }),
+      ...(zeroFlag ? { min: manualScale } : {}),
       offset: offsetOrder * Y_AXIS_OFFSET_AI,
       opposite: isOpposite,
-      showEmpty: true,
       showLastLabel: true,
       showFirstLabel: false,
-      startOnTick: true,
-      endOnTick: true,
     };
 
     yAxisOptions[index] = axis;
@@ -771,11 +768,8 @@ const createPiYAxis = (
       softMin: 0,
       offset: offsetOrder * Y_AXIS_OFFSET_PI,
       opposite: isOpposite,
-      showEmpty: true,
       showLastLabel: true,
       showFirstLabel: false,
-      startOnTick: true,
-      endOnTick: true,
     };
 
     yAxisOptions[index] = axis;
