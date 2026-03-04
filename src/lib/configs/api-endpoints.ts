@@ -126,6 +126,10 @@ export const API_ENDPOINTS = {
     LOCK_SECESSION: `/graphic/lock-secession`,
     DELETE: `/graphic/delete`,
   },
+  GRAPHIC_TEMPLATE: {
+    GET: "/graphic/get-template-list",
+    DELETE: `/graphic/delete-template`,
+  },
   TREND: {
     GET_TREND_DATA: "/trend/search",
   },

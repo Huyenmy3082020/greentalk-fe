@@ -10,6 +10,7 @@ import type {
   GraphicObjectQueryParams,
   GraphicObjectResponse,
 } from "@/types";
+import type { GraphicTemplateListResponse } from "@/types/graphic-template";
 
 import { API_ENDPOINTS } from "@/lib/configs";
 import { del, get, post } from "@/services/axios";
@@ -63,6 +64,25 @@ export const graphicService = {
    */
   async deleteGraphic(ids: number[]): Promise<ApiResponse<void>> {
     return await del<void>(API_ENDPOINTS.GRAPHIC.DELETE, {
+      data: {
+        listId: ids,
+      },
+    });
+  },
+  /**
+   * get template graphic
+   */
+  async getGraphicTemplateList(): Promise<GraphicTemplateListResponse> {
+    const response = await get<GraphicTemplateListResponse>(
+      `${API_ENDPOINTS.GRAPHIC_TEMPLATE.GET}`,
+    );
+    return response.data;
+  },
+  /**
+   * delete template graphic
+   */
+  async deleteGraphicTemplate(ids: number[]): Promise<ApiResponse<void>> {
+    return await del<void>(API_ENDPOINTS.GRAPHIC_TEMPLATE.DELETE, {
       data: {
         listId: ids,
       },
