@@ -35,7 +35,7 @@ import type { RouteObject } from "react-router";
 import { getSearchParamValue } from "@/lib/configs";
 
 // Placeholder component for routes without implementation
-const PlaceholderPage = lazy(() => Promise.resolve({ default: () => null }));
+// const PlaceholderPage = lazy(() => Promise.resolve({ default: () => null }));
 
 /**
  * Lazy load pages
@@ -61,6 +61,8 @@ const ReportsRawDataPage = lazy(() => import("@/app/dashboard/reports/raw-data/p
 const ReportsDemandDataPage = lazy(() => import("@/app/dashboard/reports/demand-data/page"));
 const GraphicViewPage = lazy(() => import("@/app/dashboard/graphic/view/page"));
 const GraphicListPage = lazy(() => import("@/app/dashboard/graphic/list/page"));
+const GraphicTemplatePage = lazy(() => import("@/app/dashboard/graphic/template/view/page"));
+const GraphicTemplateEditPage = lazy(() => import("@/app/dashboard/graphic/template/edit/page"));
 const GraphicEditPage = lazy(() => import("@/app/dashboard/graphic/edit/page"));
 const ControlSettingsPage = lazy(() => import("@/app/dashboard/control/settings/page"));
 const ControlSettingsPopupPage = lazy(() => import("@/app/dashboard/list/point-list/popup"));
@@ -430,7 +432,7 @@ export const dashboardRouteConfig: RouteConfig[] = [
         path: ROUTES.DASHBOARD.GRAPHIC.TEMPLATE_LIST,
         title: "sidebar.graphic.templateList",
         showInSidebar: false,
-        component: PlaceholderPage,
+        component: GraphicTemplatePage,
       },
       {
         id: 9014,
@@ -438,7 +440,7 @@ export const dashboardRouteConfig: RouteConfig[] = [
         path: ROUTES.DASHBOARD.GRAPHIC.TEMPLATE_EDIT,
         title: "sidebar.graphic.templateEdit",
         showInSidebar: false,
-        component: PlaceholderPage,
+        component: GraphicTemplateEditPage,
       },
     ],
   },

@@ -1,0 +1,11 @@
+{
+  "button": {
+    "listGraphic": "グラフィック一覧",
+    "newRegistration": "新規登録"
+  },
+  "table": {
+    "templateId": "ID",
+    "templateName": "テンプレート名称",
+    "updateTime": "最終更新日時"
+  }
+}

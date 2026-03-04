@@ -1,0 +1,11 @@
+{
+  "button": {
+    "listGraphic": "Danh sách đồ họa",
+    "newRegistration": "Tạo mới"
+  },
+  "table": {
+    "templateId": "ID",
+    "templateName": "Tên template",
+    "updateTime": "Ngày giờ cập nhật cuối cùng"
+  }
+}
