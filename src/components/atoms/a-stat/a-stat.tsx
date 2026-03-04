@@ -20,7 +20,7 @@ export const AStat = ({
 }: AStatProps) => {
   const Icon = icon;
   return (
-    <Stat className={cn("min-h-[68px]", className)}>
+    <Stat className={cn("min-h-[68px] max-h-fit", className)}>
       {lineColor && (
         <div
           className="w-1 h-full rounded-full"
@@ -30,7 +30,16 @@ export const AStat = ({
         />
       )}
       <div className="h-full flex flex-col justify-between">
-        {label && <StatLabel className={classNames?.label}>{label}</StatLabel>}
+        {label && (
+          <StatLabel
+            className={cn(
+              "text-sm font-medium leading-[20px] tracking-[1.25px]",
+              classNames?.label,
+            )}
+          >
+            {label}
+          </StatLabel>
+        )}
         {icon && (
           <StatIndicator variant="icon" color={color}>
             {Icon && <Icon />}

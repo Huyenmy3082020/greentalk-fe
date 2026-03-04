@@ -33,6 +33,7 @@ export type PointsByScreenType = Record<
   MenuIdType,
   Omit<PointSelectState, "pointsByScreen" | "hasInitFavoriteByScreen">
 >;
+export type SortPointType = "string" | "number";
 export type PointSelectState = {
   selectedDate?: Date;
   groupId?: number;
@@ -45,7 +46,7 @@ export type PointSelectState = {
 
 export type PointSelectActions = {
   initScreen: (menuId: MenuIdType) => void;
-  addPoint: (point: DemandPointSelect) => boolean;
+  addPoint: (point: DemandPointSelect, sortType?: SortPointType) => boolean;
   addPointsFavorite: (point: DemandPointSelect[]) => void;
   addPointsByScreen: (currentScreenId: MenuIdType, point: DemandPointSelect[]) => void;
   removePoint: (rowKey: string) => void;

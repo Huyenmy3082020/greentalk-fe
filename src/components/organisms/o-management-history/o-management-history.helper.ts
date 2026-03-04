@@ -1031,7 +1031,7 @@ const toFiniteOrNull = (value: unknown): number | null => {
 
 const formatMetricWithUnit = (value: number | null, unit: string): string => {
   if (value === null) return "-";
-  return `${value}${unit}`;
+  return `${Highcharts.numberFormat(value, -1)}${unit}`;
 };
 
 export const buildPointLabel = (point?: DemandPointSelect | null) => {

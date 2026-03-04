@@ -19,14 +19,20 @@ import { EMPTY_DATA } from "@/lib/constants";
 import { notification } from "@/lib/notification";
 import { useDemandPointsSelectQuery, usePointGroupQuery } from "@/services/hooks";
 import { usePointSelectStore } from "@/stores";
-import { DayRadioValue, type DemandPointSelect, type MenuIdType } from "@/types";
+import {
+  DayRadioValue,
+  type DemandPointSelect,
+  type MenuIdType,
+  type SortPointType,
+} from "@/types";
 
 interface Props {
   isSelectDate?: boolean;
   demandType: MenuIdType;
   maxPointSelected: number;
-  onAddPoint: (point: DemandPointSelect) => boolean;
+  onAddPoint: (point: DemandPointSelect, sortType?: SortPointType) => boolean;
   isCheckUnit?: boolean;
+  sortType?: SortPointType;
 }
 export const MPointAvailableTable = ({
   isSelectDate,
@@ -34,6 +40,7 @@ export const MPointAvailableTable = ({
   maxPointSelected,
   onAddPoint,
   isCheckUnit,
+  sortType = "string",
 }: Props) => {
   const { t } = useTranslation("point-select-popup");
 
@@ -97,9 +104,9 @@ export const MPointAvailableTable = ({
           return;
         }
       }
-      onAddPoint(currentPoint);
+      onAddPoint(currentPoint, sortType);
     },
-    [t, maxPointSelected, selectedPoints, onAddPoint, isCheckUnit],
+    [t, sortType, maxPointSelected, selectedPoints, onAddPoint, isCheckUnit],
   );
 
   const columns = React.useMemo<ColumnDef<DemandPointSelect>[]>(

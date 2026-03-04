@@ -14,7 +14,7 @@ export const Y_AXIS_LABEL_GUTTER = 56;
 export const LIVE_REDRAW_POINT_THRESHOLD = 6000;
 export const OPPOSITE_ARR = [false, true, false, true, false];
 
-export const AI_CHART_HEIGHT = 560; // px — chiều cao chart khi chỉ có Ai
-export const AI_CHART_HEIGHT_SPLIT = 280; // px — chiều cao khi có cả Ai + Pi
+export const AI_CHART_HEIGHT = 560;
+export const AI_CHART_HEIGHT_SPLIT = 560;
 export const PI_CHART_HEIGHT = 560;
-export const PI_CHART_HEIGHT_SPLIT = 280;
+export const PI_CHART_HEIGHT_SPLIT = 560;

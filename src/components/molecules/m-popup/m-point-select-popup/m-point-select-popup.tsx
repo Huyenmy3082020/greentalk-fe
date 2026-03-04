@@ -6,7 +6,7 @@ import { useShallow } from "zustand/shallow";
 import { MPointAvailableTable } from "./m-point-available-table";
 import { MPointSelectedTable } from "./m-point-selected-table";
 
-import type { DemandPointSelect, MenuIdType } from "@/types";
+import type { DemandPointSelect, MenuIdType, SortPointType } from "@/types";
 
 import { AButton } from "@/components/atoms/a-button";
 import { ADialog, type ADialogProps } from "@/components/atoms/a-dialog";
@@ -24,6 +24,7 @@ type MPointSelectPopupProps = {
   maxPointSelected: number;
   isCheckUnit?: boolean; // true: display unit columns and check duplicate unit
   disabled?: boolean;
+  sortType?: SortPointType;
 } & ADialogProps;
 
 export const MPointSelectPopup = ({
@@ -36,6 +37,7 @@ export const MPointSelectPopup = ({
   isCheckUnit,
   maxPointSelected = 0,
   disabled,
+  sortType = "string",
   ...props
 }: MPointSelectPopupProps) => {
   const location = useLocation();
@@ -106,6 +108,7 @@ export const MPointSelectPopup = ({
           onAddPoint={addPoint}
           maxPointSelected={maxPointSelected}
           isCheckUnit={isCheckUnit}
+          sortType={sortType}
         />
       </div>
     </ADialog>

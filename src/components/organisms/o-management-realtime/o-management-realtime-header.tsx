@@ -105,11 +105,12 @@ export const OManagementRealtimeHeader = ({
                 value: MGRealTimeView.POINT,
                 renderItem: () => (
                   <MPointSelectPopup
+                    isFavorite
                     open={open}
+                    sortType="number"
                     onOpenChange={setOpen}
                     maxPointSelected={MAX_SELECTED_POINTS_MANAGEMENT}
                     disabled={isLoading || isRefetching || isLoadingGroupInfo}
-                    isFavorite
                     onSelected={() => setView(MGRealTimeView.POINT)}
                   />
                 ),
@@ -151,7 +152,7 @@ export const OManagementRealtimeHeader = ({
       </Card>
 
       <Card className="border-0 py-4">
-        <CardContent className="px-4 flex flex-col gap-4">
+        <CardContent className="px-4 flex flex-row lg:flex-col gap-4">
           <MTimePeriodSelector<MGRealTimePeriodType>
             label={t("displayType")}
             period={period}
@@ -163,6 +164,9 @@ export const OManagementRealtimeHeader = ({
             options={syncOptions}
             value={syncMode}
             onChange={(value) => setSyncMode(value as MGRealTimeSyncModeType)}
+            classNames={{
+              wrapper: "flex-1",
+            }}
           />
         </CardContent>
       </Card>
