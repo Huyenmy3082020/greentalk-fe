@@ -1,7 +1,7 @@
 /**
  * Khoảng cách pixel giữa các trục Y khi có nhiều trục
  */
-export const AXIS_OFFSET = 50;
+export const AXIS_OFFSET = 30;
 
 /**
  * Danh sách các tùy chọn zoom cho biểu đồ trend

@@ -52,6 +52,13 @@ export const OTrendGraphChart = ({
     })),
   );
 
+  /** State riêng cho UI Toolbar để đổi màu nút ngay lập tức khi kéo (tránh rerender chart làm đứt drag) */
+  const [uiActiveZoom, setUiActiveZoom] = useState(activeZoom);
+
+  useEffect(() => {
+    setUiActiveZoom(activeZoom);
+  }, [activeZoom]);
+
   const isManual = scaleMode === "manual";
   const maxScale = isManual && isValidNumber(maxValue) ? Number(maxValue) : null;
   const minScale = isManual && isValidNumber(minValue) ? Number(minValue) : null;
@@ -80,12 +87,13 @@ export const OTrendGraphChart = ({
     defaultValues: { maxValue, minValue },
   });
 
-  /** Sync form value → Zustand store on blur & trigger cross-field validation */
-  const handleScaleBlur = () => {
+  /** Sync form value → Zustand store on blur, chỉ cập nhật field hợp lệ */
+  const handleScaleBlur = async () => {
+    await scaleForm.trigger();
     const values = scaleForm.getValues();
-    if (values.maxValue !== undefined) setMaxValue(values.maxValue);
-    if (values.minValue !== undefined) setMinValue(values.minValue);
-    scaleForm.trigger();
+    const { errors } = scaleForm.formState;
+    if (!errors.maxValue && values.maxValue !== undefined) setMaxValue(values.maxValue);
+    if (!errors.minValue && values.minValue !== undefined) setMinValue(values.minValue);
   };
 
   /**
@@ -121,6 +129,8 @@ export const OTrendGraphChart = ({
     return [];
   }, [frameFrom, frameTo]);
 
+  const [customXRange, setCustomXRange] = useState<{ min: number; max: number } | null>(null);
+
   /**
    * Compute xAxis zoom range dựa trên dataDateFrom/dataDateTo (Dummy Series frame).
    * Ưu tiên scroll viewport về vùng có data thực (dataMax).
@@ -128,7 +138,11 @@ export const OTrendGraphChart = ({
    * ALL → hiển thị toàn bộ từ dataDateFrom đến dataDateTo.
    */
   const xAxisZoomRange = useMemo(() => {
-    // Custom zoom → Highcharts tự quản lý viewport, không set min/max
+    // Nếu có customXRange thì LUÔN dùng nó (user đang scroll/kéo về quá khứ hoặc custom zoom)
+    // Để biểu đồ không bị giật về mép phải ngay cả khi activeZoom vẫn đang là 5, 10, 30.
+    if (customXRange) return customXRange;
+
+    // Custom zoom nhưng không có customXRange (fallback)
     if (activeZoom === -1) return null;
 
     // Tìm timestamp lớn nhất của data thực
@@ -167,38 +181,60 @@ export const OTrendGraphChart = ({
    * Dùng module-level timer để tránh React state update liên tục khi kéo.
    */
   const handleNavigatorZoom = useCallback(
-    (newMin: number, newMax: number) => {
+    (newMin: number, newMax: number, trigger: string | undefined) => {
+      const durationMs = newMax - newMin;
+      const tolerance = 30 * 1000;
+
+      // Tính xem độ rộng hiện tại có khớp option nào không
+      let matchedOption = -1;
+      if (
+        frameFrom !== null &&
+        frameTo !== null &&
+        Math.abs(durationMs - (frameTo - frameFrom)) < tolerance
+      ) {
+        matchedOption = 0;
+      } else {
+        for (const opt of ZOOM_OPTIONS) {
+          if (opt.value === 0) continue;
+          if (Math.abs(durationMs - opt.value * 60 * 1000) < tolerance) {
+            matchedOption = opt.value;
+            break;
+          }
+        }
+      }
+
+      // Đổi màu ngay lập tức dựa trên độ rộng:
+      // Nếu user resize làm thay đổi độ rộng -> matchedOption sẽ thành -1 -> nút đổi màu ngay.
+      // Nếu user scroll -> độ rộng không đổi -> matchedOption giống cũ -> nút giữ nguyên màu!
+      if (trigger) {
+        setUiActiveZoom(matchedOption);
+      }
+
       if (zoomDebounceTimer) {
         clearTimeout(zoomDebounceTimer);
       }
       zoomDebounceTimer = setTimeout(() => {
-        const durationMs = newMax - newMin;
-        const tolerance = 30 * 1000;
-
-        // Kiểm tra có khớp full range (ALL) không
-        if (frameFrom !== null && frameTo !== null) {
-          const fullRange = frameTo - frameFrom;
-          if (Math.abs(durationMs - fullRange) < tolerance) {
-            setActiveZoom(0);
-            return;
+        let dataMax = 0;
+        for (const s of seriesData) {
+          for (const point of s.data) {
+            if (point[0] > dataMax) dataMax = point[0];
           }
         }
+        const anchor = dataMax > 0 ? dataMax : frameTo !== null ? frameTo : 0;
+        const isAnchoredRight = anchor === 0 || Math.abs(newMax - anchor) < tolerance;
 
-        // Kiểm tra có khớp zoom option nào không (5, 10, 30 phút)
-        for (const opt of ZOOM_OPTIONS) {
-          if (opt.value === 0) continue;
-          const optMs = opt.value * 60 * 1000;
-          if (Math.abs(durationMs - optMs) < tolerance) {
-            setActiveZoom(opt.value);
-            return;
-          }
+        // Nếu user zoom/scroll sao cho khớp mép phải và khớp size -> trở về chế độ auto-scroll (customXRange = null)
+        if (isAnchoredRight && matchedOption !== -1) {
+          setCustomXRange(null);
+        } else {
+          setCustomXRange({ min: newMin, max: newMax });
         }
 
-        // Không khớp option nào → non-active
-        setActiveZoom(-1);
+        setActiveZoom(matchedOption);
+        if (trigger) setUiActiveZoom(matchedOption);
       }, 300);
     },
-    [setActiveZoom, frameFrom, frameTo],
+    [setActiveZoom, frameFrom, frameTo, seriesData],
   );
 
   /** Memoized Highcharts options — tất cả config đều declarative */
@@ -260,8 +296,25 @@ export const OTrendGraphChart = ({
   const handleZoom = useCallback(
     (minutes: number) => {
       setActiveZoom(minutes);
+      setUiActiveZoom(minutes);
+
+      if (minutes === 0) {
+        // ALL -> clear custom range để hiển thị toàn bộ
+        setCustomXRange(null);
+      } else if (customXRange) {
+        // Nếu đang ở một vị trí scroll cụ thể (ví dụ 15:50 - 16:30),
+        // lấy cạnh phải (max) hiện tại làm neo, và lùi lại `minutes` phút.
+        // Giúp người dùng zoom ngay tại vị trí đang xem thay vì bị giật về thời điểm hiện tại.
+        setCustomXRange({
+          min: customXRange.max - minutes * 60 * 1000,
+          max: customXRange.max,
+        });
+      } else {
+        // Nếu chưa từng scroll (customXRange = null), clear để tự động neo sát mép phải dữ liệu
+        setCustomXRange(null);
+      }
     },
-    [setActiveZoom],
+    [setActiveZoom, customXRange],
   );
 
   /** Toggle series visibility in chart */
@@ -288,7 +341,7 @@ export const OTrendGraphChart = ({
 
       <div className="bg-white border border-border shadow-sm rounded-2xl p-7">
         <TrendChartToolbar
-          activeZoom={activeZoom}
+          activeZoom={uiActiveZoom}
           seriesData={seriesData}
           hiddenSeries={hiddenSeries}
           onZoom={handleZoom}

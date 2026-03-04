@@ -21,10 +21,36 @@ const buildYAxes = (
   hiddenSeries: Set<number> = new Set(),
 ): { yAxes: Highcharts.YAxisOptions[]; yAxisMapping: number[] } => {
   const halfIndex = Math.ceil(seriesData.length / 2);
+
+  /** Pre-count visible axes per side để tính reverse offset */
+  const countVisiblePerSide = (data: { hasData: boolean }[], hidden: Set<number>) => {
+    let totalLeft = 0;
+    let totalRight = 0;
+    data.forEach((s, i) => {
+      if (!(s.hasData && !hidden.has(i))) return;
+      if (i >= halfIndex) totalRight++;
+      else totalLeft++;
+    });
+    return { totalLeft, totalRight };
+  };
+
   if (yGroupMode === "unit") {
     const unitToAxisIndex = new Map<string, number>();
     const yAxes: Highcharts.YAxisOptions[] = [];
     const yAxisMapping: number[] = [];
+
+    // Pre-count cho reverse offset (unit mode cần đếm riêng vì gộp unit)
+    let totalLeftVisible = 0;
+    let totalRightVisible = 0;
+    const visitedUnits = new Set<string>();
+    seriesData.forEach((s, idx) => {
+      if (visitedUnits.has(s.unit)) return;
+      visitedUnits.add(s.unit);
+      if (!(s.hasData && !hiddenSeries.has(idx))) return;
+      if (idx >= halfIndex) totalRightVisible++;
+      else totalLeftVisible++;
+    });
+
     let leftCount = 0;
     let rightCount = 0;
 
@@ -39,9 +65,18 @@ const buildYAxes = (
 
       const isVisible = s.hasData && !hiddenSeries.has(seriesIdx);
       const isRight = seriesIdx >= halfIndex;
-      const sideCount = isVisible ? (isRight ? rightCount++ : leftCount++) : 0;
+      let sideCount = 0;
+      if (isVisible) {
+        if (isRight) {
+          sideCount = totalRightVisible - 1 - rightCount;
+          rightCount++;
+        } else {
+          sideCount = totalLeftVisible - 1 - leftCount;
+          leftCount++;
+        }
+      }
 
-      const labelX = isRight ? 22 : -22;
+      const labelX = isRight ? 20 : -20;
       const titleX = isRight ? 30 : -30;
 
       yAxes.push({
@@ -66,6 +101,7 @@ const buildYAxes = (
         offset: sideCount * AXIS_OFFSET,
         max: maxScale,
         min: minScale,
+        // floor: 0,
         tickAmount: 6,
         startOnTick: true,
         endOnTick: true,
@@ -83,15 +119,26 @@ const buildYAxes = (
     return { yAxes, yAxisMapping };
   }
 
+  // --- Point mode ---
+  const { totalLeft, totalRight } = countVisiblePerSide(seriesData, hiddenSeries);
   let leftCount = 0;
   let rightCount = 0;
   const yAxes: Highcharts.YAxisOptions[] = seriesData.map((s, index) => {
     const isVisible = s.hasData && !hiddenSeries.has(index);
     const isRight = index >= halfIndex;
-    const sideCount = isVisible ? (isRight ? rightCount++ : leftCount++) : 0;
+    let sideCount = 0;
+    if (isVisible) {
+      if (isRight) {
+        sideCount = totalRight - 1 - rightCount;
+        rightCount++;
+      } else {
+        sideCount = totalLeft - 1 - leftCount;
+        leftCount++;
+      }
+    }
 
     /** Title/label x nằm cách axis line một khoảng cố định */
-    const labelX = isRight ? 22 : -22;
+    const labelX = isRight ? 25 : -25;
     const titleX = isRight ? 30 : -30;
 
     return {
@@ -116,6 +163,7 @@ const buildYAxes = (
       offset: sideCount * AXIS_OFFSET,
       max: maxScale,
       min: minScale,
+      // floor: 0,
       tickAmount: 6,
       startOnTick: true,
       endOnTick: true,
@@ -159,7 +207,7 @@ export const getTrendChartOptions = (
   },
   hiddenSeries: Set<number> = new Set(),
   dummySeries: [number, null][] = [],
-  onNavigatorZoom?: (newMin: number, newMax: number) => void,
+  onNavigatorZoom?: (newMin: number, newMax: number, trigger: string | undefined) => void,
 ): Highcharts.Options => {
   // xAxisZoomRange = null means user is manually zooming, don't set min/max
   const shouldSetXExtremes = xAxisZoomRange !== null;
@@ -186,8 +234,8 @@ export const getTrendChartOptions = (
   const rightAxesCount = seriesData.filter(
     (_, i) => i >= halfIdx && !hiddenSeries.has(i) && seriesData[i].hasData,
   ).length;
-  const marginLeft = Math.max(40, leftAxesCount * AXIS_OFFSET + 10);
-  const marginRight = Math.max(40, rightAxesCount * AXIS_OFFSET + 10);
+  const marginLeft = Math.max(60, leftAxesCount * AXIS_OFFSET + 30);
+  const marginRight = Math.max(60, rightAxesCount * AXIS_OFFSET + 30);
 
   // When points are selected but data arrays are empty, draw flat Y=0 lines
   const now = Date.now();
@@ -213,22 +261,21 @@ export const getTrendChartOptions = (
     connectNulls: false,
     lineWidth: 2,
   }));
-
-  const naSeries: Highcharts.SeriesOptionsType[] = seriesData
-    .filter((s) => s.naData.length > 0)
-    .map((s) => ({
-      type: "flags" as const,
-      name: `${s.name} N/A`,
-      data: s.naData.map(([x]) => ({ x, title: "N/A" })),
-      onSeries: s.name,
-      shape: "squarepin" as const,
-      color: s.color,
-      fillColor: "rgba(255,255,255,0.9)",
-      style: { color: "#ef4444", fontSize: "9px", fontWeight: "bold" },
-      showInLegend: false,
-      y: -20,
-      stackDistance: 20,
-    }));
+  // const naSeries: Highcharts.SeriesOptionsType[] = seriesData
+  //   .filter((s) => s.naData.length > 0)
+  //   .map((s) => ({
+  //     type: "flags" as const,
+  //     name: `${s.name} N/A`,
+  //     data: s.naData.map(([x]) => ({ x, title: "N/A" })),
+  //     onSeries: s.name,
+  //     shape: "squarepin" as const,
+  //     color: s.color,
+  //     fillColor: "rgba(255,255,255,0.9)",
+  //     style: { color: "#ef4444", fontSize: "9px", fontWeight: "bold" },
+  //     showInLegend: false,
+  //     y: -20,
+  //     stackDistance: 20,
+  //   }));
 
   /** Dummy Series tàng hình để kéo căng trục X theo dataDateFrom/dataDateTo */
   const dummySeriesConfig: Highcharts.SeriesOptionsType[] =
@@ -246,7 +293,10 @@ export const getTrendChartOptions = (
         ]
       : [];
 
-  const series: Highcharts.SeriesOptionsType[] = [...mainSeries, ...naSeries, ...dummySeriesConfig];
+  const series: Highcharts.SeriesOptionsType[] = [
+    ...mainSeries,
+    /* ...naSeries, */ ...dummySeriesConfig,
+  ];
 
   // Check if any series has actual data points or Dummy Series frame
   const hasAnyData =
@@ -280,6 +330,20 @@ export const getTrendChartOptions = (
       labels: {
         format: xLabelFormat,
         style: { color: "#475569", fontSize: "12px" },
+      },
+      events: {
+        setExtremes(e: Highcharts.AxisSetExtremesEventObject) {
+          /** Gọi onNavigatorZoom ngay khi đang kéo để update UI lập tức */
+          if (e.trigger) {
+            onNavigatorZoom?.(e.min, e.max, e.trigger);
+          }
+        },
+        afterSetExtremes(e: Highcharts.AxisSetExtremesEventObject) {
+          /** Chỉ xử lý khi có trigger (người dùng thao tác), bỏ qua programmatic updates (undefined) */
+          if (e.trigger) {
+            onNavigatorZoom?.(e.min, e.max, e.trigger);
+          }
+        },
       },
       minRange: 300000,
       dateTimeLabelFormats: {
@@ -344,17 +408,22 @@ export const getTrendChartOptions = (
         const time = Highcharts.dateFormat("%H:%M", this.x as number);
         let html = `<span style="font-size:12px;font-weight:bold;display:block;margin-bottom:6px">${time}</span>`;
         html += '<table style="border-spacing:4px 2px">';
-        points.forEach((p) => {
-          if (p.series.name.endsWith("N/A") || p.series.name === "__dummy__") return;
-          const matchedSeries = seriesData.find((s) => s.name === p.series.name);
-          const unit = matchedSeries?.unit ?? "";
-          const value = p.y !== null && p.y !== undefined ? String(p.y) : "N/A";
+
+        /** Iterate tất cả series (tương ứng legend), không chỉ points có data */
+        seriesData.forEach((s, i) => {
+          if (hiddenSeries.has(i)) return;
+          const matchedPoint = points.find((p) => p.series.name === s.name);
+          const value =
+            matchedPoint && matchedPoint.y !== null && matchedPoint.y !== undefined
+              ? String(matchedPoint.y)
+              : "0";
           html += `<tr>
-            <td><span style="color:${p.series.color};font-size:14px">●</span></td>
-            <td style="padding-right:12px;color:#475569;font-size:12px">${p.series.name}</td>
-            <td style="text-align:right;font-weight:500;font-size:12px">${value} ${unit}</td>
+            <td><span style="color:${s.color};font-size:14px">●</span></td>
+            <td style="padding-right:12px;color:#475569;font-size:12px">${s.name}</td>
+            <td style="text-align:right;font-weight:500;font-size:12px">${value} ${s.unit}</td>
           </tr>`;
         });
+
         html += "</table>";
         return html;
       },
@@ -374,11 +443,6 @@ export const getTrendChartOptions = (
           formatter: function () {
             const value = this.value as number;
             return Highcharts.dateFormat("%H:%M", value);
-          },
-        },
-        events: {
-          afterSetExtremes(e: Highcharts.AxisSetExtremesEventObject) {
-            onNavigatorZoom?.(e.min, e.max);
           },
         },
       },
