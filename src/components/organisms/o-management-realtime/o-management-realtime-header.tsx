@@ -119,22 +119,26 @@ export const OManagementRealtimeHeader = ({
                 value: MGRealTimeView.GROUP,
                 disabled: groupOptions.length === 0,
                 renderItem: () => (
-                  <div className="w-full flex-1 flex items-end gap-4 flex-col @4xl:flex-row">
-                    <ASelect
-                      label={t("pointGroup")}
-                      placeholder={t("pointGroup")}
-                      options={groupOptions}
-                      value={groupId}
-                      onChange={(value: string) => handleChangeGroupId(value)}
-                      disabled={isLoading || isRefetching || isLoadingGroupInfo}
-                      className="bg-white"
-                    />
-                    <AButton
-                      onClick={handleUpdateData}
-                      loading={isLoading || isRefetching || isLoadingGroupInfo}
-                    >
-                      {t("button.update", { ns: "common" })}
-                    </AButton>
+                  <div className="flex-1 grid grid-cols-5 items-end gap-4">
+                    <div className="col-span-3">
+                      <ASelect
+                        label={t("pointGroup")}
+                        placeholder={t("pointGroup")}
+                        options={groupOptions}
+                        value={groupId}
+                        onChange={(value: string) => handleChangeGroupId(value)}
+                        disabled={isLoading || isRefetching || isLoadingGroupInfo}
+                        className="bg-white"
+                      />
+                    </div>
+                    <div className="col-span-2">
+                      <AButton
+                        onClick={handleUpdateData}
+                        disabled={isLoading || isRefetching || isLoadingGroupInfo}
+                      >
+                        {t("button.update", { ns: "common" })}
+                      </AButton>
+                    </div>
                   </div>
                 ),
               },

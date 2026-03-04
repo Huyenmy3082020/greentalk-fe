@@ -25,7 +25,6 @@ export const selectVariants = cva(
     disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 disabled:bg-gray-100 disabled:hover:border-input
     [&_svg:not([class*='text-'])]:text-gray-400
     focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-[2px]
-    *:data-[slot=select-value]:block *:data-[slot=select-value]:truncate
   `,
   {
     variants: {
@@ -207,7 +206,7 @@ const ASelectMenu = ({ options, className }: ASelectMenuProps) => {
             className={cn(className)}
           >
             {option?.icon}
-            {option?.label}
+            <span className="truncate"> {option?.label}</span>
           </SelectItem>
         ))}
     </Fragment>
