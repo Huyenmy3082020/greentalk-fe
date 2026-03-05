@@ -92,18 +92,22 @@ export const OUserEditBasicTab = ({ form, mode }: OUserEditBasicTabProps) => {
   }, [menuItemsFromApi, tCommon, i18n]);
 
   const prevUserTypeRef = useRef<number>(userTypeNumber);
+  const savedUserMenusRef = useRef<string[]>(form.getValues("selectedMenus") ?? []);
 
   useEffect(() => {
     const userTypeChanged = prevUserTypeRef.current !== userTypeNumber;
 
     if (isSuperUser && menus.length > 0) {
-      // Super User: always auto-select all menus
+      if (userTypeChanged) {
+        savedUserMenusRef.current = form.getValues("selectedMenus") ?? [];
+      }
       const allMenuIds = menus.map((m) => m.id);
       form.setValue("selectedMenus", allMenuIds);
       form.setValue("menuItemId", allMenuIds.map(Number));
     } else if (!isSuperUser && userTypeNumber > 0 && userTypeChanged) {
-      form.setValue("selectedMenus", []);
-      form.setValue("menuItemId", []);
+      const restored = savedUserMenusRef.current;
+      form.setValue("selectedMenus", restored);
+      form.setValue("menuItemId", restored.map(Number));
     }
 
     // Update ref for next comparison

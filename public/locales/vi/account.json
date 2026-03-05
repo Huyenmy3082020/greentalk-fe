@@ -51,6 +51,9 @@
       "startTime": "Giờ bắt đầu",
       "endTime": "Giờ kết thúc",
       "days": "Ngày gửi"
+    },
+    "validation": {
+      "serverError": "Có lỗi xảy ra từ máy chủ."
     }
   },
   "days": {
