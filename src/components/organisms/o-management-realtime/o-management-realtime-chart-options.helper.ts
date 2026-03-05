@@ -177,6 +177,9 @@ export const createRealtimeStockBaseOptions = ({
       cropThreshold: 1,
       boostThreshold: 1000,
       stickyTracking: true,
+      dataGrouping: {
+        enabled: true,
+      },
     },
     flags: {
       showInNavigator: false,
