@@ -65,10 +65,11 @@ export const OPieChart = ({ series, width, height }: Props) => {
             enabled: false,
             borderWidth: 0,
           },
+          slicedOffset: 20,
+          borderWidth: 2,
 
           showInLegend: true,
 
-          borderWidth: 0,
           borderColor: "transparent",
 
           allowPointSelect: false,

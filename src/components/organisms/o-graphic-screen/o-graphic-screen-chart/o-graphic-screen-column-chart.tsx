@@ -5,6 +5,8 @@ import { useTranslation } from "react-i18next";
 
 import { getAlertGraphValueLabel } from "../o-graphic-helper";
 
+import { formatDateTime } from "@/lib/helpers";
+
 interface Props {
   series: Highcharts.SeriesOptionsType[];
   format: string;
@@ -15,24 +17,34 @@ interface Props {
 
 export const OColumnChart = ({ series, format, width, height, is3060 }: Props) => {
   const { t } = useTranslation("graphic");
-
   const mappedSeries = useMemo(() => {
     return (series ?? []).map((item: any) => {
-      if (item.type === "line" || item.type === "column") {
-        const valueType = Number(item.name);
-        if (!isNaN(valueType)) {
-          return {
-            ...item,
-            name: getAlertGraphValueLabel(valueType, t),
-          };
+      const newItem = { ...item };
+
+      if ((item.type === "line" || item.type === "column") && typeof item.name === "string") {
+        const match = item.name.match(/\{([^}]+)\}/);
+
+        if (match) {
+          const valueType = Number(match[1]);
+          if (!isNaN(valueType)) {
+            const translated = getAlertGraphValueLabel(valueType, t);
+            newItem.name = item.name.replace(match[0], translated);
+          }
         }
       }
-      return item;
+
+      return newItem;
     });
   }, [series, t]);
 
-  const today = Highcharts.dateFormat("%Y-%m-%d", Date.now());
+  const today = formatDateTime(Date.now(), "DISPLAY_WITH_TIME");
+  const formatValue = (value?: number | null) => {
+    if (value === null || value === undefined) return;
+    if (value === 0) return "0";
 
+    const rounded = Number(value.toFixed(1));
+    return rounded.toLocaleString();
+  };
   const options: Highcharts.Options = useMemo(() => {
     return {
       chart: {
@@ -58,9 +70,9 @@ export const OColumnChart = ({ series, format, width, height, is3060 }: Props) =
       xAxis: {
         type: "datetime",
         dateTimeLabelFormats: {
-          second: format,
-          minute: format,
-          hour: format,
+          second: "%H:%M:%S",
+          minute: "%H:%M",
+          hour: "%H:%M",
           day: "%d",
           week: "%d",
           month: "%m",
@@ -72,15 +84,17 @@ export const OColumnChart = ({ series, format, width, height, is3060 }: Props) =
         shared: true,
         useHTML: true,
         formatter: function () {
-          const pointX = this.points?.[0]?.x as number;
-
+          const pointX = this.x as number;
           let html = `
       <div style="font-size:13px">
         <div style="margin-bottom:6px;">
-          ${is3060 ? `<div style="font-weight:600;">${Highcharts.dateFormat("%Y-%m-%d", pointX)}</div>` : ""}
-          <span style="margin-left:8px;">
-            ${Highcharts.dateFormat(format, pointX)}
-          </span>
+          ${
+            is3060
+              ? `<div style="font-weight:600;">${formatDateTime(pointX, "DATE_TIME_YMD_HM")}</div>`
+              : `<span style="margin-left:8px;">
+               ${Highcharts.dateFormat(format, pointX)}
+          </span>`
+          }
         </div>
 `;
           this.points?.forEach((point) => {
@@ -89,20 +103,22 @@ export const OColumnChart = ({ series, format, width, height, is3060 }: Props) =
             const series = point.series;
 
             if (series.type === "candlestick") {
-              const high = series.dataMax ?? 0;
-              const low = series.dataMin ?? 0;
+              const p: any = point;
+
+              const high = p.high ?? p.options?.high ?? 0;
+              const low = p.low ?? p.options?.low ?? 0;
 
               html += `
-                <div>
-                  <span style="color:${point.color}; font-weight:600">
-                    ${series.name}
-                  </span>
-                  &nbsp; High:
-                  ${Highcharts.numberFormat(high, 0)}${suffix},
-                  &nbsp; Low:
-                  ${Highcharts.numberFormat(low, 0)}${suffix}
-                </div>
-              `;
+        <div>
+          <span style="color:${point.color}; font-weight:600">
+            ${series.name}
+          </span>
+          &nbsp; High:
+          ${formatValue(high)}${suffix},
+          &nbsp; Low:
+           ${formatValue(low)}${suffix},
+        </div>
+      `;
             } else {
               html += `
                 <div>
@@ -140,6 +156,15 @@ export const OColumnChart = ({ series, format, width, height, is3060 }: Props) =
             },
           },
         },
+        column: {
+          stacking: "normal",
+          pointWidth: 5,
+        },
+        line: {
+          tooltip: {
+            xDateFormat: "%Y/%m/%d %H:%M",
+          },
+        },
       },
 
       legend: {
@@ -164,5 +189,12 @@ export const OColumnChart = ({ series, format, width, height, is3060 }: Props) =
     };
   }, [mappedSeries, format, width, height, today]);
 
-  return <HighchartsReact highcharts={Highcharts} constructorType="stockChart" options={options} />;
+  return (
+    <HighchartsReact
+      highcharts={Highcharts}
+      constructorType="stockChart"
+      options={options}
+      immutable
+    />
+  );
 };
