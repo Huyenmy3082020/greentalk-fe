@@ -6,8 +6,9 @@ import React, { useEffect, useMemo } from "react";
 import { safeArrayAccess } from "./m-select-async.utils";
 
 import type { MSelectAsyncWithQueryProps } from "./m-select-async.types";
+import type { ASelectOption } from "@/components/atoms/a-select/a-select.types";
 
-import { ASelect, type ASelectOption } from "@/components/atoms/a-select";
+import { ASelect } from "@/components/atoms/a-select/a-select";
 
 /**
  * MSelectAsync

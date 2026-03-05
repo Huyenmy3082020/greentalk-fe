@@ -1,10 +1,11 @@
 import React from "react";
 import { useTranslation } from "react-i18next";
 
+import type { ASelectOption } from "@/components/atoms/a-select/a-select.types";
 import type { AlarmFilterQuery } from "@/types";
 
 import { AMultiSelect } from "@/components/atoms/a-multi-select";
-import { ASelect, type ASelectOption } from "@/components/atoms/a-select";
+import { ASelect } from "@/components/atoms/a-select/a-select";
 import { MCardFilter } from "@/components/molecules/m-card-filter";
 // import { defaultAlarmFilter } from "@/components/organisms/o-alarm/o-alarm-filter-defaults";
 import {

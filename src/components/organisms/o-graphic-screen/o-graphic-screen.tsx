@@ -9,7 +9,7 @@ import { GraphicRenderer } from "./o-graphic-render";
 import { OGraphicScreenChartRenderer } from "./o-graphic-screen-chart/o-graphic-screen-render-chart";
 import { PointStatusLayer } from "./o-point-graphic-layer";
 
-import { ASelect } from "@/components/atoms/a-select";
+import { ASelect } from "@/components/atoms/a-select/a-select";
 import { ROUTES } from "@/lib/configs";
 import {
   useCreateGraphicQueries,

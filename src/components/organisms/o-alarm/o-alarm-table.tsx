@@ -11,7 +11,7 @@ import type { Alarm, AlarmFilterQuery } from "@/types/alarm.type";
 import type { ColumnDef } from "@tanstack/react-table";
 
 import { ATable } from "@/components/atoms/a-table";
-import { useTable } from "@/hooks";
+import { useTable } from "@/hooks/use-table";
 
 export type FilterAlarm = {
   pointName: string;

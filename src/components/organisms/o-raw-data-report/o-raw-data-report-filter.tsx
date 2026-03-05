@@ -1,11 +1,12 @@
 import React from "react";
 import { useTranslation } from "react-i18next";
 
+import type { ASelectOption } from "@/components/atoms/a-select/a-select.types";
 import type { RawDataReportQueryParams } from "@/types/raw-report.type";
 import type { UseQueryStatesKeysMap, UseQueryStatesReturn } from "nuqs";
 
 import { AButton } from "@/components/atoms/a-button";
-import { ASelect, type ASelectOption } from "@/components/atoms/a-select";
+import { ASelect } from "@/components/atoms/a-select/a-select";
 import { EMPTY_DATA } from "@/lib/constants";
 import { usePointGroupQuery } from "@/services/hooks";
 

@@ -6,7 +6,7 @@ import { useTranslation } from "react-i18next";
 
 import { AButton } from "@/components/atoms/a-button";
 import { AInput } from "@/components/atoms/a-input";
-import { ASelect } from "@/components/atoms/a-select";
+import { ASelect } from "@/components/atoms/a-select/a-select";
 import { Content1, H2, H6, Subtitle1 } from "@/components/atoms/a-typography";
 import {
   getSettingValueOptions,

@@ -9,7 +9,7 @@ import { OGraphicListToobarAction } from "./o-graphic-list-toolbar-actions";
 import type { ColumnDef } from "@tanstack/react-table";
 
 import { ATable, type ATableRowAction } from "@/components/atoms/a-table";
-import { useTable } from "@/hooks";
+import { useTable } from "@/hooks/use-table";
 import { ROUTES } from "@/lib/configs";
 import { type GraphicListQuery, type GraphicObjectList } from "@/types";
 

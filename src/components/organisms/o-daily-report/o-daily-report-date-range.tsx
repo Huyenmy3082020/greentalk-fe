@@ -2,7 +2,7 @@ import { useTranslation } from "react-i18next";
 
 import type { DailyReportExportValue } from "@/types";
 
-import { ADatePicker } from "@/components/atoms/a-date-picker";
+import { ADatePicker } from "@/components/atoms/a-date-picker/a-date-picker";
 
 interface ODailyReportDateRangeProps {
   value: DailyReportExportValue;

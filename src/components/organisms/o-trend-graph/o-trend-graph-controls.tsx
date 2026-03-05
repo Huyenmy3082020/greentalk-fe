@@ -4,7 +4,7 @@ import { AButton } from "@/components/atoms/a-button";
 import { ARadio, ARadioItem } from "@/components/atoms/a-radio";
 import { ASelect } from "@/components/atoms/a-select/a-select";
 import { Content1, H5, Subtitle1 } from "@/components/atoms/a-typography";
-import { MPointSelectPopup } from "@/components/molecules/m-popup/m-point-select-popup";
+import { MPointSelectPopup } from "@/components/molecules/m-popup/m-point-select-popup/m-point-select-popup";
 import { MSelectHour } from "@/components/molecules/m-select-hour/m-select-hour";
 import { MAX_SELECTED_POINTS_TREND } from "@/lib/constants";
 

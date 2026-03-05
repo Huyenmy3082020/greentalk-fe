@@ -1,6 +1,6 @@
 import type { ApiListData } from "./api.types";
 import type { PointTypeFields } from "./point-info.types";
-import type { ASelectOption } from "@/components/atoms/a-select";
+import type { ASelectOption } from "@/components/atoms/a-select/a-select.types";
 
 export type Device = {
   deviceId: number;

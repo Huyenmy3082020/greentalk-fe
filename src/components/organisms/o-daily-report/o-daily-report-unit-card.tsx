@@ -2,10 +2,11 @@ import { useTranslation } from "react-i18next";
 
 import { VALUE_SWITCH_REPORT } from "./o-daily-report-default";
 
+import type { ASelectOption } from "@/components/atoms/a-select/a-select.types";
 import type { DailyReportExportValue } from "@/types";
 
 import { ACheckbox } from "@/components/atoms/a-checkbox";
-import { ASelect, type ASelectOption } from "@/components/atoms/a-select";
+import { ASelect } from "@/components/atoms/a-select/a-select";
 import { ASwitch, ASwitchWrapper } from "@/components/atoms/a-switch";
 import { cn } from "@/lib/utils";
 

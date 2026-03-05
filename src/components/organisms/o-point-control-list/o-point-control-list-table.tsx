@@ -11,7 +11,7 @@ import type { ColumnDef } from "@tanstack/react-table";
 import { AButton, AButtonFilter } from "@/components/atoms/a-button";
 import { ACollapsible } from "@/components/atoms/a-collapsible/a-collapsible";
 import { ATable, ATableToolbar, ATableSkeleton } from "@/components/atoms/a-table";
-import { useTable } from "@/hooks";
+import { useTable } from "@/hooks/use-table";
 import { usePointControlListInfo } from "@/services/hooks";
 
 const POINT_TYPE_OPTIONS = [

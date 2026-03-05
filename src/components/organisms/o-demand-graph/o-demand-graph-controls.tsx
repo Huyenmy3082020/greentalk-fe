@@ -5,7 +5,7 @@ import type { DemandGraphControlsProps } from "@/types/demand.types";
 import { AButton } from "@/components/atoms/a-button";
 import { ARadioGroup } from "@/components/atoms/a-radio-group";
 import { Body1, Content1 } from "@/components/atoms/a-typography";
-import { MPointSelectPopup } from "@/components/molecules/m-popup/m-point-select-popup";
+import { MPointSelectPopup } from "@/components/molecules/m-popup/m-point-select-popup/m-point-select-popup";
 import { MSelectHour } from "@/components/molecules/m-select-hour/m-select-hour";
 import { MAX_SELECTED_POINTS_DEMAND60 } from "@/lib/constants";
 

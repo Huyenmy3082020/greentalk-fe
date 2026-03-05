@@ -4,7 +4,7 @@ import type { TFunction } from "i18next";
 
 import { AField, AFieldError } from "@/components/atoms/a-field";
 import { AInput } from "@/components/atoms/a-input";
-import { ASelect } from "@/components/atoms/a-select";
+import { ASelect } from "@/components/atoms/a-select/a-select";
 import { PointType, type PointAoEnumItem } from "@/types";
 
 type AfterControlFieldProps = {

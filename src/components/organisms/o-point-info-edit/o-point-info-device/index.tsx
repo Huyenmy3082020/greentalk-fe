@@ -4,8 +4,10 @@ import { useTranslation } from "react-i18next";
 
 import { getPointsTypeBitString, parsePointsType } from "../o-point-info-edit.helper";
 
+import type { ASelectOption } from "@/components/atoms/a-select/a-select.types";
+
 import { AField } from "@/components/atoms/a-field";
-import { ASelect, type ASelectOption } from "@/components/atoms/a-select";
+import { ASelect } from "@/components/atoms/a-select/a-select";
 import { Body1 } from "@/components/atoms/a-typography";
 import { FieldGroup } from "@/components/ui/field";
 import { useDeviceDataListQuery, useDeviceInfoListQuery } from "@/services/hooks/use-device";

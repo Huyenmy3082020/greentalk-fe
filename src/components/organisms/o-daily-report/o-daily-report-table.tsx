@@ -10,7 +10,7 @@ import type { ColumnDef } from "@tanstack/react-table";
 import type { UseQueryStatesKeysMap, UseQueryStatesReturn } from "nuqs";
 
 import { ATable } from "@/components/atoms/a-table";
-import { useTable } from "@/hooks";
+import { useTable } from "@/hooks/use-table";
 
 type ODailyReportTableProps = {
   isLoading: boolean;

@@ -1,6 +1,8 @@
 import { useTranslation } from "react-i18next";
 
-import { ASelect, type ASelectOption } from "@/components/atoms/a-select";
+import type { ASelectOption } from "@/components/atoms/a-select/a-select.types";
+
+import { ASelect } from "@/components/atoms/a-select/a-select";
 import { LANGUAGES } from "@/lib/configs";
 
 export const MSelectLanguage = () => {

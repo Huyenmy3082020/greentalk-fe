@@ -427,7 +427,14 @@ export const buildManagementHistoryCharts = ({
   const maxCandidates = [aiXRange.max, piXRange.max].filter(
     (v): v is number => typeof v === "number",
   );
-
+  console.log(
+    "aiSeries ids:",
+    aiSeries.map((s) => ({ type: s.type, id: (s as any).id })),
+  );
+  console.log(
+    "aiFlags onSeries:",
+    aiFlags.map((f) => ({ onSeries: (f as any).onSeries })),
+  );
   return {
     ai: {
       series: aiSeries,

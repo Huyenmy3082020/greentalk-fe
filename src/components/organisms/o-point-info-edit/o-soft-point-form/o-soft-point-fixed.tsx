@@ -1,8 +1,10 @@
 import { Controller, useWatch, type UseFormReturn } from "react-hook-form";
 import { useTranslation } from "react-i18next";
 
+import type { ASelectOption } from "@/components/atoms/a-select/a-select.types";
+
 import { AField } from "@/components/atoms/a-field";
-import { ASelect, type ASelectOption } from "@/components/atoms/a-select";
+import { ASelect } from "@/components/atoms/a-select/a-select";
 import { FieldGroup } from "@/components/ui/field";
 import { useFunctionVariablesListQuery } from "@/services/hooks";
 import { usePointPropertiesListQueries } from "@/services/hooks/use-point";

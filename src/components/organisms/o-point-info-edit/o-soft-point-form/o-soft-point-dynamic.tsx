@@ -8,7 +8,7 @@ import { AButton } from "@/components/atoms/a-button";
 import { AField, AFieldError } from "@/components/atoms/a-field";
 import { AInput } from "@/components/atoms/a-input";
 import { AScrollArea } from "@/components/atoms/a-scroll-area";
-import { ASelect } from "@/components/atoms/a-select";
+import { ASelect } from "@/components/atoms/a-select/a-select";
 import { Subtitle2 } from "@/components/atoms/a-typography";
 import { FieldGroup } from "@/components/ui/field";
 import { cn } from "@/lib/utils";

@@ -1,10 +1,11 @@
 import React from "react";
 import { useTranslation } from "react-i18next";
 
+import type { ASelectOption } from "@/components/atoms/a-select/a-select.types";
 import type { PointInfoListRequest } from "@/types";
 
 import { AMultiSelect, type AMultiSelectOption } from "@/components/atoms/a-multi-select";
-import { ASelect, type ASelectOption } from "@/components/atoms/a-select";
+import { ASelect } from "@/components/atoms/a-select/a-select";
 import { MCardFilter } from "@/components/molecules/m-card-filter";
 import { EMPTY_DATA } from "@/lib/constants";
 import { usePointGroupQuery, useUnitListQuery, usePointTypeListQuery } from "@/services/hooks";

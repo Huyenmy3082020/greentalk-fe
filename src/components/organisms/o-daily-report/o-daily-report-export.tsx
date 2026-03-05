@@ -7,10 +7,10 @@ import { defaultODailyReportExport } from "./o-daily-report-default";
 import { ODailyReportFileType } from "./o-daily-report-file-type";
 import { ReportUnitCard } from "./o-daily-report-unit-card";
 
+import type { ASelectOption } from "@/components/atoms/a-select/a-select.types";
 import type { DailyReportExportValue } from "@/types";
 
 import { AButton } from "@/components/atoms/a-button";
-import { type ASelectOption } from "@/components/atoms/a-select";
 
 export function ODailyReportExport() {
   const { t } = useTranslation(["daily-report", "common"]);

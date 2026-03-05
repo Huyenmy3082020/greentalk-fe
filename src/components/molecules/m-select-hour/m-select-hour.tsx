@@ -2,7 +2,7 @@ import React from "react";
 
 import type { MSelectHourProps } from "./m-select-hour.types";
 
-import { ASelect } from "@/components/atoms/a-select";
+import { ASelect } from "@/components/atoms/a-select/a-select";
 import { cn } from "@/lib/utils";
 
 export const MSelectHour = React.forwardRef(
