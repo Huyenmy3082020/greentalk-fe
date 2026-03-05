@@ -166,13 +166,12 @@ export const ensureHighchartsBootstrap = (
       floating: false,
     },
     yAxis: {
-      // endOnTick: true,
       gridLineWidth: 1,
-      // showLastLabel: true,
+      showLastLabel: true,
+      showFirstLabel: false,
       lineWidth: 0,
       maxPadding: 0.05,
       minPadding: 0.05,
-      // startOnTick: true,
       tickWidth: 0,
       labels: {
         align: "right",
