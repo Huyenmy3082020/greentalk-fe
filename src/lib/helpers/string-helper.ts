@@ -48,3 +48,37 @@ export function detectValueType(value: string | number | undefined | null): "str
   }
   return "string";
 }
+
+function isCJK(char: string): boolean {
+  const code = char.codePointAt(0) ?? 0;
+  return (
+    (code >= 0x4e00 && code <= 0x9fff) || // CJK Unified
+    (code >= 0x3040 && code <= 0x309f) || // Hiragana
+    (code >= 0x30a0 && code <= 0x30ff) || // Katakana
+    (code >= 0xac00 && code <= 0xd7af) // Hangul
+  );
+}
+
+export function getInitials(name?: string): string {
+  if (!name) return "";
+  const trimmed = name.trim();
+  if (!trimmed) return "";
+
+  const words = trimmed.split(/\s+/);
+
+  // Single word → first 2 chars
+  if (words.length === 1) {
+    return trimmed.slice(0, 2);
+  }
+
+  const first = words[0];
+  const last = words[words.length - 1];
+
+  // CJK: lấy ký tự đầu của từ đầu + từ cuối, ghép lấy 2 ký tự đầu
+  if (isCJK(first[0])) {
+    return (first[0] + last[0]).slice(0, 2);
+  }
+
+  // Latin/Việt: chữ cái đầu của từ đầu + từ cuối
+  return (first[0] + last[0]).toUpperCase();
+}
