@@ -169,9 +169,8 @@ input[type="password"]::-ms-clear {
 .scroll-text {
   position: absolute;
   white-space: nowrap;
-  animation: scroll-left 10s linear infinite;
+  animation: scroll-left 5s linear infinite;
 }
-
 @keyframes scroll-left {
   from {
     transform: translateX(100%);

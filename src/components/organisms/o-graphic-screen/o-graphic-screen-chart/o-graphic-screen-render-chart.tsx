@@ -1,6 +1,6 @@
 import { LinkableGraphicWrapper } from "../o-graphic-screen-chart-render-link";
 
-import { OLineChart } from "./o-graphic-screen-line-chart";
+import { OChartRender } from "./o-graphic-screen-chart-render";
 
 import type { GraphicCreateResponse, GraphicObject } from "@/types";
 
@@ -32,11 +32,12 @@ export const OGraphicScreenChartRenderer = ({
                 left: obj.xpoint ?? 0,
               }}
             >
-              <OLineChart
+              <OChartRender
                 series={graphicData.data}
                 format={graphicData.format}
                 width={obj.width}
                 height={obj.height}
+                graphicId={obj.graphId}
               />
             </div>
           </LinkableGraphicWrapper>
