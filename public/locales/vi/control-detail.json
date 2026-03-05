@@ -1,0 +1,29 @@
+{
+  "title": "Chi tiết điều khiển",
+  "pointInfo": {
+    "title": "Thông tin điểm điều khiển",
+    "id": "ID",
+    "name": "Tên",
+    "device": "Thiết bị",
+    "measureType": "Loại đo lường"
+  },
+  "monitoring": {
+    "title": "Thông tin giám sát điều khiển",
+    "empty": "Chưa chọn giám sát nào.",
+    "time": "Thời gian",
+    "upperOccurrence": "Giới hạn trên\nPhát sinh",
+    "upperRecovery": "Giới hạn trên\nPhục hồi",
+    "lowerOccurrence": "Giới hạn dưới\nPhát sinh",
+    "lowerRecovery": "Giới hạn dưới\nPhục hồi"
+  },
+  "settingList": {
+    "title": "Danh sách cài đặt điều khiển",
+    "bulkDelete": "Xóa hàng loạt",
+    "confirmPriority": "Xác nhận ưu tiên",
+    "monitorType": "Loại giám sát",
+    "monitorName": "Tên giám sát",
+    "controlContent": "Nội dung điều khiển",
+    "priority": "Mức ưu tiên"
+  },
+  "backToList": "Quay lại danh sách"
+}

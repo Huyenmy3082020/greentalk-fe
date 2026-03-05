@@ -1,0 +1,29 @@
+{
+  "title": "制御情報詳細",
+  "pointInfo": {
+    "title": "制御ポイント情報",
+    "id": "ID",
+    "name": "名称",
+    "device": "機器",
+    "measureType": "計測種類"
+  },
+  "monitoring": {
+    "title": "監視制御情報",
+    "empty": "監視が選択されておりません。",
+    "time": "時刻",
+    "upperOccurrence": "上限\n発生値",
+    "upperRecovery": "上限\n復旧値",
+    "lowerOccurrence": "下限\n発生値",
+    "lowerRecovery": "下限\n復旧値"
+  },
+  "settingList": {
+    "title": "制御設定一覧",
+    "bulkDelete": "一括削除",
+    "confirmPriority": "優先度を確定",
+    "monitorType": "監視種別",
+    "monitorName": "監視名称",
+    "controlContent": "制御内容",
+    "priority": "優先度"
+  },
+  "backToList": "一覧へ戻る"
+}

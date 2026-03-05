@@ -5,6 +5,7 @@ export * from "./use-get-profile";
 export * from "./use-change-information";
 export * from "./use-change-password";
 export * from "./use-point-control";
+export * from "./use-point-control-detail";
 export * from "./use-list-user";
 export * from "./use-cycle-pattern";
 export * from "./use-point-group";

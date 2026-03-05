@@ -19,6 +19,7 @@ i18n
       "list",
       "point-info",
       "control-list",
+      "control-detail",
       "point-info-edit",
       "cycle-pattern",
       "cycle-pattern-edit",
