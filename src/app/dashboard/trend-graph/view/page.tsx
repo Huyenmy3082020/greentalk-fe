@@ -166,7 +166,7 @@ export default function TrendGraphPage() {
       color:
         point.color || DEMAND_POINT_SELECTED_COLORS[index % DEMAND_POINT_SELECTED_COLORS.length],
       unit: point.unitName,
-      hasData: true,
+      hasData: point.listPoint.length > 0,
       data: point.listPoint.map(
         (dp) => [parseTimeAsUTC(dp.time), dp.value] as [number, number | null],
       ),

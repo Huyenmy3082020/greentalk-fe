@@ -88,7 +88,13 @@ export const OTrendGraphChart = ({
     defaultValues: { maxValue, minValue },
   });
 
-  /** Sync form value → Zustand store on blur, chỉ cập nhật field hợp lệ */
+  /**
+   * Description: Syncs scale form values to the Zustand store when an input loses focus.
+   * Triggers full form validation first; only writes a field to the store
+   * if it has no validation errors and its value is defined.
+   *
+   * @returns {Promise<void>}
+   */
   const handleScaleBlur = async () => {
     await scaleForm.trigger();
     const values = scaleForm.getValues();
@@ -117,8 +123,12 @@ export const OTrendGraphChart = ({
   );
 
   /**
-   * Dummy Series: 2 điểm tàng hình tại dataDateFrom và dataDateTo
-   * để kéo căng trục X theo khung thời gian từ API
+   * Description: Builds an invisible "dummy" series containing exactly two null-value points —
+   * one at `dataDateFrom` and one at `dataDateTo` — so that Highcharts stretches
+   * the X-axis to cover the full API time frame even when real data is sparse.
+   *
+   * @returns {[number, null][]} Array of `[epochMs, null]` tuples, or `[]` when
+   *   either boundary timestamp is unavailable.
    */
   const dummySeries: [number, null][] = useMemo(() => {
     if (frameFrom !== null && frameTo !== null) {
@@ -133,20 +143,29 @@ export const OTrendGraphChart = ({
   const [customXRange, setCustomXRange] = useState<{ min: number; max: number } | null>(null);
 
   /**
-   * Compute xAxis zoom range dựa trên dataDateFrom/dataDateTo (Dummy Series frame).
-   * Ưu tiên scroll viewport về vùng có data thực (dataMax).
-   * Nếu không có data thực → fallback về frameTo (dataDateTo).
-   * ALL → hiển thị toàn bộ từ dataDateFrom đến dataDateTo.
+   * Description: Computes the X-axis viewport range for the chart based on the active zoom level
+   * and the API time frame (`dataDateFrom` / `dataDateTo`).
+   *
+   * Priority order:
+   *  1. If `customXRange` is set (user is scrolling or has panned into the past),
+   *     always return it as-is to prevent the chart from snapping back to the right edge.
+   *  2. If `activeZoom === -1` (custom/unrecognised duration), return `null` so the
+   *     chart keeps its current viewport without any programmatic override.
+   *  3. When the Dummy Series frame (`frameFrom` / `frameTo`) is available:
+   *     - `activeZoom === 0` (ALL) → return the full frame `[frameFrom, frameTo]`.
+   *     - Otherwise → anchor the right edge to the latest real data point (`dataMax`),
+   *       falling back to `frameTo` if no real data exists.
+   *  4. Fallback (no frame boundaries): anchor to `dataMax` directly, or return
+   *     `{ min: undefined, max: undefined }` when there is no data.
+   *
+   * @returns {{ min: number | undefined; max: number | undefined } | null}
+   *   The computed range object, or `null` to suppress any programmatic override.
    */
   const xAxisZoomRange = useMemo(() => {
-    // Nếu có customXRange thì LUÔN dùng nó (user đang scroll/kéo về quá khứ hoặc custom zoom)
-    // Để biểu đồ không bị giật về mép phải ngay cả khi activeZoom vẫn đang là 5, 10, 30.
     if (customXRange) return customXRange;
 
-    // Custom zoom nhưng không có customXRange (fallback)
     if (activeZoom === -1) return null;
 
-    // Tìm timestamp lớn nhất của data thực
     let dataMax = 0;
     for (const s of seriesData) {
       for (const point of s.data) {
@@ -154,13 +173,10 @@ export const OTrendGraphChart = ({
       }
     }
 
-    // Nếu có khung Dummy Series → dùng nó làm chuẩn
     if (frameTo !== null && frameFrom !== null) {
       if (activeZoom === 0) {
-        // ALL: hiển thị toàn bộ khung
         return { min: frameFrom, max: frameTo };
       }
-      // Neo bên phải: ưu tiên vùng có data, fallback về frameTo
       const anchor = dataMax > 0 ? dataMax : frameTo;
       return {
         min: anchor - activeZoom * 60 * 1000,
@@ -168,7 +184,6 @@ export const OTrendGraphChart = ({
       };
     }
 
-    // Fallback: logic cũ khi không có dataDateFrom/dataDateTo
     if (activeZoom === 0) return { min: undefined, max: undefined };
     if (dataMax <= 0) return { min: undefined, max: undefined };
     return {
@@ -178,15 +193,28 @@ export const OTrendGraphChart = ({
   }, [seriesData, activeZoom, frameFrom, frameTo]);
 
   /**
-   * Debounced handler cho navigator/scrollbar zoom.
-   * Dùng module-level timer để tránh React state update liên tục khi kéo.
+   * Description: Debounced callback fired by the Highcharts navigator/scrollbar on every
+   * zoom or scroll interaction. Uses a module-level timer to batch rapid
+   * updates so React state is only mutated once per gesture (300 ms).
+   *
+   * Responsibilities:
+   *  1. Match the current viewport width to a predefined zoom option.
+   *  2. Immediately update toolbar button colours when the duration changes.
+   *  3. After the debounce window, persist the new X range or reset to
+   *     auto-scroll mode when the viewport is anchored to the rightmost data.
+   *
+   * @param {number} newMin - Left edge of the navigator viewport (epoch ms).
+   * @param {number} newMax - Right edge of the navigator viewport (epoch ms).
+   * @param {string | undefined} trigger - Highcharts event trigger type.
+   *   Defined only for direct user interactions (resize); undefined for
+   *   programmatic updates such as scroll/pan.
    */
   const handleNavigatorZoom = useCallback(
     (newMin: number, newMax: number, trigger: string | undefined) => {
       const durationMs = newMax - newMin;
       const tolerance = 30 * 1000;
 
-      // Tính xem độ rộng hiện tại có khớp option nào không
+      /** Check whether the current viewport width matches any predefined zoom option. */
       let matchedOption = -1;
       if (
         frameFrom !== null &&
@@ -204,9 +232,13 @@ export const OTrendGraphChart = ({
         }
       }
 
-      // Đổi màu ngay lập tức dựa trên độ rộng:
-      // Nếu user resize làm thay đổi độ rộng -> matchedOption sẽ thành -1 -> nút đổi màu ngay.
-      // Nếu user scroll -> độ rộng không đổi -> matchedOption giống cũ -> nút giữ nguyên màu!
+      /**
+       * Update toolbar button colour immediately based on viewport width change.
+       * - Resize (trigger defined) → duration changes → matchedOption may become -1
+       *   → active button deselects right away.
+       * - Scroll/pan (trigger undefined) → duration stays the same → matchedOption
+       *   is unchanged → active button colour is preserved.
+       */
       if (trigger) {
         setUiActiveZoom(matchedOption);
       }
@@ -224,7 +256,11 @@ export const OTrendGraphChart = ({
         const anchor = dataMax > 0 ? dataMax : frameTo !== null ? frameTo : 0;
         const isAnchoredRight = anchor === 0 || Math.abs(newMax - anchor) < tolerance;
 
-        // Nếu user zoom/scroll sao cho khớp mép phải và khớp size -> trở về chế độ auto-scroll (customXRange = null)
+        /**
+         * If the viewport is anchored to the right edge and matches a preset size,
+         * clear `customXRange` to re-enable auto-scroll mode.
+         * Otherwise, persist the manually selected range.
+         */
         if (isAnchoredRight && matchedOption !== -1) {
           setCustomXRange(null);
         } else {
@@ -269,7 +305,6 @@ export const OTrendGraphChart = ({
   const handleScaleModeChange = useCallback(
     (value: string) => {
       setScaleMode(value as TrendScaleMode);
-      // Reset only invalid fields, keep valid values
       const { errors } = scaleForm.formState;
       if (errors.maxValue) {
         scaleForm.setValue("maxValue", "", { shouldValidate: false });
@@ -293,25 +328,31 @@ export const OTrendGraphChart = ({
     [onYGroupModeChange],
   );
 
-  /** Handle zoom button click — only sets state, chart updates via options. */
+  /**
+   * Description: Handles zoom button clicks by updating the active zoom level and adjusting
+   * the custom X-axis range accordingly. Only mutates state; the chart
+   * re-renders declaratively through the memoized `options` object.
+   *
+   * @param {number} minutes - Zoom duration in minutes.
+   *   - `0`  → "ALL" mode: clears custom range to show the full time frame.
+   *   - `>0` with an existing `customXRange` → slides the window left from the
+   *     current right edge (`customXRange.max`) by `minutes`.
+   *   - `>0` without a `customXRange` → clears the range so the chart
+   *     auto-anchors to the rightmost data point.
+   */
   const handleZoom = useCallback(
     (minutes: number) => {
       setActiveZoom(minutes);
       setUiActiveZoom(minutes);
 
       if (minutes === 0) {
-        // ALL -> clear custom range để hiển thị toàn bộ
         setCustomXRange(null);
       } else if (customXRange) {
-        // Nếu đang ở một vị trí scroll cụ thể (ví dụ 15:50 - 16:30),
-        // lấy cạnh phải (max) hiện tại làm neo, và lùi lại `minutes` phút.
-        // Giúp người dùng zoom ngay tại vị trí đang xem thay vì bị giật về thời điểm hiện tại.
         setCustomXRange({
           min: customXRange.max - minutes * 60 * 1000,
           max: customXRange.max,
         });
       } else {
-        // Nếu chưa từng scroll (customXRange = null), clear để tự động neo sát mép phải dữ liệu
         setCustomXRange(null);
       }
     },
