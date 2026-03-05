@@ -142,7 +142,7 @@ export const OTrendGraphControls = ({
                   onDisplayClick();
                 }}
                 size="md"
-                className="lg:w-[200px] w-[150px]"
+                className="lg:w-[200px] md:w-[220px] w-[210px]"
                 classNames={{
                   label: "bg-white",
                 }}
