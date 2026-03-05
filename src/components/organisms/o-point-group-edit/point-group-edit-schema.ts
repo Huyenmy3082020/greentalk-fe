@@ -2,6 +2,8 @@ import { z } from "zod";
 
 import type { TFunction } from "i18next";
 
+import { GroupTypeValue } from "@/types";
+
 /**
  * Base fields common point group
  */
@@ -44,7 +46,7 @@ const BasePointGroupFields = (t: TFunction) => ({
  */
 const MainGroupSchema = (t: TFunction) =>
   z.object({
-    groupType: z.literal("main"),
+    groupType: z.literal(GroupTypeValue.MAIN),
     ...BasePointGroupFields(t),
 
     mainGroupId: z.string().min(1, {
@@ -62,7 +64,7 @@ const MainGroupSchema = (t: TFunction) =>
  */
 const SubGroupSchema = (t: TFunction) =>
   z.object({
-    groupType: z.literal("sub"),
+    groupType: z.literal(GroupTypeValue.SUB),
     ...BasePointGroupFields(t),
 
     mainGroupId: z.string().min(1, {

@@ -3,30 +3,30 @@ import { useTranslation } from "react-i18next";
 
 import { getOPointGroupColumns } from "./o-point-group-edit-column";
 
-import type { PointGroupPoint } from "@/types";
+import type { GroupMasterResponse } from "@/types";
 import type { ColumnDef } from "@tanstack/react-table";
 
 import { ATable } from "@/components/atoms/a-table";
 import { useTable } from "@/hooks/use-table";
 
 interface Props {
-  data: PointGroupPoint[];
+  data: GroupMasterResponse[];
   isLoading: boolean;
 }
 
 export const OPointGroupTable = ({ data, isLoading }: Props) => {
   const { t } = useTranslation("point-group");
 
-  const columns = React.useMemo<ColumnDef<PointGroupPoint>[]>(
+  const columns = React.useMemo<ColumnDef<GroupMasterResponse>[]>(
     () => getOPointGroupColumns({ t }),
     [t],
   );
 
-  const { table } = useTable<PointGroupPoint>({
+  const { table } = useTable<GroupMasterResponse>({
     data,
     columns,
     pageCount: 1,
-    getRowId: (row, index) => String(row.pointId ?? `${row.pointName}-${index}`),
+    getRowId: (row, index) => String(row.id ?? `${row.id}-${index}`),
     shallow: false,
     clearOnDefault: true,
     enableRowSelection: true,

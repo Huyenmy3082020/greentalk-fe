@@ -6,30 +6,32 @@ import { useTranslation } from "react-i18next";
 import { AField } from "@/components/atoms/a-field";
 import { ASelect } from "@/components/atoms/a-select";
 import { usePointGroupMainGroupsQuery, usePointGroupUpperGroupsQuery } from "@/services/hooks";
-import {
-  GroupTypeValue,
-  PointGroupEditMod,
-  type PointGroupEditModType,
-  type PointGroupFormData,
-} from "@/types";
+import { PointGroupEditMod, type PointGroupEditModType, type PointGroupFormData } from "@/types";
 
 interface OPointGroupParentSelectProps {
   form: UseFormReturn<PointGroupFormData>;
   disabled: boolean;
   mode: PointGroupEditModType;
+  pointGroupId?: string;
 }
 
-export const OPointGroupParentSelect = ({ form, disabled, mode }: OPointGroupParentSelectProps) => {
+export const OPointGroupParentSelect = ({
+  form,
+  disabled,
+  mode,
+  pointGroupId,
+}: OPointGroupParentSelectProps) => {
   const { t } = useTranslation("point-group");
   const { data: mainGroups } = usePointGroupMainGroupsQuery();
 
   const mainGroupId = form.watch("mainGroupId");
-  const groupType = form.watch("groupType");
+  const parentGroupId = form.watch("parentGroupId");
 
   const { data: upperGroups } = usePointGroupUpperGroupsQuery(
     {
       mainGroupId: mainGroupId ? +mainGroupId : undefined,
-      create: mode === PointGroupEditMod.register ? true : false,
+      create: mode === PointGroupEditMod.REGISTER ? true : false,
+      groupId: pointGroupId ? Number(pointGroupId) : undefined,
     },
     !!mainGroupId,
   );
@@ -50,20 +52,16 @@ export const OPointGroupParentSelect = ({ form, disabled, mode }: OPointGroupPar
   );
 
   useEffect(() => {
-    if (upperGroups?.length && mode === PointGroupEditMod.register) {
+    if (upperGroups?.length && !parentGroupId) {
       form.setValue("parentGroupId", String(upperGroups[0].id ?? 0));
     }
-  }, [upperGroups, form, mode]);
+  }, [upperGroups, form, parentGroupId]);
 
   useEffect(() => {
-    if (
-      groupType === GroupTypeValue.main &&
-      mainGroupId !== defaultMainGroupId &&
-      mode === PointGroupEditMod.register
-    ) {
+    if (!mainGroupId) {
       form.setValue("mainGroupId", defaultMainGroupId);
     }
-  }, [groupType, mainGroupId, defaultMainGroupId, form, mode]);
+  }, [mainGroupId, defaultMainGroupId, form]);
 
   /** Map main groups from API to select options */
   const upperGroupsOptions = React.useMemo(
@@ -91,7 +89,10 @@ export const OPointGroupParentSelect = ({ form, disabled, mode }: OPointGroupPar
               id="mainGroupId"
               label={t("fields.mainGroup")}
               value={field.value}
-              onChange={field.onChange}
+              onChange={(value) => {
+                form.setValue("parentGroupId", undefined);
+                field.onChange(value);
+              }}
               disabled={disabled}
               placeholder={t("fields.mainGroupIdPlaceholder")}
               options={groupOptions}

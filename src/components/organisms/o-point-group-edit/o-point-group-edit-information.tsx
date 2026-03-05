@@ -6,17 +6,20 @@ import { OPointGroupTable } from "./o-point-group-edit-table";
 import { AButton } from "@/components/atoms/a-button";
 import { Content1, H6 } from "@/components/atoms/a-typography";
 import { ROUTES } from "@/lib/configs";
-import { usePointGroupPointsQuery } from "@/services/hooks";
+import { usePointGroupSubGroupListQuery } from "@/services/hooks";
 
-export const OPointGroupInformation = () => {
+export const OPointGroupInformation = ({ pointGroupId }: { pointGroupId: string }) => {
   const { t } = useTranslation("point-group");
 
   const navigate = useNavigate();
 
-  const handeOnConnect = () => {
+  const handleOnConnect = () => {
     navigate(ROUTES.DASHBOARD.UTILITY.POINT_GROUP_CONNECT);
   };
-  const { data, isLoading } = usePointGroupPointsQuery();
+  const { data, isLoading } = usePointGroupSubGroupListQuery(
+    Number(pointGroupId || 0),
+    !!pointGroupId,
+  );
   return (
     <div className="space-y-2">
       <H6>{t("information.title")}</H6>
@@ -29,7 +32,7 @@ export const OPointGroupInformation = () => {
           variant="outline"
           size="sm"
           className="text-primary border-primary"
-          onClick={handeOnConnect}
+          onClick={handleOnConnect}
         >
           {t("actions.relationSetting")}
         </AButton>

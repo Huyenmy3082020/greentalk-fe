@@ -1,4 +1,4 @@
-import type { PointGroupPoint } from "@/types";
+import type { GroupMasterResponse } from "@/types";
 import type { ColumnDef } from "@tanstack/react-table";
 import type { TFunction } from "i18next";
 
@@ -11,29 +11,29 @@ interface GetPointGroupColumnsProps {
 
 export const getOPointGroupColumns = ({
   t,
-}: GetPointGroupColumnsProps): ColumnDef<PointGroupPoint>[] => [
+}: GetPointGroupColumnsProps): ColumnDef<GroupMasterResponse>[] => [
   /**
    * id
    */
   {
-    id: "groupId",
-    accessorKey: "groupId",
+    id: "id",
+    accessorKey: "id",
     header: ({ column }) => <ATableColumnHeader column={column} label={t("table.groupId")} />,
-    cell: ({ getValue }) => <Body2 className="text-center">{getValue<string>()}</Body2>,
-    size: 120,
+    cell: () => <Body2 className="text-left">-</Body2>,
+    size: 60,
   },
 
   /**
    *id point
    */
   {
-    id: "pointId",
-    accessorKey: "pointId",
+    id: "id",
+    accessorKey: "id",
     header: ({ column }) => <ATableColumnHeader column={column} label={t("table.pointId")} />,
     enableColumnFilter: true,
     enableHiding: false,
     cell: ({ cell }) => (
-      <div className="w-[80px]">{cell.getValue<PointGroupPoint["pointId"]>()}</div>
+      <div className="w-[80px]">{cell.getValue<GroupMasterResponse["id"]>()}</div>
     ),
     maxSize: 120,
   },
@@ -42,13 +42,13 @@ export const getOPointGroupColumns = ({
    * point name
    */
   {
-    id: "pointName",
-    accessorKey: "pointName",
+    id: "name",
+    accessorKey: "name",
     header: ({ column }) => <ATableColumnHeader column={column} label={t("table.pointName")} />,
     enableColumnFilter: true,
     enableHiding: false,
     cell: ({ cell }) => (
-      <div className="w-[80px]">{cell.getValue<PointGroupPoint["pointName"]>()}</div>
+      <div className="w-[80px]">{cell.getValue<GroupMasterResponse["name"]>()}</div>
     ),
     maxSize: 120,
   },
