@@ -237,6 +237,7 @@ export const useManagementRealtimeData = ({ selectedPoints }: Props) => {
     queryKeyMeta,
     options: {
       staleTime: 0,
+      gcTime: 0,
       refetchInterval: REALTIME_UPDATE_INTERVAL_SECONDS * 1000,
       refetchIntervalInBackground: true,
       refetchOnWindowFocus: false,

@@ -11,7 +11,7 @@ import type { DeviceFilterQuery, Device } from "@/types";
 import type { ColumnDef } from "@tanstack/react-table";
 
 import { ATable, type ATableRowAction } from "@/components/atoms/a-table";
-import { useTable } from "@/hooks";
+import { useTable } from "@/hooks/use-table";
 import { ROUTES } from "@/lib/configs";
 
 interface ODeviceTableProps {

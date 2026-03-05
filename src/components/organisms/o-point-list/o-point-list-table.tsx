@@ -10,8 +10,8 @@ import { OPointListToolbarActions } from "./o-point-list-toolbar-actions";
 import type { ColumnDef } from "@tanstack/react-table";
 
 import { ATable } from "@/components/atoms/a-table";
-import { useTable } from "@/hooks";
 import { usePermission } from "@/hooks/use-permission";
+import { useTable } from "@/hooks/use-table";
 import { PERMISSIONS } from "@/lib/constants";
 import { useControlIndividualMutation } from "@/services/hooks";
 import { type PointListQueryParams, type PointListPage } from "@/types";

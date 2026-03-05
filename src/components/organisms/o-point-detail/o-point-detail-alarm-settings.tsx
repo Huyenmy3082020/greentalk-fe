@@ -6,7 +6,7 @@ import { mapPointAlertLevelI18n } from "../o-point-list/o-point-list-helper";
 
 import type { PointAlarmSettings } from "@/types";
 
-import { ASelect } from "@/components/atoms/a-select";
+import { ASelect } from "@/components/atoms/a-select/a-select";
 import { Body2, Content1, H6, Subtitle1 } from "@/components/atoms/a-typography";
 import { Card } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";

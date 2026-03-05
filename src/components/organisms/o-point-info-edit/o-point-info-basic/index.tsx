@@ -6,7 +6,7 @@ import { getDefaultPoinInfo } from "../o-point-info-edit.helper";
 import { AField, AFieldError } from "@/components/atoms/a-field";
 import { AInput } from "@/components/atoms/a-input";
 import { ARadioGroup } from "@/components/atoms/a-radio-group";
-import { ASelect } from "@/components/atoms/a-select";
+import { ASelect } from "@/components/atoms/a-select/a-select";
 import { Subtitle1 } from "@/components/atoms/a-typography";
 import { Card, CardContent } from "@/components/ui/card";
 import { FieldGroup } from "@/components/ui/field";

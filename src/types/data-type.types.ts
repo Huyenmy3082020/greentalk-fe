@@ -1,4 +1,4 @@
-import type { ASelectOption } from "@/components/atoms/a-select";
+import type { ASelectOption } from "@/components/atoms/a-select/a-select.types";
 
 export type DataType = {
   dataTypeNumber: number;

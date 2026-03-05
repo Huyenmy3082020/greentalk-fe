@@ -3,10 +3,11 @@ import { useTranslation } from "react-i18next";
 
 import { getDigitalStatusOptions } from "./o-point-list-helper";
 
+import type { ASelectOption } from "@/components/atoms/a-select/a-select.types";
 import type { PointListQueryParams } from "@/types";
 
 import { AMultiSelect, type AMultiSelectOption } from "@/components/atoms/a-multi-select";
-import { ASelect, type ASelectOption } from "@/components/atoms/a-select";
+import { ASelect } from "@/components/atoms/a-select/a-select";
 import { MCardFilter } from "@/components/molecules/m-card-filter";
 import { usePointGroupQuery, usePointTypeListQuery } from "@/services/hooks";
 

@@ -8,7 +8,7 @@ import type { ColumnDef } from "@tanstack/react-table";
 
 import { ATable } from "@/components/atoms/a-table";
 import { Subtitle1 } from "@/components/atoms/a-typography";
-import { useTable } from "@/hooks";
+import { useTable } from "@/hooks/use-table";
 
 interface OGroupPointConnectTableRegisterProps {
   data: PointTableRow[];

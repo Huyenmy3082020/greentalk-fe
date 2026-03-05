@@ -5,7 +5,7 @@ import { useTranslation } from "react-i18next";
 import type { AlarmFilterQuery } from "@/types";
 
 import { AButton, AButtonFilter } from "@/components/atoms/a-button";
-import { ADatePicker } from "@/components/atoms/a-date-picker";
+import { ADatePicker } from "@/components/atoms/a-date-picker/a-date-picker";
 import { defaultAlarmFilter } from "@/components/organisms/o-alarm/o-alarm-filter-defaults";
 import { QUERY_KEYS } from "@/lib/configs";
 import { handleError } from "@/lib/error-handler";

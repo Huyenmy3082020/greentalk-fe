@@ -13,7 +13,7 @@ import { ACheckboxTree, type CheckboxTreeItem } from "@/components/atoms/a-check
 import { AField, AFieldError } from "@/components/atoms/a-field";
 import { AInput } from "@/components/atoms/a-input";
 import { AScrollArea } from "@/components/atoms/a-scroll-area";
-import { ASelect } from "@/components/atoms/a-select";
+import { ASelect } from "@/components/atoms/a-select/a-select";
 import { Subtitle1 } from "@/components/atoms/a-typography";
 import { MInputPassword } from "@/components/molecules/m-input-password";
 import { ROUTE_TITLE_KEY_BY_MENU_ITEM_ID } from "@/lib/configs";

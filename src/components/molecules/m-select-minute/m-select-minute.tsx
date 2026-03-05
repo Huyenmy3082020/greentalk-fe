@@ -2,7 +2,7 @@ import React from "react";
 
 import type { MSelectMinuteProps } from "./m-select-minute.types";
 
-import { ASelect } from "@/components/atoms/a-select";
+import { ASelect } from "@/components/atoms/a-select/a-select";
 import { cn } from "@/lib/utils";
 
 export const MSelectMinute = React.forwardRef(

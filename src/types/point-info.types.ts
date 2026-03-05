@@ -1,5 +1,5 @@
 import type { ApiListData } from "./api.types";
-import type { ASelectOption } from "@/components/atoms/a-select";
+import type { ASelectOption } from "@/components/atoms/a-select/a-select.types";
 import type {
   pointInfoEditSchema,
   pointStatusType0Schema,

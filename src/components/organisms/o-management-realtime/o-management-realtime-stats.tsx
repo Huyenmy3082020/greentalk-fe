@@ -2,7 +2,7 @@ import React from "react";
 import { useTranslation } from "react-i18next";
 import { useShallow } from "zustand/shallow";
 
-import { ASelect } from "@/components/atoms/a-select";
+import { ASelect } from "@/components/atoms/a-select/a-select";
 import { AStat } from "@/components/atoms/a-stat";
 import { Card } from "@/components/ui/card";
 import { DEMAND_POINT_SELECTED_COLORS } from "@/lib/configs";

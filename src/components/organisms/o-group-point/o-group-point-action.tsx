@@ -5,7 +5,7 @@ import type { GroupMasterResponse, PointGroupInfoResponse } from "@/types";
 import type { Table } from "@tanstack/react-table";
 
 import { AButton, AButtonCreate } from "@/components/atoms/a-button";
-import { ASelect } from "@/components/atoms/a-select";
+import { ASelect } from "@/components/atoms/a-select/a-select";
 
 interface OPointGroupToolbarActionsProps {
   table: Table<PointGroupInfoResponse>;

@@ -5,7 +5,7 @@ import { OFFICIAL_DEMAND_POLLING_INTERVAL_MS } from "./o-official-demand.constan
 import { getCautionStyle } from "./o-official-demand.helper";
 
 import { ARadioGroup, type ARadioItem } from "@/components/atoms/a-radio-group";
-import { MPointSelectPopup } from "@/components/molecules/m-popup/m-point-select-popup";
+import { MPointSelectPopup } from "@/components/molecules/m-popup/m-point-select-popup/m-point-select-popup";
 import { Card, CardContent } from "@/components/ui/card";
 import { MAX_SELECTED_POINTS_OFFICIAL } from "@/lib/constants";
 import { cn } from "@/lib/utils";

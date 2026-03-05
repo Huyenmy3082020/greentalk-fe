@@ -11,7 +11,7 @@ import type { ColumnDef } from "@tanstack/react-table";
 import type { UseQueryStatesKeysMap, UseQueryStatesReturn } from "nuqs";
 
 import { ATable, type ATableRowAction } from "@/components/atoms/a-table";
-import { useTable } from "@/hooks";
+import { useTable } from "@/hooks/use-table";
 import { ROUTES } from "@/lib/configs";
 
 interface OUserListTableProps {

@@ -1,4 +1,4 @@
-import type { ASelectProps } from "@/components/atoms/a-select";
+import type { ASelectProps } from "@/components/atoms/a-select/a-select.types";
 
 export type MSelectMinuteProps<T extends object> = {
   /**

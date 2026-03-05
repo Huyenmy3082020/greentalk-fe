@@ -7,7 +7,7 @@ import type { PointListPage } from "@/types";
 import type { ColumnDef } from "@tanstack/react-table";
 
 import { ATable } from "@/components/atoms/a-table";
-import { useTable } from "@/hooks";
+import { useTable } from "@/hooks/use-table";
 type OPointDetailTableProps = {
   data: PointListPage[];
   pointType: string;

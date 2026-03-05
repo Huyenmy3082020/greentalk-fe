@@ -1,8 +1,8 @@
 import React from "react";
 import { useTranslation } from "react-i18next";
 
-import { ASelect } from "@/components/atoms/a-select";
-import { MPointSelectPopup } from "@/components/molecules/m-popup/m-point-select-popup";
+import { ASelect } from "@/components/atoms/a-select/a-select";
+import { MPointSelectPopup } from "@/components/molecules/m-popup/m-point-select-popup/m-point-select-popup";
 import { MTimePeriodSelector } from "@/components/molecules/m-time-period-selector";
 import { Card, CardContent } from "@/components/ui/card";
 import { MAX_SELECTED_POINTS_MANAGEMENT } from "@/lib/constants";

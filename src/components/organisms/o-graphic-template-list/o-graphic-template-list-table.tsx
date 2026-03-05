@@ -9,7 +9,7 @@ import type { GraphicTemplate } from "@/types/graphic-template";
 import type { ColumnDef } from "@tanstack/react-table";
 
 import { ATable, type ATableRowAction } from "@/components/atoms/a-table";
-import { useTable } from "@/hooks";
+import { useTable } from "@/hooks/use-table";
 
 type OGraphicTemplateListTableProps = {
   data: GraphicTemplate[];

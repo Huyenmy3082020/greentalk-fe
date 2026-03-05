@@ -1,7 +1,7 @@
 import React from "react";
 import { useTranslation } from "react-i18next";
 
-import type { ASelectOption } from "@/components/atoms/a-select";
+import type { ASelectOption } from "@/components/atoms/a-select/a-select.types";
 import type { DeviceFilterQuery } from "@/types";
 
 import { AMultiSelect } from "@/components/atoms/a-multi-select";

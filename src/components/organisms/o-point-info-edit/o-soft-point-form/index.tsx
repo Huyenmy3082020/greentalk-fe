@@ -6,9 +6,11 @@ import { OSoftPointDynamic } from "./o-soft-point-dynamic";
 import { OSoftPointFixed } from "./o-soft-point-fixed";
 import { OSoftPointStartingTime } from "./o-soft-point-starting-time";
 
+import type { ASelectOption } from "@/components/atoms/a-select/a-select.types";
+
 import { AField, AFieldError } from "@/components/atoms/a-field";
 import { AInput } from "@/components/atoms/a-input";
-import { ASelect, type ASelectOption } from "@/components/atoms/a-select";
+import { ASelect } from "@/components/atoms/a-select/a-select";
 import { Body1 } from "@/components/atoms/a-typography";
 import { FieldGroup } from "@/components/ui/field";
 import { useDataTypeQuery, useFunctionTypeListQuery, useUnitListQuery } from "@/services/hooks";

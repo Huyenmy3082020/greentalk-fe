@@ -1,7 +1,7 @@
 import type { MetadataAppConfig } from "@/types";
 
 export const METADATA_CONFIG: MetadataAppConfig = {
-  siteName: "Green Talk",
+  siteName: "GreenTALK",
   defaults: {
     robots: {
       index: true,

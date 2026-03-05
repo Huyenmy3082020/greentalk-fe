@@ -11,7 +11,7 @@ import { AButton } from "@/components/atoms/a-button";
 import { ATable } from "@/components/atoms/a-table";
 import { Body2 } from "@/components/atoms/a-typography";
 import { Card, CardContent } from "@/components/ui/card";
-import { useTable } from "@/hooks";
+import { useTable } from "@/hooks/use-table";
 import { cn } from "@/lib/utils";
 import { useGetFavoritePointConfig } from "@/services/hooks";
 

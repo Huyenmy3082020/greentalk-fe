@@ -92,7 +92,7 @@ export const MPointSelectPopup = ({
       }
       {...props}
     >
-      <div className="flex-1 flex gap-4 flex-col lg:flex-row">
+      <div className="flex-1 flex gap-4 flex-col xl:flex-row">
         <MPointSelectedTable
           demandType={demandType}
           selectedPoints={selectedPoints}
