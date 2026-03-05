@@ -21,7 +21,7 @@ export const AStat = ({
 }: AStatProps) => {
   const Icon = icon;
   return (
-    <Stat className={cn("h-[68px] gap-2!", className)}>
+    <Stat className={cn("min-h-[68px] max-h-20 gap-2!", className)}>
       {lineColor && (
         <div
           className="min-w-1 h-full max-w-1 rounded-full flex-1"

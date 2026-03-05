@@ -24,7 +24,7 @@ const initialState: MGRealTimeStoreState = {
   period: MGRealTimePeriod.TIME,
   groupId: undefined,
   syncMode: MGRealTimeSyncMode.SYNC,
-  scaleMode: MGRealTimeScaleMode.MANUAL,
+  scaleMode: MGRealTimeScaleMode.AUTO,
   tickMode: MGRealTimeTickMode.POINT,
   zoomKey: "0",
   currentPoints: [],
