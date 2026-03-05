@@ -5,12 +5,13 @@ import { AAvatar } from "../a-avatar";
 import { AButton } from "../a-button";
 import { ADropdown, type ADropdownGroup } from "../a-dropdown";
 
+import { getInitials } from "@/lib/helpers";
 import { cn } from "@/lib/utils";
 import { useAuth } from "@/services/hooks/use-auth";
 
 export const ANavbarUser = () => {
   const { t } = useTranslation("common");
-  const { logout, isLoggingOut } = useAuth();
+  const { user, logout, isLoggingOut } = useAuth();
 
   const groups: ADropdownGroup[] = [
     {
@@ -59,6 +60,7 @@ export const ANavbarUser = () => {
             indicator: "-end-2 -bottom-2",
             fallBack: "bg-primary text-primary-foreground",
           }}
+          fallBack={getInitials(user?.username)}
         />
       </AButton>
     </ADropdown>
