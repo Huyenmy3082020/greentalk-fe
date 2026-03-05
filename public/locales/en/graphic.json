@@ -34,7 +34,7 @@
     "alert": {
       "demandForecast": "Demand Forecast Value",
       "demandTarget": "Demand Target Value",
-      "average": "Average",
+      "average": " (Avg) ",
       "level1": "Alert level 1",
       "level2": "Alert level 2",
       "level3": "Alert level 3",

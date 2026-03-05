@@ -34,7 +34,7 @@
     "alert": {
       "demandForecast": "Giá trị dự đoán nhu cầu",
       "demandTarget": "Giá trị mục tiêu nhu cầu",
-      "average": "Trung bình",
+      "average": " (TB) ",
       "level1": "Mức độ cảnh báo 1",
       "level2": "Mức độ cảnh báo 2",
       "level3": "Mức độ cảnh báo 3",

@@ -34,7 +34,7 @@
     "alert": {
       "demandForecast": "デマンド予想値",
       "demandTarget": "デマンド目標値",
-      "average": "平均",
+      "average": " (平均) ",
       "level1": "警報レベル1",
       "level2": "警報レベル2",
       "level3": "警報レベル3",
