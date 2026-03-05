@@ -3,11 +3,10 @@ import { useTranslation } from "react-i18next";
 import { useShallow } from "zustand/shallow";
 
 import { ASelect } from "@/components/atoms/a-select/a-select";
-import { AStat } from "@/components/atoms/a-stat";
-import { Card } from "@/components/ui/card";
+import { Body2, Subtitle1 } from "@/components/atoms/a-typography";
+import { Card, CardContent } from "@/components/ui/card";
 import { DEMAND_POINT_SELECTED_COLORS } from "@/lib/configs";
 import { MAX_SELECTED_POINTS_MANAGEMENT } from "@/lib/constants";
-import { cn } from "@/lib/utils";
 import { useMGRealTimeStore } from "@/stores";
 import {
   MGRealTimeScaleMode,
@@ -61,19 +60,27 @@ export const OManagementRealtimeStats = ({ data }: Props) => {
     <Card className="p-4 border-none">
       <div className="grid grid-cols-1 md:grid-cols-5 gap-4">
         {summaryCards.map((point, index) => (
-          <AStat
-            label={point?.pointName ?? ""}
-            value={point?.unitName}
+          <Card
             key={index}
-            className={cn(
-              "border border-gray-200 bg-slate-50 rounded-lg p-2 flex items-center gap-4",
-              !point && "opacity-50",
-            )}
-            lineColor={DEMAND_POINT_SELECTED_COLORS[index % DEMAND_POINT_SELECTED_COLORS.length]}
-            classNames={{
-              label: "text-slate-400",
-            }}
-          />
+            className="shadow-sm overflow-hidden py-0 gap-0 bg-slate-50 min-h-[60px]"
+          >
+            <CardContent className="flex items-stretch p-3 h-full">
+              <div
+                className="w-1 rounded-full mr-3 h-full"
+                style={{
+                  backgroundColor:
+                    DEMAND_POINT_SELECTED_COLORS[index % DEMAND_POINT_SELECTED_COLORS.length],
+                }}
+              />
+              {point?.pointName && (
+                <div className="flex flex-col justify-between h-full gap-2">
+                  <Body2 className="text-muted-foreground line-clamp-2">{point?.pointName}</Body2>
+                  <Subtitle1 className="text-foreground font-bold">{point?.unitName}</Subtitle1>
+                </div>
+              )}
+              <div className="flex-1" />
+            </CardContent>
+          </Card>
         ))}
       </div>
 
