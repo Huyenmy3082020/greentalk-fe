@@ -9,6 +9,8 @@ import { OChangePasswordDialog } from "./o-change-password-dialog";
 import { OFunctionSettingsTab, type FunctionSettingsState } from "./o-function-settings-tab";
 import OInformationSettingsTab from "./o-information-settings-tab";
 
+import type { AxiosError } from "axios";
+
 import { AButton } from "@/components/atoms/a-button";
 import { APageLoading } from "@/components/atoms/a-loading";
 import { ATabs } from "@/components/atoms/a-tabs";
@@ -23,7 +25,13 @@ import {
   // usePostSimpleGraphPointConfig,
 } from "@/services/hooks/use-config-account";
 import { useGetProfile } from "@/services/hooks/use-get-profile";
-import { MenuId, SectionToMenuId, type EmailPointConfig, type PointConfigRequest } from "@/types";
+import {
+  MenuId,
+  SectionToMenuId,
+  type ApiResponse,
+  type EmailPointConfig,
+  type PointConfigRequest,
+} from "@/types";
 
 export const OAccountSettingsForm = () => {
   const { t } = useTranslation("account");
@@ -146,9 +154,29 @@ export const OAccountSettingsForm = () => {
         },
       })),
     };
-    await updateEmailPointConfigAsync(emailPayload);
-    form.resetField("popupEnabled", { defaultValue: data.popupEnabled });
-    form.resetField("emailConfigs", { defaultValue: data.emailConfigs });
+
+    try {
+      await updateEmailPointConfigAsync(emailPayload);
+      form.resetField("popupEnabled", { defaultValue: data.popupEnabled });
+      form.resetField("emailConfigs", { defaultValue: data.emailConfigs });
+    } catch (error) {
+      const axiosError = error as AxiosError<ApiResponse<null>>;
+      const responseData = axiosError.response?.data;
+      const invalidField = responseData?.invalidField as string | undefined;
+
+      if (invalidField) {
+        const match = invalidField.match(/^emailAddress(\d+)$/);
+        if (match) {
+          const arrayIndex = parseInt(match[1], 10) - 1;
+          const fieldPath = `emailConfigs.${arrayIndex}.email` as const;
+          form.setError(fieldPath, {
+            type: "server",
+            message: responseData?.message || t("alarmSettings.validation.serverError"),
+          });
+          form.setFocus(fieldPath);
+        }
+      }
+    }
   });
 
   // Handler for functionSettings tab

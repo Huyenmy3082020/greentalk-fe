@@ -136,14 +136,18 @@ export const OTrendGraphControls = ({
                 label={t("pointGroup")}
                 options={pointGroupOptions}
                 value={selectedPointGroup}
-                onChange={(val) => onPointGroupChange?.(val)}
+                onChange={(val) => {
+                  onDisplayMethodChange("pointGroup");
+                  onPointGroupChange?.(val);
+                  onDisplayClick();
+                }}
                 size="md"
                 className="lg:w-[200px] w-[150px]"
                 classNames={{
                   label: "bg-white",
                 }}
                 placeholder={t("selectGroup")}
-                disabled={displayMethod !== "pointGroup"}
+                // disabled={displayMethod !== "pointGroup"}
               />
             </div>
           </ARadio>

@@ -27,5 +27,5 @@
     "invalidValue": "Vui lòng kiểm tra lại giá trị nhập",
     "maxGreaterThanMin": "Giá trị lớn nhất phải lớn hơn giá trị nhỏ nhất."
   },
-  "noPointSelected": "Chưa chọn điểm nào."
+  "noPointSelected": "Không đọc được file trend."
 }

@@ -51,6 +51,9 @@
       "startTime": "Start Time",
       "endTime": "End Time",
       "days": "Sent Date"
+    },
+    "validation": {
+      "serverError": "A server error has occurred."
     }
   },
   "days": {

@@ -237,23 +237,23 @@ export const getTrendChartOptions = (
   const marginLeft = Math.max(60, leftAxesCount * AXIS_OFFSET + 30);
   const marginRight = Math.max(60, rightAxesCount * AXIS_OFFSET + 30);
 
-  // When points are selected but data arrays are empty, draw flat Y=0 lines
   const now = Date.now();
   const fallbackRange = (zoomMinutes || 30) * 60 * 1000;
-  /** Dùng khung Dummy Series nếu có, fallback về now */
-  const frameStart = dummySeries.length > 0 ? dummySeries[0][0] : now - fallbackRange;
-  const frameEnd = dummySeries.length > 0 ? dummySeries[1][0] : now;
-  /** Tạo data points Y=0 mỗi phút để tooltip hiển thị đúng cho series rỗng */
-  const emptyFallbackData: [number, number][] = [];
-  const MINUTE_MS = 60 * 1000;
-  for (let t = frameStart; t <= frameEnd; t += MINUTE_MS) {
-    emptyFallbackData.push([t, 0]);
-  }
+
+  // /** Dùng khung Dummy Series nếu có, fallback về now */
+  // const frameStart = dummySeries.length > 0 ? dummySeries[0][0] : now - fallbackRange;
+  // const frameEnd = dummySeries.length > 0 ? dummySeries[1][0] : now;
+  // /** Tạo data points Y=0 mỗi phút để tooltip hiển thị đúng cho series rỗng */
+  // const emptyFallbackData: [number, number][] = [];
+  // const MINUTE_MS = 60 * 1000;
+  // for (let t = frameStart; t <= frameEnd; t += MINUTE_MS) {
+  //   emptyFallbackData.push([t, 0]);
+  // }
 
   const mainSeries: Highcharts.SeriesOptionsType[] = seriesData.map((s, i) => ({
     type: "spline" as const,
     name: s.name,
-    data: s.data.length > 0 ? s.data : emptyFallbackData,
+    data: s.data, // data: s.data.length > 0 ? s.data : emptyFallbackData,
     color: s.color,
     visible: s.hasData && !hiddenSeries.has(i),
     yAxis: yAxisMapping[i],
@@ -409,9 +409,9 @@ export const getTrendChartOptions = (
         let html = `<span style="font-size:12px;font-weight:bold;display:block;margin-bottom:6px">${time}</span>`;
         html += '<table style="border-spacing:4px 2px">';
 
-        /** Iterate tất cả series (tương ứng legend), không chỉ points có data */
         seriesData.forEach((s, i) => {
           if (hiddenSeries.has(i)) return;
+          if (s.data.length === 0) return;
           const matchedPoint = points.find((p) => p.series.name === s.name);
           const value =
             matchedPoint && matchedPoint.y !== null && matchedPoint.y !== undefined
@@ -420,7 +420,7 @@ export const getTrendChartOptions = (
           html += `<tr>
             <td><span style="color:${s.color};font-size:14px">●</span></td>
             <td style="padding-right:12px;color:#475569;font-size:12px">${s.name}</td>
-            <td style="text-align:right;font-weight:500;font-size:12px">${value} ${s.unit}</td>
+            <td style="text-align:right;font-weight:500;font-size:12px">${value} ${s.unit || ""}</td>
           </tr>`;
         });
 

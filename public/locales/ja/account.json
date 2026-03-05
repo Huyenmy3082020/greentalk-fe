@@ -51,6 +51,9 @@
       "startTime": "開始時間",
       "endTime": "終了時間",
       "days": "曜日"
+    },
+    "validation": {
+      "serverError": "サーバーエラーが発生しました。"
     }
   },
   "days": {

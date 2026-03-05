@@ -113,6 +113,13 @@ export default function DemandGraph30MinutesPage() {
    * Trigger manual data refetch when the display button is clicked.
    */
   const handleDisplayClick = () => {
+    if (
+      timeMode === "past" &&
+      oldCycleDemandTime?.arrayOldCycleTxt.length === 0 &&
+      oldCycleDemandTime?.arrayOldCycleVal.length === 0
+    ) {
+      return;
+    }
     refetch();
   };
 

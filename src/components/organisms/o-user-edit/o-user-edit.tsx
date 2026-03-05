@@ -10,7 +10,8 @@ import { OAlarmSettingsTab } from "../o-account-settings/o-alarm-settings-tab";
 import { OUserEditBasicTab } from "./o-user-edit-basic-tab";
 import { userSchema, type UserFormData } from "./o-user-schema";
 
-import type { EmailPointConfig } from "@/types";
+import type { ApiResponse, EmailPointConfig } from "@/types";
+import type { AxiosError } from "axios";
 
 import { AButton } from "@/components/atoms/a-button";
 import { ATabs } from "@/components/atoms/a-tabs";
@@ -190,7 +191,23 @@ export const OUserEdit = () => {
           navigate(ROUTES.DASHBOARD.UTILITY.USER_LIST);
         }
       } catch (error) {
-        console.log("error", error);
+        const axiosError = error as AxiosError<ApiResponse<null>>;
+        const responseData = axiosError.response?.data;
+        const invalidField = responseData?.invalidField as string | undefined;
+
+        if (invalidField) {
+          const match = invalidField.match(/^emailAddress(\d+)$/);
+          if (match) {
+            const arrayIndex = parseInt(match[1], 10) - 1;
+            const fieldPath = `emailConfigs.${arrayIndex}.email` as const;
+            form.setError(fieldPath, {
+              type: "server",
+              message: responseData?.message || tAccount("alarmSettings.validation.serverError"),
+            });
+            setActiveTab("alarmSettings");
+            form.setFocus(fieldPath);
+          }
+        }
       }
     },
     (errors) => {
