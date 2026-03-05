@@ -47,7 +47,6 @@ export const ODemandDataReportTable = ({
     },
   });
 
-  /** Sync selected row IDs back to parent */
   React.useEffect(() => {
     const selectedRows = table.getFilteredSelectedRowModel().rows;
     const selectedIds = selectedRows.map((row) => row.original.pointId);

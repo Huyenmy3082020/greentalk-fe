@@ -31,11 +31,20 @@ interface ODemandDataReportExportProps {
 }
 
 /**
- * Description: Export configuration section for demand data report.
- * Includes date range pickers, file format radio (PDF/CSV),
- * report type chips (daily/weekly/monthly/yearly), and download button.
- * @param {ODemandDataReportExportProps} props - Export config state and handlers.
- * @returns {JSX.Element} - The rendered export configuration section.
+ * Description: Export configuration section for the demand data report.
+ * Renders a date range picker, file format radio group, report type chip
+ * selector, and a download button. All state is controlled externally.
+ *
+ * @param {Date | undefined} startDate - Currently selected start date.
+ * @param {Date | undefined} endDate - Currently selected end date.
+ * @param {FileFormat} fileFormat - Active file format (`"pdf"` | `"csv"`).
+ * @param {ReportType} reportType - Active report type (`"daily"` | `"weekly"` | `"monthly"` | `"yearly"`).
+ * @param {(date: Date | undefined) => void} onStartDateChange - Callback fired when the start date changes.
+ * @param {(date: Date | undefined) => void} onEndDateChange - Callback fired when the end date changes.
+ * @param {(format: FileFormat) => void} onFileFormatChange - Callback fired when the file format changes.
+ * @param {(type: ReportType) => void} onReportTypeChange - Callback fired when the report type changes.
+ * @param {() => void} onDownload - Callback fired when the download button is clicked.
+ * @param {boolean} [isDownloading=false] - When true, shows a loading spinner on the download button.
  */
 export const ODemandDataReportExport = ({
   startDate,

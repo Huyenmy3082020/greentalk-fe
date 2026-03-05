@@ -64,9 +64,7 @@ export const ODemandGraphStatusStrip = ({
   // mode,
 }: DemandGraphStatusStripProps & {
   plotLeft?: number;
-  /** When false, all cells display white (no data / chart not drawn) */
   hasData?: boolean;
-  /** Sum of alertLvXValue1-5 for each level (1-4) */
   alertLevelSums?: Record<number, number | null>;
   mode: "current" | "past";
 }) => {
