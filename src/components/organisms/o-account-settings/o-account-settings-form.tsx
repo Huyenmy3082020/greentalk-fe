@@ -16,6 +16,7 @@ import { APageLoading } from "@/components/atoms/a-loading";
 import { ATabs } from "@/components/atoms/a-tabs";
 import { useI18nForm } from "@/hooks";
 // import { notification } from "@/lib/notification";
+import { applyServerFieldError } from "@/lib/helpers";
 import { useChangeInformation } from "@/services/hooks/use-change-information";
 import {
   useGetEmailPointConfig,
@@ -165,16 +166,17 @@ export const OAccountSettingsForm = () => {
       const invalidField = responseData?.invalidField as string | undefined;
 
       if (invalidField) {
-        const match = invalidField.match(/^emailAddress(\d+)$/);
-        if (match) {
-          const arrayIndex = parseInt(match[1], 10) - 1;
-          const fieldPath = `emailConfigs.${arrayIndex}.email` as const;
-          form.setError(fieldPath, {
-            type: "server",
-            message: responseData?.message || t("alarmSettings.validation.serverError"),
-          });
-          form.setFocus(fieldPath);
-        }
+        applyServerFieldError(
+          form,
+          invalidField,
+          responseData?.message || t("alarmSettings.validation.serverError"),
+          [
+            {
+              pattern: /^emailAddress(\d+)$/,
+              getFieldPath: (match) => `emailConfigs.${parseInt(match[1], 10) - 1}.email` as const,
+            },
+          ],
+        );
       }
     }
   });
