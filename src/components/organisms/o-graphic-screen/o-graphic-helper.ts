@@ -220,7 +220,6 @@ export function BuildTextStyle(data: TextGraphicItem, isScroll: boolean = false)
     } else {
       style.width = data.width;
       style.height = data.height;
-      style.lineHeight = `${data.height}px`;
     }
   }
 
@@ -241,7 +240,7 @@ export function BuildTextStyle(data: TextGraphicItem, isScroll: boolean = false)
     style.fontStyle = "italic";
   }
   if (data.borderEnable === "1") {
-    style.border = `1px ${
+    style.border = `2px ${
       data.borderType === 1 ? "solid" : "double"
     } ${data.borderColor ?? "#000"}`;
   }

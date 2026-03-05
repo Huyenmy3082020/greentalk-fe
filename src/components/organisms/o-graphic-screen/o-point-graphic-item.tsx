@@ -36,18 +36,23 @@ const PointGraphicText = memo(
       <div style={style}>
         <div className="relative font-bold">{status.pointName}</div>
 
-        {status.values?.map((v, i) => {
-          const [typeStr, rawValue] = v.split(":");
-          const valueType = Number(typeStr?.trim());
-          const value = rawValue?.trim();
+        {status?.values
+          ?.filter((v): v is string => typeof v === "string" && v.includes(":"))
+          ?.map((v, i) => {
+            const [typeStr, rawValue] = v.split(":");
 
-          return (
-            <div key={i} className="flex gap-1">
-              <span>{getPointValueLabel(valueType, t)}:</span>
-              <span>{value}</span>
-            </div>
-          );
-        })}
+            const valueType = Number(typeStr?.trim());
+            const value = rawValue?.trim();
+
+            if (!value) return null;
+
+            return (
+              <div key={i} className="flex gap-1">
+                <span>{getPointValueLabel(valueType, t)}:</span>
+                <span>{value}</span>
+              </div>
+            );
+          })}
       </div>
     );
   },
