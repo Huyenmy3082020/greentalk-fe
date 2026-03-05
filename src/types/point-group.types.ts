@@ -113,12 +113,12 @@ export interface PointGroupDataTypeResponse {
 }
 
 export const PointGroupEditMod = {
-  register: "register",
-  edit: "edit",
+  REGISTER: "register",
+  EDIT: "edit",
 };
 export const GroupTypeValue = {
-  sub: "sub",
-  main: "main",
+  SUB: "Sub",
+  MAIN: "main",
 };
 export type GroupTypeValueType = (typeof GroupTypeValue)[keyof typeof GroupTypeValue];
 

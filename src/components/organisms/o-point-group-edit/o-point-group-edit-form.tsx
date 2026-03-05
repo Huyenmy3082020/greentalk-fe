@@ -1,4 +1,5 @@
 import { useQueryStates } from "nuqs";
+import { useEffect } from "react";
 import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router";
 
@@ -12,8 +13,8 @@ import { H6 } from "@/components/atoms/a-typography";
 import { Card, CardContent } from "@/components/ui/card";
 import { FieldGroup } from "@/components/ui/field";
 import { useI18nForm } from "@/hooks";
-import { ROUTES, searchParams, serializeUrl } from "@/lib/configs";
-import { usePointGroupMutations } from "@/services/hooks";
+import { ROUTES, searchParams } from "@/lib/configs";
+import { usePointGroupDetailQuery, usePointGroupMutations } from "@/services/hooks";
 import {
   GroupTypeValue,
   PointGroupEditMod,
@@ -22,18 +23,18 @@ import {
 } from "@/types";
 
 export const OPointGroupForm = () => {
-  const [params] = useQueryStates(searchParams);
+  const [params, setParams] = useQueryStates(searchParams);
   const pointGroupId = params.gid;
   const mode: PointGroupEditModType = pointGroupId
-    ? PointGroupEditMod.edit
-    : PointGroupEditMod.register;
+    ? PointGroupEditMod.EDIT
+    : PointGroupEditMod.REGISTER;
 
   const { t } = useTranslation("point-group");
 
   const form = useI18nForm<PointGroupFormData>({
     schema: pointGroupSchema(t),
     defaultValues: {
-      groupType: GroupTypeValue.main,
+      groupType: GroupTypeValue.MAIN,
       groupName: "",
       groupDescription: "",
       mainGroupId: "",
@@ -45,28 +46,64 @@ export const OPointGroupForm = () => {
 
   const groupType = form.watch("groupType");
 
-  const { create } = usePointGroupMutations();
+  const { data: dataPointGroupDetail, refetch } = usePointGroupDetailQuery(
+    Number(pointGroupId),
+    !!pointGroupId,
+  );
+
+  useEffect(() => {
+    if (dataPointGroupDetail) {
+      form.reset({
+        groupDescription: dataPointGroupDetail.note,
+        groupName: dataPointGroupDetail.groupName,
+        mainGroupId:
+          dataPointGroupDetail.mainGroupId === null
+            ? ""
+            : String(dataPointGroupDetail.mainGroupId || 0),
+        parentGroupId:
+          dataPointGroupDetail.upperGroupId === null
+            ? ""
+            : String(dataPointGroupDetail.upperGroupId || 0),
+        groupType: dataPointGroupDetail.groupKind,
+      });
+    }
+  }, [dataPointGroupDetail, form]);
+
+  const { create, update } = usePointGroupMutations();
+
   const onSubmit = (data: PointGroupFormData) => {
-    create({
+    const body = {
       note: data.groupDescription,
       groupName: data.groupName,
       mainGroupId: data.mainGroupId ? +data.mainGroupId : undefined,
       upperGroupId: data.parentGroupId ? +data.parentGroupId : undefined,
-    }).then((data) => {
+      groupKind: data.groupType,
+    };
+
+    if (pointGroupId) {
+      update({
+        ...body,
+        groupId: Number(pointGroupId),
+      }).then((data) => {
+        if (data) {
+          refetch();
+        }
+      });
+      return;
+    }
+
+    create(body).then((data) => {
       if (data) {
-        navigate(
-          serializeUrl(ROUTES.DASHBOARD.UTILITY.POINT_GROUP_EDIT, {
-            gid: String(data.data.groupId),
-          }),
-        );
+        setParams({
+          gid: String(data.data.groupId),
+        });
       }
     });
-
     // TODO: handle submit
   };
 
   /** Title changes based on mode: register vs edit */
-  const pageTitle = mode === PointGroupEditMod.edit ? t("titleEdit") : t("title");
+  const pageTitle = mode === PointGroupEditMod.EDIT ? t("titleEdit") : t("title");
 
   return (
     <div>
@@ -80,14 +117,21 @@ export const OPointGroupForm = () => {
         <Card>
           <CardContent className="px-4">
             <FieldGroup className="gap-4">
-              <OPointGroupBasicFields form={form} mode={mode} />
+              <OPointGroupBasicFields form={form} mode={mode} pointGroupId={pointGroupId} />
 
-              <OPointGroupParentSelect form={form} mode={mode} disabled={groupType === "main"} />
+              <OPointGroupParentSelect
+                form={form}
+                mode={mode}
+                disabled={groupType === GroupTypeValue.MAIN}
+                pointGroupId={pointGroupId}
+              />
             </FieldGroup>
           </CardContent>
         </Card>
 
-        {mode === PointGroupEditMod.edit && <OPointGroupInformation />}
+        {mode === PointGroupEditMod.EDIT && pointGroupId && (
+          <OPointGroupInformation pointGroupId={pointGroupId} />
+        )}
 
         <OPointGroupActions onCancel={() => navigate(ROUTES.DASHBOARD.UTILITY.POINT_GROUP_LIST)} />
       </form>

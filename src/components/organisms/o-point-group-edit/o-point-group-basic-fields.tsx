@@ -6,25 +6,35 @@ import { AInput } from "@/components/atoms/a-input";
 import { ARadioGroup } from "@/components/atoms/a-radio-group";
 import { ATextarea } from "@/components/atoms/a-textarea";
 import { Content1, Subtitle1 } from "@/components/atoms/a-typography";
-import { GroupTypeValue, type PointGroupEditModType, type PointGroupFormData } from "@/types";
+import {
+  GroupTypeValue,
+  PointGroupEditMod,
+  type PointGroupEditModType,
+  type PointGroupFormData,
+} from "@/types";
 
 interface Props {
   form: UseFormReturn<PointGroupFormData>;
   mode: PointGroupEditModType;
+  pointGroupId?: string;
 }
 
-export const OPointGroupBasicFields = ({ form, mode }: Props) => {
+export const OPointGroupBasicFields = ({ form, mode, pointGroupId }: Props) => {
   const { t } = useTranslation("point-group");
-
   const groupTypeValue = form.watch("groupType");
-
   /** Maps groupType value to its display label */
   const groupTypeLabel =
-    groupTypeValue === GroupTypeValue.main ? t("fields.mainGroup") : t("fields.subGroup");
+    groupTypeValue === GroupTypeValue.MAIN ? t("fields.mainGroup") : t("fields.subGroup");
 
   return (
     <>
-      {mode === "edit" ? (
+      {mode === PointGroupEditMod.EDIT && (
+        <div className="flex gap-8">
+          <div>{t("groupId")}:</div>
+          <div>{pointGroupId}</div>
+        </div>
+      )}
+      {pointGroupId && +pointGroupId === 0 ? (
         <div className="flex items-center gap-8">
           <Subtitle1>{t("fields.groupType")}:</Subtitle1>
           <Content1>{groupTypeLabel}</Content1>
@@ -41,13 +51,13 @@ export const OPointGroupBasicFields = ({ form, mode }: Props) => {
                 onValueChange={field.onChange}
                 items={[
                   {
-                    id: GroupTypeValue.main,
-                    value: GroupTypeValue.main,
+                    id: GroupTypeValue.MAIN,
+                    value: GroupTypeValue.MAIN,
                     label: t("fields.mainGroup"),
                   },
                   {
-                    id: GroupTypeValue.sub,
-                    value: GroupTypeValue.sub,
+                    id: GroupTypeValue.SUB,
+                    value: GroupTypeValue.SUB,
                     label: t("fields.subGroup"),
                   },
                 ]}
@@ -57,6 +67,7 @@ export const OPointGroupBasicFields = ({ form, mode }: Props) => {
           )}
         />
       )}
+      {/* )} */}
 
       <Controller
         name="groupName"
