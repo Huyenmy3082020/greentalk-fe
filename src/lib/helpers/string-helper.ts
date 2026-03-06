@@ -60,25 +60,24 @@ function isCJK(char: string): boolean {
 }
 
 export function getInitials(name?: string): string {
-  if (!name) return "";
+  if (!name) return "GT";
   const trimmed = name.trim();
   if (!trimmed) return "";
 
+  const first = trimmed[0];
+
+  // CJK → luôn chỉ lấy ký tự đầu tiên
+  if (isCJK(first)) {
+    return first;
+  }
+
   const words = trimmed.split(/\s+/);
 
-  // Single word → first 2 chars
+  // Latin 1 từ → first 2 chars
   if (words.length === 1) {
     return trimmed.slice(0, 2);
   }
 
-  const first = words[0];
-  const last = words[words.length - 1];
-
-  // CJK: lấy ký tự đầu của từ đầu + từ cuối, ghép lấy 2 ký tự đầu
-  if (isCJK(first[0])) {
-    return (first[0] + last[0]).slice(0, 2);
-  }
-
-  // Latin/Việt: chữ cái đầu của từ đầu + từ cuối
-  return (first[0] + last[0]).toUpperCase();
+  // Latin/Việt nhiều từ → chữ cái đầu của từ đầu + từ cuối
+  return (words[0][0] + words[words.length - 1][0]).toUpperCase();
 }
