@@ -34,16 +34,22 @@ export const ORawDataReportTable = ({
     data: data,
     columns,
     pageCount: 1,
-    getRowId: (row) => String(row.pointName),
+    getRowId: (row) => String(row.pointId),
     shallow: false,
     clearOnDefault: true,
+    defaultColumn: {
+      minSize: 60,
+      maxSize: 800,
+    },
   });
+  const selectedRows = table.getSelectedRowModel().rows.map((row) => row.original);
+
   return (
-    <div>
+    <>
       <ATable table={table} withPagination={false} isLoading={isLoading}>
         <ORawDataReportFilter filter={filter} setFilter={setFilter} isLoading={isLoading} />
       </ATable>
-      <ORawDataReportExport />
-    </div>
+      <ORawDataReportExport selectedRows={selectedRows} />
+    </>
   );
 };

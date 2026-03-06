@@ -139,4 +139,8 @@ export const API_ENDPOINTS = {
     GET_MANAGEMENT_GRAPH_INFO: "/management/management-graph-info",
     GET_GROUP_INFO: "/management/group-info",
   },
+  REPORT_DATA: {
+    GET_RAW_REPORT_DATA: "/report/get-point-list",
+    DOWNLOAD_RAW_REPORT_DATA: "/report/raw-report",
+  },
 } as const;

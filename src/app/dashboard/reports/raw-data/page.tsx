@@ -3,25 +3,22 @@ import { parseAsString, useQueryStates, type UseQueryStatesKeysMap } from "nuqs"
 import type { RawDataReportQueryParams } from "@/types/raw-report.type";
 
 import { ORawDataReportTable } from "@/components/organisms/o-raw-data-report/o-raw-data-report-table";
+import { useRawDataReportQuery } from "@/services/hooks";
 
 export default function RawDataReportPage() {
   const [filter, setFilter] = useQueryStates<UseQueryStatesKeysMap<RawDataReportQueryParams>>({
     groupId: parseAsString.withDefault("") || "",
   });
+  const { data, isLoading } = useRawDataReportQuery(filter as RawDataReportQueryParams);
+
   return (
-    <div>
+    <>
       <ORawDataReportTable
-        isLoading={false}
+        isLoading={isLoading}
         filter={filter}
         setFilter={setFilter}
-        data={[
-          {
-            group1: "1",
-            group2: "2",
-            pointName: "123",
-          },
-        ]}
+        data={data || []}
       />
-    </div>
+    </>
   );
 }
