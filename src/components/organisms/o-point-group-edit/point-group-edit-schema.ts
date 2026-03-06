@@ -2,6 +2,7 @@ import { z } from "zod";
 
 import type { TFunction } from "i18next";
 
+import { PROHIBITED_CHARS_REGEX } from "@/lib/constants";
 import { GroupTypeValue } from "@/types";
 
 /**
@@ -19,13 +20,9 @@ const BasePointGroupFields = (t: TFunction) => ({
     .max(20, {
       error: t("validation.groupNameMaxLength", { ns: POINT_GROUP_NS }),
     })
-    .refine((v) => !v.includes("\n"), {
-      error: t("validation.groupNameNoNewLine", { ns: POINT_GROUP_NS }),
-    })
-    .refine((v) => !prohibitedRegex.test(v), {
+    .refine((v) => !PROHIBITED_CHARS_REGEX.test(v), {
       error: t("validation.groupNameProhibition", { ns: POINT_GROUP_NS }),
     }),
-
   groupDescription: z
     .string()
     .max(50, {

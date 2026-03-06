@@ -169,6 +169,8 @@ export const usePointGroupSearchQuery = (params?: PointGroupSearchParams) => {
   const searchQuery = useQuery<{ content: PointGroupInfoResponse[] }>({
     queryKey: QUERY_KEYS.POINT_GROUP.SEARCH(params),
     queryFn: () => pointGroupService.searchPointGroups(params),
+    refetchOnMount: "always",
+    staleTime: 0,
   });
 
   return {

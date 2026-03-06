@@ -8,19 +8,20 @@
   "notes": "Description",
   "fields": {
     "groupType": "Group Type",
-    "mainGroup": "Main Group",
+    "mainGroup": "Main Group Name",
     "subGroup": "Sub Group",
     "groupName": "Group Name",
+    "mainGroupLabel": "Main Group",
     "groupDescription": "Group Description",
-    "parentGroup": "Parent Group",
+    "parentGroup": "Parent Group Name",
     "groupDescriptionPlaceholder": "Group Description Placeholder",
     "groupNamePlaceholder": "Group Name",
     "mainGroupIdPlaceholder": "Main Group",
     "parentGroupIdPlaceholder": "Default Group"
   },
   "actions": {
-    "cancel": "Cancel",
-    "submit": "Submit",
+    "cancel": "Back To List",
+    "submit": "Registration",
     "relationSetting": "Relation Setting"
   },
   "table": {
@@ -53,6 +54,6 @@
     "groupNameMaxLength": "Group name must be less than 20 characters",
     "groupDescriptionLineOver": "Group description must be less than 10 lines",
     "groupDescriptionProhibition": "Group description cannot contain special characters",
-    "groupNameProhibition": "Group name cannot contain special characters"
+    "groupNameProhibition": "Group name contains prohibited characters"
   }
 }

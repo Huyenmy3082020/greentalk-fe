@@ -8,19 +8,20 @@
   "notes": "Mô tả",
   "fields": {
     "groupType": "Loại nhóm",
-    "mainGroup": "Nhóm chính",
-    "subGroup": "Nhóm phụ",
+    "mainGroup": "Tên nhóm chính",
+    "subGroup": "Nhóm Sub",
+    "mainGroupLabel": "Nhóm Main",
     "groupName": "Tên nhóm",
     "groupDescription": "Mô tả nhóm",
-    "parentGroup": "Nhóm cha",
+    "parentGroup": "Tên nhóm cha",
     "groupDescriptionPlaceholder": "Mô tả nhóm",
     "groupNamePlaceholder": "Tên nhóm",
     "mainGroupIdPlaceholder": "Nhóm chính",
     "parentGroupIdPlaceholder": "Nhóm mặc định"
   },
   "actions": {
-    "cancel": "Hủy",
-    "submit": "Gửi",
+    "cancel": "Quay lại danh sách",
+    "submit": "Đăng ký",
     "relationSetting": "Cài đặt mối quan hệ"
   },
   "information": {

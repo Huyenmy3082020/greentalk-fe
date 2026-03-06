@@ -40,6 +40,7 @@ export const OPointGroupForm = () => {
       mainGroupId: "",
       parentGroupId: "",
     },
+    mode: "onChange",
   });
 
   const navigate = useNavigate();
@@ -75,8 +76,15 @@ export const OPointGroupForm = () => {
     const body = {
       note: data.groupDescription,
       groupName: data.groupName,
-      mainGroupId: data.mainGroupId ? +data.mainGroupId : undefined,
-      upperGroupId: data.parentGroupId ? +data.parentGroupId : undefined,
+      mainGroupId:
+        data.groupType === GroupTypeValue.MAIN ? null : data.mainGroupId ? +data.mainGroupId : null,
+      upperGroupId:
+        data.groupType === GroupTypeValue.MAIN
+          ? null
+          : data.parentGroupId
+            ? +data.parentGroupId
+            : null,
+
       groupKind: data.groupType,
     };
 

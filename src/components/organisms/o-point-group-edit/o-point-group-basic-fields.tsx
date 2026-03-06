@@ -53,7 +53,7 @@ export const OPointGroupBasicFields = ({ form, mode, pointGroupId }: Props) => {
                   {
                     id: GroupTypeValue.MAIN,
                     value: GroupTypeValue.MAIN,
-                    label: t("fields.mainGroup"),
+                    label: t("fields.mainGroupLabel"),
                   },
                   {
                     id: GroupTypeValue.SUB,
@@ -76,6 +76,7 @@ export const OPointGroupBasicFields = ({ form, mode, pointGroupId }: Props) => {
           <AField data-invalid={fieldState.invalid}>
             <AInput
               required
+              placeholder={t("fields.groupName")}
               label={t("fields.groupName")}
               value={field.value}
               onChange={field.onChange}
@@ -88,7 +89,7 @@ export const OPointGroupBasicFields = ({ form, mode, pointGroupId }: Props) => {
       <Controller
         name="groupDescription"
         control={form.control}
-        render={({ field }) => (
+        render={({ field, fieldState }) => (
           <AField>
             <ATextarea
               placeholder={t("fields.groupDescription")}
@@ -97,6 +98,7 @@ export const OPointGroupBasicFields = ({ form, mode, pointGroupId }: Props) => {
               value={field.value}
               onChange={field.onChange}
             />
+            {fieldState.error && <AFieldError>{fieldState.error.message}</AFieldError>}
           </AField>
         )}
       />
