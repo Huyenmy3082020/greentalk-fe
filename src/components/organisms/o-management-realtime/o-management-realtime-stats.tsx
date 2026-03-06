@@ -79,7 +79,7 @@ export const OManagementRealtimeStats = ({ data }: Props) => {
                 <div className="w-1 rounded-full mr-3 h-full" style={{ backgroundColor: color }} />
                 {point?.pointName && (
                   <div className="flex flex-col justify-between h-full gap-2">
-                    <Body2 className="text-muted-foreground line-clamp-1">{point.pointName}</Body2>
+                    <Body2 className="text-muted-foreground line-clamp-2">{point.pointName}</Body2>
                     <Subtitle1 className="text-foreground font-bold">{point.unitName}</Subtitle1>
                   </div>
                 )}
