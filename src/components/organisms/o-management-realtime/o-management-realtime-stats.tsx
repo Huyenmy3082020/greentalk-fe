@@ -71,11 +71,14 @@ export const OManagementRealtimeStats = ({ data }: Props) => {
               : DEMAND_POINT_SELECTED_COLORS[index % DEMAND_POINT_SELECTED_COLORS.length];
 
           return (
-            <Card key={index} className="shadow-sm overflow-hidden py-0 gap-0 bg-slate-50">
-              <CardContent className="flex items-stretch p-3 h-[60px]">
-                <div className="w-1 rounded-full mr-3" style={{ backgroundColor: color }} />
+            <Card
+              key={index}
+              className="shadow-sm overflow-hidden py-0 gap-0 bg-slate-50 min-h-[60px]"
+            >
+              <CardContent className="flex items-stretch p-3 h-full">
+                <div className="w-1 rounded-full mr-3 h-full" style={{ backgroundColor: color }} />
                 {point?.pointName && (
-                  <div className="flex flex-col justify-center">
+                  <div className="flex flex-col justify-between h-full gap-2">
                     <Body2 className="text-muted-foreground line-clamp-1">{point.pointName}</Body2>
                     <Subtitle1 className="text-foreground font-bold">{point.unitName}</Subtitle1>
                   </div>
