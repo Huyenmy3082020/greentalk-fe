@@ -24,6 +24,7 @@ import type {
   MGRealTimeViewType,
 } from "@/types";
 import type { AlarmFilterQuery } from "@/types/alarm.type";
+import type { RawDataReportQueryParams } from "@/types/raw-report.type";
 
 /**
  * Centralized query key definitions.
@@ -195,5 +196,9 @@ export const QUERY_KEYS = {
     GET_HISTORY: (payload: MGHistoryRequestBody) =>
       ["management-history", "get-management-history", payload] as const,
     GET_GROUP_INFO: ["management-graph", "management-real-time", "group"],
+  },
+  RAW_DATA_REPORT: {
+    GET_LIST: (param: RawDataReportQueryParams) =>
+      ["raw-data-report", "get-list", { ...param }] as const,
   },
 } as const;
