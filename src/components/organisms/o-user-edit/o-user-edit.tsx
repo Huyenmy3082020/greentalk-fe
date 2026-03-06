@@ -19,6 +19,7 @@ import { Caption } from "@/components/atoms/a-typography";
 import { useI18nForm } from "@/hooks";
 import { ROUTES, getSearchParamValue } from "@/lib/configs";
 import { ROLE } from "@/lib/constants/role";
+import { applyServerFieldError } from "@/lib/helpers";
 import { notification } from "@/lib/notification";
 import { cn } from "@/lib/utils";
 import {
@@ -196,17 +197,25 @@ export const OUserEdit = () => {
         const invalidField = responseData?.invalidField as string | undefined;
 
         if (invalidField) {
-          const match = invalidField.match(/^emailAddress(\d+)$/);
-          if (match) {
-            const arrayIndex = parseInt(match[1], 10) - 1;
-            const fieldPath = `emailConfigs.${arrayIndex}.email` as const;
-            form.setError(fieldPath, {
-              type: "server",
-              message: responseData?.message || tAccount("alarmSettings.validation.serverError"),
-            });
-            setActiveTab("alarmSettings");
-            form.setFocus(fieldPath);
-          }
+          applyServerFieldError(
+            form,
+            invalidField,
+            responseData?.message,
+            [
+              {
+                pattern: /^emailAddress(\d+)$/,
+                getFieldPath: (match) =>
+                  `emailConfigs.${parseInt(match[1], 10) - 1}.email` as const,
+                tab: "alarmSettings",
+              },
+              {
+                pattern: /^userId$/,
+                getFieldPath: () => "userId" as const,
+                tab: "basicSettings",
+              },
+            ],
+            setActiveTab,
+          );
         }
       }
     },
