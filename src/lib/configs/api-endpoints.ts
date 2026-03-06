@@ -143,4 +143,8 @@ export const API_ENDPOINTS = {
     GET_RAW_REPORT_DATA: "/report/get-point-list",
     DOWNLOAD_RAW_REPORT_DATA: "/report/raw-report",
   },
+  REPORT_DEMAND: {
+    SEARCH_DEMAND_DATA: "/demand-data-report/search",
+    DOWNLOAD_DEMAND_DATA: "/demand-data-report/export",
+  },
 } as const;

@@ -201,4 +201,7 @@ export const QUERY_KEYS = {
     GET_LIST: (param: RawDataReportQueryParams) =>
       ["raw-data-report", "get-list", { ...param }] as const,
   },
+  REPORT_DEMAND: {
+    SEARCH_DEMAND_DATA: (groupId?: string) => ["report", "search-demand-data", groupId] as const,
+  },
 } as const;

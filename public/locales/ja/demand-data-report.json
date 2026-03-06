@@ -1,0 +1,28 @@
+{
+  "title": "デマンドポイント一覧",
+  "breadcrumbReport": "帳票",
+  "breadcrumbDemandData": "デマンドポイント帳票",
+  "group": "グループ",
+  "search": "検索",
+  "pointName": "ポイント名称",
+  "group1": "グループ１",
+  "group2": "グループ２",
+  "startDate": "開始日",
+  "endDate": "終了日",
+  "fileFormat": "ファイル形式",
+  "fileOutput": "ファイル出力",
+  "pdf": "PDF",
+  "csv": "CSV",
+  "daily": "日報",
+  "weekly": "週報",
+  "monthly": "月報",
+  "yearly": "年報",
+  "download": "ダウンロード",
+  "selectGroup": "グループを選択",
+  "allGroups": "すべてのグループ",
+  "noPointsSelected": "ポイントが選択されていません",
+  "validation": {
+    "selectPoints": "出力するポイントを選択してください。",
+    "selectReportType": "出力する帳票を選択してください。"
+  }
+}

@@ -23,3 +23,5 @@ export * from "./use-config-account";
 export * from "./use-management-history";
 export * from "./use-management-realtime";
 export * from "./use-report-data";
+export * from "./use-management-realtime";
+export * from "./use-report-demand";

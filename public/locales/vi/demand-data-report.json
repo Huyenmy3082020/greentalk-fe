@@ -1,0 +1,28 @@
+{
+  "title": "Danh sách điểm Demand",
+  "breadcrumbReport": "Báo biểu",
+  "breadcrumbDemandData": "Báo biểu điểm Demand",
+  "group": "Nhóm",
+  "search": "Tìm kiếm",
+  "pointName": "Tên điểm",
+  "group1": "Nhóm 1",
+  "group2": "Nhóm 2",
+  "startDate": "Ngày bắt đầu",
+  "endDate": "Ngày kết thúc",
+  "fileFormat": "Định dạng tệp tin",
+  "fileOutput": "Xuất tệp tin",
+  "pdf": "PDF",
+  "csv": "CSV",
+  "daily": "Nhật báo",
+  "weekly": "Tuần báo",
+  "monthly": "Nguyệt báo",
+  "yearly": "Niên báo",
+  "download": "Tải xuống",
+  "selectGroup": "Chọn nhóm",
+  "allGroups": "Tất cả nhóm",
+  "noPointsSelected": "Chưa chọn điểm nào",
+  "validation": {
+    "selectPoints": "Chọn các điểm cần xuất dữ liệu.",
+    "selectReportType": "Chọn báo cáo cần xuất."
+  }
+}

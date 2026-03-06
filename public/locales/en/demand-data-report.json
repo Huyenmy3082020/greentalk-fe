@@ -1,0 +1,28 @@
+{
+  "title": "Demand Point List",
+  "breadcrumbReport": "Reports",
+  "breadcrumbDemandData": "Demand Point Report",
+  "group": "Group",
+  "search": "Search",
+  "pointName": "Point Name",
+  "group1": "Group 1",
+  "group2": "Group 2",
+  "startDate": "Start Date",
+  "endDate": "End Date",
+  "fileFormat": "File Format",
+  "fileOutput": "File Output",
+  "pdf": "PDF",
+  "csv": "CSV",
+  "daily": "Daily",
+  "weekly": "Weekly",
+  "monthly": "Monthly",
+  "yearly": "Yearly",
+  "download": "Download",
+  "selectGroup": "Select group",
+  "allGroups": "All groups",
+  "noPointsSelected": "No points selected",
+  "validation": {
+    "selectPoints": "Please select the points to export.",
+    "selectReportType": "Please select the report to export."
+  }
+}
