@@ -54,6 +54,10 @@ export const usePointGroupMutations = () => {
         queryKey: QUERY_KEYS.POINT_GROUP.SEARCH(),
         exact: false,
       }),
+      queryClient.invalidateQueries({
+        queryKey: QUERY_KEYS.POINT_GROUP.GET_MAIN_GROUPS(),
+        exact: false,
+      }),
     ]);
   };
 

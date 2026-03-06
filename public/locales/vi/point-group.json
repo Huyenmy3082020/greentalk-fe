@@ -31,10 +31,14 @@
   "table": {
     "groupId": "ID nhóm",
     "pointId": "ID điểm",
-    "pointName": "Tên điểm",
+    "pointName": "Tên nhóm",
     "empty": "Không có dữ liệu",
     "unit": "Đơn vị",
-    "dataType": "Loại dữ liệu"
+    "dataType": "Loại dữ liệu",
+    "type": {
+      "main": "main",
+      "sub": "sub"
+    }
   },
   "title": "Thông tin nhóm",
   "titleEdit": "Cập nhật nhóm điểm",

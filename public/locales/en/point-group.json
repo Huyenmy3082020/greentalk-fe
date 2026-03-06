@@ -27,10 +27,14 @@
   "table": {
     "groupId": "Group ID",
     "pointId": "Point ID",
-    "pointName": "Point Name",
+    "pointName": "Group Name",
     "empty": "No Data",
     "unit": "Unit",
-    "dataType": "Data Type"
+    "dataType": "Data Type",
+    "type": {
+      "main": "main",
+      "sub": "sub"
+    }
   },
   "information": {
     "title": "Point Group Information",
