@@ -90,7 +90,7 @@ export const OPointGroupParentSelect = ({
               label={t("fields.mainGroup")}
               value={field.value}
               onChange={(value) => {
-                form.setValue("parentGroupId", undefined);
+                form.setValue("parentGroupId", null);
                 field.onChange(value);
               }}
               disabled={disabled}

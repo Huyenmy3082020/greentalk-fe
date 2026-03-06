@@ -6,8 +6,8 @@ export type PointGroupFormData = {
   groupType: GroupTypeValueType;
   groupName: string;
   groupDescription: string;
-  mainGroupId?: string;
-  parentGroupId?: string;
+  mainGroupId: string | null;
+  parentGroupId: string | null;
 };
 export interface PointGroupPoint {
   groupId: string;
@@ -27,8 +27,8 @@ export interface PointGroupRegistrationRequest {
   groupKind?: string;
   groupName: string;
   note?: string;
-  mainGroupId?: number;
-  upperGroupId?: number;
+  mainGroupId: number | null;
+  upperGroupId: number | null;
   delete?: string;
 }
 

@@ -8,19 +8,20 @@
   "notes": "説明",
   "fields": {
     "groupType": "グループ種類",
-    "mainGroup": "メイングループ名",
+    "mainGroup": "メイングループ ",
     "subGroup": "サブグループ",
     "groupName": "グループ名",
-    "groupDescription": "グループ説明",
+    "mainGroupLabel": "メイングループ ",
+    "groupDescription": "グループの説明",
     "parentGroup": "親グループ名",
-    "groupDescriptionPlaceholder": "グループ説明",
+    "groupDescriptionPlaceholder": "グループの説明",
     "groupNamePlaceholder": "テスト用",
     "mainGroupIdPlaceholder": "デフォルトグループ",
     "parentGroupIdPlaceholder": "デフォルトグループ"
   },
   "actions": {
     "cancel": "中止",
-    "submit": "送信",
+    "submit": "登録",
     "relationSetting": "関連付け設定"
   },
   "table": {
@@ -45,14 +46,14 @@
     "pointGroupRegister": "ポイントグループ登録"
   },
   "validation": {
-    "groupNameRequired": "グループ名を入力してください",
-    "groupDescriptionRequired": "グループ説明を入力してください",
+    "groupNameRequired": "グループ名が入力されていません",
+    "groupDescriptionRequired": "グループの説明を入力してください",
     "groupTypeRequired": "グループ種類を選択してください",
     "parentGroupRequired": "親グループを選択してください",
-    "groupDescriptionMaxLength": "グループ説明は50文字以内で入力してください",
+    "groupDescriptionMaxLength": "グループの説明は50文字以内で入力してください",
     "groupNameMaxLength": "グループ名は20文字以内で入力してください",
-    "groupDescriptionLineOver": "グループ説明は10行以内で入力してください",
-    "groupDescriptionProhibition": "グループ説明に禁止文字が含まれています",
-    "groupNameProhibition": "グループ名に禁止文字が含まれています"
+    "groupDescriptionLineOver": "グループの説明は10行以内で入力してください",
+    "groupDescriptionProhibition": "グループの説明に禁止文字が含まれています",
+    "groupNameProhibition": "グループ名に禁則文字が混入しています。"
   }
 }
