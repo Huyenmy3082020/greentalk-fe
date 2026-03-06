@@ -20,7 +20,7 @@ import { cn } from "@/lib/utils";
 
 export function NavItem({ route }: NavItemProps) {
   const location = useLocation();
-  const { state, open, toggleSidebar } = useSidebar();
+  const { state, open, isMobile, setOpenMobile, toggleSidebar } = useSidebar();
   const { t } = useTranslation("common");
   const isCollapsed = state === "collapsed";
   const isActive = isPathActive(location.pathname, route.path);
@@ -32,6 +32,10 @@ export function NavItem({ route }: NavItemProps) {
   const title = useMemo(() => t(route.title ?? ""), [t, route.title]);
 
   const handleClick = (e: React.MouseEvent<HTMLButtonElement>) => {
+    if (isMobile) {
+      e.stopPropagation();
+      return;
+    }
     if (!open) {
       e.stopPropagation();
       e.preventDefault();
@@ -86,7 +90,7 @@ export function NavItem({ route }: NavItemProps) {
                         "data-[active=true]:bg-transparent data-[active=true]:hover:bg-sidebar-accent data-[active=true]:hover:text-sidebar-accent-foreground",
                       )}
                     >
-                      <Link to={child.path}>
+                      <Link to={child.path} onClick={() => isMobile && setOpenMobile(false)}>
                         {ChildIcon && <ChildIcon />}
                         <span
                           className={cn("whitespace-nowrap font-medium", {

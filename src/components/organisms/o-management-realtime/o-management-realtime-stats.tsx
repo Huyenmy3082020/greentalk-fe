@@ -12,6 +12,7 @@ import {
   MGRealTimeScaleMode,
   MGRealTimeTickMode,
   type MGRealtimeGraphInfoResponse,
+  type MGRealtimePointProperty,
   type MGRealTimeScaleModeType,
   type MGRealTimeTickModeType,
 } from "@/types";
@@ -34,10 +35,13 @@ export const OManagementRealtimeStats = ({ data }: Props) => {
 
   const summaryCards = React.useMemo(() => {
     const items = data?.pointProperties?.slice(0, MAX_SELECTED_POINTS_MANAGEMENT) ?? [];
-    const fallback = Array.from({
-      length: Math.max(0, MAX_SELECTED_POINTS_MANAGEMENT - items.length),
-    }).map(() => null);
-    return [...items, ...fallback];
+    return Array.from(
+      { length: MAX_SELECTED_POINTS_MANAGEMENT },
+      (_, i) =>
+        items[i] ?? {
+          color: DEMAND_POINT_SELECTED_COLORS[i % DEMAND_POINT_SELECTED_COLORS.length],
+        },
+    );
   }, [data]);
 
   const scaleOptions = React.useMemo(
@@ -59,29 +63,31 @@ export const OManagementRealtimeStats = ({ data }: Props) => {
   return (
     <Card className="p-4 border-none">
       <div className="grid grid-cols-1 md:grid-cols-5 gap-4">
-        {summaryCards.map((point, index) => (
-          <Card
-            key={index}
-            className="shadow-sm overflow-hidden py-0 gap-0 bg-slate-50 min-h-[60px]"
-          >
-            <CardContent className="flex items-stretch p-3 h-full">
-              <div
-                className="w-1 rounded-full mr-3 h-full"
-                style={{
-                  backgroundColor:
-                    DEMAND_POINT_SELECTED_COLORS[index % DEMAND_POINT_SELECTED_COLORS.length],
-                }}
-              />
-              {point?.pointName && (
-                <div className="flex flex-col justify-between h-full gap-2">
-                  <Body2 className="text-muted-foreground line-clamp-2">{point?.pointName}</Body2>
-                  <Subtitle1 className="text-foreground font-bold">{point?.unitName}</Subtitle1>
-                </div>
-              )}
-              <div className="flex-1" />
-            </CardContent>
-          </Card>
-        ))}
+        {summaryCards.map((card, index) => {
+          const point = "pointName" in card ? (card as MGRealtimePointProperty) : null;
+          const color =
+            "color" in card
+              ? (card as { color: string }).color
+              : DEMAND_POINT_SELECTED_COLORS[index % DEMAND_POINT_SELECTED_COLORS.length];
+
+          return (
+            <Card
+              key={index}
+              className="shadow-sm overflow-hidden py-0 gap-0 bg-slate-50 min-h-[60px]"
+            >
+              <CardContent className="flex items-stretch p-3 h-full">
+                <div className="w-1 rounded-full mr-3 h-full" style={{ backgroundColor: color }} />
+                {point?.pointName && (
+                  <div className="flex flex-col justify-between h-full gap-2">
+                    <Body2 className="text-muted-foreground line-clamp-2">{point.pointName}</Body2>
+                    <Subtitle1 className="text-foreground font-bold">{point.unitName}</Subtitle1>
+                  </div>
+                )}
+                <div className="flex-1" />
+              </CardContent>
+            </Card>
+          );
+        })}
       </div>
 
       <div className="bg-slate-50 rounded-xl px-4 py-3 flex flex-col md:flex-row gap-4">

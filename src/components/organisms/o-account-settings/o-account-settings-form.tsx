@@ -26,6 +26,7 @@ import {
   // usePostSimpleGraphPointConfig,
 } from "@/services/hooks/use-config-account";
 import { useGetProfile } from "@/services/hooks/use-get-profile";
+import { useAuthStore } from "@/stores";
 import {
   MenuId,
   SectionToMenuId,
@@ -39,7 +40,8 @@ export const OAccountSettingsForm = () => {
   const [activeTab, setActiveTab] = React.useState("basicInfo");
   const [isChangePasswordOpen, setIsChangePasswordOpen] = React.useState(false);
 
-  const { data: profile, isLoading: isLoadingProfile } = useGetProfile();
+  const { data: profile, isLoading: isLoadingProfile, refetch: refetchProfile } = useGetProfile();
+  const setUser = useAuthStore((state) => state.setUser);
   const changeInformationMutation = useChangeInformation();
   const { data: emailPointConfig, isLoading: isLoadingEmailConfig } = useGetEmailPointConfig();
   const { mutateAsync: updateEmailPointConfigAsync, isPending: isUpdatingEmailConfig } =
@@ -134,6 +136,10 @@ export const OAccountSettingsForm = () => {
     });
     form.resetField("username", { defaultValue: data.username });
     form.resetField("menuItemId", { defaultValue: data.menuItemId });
+    const { data: updatedProfile } = await refetchProfile();
+    if (updatedProfile) {
+      setUser(updatedProfile);
+    }
   });
 
   // Handler for managementSettings tab
