@@ -47,11 +47,14 @@ export const ODemandDataReportTable = ({
     },
   });
 
+  const rowSelection = table.getState().rowSelection;
+
   React.useEffect(() => {
     const selectedRows = table.getFilteredSelectedRowModel().rows;
     const selectedIds = selectedRows.map((row) => row.original.pointId);
     onRowSelectionChange?.(selectedIds);
-  }, [table.getFilteredSelectedRowModel().rows, onRowSelectionChange, table]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [rowSelection, onRowSelectionChange]);
 
   return <ATable table={table} withPagination={false} isLoading={isLoading} />;
 };

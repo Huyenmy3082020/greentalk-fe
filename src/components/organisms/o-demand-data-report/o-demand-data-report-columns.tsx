@@ -29,7 +29,7 @@ export const getDemandDataReportColumns = ({
         }
         onCheckedChange={(value) => table.toggleAllPageRowsSelected(!!value)}
         aria-label="Select all"
-        className="size-5"
+        className="size-5 bg-white"
       />
     ),
     cell: ({ row }) => (
@@ -56,18 +56,18 @@ export const getDemandDataReportColumns = ({
     enableHiding: false,
   },
   {
-    id: "groupName1",
-    accessorKey: "groupName1",
+    id: "group1",
+    accessorKey: "group1",
     header: ({ column }) => <ATableColumnHeader column={column} label={t("group1")} />,
-    cell: ({ row }) => <Body2>{row.original.groupName1}</Body2>,
+    cell: ({ row }) => <Body2>{row.original.group1}</Body2>,
     enableColumnFilter: true,
     enableHiding: false,
   },
   {
-    id: "groupName2",
-    accessorKey: "groupName2",
+    id: "group2",
+    accessorKey: "group2",
     header: ({ column }) => <ATableColumnHeader column={column} label={t("group2")} />,
-    cell: ({ row }) => <Body2>{row.original.groupName2}</Body2>,
+    cell: ({ row }) => <Body2>{row.original.group2}</Body2>,
     enableColumnFilter: true,
     enableHiding: false,
   },
