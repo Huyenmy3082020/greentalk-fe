@@ -60,7 +60,7 @@ const processQueue = (error: AxiosError | null): void => {
 };
 
 const isRequestCanceled = (error: unknown): error is AxiosError =>
-  axios.isAxiosError(error) && error.code === "ERR_CANCELED";
+  axios.isAxiosError(error) && error.code === "ECONNABORTED";
 
 const clearAbortController = (config?: CustomAxiosRequestConfig) => {
   const controller = config?._requestAbortController;
@@ -165,6 +165,7 @@ axiosInstance.interceptors.response.use(
     clearAbortController(originalRequest);
 
     if (isRequestCanceled(error)) {
+      await handleSessionTimeout();
       return Promise.reject(error);
     }
 
