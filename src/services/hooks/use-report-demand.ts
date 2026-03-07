@@ -1,6 +1,6 @@
 import { useMutation, useQuery } from "@tanstack/react-query";
 
-import type { DemandDataPoint, DemandDataReportExportParams } from "@/types/report.types";
+import type { DemandDataPoint, DemandDataReportExportParams } from "@/types";
 
 import { QUERY_KEYS } from "@/lib/configs";
 import { handleError } from "@/lib/error-handler";

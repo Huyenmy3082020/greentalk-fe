@@ -1,4 +1,4 @@
-import type { DemandDataPoint } from "@/types/report.types";
+import type { DemandDataPoint } from "@/types";
 import type { ColumnDef } from "@tanstack/react-table";
 import type { TFunction } from "i18next";
 

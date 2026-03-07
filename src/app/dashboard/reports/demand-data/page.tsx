@@ -13,12 +13,7 @@ import {
   useDemandDataDownloadMutation,
   useDemandDataSearchQuery,
 } from "@/services/hooks/use-report-demand";
-import {
-  FileFormatValue,
-  ReportTypeValue,
-  type FileFormat,
-  type ReportType,
-} from "@/types/report.types";
+import { FileFormatValue, ReportTypeValue, type FileFormat, type ReportType } from "@/types";
 
 export default function DemandDataReportPage() {
   const { t } = useTranslation("demand-data-report");

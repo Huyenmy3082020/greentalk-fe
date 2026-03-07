@@ -7,12 +7,7 @@ import { CSVIcon, PDFIcon } from "@/components/atoms/a-icon";
 import { ARadioGroup } from "@/components/atoms/a-radio-group";
 import { Body1, ButtonText, Subtitle2 } from "@/components/atoms/a-typography";
 import { cn } from "@/lib/utils";
-import {
-  FileFormatValue,
-  ReportTypeValue,
-  type FileFormat,
-  type ReportType,
-} from "@/types/report.types";
+import { FileFormatValue, ReportTypeValue, type FileFormat, type ReportType } from "@/types";
 
 /** Report type chip options */
 const REPORT_TYPE_OPTIONS: { value: ReportType; labelKey: string }[] = [
