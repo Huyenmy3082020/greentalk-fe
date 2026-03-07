@@ -61,6 +61,7 @@ export const AMultiSelect = React.forwardRef<HTMLButtonElement, AMultiSelectProp
       required,
       size = "xl",
       showSearch = true,
+      clearable = false,
       classNames,
       ...props
     },
@@ -158,7 +159,21 @@ export const AMultiSelect = React.forwardRef<HTMLButtonElement, AMultiSelectProp
                   </>
                 )}
               </div>
-              {icon ?? <ChevronDown className="shrink-0 opacity-50" />}
+              <div className="flex items-center gap-1">
+                {clearable && selectedOptions.length > 0 && (
+                  <button
+                    type="button"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      onChange([]);
+                    }}
+                    className="shrink-0 rounded-full p-0.5 hover:bg-muted"
+                  >
+                    <X className="size-4 opacity-50" />
+                  </button>
+                )}
+                {icon ?? <ChevronDown className="shrink-0 opacity-50" />}
+              </div>
             </AButton>
           </PopoverTrigger>
           <PopoverContent

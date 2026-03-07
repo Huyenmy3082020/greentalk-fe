@@ -23,6 +23,8 @@ export type AMultiSelectProps = {
   /** Size variant of the multi select trigger. */
   size?: MMultiSelectSize;
   showSearch?: boolean;
+  /** When true, shows a clear button to deselect all items. */
+  clearable?: boolean;
   classNames?: {
     label?: string;
     wrapper?: string;

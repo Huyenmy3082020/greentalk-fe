@@ -9,6 +9,7 @@ import { ATableColumnHeader, type ATableRowAction } from "@/components/atoms/a-t
 import { ATree } from "@/components/atoms/a-tree";
 import { Body2 } from "@/components/atoms/a-typography";
 import { ROUTES, serializeUrl, TABLE_CONFIG } from "@/lib/configs";
+import { cn } from "@/lib/utils";
 import { GroupTypeValue, type PointGroupInfoResponse } from "@/types";
 
 interface GetOPointGroupTableColumnProps {
@@ -36,8 +37,8 @@ export function getOPointGroupTableColumn({
         <Body2>
           {row.original.groupKind
             ? row.original.groupKind === GroupTypeValue.MAIN
-              ? t("fields.mainGroup")
-              : t("fields.subGroup")
+              ? t("table.type.main")
+              : t("table.type.sub")
             : TABLE_CONFIG.cellEmpty}
         </Body2>
       ),
@@ -46,7 +47,7 @@ export function getOPointGroupTableColumn({
     {
       accessorKey: "groupName",
       minSize: 260,
-      header: ({ column }) => <ATableColumnHeader column={column} label={t("groupName")} />,
+      header: ({ column }) => <ATableColumnHeader column={column} label={t("table.pointName")} />,
       cell: ({ row }) => {
         const { groupId, groupName, registerPointList } = row.original;
 
@@ -108,7 +109,7 @@ export function getOPointGroupTableColumn({
     {
       accessorKey: "note",
       minSize: 300,
-      enableSorting: false,
+      enableSorting: true,
       header: ({ column }) => <ATableColumnHeader column={column} label={t("notes")} />,
       cell: ({ row }) => (
         <Body2 className="whitespace-pre-line">{row.original.note || TABLE_CONFIG.cellEmpty}</Body2>
@@ -124,19 +125,18 @@ export function getOPointGroupTableColumn({
       cell: ({ row }) => {
         const canDelete = row.original.delete !== 0;
 
-        if (!canDelete) return null;
-
         return (
           <div className="flex items-center justify-end">
             <AButton
               variant="ghost"
               size="icon-sm"
+              disabled={!canDelete}
               onClick={(e) => {
                 e.stopPropagation();
                 setRowsAction({ rows: [row], variant: "delete" });
               }}
             >
-              <Trash2Icon className="size-5 text-red-500" />
+              <Trash2Icon className={cn("size-5", canDelete ? "text-red-500" : "text-gray-200")} />
             </AButton>
           </div>
         );

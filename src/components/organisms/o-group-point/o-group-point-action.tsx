@@ -39,13 +39,14 @@ export const OPointGroupToolbarActions = ({
         <ASelect
           id="groupId"
           options={groupOptions}
-          placeholder={t("pointGroup")}
+          placeholder={t("fields.mainGroup")}
           value={draftGroupId}
           onChange={(value) => setDraftGroupId(value)}
           classNames={{
-            wrapper: "lg:w-[350px]",
+            wrapper: "lg:w-[350px] w-[230px]",
           }}
           size={"lg"}
+          clearable
         />
 
         <AButton
