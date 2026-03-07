@@ -1,17 +1,17 @@
-import { memo, useEffect, useState } from "react";
+import { memo, useEffect, useMemo, useState, useCallback } from "react";
 import { useNavigate } from "react-router";
 
 import { OPointDetailIndividualPopupPortal } from "../o-point-detail/o-point-detail-individual-popup-portal";
 
 import { buildPointStatusTextStyle, getPointValueLabel } from "./o-graphic-helper";
-import { PointGraphicButtons } from "./o-point-graphic-button";
+import { buildGraphicMenu, GraphicMenu } from "./o-point-graphic-button";
 
-import type { GraphicGetPointStatusResponse, GraphicObject } from "@/types";
 import type { TFunction } from "i18next";
 
 import { ROUTES, serializeUrl } from "@/lib/configs";
 import { getFullUrl } from "@/lib/helpers/get-url-helper";
 import { useLockSecessionMutations } from "@/services/hooks/use-graphic";
+import { GraphicEditMode, type GraphicGetPointStatusResponse, type GraphicObject } from "@/types";
 
 interface PointItemProps {
   obj: GraphicObject;
@@ -20,6 +20,7 @@ interface PointItemProps {
   onSelect: () => void;
   t: TFunction;
 }
+
 const PointGraphicText = memo(
   ({
     status,
@@ -57,8 +58,10 @@ const PointGraphicText = memo(
     );
   },
 );
+
 export const PointGraphicItem = memo(({ obj, status, selected, onSelect, t }: PointItemProps) => {
   const { create } = useLockSecessionMutations();
+  const navigate = useNavigate();
 
   const [toggle, setToggle] = useState(false);
   const [popupPos, setPopupPos] = useState<{ x: number; y: number } | null>(null);
@@ -76,21 +79,20 @@ export const PointGraphicItem = memo(({ obj, status, selected, onSelect, t }: Po
 
   useEffect(() => {
     if (!localStatus.lockImagePath) return;
+
     const interval = setInterval(() => {
       setToggle((prev) => !prev);
     }, 2000);
+
     return () => clearInterval(interval);
   }, [localStatus.lockImagePath]);
 
   const mainImageUrl = getFullUrl(localStatus.imagePath);
   const lockImageUrl = getFullUrl(localStatus.lockImagePath);
-
   const finalImageUrl = toggle && lockImageUrl ? lockImageUrl : mainImageUrl;
 
-  //
-  // width/height set only when template has value, to keep original image ratio if template doesn't set width/height
-  //
   const hasImage = localStatus.imagePath !== null || localStatus.lockImagePath !== null;
+
   const imageWidth = hasImage ? (obj.template?.width ?? null) : null;
   const imageHeight = hasImage ? (obj.template?.height ?? null) : null;
 
@@ -99,90 +101,99 @@ export const PointGraphicItem = memo(({ obj, status, selected, onSelect, t }: Po
   const image = finalImageUrl ? (
     <img
       src={finalImageUrl}
+      alt=""
       style={{
-        ...(imageWidth !== null && { width: imageWidth }),
-        ...(imageHeight !== null && { height: imageHeight }),
+        ...(imageWidth && { width: imageWidth }),
+        ...(imageHeight && { height: imageHeight }),
       }}
-      className="flex-shrink-0"
+      className="shrink-0"
     />
   ) : null;
 
-  const handleOnClick = async (type: "lock" | "secession") => {
-    let nextStatus: number;
-    if (type === "lock") {
-      nextStatus = localStatus.lock === 0 ? 1 : 0;
-    } else {
-      nextStatus = localStatus.secession === 0 ? 3 : 2;
-    }
-    try {
-      await create({
-        graphicId: obj.graphicId,
-        graphicObjectId: obj.graphicObjectId,
-        status: nextStatus,
-      });
-      setLocalStatus((prev) => ({
-        ...prev,
-        lock: type === "lock" ? (prev.lock === 0 ? 1 : 0) : prev.lock,
-        secession: type === "secession" ? (prev.secession === 0 ? 1 : 0) : prev.secession,
-      }));
-    } catch (e) {
-      console.error(e);
-    }
-    setPopupPos(null);
-  };
+  const handleOnClick = useCallback(
+    async (type: "lock" | "secession") => {
+      let nextStatus: number;
 
-  const handleOnControl = (url: string) => {
+      if (type === "lock") {
+        nextStatus = localStatus.lock === 0 ? 1 : 0;
+      } else {
+        nextStatus = localStatus.secession === 0 ? 3 : 2;
+      }
+
+      try {
+        await create({
+          graphicId: obj.graphicId,
+          graphicObjectId: obj.graphicObjectId,
+          status: nextStatus,
+        });
+
+        setLocalStatus((prev) => ({
+          ...prev,
+          lock: type === "lock" ? (prev.lock === 0 ? 1 : 0) : prev.lock,
+          secession: type === "secession" ? (prev.secession === 0 ? 3 : 2) : prev.secession,
+        }));
+      } catch (e) {
+        console.error(e);
+      }
+
+      setPopupPos(null);
+    },
+    [create, localStatus.lock, localStatus.secession, obj.graphicId, obj.graphicObjectId],
+  );
+
+  const handleOnControl = useCallback((url: string) => {
     const queryString = url.split("?")[1];
     const params = new URLSearchParams(queryString);
+
     setPopupInfo({
       pointId: params.get("id") || "",
       pointTypeName: params.get("type") || "",
-      trigger: Date.now(),
+      trigger: new Date().getTime(),
     });
+
     setPopupPos(null);
-  };
+  }, []);
 
-  const navigate = useNavigate();
-  const handleOnLink = () => {
-    const linkId = obj.linkId;
-
-    const numericLinkId = Number(linkId);
+  const handleOnLink = useCallback(() => {
+    const numericLinkId = Number(obj.linkId);
     if (Number.isNaN(numericLinkId)) return;
 
-    const finalLinkId = numericLinkId >= 100000 ? numericLinkId - 100000 : numericLinkId;
+    const routeMap: Record<number, string> = {
+      1: ROUTES.DASHBOARD.DEMAND_GRAPH.THIRTY_MINUTES,
+      2: ROUTES.DASHBOARD.DEMAND_GRAPH.SIXTY_MINUTES,
+      3: ROUTES.DASHBOARD.MANAGEMENT_GRAPH.REAL_TIME,
+      4: ROUTES.DASHBOARD.MANAGEMENT_GRAPH.HISTORY,
+    };
 
-    if (numericLinkId === 1) {
-      navigate(ROUTES.DASHBOARD.DEMAND_GRAPH.THIRTY_MINUTES);
-    } else if (numericLinkId === 2) {
-      navigate(ROUTES.DASHBOARD.DEMAND_GRAPH.SIXTY_MINUTES);
-    } else if (numericLinkId === 3) {
-      navigate(ROUTES.DASHBOARD.MANAGEMENT_GRAPH.REAL_TIME);
-    } else if (numericLinkId === 4) {
-      navigate(ROUTES.DASHBOARD.MANAGEMENT_GRAPH.HISTORY);
+    if (routeMap[numericLinkId]) {
+      navigate(routeMap[numericLinkId]);
     } else {
+      const finalLinkId = numericLinkId >= 100000 ? numericLinkId - 100000 : numericLinkId;
+
       navigate(
         serializeUrl(ROUTES.DASHBOARD.GRAPHIC.VIEW, {
           grid: String(finalLinkId),
         }),
       );
     }
-    setPopupPos(null);
-  };
 
-  const handleClosePopup = () => setPopupInfo(null);
+    setPopupPos(null);
+  }, [navigate, obj.linkId]);
+
+  const handleClosePopup = useCallback(() => {
+    setPopupInfo(null);
+  }, []);
 
   const renderContent = () => {
     if (!image) return text;
 
     const pos = Number(obj.valuePosition);
+    const gap = obj.borderEnable === "1" ? "6px" : "0px";
 
     switch (pos) {
       case 1:
         return (
-          <div
-            className="flex flex-col items-start"
-            style={{ gap: obj.borderEnable === "1" ? "6px" : "0px" }}
-          >
+          <div className="flex flex-col items-start" style={{ gap }}>
             {text}
             {image}
           </div>
@@ -196,10 +207,7 @@ export const PointGraphicItem = memo(({ obj, status, selected, onSelect, t }: Po
         );
       case 3:
         return (
-          <div
-            className="flex items-start"
-            style={{ gap: obj.borderEnable === "1" ? "6px" : "0px" }}
-          >
+          <div className="flex items-start" style={{ gap }}>
             {text}
             {image}
           </div>
@@ -215,6 +223,21 @@ export const PointGraphicItem = memo(({ obj, status, selected, onSelect, t }: Po
         return image;
     }
   };
+
+  const menuItems = useMemo(
+    () =>
+      buildGraphicMenu(t, {
+        type: GraphicEditMode.VIEW,
+        status: localStatus,
+        obj,
+        actions: {
+          onControl: handleOnControl,
+          onLockSecession: handleOnClick,
+          onLink: handleOnLink,
+        },
+      }),
+    [t, localStatus, obj, handleOnClick, handleOnControl, handleOnLink],
+  );
 
   return (
     <div
@@ -243,16 +266,10 @@ export const PointGraphicItem = memo(({ obj, status, selected, onSelect, t }: Po
           }}
           onClick={(e) => e.stopPropagation()}
         >
-          <PointGraphicButtons
-            status={localStatus}
-            obj={obj}
-            onControl={handleOnControl}
-            onLockSecession={handleOnClick}
-            onLink={handleOnLink}
-            t={t}
-          />
+          <GraphicMenu items={menuItems} />
         </div>
       )}
+
       {popupInfo && (
         <OPointDetailIndividualPopupPortal
           pointId={popupInfo.pointId}

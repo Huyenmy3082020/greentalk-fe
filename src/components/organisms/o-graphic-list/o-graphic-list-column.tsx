@@ -53,6 +53,7 @@ export function getOGraphicListTableColumn({
               to={serializeUrl(ROUTES.DASHBOARD.GRAPHIC.EDIT, {
                 grid: String(row.original.graphicId),
               })}
+              state={{ graphic: { ...row.original } }}
             >
               <SquarePenIcon className="size-5 text-primary" />
             </Link>
@@ -68,7 +69,7 @@ export function getOGraphicListTableColumn({
       minSize: 140,
       header: ({ column }) => <ATableColumnHeader column={column} label={t("table.sortNo")} />,
       cell: ({ row }) => {
-        const sortNo = row?.original?.graphicId;
+        const sortNo = row?.original?.sortNo;
 
         return (
           <div className="flex justify-between gap-2">

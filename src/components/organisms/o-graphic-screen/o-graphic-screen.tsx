@@ -17,7 +17,7 @@ import {
   useGraphicPointStatusQueries,
   useGraphicQuery,
 } from "@/services/hooks/use-graphic";
-import { GraphicItemType } from "@/types";
+import { GraphicEditMode, GraphicItemType } from "@/types";
 
 const BASE_WIDTH = 1600;
 const BASE_HEIGHT = 740;
@@ -47,11 +47,11 @@ export function OGraphicScreen() {
     }));
   }, [dataGraphicList]);
 
-  const hasType4 = useMemo(() => {
+  const hasCallApiGraph = useMemo(() => {
     return dataGraphicObject?.some((item) => item.graphicItemId === GraphicItemType.GRAPH) ?? false;
   }, [dataGraphicObject]);
 
-  const hasType6 = useMemo(() => {
+  const hasCallApiPoint = useMemo(() => {
     return (
       dataGraphicObject?.some((item) => item.graphicItemId === GraphicItemType.POINT_MONITOR) ??
       false
@@ -81,7 +81,7 @@ export function OGraphicScreen() {
     }));
   }, [dataCreateGraphicFilter]);
 
-  const createGraphicQueries = useCreateGraphicQueries(graphicCreateGraphicParams, hasType4);
+  const createGraphicQueries = useCreateGraphicQueries(graphicCreateGraphicParams, hasCallApiGraph);
 
   const graphicPointStatusParams = useMemo(() => {
     return dataGraphicObjectFilter.map((item) => ({
@@ -90,7 +90,10 @@ export function OGraphicScreen() {
     }));
   }, [dataGraphicObjectFilter]);
 
-  const createPointStatusQueries = useGraphicPointStatusQueries(graphicPointStatusParams, hasType6);
+  const createPointStatusQueries = useGraphicPointStatusQueries(
+    graphicPointStatusParams,
+    hasCallApiPoint,
+  );
 
   // Fix object overflow
   useEffect(() => {
@@ -138,7 +141,7 @@ export function OGraphicScreen() {
           }}
         >
           {dataGraphicObject?.map((item) => (
-            <GraphicRenderer key={item.graphicObjectId} item={item} />
+            <GraphicRenderer key={item.graphicObjectId} item={item} mode={GraphicEditMode.VIEW} />
           ))}
 
           <OGraphicScreenChartRenderer

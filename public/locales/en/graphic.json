@@ -4,7 +4,13 @@
     "link": "Go To Link",
     "detach": "Detach",
     "control": "Control",
-    "undoDetach": "Undo Detach"
+    "undoDetach": "Undo Detach",
+    "delete": "Deleted",
+    "edit": "Edit",
+    "bringForward": "Send To Front",
+    "bringToFront": "Send Forward",
+    "sendBackward": "Send Backward",
+    "sendToBack": "Send To Back"
   },
   "table": {
     "graphicId": "ID",
@@ -17,7 +23,7 @@
     "newRegistration": "New Registration"
   },
   "search": {
-    "placeholder": "Search"
+    "placeholder": "Graphic Name"
   },
   "point": {
     "valueType": {
@@ -40,5 +46,26 @@
       "level3": "Alert level 3",
       "level4": "Alert level 4"
     }
-  }
+  },
+  "editScreen": {
+    "graphicName": "Graphic Name",
+    "displayOrder": "Display Order",
+    "popupEnabled": "Hide",
+    "backgroundImage": "Background Image",
+    "text": "Text",
+    "scrollText": "Scroll Text",
+    "graph": "Graph",
+    "image": "Image",
+    "point": "Point",
+    "backToList": "Back To List"
+  },
+  "validation": {
+    "graphicNameRequired": "Graphic Name is required",
+    "graphicNameMaxLength": "Graphic Name must not exceed 60 characters",
+    "graphicNameInvalidChars": "Graphic Name contains prohibited characters",
+    "displayOrderRequired": "Display Order is required",
+    "displayOrderInvalidChars": "Display Order contains prohibited characters",
+    "displayOrderMaxLength": "Display Order must not exceed 3 characters"
+  },
+  "newGraphicName": "New Graphic"
 }

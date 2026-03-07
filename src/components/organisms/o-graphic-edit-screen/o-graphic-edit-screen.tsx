@@ -1,43 +1,175 @@
 "use client";
 
+import { zodResolver } from "@hookform/resolvers/zod";
 import { useQueryStates } from "nuqs";
-import { useMemo, useRef } from "react";
+import { useEffect, useMemo, useRef } from "react";
+import { useForm } from "react-hook-form";
+import { useTranslation } from "react-i18next";
+import { useLocation } from "react-router";
 
 import { mapGraphicObjectResponse } from "../o-graphic-screen/o-graphic-helper";
 import { GraphicRenderer } from "../o-graphic-screen/o-graphic-render";
+import { LinkableGraphicWrapper } from "../o-graphic-screen/o-graphic-screen-chart-render-link";
+
+import { DraggableWrapper } from "./o-graphic-draggable-wrapper";
+import { OGraphicEditActions } from "./o-graphic-edit-actions";
+import { OGraphicEditForm } from "./o-graphic-edit-form";
+import { GraphicChart } from "./o-graphic-edit-screen-chart";
+import { GraphicPointValue } from "./o-graphic-edit-screen-point";
+import { createGraphicFormSchema, type GraphicFormData } from "./o-graphic-edit-screnn-schema";
 
 import { AButton } from "@/components/atoms/a-button";
-import { AInput } from "@/components/atoms/a-input";
-import { ASwitch } from "@/components/atoms/a-switch";
-import { Body2 } from "@/components/atoms/a-typography";
 import { searchParams } from "@/lib/configs";
-import { useGraphicQuery } from "@/services/hooks/use-graphic";
+import {
+  useGetGraphicPointQuery,
+  useGraphicQuery,
+  useRegisterGraphicMutation,
+  useSaveGraphicIndexPointMutation,
+} from "@/services/hooks/use-graphic";
+import { GraphicEditMode, GraphicItemType, type GraphicSavePointIndexRequest } from "@/types";
 
+const CANVAS_WIDTH = 1600;
+const CANVAS_HEIGHT = 740;
 export function OGraphicEditScreen() {
   const canvasRef = useRef<HTMLDivElement>(null);
   const [params] = useQueryStates(searchParams);
+  const { t } = useTranslation("graphic");
 
   const { data } = useGraphicQuery(Number(params.grid));
+  const location = useLocation();
+  const graphicFromList = location.state?.graphic;
+  const { create } = useRegisterGraphicMutation();
 
-  console.log("data", data);
-  const dataGraphicObject = useMemo(() => {
-    if (!data) return null;
-    return data.map((item) => mapGraphicObjectResponse(item));
-  }, [data]);
+  useEffect(() => {
+    if (params.grid) return;
 
-  // const hasType4 = useMemo(() => {
-  //   if (!dataGraphicObject) return false;
-  //   return dataGraphicObject.some((item) => item.graphicItemId === GraphicItemType.GRAPH);
-  // }, [dataGraphicObject]);
+    const registerGraph = async () => {
+      await create({
+        graphicName: t("newGraphicName") as string,
+      });
+    };
+
+    registerGraph();
+  }, [params.grid, create, t]);
+
+  const schema = createGraphicFormSchema(t);
+  const form = useForm<GraphicFormData>({
+    resolver: zodResolver(schema),
+    defaultValues: {
+      graphicName: "",
+      displayOrder: "",
+      popupEnabled: false,
+    },
+    mode: "onChange",
+  });
+
+  useEffect(() => {
+    if (!graphicFromList) return;
+
+    form.reset({
+      graphicName: graphicFromList.graphicName,
+      displayOrder: graphicFromList.sortNo,
+      popupEnabled: graphicFromList.displayFlg,
+    });
+  }, [graphicFromList, form]);
+  const dataGraphicObject = useMemo(() => data?.map(mapGraphicObjectResponse) ?? [], [data]);
+  const hasCallApiPoint = useMemo(() => {
+    return (
+      dataGraphicObject?.some((item) => item.graphicItemId === GraphicItemType.POINT_MONITOR) ??
+      false
+    );
+  }, [dataGraphicObject]);
+
+  const { data: dataGraphicPointList } = useGetGraphicPointQuery(hasCallApiPoint);
+  // const onSubmit = (formData: GraphicFormData) => {
+  // };
+  const { updatePosition } = useSaveGraphicIndexPointMutation();
+  const handlePositionChange = (
+    graphicObjectId: number,
+    x: number,
+    y: number,
+    graphicId: number,
+  ) => {
+    const payload: GraphicSavePointIndexRequest = {
+      graphicId,
+      xpoint: x,
+      ypoint: y,
+      graphicObjectId,
+    };
+    updatePosition(payload);
+  };
+
+  const dataPointStatusFilter = useMemo(() => {
+    return (
+      dataGraphicObject?.filter(
+        (item) => item.graphicItemId === GraphicItemType.POINT_MONITOR && item.graphicId !== null,
+      ) ?? []
+    );
+  }, [dataGraphicObject]);
+
+  const dataCreateGraphicFilter = useMemo(() => {
+    return (
+      dataGraphicObject?.filter(
+        (item) => item.graphicItemId === GraphicItemType.GRAPH && item.graphicId !== null,
+      ) ?? []
+    );
+  }, [dataGraphicObject]);
 
   return (
-    <div className="flex h-full w-full gap-6">
-      {/* LEFT - Canvas */}
-      <div className="flex-[3]">
+    // <form onSubmit={form.handleSubmit(onSubmit)} className="flex h-full w-full gap-6">
+    <form className="flex h-full w-full gap-6">
+      <div className="flex-3 min-w-0">
         <div className="h-full rounded-xl bg-white p-6 overflow-auto">
-          <div ref={canvasRef} className="relative w-full h-full">
+          <div
+            ref={canvasRef}
+            className="relative bg-white"
+            style={{
+              width: CANVAS_WIDTH,
+              height: CANVAS_HEIGHT,
+            }}
+          >
             {dataGraphicObject?.map((item) => (
-              <GraphicRenderer key={item.graphicObjectId} item={item} />
+              <GraphicRenderer
+                key={item.graphicObjectId}
+                item={item}
+                mode={GraphicEditMode.EDIT}
+                onPositionChange={(graphicObjectId, x, y, graphicId) => {
+                  handlePositionChange(graphicObjectId, x, y, graphicId);
+                }}
+              />
+            ))}{" "}
+            {dataPointStatusFilter?.map((point) => (
+              <LinkableGraphicWrapper type={GraphicEditMode.EDIT} obj={point}>
+                <DraggableWrapper
+                  key={point.graphicObjectId}
+                  x={point.xpoint}
+                  y={point.ypoint}
+                  zIndex={point.stackingOrder}
+                  onDragEnd={(x, y) =>
+                    handlePositionChange(point.graphicObjectId, x, y, point.graphicId)
+                  }
+                >
+                  <GraphicPointValue
+                    dataGraphicObjects={[point]}
+                    dataGraphicList={dataGraphicPointList}
+                  />
+                </DraggableWrapper>
+              </LinkableGraphicWrapper>
+            ))}{" "}
+            {dataCreateGraphicFilter?.map((point) => (
+              <LinkableGraphicWrapper type={GraphicEditMode.EDIT} obj={point}>
+                <DraggableWrapper
+                  key={point.graphicObjectId}
+                  x={point.xpoint}
+                  zIndex={point.stackingOrder}
+                  y={point.ypoint}
+                  onDragEnd={(x, y) =>
+                    handlePositionChange(point.graphicObjectId, x, y, point.graphicId)
+                  }
+                >
+                  <GraphicChart dataGraphicObjects={[point]} />
+                </DraggableWrapper>
+              </LinkableGraphicWrapper>
             ))}
           </div>
         </div>
@@ -45,38 +177,19 @@ export function OGraphicEditScreen() {
 
       {/* RIGHT - Control Panel */}
       <div className="flex-[0.8] flex flex-col gap-5">
-        {/* Form Card */}
-        <div className="rounded-xl bg-white p-5 flex flex-col gap-4">
-          <AInput label="タイトル" />
-          <AInput label="説明" />
+        {/* Form */}
+        <OGraphicEditForm form={form} />
 
-          <div className="flex items-center gap-2">
-            <Body2 className="text-foreground">ポップアップ表示</Body2>
-            <ASwitch
-              id="popupEnabled"
-              name="popupEnabled"
-              checked={false}
-              size="sm"
-              onCheckedChange={() => {}}
-            />
-          </div>
-        </div>
+        {/* Action Buttons */}
+        <OGraphicEditActions />
 
-        <div className="rounded-xl bg-white  p-5 flex flex-col gap-4">
-          <AButton className="w-full">背景画像</AButton>
-          <AButton className="w-full">テキスト</AButton>
-          <AButton className="w-full">スクロールテキスト</AButton>
-          <AButton className="w-full">グラフ</AButton>
-          <AButton className="w-full">画像</AButton>
-          <AButton className="w-full">ポイント</AButton>
-        </div>
-
-        <div className="flex justify-end mt-24">
-          <AButton variant="outline" className="w-1/2">
-            一覧へ戻る
+        {/* Submit */}
+        <div className="flex justify-end mt-10">
+          <AButton type="submit" variant="outline" className="w-1/2">
+            {t("editScreen.backToList")}
           </AButton>
         </div>
       </div>
-    </div>
+    </form>
   );
 }

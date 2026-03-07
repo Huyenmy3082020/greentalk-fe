@@ -5,15 +5,22 @@ import { graphicService } from "../api";
 import type {
   ApiResponse,
   AppError,
+  GraphicDeleteItemRequest,
   GraphicGetPointStatusParam,
   GraphicListQuery,
   GraphicListResponse,
   GraphicObjectResponse,
+  GraphicPointListResponse,
+  GraphicRegisterRequest,
+  GraphicSavePointIndexRequest,
+  GraphicSaveRequest,
+  GraphicUpdateStackOrder,
 } from "@/types";
 
 import { QUERY_KEYS } from "@/lib/configs/query-keys";
 import { handleError } from "@/lib/error-handler";
 import { notification } from "@/lib/notification";
+import { queryClient } from "@/providers/query-client";
 const REFRESH_INTERVAL_MS = 60 * 1000;
 export function useGraphicQuery(graphicId: number) {
   const query = useQuery<GraphicObjectResponse>({
@@ -36,7 +43,6 @@ export function useGraphicListQuery(param?: GraphicListQuery) {
   const query = useQuery<GraphicListResponse>({
     queryKey: QUERY_KEYS.GRAPHIC.GET_LIST(param),
     queryFn: () => graphicService.getGraphicList(param),
-    staleTime: Infinity,
     refetchInterval: REFRESH_INTERVAL_MS,
     refetchIntervalInBackground: true,
   });
@@ -156,5 +162,101 @@ export const useGraphicMutations = () => {
     removeMany: deleteManyMutation.mutateAsync,
     isDeletingMany: deleteManyMutation.isPending,
     deleteManyError: deleteManyMutation.error,
+  };
+};
+
+export const useRegisterGraphicMutation = () => {
+  const createMutation = useMutation({
+    mutationFn: (payload: GraphicRegisterRequest) => graphicService.registerGraphic(payload),
+
+    onError: (error: AppError) => {
+      handleError(error, true);
+    },
+  });
+
+  return {
+    create: createMutation.mutateAsync,
+  };
+};
+
+export const useGetGraphicPointQuery = (enabled: boolean = true) => {
+  const query = useQuery<GraphicPointListResponse>({
+    queryKey: QUERY_KEYS.POINT_CONTROL.GET_LIST,
+    queryFn: () => graphicService.getGraphicPointList(),
+    enabled: enabled,
+  });
+
+  return {
+    data: query.data?.content ?? [],
+    isLoading: query.isLoading,
+    isError: query.isError,
+    error: query.error,
+    refetch: query.refetch,
+  };
+};
+export const useSaveGraphicIndexPointMutation = () => {
+  const invalidateGraphicList = async (graphicId: number) => {
+    await queryClient.invalidateQueries({
+      queryKey: [QUERY_KEYS.GRAPHIC.GET_GRAPH, graphicId],
+    });
+  };
+  const updateSaveIndexPoint = useMutation({
+    mutationFn: (payload: GraphicSavePointIndexRequest) => graphicService.saveIndexPoint(payload),
+    onSuccess: (_, variables) => {
+      invalidateGraphicList(variables.graphicId);
+    },
+    onError: (error: AppError) => {
+      handleError(error, true);
+    },
+  });
+
+  return {
+    updatePosition: updateSaveIndexPoint.mutateAsync,
+  };
+};
+export const useDeleteGraphicItemMutation = () => {
+  const invalidateGraphicList = async (graphicId: number) => {
+    await queryClient.invalidateQueries({
+      queryKey: [QUERY_KEYS.GRAPHIC.CREATE_GRAPH, graphicId],
+    });
+  };
+  const deleteGraphic = useMutation({
+    mutationFn: (payload: GraphicDeleteItemRequest) => graphicService.deleteGraphicItem(payload),
+    onSuccess: (_, variables) => {
+      invalidateGraphicList(variables.graphicId);
+    },
+    onError: (error: AppError) => {
+      handleError(error, true);
+    },
+  });
+
+  return {
+    deleteGraphicItem: deleteGraphic.mutateAsync,
+  };
+};
+export const useGraphicUpdateStackOrderMutation = () => {
+  const updateStackOrder = useMutation({
+    mutationFn: (payload: GraphicUpdateStackOrder) => graphicService.updateStackOrder(payload),
+
+    onError: (error: AppError) => {
+      handleError(error, true);
+    },
+  });
+
+  return {
+    updateStackOrder: updateStackOrder.mutateAsync,
+  };
+};
+export const useSaveGraphicMutation = () => {
+  const saveGraphic = useMutation({
+    mutationFn: (payload: GraphicSaveRequest) => graphicService.saveGraphic(payload),
+
+    onError: (error: AppError) => {
+      handleError(error, true);
+    },
+  });
+
+  return {
+    saveGraphic: saveGraphic.mutateAsync,
   };
 };

@@ -4,20 +4,27 @@
     "link": "リンク先へ移動",
     "control": "制御",
     "detach": "離脱",
-    "undoDetach": "離脱解除"
+    "undoDetach": "離脱解除",
+    "bringForward": "前面へ移動",
+    "bringToFront": "最前面へ移動",
+    "sendBackward": "背面へ移動",
+    "sendToBack": "最背面へ移動",
+    "sortNo": "表示順序",
+    "edit": "編集",
+    "delete": "削除"
   },
   "table": {
     "graphicId": "ID",
     "graphicName": "グラフィック名称",
-    "sortNo": "表示順序",
+
     "updateTime": "最終更新日時"
   },
   "button": {
     "template": "テンプレート一覧",
-    "newRegistration": "新規登録"
+    "newRegistration": "規登録"
   },
   "search": {
-    "placeholder": "検索"
+    "placeholder": "グラフィック名称"
   },
   "point": {
     "valueType": {
@@ -40,5 +47,26 @@
       "level3": "警報レベル3",
       "level4": "警報レベル4"
     }
-  }
+  },
+  "editScreen": {
+    "graphicName": "グラフィック名称",
+    "displayOrder": "表示順序",
+    "popupEnabled": "非表示",
+    "backgroundImage": "背景画像",
+    "text": "テキスト",
+    "scrollText": "スクロールテキスト",
+    "graph": "グラフ",
+    "image": "画像",
+    "point": "ポイント",
+    "backToList": "一覧へ戻る"
+  },
+  "validation": {
+    "graphicNameRequired": "グラフィック名称は必須です。",
+    "graphicNameMaxLength": "グラフィック名称の長さが最大値60を超えています。",
+    "graphicNameInvalidChars": "グラフィック名称に禁則文字を含んでいます。",
+    "displayOrderRequired": "表示順序は必須です。",
+    "displayOrderInvalidChars": "表示順序に禁則文字を含んでいます。",
+    "displayOrderMaxLength": "表示順序の長さが最大値3を超えています。"
+  },
+  "newGraphicName": "新しいグラフィック"
 }

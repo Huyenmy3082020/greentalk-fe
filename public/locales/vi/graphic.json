@@ -3,8 +3,14 @@
     "label": "Tên đồ hoạ",
     "control": "Điều khiển",
     "link": "Đi đến liên kết",
+    "edit": "Chỉnh sửa",
+    "delete": "Xóa",
     "detach": "Tách rời",
-    "undoDetach": "Hủy tách rời"
+    "undoDetach": "Hủy tách rời",
+    "bringForward": "Đưa lên trước",
+    "bringToFront": "Đưa lên trên cùng",
+    "sendBackward": "Đưa xuống dưới",
+    "sendToBack": "Đưa xuống dưới cùng"
   },
   "table": {
     "graphicId": "ID",
@@ -14,10 +20,10 @@
   },
   "button": {
     "template": "Danh sách mẫu",
-    "newRegistration": "Đăng ký mới"
+    "newRegistration": "Tạo mới"
   },
   "search": {
-    "placeholder": "Tìm kiếm"
+    "placeholder": "Tên đồ hoạ"
   },
   "point": {
     "valueType": {
@@ -40,5 +46,26 @@
       "level3": "Mức độ cảnh báo 3",
       "level4": "Mức độ cảnh báo 4"
     }
-  }
+  },
+  "editScreen": {
+    "graphicName": "Tên đồ hoạ",
+    "displayOrder": "Thứ tự hiển thị",
+    "popupEnabled": "Hiển thị popup",
+    "backgroundImage": "Hình nền",
+    "text": "Văn bản",
+    "scrollText": "Văn bản trượt",
+    "graph": "Biểu đồ",
+    "image": "Hình ảnh",
+    "point": "Điểm",
+    "backToList": "Quay lại danh sách"
+  },
+  "validation": {
+    "graphicNameRequired": "Tên đồ hoạ là bắt buộc",
+    "graphicNameMaxLength": "Tên đồ hoạ không được vượt quá 60 ký tự",
+    "graphicNameInvalidChars": "Tên đồ hoạ chứa ký tự không hợp lệ",
+    "displayOrderRequired": "Thứ tự hiển thị là bắt buộc",
+    "displayOrderInvalidChars": "Thứ tự hiển thị chứa ký tự không hợp lệ",
+    "displayOrderMaxLength": "Thứ tự hiển thị không vượt quá 3 ký tự"
+  },
+  "newGraphicName": "Đồ hoạ mới"
 }
