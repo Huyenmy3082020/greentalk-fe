@@ -43,6 +43,12 @@ export const API_ENDPOINTS = {
   },
   POINT_CONTROL: {
     GET_LIST: "/point-control/list",
+    GET_DETAIL: (pointId: string) => `/point-control/detail/${pointId}`,
+    GET_MONITORING: (pointId: string) => `/point-control/monitoring/${pointId}`,
+    GET_SETTINGS: (pointId: string) => `/point-control/settings/${pointId}`,
+    DELETE_SETTING: (settingId: string) => `/point-control/settings/delete/${settingId}`,
+    BULK_DELETE_SETTINGS: "/point-control/settings/bulk-delete",
+    CONFIRM_PRIORITY: "/point-control/settings/confirm-priority",
   },
   USER: {
     GET_LIST: "/user/search",

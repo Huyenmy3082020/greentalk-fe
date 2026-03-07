@@ -1,0 +1,29 @@
+{
+  "title": "Control Detail",
+  "pointInfo": {
+    "title": "Control Point Information",
+    "id": "ID",
+    "name": "Name",
+    "device": "Device",
+    "measureType": "Measurement Type"
+  },
+  "monitoring": {
+    "title": "Monitoring Control Information",
+    "empty": "No monitoring has been selected.",
+    "time": "Time",
+    "upperOccurrence": "Upper Limit\nOccurrence",
+    "upperRecovery": "Upper Limit\nRecovery",
+    "lowerOccurrence": "Lower Limit\nOccurrence",
+    "lowerRecovery": "Lower Limit\nRecovery"
+  },
+  "settingList": {
+    "title": "Control Settings List",
+    "bulkDelete": "Bulk Delete",
+    "confirmPriority": "Confirm Priority",
+    "monitorType": "Monitor Type",
+    "monitorName": "Monitor Name",
+    "controlContent": "Control Content",
+    "priority": "Priority"
+  },
+  "backToList": "Back to List"
+}

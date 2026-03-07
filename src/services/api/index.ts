@@ -3,6 +3,7 @@ export * from "./account.service";
 export * from "./list.service";
 export * from "./point-info.service";
 export * from "./point-control.service";
+export * from "./point-control-detail.service";
 export * from "./user.service";
 export * from "./cycle-pattern.service.ts";
 export * from "./point-group.service";

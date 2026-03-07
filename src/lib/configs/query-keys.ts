@@ -94,6 +94,9 @@ export const QUERY_KEYS = {
   },
   POINT_CONTROL: {
     GET_LIST: ["point-control", "lists"] as const,
+    GET_DETAIL: (pointId: string) => ["point-control", "detail", pointId] as const,
+    GET_MONITORING: (pointId: string) => ["point-control", "monitoring", pointId] as const,
+    GET_SETTINGS: (pointId: string) => ["point-control", "settings", pointId] as const,
   },
   USER: {
     LIST: (filter?: UserFilter) => ["user", "list", { ...filter }] as const,
