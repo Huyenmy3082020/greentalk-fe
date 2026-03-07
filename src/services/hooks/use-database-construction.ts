@@ -6,10 +6,8 @@ import { QUERY_KEYS } from "@/lib/configs";
 import { handleError } from "@/lib/error-handler";
 import { databaseConstructionService } from "@/services/api";
 
-/** Flag to toggle between mock data and real API calls */
 const USE_MOCK = true;
 
-/** Mock history data for development */
 const MOCK_HISTORY: DatabaseConstructionHistory[] = [
   {
     id: "1",

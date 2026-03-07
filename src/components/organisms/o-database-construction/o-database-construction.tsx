@@ -31,9 +31,6 @@ export const ODatabaseConstruction = () => {
   const uploadMutation = useDatabaseConstructionUploadMutation();
   const updateMutation = useDatabaseConstructionUpdateMutation();
 
-  /**
-   * Description: Triggers file creation (download) via mutation hook.
-   */
   const handleCreateFile = React.useCallback(() => {
     createMutation.mutate(undefined, {
       onSuccess: () => {
@@ -42,10 +39,6 @@ export const ODatabaseConstruction = () => {
     });
   }, [createMutation, t]);
 
-  /**
-   * Description: Triggers file upload via mutation hook.
-   * Logs the file info to console and resets selection on success.
-   */
   const handleUpload = React.useCallback(() => {
     if (!selectedFile) return;
 
@@ -57,9 +50,6 @@ export const ODatabaseConstruction = () => {
     });
   }, [selectedFile, uploadMutation, t]);
 
-  /**
-   * Description: Triggers database update via mutation hook.
-   */
   const handleUpdate = React.useCallback(() => {
     updateMutation.mutate(undefined, {
       onSuccess: () => {
