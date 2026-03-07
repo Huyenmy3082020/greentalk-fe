@@ -1,15 +1,16 @@
 import { BuildTextStyle } from "./o-graphic-helper";
 import { LinkableGraphicWrapper } from "./o-graphic-screen-chart-render-link";
 
-import type { TextGraphicItem } from "@/types";
+import type { GraphicEditModeType, TextGraphicItem } from "@/types";
 
 interface StaticTextProps {
   data: TextGraphicItem;
+  mode?: GraphicEditModeType;
 }
 
-export function StaticText({ data }: StaticTextProps) {
+export function StaticText({ data, mode }: StaticTextProps) {
   return (
-    <LinkableGraphicWrapper linkId={data.linkId ?? undefined} zIndex={data.stackingOrder} isStatic>
+    <LinkableGraphicWrapper obj={data ?? undefined} zIndex={data.stackingOrder} type={mode}>
       <div
         style={{
           ...BuildTextStyle(data, false),

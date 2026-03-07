@@ -1,4 +1,4 @@
-import { PlusIcon } from "lucide-react";
+import { ListIcon, PlusIcon } from "lucide-react";
 import React from "react";
 
 import type { GraphicListQuery } from "@/types";
@@ -71,7 +71,9 @@ export const OGraphicListToobarAction = ({
       />
 
       <div className="flex items-center gap-2">
-        <AButton onClick={handleOnClickTemplate}>{t("button.template")}</AButton>
+        <AButton iconLeft={<ListIcon />} onClick={handleOnClickTemplate}>
+          {t("button.template")}
+        </AButton>
         <AButton iconLeft={<PlusIcon />} onClick={handleOnClickNewRegistration}>
           {t("button.newRegistration")}
         </AButton>

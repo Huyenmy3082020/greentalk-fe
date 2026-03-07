@@ -195,9 +195,6 @@ export function buildPointStatusTextStyle(obj: GraphicObject): CSSProperties {
 
 export function BuildTextStyle(data: TextGraphicItem, isScroll: boolean = false): CSSProperties {
   const style: CSSProperties = {
-    position: "absolute",
-    top: data.ypoint,
-    left: data.xpoint,
     color: data.fontColor ?? "#000",
     fontSize: data.fontSize ?? 12,
     zIndex: data.stackingOrder ?? 0,
@@ -222,12 +219,7 @@ export function BuildTextStyle(data: TextGraphicItem, isScroll: boolean = false)
       style.height = data.height;
     }
   }
-
-  if (data.borderEnable === "1") {
-    style.borderColor = data.borderColor;
-    style.borderStyle = data.borderType === 1 ? "solid" : "double";
-  }
-
+  Object.assign(style, getBorderStyle(data));
   // ===== Font Style =====
   if (data.valueType === 1) {
     style.fontWeight = "bold";
@@ -239,11 +231,7 @@ export function BuildTextStyle(data: TextGraphicItem, isScroll: boolean = false)
     style.fontWeight = "bold";
     style.fontStyle = "italic";
   }
-  if (data.borderEnable === "1") {
-    style.border = `2px ${
-      data.borderType === 1 ? "solid" : "double"
-    } ${data.borderColor ?? "#000"}`;
-  }
+
   // ===== Text Align =====
   if (data.valuePosition === 0) {
     style.textAlign = "left";
@@ -253,20 +241,6 @@ export function BuildTextStyle(data: TextGraphicItem, isScroll: boolean = false)
     style.textAlign = "right";
   }
 
-  if (data.borderEnable === "1") {
-    const count = Number(data.borderType || 1);
-    const color = data.borderColor || "#000";
-    const borderWidth = 1;
-    const gap = 1;
-
-    style.border = `${borderWidth}px solid ${color}`;
-    style.padding = "1px 2px";
-
-    if (count > 1) {
-      style.outline = `${borderWidth}px solid ${color}`;
-      style.outlineOffset = `${gap}px`;
-    }
-  }
   return style;
 }
 export const getPointValueLabel = (valueType: number, t: TFunction): string => {
@@ -315,4 +289,25 @@ export const getAlertGraphValueLabel = (valueType: number, t: TFunction): string
     default:
       return "";
   }
+};
+export const getBorderStyle = (object: GraphicObject): React.CSSProperties => {
+  if (object.borderEnable !== "1") return {};
+
+  const color = object.borderColor || "#000";
+  const borderWidth = 1;
+  const gap = 1;
+
+  const style: React.CSSProperties = {
+    border: `${borderWidth}px ${object.borderType === 1 ? "solid" : "double"} ${color}`,
+    padding: "1px 2px",
+  };
+
+  const count = Number(object.borderType || 1);
+
+  if (count > 1) {
+    style.outline = `${borderWidth}px solid ${color}`;
+    style.outlineOffset = `${gap}px`;
+  }
+
+  return style;
 };

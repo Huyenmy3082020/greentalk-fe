@@ -167,13 +167,14 @@ input[type="password"]::-ms-clear {
   display: none;
 }
 .scroll-text {
-  position: absolute;
   white-space: nowrap;
+  display: inline-block;
   animation: scroll-left 5s linear infinite;
 }
+
 @keyframes scroll-left {
   from {
-    transform: translateX(100%);
+    transform: translateX(0);
   }
   to {
     transform: translateX(-100%);

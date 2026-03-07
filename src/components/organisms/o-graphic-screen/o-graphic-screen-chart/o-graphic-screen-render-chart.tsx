@@ -8,7 +8,6 @@ interface RendererProps {
   dataGraphicObjects: GraphicObject[];
   dataGraphics: (GraphicCreateResponse | undefined)[];
 }
-
 export const OGraphicScreenChartRenderer = ({
   dataGraphicObjects,
   dataGraphics,
@@ -22,7 +21,7 @@ export const OGraphicScreenChartRenderer = ({
         return (
           <LinkableGraphicWrapper
             key={obj.graphicObjectId}
-            linkId={obj.linkId ?? undefined}
+            obj={obj ?? undefined}
             zIndex={obj.stackingOrder}
           >
             <div
@@ -38,6 +37,14 @@ export const OGraphicScreenChartRenderer = ({
                 width={obj.width}
                 height={obj.height}
                 graphicId={obj.graphId}
+              />
+
+              <div
+                style={{
+                  position: "absolute",
+                  inset: 0,
+                  zIndex: 10,
+                }}
               />
             </div>
           </LinkableGraphicWrapper>

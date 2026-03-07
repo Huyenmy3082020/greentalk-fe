@@ -3,12 +3,18 @@ import queryString from "query-string";
 import type {
   ApiResponse,
   GraphicCreateResponse,
+  GraphicDeleteItemRequest,
   GraphicGetPointStatusParam,
   GraphicGetPointStatusResponse,
   GraphicListQuery,
   GraphicListResponse,
   GraphicObjectQueryParams,
   GraphicObjectResponse,
+  GraphicPointListResponse,
+  GraphicRegisterRequest,
+  GraphicSavePointIndexRequest,
+  GraphicSaveRequest,
+  GraphicUpdateStackOrder,
 } from "@/types";
 import type { GraphicTemplateListResponse } from "@/types/graphic-template";
 
@@ -55,9 +61,8 @@ export const graphicService = {
   /**
    * lock Secession
    */
-  async lockSecession(payload: GraphicGetPointStatusParam): Promise<any> {
-    const response = await post<any>(`${API_ENDPOINTS.GRAPHIC.LOCK_SECESSION}`, payload);
-    return response.data;
+  async lockSecession(payload: GraphicGetPointStatusParam): Promise<ApiResponse<void>> {
+    return await post<void>(`${API_ENDPOINTS.GRAPHIC.LOCK_SECESSION}`, payload);
   },
   /**
    * delete graohic
@@ -87,5 +92,60 @@ export const graphicService = {
         listId: ids,
       },
     });
+  },
+  /**
+   * register graphic
+   */
+  async registerGraphic(graphicName: GraphicRegisterRequest): Promise<ApiResponse<void>> {
+    return await post<void>(API_ENDPOINTS.GRAPHIC.REGISTER_OBJECT, {
+      graphicName: graphicName.graphicName,
+    });
+  },
+  /**
+   * graphic point list
+   */
+  async getGraphicPointList(): Promise<GraphicPointListResponse> {
+    const response = await get<GraphicPointListResponse>(
+      `${API_ENDPOINTS.GRAPHIC.GET_GRAPHIC_LIST}`,
+    );
+    return response.data;
+  },
+  /**
+   * save index point
+   */
+  async saveIndexPoint(payload: GraphicSavePointIndexRequest): Promise<ApiResponse<void>> {
+    return await post<void>(API_ENDPOINTS.GRAPHIC.SAVE_INEX_POINT, {
+      graphicId: payload.graphicId,
+      graphicObjectId: payload.graphicObjectId,
+      xpoint: payload.xpoint,
+      ypoint: payload.ypoint,
+    });
+  },
+  /**
+   * delete item graphic
+   */
+  async deleteGraphicItem(payload: GraphicDeleteItemRequest): Promise<ApiResponse<void>> {
+    return await del<void>(API_ENDPOINTS.GRAPHIC.DELETE_ITEM_POINT, {
+      params: {
+        graphicId: payload.graphicId,
+        graphicObjectId: payload.graphicObjectId,
+      },
+    });
+  },
+  /**
+   * delete item graphic
+   */
+  async updateStackOrder(payload: GraphicUpdateStackOrder): Promise<ApiResponse<void>> {
+    return await post<void>(API_ENDPOINTS.GRAPHIC.UPDATE_STACK_ORDER, {
+      graphicId: payload.graphicId,
+      graphicObjectId: payload.graphicObjectId,
+      bring: payload.bring,
+    });
+  },
+  /**
+   * save  graphic
+   */
+  async saveGraphic(payload: GraphicSaveRequest): Promise<ApiResponse<void>> {
+    return await post<void>(API_ENDPOINTS.GRAPHIC.SAVE_GRAPHIC, { displayFlg: payload.displayFlg });
   },
 };

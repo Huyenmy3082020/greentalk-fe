@@ -2,28 +2,31 @@ import { useState, useRef, useEffect, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router";
 
-import { PointGraphicLinkButton } from "./o-point-graphic-button";
+import { buildGraphicMenu, GraphicMenu } from "./o-point-graphic-button";
 
 import { ROUTES, serializeUrl } from "@/lib/configs";
+import {
+  useDeleteGraphicItemMutation,
+  useGraphicUpdateStackOrderMutation,
+} from "@/services/hooks/use-graphic";
+import { GraphicBringRequest, type GraphicEditModeType, type GraphicObject } from "@/types";
 
 interface LinkableGraphicWrapperProps {
-  linkId?: number;
+  obj?: GraphicObject;
   zIndex?: number;
-  top?: number;
-  left?: number;
-  isStatic?: boolean;
   children: ReactNode;
+  type?: GraphicEditModeType;
 }
 export function LinkableGraphicWrapper({
-  linkId,
+  obj,
   zIndex,
-  top,
-  left,
-  isStatic = false,
   children,
+  type,
 }: LinkableGraphicWrapperProps) {
   const { t } = useTranslation("graphic");
   const [showMenu, setShowMenu] = useState(false);
+  const isDraggingRef = useRef(false);
+  const startPosRef = useRef({ x: 0, y: 0 });
   const [menuPos, setMenuPos] = useState<{ x: number; y: number } | null>(null);
 
   const wrapperRef = useRef<HTMLDivElement>(null);
@@ -43,7 +46,8 @@ export function LinkableGraphicWrapper({
 
   const handleClick = (e: React.MouseEvent) => {
     e.stopPropagation();
-    if (linkId === null) return;
+
+    if (isDraggingRef.current) return;
 
     setShowMenu(true);
     setMenuPos({
@@ -51,11 +55,10 @@ export function LinkableGraphicWrapper({
       y: e.clientY,
     });
   };
-
   const handleOnLink = () => {
-    if (linkId === null) return;
+    if (obj?.linkId === null) return;
 
-    const numericLinkId = Number(linkId);
+    const numericLinkId = Number(obj?.linkId);
     if (Number.isNaN(numericLinkId)) return;
 
     const finalLinkId = numericLinkId >= 100000 ? numericLinkId - 100000 : numericLinkId;
@@ -79,25 +82,92 @@ export function LinkableGraphicWrapper({
     setShowMenu(false);
   };
 
+  const { deleteGraphicItem } = useDeleteGraphicItemMutation();
+  const { updateStackOrder } = useGraphicUpdateStackOrderMutation();
+  const handleEdit = () => {
+    console.log("edit object");
+  };
+
+  const handleDelete = (obj?: GraphicObject) => {
+    deleteGraphicItem({
+      graphicId: obj?.graphId ?? 0,
+      graphicObjectId: obj?.graphicObjectId ?? 0,
+    });
+  };
+
+  const handleBringForward = (obj?: GraphicObject) => {
+    updateStackOrder({
+      graphicId: obj?.graphId ?? 0,
+      graphicObjectId: obj?.graphicObjectId ?? 0,
+      bring: GraphicBringRequest.BRING_FORWARD,
+    });
+  };
+
+  const handleBringToFront = () => {
+    updateStackOrder({
+      graphicId: obj?.graphId ?? 0,
+      graphicObjectId: obj?.graphicObjectId ?? 0,
+      bring: GraphicBringRequest.BRING_TO_FRONT,
+    });
+  };
+
+  const handleSendBackward = () => {
+    updateStackOrder({
+      graphicId: obj?.graphId ?? 0,
+      graphicObjectId: obj?.graphicObjectId ?? 0,
+      bring: GraphicBringRequest.SEND_BACKWARD,
+    });
+  };
+
+  const handleSendToBack = () => {
+    updateStackOrder({
+      graphicId: obj?.graphId ?? 0,
+      graphicObjectId: obj?.graphicObjectId ?? 0,
+      bring: GraphicBringRequest.SEND_TO_BACK,
+    });
+  };
+  const menuItems = buildGraphicMenu(t, {
+    type,
+    obj: obj,
+    actions: {
+      onEdit: handleEdit,
+      onDelete: handleDelete,
+      onBringForward: handleBringForward,
+      onBringToFront: handleBringToFront,
+      onSendBackward: handleSendBackward,
+      onSendToBack: handleSendToBack,
+      onLink: handleOnLink,
+    },
+  });
+  const handleMouseMove = (e: React.MouseEvent) => {
+    const dx = Math.abs(e.clientX - startPosRef.current.x);
+    const dy = Math.abs(e.clientY - startPosRef.current.y);
+
+    if (dx > 3 || dy > 3) {
+      isDraggingRef.current = true;
+    }
+  };
+  const handleMouseDown = (e: React.MouseEvent) => {
+    startPosRef.current = {
+      x: e.clientX,
+      y: e.clientY,
+    };
+    isDraggingRef.current = false;
+  };
   return (
     <div
       ref={wrapperRef}
       onClick={handleClick}
+      onMouseDown={handleMouseDown}
+      onMouseMove={handleMouseMove}
       style={{
-        ...(isStatic
-          ? {}
-          : {
-              position: "absolute",
-              top,
-              left,
-            }),
         zIndex: zIndex ?? 0,
-        cursor: linkId !== null && linkId !== undefined ? "pointer" : "default",
+        cursor: obj?.linkId ? "pointer" : "default",
       }}
     >
       {children}
 
-      {showMenu && linkId !== null && linkId !== undefined && menuPos && (
+      {showMenu && menuPos && (
         <div
           style={{
             position: "fixed",
@@ -107,7 +177,7 @@ export function LinkableGraphicWrapper({
           }}
           onClick={(e) => e.stopPropagation()}
         >
-          <PointGraphicLinkButton onLink={handleOnLink} t={t} />
+          <GraphicMenu items={menuItems} />
         </div>
       )}
     </div>

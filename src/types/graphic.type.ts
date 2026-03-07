@@ -238,4 +238,44 @@ export interface GraphicCreateResponse {
 }
 export type GraphicListQuery = {
   name: string;
+  isSearch?: boolean;
+};
+export type GraphicRegisterRequest = {
+  graphicName: string;
+};
+export type GraphicPointList = {
+  pointId: number;
+  pointName: string;
+  demandFlag: boolean;
+  pointSignalType: number;
+};
+export type GraphicPointListResponse = ApiListData<GraphicPointList>;
+export type GraphicSavePointIndexRequest = {
+  graphicId: number;
+  graphicObjectId: number;
+  xpoint: number;
+  ypoint: number;
+};
+export type GraphicDeleteItemRequest = {
+  graphicId: number;
+  graphicObjectId: number;
+};
+export type GraphicUpdateStackOrder = {
+  graphicId: number;
+  graphicObjectId: number;
+  bring: number;
+};
+export const GraphicEditMode = {
+  VIEW: "VIEW",
+  EDIT: "EDIT",
+} as const;
+export type GraphicEditModeType = (typeof GraphicEditMode)[keyof typeof GraphicEditMode];
+export const GraphicBringRequest = {
+  BRING_FORWARD: 1,
+  BRING_TO_FRONT: 2,
+  SEND_BACKWARD: 3,
+  SEND_TO_BACK: 4,
+} as const;
+export type GraphicSaveRequest = {
+  displayFlg: string;
 };
