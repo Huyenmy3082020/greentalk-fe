@@ -20,3 +20,4 @@ export * from "./trend.service.ts";
 export * from "./management-graph.service";
 export * from "./report-data.service.ts";
 export * from "./report-demand.service.ts";
+export * from "./database-construction.service.ts";
