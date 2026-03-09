@@ -1,0 +1,34 @@
+{
+  "breadcrumb": {
+    "control": "制御",
+    "settings": "制御設定"
+  },
+  "title": "制御設定",
+  "section1": {
+    "title": "1.制御ポイント情報の選択",
+    "group": "グループ",
+    "pointType": "ポイント種別",
+    "unit": "単位",
+    "search": "検索"
+  },
+  "section2": {
+    "title": "2.設定情報の登録",
+    "batchMode": "一括設定モード",
+    "individualMode": "個別設定モード",
+    "executeControl": "制御実行",
+    "batchSettingValue": "一括設定モード設定値",
+    "individualSettingValue": "個別設定モード設定値",
+    "overallResult": "全体制御結果:",
+    "allFailed": "全部失敗",
+    "allSuccess": "全部成功",
+    "partialSuccess": "一部成功"
+  },
+  "table": {
+    "pointType": "ポイント種別",
+    "pointId": "ID",
+    "pointName": "ポイント名称",
+    "currentValue": "現在の設定値",
+    "controlResult": "個別制御結果",
+    "remarks": "備考"
+  }
+}

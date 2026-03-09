@@ -1,0 +1,34 @@
+{
+  "breadcrumb": {
+    "control": "Control",
+    "settings": "Control Settings"
+  },
+  "title": "Control Settings",
+  "section1": {
+    "title": "1. Select Control Point Information",
+    "group": "Group",
+    "pointType": "Point Type",
+    "unit": "Unit",
+    "search": "Search"
+  },
+  "section2": {
+    "title": "2. Register Setting Information",
+    "batchMode": "Batch Setting Mode",
+    "individualMode": "Individual Setting Mode",
+    "executeControl": "Execute Control",
+    "batchSettingValue": "Batch Setting Mode Value",
+    "individualSettingValue": "Individual Setting Mode Value",
+    "overallResult": "Overall Control Result:",
+    "allFailed": "All Failed",
+    "allSuccess": "All Succeeded",
+    "partialSuccess": "Partial Success"
+  },
+  "table": {
+    "pointType": "Point Type",
+    "pointId": "ID",
+    "pointName": "Point Name",
+    "currentValue": "Current Value",
+    "controlResult": "Individual Control Result",
+    "remarks": "Remarks"
+  }
+}

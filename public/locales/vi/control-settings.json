@@ -1,0 +1,34 @@
+{
+  "breadcrumb": {
+    "control": "Điều khiển",
+    "settings": "Cài đặt điều khiển"
+  },
+  "title": "Cài đặt điều khiển",
+  "section1": {
+    "title": "1. Chọn thông tin điểm điều khiển",
+    "group": "Nhóm",
+    "pointType": "Loại điểm",
+    "unit": "Đơn vị",
+    "search": "Tìm kiếm"
+  },
+  "section2": {
+    "title": "2. Đăng ký thông tin cài đặt",
+    "batchMode": "Chế độ cài đặt hàng loạt",
+    "individualMode": "Chế độ cài đặt riêng lẻ",
+    "executeControl": "Thực thi điều khiển",
+    "batchSettingValue": "Giá trị cài đặt hàng loạt",
+    "individualSettingValue": "Giá trị cài đặt riêng lẻ",
+    "overallResult": "Kết quả điều khiển tổng thể:",
+    "allFailed": "Tất cả thất bại",
+    "allSuccess": "Tất cả thành công",
+    "partialSuccess": "Thành công một phần"
+  },
+  "table": {
+    "pointType": "Loại điểm",
+    "pointId": "ID",
+    "pointName": "Tên điểm",
+    "currentValue": "Giá trị hiện tại",
+    "controlResult": "Kết quả điều khiển riêng lẻ",
+    "remarks": "Ghi chú"
+  }
+}

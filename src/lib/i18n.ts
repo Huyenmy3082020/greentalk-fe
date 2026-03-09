@@ -31,6 +31,7 @@ i18n
       "graphic",
       "management-graph",
       "database-construction",
+      "control-settings",
     ],
     defaultNS: "common",
     backend: {
