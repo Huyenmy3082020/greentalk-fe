@@ -81,7 +81,7 @@ export const ADatePicker = React.forwardRef<HTMLButtonElement, ADateSinglePicker
               disabled={disabled}
               variant="outline"
               className={cn(
-                "w-48 justify-between font-normal border-input ",
+                "w-48 justify-between font-normal border-input bg-transparent ",
                 "group-hover:enabled:bg-transparent",
                 "group-hover:enabled:border-primary",
                 "disabled:text-muted-foreground disabled:border-input disabled:bg-gray-100",

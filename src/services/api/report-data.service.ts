@@ -1,6 +1,7 @@
 import queryString from "query-string";
 
 import type {
+  MinDateExportRawDataQueryParams,
   RawDataDownloadParams,
   RawDataReportListPage,
   RawDataReportQueryParams,
@@ -23,5 +24,11 @@ export const ReportDataService = {
       { responseType: "arraybuffer" },
     );
     return response as unknown as ArrayBuffer;
+  },
+  async getMinDateExportRawData(params: MinDateExportRawDataQueryParams): Promise<string> {
+    const response = await get<string>(
+      `${API_ENDPOINTS.REPORT_DATA.GET_MIN_DATE_EXPORT}?${queryString.stringify(params)}`,
+    );
+    return response.data;
   },
 };

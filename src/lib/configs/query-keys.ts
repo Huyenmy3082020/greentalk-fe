@@ -24,7 +24,10 @@ import type {
   MGRealTimeViewType,
 } from "@/types";
 import type { AlarmFilterQuery } from "@/types/alarm.type";
-import type { RawDataReportQueryParams } from "@/types/raw-report.type";
+import type {
+  MinDateExportRawDataQueryParams,
+  RawDataReportQueryParams,
+} from "@/types/raw-report.type";
 
 /**
  * Centralized query key definitions.
@@ -203,6 +206,8 @@ export const QUERY_KEYS = {
   RAW_DATA_REPORT: {
     GET_LIST: (param: RawDataReportQueryParams) =>
       ["raw-data-report", "get-list", { ...param }] as const,
+    GET_MIN_DATE: (param: MinDateExportRawDataQueryParams) =>
+      ["min-date-raw-data-report", "get-time", { ...param }] as const,
   },
   REPORT_DEMAND: {
     SEARCH_DEMAND_DATA: (groupId?: string) => ["report", "search-demand-data", groupId] as const,

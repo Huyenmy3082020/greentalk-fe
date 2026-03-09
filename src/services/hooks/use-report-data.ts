@@ -3,6 +3,7 @@ import { useMutation, useQuery } from "@tanstack/react-query";
 import { ReportDataService } from "../api";
 
 import type {
+  MinDateExportRawDataQueryParams,
   RawDataDownloadParams,
   RawDataReportListPage,
   RawDataReportQueryParams,
@@ -15,10 +16,8 @@ export function useRawDataReportQuery(params: RawDataReportQueryParams) {
   const query = useQuery<RawDataReportListPage[]>({
     queryKey: QUERY_KEYS.RAW_DATA_REPORT.GET_LIST(params),
     queryFn: () => ReportDataService.getRawDataReportList(params),
-    staleTime: Infinity,
     refetchOnMount: "always",
-    refetchInterval: 60 * 1000,
-    refetchIntervalInBackground: true,
+    staleTime: 0,
   });
 
   return {
@@ -45,3 +44,24 @@ export const useReportMutations = () => {
     downloadRawReportMutation: downloadRawReportMutation.mutateAsync,
   };
 };
+
+export function useMinDateExportRawDataQuery(
+  params: MinDateExportRawDataQueryParams,
+  enabled: boolean,
+) {
+  const query = useQuery<string>({
+    queryKey: QUERY_KEYS.RAW_DATA_REPORT.GET_MIN_DATE(params),
+    queryFn: () => ReportDataService.getMinDateExportRawData(params),
+    refetchOnMount: "always",
+    staleTime: 0,
+    enabled: enabled,
+  });
+
+  return {
+    data: query?.data ?? [],
+    isLoading: query.isLoading,
+    isError: query.isError,
+    error: query.error,
+    refetch: query.refetch,
+  };
+}

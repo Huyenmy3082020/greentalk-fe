@@ -29,3 +29,7 @@ export type RawDataDownloadParams = {
   extremumMonthlyCheck?: boolean;
   extremumAnnualCheck?: boolean;
 };
+
+export type MinDateExportRawDataQueryParams = {
+  pointIds: number[];
+};

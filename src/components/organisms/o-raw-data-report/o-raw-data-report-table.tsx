@@ -49,7 +49,7 @@ export const ORawDataReportTable = ({
       <ATable table={table} withPagination={false} isLoading={isLoading}>
         <ORawDataReportFilter filter={filter} setFilter={setFilter} isLoading={isLoading} />
       </ATable>
-      <ORawDataReportExport selectedRows={selectedRows} />
+      <ORawDataReportExport selectedRows={selectedRows} data={data} />
     </>
   );
 };
