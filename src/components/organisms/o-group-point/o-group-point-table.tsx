@@ -71,7 +71,7 @@ export const OPointGroupTable = () => {
   };
 
   return (
-    <div>
+    <div className="min-h-0">
       <ATable table={table} withPagination={false}>
         <OPointGroupToolbarActions
           table={table}

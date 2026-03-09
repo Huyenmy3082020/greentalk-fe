@@ -96,7 +96,7 @@ export function getOPointGroupTableColumn({
 
     {
       accessorKey: "registerPointNumber",
-      minSize: 180,
+      minSize: 150,
       enableSorting: true,
       header: ({ column }) => (
         <ATableColumnHeader column={column} label={t("registeredPointCount")} />
@@ -106,7 +106,7 @@ export function getOPointGroupTableColumn({
 
     {
       accessorKey: "note",
-      minSize: 300,
+      minSize: 310,
       enableSorting: true,
       header: ({ column }) => <ATableColumnHeader column={column} label={t("notes")} />,
       cell: ({ row }) => (

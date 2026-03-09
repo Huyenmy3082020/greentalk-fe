@@ -39,7 +39,7 @@ export const OPointGroupToolbarActions = ({
         <ASelect
           id="groupId"
           options={groupOptions}
-          placeholder={t("fields.mainGroup")}
+          placeholder={t("fields.mainGroupIdPlaceholder")}
           value={draftGroupId}
           onChange={(value) => setDraftGroupId(value)}
           classNames={{
