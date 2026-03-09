@@ -92,7 +92,7 @@ export const ODemandDataReportExport = ({
                 onSelect={handleStartDateSelect}
                 disabledDay={{ after: endDate ?? today }}
                 calendarProps={{ toMonth: today }}
-                className="w-[150px] sm:w-[165px] lg:w-[200px] bg-white"
+                className="w-[150px] sm:w-[165px] lg:w-[230px] h-[44px] bg-white"
                 dateFormat="DISPLAY_WITH_WEEKDAY"
               />
               <span className="flex w-6 h-10 items-center justify-center text-gray-400 text-base leading-5">
@@ -104,7 +104,7 @@ export const ODemandDataReportExport = ({
                 onSelect={handleEndDateSelect}
                 disabledDay={{ before: startDate, after: today }}
                 calendarProps={{ toMonth: today }}
-                className="w-[150px] sm:w-[165px] lg:w-[200px] bg-white"
+                className="w-[150px] sm:w-[165px] lg:w-[230px] h-[44px] bg-white"
                 dateFormat="DISPLAY_WITH_WEEKDAY"
               />
             </div>
@@ -178,6 +178,7 @@ export const ODemandDataReportExport = ({
       <AButton
         onClick={onDownload}
         loading={isDownloading}
+        className="min-w-[151px]"
         loadingText={tCommon("button.download")}
         iconLeft={<Download className="size-5" />}
       >

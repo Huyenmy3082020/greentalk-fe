@@ -1,9 +1,8 @@
-import { get, post } from "../axios";
+import axiosInstance, { get } from "../axios";
 
-import type { DemandDataPoint, DemandDataReportExportParams } from "@/types";
+import type { BlobDownloadResponse, DemandDataPoint, DemandDataReportExportParams } from "@/types";
 
 import { API_ENDPOINTS } from "@/lib/configs";
-
 export const reportService = {
   /**
    * Search demand data points by group ID.
@@ -20,14 +19,23 @@ export const reportService = {
   },
 
   /**
-   * Download demand data report as blob.
+   * Download demand data report as blob with filename from server.
    * @param params - Export parameters (pointIds, dateRange, format, reportType)
-   * @returns Blob of the report file
+   * @returns Blob and filename extracted from Content-Disposition header
    */
-  async downloadDemandDataReport(params: DemandDataReportExportParams): Promise<Blob> {
-    const response = await post<Blob>(API_ENDPOINTS.REPORT_DEMAND.DOWNLOAD_DEMAND_DATA, params, {
-      responseType: "blob",
-    });
-    return response.data;
+  async downloadDemandDataReport(
+    params: DemandDataReportExportParams,
+  ): Promise<BlobDownloadResponse> {
+    const response = await axiosInstance.post(
+      API_ENDPOINTS.REPORT_DEMAND.DOWNLOAD_DEMAND_DATA,
+      params,
+      { responseType: "blob" },
+    );
+
+    const contentDisposition = response.headers["content-disposition"] ?? "";
+    const filenameMatch = contentDisposition.match(/filename\*?=(?:UTF-8''|"?)([^";]+)/i);
+    const filename = filenameMatch ? decodeURIComponent(filenameMatch[1]) : "demand-data-report";
+
+    return { blob: response.data as Blob, filename };
   },
 };

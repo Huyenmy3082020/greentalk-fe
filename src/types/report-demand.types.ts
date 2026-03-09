@@ -30,3 +30,9 @@ export interface DemandDataReportExportParams {
   exportType: FileFormat;
   reportTypeList: ReportType[];
 }
+
+/** Response type for blob download including filename from server */
+export interface BlobDownloadResponse {
+  blob: Blob;
+  filename: string;
+}
