@@ -322,8 +322,8 @@
   --sidebar-ring: oklch(0.708 0 0); /* Medium gray */
 
   /**
-   * --alarm-4
-   * Color for alarm level 4.
+   * --alarm-1 to --alarm-4
+   * Color for alarm level 1 to 4.
    */
   --alarm-1: oklch(0.922 0.1819 101.53);
   --alarm-2: oklch(0.8124 0.170378 76.3908);
@@ -332,6 +332,12 @@
 
   --normal: oklch(90.246% 0.06513 194.947);
   --failed: oklab(72.651% -0.02033 -0.00618);
+
+  /**
+   * --Tree colors
+   * Color for tree expand.
+   */
+  --tree-expand: oklch(72.33% 0.16 142.7);
 }
 
 /**
