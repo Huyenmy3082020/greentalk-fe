@@ -16,9 +16,7 @@
   "detail": {
     "title": "Thông tin giám sát chi tiết",
     "invalidPointId": "Không tìm thấy thông tin điểm giám sát.",
-    "actions": {
-      "deleteSelected": "Xóa giám sát đã chọn"
-    },
+    "surveillanceRegister": "Đăng ký giám sát",
     "pointInfo": {
       "pointId": "ID điểm",
       "pointName": "Tên điểm",

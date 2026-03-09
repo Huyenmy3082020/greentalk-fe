@@ -6,12 +6,12 @@ import type { ColumnDef } from "@tanstack/react-table";
 import type { TFunction } from "i18next";
 
 import { AButton } from "@/components/atoms/a-button";
-import { ATableColumnHeader, type ATableRowAction } from "@/components/atoms/a-table";
+import { ATableColumnHeader, type ATableRowsAction } from "@/components/atoms/a-table";
 import { ROUTES, serializeUrl, TABLE_CONFIG } from "@/lib/configs";
 
 interface Props {
   t: TFunction;
-  setRowsAction: (rowsAction: ATableRowAction<GraphicTemplate>) => void;
+  setRowsAction: (rowsAction: ATableRowsAction<GraphicTemplate>) => void;
 }
 
 export const getOGraphicTemplateColumn = ({

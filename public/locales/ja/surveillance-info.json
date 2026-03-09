@@ -15,9 +15,7 @@
   "detail": {
     "title": "監視詳細",
     "invalidPointId": "監視ポイント情報が見つかりません。",
-    "actions": {
-      "deleteSelected": "選択した監視を削除"
-    },
+    "surveillanceRegister": "監視登録",
     "pointInfo": {
       "pointId": "ポイントID",
       "pointName": "ポイント名称",

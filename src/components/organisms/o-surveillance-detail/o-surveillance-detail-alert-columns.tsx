@@ -1,25 +1,23 @@
-import { toDisplayDateTime, toDisplayValue } from "./o-surveillance-info-detail.helper";
-
 import type { ColumnDef } from "@tanstack/react-table";
 import type { TFunction } from "i18next";
 
 import { ATableColumnHeader } from "@/components/atoms/a-table";
 import {
-  SurveillanceInfoAlertMode,
-  type SurveillanceInfoAlertHistory,
-  type SurveillanceInfoAlertModeType,
+  SurveillanceDetailMode,
+  type SurveillanceDetailAlertHistory,
+  type SurveillanceDetailModeType,
 } from "@/types";
 
 interface Props {
   t: TFunction;
-  mode: SurveillanceInfoAlertModeType;
+  mode: SurveillanceDetailModeType;
 }
 
 export const getOSurveillanceInfoDetailAlertColumns = ({
   t,
   mode,
-}: Props): ColumnDef<SurveillanceInfoAlertHistory>[] => {
-  const columns: ColumnDef<SurveillanceInfoAlertHistory>[] = [
+}: Props): ColumnDef<SurveillanceDetailAlertHistory>[] => {
+  const columns: ColumnDef<SurveillanceDetailAlertHistory>[] = [
     {
       id: "alertOutbreakTime",
       accessorKey: "alertOutbreakTime",
@@ -28,12 +26,12 @@ export const getOSurveillanceInfoDetailAlertColumns = ({
       ),
       enableColumnFilter: false,
       enableHiding: false,
-      cell: ({ row }) => toDisplayDateTime(row.original.alertOutbreakTime),
+      cell: ({ row }) => row.original.alertOutbreakTime,
       maxSize: 220,
     },
   ];
 
-  if (mode === SurveillanceInfoAlertMode.DEMAND) {
+  if (mode === SurveillanceDetailMode.DEMAND) {
     columns.push(
       {
         id: "demandAnticipationValue",
@@ -43,7 +41,7 @@ export const getOSurveillanceInfoDetailAlertColumns = ({
         ),
         enableColumnFilter: false,
         enableHiding: false,
-        cell: ({ row }) => toDisplayValue(row.original.demandAnticipationValue),
+        cell: ({ row }) => row.original.demandAnticipationValue,
       },
       {
         id: "alertValue",
@@ -53,7 +51,7 @@ export const getOSurveillanceInfoDetailAlertColumns = ({
         ),
         enableColumnFilter: false,
         enableHiding: false,
-        cell: ({ row }) => toDisplayValue(row.original.alertValue),
+        cell: ({ row }) => row.original.alertValue,
       },
     );
   } else {
@@ -65,7 +63,7 @@ export const getOSurveillanceInfoDetailAlertColumns = ({
       ),
       enableColumnFilter: false,
       enableHiding: false,
-      cell: ({ row }) => toDisplayValue(row.original.alertTypeName),
+      cell: ({ row }) => row.original.alertTypeName,
     });
   }
 
@@ -78,7 +76,7 @@ export const getOSurveillanceInfoDetailAlertColumns = ({
       ),
       enableColumnFilter: false,
       enableHiding: false,
-      cell: ({ row }) => toDisplayValue(row.original.alertLevelName),
+      cell: ({ row }) => row.original.alertLevelName,
     },
     {
       id: "alertRestorationTime",
@@ -88,7 +86,7 @@ export const getOSurveillanceInfoDetailAlertColumns = ({
       ),
       enableColumnFilter: false,
       enableHiding: false,
-      cell: ({ row }) => toDisplayDateTime(row.original.alertRestorationTime),
+      cell: ({ row }) => row.original.alertRestorationTime,
       maxSize: 220,
     },
   );

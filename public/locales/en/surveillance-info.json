@@ -15,9 +15,7 @@
   "detail": {
     "title": "Surveillance Info Detail",
     "invalidPointId": "Surveillance point was not found.",
-    "actions": {
-      "deleteSelected": "Delete selected surveillance"
-    },
+    "surveillanceRegister": "Surveillance Registration",
     "pointInfo": {
       "pointId": "Point ID",
       "pointName": "Point Name",
