@@ -563,6 +563,7 @@ export const dashboardRouteConfig: RouteConfig[] = [
         menuId: 999,
         path: ROUTES.DASHBOARD.UTILITY.POINT_GROUP_LIST,
         title: "sidebar.utility.pointGroupSettings",
+        breadcrumbTitle: "breadcrumb.utility.pointGroup",
         showInSidebar: true,
         component: PointGroupSettingsPage,
         children: [
