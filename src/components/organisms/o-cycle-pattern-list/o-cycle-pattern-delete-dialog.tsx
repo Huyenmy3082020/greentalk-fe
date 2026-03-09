@@ -1,4 +1,4 @@
-import type { ATableRowAction } from "@/components/atoms/a-table";
+import type { ATableRowsAction } from "@/components/atoms/a-table";
 import type { CyclePattern } from "@/types";
 
 import { MConfirmDeleteDialog } from "@/components/molecules/m-dialog";
@@ -7,7 +7,7 @@ import { useCyclePatternMutations } from "@/services/hooks";
 interface OCyclePatternDeleteDialogProps {
   open?: boolean;
   onOpenChange?: (open: boolean) => void;
-  patterns: ATableRowAction<CyclePattern> | null;
+  patterns: ATableRowsAction<CyclePattern> | null;
   onSuccess?: () => void;
 }
 

@@ -336,9 +336,7 @@ const TreeNode = React.forwardRef<HTMLDivElement, TreeNodeProps>(
                   onClick={() => setIsOpen(!isOpen)}
                   className={cn(
                     "ml-0.5 flex h-4 w-4 items-center justify-center rounded-sm border transition-colors",
-                    isOpen
-                      ? "border-destructive text-destructive"
-                      : "border-tree-expand text-tree-expand",
+                    isOpen ? "border-red-500 text-red-500" : "border-green-500 text-green-500",
                   )}
                 >
                   <AnimatePresence mode="wait" initial={false}>

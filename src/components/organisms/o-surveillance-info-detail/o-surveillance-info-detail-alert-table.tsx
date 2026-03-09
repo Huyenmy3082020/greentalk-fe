@@ -5,26 +5,18 @@ import { useTranslation } from "react-i18next";
 
 import { getOSurveillanceInfoDetailAlertColumns } from "./o-surveillance-info-detail-alert-columns";
 
-import type { SurveillanceInfoAlertHistory, SurveillanceInfoDetailMode } from "@/types";
+import type { SurveillanceInfoAlertHistory, SurveillanceInfoAlertModeType } from "@/types";
 import type { ColumnDef } from "@tanstack/react-table";
 
 import { ATable } from "@/components/atoms/a-table";
 import { H6 } from "@/components/atoms/a-typography";
 import { useTable } from "@/hooks";
 
-interface OSurveillanceInfoDetailAlertTableProps {
-  mode: SurveillanceInfoDetailMode;
-  data: SurveillanceInfoAlertHistory[];
-  isLoading: boolean;
+interface Props {
+  mode: SurveillanceInfoAlertModeType;
 }
-
-export const OSurveillanceInfoDetailAlertTable = ({
-  mode,
-  data,
-  isLoading,
-}: OSurveillanceInfoDetailAlertTableProps) => {
+export const OSurveillanceInfoDetailAlertTable = ({ mode }: Props) => {
   const { t } = useTranslation("surveillance-info");
-  const minTableWidth = mode === "demand" ? "min-w-[900px]" : "min-w-[760px]";
 
   const columns = React.useMemo<ColumnDef<SurveillanceInfoAlertHistory>[]>(
     () => getOSurveillanceInfoDetailAlertColumns({ t, mode }),
@@ -32,7 +24,7 @@ export const OSurveillanceInfoDetailAlertTable = ({
   );
 
   const { table } = useTable<SurveillanceInfoAlertHistory>({
-    data,
+    data: [],
     columns,
     pageCount: 1,
     getRowId: (_, index) => `alert-${index}`,
@@ -41,21 +33,16 @@ export const OSurveillanceInfoDetailAlertTable = ({
   });
 
   return (
-    <div className="flex flex-col gap-2">
+    <div className="col-span-1 @5xl:col-span-6 flex flex-col gap-2">
       <H6 className="text-slate-900">{t("detail.alertTable.title")}</H6>
-      <ATable
-        table={table}
-        className={minTableWidth}
-        isLoading={isLoading}
-        classNames={{
-          wrapper: "!flex-none gap-0",
-          container:
-            "!h-auto !min-h-0 rounded-2xl border border-gray-200 bg-white p-3 shadow-none [&_[data-slot=table-container]]:h-[170px] md:[&_[data-slot=table-container]]:h-[210px] xl:[&_[data-slot=table-container]]:h-[240px] [&_[data-slot=table-container]]:overflow-auto",
-        }}
-        getRowStyle={(row) => ({
-          backgroundColor: row.original.backgroundColor || undefined,
-        })}
-      />
+      <div className="w-full min-h-[320px] @5xl:min-h-[252px]">
+        <ATable
+          table={table}
+          // getRowStyle={(row) => ({
+          //   backgroundColor: row.original.backgroundColor || undefined,
+          // })}
+        />
+      </div>
     </div>
   );
 };

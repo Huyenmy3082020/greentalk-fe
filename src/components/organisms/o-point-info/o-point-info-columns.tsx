@@ -6,7 +6,7 @@ import type { TFunction } from "i18next";
 
 import { AButton } from "@/components/atoms/a-button";
 import { ACheckbox } from "@/components/atoms/a-checkbox";
-import { ATableColumnHeader, type ATableRowAction } from "@/components/atoms/a-table";
+import { ATableColumnHeader, type ATableRowsAction } from "@/components/atoms/a-table";
 import { Body2 } from "@/components/atoms/a-typography";
 import { ROUTES, serializeUrl, TABLE_CONFIG } from "@/lib/configs";
 import { type PointInfo } from "@/types";
@@ -14,7 +14,7 @@ import { type PointInfo } from "@/types";
 interface Props {
   t: TFunction;
   onPrefetchDetail: (pointId: string) => void;
-  setRowsAction: (rowsAction: ATableRowAction<PointInfo>) => void;
+  setRowsAction: (rowsAction: ATableRowsAction<PointInfo>) => void;
 }
 
 export function getOPointInfoTableColumn({

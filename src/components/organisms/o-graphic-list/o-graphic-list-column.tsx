@@ -6,13 +6,13 @@ import type { ColumnDef } from "@tanstack/react-table";
 import type { TFunction } from "i18next";
 
 import { AButton } from "@/components/atoms/a-button/a-button";
-import { ATableColumnHeader, type ATableRowAction } from "@/components/atoms/a-table";
+import { ATableColumnHeader, type ATableRowsAction } from "@/components/atoms/a-table";
 import { Body2 } from "@/components/atoms/a-typography";
 import { ROUTES, serializeUrl, TABLE_CONFIG } from "@/lib/configs";
 
 interface Props {
   t: TFunction;
-  setRowsAction: (rowsAction: ATableRowAction<GraphicObjectList>) => void;
+  setRowsAction: (rowsAction: ATableRowsAction<GraphicObjectList>) => void;
 }
 
 export function getOGraphicListTableColumn({

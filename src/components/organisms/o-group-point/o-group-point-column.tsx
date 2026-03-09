@@ -5,7 +5,7 @@ import type { ColumnDef } from "@tanstack/react-table";
 import type { TFunction } from "i18next";
 
 import { AButton } from "@/components/atoms/a-button";
-import { ATableColumnHeader, type ATableRowAction } from "@/components/atoms/a-table";
+import { ATableColumnHeader, type ATableRowsAction } from "@/components/atoms/a-table";
 import { ATree } from "@/components/atoms/a-tree";
 import { Body2 } from "@/components/atoms/a-typography";
 import { ROUTES, serializeUrl, TABLE_CONFIG } from "@/lib/configs";
@@ -14,7 +14,7 @@ import { GroupTypeValue, type PointGroupInfoResponse } from "@/types";
 
 interface GetOPointGroupTableColumnProps {
   t: TFunction;
-  setRowsAction: (rowsAction: ATableRowAction<PointGroupInfoResponse>) => void;
+  setRowsAction: (rowsAction: ATableRowsAction<PointGroupInfoResponse>) => void;
 }
 
 export function getOPointGroupTableColumn({

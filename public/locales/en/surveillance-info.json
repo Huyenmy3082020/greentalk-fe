@@ -7,10 +7,10 @@
   "group": "Group",
   "pointType": "Point Type",
   "messages": {
-    "deleteSuccess": "Deleted {{count}} surveillance point(s).",
-    "deletePartial": "Deleted {{success}} point(s), {{failed}} point(s) failed.",
-    "deleteSkipped": "Skipped {{count}} point(s) because they cannot be deleted.",
-    "deleteFailed": "Failed to delete surveillance points."
+    "deleteSurveillancePointSuccess": "Deleted {{count}} surveillance point(s).",
+    "deleteNotSelected": "Please select a surveillance setting to delete.",
+    "deleteNotPointName": "Cannot delete {{delPointName}}",
+    "noSetUp": "No surveillance control is configured."
   },
   "detail": {
     "title": "Surveillance Info Detail",
@@ -49,11 +49,6 @@
       "alertType": "Alert Type",
       "alertLevel": "Alert Level",
       "restorationTime": "Restoration Time"
-    },
-    "messages": {
-      "deleteSuccess": "Deleted surveillance setting successfully.",
-      "deleteFailed": "Failed to delete surveillance setting.",
-      "deleteNotSelected": "Please select a surveillance setting to delete."
     }
   }
 }

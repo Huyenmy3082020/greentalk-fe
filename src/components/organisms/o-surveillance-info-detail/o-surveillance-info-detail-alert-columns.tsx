@@ -1,20 +1,24 @@
 import { toDisplayDateTime, toDisplayValue } from "./o-surveillance-info-detail.helper";
 
-import type { SurveillanceInfoAlertHistory, SurveillanceInfoDetailMode } from "@/types";
 import type { ColumnDef } from "@tanstack/react-table";
 import type { TFunction } from "i18next";
 
 import { ATableColumnHeader } from "@/components/atoms/a-table";
+import {
+  SurveillanceInfoAlertMode,
+  type SurveillanceInfoAlertHistory,
+  type SurveillanceInfoAlertModeType,
+} from "@/types";
 
-interface GetOSurveillanceInfoDetailAlertColumnsProps {
+interface Props {
   t: TFunction;
-  mode: SurveillanceInfoDetailMode;
+  mode: SurveillanceInfoAlertModeType;
 }
 
 export const getOSurveillanceInfoDetailAlertColumns = ({
   t,
   mode,
-}: GetOSurveillanceInfoDetailAlertColumnsProps): ColumnDef<SurveillanceInfoAlertHistory>[] => {
+}: Props): ColumnDef<SurveillanceInfoAlertHistory>[] => {
   const columns: ColumnDef<SurveillanceInfoAlertHistory>[] = [
     {
       id: "alertOutbreakTime",
@@ -29,7 +33,7 @@ export const getOSurveillanceInfoDetailAlertColumns = ({
     },
   ];
 
-  if (mode === "demand") {
+  if (mode === SurveillanceInfoAlertMode.DEMAND) {
     columns.push(
       {
         id: "demandAnticipationValue",

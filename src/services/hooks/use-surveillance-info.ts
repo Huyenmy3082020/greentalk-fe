@@ -1,15 +1,13 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 
-import type {
-  SurveillanceInfoAlertHistoryRequest,
-  SurveillanceInfoDeletePeriodGroupRequest,
-  SurveillanceInfoListRequest,
-} from "@/types";
+import type { ApiError, SurveillanceInfoListParams } from "@/types";
 
 import { QUERY_KEYS } from "@/lib/configs";
+import { handleError } from "@/lib/error-handler";
+import { notification } from "@/lib/notification";
 import { surveillanceInfoService } from "@/services/api";
 
-export const useSurveillanceInfoListQuery = (payload?: SurveillanceInfoListRequest) => {
+export const useSurveillanceInfoListQuery = (payload?: SurveillanceInfoListParams) => {
   const listQuery = useQuery({
     queryKey: QUERY_KEYS.SURVEILLANCE_INFO.GET_LIST(payload),
     queryFn: () => surveillanceInfoService.getSurveillanceInfoList(payload),
@@ -24,11 +22,10 @@ export const useSurveillanceInfoListQuery = (payload?: SurveillanceInfoListReque
   };
 };
 
-export const useSurveillanceInfoDetailQuery = (pointId?: number) => {
+export const useSurveillanceInfoDetailQuery = (surveillanceId?: string) => {
   const detailQuery = useQuery({
-    queryKey: QUERY_KEYS.SURVEILLANCE_INFO.GET_DETAIL(pointId),
-    queryFn: () => surveillanceInfoService.getSurveillanceInfoDetail(pointId ?? 0),
-    enabled: !!pointId && pointId > 0,
+    queryKey: QUERY_KEYS.SURVEILLANCE_INFO.GET_DETAIL(surveillanceId),
+    queryFn: () => surveillanceInfoService.getSurveillanceInfoDetail(surveillanceId),
   });
 
   return {
@@ -37,33 +34,6 @@ export const useSurveillanceInfoDetailQuery = (pointId?: number) => {
     isError: detailQuery.isError,
     error: detailQuery.error,
     refetch: detailQuery.refetch,
-  };
-};
-
-interface UseSurveillanceAlertHistoryQueryProps {
-  payload?: SurveillanceInfoAlertHistoryRequest;
-  enabled?: boolean;
-}
-
-export const useSurveillanceAlertHistoryQuery = ({
-  payload,
-  enabled = true,
-}: UseSurveillanceAlertHistoryQueryProps) => {
-  const alertHistoryQuery = useQuery({
-    queryKey: QUERY_KEYS.SURVEILLANCE_INFO.GET_ALERT_HISTORY(payload),
-    queryFn: () =>
-      surveillanceInfoService.getSurveillanceAlertHistory({
-        surveillanceId: payload?.surveillanceId ?? "",
-      }),
-    enabled: enabled && !!payload?.surveillanceId,
-  });
-
-  return {
-    data: alertHistoryQuery.data ?? [],
-    isLoading: alertHistoryQuery.isLoading || alertHistoryQuery.isFetching,
-    isError: alertHistoryQuery.isError,
-    error: alertHistoryQuery.error,
-    refetch: alertHistoryQuery.refetch,
   };
 };
 
@@ -77,42 +47,30 @@ export const useSurveillanceInfoMutations = () => {
     });
   };
 
-  const invalidateSurveillanceInfoDetail = async (pointId: number) => {
-    await queryClient.invalidateQueries({
-      queryKey: QUERY_KEYS.SURVEILLANCE_INFO.GET_DETAIL(pointId),
-      exact: true,
-    });
-  };
-
-  const invalidateSurveillanceAlertHistory = async (
-    payload?: SurveillanceInfoAlertHistoryRequest,
-  ) => {
-    await queryClient.invalidateQueries({
-      queryKey: QUERY_KEYS.SURVEILLANCE_INFO.GET_ALERT_HISTORY(payload),
-      exact: false,
-    });
-  };
+  // const invalidateSurveillanceInfoDetail = async (surveillanceId: string) => {
+  //   await queryClient.invalidateQueries({
+  //     queryKey: QUERY_KEYS.SURVEILLANCE_INFO.GET_DETAIL(surveillanceId),
+  //     exact: true,
+  //   });
+  // };
 
   const deleteMutation = useMutation({
-    mutationFn: (pointId: number) => surveillanceInfoService.deleteSurveillanceInfo(pointId),
-  });
-
-  const deletePeriodGroupMutation = useMutation({
-    mutationFn: (payload: SurveillanceInfoDeletePeriodGroupRequest) =>
-      surveillanceInfoService.deleteSurveillancePeriodGroup(payload),
+    mutationFn: (surveillanceId: string) =>
+      surveillanceInfoService.deleteSurveillanceInfo(surveillanceId),
+    onSuccess: (data) => {
+      invalidateSurveillanceInfoList();
+      if (data?.message) {
+        notification.success(data?.message);
+      }
+    },
+    onError: (error: ApiError) => {
+      handleError(error);
+    },
   });
 
   return {
     remove: deleteMutation.mutateAsync,
     isDeleting: deleteMutation.isPending,
     deleteError: deleteMutation.error,
-
-    removePeriodGroup: deletePeriodGroupMutation.mutateAsync,
-    isDeletingPeriodGroup: deletePeriodGroupMutation.isPending,
-    deletePeriodGroupError: deletePeriodGroupMutation.error,
-
-    invalidateSurveillanceInfoList,
-    invalidateSurveillanceInfoDetail,
-    invalidateSurveillanceAlertHistory,
   };
 };

@@ -14,8 +14,8 @@ import type { PointInfo, PointInfoListRequest } from "@/types";
 import type { ColumnDef } from "@tanstack/react-table";
 import type { UseQueryStatesKeysMap, UseQueryStatesReturn } from "nuqs";
 
-import { ATable, type ATableRowAction } from "@/components/atoms/a-table";
-import { useTable } from "@/hooks/use-table";
+import { ATable, type ATableRowsAction } from "@/components/atoms/a-table";
+import { useTable } from "@/hooks";
 import { QUERY_KEYS } from "@/lib/configs";
 import { pointInfoService } from "@/services/api";
 
@@ -35,7 +35,7 @@ export const OPointInfoTable = ({
   const { t } = useTranslation("point-info");
 
   const [openFilter, setOpenFilter] = React.useState<boolean>(false);
-  const [rowsAction, setRowsAction] = React.useState<ATableRowAction<PointInfo> | null>(null);
+  const [rowsAction, setRowsAction] = React.useState<ATableRowsAction<PointInfo> | null>(null);
 
   const handlePrefetchDetail = React.useCallback(
     (pointId: string) => {

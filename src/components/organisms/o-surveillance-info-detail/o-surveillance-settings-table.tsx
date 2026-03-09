@@ -3,30 +3,20 @@
 import React from "react";
 import { useTranslation } from "react-i18next";
 
-import { getOSurveillanceInfoDetailSurveillanceColumns } from "./o-surveillance-info-detail-surveillance-columns";
+import { getOSurveillanceSettingsColumns } from "./o-surveillance-settings-columns";
 
-import type { SurveillanceInfoDetailMode, SurveillanceInfoDetailRow } from "@/types";
+import type { SurveillanceInfoAlertModeType, SurveillanceSettings } from "@/types";
 import type { ColumnDef } from "@tanstack/react-table";
 
 import { ATable } from "@/components/atoms/a-table";
 import { H6 } from "@/components/atoms/a-typography";
 import { useTable } from "@/hooks";
 
-interface OSurveillanceInfoDetailSurveillanceTableProps {
-  mode: SurveillanceInfoDetailMode;
-  rows: SurveillanceInfoDetailRow[];
-  selectedPeriodGroupId: number | null;
-  isLoading: boolean;
-  onSelectRow: (periodGroupId: number) => void;
+interface Props {
+  mode: SurveillanceInfoAlertModeType;
 }
 
-export const OSurveillanceInfoDetailSurveillanceTable = ({
-  mode,
-  rows,
-  selectedPeriodGroupId,
-  isLoading,
-  onSelectRow,
-}: OSurveillanceInfoDetailSurveillanceTableProps) => {
+export const OSurveillanceSettingsTable = ({ mode }: Props) => {
   const { t } = useTranslation("surveillance-info");
   const minTableWidth = React.useMemo(() => {
     if (mode === "demand") return "min-w-[1180px]";
@@ -34,9 +24,9 @@ export const OSurveillanceInfoDetailSurveillanceTable = ({
     return "min-w-[920px]";
   }, [mode]);
 
-  const columns = React.useMemo<ColumnDef<SurveillanceInfoDetailRow>[]>(
+  const columns = React.useMemo<ColumnDef<SurveillanceSettings>[]>(
     () =>
-      getOSurveillanceInfoDetailSurveillanceColumns({
+      getOSurveillanceSettingsColumns({
         t,
         mode,
         selectedPeriodGroupId,
@@ -45,8 +35,8 @@ export const OSurveillanceInfoDetailSurveillanceTable = ({
     [t, mode, selectedPeriodGroupId, onSelectRow],
   );
 
-  const { table } = useTable<SurveillanceInfoDetailRow>({
-    data: rows,
+  const { table } = useTable<SurveillanceSettings>({
+    data: [],
     columns,
     pageCount: 1,
     getRowId: (row) => String(row.periodGroupId),
@@ -60,15 +50,14 @@ export const OSurveillanceInfoDetailSurveillanceTable = ({
       <ATable
         table={table}
         className={minTableWidth}
-        isLoading={isLoading}
         classNames={{
           wrapper: "!flex-none gap-0",
           container:
             "!h-auto !min-h-0 rounded-2xl border border-gray-200 bg-white p-3 shadow-none [&_[data-slot=table-container]]:h-[240px] md:[&_[data-slot=table-container]]:h-[280px] xl:[&_[data-slot=table-container]]:h-[320px] [&_[data-slot=table-container]]:overflow-auto",
         }}
-        getRowClassName={(row) =>
-          row.original.periodGroupId === selectedPeriodGroupId ? "bg-green-50/60" : ""
-        }
+        // getRowClassName={(row) =>
+        //   row.original.periodGroupId === selectedPeriodGroupId ? "bg-green-50/60" : ""
+        // }
       />
     </div>
   );

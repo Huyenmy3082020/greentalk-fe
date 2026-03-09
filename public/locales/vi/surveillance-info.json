@@ -3,15 +3,16 @@
   "pointId": "ID điểm",
   "pointKind": "Loại điểm",
   "pointName": "Tên điểm",
-  "surveillanceControl": "Giám sát điều khiển",
+  "surveillanceControl": "Điều khiển giám sát",
   "group": "Nhóm",
   "pointType": "Loại điểm",
   "messages": {
-    "deleteSuccess": "Đã xóa {{count}} điểm giám sát.",
-    "deletePartial": "Đã xóa {{success}} điểm, {{failed}} điểm thất bại.",
-    "deleteSkipped": "Bỏ qua {{count}} điểm vì không thể xóa.",
-    "deleteFailed": "Xóa điểm giám sát thất bại."
+    "deleteSurveillancePointSuccess": "Đã xóa {{count}} điểm giám sát.",
+    "deleteNotSelected": "Vui lòng chọn một cài đặt giám sát để xóa.",
+    "deleteNotPointName": "Không thể xóa {{delPointName}}",
+    "noSetUp": "Chưa thiết lập điều khiển giám sát."
   },
+
   "detail": {
     "title": "Thông tin giám sát chi tiết",
     "invalidPointId": "Không tìm thấy thông tin điểm giám sát.",
@@ -49,11 +50,6 @@
       "alertType": "Loại cảnh báo",
       "alertLevel": "Mức cảnh báo",
       "restorationTime": "Thời điểm phục hồi"
-    },
-    "messages": {
-      "deleteSuccess": "Xóa cài đặt giám sát thành công.",
-      "deleteFailed": "Xóa cài đặt giám sát thất bại.",
-      "deleteNotSelected": "Vui lòng chọn một cài đặt giám sát để xóa."
     }
   }
 }

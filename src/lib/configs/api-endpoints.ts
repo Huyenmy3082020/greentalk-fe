@@ -52,11 +52,8 @@ export const API_ENDPOINTS = {
   },
   SURVEILLANCE_INFO: {
     GET_LIST: "/surveillance/search",
-    DELETE: (pointId: number) => `/surveillance/delete/${pointId}`,
-    GET_DETAIL: (pointId: number) => `/surveillance/detail/${pointId}`,
-    GET_ALERT_HISTORY: "/surveillance/alert-history",
-    DELETE_PERIOD_GROUP: (pointId: number, periodGroupId: number) =>
-      `/surveillance/delete/${pointId}/${periodGroupId}`,
+    DELETE: (surveillanceId: string) => `/surveillance/delete/${surveillanceId}`,
+    GET_DETAIL: (surveillanceId?: string) => `/surveillance/detail/${surveillanceId}`,
   },
   USER: {
     GET_LIST: "/user/search",

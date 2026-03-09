@@ -1,20 +1,20 @@
 import React from "react";
 import { useTranslation } from "react-i18next";
 
-import type { ATableRowAction } from "@/components/atoms/a-table";
-import type { SurveillanceInfo, SurveillanceInfoListRequest } from "@/types";
+import type { SurveillanceInfo, SurveillanceInfoListParams } from "@/types";
 import type { Table } from "@tanstack/react-table";
 
 import { AButtonDeleteRows, AButtonFilter } from "@/components/atoms/a-button";
 import { MInputSearch } from "@/components/molecules/m-input-search";
+import { QUERY_KEYS } from "@/lib/configs";
+import { queryClient } from "@/providers/query-client";
 
 interface OSurveillanceInfoToolbarActionsProps {
   table: Table<SurveillanceInfo>;
   openFilter: boolean;
-  filter: SurveillanceInfoListRequest;
+  filter: SurveillanceInfoListParams;
   onOpenFilter: React.Dispatch<React.SetStateAction<boolean>>;
-  onRowsAction: (action: ATableRowAction<SurveillanceInfo>) => void;
-  setFilter: (filter: SurveillanceInfoListRequest) => void;
+  setFilter: (filter: SurveillanceInfoListParams) => void;
 }
 
 export const OSurveillanceInfoToolbarActions = ({
@@ -22,7 +22,6 @@ export const OSurveillanceInfoToolbarActions = ({
   filter,
   openFilter,
   onOpenFilter,
-  onRowsAction,
   setFilter,
 }: OSurveillanceInfoToolbarActionsProps) => {
   const { t } = useTranslation("surveillance-info");
@@ -30,17 +29,19 @@ export const OSurveillanceInfoToolbarActions = ({
 
   const selectedRows = table.getFilteredSelectedRowModel().rows;
 
-  const handleToggleDeleteDialog = () => {
-    onRowsAction({ rows: selectedRows, variant: "delete" });
-  };
-
-  const handleSearch = (value?: string | number | readonly string[]) => {
+  const handleSearch = async (value?: string | number | readonly string[]) => {
     const keyword = String(value ?? "").trim();
     setIsSearching(true);
+    if (!keyword) {
+      await queryClient.refetchQueries({
+        queryKey: QUERY_KEYS.SURVEILLANCE_INFO.GET_LIST(),
+      });
+    }
     setFilter({
       ...filter,
       keyword,
     });
+
     setIsSearching(false);
   };
 
@@ -58,8 +59,8 @@ export const OSurveillanceInfoToolbarActions = ({
 
       <div className="flex items-center gap-2">
         <AButtonDeleteRows
+          className="hidden"
           selectedRows={selectedRows.length}
-          onDelete={handleToggleDeleteDialog}
           disabled={selectedRows.length === 0}
           onClearSelectedRows={() => table.toggleAllRowsSelected(false)}
         />

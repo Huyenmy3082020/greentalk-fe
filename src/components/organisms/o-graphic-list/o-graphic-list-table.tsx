@@ -8,8 +8,8 @@ import { OGraphicListToobarAction } from "./o-graphic-list-toolbar-actions";
 
 import type { ColumnDef } from "@tanstack/react-table";
 
-import { ATable, type ATableRowAction } from "@/components/atoms/a-table";
-import { useTable } from "@/hooks/use-table";
+import { ATable, type ATableRowsAction } from "@/components/atoms/a-table";
+import { useTable } from "@/hooks";
 import { ROUTES } from "@/lib/configs";
 import { type GraphicListQuery, type GraphicObjectList } from "@/types";
 
@@ -23,7 +23,7 @@ type OPointListTableProps = {
 export const OGraphicListTable = ({ isLoading, data, filter, setFilter }: OPointListTableProps) => {
   const { t } = useTranslation("graphic");
   const navigate = useNavigate();
-  const [rowsAction, setRowsAction] = React.useState<ATableRowAction<GraphicObjectList> | null>(
+  const [rowsAction, setRowsAction] = React.useState<ATableRowsAction<GraphicObjectList> | null>(
     null,
   );
   const columns = React.useMemo<ColumnDef<GraphicObjectList>[]>(

@@ -3,7 +3,7 @@ import { useTranslation } from "react-i18next";
 
 import { surveillancePointTypeOptions } from "./o-surveillance-info.helper";
 
-import type { SurveillanceInfoListRequest } from "@/types";
+import type { SurveillanceInfoListParams } from "@/types";
 
 import { AMultiSelect } from "@/components/atoms/a-multi-select";
 import { ASelect, type ASelectOption } from "@/components/atoms/a-select";
@@ -13,9 +13,9 @@ import { usePointGroupQuery } from "@/services/hooks";
 
 interface OSurveillanceInfoFilterProps {
   open?: boolean;
-  filter: SurveillanceInfoListRequest;
+  filter: SurveillanceInfoListParams;
   onReset: () => void;
-  setFilter: (filter: SurveillanceInfoListRequest) => void;
+  setFilter: (filter: SurveillanceInfoListParams) => void;
   onOpenChange?: (open: boolean) => void;
 }
 

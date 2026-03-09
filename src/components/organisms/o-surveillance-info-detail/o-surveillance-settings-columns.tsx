@@ -2,7 +2,7 @@ import { Link } from "react-router";
 
 import { toDisplayList, toDisplayValue } from "./o-surveillance-info-detail.helper";
 
-import type { SurveillanceInfoDetailMode, SurveillanceInfoDetailRow } from "@/types";
+import type { SurveillanceSettings, SurveillanceInfoAlertModeType } from "@/types";
 import type { ColumnDef } from "@tanstack/react-table";
 import type { TFunction } from "i18next";
 
@@ -11,9 +11,9 @@ import { ATree } from "@/components/atoms/a-tree";
 import { Body2 } from "@/components/atoms/a-typography";
 import { ROUTES, serializeUrl } from "@/lib/configs";
 
-interface GetOSurveillanceInfoDetailSurveillanceColumnsProps {
+interface Props {
   t: TFunction;
-  mode: SurveillanceInfoDetailMode;
+  mode: SurveillanceInfoAlertModeType;
   selectedPeriodGroupId: number | null;
   onSelectRow: (periodGroupId: number) => void;
 }
@@ -30,13 +30,13 @@ const renderValueList = (values: string[]) => {
   );
 };
 
-export const getOSurveillanceInfoDetailSurveillanceColumns = ({
+export const getOSurveillanceSettingsColumns = ({
   t,
   mode,
   selectedPeriodGroupId,
   onSelectRow,
-}: GetOSurveillanceInfoDetailSurveillanceColumnsProps): ColumnDef<SurveillanceInfoDetailRow>[] => {
-  const sharedColumns: ColumnDef<SurveillanceInfoDetailRow>[] = [
+}: Props): ColumnDef<SurveillanceSettings>[] => {
+  const sharedColumns: ColumnDef<SurveillanceSettings>[] = [
     {
       id: "select",
       header: () => null,

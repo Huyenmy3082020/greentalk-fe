@@ -2,7 +2,7 @@ import { useQueryClient } from "@tanstack/react-query";
 import * as React from "react";
 import { useTranslation } from "react-i18next";
 
-import type { ATableRowAction } from "@/components/atoms/a-table";
+import type { ATableRowsAction } from "@/components/atoms/a-table";
 import type { DeviceFilterQuery, Device } from "@/types";
 import type { Table } from "@tanstack/react-table";
 
@@ -18,7 +18,7 @@ interface ODeviceToolbarActionsProps {
   onOpenFilter: React.Dispatch<React.SetStateAction<boolean>>;
   onClickCreate?: () => void;
   onClickDelete?: () => void;
-  setRowsAction: (rowsAction: ATableRowAction<Device>) => void;
+  setRowsAction: (rowsAction: ATableRowsAction<Device>) => void;
   isLoading?: boolean;
 }
 

@@ -9,13 +9,13 @@ import {
 import { OSurveillanceInfoTable } from "./o-surveillance-info-table";
 import { initSearchParams } from "./o-surveillance-info.helper";
 
-import type { SurveillanceInfoListRequest } from "@/types";
+import type { SurveillanceInfoListParams } from "@/types";
 
 import { useSurveillanceInfoListQuery } from "@/services/hooks";
 
 export const OSurveillanceInfoList = () => {
   const [queryParams, setQueryParams] = useQueryStates<
-    UseQueryStatesKeysMap<SurveillanceInfoListRequest>
+    UseQueryStatesKeysMap<SurveillanceInfoListParams>
   >({
     keyword: parseAsString.withDefault(initSearchParams.keyword),
     group: parseAsString.withDefault(initSearchParams.group),
@@ -23,14 +23,14 @@ export const OSurveillanceInfoList = () => {
   });
 
   const { data, isLoading } = useSurveillanceInfoListQuery(
-    queryParams as SurveillanceInfoListRequest,
+    queryParams as SurveillanceInfoListParams,
   );
 
   return (
     <OSurveillanceInfoTable
       data={data}
       isLoading={isLoading}
-      queryParams={queryParams as SurveillanceInfoListRequest}
+      queryParams={queryParams as SurveillanceInfoListParams}
       setQueryParams={setQueryParams}
     />
   );

@@ -119,7 +119,12 @@ export interface ExtendedColumnFilter<TData> extends FilterTableSchema {
   id: Extract<keyof TData, string>;
 }
 
-export interface ATableRowAction<TData> {
+export interface ATableRowsAction<TData> {
   rows: Row<TData>[];
+  variant: "update" | "delete";
+}
+
+export interface ATableRowAction<TData> {
+  row: Row<TData>;
   variant: "update" | "delete";
 }

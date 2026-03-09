@@ -10,8 +10,8 @@ import type { User, UserFilter } from "@/types";
 import type { ColumnDef } from "@tanstack/react-table";
 import type { UseQueryStatesKeysMap, UseQueryStatesReturn } from "nuqs";
 
-import { ATable, type ATableRowAction } from "@/components/atoms/a-table";
-import { useTable } from "@/hooks/use-table";
+import { ATable, type ATableRowsAction } from "@/components/atoms/a-table";
+import { useTable } from "@/hooks";
 import { ROUTES } from "@/lib/configs";
 
 interface OUserListTableProps {
@@ -24,7 +24,7 @@ interface OUserListTableProps {
 export const OUserListTable = ({ data, filter, setFilter, isLoading }: OUserListTableProps) => {
   const { t } = useTranslation("user");
   const navigate = useNavigate();
-  const [rowsAction, setRowsAction] = React.useState<ATableRowAction<User> | null>(null);
+  const [rowsAction, setRowsAction] = React.useState<ATableRowsAction<User> | null>(null);
 
   const columns = React.useMemo<ColumnDef<User>[]>(
     () => getOUserListColumns({ t, setRowsAction }),

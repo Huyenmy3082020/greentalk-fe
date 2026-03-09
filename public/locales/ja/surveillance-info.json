@@ -7,10 +7,10 @@
   "group": "グループ",
   "pointType": "ポイント種別",
   "messages": {
-    "deleteSuccess": "{{count}}件の監視ポイントを削除しました。",
-    "deletePartial": "{{success}}件削除、{{failed}}件失敗しました。",
-    "deleteSkipped": "{{count}}件は削除対象外のためスキップしました。",
-    "deleteFailed": "監視ポイントの削除に失敗しました。"
+    "deleteSurveillancePointSuccess": "{{count}}件の監視ポイントを削除しました。",
+    "deleteNotSelected": "削除する監視設定を選択してください。",
+    "deleteNotPointName": "{{delPointName}} を削除できません",
+    "noSetUp": "監視制御は設定されていません。"
   },
   "detail": {
     "title": "監視詳細",
@@ -49,11 +49,6 @@
       "alertType": "警報タイプ",
       "alertLevel": "警報レベル",
       "restorationTime": "復旧時刻"
-    },
-    "messages": {
-      "deleteSuccess": "監視設定を削除しました。",
-      "deleteFailed": "監視設定の削除に失敗しました。",
-      "deleteNotSelected": "削除する監視設定を選択してください。"
     }
   }
 }

@@ -1,8 +1,8 @@
 import type { AMultiSelectOption } from "@/components/atoms/a-multi-select";
 
-import { PointInfoSignalLabel, type SurveillanceInfoListRequest } from "@/types";
+import { PointInfoSignalLabel, type SurveillanceInfoListParams } from "@/types";
 
-export const initSearchParams: SurveillanceInfoListRequest = {
+export const initSearchParams: SurveillanceInfoListParams = {
   keyword: "",
   group: "",
   typeList: [],
