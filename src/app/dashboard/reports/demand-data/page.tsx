@@ -1,14 +1,11 @@
 import React from "react";
 import { useTranslation } from "react-i18next";
 
-import type { FileFormat, ReportType } from "@/types/report.types";
-
 import {
   ODemandDataReportExport,
   ODemandDataReportSearch,
   ODemandDataReportTable,
 } from "@/components/organisms/o-demand-data-report";
-import { MOCK_DEMAND_DATA_POINTS } from "@/components/organisms/o-demand-data-report/o-demand-data-report-mock";
 import { formatDateTime } from "@/lib/helpers";
 import { notification } from "@/lib/notification";
 import { usePointGroupQuery } from "@/services/hooks/use-point-group";
@@ -16,9 +13,7 @@ import {
   useDemandDataDownloadMutation,
   useDemandDataSearchQuery,
 } from "@/services/hooks/use-report-demand";
-
-/** @constant USE_MOCK - Toggle mock data mode. Set to false to use real API. */
-const USE_MOCK = true;
+import { FileFormatValue, ReportTypeValue, type FileFormat, type ReportType } from "@/types";
 
 export default function DemandDataReportPage() {
   const { t } = useTranslation("demand-data-report");
@@ -29,44 +24,27 @@ export default function DemandDataReportPage() {
   /** Tracks the groupId that was actually searched, triggers useQuery refetch */
   const [searchedGroupId, setSearchedGroupId] = React.useState<string>("");
 
-  const { data: apiData, isLoading: isSearching } = useDemandDataSearchQuery(
-    searchedGroupId || undefined,
-  );
+  const { data, isLoading: isSearching } = useDemandDataSearchQuery(searchedGroupId || undefined);
 
-  const [mockData, setMockData] = React.useState(MOCK_DEMAND_DATA_POINTS);
-  const tableData = USE_MOCK ? mockData : apiData;
   const [selectedPointIds, setSelectedPointIds] = React.useState<string[]>([]);
 
   const [startDate, setStartDate] = React.useState<Date | undefined>(new Date());
   const [endDate, setEndDate] = React.useState<Date | undefined>(new Date());
-  const [fileFormat, setFileFormat] = React.useState<FileFormat>("pdf");
-  const [reportType, setReportType] = React.useState<ReportType>("daily");
+  const [fileFormat, setFileFormat] = React.useState<FileFormat>(FileFormatValue.PDF);
+  const [reportTypes, setReportTypes] = React.useState<ReportType[]>([ReportTypeValue.DAILY]);
 
   const downloadMutation = useDemandDataDownloadMutation();
 
   /**
-   * Description: Filters mock data or triggers API refetch based on selected group.
+   * Description: Triggers API refetch based on selected group.
    * @returns {void}
    */
   const handleSearch = React.useCallback(() => {
-    if (USE_MOCK) {
-      if (!selectedGroupId) {
-        setMockData(MOCK_DEMAND_DATA_POINTS);
-      } else {
-        setMockData(
-          MOCK_DEMAND_DATA_POINTS.filter(
-            (p) => p.groupName1.includes(selectedGroupId) || p.groupName2.includes(selectedGroupId),
-          ),
-        );
-      }
-      return;
-    }
-
     setSearchedGroupId(selectedGroupId);
   }, [selectedGroupId]);
 
   /**
-   * Description: Validates selection and triggers report download (mock or real API).
+   * Description: Validates selection and triggers report download.
    * @returns {void}
    */
   const handleDownload = React.useCallback(() => {
@@ -74,33 +52,21 @@ export default function DemandDataReportPage() {
       notification.warning(t("validation.selectPoints"));
       return;
     }
-    if (!reportType) {
+    if (reportTypes.length === 0) {
       notification.warning(t("validation.selectReportType"));
       return;
     }
 
     if (!startDate || !endDate) return;
 
-    if (USE_MOCK) {
-      // eslint-disable-next-line no-console
-      console.log("Mock download:", {
-        pointIds: selectedPointIds,
-        startDate: formatDateTime(startDate, "DISPLAY_WITH_TIME"),
-        endDate: formatDateTime(endDate, "DISPLAY_WITH_TIME"),
-        fileFormat,
-        reportType,
-      });
-      return;
-    }
-
     downloadMutation.mutate({
-      pointIds: selectedPointIds,
-      startDate: formatDateTime(startDate, "DISPLAY_WITH_TIME"),
-      endDate: formatDateTime(endDate, "DISPLAY_WITH_TIME"),
-      fileFormat,
-      reportType,
+      pointIdList: selectedPointIds,
+      dateFrom: formatDateTime(startDate, "DISPLAY_WITH_TIME"),
+      dateTo: formatDateTime(endDate, "DISPLAY_WITH_TIME"),
+      exportType: fileFormat,
+      reportTypeList: reportTypes,
     });
-  }, [selectedPointIds, startDate, endDate, fileFormat, reportType, downloadMutation, t]);
+  }, [selectedPointIds, startDate, endDate, fileFormat, reportTypes, downloadMutation, t]);
 
   return (
     <div className="flex flex-col gap-4">
@@ -114,7 +80,7 @@ export default function DemandDataReportPage() {
 
       {/* Data table */}
       <ODemandDataReportTable
-        data={tableData}
+        data={data}
         isLoading={isSearching}
         onRowSelectionChange={setSelectedPointIds}
       />
@@ -124,11 +90,11 @@ export default function DemandDataReportPage() {
         startDate={startDate}
         endDate={endDate}
         fileFormat={fileFormat}
-        reportType={reportType}
+        reportTypes={reportTypes}
         onStartDateChange={setStartDate}
         onEndDateChange={setEndDate}
         onFileFormatChange={setFileFormat}
-        onReportTypeChange={setReportType}
+        onReportTypesChange={setReportTypes}
         onDownload={handleDownload}
         isDownloading={downloadMutation.isPending}
       />

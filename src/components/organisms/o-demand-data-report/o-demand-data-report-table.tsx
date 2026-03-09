@@ -3,7 +3,7 @@ import { useTranslation } from "react-i18next";
 
 import { getDemandDataReportColumns } from "./o-demand-data-report-columns";
 
-import type { DemandDataPoint } from "@/types/report.types";
+import type { DemandDataPoint } from "@/types";
 import type { ColumnDef } from "@tanstack/react-table";
 
 import { ATable } from "@/components/atoms/a-table";
@@ -47,11 +47,14 @@ export const ODemandDataReportTable = ({
     },
   });
 
+  const rowSelection = table.getState().rowSelection;
+
   React.useEffect(() => {
     const selectedRows = table.getFilteredSelectedRowModel().rows;
     const selectedIds = selectedRows.map((row) => row.original.pointId);
     onRowSelectionChange?.(selectedIds);
-  }, [table.getFilteredSelectedRowModel().rows, onRowSelectionChange, table]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [rowSelection, onRowSelectionChange]);
 
   return <ATable table={table} withPagination={false} isLoading={isLoading} />;
 };

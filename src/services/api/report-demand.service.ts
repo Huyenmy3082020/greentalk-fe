@@ -1,6 +1,6 @@
 import { get, post } from "../axios";
 
-import type { DemandDataPoint, DemandDataReportExportParams } from "@/types/report.types";
+import type { DemandDataPoint, DemandDataReportExportParams } from "@/types";
 
 import { API_ENDPOINTS } from "@/lib/configs";
 

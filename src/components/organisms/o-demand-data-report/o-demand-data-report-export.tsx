@@ -1,31 +1,31 @@
 import { Download } from "lucide-react";
 import { useTranslation } from "react-i18next";
 
-import type { FileFormat, ReportType } from "@/types/report.types";
-
 import { AButton } from "@/components/atoms/a-button";
 import { ADatePicker } from "@/components/atoms/a-date-picker/a-date-picker";
+import { CSVIcon, PDFIcon } from "@/components/atoms/a-icon";
 import { ARadioGroup } from "@/components/atoms/a-radio-group";
 import { Body1, ButtonText, Subtitle2 } from "@/components/atoms/a-typography";
 import { cn } from "@/lib/utils";
+import { FileFormatValue, ReportTypeValue, type FileFormat, type ReportType } from "@/types";
 
 /** Report type chip options */
 const REPORT_TYPE_OPTIONS: { value: ReportType; labelKey: string }[] = [
-  { value: "daily", labelKey: "daily" },
-  { value: "weekly", labelKey: "weekly" },
-  { value: "monthly", labelKey: "monthly" },
-  { value: "yearly", labelKey: "yearly" },
+  { value: ReportTypeValue.DAILY, labelKey: "daily" },
+  { value: ReportTypeValue.WEEKLY, labelKey: "weekly" },
+  { value: ReportTypeValue.MONTHLY, labelKey: "monthly" },
+  { value: ReportTypeValue.YEARLY, labelKey: "yearly" },
 ];
 
 interface ODemandDataReportExportProps {
   startDate: Date | undefined;
   endDate: Date | undefined;
   fileFormat: FileFormat;
-  reportType: ReportType;
+  reportTypes: ReportType[];
   onStartDateChange: (date: Date | undefined) => void;
   onEndDateChange: (date: Date | undefined) => void;
   onFileFormatChange: (format: FileFormat) => void;
-  onReportTypeChange: (type: ReportType) => void;
+  onReportTypesChange: (types: ReportType[]) => void;
   onDownload: () => void;
   isDownloading?: boolean;
 }
@@ -38,11 +38,11 @@ interface ODemandDataReportExportProps {
  * @param {Date | undefined} startDate - Currently selected start date.
  * @param {Date | undefined} endDate - Currently selected end date.
  * @param {FileFormat} fileFormat - Active file format (`"pdf"` | `"csv"`).
- * @param {ReportType} reportType - Active report type (`"daily"` | `"weekly"` | `"monthly"` | `"yearly"`).
+ * @param {ReportType[]} reportTypes - Active report types array.
  * @param {(date: Date | undefined) => void} onStartDateChange - Callback fired when the start date changes.
  * @param {(date: Date | undefined) => void} onEndDateChange - Callback fired when the end date changes.
  * @param {(format: FileFormat) => void} onFileFormatChange - Callback fired when the file format changes.
- * @param {(type: ReportType) => void} onReportTypeChange - Callback fired when the report type changes.
+ * @param {(types: ReportType[]) => void} onReportTypesChange - Callback fired when report type selection changes.
  * @param {() => void} onDownload - Callback fired when the download button is clicked.
  * @param {boolean} [isDownloading=false] - When true, shows a loading spinner on the download button.
  */
@@ -50,11 +50,11 @@ export const ODemandDataReportExport = ({
   startDate,
   endDate,
   fileFormat,
-  reportType,
+  reportTypes,
   onStartDateChange,
   onEndDateChange,
   onFileFormatChange,
-  onReportTypeChange,
+  onReportTypesChange,
   onDownload,
   isDownloading = false,
 }: ODemandDataReportExportProps) => {
@@ -92,7 +92,7 @@ export const ODemandDataReportExport = ({
                 onSelect={handleStartDateSelect}
                 disabledDay={{ after: endDate ?? today }}
                 calendarProps={{ toMonth: today }}
-                className="w-[150px] sm:w-[165px] lg:w-[200px]"
+                className="w-[150px] sm:w-[165px] lg:w-[200px] bg-white"
                 dateFormat="DISPLAY_WITH_WEEKDAY"
               />
               <span className="flex w-6 h-10 items-center justify-center text-gray-400 text-base leading-5">
@@ -104,7 +104,7 @@ export const ODemandDataReportExport = ({
                 onSelect={handleEndDateSelect}
                 disabledDay={{ before: startDate, after: today }}
                 calendarProps={{ toMonth: today }}
-                className="w-[150px] sm:w-[165px] lg:w-[200px]"
+                className="w-[150px] sm:w-[165px] lg:w-[200px] bg-white"
                 dateFormat="DISPLAY_WITH_WEEKDAY"
               />
             </div>
@@ -113,16 +113,29 @@ export const ODemandDataReportExport = ({
             <div className="flex flex-1 flex-col gap-2">
               <Subtitle2 className="text-foreground">{t("fileFormat")}</Subtitle2>
               <ARadioGroup
-                value={fileFormat}
-                onValueChange={(value) => onFileFormatChange(value as FileFormat)}
+                value={String(fileFormat)}
+                onValueChange={(value) => onFileFormatChange(Number(value) as FileFormat)}
                 variant="horizontal"
                 items={[
-                  { id: "format-pdf", value: "pdf", label: t("pdf") },
-                  { id: "format-csv", value: "csv", label: t("csv") },
+                  {
+                    id: "format-pdf",
+                    value: String(FileFormatValue.PDF),
+                    renderItem: () => (
+                      <span className="flex items-center gap-1">
+                        {t("pdf")} <PDFIcon className="pointer-events-none" />
+                      </span>
+                    ),
+                  },
+                  {
+                    id: "format-csv",
+                    value: String(FileFormatValue.CSV),
+                    renderItem: () => (
+                      <span className="flex items-center gap-1">
+                        {t("csv")} <CSVIcon className="pointer-events-none" />
+                      </span>
+                    ),
+                  },
                 ]}
-                classNames={{
-                  item: "flex-1 rounded-lg border border-gray-300 px-4 py-1.5 cursor-pointer has-[[data-state=checked]]:border-primary",
-                }}
               />
             </div>
           </div>
@@ -133,12 +146,17 @@ export const ODemandDataReportExport = ({
           <Subtitle2 className="text-foreground">{t("fileOutput")}</Subtitle2>
           <div className="flex flex-wrap gap-2">
             {REPORT_TYPE_OPTIONS.map((option) => {
-              const isActive = reportType === option.value;
+              const isActive = reportTypes.includes(option.value);
               return (
                 <button
                   key={option.value}
                   type="button"
-                  onClick={() => onReportTypeChange(option.value)}
+                  onClick={() => {
+                    const next = isActive
+                      ? reportTypes.filter((v) => v !== option.value)
+                      : [...reportTypes, option.value];
+                    onReportTypesChange(next);
+                  }}
                   className={cn(
                     "cursor-pointer rounded px-2 py-1.5 border transition-colors",
                     isActive
@@ -155,9 +173,6 @@ export const ODemandDataReportExport = ({
           </div>
         </div>
       </div>
-
-      {/* Separator */}
-      <div className="w-full border-t border-gray-200" />
 
       {/* Download button */}
       <AButton

@@ -153,8 +153,8 @@ export const API_ENDPOINTS = {
     GET_GROUP_INFO: "/management/group-info",
   },
   REPORT_DATA: {
-    GET_RAW_REPORT_DATA: "/report/get-point-list",
-    DOWNLOAD_RAW_REPORT_DATA: "/report/raw-report",
+    GET_RAW_REPORT_DATA: "/demand-data-report/search",
+    DOWNLOAD_RAW_REPORT_DATA: "/demand-data-report/export",
   },
   REPORT_DEMAND: {
     SEARCH_DEMAND_DATA: "/demand-data-report/search",
