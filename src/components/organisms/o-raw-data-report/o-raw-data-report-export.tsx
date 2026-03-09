@@ -1,3 +1,4 @@
+import { parse } from "date-fns";
 import { Download } from "lucide-react";
 import React from "react";
 import { useTranslation } from "react-i18next";
@@ -14,12 +15,14 @@ import { AButton } from "@/components/atoms/a-button";
 import { ADatePicker } from "@/components/atoms/a-date-picker/a-date-picker";
 import { formatDateTime } from "@/lib/helpers";
 import { cn } from "@/lib/utils";
-import { useReportMutations } from "@/services/hooks";
+import { useMinDateExportRawDataQuery, useReportMutations } from "@/services/hooks";
 
 export const ORawDataReportExport = ({
   selectedRows,
+  data,
 }: {
   selectedRows: RawDataReportListPage[];
+  data: RawDataReportListPage[];
 }) => {
   const { t } = useTranslation(["raw-data-report", "daily-report"]);
   const [valueExport, setValueExport] = React.useState<RawDataReportExportQueryParams>({
@@ -84,23 +87,42 @@ export const ORawDataReportExport = ({
     // TODO: wire up export API
     // console.log({ valueExport, exportFormat, dailyEnabled, monthlyEnabled, yearlyEnabled });
   };
+
+  const { data: MinDateDownload } = useMinDateExportRawDataQuery(
+    {
+      pointIds: data?.map((item) => Number(item.pointId)),
+    },
+    !!data?.length,
+  );
+
+  //
+  const minDate =
+    typeof MinDateDownload === "string"
+      ? parse(MinDateDownload, "yyyy-MM-dd HH:mm:ss.S", new Date())
+      : undefined;
+
   return (
     <div className={cn("mt-4 rounded-2xl bg-card p-4 shadow-sm space-y-8")}>
-      <div className="flex w-full gap-2">
+      <div className="flex w-full items-end gap-2">
         <ADatePicker
+          disabled={!MinDateDownload}
           label={t("daily-report:startDate")}
           selected={valueExport.dateFrom}
           onSelect={handleStartDateSelect}
-          disabledDay={{ after: valueExport.dateTo ?? today }}
+          disabledDay={{
+            before: minDate,
+            after: valueExport.dateTo ?? today,
+          }}
           calendarProps={{ toMonth: today }}
           classNames={{ wrapper: "flex-1 min-w-0" }}
           className="w-full"
           dateFormat="DISPLAY_WITH_WEEKDAY"
         />
 
-        <span className="flex h-10 w-6 items-center justify-center text-muted-foreground">～</span>
+        <span className="flex text-gray-400 h-9 w-7 items-center justify-center font-bold">～</span>
 
         <ADatePicker
+          disabled={!MinDateDownload}
           label={t("daily-report:endDate")}
           selected={valueExport.dateTo}
           onSelect={handleEndDateSelect}

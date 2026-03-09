@@ -59,7 +59,7 @@
       "popup": "Alarm Popup"
     },
     "reports": {
-      "root": "Reports",
+      "root": "Report",
       "dailyMonthlyYearly": "Daily/Monthly/Yearly",
       "rawData": "Raw Data Report",
       "demandData": "Demand Data Report"

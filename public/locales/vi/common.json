@@ -59,9 +59,9 @@
       "popup": "Cửa sổ cảnh báo"
     },
     "reports": {
-      "root": "Báo cáo / Sổ sách",
+      "root": "Báo cáo",
       "dailyMonthlyYearly": "Báo cáo/Biểu mẫu",
-      "rawData": "Báo cáo dữ liệu thô",
+      "rawData": "Dữ liệu thô",
       "demandData": "Báo cáo dữ liệu nhu cầu"
     },
     "graphic": {
