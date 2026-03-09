@@ -28,3 +28,5 @@ export * from "./daily-report.type";
 export * from "./report-demand.types";
 export * from "./database-construction.types";
 export * from "./control-settings.types";
+export * from "./surveillance-info.types";
+export * from "./surveillance-info-detail.types";

@@ -1,0 +1,52 @@
+{
+  "title": "Surveillance Info List",
+  "pointId": "Point ID",
+  "pointKind": "Point Type",
+  "pointName": "Point Name",
+  "surveillanceControl": "Surveillance Control",
+  "group": "Group",
+  "pointType": "Point Type",
+  "messages": {
+    "deleteSurveillancePointSuccess": "Deleted {{count}} surveillance point(s).",
+    "deleteNotSelected": "Please select a surveillance setting to delete.",
+    "deleteNotPointName": "Cannot delete {{delPointName}}",
+    "noSetUp": "No surveillance control is configured."
+  },
+  "detail": {
+    "title": "Surveillance Info Detail",
+    "invalidPointId": "Surveillance point was not found.",
+    "surveillanceRegister": "Surveillance Registration",
+    "pointInfo": {
+      "pointId": "Point ID",
+      "pointName": "Point Name",
+      "deviceName": "Device",
+      "measureType": "Measure Type"
+    },
+    "surveillanceTable": {
+      "title": "Surveillance Settings",
+      "select": "Select surveillance",
+      "surveillanceType": "Surveillance Type",
+      "surveillanceName": "Surveillance Name",
+      "desiredValue": "Desired Value",
+      "level1": "Level 1",
+      "level2": "Level 2",
+      "level3": "Level 3",
+      "level4": "Level 4",
+      "upperOccurrence": "Upper Occurrence",
+      "upperRecovery": "Upper Recovery",
+      "lowerOccurrence": "Lower Occurrence",
+      "lowerRecovery": "Lower Recovery",
+      "startTime": "Start Time",
+      "endTime": "End Time"
+    },
+    "alertTable": {
+      "title": "Alert History",
+      "outbreakTime": "Outbreak Time",
+      "demandAnticipation": "Demand Anticipation",
+      "alertValue": "Alert Value",
+      "alertType": "Alert Type",
+      "alertLevel": "Alert Level",
+      "restorationTime": "Restoration Time"
+    }
+  }
+}

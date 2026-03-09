@@ -1,0 +1,52 @@
+{
+  "title": "監視一覧",
+  "pointId": "ポイントID",
+  "pointKind": "ポイント種別",
+  "pointName": "ポイント名称",
+  "surveillanceControl": "監視制御",
+  "group": "グループ",
+  "pointType": "ポイント種別",
+  "messages": {
+    "deleteSurveillancePointSuccess": "{{count}}件の監視ポイントを削除しました。",
+    "deleteNotSelected": "削除する監視設定を選択してください。",
+    "deleteNotPointName": "{{delPointName}} を削除できません",
+    "noSetUp": "監視制御は設定されていません。"
+  },
+  "detail": {
+    "title": "監視詳細",
+    "invalidPointId": "監視ポイント情報が見つかりません。",
+    "surveillanceRegister": "監視登録",
+    "pointInfo": {
+      "pointId": "ポイントID",
+      "pointName": "ポイント名称",
+      "deviceName": "機器",
+      "measureType": "計測種類"
+    },
+    "surveillanceTable": {
+      "title": "監視設定一覧",
+      "select": "監視設定を選択",
+      "surveillanceType": "監視種別",
+      "surveillanceName": "監視名称",
+      "desiredValue": "目標値",
+      "level1": "軽注意報",
+      "level2": "重注意報",
+      "level3": "軽警報",
+      "level4": "重警報",
+      "upperOccurrence": "上限発生値",
+      "upperRecovery": "上限復旧値",
+      "lowerOccurrence": "下限発生値",
+      "lowerRecovery": "下限復旧値",
+      "startTime": "開始時刻",
+      "endTime": "終了時刻"
+    },
+    "alertTable": {
+      "title": "警報発生情報",
+      "outbreakTime": "発生時刻",
+      "demandAnticipation": "デマンド予想値",
+      "alertValue": "警報発生値",
+      "alertType": "警報タイプ",
+      "alertLevel": "警報レベル",
+      "restorationTime": "復旧時刻"
+    }
+  }
+}

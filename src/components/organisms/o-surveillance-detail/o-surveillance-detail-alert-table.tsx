@@ -1,0 +1,48 @@
+"use client";
+
+import React from "react";
+import { useTranslation } from "react-i18next";
+
+import { getOSurveillanceInfoDetailAlertColumns } from "./o-surveillance-detail-alert-columns";
+
+import type { SurveillanceDetailAlertHistory, SurveillanceDetailModeType } from "@/types";
+import type { ColumnDef } from "@tanstack/react-table";
+
+import { ATable } from "@/components/atoms/a-table";
+import { H6 } from "@/components/atoms/a-typography";
+import { useTable } from "@/hooks";
+
+interface Props {
+  mode: SurveillanceDetailModeType;
+}
+export const OSurveillanceInfoDetailAlertTable = ({ mode }: Props) => {
+  const { t } = useTranslation("surveillance-info");
+
+  const columns = React.useMemo<ColumnDef<SurveillanceDetailAlertHistory>[]>(
+    () => getOSurveillanceInfoDetailAlertColumns({ t, mode }),
+    [t, mode],
+  );
+
+  const { table } = useTable<SurveillanceDetailAlertHistory>({
+    data: [],
+    columns,
+    pageCount: 1,
+    getRowId: (_, index) => `alert-${index}`,
+    shallow: false,
+    clearOnDefault: true,
+  });
+
+  return (
+    <div className="col-span-1 @5xl:col-span-6 flex flex-col gap-2">
+      <H6 className="text-slate-900">{t("detail.alertTable.title")}</H6>
+      <div className="w-full min-h-0 @5xl:min-h-[252px]">
+        <ATable
+          table={table}
+          // getRowStyle={(row) => ({
+          //   backgroundColor: row.original.backgroundColor || undefined,
+          // })}
+        />
+      </div>
+    </div>
+  );
+};

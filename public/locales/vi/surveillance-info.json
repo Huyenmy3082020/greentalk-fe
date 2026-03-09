@@ -1,0 +1,53 @@
+{
+  "title": "Danh sách giám sát",
+  "pointId": "ID điểm",
+  "pointKind": "Loại điểm",
+  "pointName": "Tên điểm",
+  "surveillanceControl": "Điều khiển giám sát",
+  "group": "Nhóm",
+  "pointType": "Loại điểm",
+  "messages": {
+    "deleteSurveillancePointSuccess": "Đã xóa {{count}} điểm giám sát.",
+    "deleteNotSelected": "Vui lòng chọn một cài đặt giám sát để xóa.",
+    "deleteNotPointName": "Không thể xóa {{delPointName}}",
+    "noSetUp": "Chưa thiết lập điều khiển giám sát."
+  },
+
+  "detail": {
+    "title": "Thông tin giám sát chi tiết",
+    "invalidPointId": "Không tìm thấy thông tin điểm giám sát.",
+    "surveillanceRegister": "Đăng ký giám sát",
+    "pointInfo": {
+      "pointId": "ID điểm",
+      "pointName": "Tên điểm",
+      "deviceName": "Thiết bị",
+      "measureType": "Loại đo"
+    },
+    "surveillanceTable": {
+      "title": "Danh sách cài đặt giám sát",
+      "select": "Chọn giám sát",
+      "surveillanceType": "Loại giám sát",
+      "surveillanceName": "Tên giám sát",
+      "desiredValue": "Giá trị mục tiêu",
+      "level1": "Cấp độ 1",
+      "level2": "Cấp độ 2",
+      "level3": "Cấp độ 3",
+      "level4": "Cấp độ 4",
+      "upperOccurrence": "Ngưỡng trên phát sinh",
+      "upperRecovery": "Ngưỡng trên phục hồi",
+      "lowerOccurrence": "Ngưỡng dưới phát sinh",
+      "lowerRecovery": "Ngưỡng dưới phục hồi",
+      "startTime": "Thời gian bắt đầu",
+      "endTime": "Thời gian kết thúc"
+    },
+    "alertTable": {
+      "title": "Lịch sử phát sinh cảnh báo",
+      "outbreakTime": "Thời điểm phát sinh",
+      "demandAnticipation": "Giá trị dự báo demand",
+      "alertValue": "Giá trị cảnh báo",
+      "alertType": "Loại cảnh báo",
+      "alertLevel": "Mức cảnh báo",
+      "restorationTime": "Thời điểm phục hồi"
+    }
+  }
+}

@@ -9,8 +9,8 @@ import type { CyclePattern, CyclePatternRequest } from "@/types";
 import type { ColumnDef } from "@tanstack/react-table";
 import type { UseQueryStatesKeysMap, UseQueryStatesReturn } from "nuqs";
 
-import { ATable, type ATableRowAction } from "@/components/atoms/a-table";
-import { useTable } from "@/hooks/use-table";
+import { ATable, type ATableRowsAction } from "@/components/atoms/a-table";
+import { useTable } from "@/hooks";
 interface OCyclePatternTableProps {
   data: CyclePattern[];
   isLoading: boolean;
@@ -25,7 +25,7 @@ export const OCyclePatternListTable = ({
 }: OCyclePatternTableProps) => {
   const { t } = useTranslation("cycle-pattern");
 
-  const [rowsAction, setRowsAction] = React.useState<ATableRowAction<CyclePattern> | null>(null);
+  const [rowsAction, setRowsAction] = React.useState<ATableRowsAction<CyclePattern> | null>(null);
   const columns = React.useMemo<ColumnDef<CyclePattern>[]>(
     () => getCyclePatternTableColumn({ t, setRowsAction }),
     [t],

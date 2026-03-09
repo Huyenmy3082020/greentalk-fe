@@ -50,6 +50,11 @@ export const API_ENDPOINTS = {
     BULK_DELETE_SETTINGS: "/point-control/settings/bulk-delete",
     CONFIRM_PRIORITY: "/point-control/settings/confirm-priority",
   },
+  SURVEILLANCE_INFO: {
+    GET_LIST: "/surveillance/search",
+    DELETE: (surveillanceId: string) => `/surveillance/delete/${surveillanceId}`,
+    GET_DETAIL: (surveillanceId?: string) => `/surveillance/detail/${surveillanceId}`,
+  },
   USER: {
     GET_LIST: "/user/search",
     GET_DETAIL: (id: string) => `/user/detail/${id}`,

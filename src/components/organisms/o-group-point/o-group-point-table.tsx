@@ -9,8 +9,8 @@ import { OGroupPointDelete } from "./o-group-point-delete";
 import type { PointGroupInfoResponse } from "@/types";
 import type { ColumnDef } from "@tanstack/react-table";
 
-import { ATable, type ATableRowAction } from "@/components/atoms/a-table";
-import { useTable } from "@/hooks/use-table";
+import { ATable, type ATableRowsAction } from "@/components/atoms/a-table";
+import { useTable } from "@/hooks";
 import { ROUTES } from "@/lib/configs";
 import {
   usePointGroupMainGroupsQuery,
@@ -28,7 +28,7 @@ export const OPointGroupTable = () => {
   const { data: mainGroups } = usePointGroupMainGroupsQuery();
 
   const [rowsAction, setRowsAction] =
-    React.useState<ATableRowAction<PointGroupInfoResponse> | null>(null);
+    React.useState<ATableRowsAction<PointGroupInfoResponse> | null>(null);
 
   const navigate = useNavigate();
   const columns = React.useMemo<ColumnDef<PointGroupInfoResponse>[]>(

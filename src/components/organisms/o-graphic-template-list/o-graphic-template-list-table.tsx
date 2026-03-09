@@ -8,7 +8,7 @@ import { OGraphicTemplateDeleteDialog } from "./o-graphic-template-delete-dialog
 import type { GraphicTemplate } from "@/types/graphic-template";
 import type { ColumnDef } from "@tanstack/react-table";
 
-import { ATable, type ATableRowAction } from "@/components/atoms/a-table";
+import { ATable, type ATableRowsAction } from "@/components/atoms/a-table";
 import { useTable } from "@/hooks/use-table";
 
 type OGraphicTemplateListTableProps = {
@@ -17,7 +17,9 @@ type OGraphicTemplateListTableProps = {
 };
 export const OGraphicTemplateListTable = ({ isLoading, data }: OGraphicTemplateListTableProps) => {
   const { t } = useTranslation("graphic-template");
-  const [rowsAction, setRowsAction] = React.useState<ATableRowAction<GraphicTemplate> | null>(null);
+  const [rowsAction, setRowsAction] = React.useState<ATableRowsAction<GraphicTemplate> | null>(
+    null,
+  );
   const columns = React.useMemo<ColumnDef<GraphicTemplate>[]>(
     () => getOGraphicTemplateColumn({ t, setRowsAction }),
     [t],

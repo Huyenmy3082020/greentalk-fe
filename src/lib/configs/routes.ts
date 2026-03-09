@@ -84,8 +84,11 @@ const PointGroupSettingsEditPage = lazy(
 const UserListPage = lazy(() => import("@/app/dashboard/utility/user-list/page"));
 const UserEditPage = lazy(() => import("@/app/dashboard/utility/user-list/edit"));
 
-const MonitoringSettingsPage = lazy(
-  () => import("@/app/dashboard/utility/monitoring-settings/page"),
+const SurveillanceInfoListPage = lazy(
+  () => import("@/app/dashboard/utility/surveillance-info-list/page"),
+);
+const SurveillanceInfoDetailPage = lazy(
+  () => import("@/app/dashboard/utility/surveillance-info-list/detail"),
 );
 const MonitoringControlSettingsPage = lazy(
   () => import("@/app/dashboard/utility/point-control-list/page"),
@@ -205,7 +208,8 @@ export const ROUTES = {
       POINT_GROUP_CONNECT: "/utility/pointGroupList/pointGroupConnect",
       USER_LIST: "/utility/userList",
       USER_EDIT: "/utility/userList/userEdit",
-      MONITORING_SETTINGS: "/utility/surveillanceInfoList",
+      SURVEILLANCE_INFO_LIST: "/utility/surveillanceInfoList",
+      SURVEILLANCE_INFO_DETAIL: "/utility/surveillanceInfoDetail",
       POINT_CONTROL_LIST: "/utility/pointControlList",
       POINT_CONTROL_DETAIL: "/utility/pointControlList/pointControlDetail",
       DATABASE_CONSTRUCTION: "/utility/gtEditorFileLoader",
@@ -618,10 +622,21 @@ export const dashboardRouteConfig: RouteConfig[] = [
       {
         id: 99960,
         menuId: 999,
-        path: ROUTES.DASHBOARD.UTILITY.MONITORING_SETTINGS,
+        path: ROUTES.DASHBOARD.UTILITY.SURVEILLANCE_INFO_LIST,
         title: "sidebar.utility.monitoringSettings",
+        breadcrumbTitle: "breadcrumb.utility.surveillanceInfoList",
         showInSidebar: true,
-        component: MonitoringSettingsPage,
+        component: SurveillanceInfoListPage,
+        children: [
+          {
+            id: 99961,
+            menuId: 999,
+            path: ROUTES.DASHBOARD.UTILITY.SURVEILLANCE_INFO_DETAIL,
+            breadcrumbTitle: "breadcrumb.utility.surveillanceInfoDetail",
+            showInSidebar: false,
+            component: SurveillanceInfoDetailPage,
+          },
+        ],
       },
       {
         id: 99970,

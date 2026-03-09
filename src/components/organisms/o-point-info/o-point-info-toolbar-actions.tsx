@@ -2,7 +2,7 @@ import * as React from "react";
 import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router";
 
-import type { ATableRowAction } from "@/components/atoms/a-table";
+import type { ATableRowsAction } from "@/components/atoms/a-table";
 import type { PointInfo, PointInfoListRequest } from "@/types";
 import type { Table } from "@tanstack/react-table";
 
@@ -16,7 +16,7 @@ interface Props {
   openFilter: boolean;
   filter: PointInfoListRequest;
   onOpenFilter: React.Dispatch<React.SetStateAction<boolean>>;
-  onRowsAction: (action: ATableRowAction<PointInfo>) => void;
+  onRowsAction: (action: ATableRowsAction<PointInfo>) => void;
   setFilter: (filter: PointInfoListRequest) => void;
 }
 

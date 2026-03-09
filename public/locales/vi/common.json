@@ -125,7 +125,9 @@
       "pointInfoUpdate": "Cập nhật điểm",
       "cyclePatternList": "Danh sách mẫu chu kỳ",
       "cyclePatternCreate": "Đăng ký mẫu chu kỳ",
-      "cyclePatternEdit": "Chỉnh sửa mẫu chu kỳ"
+      "cyclePatternEdit": "Chỉnh sửa mẫu chu kỳ",
+      "surveillanceInfoList": "Danh sách giám sát",
+      "surveillanceInfoDetail": "Thông tin giám sát chi tiết"
     }
   },
   "header": {

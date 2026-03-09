@@ -10,8 +10,8 @@ import { ODeviceToolbarActions } from "./o-device-toolbar-actions";
 import type { DeviceFilterQuery, Device } from "@/types";
 import type { ColumnDef } from "@tanstack/react-table";
 
-import { ATable, type ATableRowAction } from "@/components/atoms/a-table";
-import { useTable } from "@/hooks/use-table";
+import { ATable, type ATableRowsAction } from "@/components/atoms/a-table";
+import { useTable } from "@/hooks";
 import { ROUTES } from "@/lib/configs";
 
 interface ODeviceTableProps {
@@ -25,7 +25,7 @@ export const ODeviceTable = ({ filter, setFilter, data, isLoading }: ODeviceTabl
   const navigate = useNavigate();
   const [showFilter, setShowFilter] = React.useState(false);
 
-  const [rowsAction, setRowsAction] = React.useState<ATableRowAction<Device> | null>(null);
+  const [rowsAction, setRowsAction] = React.useState<ATableRowsAction<Device> | null>(null);
   const columns = React.useMemo<ColumnDef<Device>[]>(
     () => getODeviceTableColumn({ t, setRowsAction }),
     [t],
