@@ -39,7 +39,6 @@ export const OPointControlDetailSettingTable = ({
   const [selectedId, setSelectedId] = React.useState<string>(data[0]?.id ?? "");
   const [orderedData, setOrderedData] = React.useState<ControlSettingRow[]>(data);
 
-  /** Sync local state when prop data changes */
   React.useEffect(() => {
     setOrderedData(data);
   }, [data]);
@@ -76,6 +75,7 @@ export const OPointControlDetailSettingTable = ({
     () =>
       getControlSettingColumn({
         t,
+        totalRows: orderedData.length,
         selectedId,
         onSelect: (row) => setSelectedId(row.id),
         onEdit: () => {},
@@ -84,7 +84,7 @@ export const OPointControlDetailSettingTable = ({
         onDelete: (row) => onDelete?.(row.id),
       }),
 
-    [t, selectedId, onDelete],
+    [t, selectedId, onDelete, orderedData.length],
   );
 
   const { table } = useTable<ControlSettingRow>({
@@ -106,8 +106,8 @@ export const OPointControlDetailSettingTable = ({
   };
 
   /**
-   * Description: Submit current priority order.
-   * Logs the payload to console and calls the mutation callback.
+   * Description: Builds the priority payload from current row order and submits it via the mutation callback.
+   * @returns {void}
    */
   const handleConfirmPriority = () => {
     const payload = orderedData.map((row, index) => ({

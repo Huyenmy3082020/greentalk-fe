@@ -104,12 +104,10 @@ export const OPointControlDetail = () => {
   const [searchParams] = useSearchParams();
   const pointId = searchParams.get("pid") ?? "";
 
-  /** Queries — fallback to mock data when API is unavailable */
   const detailQuery = useControlDetailQuery(pointId);
   const monitoringQuery = useControlMonitoringQuery(pointId);
   const settingsQuery = useControlSettingsQuery(pointId);
 
-  /** Mutations */
   const {
     deleteSetting,
     bulkDeleteSettings,
@@ -118,7 +116,6 @@ export const OPointControlDetail = () => {
     isConfirmingPriority,
   } = useControlDetailMutations(pointId);
 
-  /** Fallback to mock data when API data is not available */
   const pointInfo = detailQuery.data ?? MOCK_POINT_INFO;
   const monitoringData =
     monitoringQuery.data.length > 0 ? monitoringQuery.data : MOCK_MONITORING_DATA;
@@ -129,26 +126,28 @@ export const OPointControlDetail = () => {
   };
 
   return (
-    <div className="flex flex-col gap-6">
-      {/* Row 1: Info card + Monitoring table side by side */}
-      <div className="flex flex-col gap-6 lg:flex-row">
-        <div className="lg:w-[380px] lg:shrink-0">
+    <div className="flex flex-col gap-4 md:gap-6">
+      {/* Row 1: Info card + Monitoring table — stacked on mobile, side by side from tablet */}
+      <div className="flex flex-col gap-4 md:flex-row md:gap-6">
+        <div className="w-full md:w-[320px] md:shrink-0 lg:w-[380px]">
           <OPointControlDetailInfo pointInfo={pointInfo} />
         </div>
-        <div className="flex-1">
+        <div className="min-w-0 flex-1">
           <OPointControlDetailMonitoring data={monitoringData} totalCount={9} currentCount={12} />
         </div>
       </div>
 
       {/* Row 2: Setting list table */}
-      <OPointControlDetailSettingTable
-        data={settingsData}
-        onDelete={deleteSetting}
-        onBulkDelete={bulkDeleteSettings}
-        onConfirmPriority={confirmPriority}
-        isBulkDeleting={isBulkDeleting}
-        isConfirmingPriority={isConfirmingPriority}
-      />
+      <div className="min-w-0 overflow-x-auto">
+        <OPointControlDetailSettingTable
+          data={settingsData}
+          onDelete={deleteSetting}
+          onBulkDelete={bulkDeleteSettings}
+          onConfirmPriority={confirmPriority}
+          isBulkDeleting={isBulkDeleting}
+          isConfirmingPriority={isConfirmingPriority}
+        />
+      </div>
 
       {/* Footer: Back to list button */}
       <div className="flex justify-end">

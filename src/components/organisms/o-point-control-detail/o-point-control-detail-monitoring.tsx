@@ -110,7 +110,7 @@ export const OPointControlDetailMonitoring = ({
 
   return (
     <div className="flex flex-1 flex-col gap-2">
-      <div className="flex items-center gap-2">
+      <div className="flex items-center justify-between gap-2">
         <H6 className="text-slate-900">{t("monitoring.title")}</H6>
         {hasData && (
           <H6 className="text-slate-900">
