@@ -101,9 +101,7 @@ export function getOPointGroupTableColumn({
       header: ({ column }) => (
         <ATableColumnHeader column={column} label={t("registeredPointCount")} />
       ),
-      cell: ({ row }) => (
-        <Body2>{row.original.registerPointNumber || TABLE_CONFIG.cellEmpty}</Body2>
-      ),
+      cell: ({ row }) => <Body2>{row.original.registerPointNumber}</Body2>,
     },
 
     {
