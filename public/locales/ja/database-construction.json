@@ -1,0 +1,20 @@
+{
+  "downloadSection": {
+    "title": "データベース構築ファイルダウンロード",
+    "createFile": "ファイル作成"
+  },
+  "uploadSection": {
+    "title": "データベース構築ファイルアップロード",
+    "selectFile": "データベース構築",
+    "selectFileHighlight": "ファイル選択",
+    "acceptedFormat": "db_products.gt",
+    "upload": "アップロード"
+  },
+  "historySection": {
+    "title": "データベース構築ファイル反映履歴",
+    "uploadedAt": "アップロード日時",
+    "processedAt": "処理日時",
+    "result": "処理結果",
+    "noHistory": "ファイル反映履歴がありません。"
+  }
+}

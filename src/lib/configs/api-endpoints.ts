@@ -160,4 +160,10 @@ export const API_ENDPOINTS = {
     SEARCH_DEMAND_DATA: "/demand-data-report/search",
     DOWNLOAD_DEMAND_DATA: "/demand-data-report/export",
   },
+  DATABASE_CONSTRUCTION: {
+    GET_HISTORY: "/gt-editor/history",
+    CREATE_FILE: "/gt-editor/create",
+    UPLOAD_FILE: "/gt-editor/upload",
+    UPDATE: "/gt-editor/update",
+  },
 } as const;

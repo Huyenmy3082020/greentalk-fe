@@ -207,4 +207,7 @@ export const QUERY_KEYS = {
   REPORT_DEMAND: {
     SEARCH_DEMAND_DATA: (groupId?: string) => ["report", "search-demand-data", groupId] as const,
   },
+  DATABASE_CONSTRUCTION: {
+    GET_HISTORY: ["database-construction", "history"] as const,
+  },
 } as const;

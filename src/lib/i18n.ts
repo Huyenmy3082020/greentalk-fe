@@ -30,6 +30,7 @@ i18n
       "alarm-popup",
       "graphic",
       "management-graph",
+      "database-construction",
     ],
     defaultNS: "common",
     backend: {

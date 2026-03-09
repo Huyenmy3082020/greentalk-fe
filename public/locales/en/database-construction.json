@@ -1,0 +1,20 @@
+{
+  "downloadSection": {
+    "title": "Database Construction File Download",
+    "createFile": "Create File"
+  },
+  "uploadSection": {
+    "title": "Database Construction File Upload",
+    "selectFile": "Database Construction",
+    "selectFileHighlight": "Select File",
+    "acceptedFormat": "db_products.gt",
+    "upload": "Upload"
+  },
+  "historySection": {
+    "title": "Database Construction File Reflection History",
+    "uploadedAt": "Upload Date/Time",
+    "processedAt": "Processing Date/Time",
+    "result": "Processing Result",
+    "noHistory": "No file reflection history available."
+  }
+}
