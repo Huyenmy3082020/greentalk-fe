@@ -136,7 +136,9 @@ const TreeGroupTrigger = React.forwardRef<HTMLButtonElement, TreeGroupTriggerPro
           <motion.span
             className={cn(
               "flex h-5 w-5 items-center justify-center rounded-full border-2 transition-colors",
-              isOpen ? "border-destructive text-destructive" : "border-green-500 text-green-500",
+              isOpen
+                ? "border-destructive text-destructive"
+                : "border-tree-expand text-tree-expand",
             )}
             animate={{ rotate: isOpen ? 180 : 0 }}
             transition={{ duration: 0.2 }}
@@ -336,7 +338,7 @@ const TreeNode = React.forwardRef<HTMLDivElement, TreeNodeProps>(
                     "ml-0.5 flex h-4 w-4 items-center justify-center rounded-sm border transition-colors",
                     isOpen
                       ? "border-destructive text-destructive"
-                      : "border-green-500 text-green-500",
+                      : "border-tree-expand text-tree-expand",
                   )}
                 >
                   <AnimatePresence mode="wait" initial={false}>

@@ -103,6 +103,12 @@
   --color-alarm-3: var(--alarm-3);
   --color-alarm-4: var(--alarm-4);
 
+  --color-normal: var(--normal);
+  --color-failed: var(--failed);
+
+  /* Tree colors */
+  --color-tree-expand: var(--tree-expand);
+
   /* ============================================
      TYPOGRAPHY
      ============================================
