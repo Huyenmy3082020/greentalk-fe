@@ -53,6 +53,7 @@ export const ODemandDataReportSearch = ({
           wrapper: "w-fit",
         }}
         className="w-[300px]"
+        size={"md"}
         clearable
       />
       <AButton className="h-full" onClick={onSearch}>

@@ -10,7 +10,7 @@
   "startDate": "Start Date",
   "endDate": "End Date",
   "fileFormat": "File Format",
-  "fileOutput": "File Output",
+  "fileOutput": "File Export",
   "pdf": "PDF",
   "csv": "CSV",
   "daily": "Daily",
@@ -22,7 +22,7 @@
   "allGroups": "All groups",
   "noPointsSelected": "No points selected",
   "validation": {
-    "selectPoints": "Please select the points to export.",
-    "selectReportType": "Please select the report to export."
+    "selectPoints": "Select the points to output.",
+    "selectReportType": "Select the report to output."
   }
 }
