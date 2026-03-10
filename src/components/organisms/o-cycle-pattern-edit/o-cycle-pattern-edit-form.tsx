@@ -38,7 +38,18 @@ export const OCyclePatternEditForm = () => {
       },
       {
         onSuccess: ({ data }) => {
-          setParams({ cid: data.cyclePatternId?.toString() ?? "" });
+          const cyclePatternId = data.cyclePatternId?.toString();
+          if (!cyclePatternId) return;
+
+          setParams(
+            {
+              cid: cyclePatternId,
+            },
+            {
+              shallow: false,
+              history: "replace",
+            },
+          );
         },
       },
     );
