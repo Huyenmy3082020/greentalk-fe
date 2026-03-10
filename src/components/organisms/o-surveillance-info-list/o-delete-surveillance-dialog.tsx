@@ -3,29 +3,25 @@ import type { SurveillanceInfo } from "@/types";
 import { MConfirmDeleteDialog } from "@/components/molecules/m-dialog/m-confirm-delete-dialog";
 import { useSurveillanceInfoMutations } from "@/services/hooks";
 
-interface ODeleteSurveillanceDialogProps {
+interface Props {
   open?: boolean;
   onOpenChange?: (open: boolean) => void;
   surveillance?: SurveillanceInfo;
 }
 
-export const ODeleteSurveillanceDialog = ({
-  open,
-  surveillance,
-  onOpenChange,
-}: ODeleteSurveillanceDialogProps) => {
-  const { remove, isDeleting } = useSurveillanceInfoMutations();
+export const ODeleteSurveillanceDialog = ({ open, surveillance, onOpenChange }: Props) => {
+  const { removeSurveillance, isSurveillanceDeleting } = useSurveillanceInfoMutations();
 
   const handleDelete = async () => {
     if (!surveillance?.id) return;
-    remove(surveillance.id);
+    await removeSurveillance(surveillance.id);
     onOpenChange?.(false);
   };
 
   return (
     <MConfirmDeleteDialog
       open={open}
-      isLoading={isDeleting}
+      isLoading={isSurveillanceDeleting}
       onOpenChange={onOpenChange}
       onDelete={handleDelete}
     />

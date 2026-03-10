@@ -2,20 +2,16 @@ import type { ColumnDef } from "@tanstack/react-table";
 import type { TFunction } from "i18next";
 
 import { ATableColumnHeader } from "@/components/atoms/a-table";
-import {
-  SurveillanceDetailMode,
-  type SurveillanceDetailAlertHistory,
-  type SurveillanceDetailModeType,
-} from "@/types";
+import { type SurveillanceDetail, type SurveillanceDetailAlertHistory } from "@/types";
 
 interface Props {
   t: TFunction;
-  mode: SurveillanceDetailModeType;
+  detail?: SurveillanceDetail;
 }
 
 export const getOSurveillanceInfoDetailAlertColumns = ({
   t,
-  mode,
+  detail,
 }: Props): ColumnDef<SurveillanceDetailAlertHistory>[] => {
   const columns: ColumnDef<SurveillanceDetailAlertHistory>[] = [
     {
@@ -31,7 +27,7 @@ export const getOSurveillanceInfoDetailAlertColumns = ({
     },
   ];
 
-  if (mode === SurveillanceDetailMode.DEMAND) {
+  if (detail?.demandFlg === 1) {
     columns.push(
       {
         id: "demandAnticipationValue",

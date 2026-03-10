@@ -7,4 +7,5 @@ export type ATreeItem = {
 
 export type ATreeProps = {
   items: ATreeItem[];
+  className?: string;
 };

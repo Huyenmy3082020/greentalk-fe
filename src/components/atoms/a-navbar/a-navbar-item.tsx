@@ -29,7 +29,7 @@ export function NavItem({ route }: NavItemProps) {
 
   const Icon = route.icon;
 
-  const title = useMemo(() => t(route.title ?? ""), [t, route.title]);
+  const sidebarTitle = useMemo(() => t(route.sidebarTitle ?? ""), [t, route.sidebarTitle]);
 
   const handleClick = (e: React.MouseEvent<HTMLButtonElement>) => {
     if (isMobile) {
@@ -49,7 +49,7 @@ export function NavItem({ route }: NavItemProps) {
         <SidebarMenuItem>
           <CollapsibleTrigger asChild>
             <SidebarMenuButton
-              tooltip={title}
+              tooltip={sidebarTitle}
               className={cn(
                 "h-10! transition-all text-base font-bold cursor-pointer",
                 "group-data-[collapsible=icon]:size-10!",
@@ -66,7 +66,7 @@ export function NavItem({ route }: NavItemProps) {
                   })}
                 />
               )}
-              <span className={cn("whitespace-nowrap")}>{title}</span>
+              <span className={cn("whitespace-nowrap")}>{sidebarTitle}</span>
               <ChevronRight
                 className={cn(
                   "size-6! ml-auto transition-transform duration-200",
@@ -97,7 +97,7 @@ export function NavItem({ route }: NavItemProps) {
                             "text-primary": isChildActive,
                           })}
                         >
-                          {t(child.title ?? "")}
+                          {t(child.sidebarTitle ?? "")}
                         </span>
                       </Link>
                     </SidebarMenuSubButton>
@@ -115,7 +115,7 @@ export function NavItem({ route }: NavItemProps) {
     <SidebarMenuItem>
       <SidebarMenuButton
         asChild
-        tooltip={title}
+        tooltip={sidebarTitle}
         isActive={isActive}
         className={cn(
           "h-10! transition-colors font-bold",
@@ -124,7 +124,7 @@ export function NavItem({ route }: NavItemProps) {
       >
         <Link to={route.path}>
           {Icon && <Icon className="size-6" />}
-          <span>{title}</span>
+          <span>{sidebarTitle}</span>
           {route.badge && !isCollapsed && (
             <Badge
               variant="secondary"

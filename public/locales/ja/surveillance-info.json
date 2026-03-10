@@ -13,12 +13,11 @@
     "noSetUp": "監視制御は設定されていません。"
   },
   "detail": {
-    "title": "監視詳細",
-    "invalidPointId": "監視ポイント情報が見つかりません。",
+    "title": "監視ポイント情報",
     "surveillanceRegister": "監視登録",
     "pointInfo": {
-      "pointId": "ポイントID",
-      "pointName": "ポイント名称",
+      "pointId": "ID",
+      "pointName": "名称",
       "deviceName": "機器",
       "measureType": "計測種類"
     },
@@ -37,15 +36,18 @@
       "lowerOccurrence": "下限発生値",
       "lowerRecovery": "下限復旧値",
       "startTime": "開始時刻",
-      "endTime": "終了時刻"
+      "endTime": "終了時刻",
+      "demandType": "デマンド種別"
     },
     "alertTable": {
       "title": "警報発生情報",
       "outbreakTime": "発生時刻",
+      "alertType": "警報タイプ",
+
+      "alertLevel": "警報レベル",
+
       "demandAnticipation": "デマンド予想値",
       "alertValue": "警報発生値",
-      "alertType": "警報タイプ",
-      "alertLevel": "警報レベル",
       "restorationTime": "復旧時刻"
     }
   }

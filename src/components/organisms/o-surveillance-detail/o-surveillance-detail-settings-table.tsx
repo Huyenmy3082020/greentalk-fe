@@ -2,48 +2,56 @@
 
 import React from "react";
 import { useTranslation } from "react-i18next";
+import { useNavigate } from "react-router";
 
+import { ODeleteSurveillanceDetailDialog } from "./o-delete-surveillance-detail-dialog";
 import { getOSurveillanceDetailSettingsColumns } from "./o-surveillance-detail-settings-columns";
 
-import type { SurveillanceDetailModeType, SurveillanceDetailSettings } from "@/types";
+import type { SurveillanceDetail, SurveillanceDetailSettings } from "@/types";
 import type { ColumnDef } from "@tanstack/react-table";
 
 import { AButton } from "@/components/atoms/a-button";
-import { ATable } from "@/components/atoms/a-table";
+import { ATable, type ATableRowAction } from "@/components/atoms/a-table";
 import { H6 } from "@/components/atoms/a-typography";
 import { useTable } from "@/hooks";
+import { ROUTES } from "@/lib/configs";
 
 interface Props {
-  mode: SurveillanceDetailModeType;
+  isLoading?: boolean;
+  detail?: SurveillanceDetail;
   selectSurveillance: SurveillanceDetailSettings | null;
   setSelectSurveillance: React.Dispatch<React.SetStateAction<SurveillanceDetailSettings | null>>;
 }
 
 export const OSurveillanceSettingsTable = ({
-  mode,
+  detail,
+  isLoading,
   selectSurveillance,
   setSelectSurveillance,
 }: Props) => {
+  const navigate = useNavigate();
   const { t } = useTranslation("surveillance-info");
-  const minTableWidth = React.useMemo(() => {
-    if (mode === "demand") return "min-w-[1180px]";
-    if (mode === "analog") return "min-w-[1040px]";
-    return "min-w-[920px]";
-  }, [mode]);
+  const [rowAction, setRowAction] =
+    React.useState<ATableRowAction<SurveillanceDetailSettings> | null>(null);
 
   const columns = React.useMemo<ColumnDef<SurveillanceDetailSettings>[]>(
     () =>
       getOSurveillanceDetailSettingsColumns({
         t,
-        mode,
+        detail,
         selectRow: selectSurveillance,
         onSelectRow: setSelectSurveillance,
+        setRowAction,
       }),
-    [t, mode, selectSurveillance, setSelectSurveillance],
+    [t, detail, selectSurveillance, setSelectSurveillance],
   );
 
+  const handleNavigateTermInfo = () => {
+    navigate(ROUTES.DASHBOARD.UTILITY.SURVEILLANCE_TERM_INFO);
+  };
+
   const { table } = useTable<SurveillanceDetailSettings>({
-    data: [],
+    data: detail?.surveillanceInfoDetailBeanList ?? [],
     columns,
     pageCount: 1,
     getRowId: (row) => String(row.surveillanceId),
@@ -55,14 +63,17 @@ export const OSurveillanceSettingsTable = ({
     <div className="flex flex-col gap-2">
       <div className="flex justify-between items-end">
         <H6 className="text-foreground">{t("detail.surveillanceTable.title")}</H6>
-        <AButton className="">{t("detail.surveillanceRegister")}</AButton>
+        <AButton onClick={handleNavigateTermInfo}>{t("detail.surveillanceRegister")}</AButton>
       </div>
-      <ATable
-        table={table}
-        className={minTableWidth}
-        // getRowClassName={(row) =>
-        //   row.original.periodGroupId === selectedPeriodGroupId ? "bg-green-50/60" : ""
-        // }
+      <ATable table={table} isLoading={isLoading} />
+      <ODeleteSurveillanceDetailDialog
+        detail={detail}
+        open={rowAction?.variant === "delete"}
+        detailSettings={rowAction?.row.original}
+        onOpenChange={() => setRowAction(null)}
+        onSuccess={() => {
+          setSelectSurveillance(null);
+        }}
       />
     </div>
   );

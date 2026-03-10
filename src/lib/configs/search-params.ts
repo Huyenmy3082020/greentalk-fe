@@ -25,6 +25,10 @@ export const searchParams = {
   status: parseAsString.withDefault(""),
   /** Graphic ID */
   grid: parseAsString.withDefault(""),
+  /** Surveillance ID */
+  suid: parseAsString.withDefault(""),
+  /** Period Group Id */
+  pgid: parseAsString.withDefault(""),
 };
 
 export type SearchParamKey = keyof typeof searchParams;

@@ -5,7 +5,7 @@ import { useTranslation } from "react-i18next";
 
 import { getOSurveillanceInfoDetailAlertColumns } from "./o-surveillance-detail-alert-columns";
 
-import type { SurveillanceDetailAlertHistory, SurveillanceDetailModeType } from "@/types";
+import type { SurveillanceDetail, SurveillanceDetailAlertHistory } from "@/types";
 import type { ColumnDef } from "@tanstack/react-table";
 
 import { ATable } from "@/components/atoms/a-table";
@@ -13,18 +13,20 @@ import { H6 } from "@/components/atoms/a-typography";
 import { useTable } from "@/hooks";
 
 interface Props {
-  mode: SurveillanceDetailModeType;
+  data?: SurveillanceDetailAlertHistory[];
+  detail?: SurveillanceDetail;
+  isLoading?: boolean;
 }
-export const OSurveillanceInfoDetailAlertTable = ({ mode }: Props) => {
+export const OSurveillanceInfoDetailAlertTable = ({ detail, data, isLoading }: Props) => {
   const { t } = useTranslation("surveillance-info");
 
   const columns = React.useMemo<ColumnDef<SurveillanceDetailAlertHistory>[]>(
-    () => getOSurveillanceInfoDetailAlertColumns({ t, mode }),
-    [t, mode],
+    () => getOSurveillanceInfoDetailAlertColumns({ t, detail }),
+    [t, detail],
   );
 
   const { table } = useTable<SurveillanceDetailAlertHistory>({
-    data: [],
+    data: data ?? [],
     columns,
     pageCount: 1,
     getRowId: (_, index) => `alert-${index}`,
@@ -37,10 +39,12 @@ export const OSurveillanceInfoDetailAlertTable = ({ mode }: Props) => {
       <H6 className="text-slate-900">{t("detail.alertTable.title")}</H6>
       <div className="w-full min-h-0 @5xl:min-h-[252px]">
         <ATable
+          isLoading={isLoading}
           table={table}
-          // getRowStyle={(row) => ({
-          //   backgroundColor: row.original.backgroundColor || undefined,
-          // })}
+          getRowStyle={(row) => ({
+            backgroundColor:
+              row.original.alertRestorationTime === null ? row.original.bgcolor : undefined,
+          })}
         />
       </div>
     </div>

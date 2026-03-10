@@ -14,40 +14,41 @@
   },
 
   "detail": {
-    "title": "Thông tin giám sát chi tiết",
-    "invalidPointId": "Không tìm thấy thông tin điểm giám sát.",
+    "title": "Thông tin điểm giám sát",
     "surveillanceRegister": "Đăng ký giám sát",
     "pointInfo": {
-      "pointId": "ID điểm",
-      "pointName": "Tên điểm",
+      "pointId": "ID",
+      "pointName": "Tên",
       "deviceName": "Thiết bị",
-      "measureType": "Loại đo"
+      "measureType": "Loại đo lường"
     },
     "surveillanceTable": {
-      "title": "Danh sách cài đặt giám sát",
+      "title": "Danh sách thiết lập giám sát",
       "select": "Chọn giám sát",
-      "surveillanceType": "Loại giám sát",
+      "surveillanceType": "Phân loại giám sát",
       "surveillanceName": "Tên giám sát",
       "desiredValue": "Giá trị mục tiêu",
       "level1": "Cấp độ 1",
       "level2": "Cấp độ 2",
       "level3": "Cấp độ 3",
       "level4": "Cấp độ 4",
-      "upperOccurrence": "Ngưỡng trên phát sinh",
-      "upperRecovery": "Ngưỡng trên phục hồi",
-      "lowerOccurrence": "Ngưỡng dưới phát sinh",
-      "lowerRecovery": "Ngưỡng dưới phục hồi",
+      "upperOccurrence": "Giá trị kích hoạt ngưỡng trên",
+      "upperRecovery": "Giá trị phục hồi ngưỡng trên",
+      "lowerOccurrence": "Giá trị kích hoạt ngưỡng dưới",
+      "lowerRecovery": "Giá trị phục hồi ngưỡng dưới",
       "startTime": "Thời gian bắt đầu",
-      "endTime": "Thời gian kết thúc"
+      "endTime": "Thời gian kết thúc",
+      "demandType": "Loại nhu cầu"
     },
     "alertTable": {
-      "title": "Lịch sử phát sinh cảnh báo",
+      "title": "Thông tin phát sinh cảnh báo",
       "outbreakTime": "Thời điểm phát sinh",
-      "demandAnticipation": "Giá trị dự báo demand",
-      "alertValue": "Giá trị cảnh báo",
       "alertType": "Loại cảnh báo",
-      "alertLevel": "Mức cảnh báo",
-      "restorationTime": "Thời điểm phục hồi"
+
+      "demandAnticipation": "Giá trị dự đoán nhu cầu",
+      "alertValue": "Giá trị phát sinh cảnh báo",
+      "alertLevel": "Mức độ cảnh báo",
+      "restorationTime": "Thời điểm khôi phục"
     }
   }
 }
