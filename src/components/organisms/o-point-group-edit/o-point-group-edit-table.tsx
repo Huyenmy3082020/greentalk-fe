@@ -33,8 +33,12 @@ export const OPointGroupTable = ({ data, isLoading }: Props) => {
     enableRowSelection: true,
   });
   return (
-    <div className="h-[500px]">
-      <ATable table={table} isLoading={isLoading} />
-    </div>
+    <ATable
+      classNames={{
+        wrapper: "**:data-[slot=table-container]:max-h-[500px]",
+      }}
+      table={table}
+      isLoading={isLoading}
+    />
   );
 };
