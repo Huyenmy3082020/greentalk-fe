@@ -237,11 +237,15 @@ export interface GraphicCreateResponse {
   format: string;
 }
 export type GraphicListQuery = {
-  name: string;
+  name?: string;
   isSearch?: boolean;
+  graphicId?: number;
 };
 export type GraphicRegisterRequest = {
+  graphicId?: number;
   graphicName: string;
+  sortNo?: number;
+  displayFlg?: string;
 };
 export type GraphicPointList = {
   pointId: number;
@@ -278,4 +282,103 @@ export const GraphicBringRequest = {
 } as const;
 export type GraphicSaveRequest = {
   displayFlg: string;
+  graphicName: string;
+  sortNo?: number;
 };
+
+export type GraphicBaseRequest = {
+  graphicId: number;
+  graphicItemId: number;
+  graphicObjectId?: number;
+  width?: number;
+  height?: number;
+  linkId?: number;
+};
+export type SaveBackgroundRequest = GraphicBaseRequest & {
+  graphicItemId: 1;
+  aspectRatio: string;
+  file: File;
+};
+export type SaveTextRequest = GraphicBaseRequest & {
+  graphicItemId: 2;
+  textValue: string;
+  fontSize: number;
+  fontColor: string;
+  valueType: number;
+  valuePosition: number;
+  backgroundEnable: boolean;
+  backgroundColor: string;
+  borderEnable: boolean;
+  borderColor: string;
+  borderType: number;
+  autoSizeEnable: boolean;
+  width: number;
+  height: number;
+  linkId?: number;
+};
+export type SaveImageRequest = GraphicBaseRequest & {
+  graphicItemId: 5;
+  fileName: string;
+  width: number;
+  height: number;
+};
+export type SaveScrollTextRequest = GraphicBaseRequest & {
+  graphicItemId: 3;
+  textValue: string;
+  fontSize: number;
+  fontColor: string;
+  valueType: number;
+  backgroundEnable: boolean;
+  backgroundColor: string;
+  borderEnable: boolean;
+  borderColor: string;
+  borderType: number;
+  autoSizeEnable: boolean;
+  width: number;
+  height: number;
+};
+export type SaveGraphRequest = GraphicBaseRequest & {
+  graphicItemId: 4;
+  graphId: number;
+  width: number;
+  height: number;
+
+  pointId1?: number;
+  pointId2?: number;
+  pointId3?: number;
+  pointId4?: number;
+  pointId5?: number;
+
+  pointDate1?: number;
+  pointDate2?: number;
+  pointDate3?: number;
+  pointDate4?: number;
+  pointDate5?: number;
+
+  linkId?: number;
+};
+export type SavePointRequest = GraphicBaseRequest & {
+  graphicItemId: 6;
+  pointId1: number;
+  templateId: number;
+
+  borderEnable: boolean;
+  borderColor: string;
+  borderType: number;
+
+  fontSize: number;
+  fontColor: string;
+
+  valueType: number;
+  valuePosition: number;
+
+  linkId?: number;
+};
+export type GraphicSaveObjectRequest =
+  | SaveBackgroundRequest
+  | SaveImageRequest
+  | SaveTextRequest
+  | SaveScrollTextRequest
+  | SaveGraphRequest
+  | SavePointRequest;
+export type GraphicModalType = "background" | "text" | "scrollText" | "graph" | "image" | "point";

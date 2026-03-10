@@ -67,5 +67,115 @@
     "displayOrderInvalidChars": "Thứ tự hiển thị chứa ký tự không hợp lệ",
     "displayOrderMaxLength": "Thứ tự hiển thị không vượt quá 3 ký tự"
   },
-  "newGraphicName": "Đồ hoạ mới"
+  "newGraphicName": "Đồ hoạ mới",
+  "background": {
+    "title": "Hình nền",
+    "button": {
+      "upload": "Chọn tệp",
+      "cancel": "Thoát",
+      "save": "Lưu"
+    },
+    "radio": {
+      "keep": "Hiển thị toàn bộ với tỷ lệ khung hình cố định",
+      "stretch": "Hiển thị toàn bộ trong khi bỏ qua tỷ lệ khung hình"
+    },
+    "text": {
+      "notSelected": ""
+    }
+  },
+  "text": {
+    "title": "Văn bản",
+    "label": {
+      "text": "Văn bản",
+      "textSize": "Kích cỡ văn bản",
+      "textColor": "Màu văn bản",
+      "textType": "Loại văn bản",
+      "bold": "In đậm",
+      "italic": "In nghiêng",
+      "textPosition": "Vị trí văn bản",
+      "backgroundFill": "Tô nền",
+      "backgroundColor": "Màu nền",
+      "border": "Viền",
+      "borderColor": "Màu viền",
+      "borderType": "Loại viền",
+      "sizeSpecification": "Kích thước chỉ định",
+      "width": "Chiều rộng",
+      "height": "Chiều cao",
+      "linkSetting": "Thiết lập liên kết"
+    }
+  },
+  "scrollText": {
+    "title": "Văn bản trượt",
+    "label": {
+      "text": "Văn bản",
+      "textSize": "Kích cỡ văn bản",
+      "textColor": "Màu văn bản",
+      "textType": "Loại văn bản",
+      "bold": "In đậm",
+      "italic": "In nghiêng",
+      "backgroundFill": "Tô nền",
+      "backgroundColor": "Màu nền",
+      "border": "Viền",
+      "borderColor": "Màu viền",
+      "borderType": "Loại viền",
+      "scrollWidth": "Chiều rộng trượt",
+      "sizeSpecification": "Kích thước chỉ định",
+      "height": "Chiều cao"
+    }
+  },
+  "graphic": {
+    "title": "Biểu đồ",
+    "label": {
+      "graphType": "Loại biểu đồ",
+      "graphWidth": "Chiều rộng biểu đồ",
+      "graphHeight": "Chiều cao biểu đồ",
+      "point": "Điểm",
+      "point1": "Điểm 1",
+      "point2": "Điểm 2",
+      "point3": "Điểm 3",
+      "point4": "Điểm 4",
+      "point5": "Điểm 5",
+      "time": "Thời gian",
+      "linkSetting": "Thiết lập liên kết"
+    },
+    "graphTypeOptions": {
+      "demand30": "Biểu đồ nhu cầu (30 phút)",
+      "demand60": "Biểu đồ nhu cầu (60 phút)",
+      "managementHour": "Biểu đồ quản lý (theo giờ)",
+      "managementDay": "Biểu đồ quản lý (theo ngày)",
+      "managementMonth": "Biểu đồ quản lý (theo tháng)",
+      "pieHour": "Biểu đồ tròn (theo giờ)",
+      "pieDay": "Biểu đồ tròn (theo ngày)",
+      "pieMonth": "Biểu đồ tròn (theo tháng)"
+    },
+    "timeOptions": {
+      "now": "Hiện tại",
+      "day1": "1 ngày trước",
+      "week1": "1 tuần trước",
+      "month1": "1 tháng trước",
+      "month3": "3 tháng trước",
+      "halfYear": "Nửa năm trước",
+      "year1": "1 năm trước",
+      "year2": "2 năm trước",
+      "year3": "3 năm trước",
+      "year4": "4 năm trước",
+      "year5": "5 năm trước"
+    },
+    "button": {
+      "cancel": "Thoát",
+      "save": "Lưu"
+    },
+    "message": {
+      "invalidWidthLength": "Chiều rộng biểu đồ không vượt quá 3 ký tự",
+      "invalidWidthCharacter": "Chiều rộng biểu đồ chứa ký tự không hợp lệ",
+      "invalidHeightLength": "Chiều cao biểu đồ không vượt quá 3 ký tự",
+      "invalidHeightCharacter": "Chiều cao biểu đồ chứa ký tự không hợp lệ",
+      "maxPoint": "Chỉ được chọn tối đa 5 điểm",
+      "sameUnit": "Các điểm phải có cùng đơn vị với Điểm 1"
+    }
+  },
+  "errors": {
+    "textMaxLength": "Tối đa 60 ký tự",
+    "invalidCharacter": "Nhập các ký tự không hợp lệ"
+  }
 }

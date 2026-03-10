@@ -9,6 +9,7 @@ import { AButton } from "@/components/atoms/a-button/a-button";
 import { ATableColumnHeader, type ATableRowsAction } from "@/components/atoms/a-table";
 import { Body2 } from "@/components/atoms/a-typography";
 import { ROUTES, serializeUrl, TABLE_CONFIG } from "@/lib/configs";
+import { formatDateTime } from "@/lib/helpers";
 
 interface Props {
   t: TFunction;
@@ -90,7 +91,9 @@ export function getOGraphicListTableColumn({
 
         return (
           <div className="flex justify-between gap-2">
-            <Body2 className="truncate">{updateTime ?? TABLE_CONFIG.cellEmpty}</Body2>
+            <Body2 className="truncate">
+              {formatDateTime(updateTime, "DISPLAY_WITH_TIME") ?? TABLE_CONFIG.cellEmpty}
+            </Body2>
           </div>
         );
       },
