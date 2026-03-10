@@ -55,10 +55,9 @@
     "groupDescriptionRequired": "Group description is required",
     "groupTypeRequired": "Group type is required",
     "parentGroupRequired": "Parent group is required",
-    "groupDescriptionMaxLength": "Group description must be less than 50 characters",
+    "groupDescriptionMaxLength": "Group description must be 50 characters or less",
     "groupNameMaxLength": "Group name must be 20 characters or less",
-    "groupDescriptionProhibition": "Group description cannot contain special characters",
     "groupNameProhibition": "Group name contains prohibited characters",
-    "descriptionProhibition": "Group description contains prohibited characters"
+    "groupDescriptionProhibition": "Group description contains prohibited characters"
   }
 }

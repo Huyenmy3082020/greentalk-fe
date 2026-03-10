@@ -29,7 +29,7 @@ const BasePointGroupFields = (t: TFunction) => ({
       error: t("validation.groupDescriptionMaxLength", { ns: POINT_GROUP_NS }),
     })
     .refine((v) => !PROHIBITED_CHARS_REGEX.test(v), {
-      error: t("validation.descriptionProhibition", { ns: POINT_GROUP_NS }),
+      error: t("validation.groupDescriptionProhibition", { ns: POINT_GROUP_NS }),
     })
     .default(""),
 });

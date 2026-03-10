@@ -56,8 +56,7 @@
     "parentGroupRequired": "Nhóm cha không được để trống",
     "groupDescriptionMaxLength": "Mô tả nhóm không được vượt quá 50 ký tự",
     "groupNameMaxLength": "Tên nhóm không được vượt quá 20 ký tự",
-    "groupDescriptionProhibition": "Mô tả nhóm không được chứa ký tự cấm",
-    "groupNameProhibition": "Tên nhóm không được chứa ký tự cấm",
-    "descriptionProhibition": "Mô tả nhóm chứa các ký tự bị cấm"
+    "groupNameProhibition": "Tên nhóm chứa các ký tự bị cấm",
+    "groupDescriptionProhibition": "Mô tả nhóm chứa các ký tự bị cấm"
   }
 }
