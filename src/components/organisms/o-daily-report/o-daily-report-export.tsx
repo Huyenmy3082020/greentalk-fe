@@ -3,17 +3,30 @@ import { useState } from "react";
 import { useTranslation } from "react-i18next";
 
 import { ODailyReportDateRange } from "./o-daily-report-date-range";
-import { defaultODailyReportExport } from "./o-daily-report-default";
+import {
+  compareDateAnnualOptions,
+  compareDateDailyOptions,
+  compareDateMonthlyOptions,
+  defaultODailyReportExport,
+} from "./o-daily-report-default";
 import { ODailyReportFileType } from "./o-daily-report-file-type";
 import { ReportUnitCard } from "./o-daily-report-unit-card";
 
-import type { ASelectOption } from "@/components/atoms/a-select/a-select.types";
-import type { DailyReportExportValue } from "@/types";
+import type {
+  DailyReportExportValue,
+  DailyReportExportValueParams,
+  DailyReportListPage,
+} from "@/types";
 
 import { AButton } from "@/components/atoms/a-button";
+import { formatDateTime } from "@/lib/helpers";
+import { notification } from "@/lib/notification";
+import { useReportMutations } from "@/services/hooks";
 
-export function ODailyReportExport() {
+export function ODailyReportExport({ selectedRows }: { selectedRows: DailyReportListPage[] }) {
   const { t } = useTranslation(["daily-report", "common"]);
+
+  const { downloadDailyReportMutation, isLoadingDownloadDaily } = useReportMutations();
 
   const [valueExport, setValueExport] = useState<DailyReportExportValue>({
     dateFrom: defaultODailyReportExport.dateFrom,
@@ -32,26 +45,54 @@ export function ODailyReportExport() {
     fileType: defaultODailyReportExport.fileType,
   });
 
-  const comparisonOptions: ASelectOption[] = [
-    {
-      value: "none",
-      label: t("daily-report:export.comparison.none", "比較なし"),
-    },
-    {
-      value: "previous_period",
-      label: t("daily-report:export.comparison.previousPeriod", "前期間と比較"),
-    },
-    {
-      value: "previous_year",
-      label: t("daily-report:export.comparison.previousYear", "前年比較"),
-    },
-  ];
-
   // Disable future dates - only allow up to today
   const today = new Date();
   today.setHours(23, 59, 59, 999);
 
-  const handleDownload = () => {
+  const handleDownload = async () => {
+    try {
+      if (!selectedRows.length) {
+        notification.warning(t("validation.selectPoints"));
+        return;
+      }
+      const isDailyOff = valueExport.outputDaily === 0;
+      const isMonthlyOff = valueExport.outputMonthly === 0;
+      const isAnnualOff = valueExport.outputAnnual === 0;
+      const downloadFilter: DailyReportExportValueParams = {
+        ...valueExport,
+        pointIds: selectedRows.map((item) => item.pointId),
+        dateFrom: valueExport.dateFrom
+          ? formatDateTime(
+              new Date(new Date(valueExport.dateFrom).setHours(0, 0, 0, 0)),
+              "API_WITH_TIME",
+            )
+          : "",
+
+        dateTo: valueExport.dateTo
+          ? formatDateTime(
+              new Date(new Date(valueExport.dateTo).setHours(23, 59, 59, 999)),
+              "API_WITH_TIME",
+            )
+          : "",
+        compareDateDailySelect: isDailyOff ? "0" : valueExport.compareDateDailySelect,
+        compareDateMonthlySelect: isMonthlyOff ? "0" : valueExport.compareDateMonthlySelect,
+        compareDateAnnualSelect: isAnnualOff ? "0" : valueExport.compareDateAnnualSelect,
+
+        extremumDailyCheck: isDailyOff ? false : valueExport.extremumDailyCheck,
+        extremumMonthlyCheck: isMonthlyOff ? false : valueExport.extremumMonthlyCheck,
+        extremumAnnualCheck: isAnnualOff ? false : valueExport.extremumAnnualCheck,
+      };
+      const blob = await downloadDailyReportMutation(downloadFilter);
+      const url = window.URL.createObjectURL(new Blob([blob]));
+      const link = document.createElement("a");
+      link.href = url;
+      link.setAttribute("download", `raw_data_${formatDateTime(new Date(), "TIMESTAMP")}.zip`);
+      document.body.appendChild(link);
+      link.click();
+      link.parentNode?.removeChild(link);
+    } catch (error) {
+      void error;
+    }
     // TODO: wire up export API
     // console.log({ valueExport, exportFormat, dailyEnabled, monthlyEnabled, yearlyEnabled });
   };
@@ -68,7 +109,7 @@ export function ODailyReportExport() {
       <div className="mt-6 grid gap-6 lg:grid-cols-3">
         <ReportUnitCard
           switchLabel={t("dailyReport")}
-          comparisonOptions={comparisonOptions}
+          comparisonOptions={compareDateDailyOptions(t)}
           valueExport={valueExport}
           setValueExport={setValueExport}
           checkboxLabel={t("dailyReportCheckbox")}
@@ -78,7 +119,7 @@ export function ODailyReportExport() {
         />
         <ReportUnitCard
           switchLabel={t("monthlyReport")}
-          comparisonOptions={comparisonOptions}
+          comparisonOptions={compareDateMonthlyOptions(t)}
           valueExport={valueExport}
           setValueExport={setValueExport}
           checkboxLabel={t("monthlyReportCheckbox")}
@@ -88,7 +129,7 @@ export function ODailyReportExport() {
         />
         <ReportUnitCard
           switchLabel={t("annualReport")}
-          comparisonOptions={comparisonOptions}
+          comparisonOptions={compareDateAnnualOptions(t)}
           valueExport={valueExport}
           setValueExport={setValueExport}
           checkboxLabel={t("annualReportCheckbox")}
@@ -100,7 +141,12 @@ export function ODailyReportExport() {
 
       {/* Action */}
       <div className="mt-6 flex justify-end">
-        <AButton iconLeft={<Download />} size="lg" onClick={handleDownload}>
+        <AButton
+          loading={isLoadingDownloadDaily}
+          iconLeft={<Download />}
+          size="lg"
+          onClick={handleDownload}
+        >
           {t("Export")}
         </AButton>
       </div>

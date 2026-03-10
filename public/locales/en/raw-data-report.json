@@ -3,5 +3,8 @@
     "pointName": "Point Name",
     "groupOne": "Group 1",
     "groupTwo": "Group 2"
+  },
+  "validation": {
+    "selectPoints": "Select the points to output."
   }
 }

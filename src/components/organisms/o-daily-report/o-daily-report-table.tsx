@@ -49,14 +49,13 @@ export const ODailyReportTable = ({
     },
   });
 
-  // const selectedRows = table.getFilteredSelectedRowModel().rows;
-
+  const selectedRows = table.getSelectedRowModel().rows.map((row) => row.original);
   return (
-    <div>
+    <>
       <ATable table={table} withPagination={false} isLoading={isLoading}>
         <ODailyReportFilter filter={filter} setFilter={setFilter} isLoading={isLoading} />
       </ATable>
-      <ODailyReportExport />
-    </div>
+      <ODailyReportExport selectedRows={selectedRows} />
+    </>
   );
 };

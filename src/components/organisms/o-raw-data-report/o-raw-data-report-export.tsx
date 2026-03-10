@@ -14,6 +14,7 @@ import type {
 import { AButton } from "@/components/atoms/a-button";
 import { ADatePicker } from "@/components/atoms/a-date-picker/a-date-picker";
 import { formatDateTime } from "@/lib/helpers";
+import { notification } from "@/lib/notification";
 import { cn } from "@/lib/utils";
 import { useMinDateExportRawDataQuery, useReportMutations } from "@/services/hooks";
 
@@ -53,10 +54,15 @@ export const ORawDataReportExport = ({
   const today = new Date();
   today.setHours(23, 59, 59, 999);
 
-  const { downloadRawReportMutation } = useReportMutations();
+  const { downloadRawReportMutation, isLoadingRawDownload } = useReportMutations();
 
   const handleDownload = async () => {
     try {
+      if (!selectedRows.length) {
+        notification.warning(t("validation.selectPoints"));
+        return;
+      }
+
       const downloadFilter: RawDataDownloadParams = {
         pointIds: selectedRows.map((item) => item.pointId),
         dateFrom: valueExport.dateFrom
@@ -155,7 +161,12 @@ export const ORawDataReportExport = ({
       </div>
 
       <div className="flex justify-end">
-        <AButton onClick={handleDownload} size="lg" iconLeft={<Download />}>
+        <AButton
+          onClick={handleDownload}
+          loading={isLoadingRawDownload}
+          size="lg"
+          iconLeft={<Download />}
+        >
           {t("daily-report:Export")}
         </AButton>
       </div>

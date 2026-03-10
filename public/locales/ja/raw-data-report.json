@@ -3,5 +3,8 @@
     "pointName": "ポイント名称",
     "groupOne": "グループ1",
     "groupTwo": "グループ2"
+  },
+  "validation": {
+    "selectPoints": "出力するポイントを選択してください。"
   }
 }

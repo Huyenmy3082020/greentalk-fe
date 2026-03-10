@@ -1,33 +1,51 @@
 import type { DailyReportExportValue } from "@/types";
+import type { TFunction } from "i18next";
 
 import { formatDateTime } from "@/lib/helpers";
 
 const currentTime = Date.now();
 const sevenDaysAgo = Date.now();
 export const VALUE_SWITCH_REPORT = {
-  ON: "REPORT_OUTPUT_ON",
-  OFF: "REPORT_OUTPUT_OFF",
+  ON: 1,
+  OFF: 0,
 } as const;
 
 export const FILE_TYPE_REPORT = {
-  FILE_TYPE_PDF: "FILE_TYPE_PDF",
-  FILE_TYPE_CSV: "FILE_TYPE_CSV",
+  FILE_TYPE_PDF: "PDF",
+  FILE_TYPE_CSV: "CSV",
 } as const;
 
 export const defaultODailyReportExport: DailyReportExportValue = {
   dateFrom: new Date(formatDateTime(currentTime, "DISPLAY_WITH_TIME")),
   dateTo: new Date(formatDateTime(sevenDaysAgo, "DISPLAY_WITH_TIME")),
 
-  outputDaily: "REPORT_OUTPUT_OFF",
+  outputDaily: VALUE_SWITCH_REPORT.OFF,
   compareDateDailySelect: "",
-  extremumDailyCheck: "",
+  extremumDailyCheck: false,
 
-  outputMonthly: "REPORT_OUTPUT_OFF",
+  outputMonthly: VALUE_SWITCH_REPORT.OFF,
   compareDateMonthlySelect: "",
-  extremumMonthlyCheck: "",
+  extremumMonthlyCheck: false,
 
-  outputAnnual: "REPORT_OUTPUT_OFF",
+  outputAnnual: VALUE_SWITCH_REPORT.OFF,
   compareDateAnnualSelect: "",
-  extremumAnnualCheck: "",
+  extremumAnnualCheck: false,
   fileType: FILE_TYPE_REPORT.FILE_TYPE_PDF,
 };
+export const compareDateDailyOptions = (t: TFunction) => [
+  { value: "1", label: t("compareDate.previousDay") },
+  { value: "2", label: t("compareDate.weekBefore") },
+  { value: "3", label: t("compareDate.previousMonth") },
+  { value: "4", label: t("compareDate.previousYear") },
+];
+
+export const compareDateMonthlyOptions = (t: TFunction) => [
+  { value: "0", label: t("compareDate.none") },
+  { value: "3", label: t("compareDate.previousMonth") },
+  { value: "4", label: t("compareDate.previousYear") },
+];
+
+export const compareDateAnnualOptions = (t: TFunction) => [
+  { value: "0", label: t("compareDate.none") },
+  { value: "4", label: t("compareDate.previousYear") },
+];

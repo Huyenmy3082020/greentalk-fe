@@ -2,6 +2,7 @@ import { useMutation, useQuery } from "@tanstack/react-query";
 
 import { ReportDataService } from "../api";
 
+import type { DailyReportExportValueParams } from "@/types";
 import type {
   MinDateExportRawDataQueryParams,
   RawDataDownloadParams,
@@ -40,8 +41,24 @@ export const useReportMutations = () => {
     },
   });
 
+  const downloadDailyReportMutation = useMutation({
+    mutationFn: (filter: DailyReportExportValueParams) =>
+      ReportDataService.downloadDailyReportData(filter),
+    onError: (error: any) => {
+      if (error?.response?.data instanceof ArrayBuffer) {
+        error.response.data = JSON.parse(new TextDecoder().decode(error.response.data));
+      }
+      handleError(error);
+    },
+  });
+
   return {
+    // raw data report
     downloadRawReportMutation: downloadRawReportMutation.mutateAsync,
+    isLoadingRawDownload: downloadRawReportMutation.isPending,
+    // daily report
+    downloadDailyReportMutation: downloadDailyReportMutation.mutateAsync,
+    isLoadingDownloadDaily: downloadDailyReportMutation.isPending,
   };
 };
 

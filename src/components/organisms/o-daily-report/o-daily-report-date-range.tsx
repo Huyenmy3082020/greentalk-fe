@@ -34,7 +34,7 @@ export const ODailyReportDateRange = ({ value, onChange, today }: ODailyReportDa
   };
 
   return (
-    <div className="flex w-full gap-2">
+    <div className="flex w-full gap-2 items-end ">
       <ADatePicker
         label={t("startDate")}
         selected={value.dateFrom}
@@ -46,7 +46,7 @@ export const ODailyReportDateRange = ({ value, onChange, today }: ODailyReportDa
         dateFormat="DISPLAY_WITH_WEEKDAY"
       />
 
-      <span className="flex h-10 w-6 items-center justify-center text-muted-foreground">～</span>
+      <span className="flex h-9 text-gray-400 w-6 items-center justify-center ">～</span>
 
       <ADatePicker
         label={t("endDate")}

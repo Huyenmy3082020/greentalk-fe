@@ -6,25 +6,32 @@ export type DailyReportListPage = {
   pointName: string;
   group1: string;
   group2: string;
+  pointId: number;
 };
 export type DailyReportExportValue = {
   dateFrom: Date | undefined;
   dateTo: Date | undefined;
 
-  outputDaily: string;
+  outputDaily: number;
   compareDateDailySelect: string;
-  extremumDailyCheck: string;
+  extremumDailyCheck: boolean;
 
-  outputMonthly: string;
+  outputMonthly: number;
   compareDateMonthlySelect: string;
-  extremumMonthlyCheck: string;
+  extremumMonthlyCheck: boolean;
 
-  outputAnnual: string;
+  outputAnnual: number;
   compareDateAnnualSelect: string;
-  extremumAnnualCheck: string;
+  extremumAnnualCheck: boolean;
+
   fileType: string;
+  pointIds?: number[];
 };
 
+export type DailyReportExportValueParams = Omit<DailyReportExportValue, "dateFrom" | "dateTo"> & {
+  dateFrom: string;
+  dateTo: string;
+};
 export type ReportExportFormat = "pdf" | "csv";
 
 export type ReportUnitKey = "daily" | "monthly" | "yearly";
