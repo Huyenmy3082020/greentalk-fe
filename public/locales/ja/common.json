@@ -110,6 +110,10 @@
     "simpleGraph": {
       "simpleDemand": "デマンドグラフ簡易AP"
     },
+    "demandGraph": {
+      "thirtyMinutes": "デマンドグラフ（30分）",
+      "sixtyMinutes": "デマンドグラフ（60分）"
+    },
     "managementGraph": {
       "realTime": "管理グラフ（リアルタイム）",
       "history": "管理グラフ（履歴）"
@@ -134,42 +138,34 @@
   },
   "title": {
     "simpleGraph": {
-      "root": "簡易グラフ",
       "simpleDemand": "簡易デマンド",
       "simpleDemandNoLogin": "簡易デマンド（ログインなし）"
     },
     "demandGraph": {
-      "root": "デマンドグラフ",
       "thirtyMinutes": "デマンドグラフ（30分）",
       "sixtyMinutes": "デマンドグラフ（60分）"
     },
     "trendGraph": {
-      "root": "トレンドグラフ",
       "view": "トレンドグラフ"
     },
     "managementGraph": {
-      "root": "管理グラフ",
       "realTime": "管理グラフ（リアルタイム）",
       "history": "管理グラフ（履歴）"
     },
     "list": {
-      "root": "リスト",
       "view": "リスト",
       "detail": "リスト詳細"
     },
     "alarm": {
-      "root": "警報",
       "history": "警報履歴",
       "popup": "警報ポップアップ"
     },
     "reports": {
-      "root": "帳票",
       "dailyMonthlyYearly": "日報・月報・年報",
       "rawData": "生データ帳票",
       "demandData": "デマンドデータ帳票"
     },
     "graphic": {
-      "root": "グラフィック",
       "view": "グラフィック",
       "list": "グラフィック一覧",
       "edit": "グラフィック編集",
@@ -177,20 +173,16 @@
       "templateEdit": "テンプレート編集"
     },
     "control": {
-      "root": "制御",
       "settings": "制御設定",
       "settingsPopup": "個別制御設定"
     },
     "solarViewR": {
-      "root": "SolarView®",
       "pcsStatus": "PCSステータス情報"
     },
     "account": {
-      "root": "アカウント",
       "settings": "アカウント設定"
     },
     "utility": {
-      "root": "ユーティリティ",
       "deviceSettings": "デバイス設定",
       "pointSettings": "ポイント設定",
       "pointInfoEdit": "ポイント更新",

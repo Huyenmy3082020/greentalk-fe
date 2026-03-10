@@ -21,7 +21,7 @@ export default function PointInfoEditCompletePage() {
 
   React.useEffect(() => {
     if (!pointData) {
-      navigate(ROUTES.NOT_FOUND);
+      navigate(ROUTES.SYSTEM_ERROR);
     }
   }, [pointData, navigate]);
   return (

@@ -1,6 +1,6 @@
 export type SurveillanceInfoListParams = {
   keyword: string;
-  group: string;
+  groupId: string;
   typeList: number[];
 };
 

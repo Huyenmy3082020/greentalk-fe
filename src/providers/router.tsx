@@ -56,6 +56,10 @@ export const router = createBrowserRouter([
         path: ROUTES.SYSTEM_ERROR,
         Component: SystemError,
       },
+      {
+        path: "*",
+        Component: SystemError,
+      },
     ],
   },
 ]);

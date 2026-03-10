@@ -111,6 +111,10 @@
       "simpleDemand": "Biểu đồ nhu cầu giản lược",
       "simpleDemandNoLogin": "Biểu đồ nhu cầu giản lược"
     },
+    "demandGraph": {
+      "thirtyMinutes": "Biểu đồ nhu cầu (30 phút)",
+      "sixtyMinutes": "Biểu đồ nhu cầu (60 phút)"
+    },
     "managementGraph": {
       "history": "Biểu đồ lịch sử",
       "realTime": "Biểu đồ thời gian thực"
@@ -134,42 +138,34 @@
   },
   "title": {
     "simpleGraph": {
-      "root": "Biểu đồ giản lược",
       "simpleDemand": "Biểu đồ nhu cầu giản lược",
       "simpleDemandNoLogin": "Biểu đồ nhu cầu giản lược"
     },
     "demandGraph": {
-      "root": "Biểu đồ nhu cầu",
       "thirtyMinutes": "Biểu đồ nhu cầu (30 phút)",
       "sixtyMinutes": "Biểu đồ nhu cầu (60 phút)"
     },
     "trendGraph": {
-      "root": "Biểu đồ xu hướng",
       "view": "Biểu đồ xu hướng"
     },
     "managementGraph": {
-      "root": "Biểu đồ quản lý",
       "realTime": "Biểu đồ thời gian thực",
       "history": "Biểu đồ lịch sử"
     },
     "list": {
-      "root": "Danh sách",
       "view": "Danh sách",
       "detail": "Chi tiết danh sách"
     },
     "alarm": {
-      "root": "Cảnh báo",
       "history": "Lịch sử cảnh báo",
       "popup": "Cửa sổ cảnh báo"
     },
     "reports": {
-      "root": "Báo cáo",
       "dailyMonthlyYearly": "Báo cáo/Biểu mẫu",
       "rawData": "Dữ liệu thô",
       "demandData": "Báo cáo dữ liệu nhu cầu"
     },
     "graphic": {
-      "root": "Đồ họa",
       "view": "Đồ họa",
       "list": "Danh sách đồ họa",
       "edit": "Chỉnh sửa đồ họa",
@@ -177,20 +173,16 @@
       "templateEdit": "Chỉnh sửa mẫu"
     },
     "control": {
-      "root": "Điều khiển/Cài đặt",
       "settings": "Cài đặt điều khiển",
       "settingsPopup": "Cài đặt điều khiển cá nhân"
     },
     "solarViewR": {
-      "root": "SolarView®",
       "pcsStatus": "Thông tin trạng thái PCS"
     },
     "account": {
-      "root": "Tài khoản",
       "settings": "Cài đặt tài khoản"
     },
     "utility": {
-      "root": "Tiện ích",
       "deviceSettings": "Cài đặt thiết bị",
       "pointSettings": "Cài đặt điểm",
       "pointInfoEdit": "Cập nhật điểm",
