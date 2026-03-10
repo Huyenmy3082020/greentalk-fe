@@ -167,7 +167,7 @@
       "deviceSettings": "Cài đặt thiết bị",
       "deviceList": "Danh sách thiết bị",
       "deviceEdit": "Chỉnh sửa thiết bị",
-      "userList": "Cài đặt người dùng",
+      "userList": "Danh sách người dùng",
       "userCreate": "Đăng ký người dùng",
       "userUpdate": "Cập nhật người dùng",
       "pointGroup": "Danh sách nhóm điểm",
@@ -247,7 +247,7 @@
 
       "pointGroupSettings": "Cài đặt nhóm điểm",
       "pointGroupCreate": "Đăng ký nhóm điểm",
-      "userSettings": "Cài đặt người dùng",
+      "userSettings": "Danh sách người dùng",
       "monitoringControlSettings": "Giám sát & điều khiển",
       "databaseConstruction": "Xây dựng cơ sở dữ liệu",
       "controlListDetail": "Chi tiết danh sách điều khiển",

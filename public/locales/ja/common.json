@@ -167,7 +167,7 @@
       "deviceSettings": "デバイス設定",
       "deviceList": "デバイス一覧",
       "deviceEdit": "デバイス編集",
-      "userList": "ユーザ一ー覧",
+      "userList": "ユーザ一一覧",
       "userCreate": "ユーザー登録",
       "userUpdate": "ユーザー更新",
       "pointGroup": "ポイントグループ一覧",
@@ -247,7 +247,7 @@
 
       "pointGroupSettings": "ポイントグループ一覧",
       "pointGroupCreate": "ポイントグループ登録",
-      "userSettings": "ユーザ一覧",
+      "userSettings": "ユーザ一一覧",
       "monitoringControlSettings": "監視制御設定",
       "databaseConstruction": "データベース構築",
       "controlListDetail": "制御詳細",
