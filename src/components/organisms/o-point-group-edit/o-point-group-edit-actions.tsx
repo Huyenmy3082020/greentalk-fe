@@ -4,9 +4,10 @@ import { AButton } from "@/components/atoms/a-button";
 
 interface Props {
   onCancel?: () => void;
+  canEdit: boolean;
 }
 
-export const OPointGroupActions = ({ onCancel }: Props) => {
+export const OPointGroupActions = ({ onCancel, canEdit }: Props) => {
   const { t } = useTranslation("point-group");
 
   return (
@@ -15,9 +16,11 @@ export const OPointGroupActions = ({ onCancel }: Props) => {
         {t("actions.cancel")}
       </AButton>
 
-      <AButton type="submit" className="btn-primary">
-        {t("actions.submit")}
-      </AButton>
+      {canEdit && (
+        <AButton type="submit" className="btn-primary">
+          {t("actions.submit")}
+        </AButton>
+      )}
     </div>
   );
 };

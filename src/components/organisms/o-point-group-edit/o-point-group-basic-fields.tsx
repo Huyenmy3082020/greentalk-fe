@@ -18,9 +18,16 @@ interface Props {
   mode: PointGroupEditModType;
   pointGroupId?: string;
   isPointMainDefault: boolean;
+  canEdit: boolean;
 }
 
-export const OPointGroupBasicFields = ({ form, mode, pointGroupId, isPointMainDefault }: Props) => {
+export const OPointGroupBasicFields = ({
+  form,
+  mode,
+  pointGroupId,
+  isPointMainDefault,
+  canEdit,
+}: Props) => {
   const { t } = useTranslation("point-group");
   const groupTypeValue = form.watch("groupType");
   /** Maps groupType value to its display label */
@@ -48,6 +55,7 @@ export const OPointGroupBasicFields = ({ form, mode, pointGroupId, isPointMainDe
             <AField className="grid grid-cols-[120px_1fr]">
               <Subtitle1>{t("fields.groupType")} :</Subtitle1>
               <ARadioGroup
+                disabled={!canEdit}
                 value={field.value}
                 onValueChange={field.onChange}
                 items={[
@@ -76,6 +84,7 @@ export const OPointGroupBasicFields = ({ form, mode, pointGroupId, isPointMainDe
         render={({ field, fieldState }) => (
           <AField data-invalid={fieldState.invalid}>
             <AInput
+              disabled={!canEdit}
               required
               placeholder={t("fields.groupName")}
               label={t("fields.groupName")}
@@ -93,6 +102,7 @@ export const OPointGroupBasicFields = ({ form, mode, pointGroupId, isPointMainDe
         render={({ field, fieldState }) => (
           <AField>
             <ATextarea
+              disabled={!canEdit}
               placeholder={t("fields.groupDescription")}
               label={t("fields.groupDescription")}
               rows={4}

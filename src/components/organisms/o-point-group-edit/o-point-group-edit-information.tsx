@@ -11,7 +11,13 @@ import { Content1, H6 } from "@/components/atoms/a-typography";
 import { ROUTES } from "@/lib/configs";
 import { usePointGroupSubGroupListQuery, usePointGroupSubPointListQuery } from "@/services/hooks";
 
-export const OPointGroupInformation = ({ pointGroupId }: { pointGroupId: string }) => {
+export const OPointGroupInformation = ({
+  pointGroupId,
+  canEdit,
+}: {
+  pointGroupId: string;
+  canEdit: boolean;
+}) => {
   const { t } = useTranslation("point-group");
 
   const navigate = useNavigate();
@@ -60,15 +66,17 @@ export const OPointGroupInformation = ({ pointGroupId }: { pointGroupId: string 
       <div className="flex items-center  justify-between">
         <Content1 className="text-secondary-foreground">{t("information.description")}</Content1>
 
-        <AButton
-          type="button"
-          variant="outline"
-          size="sm"
-          className="text-primary border-primary"
-          onClick={handleOnConnect}
-        >
-          {t("actions.relationSetting")}
-        </AButton>
+        {canEdit && (
+          <AButton
+            type="button"
+            variant="outline"
+            size="sm"
+            className="text-primary border-primary"
+            onClick={handleOnConnect}
+          >
+            {t("actions.relationSetting")}
+          </AButton>
+        )}
       </div>
 
       <OPointGroupTable data={treeData} isLoading={isLoading} />

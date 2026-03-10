@@ -22,7 +22,7 @@
   "actions": {
     "cancel": "Back To List",
     "submit": "Registration",
-    "relationSetting": "Relation Setting"
+    "relationSetting": "Association Settings"
   },
   "table": {
     "groupId": "Group ID",

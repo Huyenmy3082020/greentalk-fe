@@ -12,7 +12,9 @@ import { H6 } from "@/components/atoms/a-typography";
 import { Card, CardContent } from "@/components/ui/card";
 import { FieldGroup } from "@/components/ui/field";
 import { useI18nForm } from "@/hooks";
+import { usePermission } from "@/hooks/use-permission";
 import { getSearchParamValue, ROUTES } from "@/lib/configs";
+import { PERMISSIONS } from "@/lib/constants";
 import { usePointGroupDetailQuery, usePointGroupMutations } from "@/services/hooks";
 import {
   GroupTypeValue,
@@ -24,6 +26,7 @@ import {
 export const OPointGroupForm = () => {
   const location = useLocation();
   const pointGroupId = getSearchParamValue(location.search, "gid") || "";
+  const canEdit = usePermission(PERMISSIONS.POINT_GROUP.EDIT);
 
   const mode: PointGroupEditModType = pointGroupId
     ? PointGroupEditMod.EDIT
@@ -130,6 +133,7 @@ export const OPointGroupForm = () => {
                 mode={mode}
                 pointGroupId={pointGroupId}
                 isPointMainDefault={isPointMainDefault}
+                canEdit={canEdit}
               />
 
               {!isPointMainDefault && (
@@ -138,6 +142,7 @@ export const OPointGroupForm = () => {
                   mode={mode}
                   disabled={groupType === GroupTypeValue.MAIN}
                   pointGroupId={pointGroupId}
+                  canEdit={canEdit}
                 />
               )}
             </FieldGroup>
@@ -145,10 +150,11 @@ export const OPointGroupForm = () => {
         </Card>
 
         {mode === PointGroupEditMod.EDIT && pointGroupId && (
-          <OPointGroupInformation pointGroupId={pointGroupId} />
+          <OPointGroupInformation canEdit={canEdit} pointGroupId={pointGroupId} />
         )}
 
         <OPointGroupActions
+          canEdit={canEdit}
           onCancel={() => {
             form.reset({});
             navigate(ROUTES.DASHBOARD.UTILITY.POINT_GROUP_LIST);
