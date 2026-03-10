@@ -48,7 +48,7 @@ export function getControlSettingColumn({
           <input
             type="radio"
             name="control-setting-select"
-            checked={selectedId === row.original.id}
+            checked={selectedId === row.original.controlPointId}
             onChange={() => onSelect?.(row.original)}
             className="size-4 cursor-pointer accent-primary"
           />
@@ -58,18 +58,18 @@ export function getControlSettingColumn({
       enableHiding: false,
     },
     {
-      accessorKey: "monitorType",
+      accessorKey: "surveillanceType",
       size: 140,
       minSize: 140,
       header: ({ column }) => (
         <ATableColumnHeader column={column} label={t("settingList.monitorType")} />
       ),
-      cell: ({ row }) => <Body2>{row.original.monitorType || EMPTY_DATA}</Body2>,
+      cell: ({ row }) => <Body2>{row.original.surveillanceType || EMPTY_DATA}</Body2>,
       enableColumnFilter: false,
       enableHiding: false,
     },
     {
-      accessorKey: "monitorName",
+      accessorKey: "surveillanceName",
       size: 200,
       minSize: 200,
       header: ({ column }) => (
@@ -77,7 +77,7 @@ export function getControlSettingColumn({
       ),
       cell: ({ row }) => (
         <div className="flex items-center justify-between gap-2">
-          <Body2>{row.original.monitorName || EMPTY_DATA}</Body2>
+          <Body2>{row.original.surveillanceName || EMPTY_DATA}</Body2>
           {onEdit && (
             <AButton variant="ghost" size="icon-sm" onClick={() => onEdit(row.original)}>
               <SquarePenIcon className="size-4 text-primary" />
@@ -89,13 +89,13 @@ export function getControlSettingColumn({
       enableHiding: false,
     },
     {
-      accessorKey: "controlContent",
+      accessorKey: "controlValue",
       size: 200,
       minSize: 200,
       header: ({ column }) => (
         <ATableColumnHeader column={column} label={t("settingList.controlContent")} />
       ),
-      cell: ({ row }) => <Body2>{row.original.controlContent || EMPTY_DATA}</Body2>,
+      cell: ({ row }) => <Body2>{row.original.controlValue || EMPTY_DATA}</Body2>,
       enableColumnFilter: false,
       enableHiding: false,
     },

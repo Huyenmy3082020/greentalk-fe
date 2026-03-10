@@ -43,7 +43,7 @@ export const API_ENDPOINTS = {
   },
   POINT_CONTROL: {
     GET_LIST: "/point-control/list",
-    GET_DETAIL: (pointId: string) => `/point-control/detail/${pointId}`,
+    GET_DETAIL: (pointId: string) => `/control/control-detail-info?pointId=${pointId}`,
     GET_MONITORING: (pointId: string) => `/point-control/monitoring/${pointId}`,
     GET_SETTINGS: (pointId: string) => `/point-control/settings/${pointId}`,
     DELETE_SETTING: (settingId: string) => `/point-control/settings/delete/${settingId}`,

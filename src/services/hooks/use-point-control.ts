@@ -11,7 +11,7 @@ import { QUERY_KEYS } from "@/lib/configs";
  */
 const MOCK_CONTROL_LIST: ControlListPoint[] = [
   {
-    pointId: "1",
+    pointId: "13",
     pointType: "Do",
     pointName: "テストDo2",
     surveillance: "上下限監視",

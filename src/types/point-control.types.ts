@@ -8,26 +8,52 @@ export type ControlListPoint = {
   authorityFlag: "0" | "1";
 };
 
-export interface ControlDetailPoint {
-  pointId: string;
-  pointName: string;
-  device: string;
-  measureType: string;
+// export interface ControlDetailPoint {
+//   pointId: string;
+//   pointName: string;
+//   device: string;
+//   measureType: string;
+// }
+
+// export interface ControlMonitoringRow {
+//   id: string;
+//   timeRange: string;
+//   upperOccurrence: string;
+//   upperRecovery: string;
+//   lowerOccurrence: string;
+//   lowerRecovery: string;
+// }
+
+export interface ControlSettingRow {
+  surveillanceType: string;
+  surveillanceName: string;
+  controlValue: string;
+  controlFlag: boolean;
+  periodGroupId: string;
+  controlPointId: string;
+  authorityFlag: string;
+  controlPointIdBase: number;
 }
 
 export interface ControlMonitoringRow {
-  id: string;
-  timeRange: string;
-  upperOccurrence: string;
-  upperRecovery: string;
-  lowerOccurrence: string;
-  lowerRecovery: string;
+  timeStart: string;
+  timeEnd: string;
+  alertValue1: string;
+  alertRestorationValue1: string;
+  alertValue2: string;
+  alertRestorationValue2: string;
+  alertValue3: string;
+  alertRestorationValue3: string;
+  alertValue4: string;
+  alertRestorationValue4: string;
 }
 
-export interface ControlSettingRow {
-  id: string;
-  monitorType: string;
-  monitorName: string;
-  controlContent: string;
-  priority: number;
+export interface ControlDetailPoint {
+  pointId: number;
+  pointType: string;
+  pointName: string;
+  deviceProductName: string;
+  deviceModelNumber: string;
+  unitName: string;
+  controlDetailResponseList: ControlSettingRow[];
 }

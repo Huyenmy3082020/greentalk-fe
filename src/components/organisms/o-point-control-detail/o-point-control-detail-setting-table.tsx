@@ -36,7 +36,7 @@ export const OPointControlDetailSettingTable = ({
   isConfirmingPriority = false,
 }: OPointControlDetailSettingTableProps) => {
   const { t } = useTranslation("control-detail");
-  const [selectedId, setSelectedId] = React.useState<string>(data[0]?.id ?? "");
+  const [selectedId, setSelectedId] = React.useState<string>(data[0]?.controlPointId ?? "");
   const [orderedData, setOrderedData] = React.useState<ControlSettingRow[]>(data);
 
   React.useEffect(() => {
@@ -49,7 +49,7 @@ export const OPointControlDetailSettingTable = ({
    */
   const handleMoveUp = (row: ControlSettingRow) => {
     setOrderedData((prev) => {
-      const index = prev.findIndex((r) => r.id === row.id);
+      const index = prev.findIndex((r) => r.controlPointId === row.controlPointId);
       if (index <= 0) return prev;
       const next = [...prev];
       [next[index - 1], next[index]] = [next[index], next[index - 1]];
@@ -63,7 +63,7 @@ export const OPointControlDetailSettingTable = ({
    */
   const handleMoveDown = (row: ControlSettingRow) => {
     setOrderedData((prev) => {
-      const index = prev.findIndex((r) => r.id === row.id);
+      const index = prev.findIndex((r) => r.controlPointId === row.controlPointId);
       if (index < 0 || index >= prev.length - 1) return prev;
       const next = [...prev];
       [next[index], next[index + 1]] = [next[index + 1], next[index]];
@@ -77,11 +77,11 @@ export const OPointControlDetailSettingTable = ({
         t,
         totalRows: orderedData.length,
         selectedId,
-        onSelect: (row) => setSelectedId(row.id),
+        onSelect: (row) => setSelectedId(row.controlPointId),
         onEdit: () => {},
         onMoveUp: handleMoveUp,
         onMoveDown: handleMoveDown,
-        onDelete: (row) => onDelete?.(row.id),
+        onDelete: (row) => onDelete?.(row.controlPointId),
       }),
 
     [t, selectedId, onDelete, orderedData.length],
@@ -91,7 +91,7 @@ export const OPointControlDetailSettingTable = ({
     data: orderedData,
     columns,
     pageCount: 1,
-    getRowId: (row) => row.id,
+    getRowId: (row) => row.controlPointId,
     shallow: false,
     clearOnDefault: true,
     defaultColumn: {
@@ -111,9 +111,9 @@ export const OPointControlDetailSettingTable = ({
    */
   const handleConfirmPriority = () => {
     const payload = orderedData.map((row, index) => ({
-      settingId: row.id,
-      monitorType: row.monitorType,
-      monitorName: row.monitorName,
+      settingId: row.controlPointId,
+      monitorType: row.surveillanceType,
+      monitorName: row.surveillanceName,
       newPriority: index + 1,
     }));
 
@@ -121,7 +121,7 @@ export const OPointControlDetailSettingTable = ({
     console.log("Payload to submit:", JSON.stringify(payload, null, 2));
     console.table(payload);
 
-    const settingIds = orderedData.map((row) => row.id);
+    const settingIds = orderedData.map((row) => row.controlPointId);
     onConfirmPriority?.(settingIds);
   };
 

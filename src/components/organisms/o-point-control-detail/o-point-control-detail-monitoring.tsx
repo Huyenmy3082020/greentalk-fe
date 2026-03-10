@@ -38,55 +38,61 @@ export const OPointControlDetailMonitoring = ({
         minSize: 160,
         header: ({ column }) => <ATableColumnHeader column={column} label={t("monitoring.time")} />,
         cell: ({ row }) => (
-          <Body2 className="text-foreground">{row.original.timeRange || EMPTY_DATA}</Body2>
+          <Body2 className="text-foreground">
+            {row.original.timeStart + " - " + row.original.timeEnd || EMPTY_DATA}
+          </Body2>
         ),
         enableColumnFilter: false,
         enableHiding: false,
       },
       {
-        accessorKey: "upperOccurrence",
+        accessorKey: "alertValue1",
         minSize: 100,
         header: ({ column }) => (
           <ATableColumnHeader column={column} label={t("monitoring.upperOccurrence")} />
         ),
         cell: ({ row }) => (
-          <Body2 className="text-foreground">{row.original.upperOccurrence || EMPTY_DATA}</Body2>
+          <Body2 className="text-foreground">{row.original.alertValue1 || EMPTY_DATA}</Body2>
         ),
         enableColumnFilter: false,
         enableHiding: false,
       },
       {
-        accessorKey: "upperRecovery",
+        accessorKey: "alertRestorationValue1",
         minSize: 100,
         header: ({ column }) => (
           <ATableColumnHeader column={column} label={t("monitoring.upperRecovery")} />
         ),
         cell: ({ row }) => (
-          <Body2 className="text-foreground">{row.original.upperRecovery || EMPTY_DATA}</Body2>
+          <Body2 className="text-foreground">
+            {row.original.alertRestorationValue1 || EMPTY_DATA}
+          </Body2>
         ),
         enableColumnFilter: false,
         enableHiding: false,
       },
       {
-        accessorKey: "lowerOccurrence",
+        accessorKey: "alertValue2",
         minSize: 100,
         header: ({ column }) => (
           <ATableColumnHeader column={column} label={t("monitoring.lowerOccurrence")} />
         ),
         cell: ({ row }) => (
-          <Body2 className="text-foreground">{row.original.lowerOccurrence || EMPTY_DATA}</Body2>
+          <Body2 className="text-foreground">{row.original.alertValue2 || EMPTY_DATA}</Body2>
         ),
         enableColumnFilter: false,
         enableHiding: false,
       },
       {
-        accessorKey: "lowerRecovery",
+        accessorKey: "alertRestorationValue2",
         minSize: 100,
         header: ({ column }) => (
           <ATableColumnHeader column={column} label={t("monitoring.lowerRecovery")} />
         ),
         cell: ({ row }) => (
-          <Body2 className="text-foreground">{row.original.lowerRecovery || EMPTY_DATA}</Body2>
+          <Body2 className="text-foreground">
+            {row.original.alertRestorationValue2 || EMPTY_DATA}
+          </Body2>
         ),
         enableColumnFilter: false,
         enableHiding: false,
@@ -99,7 +105,7 @@ export const OPointControlDetailMonitoring = ({
     data,
     columns,
     pageCount: 1,
-    getRowId: (row) => row.id,
+    // getRowId: (row) => row.id,
     shallow: false,
     clearOnDefault: true,
     defaultColumn: {
