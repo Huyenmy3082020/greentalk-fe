@@ -22,7 +22,7 @@
   "actions": {
     "cancel": "Quay lại danh sách",
     "submit": "Đăng ký",
-    "relationSetting": "Cài đặt mối quan hệ"
+    "relationSetting": "Thiết lập liên kết"
   },
   "information": {
     "title": "Thông tin nhóm",
@@ -50,7 +50,7 @@
     "pointGroupRegister": "Đăng ký nhóm điểm"
   },
   "validation": {
-    "groupNameRequired": "Tên nhóm không được để trống",
+    "groupNameRequired": "Tên nhóm chưa được nhập",
     "groupDescriptionRequired": "Mô tả nhóm không được để trống",
     "groupTypeRequired": "Loại nhóm không được để trống",
     "parentGroupRequired": "Nhóm cha không được để trống",

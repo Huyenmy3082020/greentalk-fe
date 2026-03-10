@@ -13,6 +13,7 @@ interface OPointGroupParentSelectProps {
   disabled: boolean;
   mode: PointGroupEditModType;
   pointGroupId?: string;
+  canEdit: boolean;
 }
 
 export const OPointGroupParentSelect = ({
@@ -20,6 +21,7 @@ export const OPointGroupParentSelect = ({
   disabled,
   mode,
   pointGroupId,
+  canEdit,
 }: OPointGroupParentSelectProps) => {
   const { t } = useTranslation("point-group");
   const { data: mainGroups } = usePointGroupMainGroupsQuery();
@@ -82,6 +84,7 @@ export const OPointGroupParentSelect = ({
     >
       <Controller
         name="mainGroupId"
+        disabled={!canEdit}
         control={form.control}
         render={({ field, fieldState }) => (
           <AField>
@@ -93,7 +96,7 @@ export const OPointGroupParentSelect = ({
                 form.setValue("parentGroupId", null);
                 field.onChange(value);
               }}
-              disabled={disabled}
+              disabled={disabled || !canEdit}
               placeholder={t("fields.mainGroupIdPlaceholder")}
               options={groupOptions}
             />
@@ -112,7 +115,7 @@ export const OPointGroupParentSelect = ({
               label={t("fields.parentGroup")}
               value={field.value}
               onChange={field.onChange}
-              disabled={disabled}
+              disabled={disabled || !canEdit}
               placeholder={t("fields.parentGroupIdPlaceholder")}
               options={upperGroupsOptions}
             />

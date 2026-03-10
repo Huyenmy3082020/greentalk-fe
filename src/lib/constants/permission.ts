@@ -11,6 +11,7 @@ export const PERMISSIONS = {
   POINT_GROUP: {
     CREATE: "POINT_GROUP_CREATE",
     DELETE: "POINT_GROUP_DELETE",
+    EDIT: "POINT_GROUP_EDIT",
   },
 } as const;
 
