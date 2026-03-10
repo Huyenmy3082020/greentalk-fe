@@ -232,7 +232,7 @@ export const dashboardRouteConfig: RouteConfig[] = [
     id: 10,
     path: ROUTES.DASHBOARD.SIMPLE_GRAPH.ROOT,
     sidebarTitle: "sidebar.simpleGraph.root",
-    breadcrumbTitle: "sidebar.simpleGraph.root",
+    breadcrumbTitle: "breadcrumb.simpleGraph.root",
     icon: ChartColumnIcon,
     showInSidebar: true,
     children: [
@@ -263,7 +263,7 @@ export const dashboardRouteConfig: RouteConfig[] = [
     id: 20,
     path: ROUTES.DASHBOARD.DEMAND_GRAPH.ROOT,
     sidebarTitle: "sidebar.demandGraph.root",
-    breadcrumbTitle: "sidebar.demandGraph.root",
+    breadcrumbTitle: "breadcrumb.demandGraph.root",
     icon: ChartBarIcon,
     showInSidebar: true,
     children: [
@@ -293,7 +293,7 @@ export const dashboardRouteConfig: RouteConfig[] = [
     id: 30,
     path: ROUTES.DASHBOARD.TREND_GRAPH.ROOT,
     sidebarTitle: "sidebar.trendGraph.root",
-    breadcrumbTitle: "sidebar.trendGraph.root",
+    breadcrumbTitle: "breadcrumb.trendGraph.root",
     icon: ChartPieIcon,
     showInSidebar: true,
     children: [
@@ -303,6 +303,7 @@ export const dashboardRouteConfig: RouteConfig[] = [
         path: ROUTES.DASHBOARD.TREND_GRAPH.VIEW,
         title: "title.trendGraph.view",
         sidebarTitle: "sidebar.trendGraph.view",
+        breadcrumbTitle: "breadcrumb.trendGraph.view",
         showInSidebar: true,
         component: TrendGraphPage,
       },
@@ -312,7 +313,7 @@ export const dashboardRouteConfig: RouteConfig[] = [
     id: 40,
     path: ROUTES.DASHBOARD.MANAGEMENT_GRAPH.ROOT,
     sidebarTitle: "sidebar.managementGraph.root",
-    breadcrumbTitle: "sidebar.managementGraph.root",
+    breadcrumbTitle: "breadcrumb.managementGraph.root",
     icon: AlignEndHorizontalIcon,
     showInSidebar: true,
     children: [
@@ -342,7 +343,7 @@ export const dashboardRouteConfig: RouteConfig[] = [
     id: 50,
     path: ROUTES.DASHBOARD.LIST.ROOT,
     sidebarTitle: "sidebar.list.root",
-    breadcrumbTitle: "sidebar.list.root",
+    breadcrumbTitle: "breadcrumb.list.root",
     icon: LayoutListIcon,
     showInSidebar: true,
     children: [
@@ -352,6 +353,7 @@ export const dashboardRouteConfig: RouteConfig[] = [
         path: ROUTES.DASHBOARD.LIST.POINT_LIST,
         title: "title.list.view",
         sidebarTitle: "sidebar.list.view",
+        breadcrumbTitle: "breadcrumb.list.view",
         showInSidebar: true,
         component: PointListPage,
         children: [
@@ -359,7 +361,8 @@ export const dashboardRouteConfig: RouteConfig[] = [
             id: 5011,
             menuId: 50,
             path: ROUTES.DASHBOARD.LIST.POINT_DETAIL,
-            title: "sidebar.list.detail",
+            title: "title.list.detail",
+            breadcrumbTitle: "breadcrumb.list.detail",
             showInSidebar: false,
             component: PointDetailPage,
           },
@@ -371,7 +374,7 @@ export const dashboardRouteConfig: RouteConfig[] = [
     id: 60,
     path: ROUTES.DASHBOARD.ALARM.ROOT,
     sidebarTitle: "sidebar.alarm.root",
-    breadcrumbTitle: "sidebar.alarm.root",
+    breadcrumbTitle: "breadcrumb.alarm.root",
     icon: TriangleAlertIcon,
     showInSidebar: true,
     children: [
@@ -381,6 +384,7 @@ export const dashboardRouteConfig: RouteConfig[] = [
         path: ROUTES.DASHBOARD.ALARM.HISTORY,
         title: "title.alarm.history",
         sidebarTitle: "sidebar.alarm.history",
+        breadcrumbTitle: "breadcrumb.alarm.history",
         showInSidebar: true,
         component: AlarmHistoryPage,
       },
@@ -390,7 +394,7 @@ export const dashboardRouteConfig: RouteConfig[] = [
     id: 70,
     path: ROUTES.DASHBOARD.REPORTS.ROOT,
     sidebarTitle: "sidebar.reports.root",
-    breadcrumbTitle: "sidebar.reports.root",
+    breadcrumbTitle: "breadcrumb.reports.root",
     icon: FileTextIcon,
     showInSidebar: true,
     children: [
@@ -400,6 +404,7 @@ export const dashboardRouteConfig: RouteConfig[] = [
         path: ROUTES.DASHBOARD.REPORTS.DAILY_MONTHLY_YEARLY,
         title: "title.reports.dailyMonthlyYearly",
         sidebarTitle: "sidebar.reports.dailyMonthlyYearly",
+        breadcrumbTitle: "breadcrumb.reports.dailyMonthlyYearly",
         showInSidebar: true,
         component: ReportsDailyPage,
       },
@@ -409,6 +414,7 @@ export const dashboardRouteConfig: RouteConfig[] = [
         path: ROUTES.DASHBOARD.REPORTS.RAW_DATA,
         title: "title.reports.rawData",
         sidebarTitle: "sidebar.reports.rawData",
+        breadcrumbTitle: "breadcrumb.reports.rawData",
         showInSidebar: true,
         component: ReportsRawDataPage,
       },
@@ -418,6 +424,7 @@ export const dashboardRouteConfig: RouteConfig[] = [
         path: ROUTES.DASHBOARD.REPORTS.DEMAND_DATA,
         title: "title.reports.demandData",
         sidebarTitle: "sidebar.reports.demandData",
+        breadcrumbTitle: "breadcrumb.reports.demandData",
         showInSidebar: true,
         component: ReportsDemandDataPage,
       },
@@ -427,7 +434,7 @@ export const dashboardRouteConfig: RouteConfig[] = [
     id: 90,
     path: ROUTES.DASHBOARD.GRAPHIC.ROOT,
     sidebarTitle: "sidebar.graphic.root",
-    breadcrumbTitle: "sidebar.graphic.root",
+    breadcrumbTitle: "breadcrumb.graphic.root",
     icon: ComponentIcon,
     showInSidebar: true,
     children: [
@@ -437,6 +444,7 @@ export const dashboardRouteConfig: RouteConfig[] = [
         path: ROUTES.DASHBOARD.GRAPHIC.VIEW,
         title: "title.graphic.view",
         sidebarTitle: "sidebar.graphic.view",
+        breadcrumbTitle: "breadcrumb.graphic.view",
         showInSidebar: true,
         component: GraphicViewPage,
       },
@@ -446,6 +454,7 @@ export const dashboardRouteConfig: RouteConfig[] = [
         path: ROUTES.DASHBOARD.GRAPHIC.LIST,
         title: "title.graphic.list",
         sidebarTitle: "sidebar.graphic.list",
+        breadcrumbTitle: "breadcrumb.graphic.list",
         showInSidebar: true,
         component: GraphicListPage,
       },
@@ -453,7 +462,8 @@ export const dashboardRouteConfig: RouteConfig[] = [
         id: 9012,
         menuId: 90,
         path: ROUTES.DASHBOARD.GRAPHIC.EDIT,
-        title: "sidebar.graphic.edit",
+        title: "title.graphic.edit",
+        breadcrumbTitle: "breadcrumb.graphic.edit",
         showInSidebar: false,
         component: GraphicEditPage,
       },
@@ -461,7 +471,8 @@ export const dashboardRouteConfig: RouteConfig[] = [
         id: 9013,
         menuId: 90,
         path: ROUTES.DASHBOARD.GRAPHIC.TEMPLATE_LIST,
-        title: "sidebar.graphic.templateList",
+        title: "title.graphic.templateList",
+        breadcrumbTitle: "breadcrumb.graphic.templateList",
         showInSidebar: false,
         component: GraphicTemplatePage,
       },
@@ -469,7 +480,8 @@ export const dashboardRouteConfig: RouteConfig[] = [
         id: 9014,
         menuId: 90,
         path: ROUTES.DASHBOARD.GRAPHIC.TEMPLATE_EDIT,
-        title: "sidebar.graphic.templateEdit",
+        title: "title.graphic.templateEdit",
+        breadcrumbTitle: "breadcrumb.graphic.templateEdit",
         showInSidebar: false,
         component: GraphicTemplateEditPage,
       },
@@ -479,7 +491,7 @@ export const dashboardRouteConfig: RouteConfig[] = [
     id: 100,
     path: ROUTES.DASHBOARD.CONTROL.ROOT,
     sidebarTitle: "sidebar.control.root",
-    breadcrumbTitle: "sidebar.control.root",
+    breadcrumbTitle: "breadcrumb.control.root",
     icon: Settings2Icon,
     showInSidebar: true,
     children: [
@@ -489,6 +501,7 @@ export const dashboardRouteConfig: RouteConfig[] = [
         path: ROUTES.DASHBOARD.CONTROL.SETTINGS,
         title: "title.control.settings",
         sidebarTitle: "sidebar.control.settings",
+        breadcrumbTitle: "breadcrumb.control.settings",
         showInSidebar: true,
         component: ControlSettingsPage,
       },
@@ -498,7 +511,7 @@ export const dashboardRouteConfig: RouteConfig[] = [
     id: 110,
     path: ROUTES.DASHBOARD.SOLAR_VIEW_R.ROOT,
     sidebarTitle: "sidebar.solarViewR.root",
-    breadcrumbTitle: "sidebar.solarViewR.root",
+    breadcrumbTitle: "breadcrumb.solarViewR.root",
     icon: LucideSunMedium,
     showInSidebar: true,
     children: [
@@ -508,6 +521,7 @@ export const dashboardRouteConfig: RouteConfig[] = [
         path: ROUTES.DASHBOARD.SOLAR_VIEW_R.PCS_STATUS,
         title: "title.solarViewR.pcsStatus",
         sidebarTitle: "sidebar.solarViewR.pcsStatus",
+        breadcrumbTitle: "breadcrumb.solarViewR.pcsStatus",
         showInSidebar: true,
         component: PcsStatusPage,
       },
@@ -517,7 +531,7 @@ export const dashboardRouteConfig: RouteConfig[] = [
     id: 998,
     path: ROUTES.DASHBOARD.ACCOUNT.ROOT,
     sidebarTitle: "sidebar.account.root",
-    breadcrumbTitle: "sidebar.account.root",
+    breadcrumbTitle: "breadcrumb.account.root",
     icon: UserCogIcon,
     showInSidebar: true,
     children: [
@@ -527,6 +541,7 @@ export const dashboardRouteConfig: RouteConfig[] = [
         path: ROUTES.DASHBOARD.ACCOUNT.SETTINGS,
         title: "title.account.settings",
         sidebarTitle: "sidebar.account.settings",
+        breadcrumbTitle: "breadcrumb.account.settings",
         showInSidebar: true,
         component: AccountSettingsPage,
       },
@@ -536,7 +551,7 @@ export const dashboardRouteConfig: RouteConfig[] = [
     id: 999,
     path: ROUTES.DASHBOARD.UTILITY.ROOT,
     sidebarTitle: "sidebar.utility.root",
-    breadcrumbTitle: "sidebar.utility.root",
+    breadcrumbTitle: "breadcrumb.utility.root",
     icon: LayoutGridIcon,
     showInSidebar: true,
     children: [
@@ -546,6 +561,7 @@ export const dashboardRouteConfig: RouteConfig[] = [
         path: ROUTES.DASHBOARD.UTILITY.DEVICE_LIST,
         title: "title.utility.deviceSettings",
         sidebarTitle: "sidebar.utility.deviceSettings",
+        breadcrumbTitle: "breadcrumb.utility.deviceSettings",
         showInSidebar: true,
         component: DeviceSettingsPage,
         children: [
@@ -554,6 +570,7 @@ export const dashboardRouteConfig: RouteConfig[] = [
             menuId: 999,
             path: ROUTES.DASHBOARD.UTILITY.DEVICE_EDIT,
             title: "title.utility.deviceEdit",
+            breadcrumbTitle: "breadcrumb.utility.deviceEdit",
             showInSidebar: false,
             component: DeviceEdit,
           },
@@ -573,6 +590,7 @@ export const dashboardRouteConfig: RouteConfig[] = [
             id: 99921,
             menuId: 999,
             path: ROUTES.DASHBOARD.UTILITY.POINT_INFO_EDIT,
+            title: "title.utility.pointInfoEdit",
             showInSidebar: false,
             component: PointInfoEditPage,
             getBreadcrumbTitle: ({ search }) => {
@@ -588,6 +606,7 @@ export const dashboardRouteConfig: RouteConfig[] = [
             path: ROUTES.DASHBOARD.UTILITY.POINT_INFO_EDIT_COMPLETE,
             title: "title.utility.pointInfoEditComplete",
             sidebarTitle: "sidebar.utility.pointInfoEditComplete",
+            breadcrumbTitle: "breadcrumb.utility.pointInfoEditComplete",
             showInSidebar: true,
             component: PointInfoEditCompletePage,
           },
@@ -607,11 +626,12 @@ export const dashboardRouteConfig: RouteConfig[] = [
             id: 99931,
             menuId: 999,
             path: ROUTES.DASHBOARD.UTILITY.POINT_GROUP_EDIT,
+            title: "title.utility.pointGroupEdit",
             getBreadcrumbTitle: ({ search }) => {
               const gid = getSearchParamValue(search, "gid");
               return gid !== null && gid !== ""
-                ? "sidebar.utility.pointGroupEdit"
-                : "sidebar.utility.pointGroupCreate";
+                ? "breadcrumb.utility.pointGroupEdit"
+                : "breadcrumb.utility.pointGroupCreate";
             },
             showInSidebar: false,
             component: PointGroupSettingsEditPage,
@@ -622,6 +642,7 @@ export const dashboardRouteConfig: RouteConfig[] = [
             path: ROUTES.DASHBOARD.UTILITY.POINT_GROUP_CONNECT,
             title: "title.utility.pointGroupConnect",
             sidebarTitle: "sidebar.utility.pointGroupConnect",
+            breadcrumbTitle: "breadcrumb.utility.pointGroupConnect",
             showInSidebar: true,
             component: PointGroupConnectPage,
           },
@@ -647,7 +668,7 @@ export const dashboardRouteConfig: RouteConfig[] = [
                 ? "breadcrumb.utility.userUpdate"
                 : "breadcrumb.utility.userCreate";
             },
-            title: "sidebar.utility.userUpdate",
+            title: "title.utility.userUpdate",
             showInSidebar: false,
             component: UserEditPage,
           },
@@ -691,6 +712,7 @@ export const dashboardRouteConfig: RouteConfig[] = [
         path: ROUTES.DASHBOARD.UTILITY.POINT_CONTROL_LIST,
         title: "title.utility.monitoringControlSettings",
         sidebarTitle: "sidebar.utility.monitoringControlSettings",
+        breadcrumbTitle: "breadcrumb.utility.monitoringControlSettings",
         showInSidebar: true,
         component: MonitoringControlSettingsPage,
         children: [
@@ -698,7 +720,8 @@ export const dashboardRouteConfig: RouteConfig[] = [
             id: 99971,
             menuId: 999,
             path: ROUTES.DASHBOARD.UTILITY.POINT_CONTROL_DETAIL,
-            title: "sidebar.utility.controlListDetail",
+            title: "title.utility.controlListDetail",
+            breadcrumbTitle: "breadcrumb.utility.controlListDetail",
             showInSidebar: false,
             component: PointControlDetailPage,
           },
@@ -710,6 +733,7 @@ export const dashboardRouteConfig: RouteConfig[] = [
         path: ROUTES.DASHBOARD.UTILITY.DATABASE_CONSTRUCTION,
         title: "title.utility.databaseConstruction",
         sidebarTitle: "sidebar.utility.databaseConstruction",
+        breadcrumbTitle: "breadcrumb.utility.databaseConstruction",
         showInSidebar: true,
         component: DatabaseConstructionPage,
       },
@@ -728,6 +752,7 @@ export const dashboardRouteConfig: RouteConfig[] = [
             id: 99991,
             menuId: 999,
             path: ROUTES.DASHBOARD.UTILITY.CYCLE_PATTERN_EDIT,
+            title: "title.utility.cyclePatternEdit",
             getBreadcrumbTitle: ({ search }) => {
               const cid = getSearchParamValue(search, "cid");
               return cid !== null && cid !== ""
@@ -764,7 +789,7 @@ export const popupRouteConfig: RouteConfig[] = [
     id: 10020,
     menuId: 100,
     path: ROUTES.DASHBOARD.CONTROL.SETTINGS_POPUP,
-    title: "sidebar.control.settingsPopup",
+    title: "title.control.settingsPopup",
     showInSidebar: false,
     component: ControlSettingsPopupPage,
   },
@@ -772,7 +797,7 @@ export const popupRouteConfig: RouteConfig[] = [
     id: 6011,
     menuId: 60,
     path: ROUTES.DASHBOARD.ALARM.POPUP,
-    title: "sidebar.alarm.popup",
+    title: "title.alarm.popup",
     showInSidebar: false,
     component: AlertPopupPage,
   },
@@ -793,7 +818,7 @@ const buildRouteTitleKeyById = (routes: RouteConfig[], acc: Record<number, strin
  *
  * Notes:
  * - RouteConfig.id is the contract with backend (see RouteConfig docs)
- * - Keys are the i18n keys (e.g. "sidebar.simpleGraph.simpleDemand")
+ * - Keys are the i18n keys (e.g. "title.simpleGraph.simpleDemand")
  */
 export const ROUTE_TITLE_KEY_BY_MENU_ITEM_ID: Record<number, string> =
   buildRouteTitleKeyById(dashboardRouteConfig);

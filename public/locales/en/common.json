@@ -108,25 +108,77 @@
   },
   "breadcrumb": {
     "simpleGraph": {
+      "root": "Simple Graph",
       "simpleDemand": "Simplified Demand Graph",
       "simpleDemandNoLogin": "Simplified Demand Graph"
     },
     "demandGraph": {
+      "root": "Demand Graph",
       "thirtyMinutes": "Demand Graph (30 min)",
       "sixtyMinutes": "Demand Graph (60 min)"
     },
+    "trendGraph": {
+      "root": "Trend Graph",
+      "view": "Trend Graph"
+    },
     "managementGraph": {
+      "root": "Management Graph",
       "history": "History Management",
       "realTime": "Real-Time Management"
     },
+    "list": {
+      "root": "List",
+      "view": "List",
+      "detail": "List Detail"
+    },
+    "alarm": {
+      "root": "Alarm",
+      "history": "Alarm History"
+    },
+    "reports": {
+      "root": "Report",
+      "dailyMonthlyYearly": "Daily/Monthly/Yearly",
+      "rawData": "Raw Data Report",
+      "demandData": "Demand Data Report"
+    },
+    "graphic": {
+      "root": "Graphic",
+      "view": "Graphic",
+      "list": "Graphic List",
+      "edit": "Graphic Edit",
+      "templateList": "Template List",
+      "templateEdit": "Template Edit"
+    },
+    "control": {
+      "root": "Control",
+      "settings": "Control Settings"
+    },
+    "solarViewR": {
+      "root": "SolarView®",
+      "pcsStatus": "PCS Status Information"
+    },
+    "account": {
+      "root": "Account",
+      "settings": "Account Settings"
+    },
     "utility": {
+      "root": "Utility",
+      "deviceSettings": "Device Settings",
       "pointInfoList": "Point List",
       "pointInfoRegister": "Point Registration",
       "pointInfoUpdate": "Point Update",
+      "pointInfoEditComplete": "Point Update Completion",
       "pointGroup": "Point Group List",
+      "pointGroupCreate": "Point Group Registration",
+      "pointGroupEdit": "Point Group Update",
+      "pointGroupConnect": "Point Group Connect",
       "cyclePatternList": "Cycle Pattern List",
       "cyclePatternCreate": "Cycle Pattern Registration",
       "cyclePatternEdit": "Cycle Pattern Update",
+      "deviceEdit": "Device Edit",
+      "monitoringControlSettings": "Monitoring/Control",
+      "controlListDetail": "Control List Detail",
+      "databaseConstruction": "Database Construction",
       "userCreate": "User Registration",
       "userUpdate": "User Update",
       "userList": "User List",
@@ -195,6 +247,7 @@
       "controlListDetail": "Control List Detail",
       "userUpdate": "User Update",
       "cyclePatternList": "Cycle Pattern Settings",
+      "cyclePatternEdit": "Cycle Pattern Update",
       "deviceEdit": "Device Edit",
       "pointGroupEdit": "Point Group Edit",
       "pointGroupConnect": "Point Group Connect",

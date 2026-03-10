@@ -108,32 +108,85 @@
   },
   "breadcrumb": {
     "simpleGraph": {
+      "root": "Biểu đồ giản lược",
       "simpleDemand": "Biểu đồ nhu cầu giản lược",
       "simpleDemandNoLogin": "Biểu đồ nhu cầu giản lược"
     },
     "demandGraph": {
+      "root": "Biểu đồ nhu cầu",
       "thirtyMinutes": "Biểu đồ nhu cầu (30 phút)",
       "sixtyMinutes": "Biểu đồ nhu cầu (60 phút)"
     },
+    "trendGraph": {
+      "root": "Biểu đồ xu hướng",
+      "view": "Biểu đồ xu hướng"
+    },
     "managementGraph": {
+      "root": "Biểu đồ quản lý",
       "history": "Biểu đồ lịch sử",
       "realTime": "Biểu đồ thời gian thực"
     },
+    "list": {
+      "root": "Danh sách",
+      "view": "Danh sách",
+      "detail": "Chi tiết danh sách"
+    },
+    "alarm": {
+      "root": "Cảnh báo",
+      "history": "Lịch sử cảnh báo"
+    },
+    "reports": {
+      "root": "Báo cáo",
+      "dailyMonthlyYearly": "Báo cáo/Biểu mẫu",
+      "rawData": "Dữ liệu thô",
+      "demandData": "Báo cáo dữ liệu nhu cầu"
+    },
+    "graphic": {
+      "root": "Đồ họa",
+      "view": "Đồ họa",
+      "list": "Danh sách đồ họa",
+      "edit": "Chỉnh sửa đồ họa",
+      "templateList": "Danh sách mẫu",
+      "templateEdit": "Chỉnh sửa mẫu"
+    },
+    "control": {
+      "root": "Điều khiển/Cài đặt",
+      "settings": "Cài đặt điều khiển"
+    },
+    "solarViewR": {
+      "root": "SolarView®",
+      "pcsStatus": "Thông tin trạng thái PCS"
+    },
+    "account": {
+      "root": "Tài khoản",
+      "settings": "Cài đặt tài khoản"
+    },
     "utility": {
+      "root": "Tiện ích",
+      "deviceSettings": "Cài đặt thiết bị",
       "deviceList": "Danh sách thiết bị",
+      "deviceEdit": "Chỉnh sửa thiết bị",
       "userList": "Cài đặt người dùng",
       "userCreate": "Đăng ký người dùng",
       "userUpdate": "Cập nhật người dùng",
       "pointGroup": "Danh sách nhóm điểm",
+      "pointGroupCreate": "Đăng ký nhóm điểm",
+      "pointGroupEdit": "Chỉnh sửa nhóm điểm",
       "pointInfoList": "Danh sách điểm",
       "pointInfoRegister": "Đăng ký điểm",
       "pointInfoUpdate": "Cập nhật điểm",
+      "pointInfoEditComplete": "Cập nhật điểm",
+      "pointGroupConnect": "Cài đặt nhóm điểm",
+      "monitoringControlSettings": "Giám sát & điều khiển",
+      "controlListDetail": "Chi tiết danh sách điều khiển",
+      "databaseConstruction": "Xây dựng cơ sở dữ liệu",
       "cyclePatternList": "Danh sách mẫu chu kỳ",
       "cyclePatternCreate": "Đăng ký mẫu chu kỳ",
       "cyclePatternEdit": "Chỉnh sửa mẫu chu kỳ",
 
       "surveillanceInfoList": "Cài đặt giám sát",
-      "surveillanceInfoDetail": "Chi tiết thông tin giám sát"
+      "surveillanceInfoDetail": "Chi tiết thông tin giám sát",
+      "surveillanceTermInfo": "Thời gian giám sát giới hạn trên và dưới"
     }
   },
   "title": {
@@ -195,6 +248,7 @@
       "controlListDetail": "Chi tiết danh sách điều khiển",
       "userUpdate": "Cập nhật người dùng",
       "cyclePatternList": "Cài đặt mẫu chu kỳ",
+      "cyclePatternEdit": "Chỉnh sửa mẫu chu kỳ",
       "deviceEdit": "Chỉnh sửa thiết bị",
       "pointGroupEdit": "Chỉnh sửa nhóm điểm",
       "pointGroupConnect": "Cài đặt nhóm điểm",
