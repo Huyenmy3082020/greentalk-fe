@@ -51,7 +51,7 @@
     "list": {
       "root": "List",
       "view": "List",
-      "detail": "List Detail"
+      "detail": "List Details"
     },
     "alarm": {
       "root": "Alarm",
@@ -147,6 +147,7 @@
       "list": "Graphic List",
       "edit": "Graphic Edit",
       "templateList": "Template List",
+      "create": "Graphic Registration",
       "templateEdit": "Template Edit"
     },
     "control": {
@@ -239,7 +240,7 @@
       "pointSettings": "Point Settings",
       "pointInfoEdit": "Point Update",
       "pointInfoEditComplete": "Point Update Completion",
-      "pointGroupSettings": "Point Group Settings",
+      "pointGroupSettings": "Point Group List",
       "pointGroupCreate": "Point Group Registration",
       "userSettings": "User Settings",
       "monitoringControlSettings": "Monitoring/Control",

@@ -457,16 +457,24 @@ export const dashboardRouteConfig: RouteConfig[] = [
         breadcrumbTitle: "breadcrumb.graphic.list",
         showInSidebar: true,
         component: GraphicListPage,
+        children: [
+          {
+            id: 9012,
+            menuId: 90,
+            path: ROUTES.DASHBOARD.GRAPHIC.EDIT,
+            title: "title.graphic.edit",
+            getBreadcrumbTitle: ({ search }) => {
+              const grid = getSearchParamValue(search, "grid");
+              return grid !== null && grid !== ""
+                ? "breadcrumb.graphic.edit"
+                : "breadcrumb.graphic.create";
+            },
+            showInSidebar: false,
+            component: GraphicEditPage,
+          },
+        ],
       },
-      {
-        id: 9012,
-        menuId: 90,
-        path: ROUTES.DASHBOARD.GRAPHIC.EDIT,
-        title: "title.graphic.edit",
-        breadcrumbTitle: "breadcrumb.graphic.edit",
-        showInSidebar: false,
-        component: GraphicEditPage,
-      },
+
       {
         id: 9013,
         menuId: 90,

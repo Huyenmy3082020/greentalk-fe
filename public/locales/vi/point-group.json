@@ -17,12 +17,13 @@
     "groupDescriptionPlaceholder": "Mô tả nhóm",
     "groupNamePlaceholder": "Tên nhóm",
     "mainGroupIdPlaceholder": "Nhóm chính",
-    "parentGroupIdPlaceholder": "Nhóm mặc định"
+    "parentGroupIdPlaceholder": "Nhóm mặc định",
+    "placeholderSearch": "Nhóm chính"
   },
   "actions": {
     "cancel": "Quay lại danh sách",
     "submit": "Đăng ký",
-    "relationSetting": "Cài đặt mối quan hệ"
+    "relationSetting": "Thiết lập liên kết"
   },
   "information": {
     "title": "Thông tin nhóm",

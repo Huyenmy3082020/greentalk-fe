@@ -17,12 +17,13 @@
     "groupDescriptionPlaceholder": "Group Description Placeholder",
     "groupNamePlaceholder": "Group Name",
     "mainGroupIdPlaceholder": "Main Group",
-    "parentGroupIdPlaceholder": "Default Group"
+    "parentGroupIdPlaceholder": "Default Group",
+    "placeholderSearch": "Main Group"
   },
   "actions": {
     "cancel": "Back To List",
     "submit": "Registration",
-    "relationSetting": "Relation Setting"
+    "relationSetting": "Association Settings"
   },
   "table": {
     "groupId": "Group ID",
