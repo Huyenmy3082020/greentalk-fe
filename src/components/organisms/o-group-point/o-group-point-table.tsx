@@ -11,7 +11,9 @@ import type { ColumnDef } from "@tanstack/react-table";
 
 import { ATable, type ATableRowsAction } from "@/components/atoms/a-table";
 import { useTable } from "@/hooks";
+import { usePermission } from "@/hooks/use-permission";
 import { ROUTES } from "@/lib/configs";
+import { PERMISSIONS } from "@/lib/constants";
 import {
   usePointGroupMainGroupsQuery,
   usePointGroupSearchQuery,
@@ -19,6 +21,8 @@ import {
 
 export const OPointGroupTable = () => {
   const { t } = useTranslation("point-group");
+  const canCreate = usePermission(PERMISSIONS.POINT_GROUP.CREATE);
+  const canDelete = usePermission(PERMISSIONS.POINT_GROUP.DELETE);
 
   const [searchGroupId, setSearchGroupId] = React.useState<number | undefined>(undefined);
 
@@ -32,8 +36,8 @@ export const OPointGroupTable = () => {
 
   const navigate = useNavigate();
   const columns = React.useMemo<ColumnDef<PointGroupInfoResponse>[]>(
-    () => getOPointGroupTableColumn({ t, setRowsAction }),
-    [t],
+    () => getOPointGroupTableColumn({ t, setRowsAction, canDelete }),
+    [t, canDelete],
   );
 
   const { table } = useTable<PointGroupInfoResponse>({
@@ -52,6 +56,15 @@ export const OPointGroupTable = () => {
   const handeOnClick = () => {
     navigate(ROUTES.DASHBOARD.UTILITY.POINT_GROUP_EDIT);
   };
+
+  /**
+   * Description: Handles group selection change and resets search when cleared.
+   * @param {string} value - The new group ID value
+   * @returns {void}
+   */
+  const handleGroupChange = React.useCallback((value: number | undefined) => {
+    setSearchGroupId(value);
+  }, []);
 
   /**
    * Handle search by groupId from the main groups dropdown
@@ -76,6 +89,8 @@ export const OPointGroupTable = () => {
         <OPointGroupToolbarActions
           table={table}
           onClickCreate={handeOnClick}
+          canCreate={canCreate}
+          onChange={handleGroupChange}
           onSearch={handleSearch}
           mainGroups={mainGroups}
         />
