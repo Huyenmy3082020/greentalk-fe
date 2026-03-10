@@ -1,7 +1,6 @@
-import { useQueryStates } from "nuqs";
 import { useEffect } from "react";
 import { useTranslation } from "react-i18next";
-import { useNavigate } from "react-router";
+import { useLocation, useNavigate } from "react-router";
 
 import { OPointGroupBasicFields } from "./o-point-group-basic-fields";
 import { OPointGroupActions } from "./o-point-group-edit-actions";
@@ -13,7 +12,7 @@ import { H6 } from "@/components/atoms/a-typography";
 import { Card, CardContent } from "@/components/ui/card";
 import { FieldGroup } from "@/components/ui/field";
 import { useI18nForm } from "@/hooks";
-import { ROUTES, searchParams } from "@/lib/configs";
+import { getSearchParamValue, ROUTES } from "@/lib/configs";
 import { usePointGroupDetailQuery, usePointGroupMutations } from "@/services/hooks";
 import {
   GroupTypeValue,
@@ -23,8 +22,9 @@ import {
 } from "@/types";
 
 export const OPointGroupForm = () => {
-  const [params, setParams] = useQueryStates(searchParams);
-  const pointGroupId = params.gid;
+  const location = useLocation();
+  const pointGroupId = getSearchParamValue(location.search, "gid") || "";
+
   const mode: PointGroupEditModType = pointGroupId
     ? PointGroupEditMod.EDIT
     : PointGroupEditMod.REGISTER;
@@ -102,8 +102,8 @@ export const OPointGroupForm = () => {
 
     create(body).then((data) => {
       if (data) {
-        setParams({
-          gid: String(data.data.groupId),
+        navigate(`${ROUTES.DASHBOARD.UTILITY.POINT_GROUP_EDIT}?gid=${String(data.data.groupId)}`, {
+          replace: true,
         });
       }
     });
