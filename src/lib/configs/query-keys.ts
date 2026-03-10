@@ -23,6 +23,7 @@ import type {
   PointRegisterListParams,
   MGRealTimeViewType,
   SurveillanceInfoListParams,
+  GraphicLinkMasterParam,
 } from "@/types";
 import type { AlarmFilterQuery } from "@/types/alarm.type";
 import type {
@@ -178,6 +179,8 @@ export const QUERY_KEYS = {
   },
   GRAPHIC: {
     GET_GRAPH: (graphicId: number) => ["graphic", "get", graphicId] as const,
+    LINK_MASTER: (param?: GraphicLinkMasterParam) =>
+      ["graphic", "link-master", { ...param }] as const,
     GET_LIST: (param?: GraphicListQuery) => ["graphic", "get-list", { ...param }] as const,
     GET_POINT_STATUS: (query: GraphicGetPointStatusParam) =>
       ["graphic", "get-point-status", { ...query }] as const,

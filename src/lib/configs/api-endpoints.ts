@@ -143,7 +143,8 @@ export const API_ENDPOINTS = {
     DELETE_ITEM_POINT: "/remove-graphic-object",
     UPDATE_STACK_ORDER: "/graphic/update-stacking-order",
     SAVE_GRAPHIC: "/graphic/save-graphic",
-    SAVE_GRAPHIC_OBJECT: "/graphic/image-register",
+    SAVE_GRAPHIC_OBJECT: "/graphic/save-graphic-object",
+    LINK_MASTER: "/graphic/get-link-master",
   },
   GRAPHIC_TEMPLATE: {
     GET: "/graphic/get-template-list",

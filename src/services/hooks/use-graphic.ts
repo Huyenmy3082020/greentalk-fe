@@ -7,6 +7,8 @@ import type {
   AppError,
   GraphicDeleteItemRequest,
   GraphicGetPointStatusParam,
+  GraphicLinkMasterParam,
+  GraphicLinkMasterResponse,
   GraphicListQuery,
   GraphicListResponse,
   GraphicObjectResponse,
@@ -294,3 +296,19 @@ export const useSaveGraphicObjectMutation = () => {
     saveGraphicObject: saveGraphicObject.mutateAsync,
   };
 };
+export function useGraphicLinkMasterQuery(param: GraphicLinkMasterParam, enabled?: boolean) {
+  const query = useQuery<GraphicLinkMasterResponse>({
+    queryKey: QUERY_KEYS.GRAPHIC.LINK_MASTER(param),
+    queryFn: () => graphicService.getGraphicLinkMaster(param),
+    enabled,
+    refetchOnMount: true,
+  });
+
+  return {
+    data: query?.data?.content ?? [],
+    isLoading: query.isLoading,
+    isError: query.isError,
+    error: query.error,
+    refetch: query.refetch,
+  };
+}

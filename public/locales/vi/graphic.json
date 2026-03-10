@@ -101,7 +101,17 @@
       "sizeSpecification": "Kích thước chỉ định",
       "width": "Chiều rộng",
       "height": "Chiều cao",
-      "linkSetting": "Thiết lập liên kết"
+      "linkSetting": "Thiết lập liên kết",
+      "borderTypes": {
+        "solid": "Viền đơn",
+        "dashed": "Viền kép"
+      }
+    },
+    "errors": {
+      "textLabelMaxLength": "Văn bản không vượt quá 60 ký tự",
+      "textMaxWidthLength": "Chiều rộng không vượt quá 3 ký tự",
+      "textMaxHeightLength": "Chiều dài không vượt quá 3 ký tự",
+      "invalidCharacter": "Văn bản chứa ký tự không hợp lệ"
     }
   },
   "scrollText": {
@@ -120,7 +130,11 @@
       "borderType": "Loại viền",
       "scrollWidth": "Chiều rộng trượt",
       "sizeSpecification": "Kích thước chỉ định",
-      "height": "Chiều cao"
+      "height": "Chiều cao",
+      "borderTypes": {
+        "solid": "Viền đơn",
+        "dashed": "Viền kép"
+      }
     }
   },
   "graphic": {

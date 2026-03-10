@@ -382,3 +382,14 @@ export type GraphicSaveObjectRequest =
   | SaveGraphRequest
   | SavePointRequest;
 export type GraphicModalType = "background" | "text" | "scrollText" | "graph" | "image" | "point";
+export interface GraphicLinkMaster {
+  linkId: number;
+  menuItemId: number;
+  graphicId: number;
+  menuItemName: string;
+  graphicName: string;
+}
+export type GraphicLinkMasterParam = {
+  graphicId: number;
+};
+export type GraphicLinkMasterResponse = ApiListData<GraphicLinkMaster>;

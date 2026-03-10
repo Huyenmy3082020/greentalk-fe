@@ -6,6 +6,8 @@ import type {
   GraphicDeleteItemRequest,
   GraphicGetPointStatusParam,
   GraphicGetPointStatusResponse,
+  GraphicLinkMasterParam,
+  GraphicLinkMasterResponse,
   GraphicListQuery,
   GraphicListResponse,
   GraphicObjectList,
@@ -164,7 +166,7 @@ export const graphicService = {
       if (value === undefined || value === null) return;
 
       if (value instanceof File) {
-        formData.append("file", value); // tên phải đúng với backend
+        formData.append("file", value);
       } else {
         formData.append(key, String(value));
       }
@@ -175,5 +177,15 @@ export const graphicService = {
         "Content-Type": "multipart/form-data",
       },
     });
+  },
+  /**
+   * GET graphic link master
+   */
+  async getGraphicLinkMaster(filter: GraphicLinkMasterParam): Promise<GraphicLinkMasterResponse> {
+    const params = queryString.stringify(filter);
+    const response = await get<GraphicLinkMasterResponse>(
+      `${API_ENDPOINTS.GRAPHIC.LINK_MASTER}?${params}`,
+    );
+    return response.data;
   },
 };

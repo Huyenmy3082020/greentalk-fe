@@ -54,15 +54,21 @@ export function OGraphicEditActions({ graphicId }: Props) {
         graphicId={graphicId}
       />
 
-      <TextModal open={modal === "text"} onClose={() => setModal(null)} />
+      {modal === "background" && (
+        <BackgroundImageModal open onClose={() => setModal(null)} graphicId={graphicId} />
+      )}
 
-      <ScrollTextModal open={modal === "scrollText"} onClose={() => setModal(null)} />
+      {modal === "text" && (
+        <TextModal key="text" open graphicId={graphicId} onClose={() => setModal(null)} />
+      )}
 
-      <GraphModal open={modal === "graph"} onClose={() => setModal(null)} />
+      {modal === "scrollText" && <ScrollTextModal open onClose={() => setModal(null)} />}
 
-      <ImageModal open={modal === "image"} onClose={() => setModal(null)} />
+      {modal === "graph" && <GraphModal open onClose={() => setModal(null)} />}
 
-      <PointModal open={modal === "point"} onClose={() => setModal(null)} />
+      {modal === "image" && <ImageModal open onClose={() => setModal(null)} />}
+
+      {modal === "point" && <PointModal open onClose={() => setModal(null)} />}
     </>
   );
 }
