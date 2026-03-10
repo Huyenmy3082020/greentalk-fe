@@ -743,7 +743,7 @@ export const dashboardRouteConfig: RouteConfig[] = [
         menuId: 999,
         path: ROUTES.DASHBOARD.UTILITY.CYCLE_PATTERN_LIST,
         title: "title.utility.cyclePatternList",
-        sidebarTitle: "sidebar.utility.cyclePatternList",
+        sidebarTitle: "sidebar.utility.cyclePatternSettings",
         breadcrumbTitle: "breadcrumb.utility.cyclePatternList",
         showInSidebar: true,
         component: CyclePatternListPage,
@@ -752,7 +752,6 @@ export const dashboardRouteConfig: RouteConfig[] = [
             id: 99991,
             menuId: 999,
             path: ROUTES.DASHBOARD.UTILITY.CYCLE_PATTERN_EDIT,
-            title: "title.utility.cyclePatternEdit",
             getBreadcrumbTitle: ({ search }) => {
               const cid = getSearchParamValue(search, "cid");
               return cid !== null && cid !== ""

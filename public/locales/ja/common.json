@@ -98,7 +98,7 @@
       "databaseConstruction": "データベース構築",
       "controlListDetail": "制御詳細",
       "userUpdate": "ユーザ更新",
-      "cyclePatternList": "サイクルパターン設定",
+      "cyclePatternSettings": "サイクルパターン設定",
       "deviceEdit": "デバイス編集",
       "pointGroupEdit": "ポイントグループ編集",
       "pointGroupConnect": "ポイントグループ設定",
@@ -180,6 +180,7 @@
       "monitoringControlSettings": "監視制御設定",
       "controlListDetail": "制御詳細",
       "databaseConstruction": "データベース構築",
+
       "cyclePatternList": "サイクルパターン一覧",
       "cyclePatternCreate": "サイクルパターン登録",
       "cyclePatternEdit": "サイクルパターン更新",
@@ -247,11 +248,13 @@
       "databaseConstruction": "データベース構築",
       "controlListDetail": "制御詳細",
       "userUpdate": "ユーザ更新",
-      "cyclePatternList": "サイクルパターン設定",
-      "cyclePatternEdit": "サイクルパターン更新",
       "deviceEdit": "デバイス編集",
       "pointGroupEdit": "ポイントグループ編集",
       "pointGroupConnect": "ポイントグループ設定",
+
+      "cyclePatternList": "サイクルパターン一覧",
+      "cyclePatternCreate": "サイクルパターン登録",
+      "cyclePatternEdit": "サイクルパターン更新",
 
       "surveillanceInfoList": "監視一覧",
       "surveillanceInfoDetail": "監視情報詳細",

@@ -98,7 +98,7 @@
       "databaseConstruction": "Xây dựng cơ sở dữ liệu",
       "controlListDetail": "Chi tiết danh sách điều khiển",
       "userUpdate": "Cập nhật người dùng",
-      "cyclePatternList": "Cài đặt mẫu chu kỳ",
+      "cyclePatternSettings": "Cài đặt mẫu chu kỳ",
       "deviceEdit": "Chỉnh sửa thiết bị",
       "pointGroupEdit": "Chỉnh sửa nhóm điểm",
       "pointGroupConnect": "Cài đặt nhóm điểm",
@@ -180,6 +180,7 @@
       "monitoringControlSettings": "Giám sát & điều khiển",
       "controlListDetail": "Chi tiết danh sách điều khiển",
       "databaseConstruction": "Xây dựng cơ sở dữ liệu",
+
       "cyclePatternList": "Danh sách mẫu chu kỳ",
       "cyclePatternCreate": "Đăng ký mẫu chu kỳ",
       "cyclePatternEdit": "Chỉnh sửa mẫu chu kỳ",
@@ -247,11 +248,13 @@
       "databaseConstruction": "Xây dựng cơ sở dữ liệu",
       "controlListDetail": "Chi tiết danh sách điều khiển",
       "userUpdate": "Cập nhật người dùng",
-      "cyclePatternList": "Cài đặt mẫu chu kỳ",
-      "cyclePatternEdit": "Chỉnh sửa mẫu chu kỳ",
       "deviceEdit": "Chỉnh sửa thiết bị",
       "pointGroupEdit": "Chỉnh sửa nhóm điểm",
       "pointGroupConnect": "Cài đặt nhóm điểm",
+
+      "cyclePatternList": "Danh sách mẫu chu kỳ",
+      "cyclePatternCreate": "Đăng ký mẫu chu kỳ",
+      "cyclePatternEdit": "Chỉnh sửa mẫu chu kỳ",
 
       "surveillanceInfoList": "Danh sách giám sát",
       "surveillanceInfoDetail": "Chi tiết thông tin giám sát",
