@@ -145,7 +145,7 @@
       "root": "Graphic",
       "view": "Graphic",
       "list": "Graphic List",
-      "edit": "Graphic Edit",
+      "edit": "Graphic Update",
       "templateList": "Template List",
       "create": "Graphic Registration",
       "templateEdit": "Template Edit"
@@ -221,7 +221,8 @@
     "graphic": {
       "view": "Graphic",
       "list": "Graphic List",
-      "edit": "Graphic Edit",
+      "edit": "Graphic Update",
+      "create": "Graphic Registration",
       "templateList": "Template List",
       "templateEdit": "Template Edit"
     },
