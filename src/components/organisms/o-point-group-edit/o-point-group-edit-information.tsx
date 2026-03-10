@@ -1,12 +1,15 @@
+import React from "react";
 import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router";
 
 import { OPointGroupTable } from "./o-point-group-edit-table";
 
+import type { GroupMasterResponse, PointGroupTreeData, PointInfoResponse } from "@/types";
+
 import { AButton } from "@/components/atoms/a-button";
 import { Content1, H6 } from "@/components/atoms/a-typography";
 import { ROUTES } from "@/lib/configs";
-import { usePointGroupSubGroupListQuery } from "@/services/hooks";
+import { usePointGroupSubGroupListQuery, usePointGroupSubPointListQuery } from "@/services/hooks";
 
 export const OPointGroupInformation = ({ pointGroupId }: { pointGroupId: string }) => {
   const { t } = useTranslation("point-group");
@@ -16,15 +19,45 @@ export const OPointGroupInformation = ({ pointGroupId }: { pointGroupId: string 
   const handleOnConnect = () => {
     navigate(ROUTES.DASHBOARD.UTILITY.POINT_GROUP_CONNECT);
   };
-  const { data, isLoading } = usePointGroupSubGroupListQuery(
+  const { data: dataGroup, isLoading: isLoadingGroup } = usePointGroupSubGroupListQuery(
     Number(pointGroupId || 0),
     !!pointGroupId,
+  );
+
+  const { data: dataPoint, isLoading: isLoadingPoint } = usePointGroupSubPointListQuery(
+    Number(pointGroupId || 0),
+    !!pointGroupId,
+  );
+  const isLoading = isLoadingGroup || isLoadingPoint;
+
+  const mapPointGroupTreeData = (
+    groups: GroupMasterResponse[],
+    points: PointInfoResponse[],
+  ): PointGroupTreeData[] => {
+    const groupItems: PointGroupTreeData[] = groups.map((g) => ({
+      groupId: g.id,
+      pointId: undefined,
+      name: g.name,
+    }));
+
+    const pointItems: PointGroupTreeData[] = points.map((p) => ({
+      groupId: undefined,
+      pointId: p.pointId,
+      name: p.pointName,
+    }));
+
+    return [...pointItems, ...groupItems];
+  };
+
+  const treeData = React.useMemo(
+    () => mapPointGroupTreeData(dataGroup ?? [], dataPoint ?? []),
+    [dataGroup, dataPoint],
   );
   return (
     <div className="space-y-2">
       <H6>{t("information.title")}</H6>
 
-      <div className="flex items-center justify-between">
+      <div className="flex items-center  justify-between">
         <Content1 className="text-secondary-foreground">{t("information.description")}</Content1>
 
         <AButton
@@ -38,7 +71,7 @@ export const OPointGroupInformation = ({ pointGroupId }: { pointGroupId: string 
         </AButton>
       </div>
 
-      <OPointGroupTable data={data} isLoading={isLoading} />
+      <OPointGroupTable data={treeData} isLoading={isLoading} />
     </div>
   );
 };

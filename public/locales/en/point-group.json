@@ -28,6 +28,7 @@
     "groupId": "Group ID",
     "pointId": "Point ID",
     "pointName": "Group Name",
+    "pointNameEdit": "Name",
     "empty": "No Data",
     "unit": "Unit",
     "dataType": "Data Type",
@@ -38,11 +39,11 @@
   },
   "information": {
     "title": "Point Group Information",
-    "description": "Displays The Subgroups And Points Currently Registered In This Group.",
+    "description": "Displays the subgroups and points currently registered in this group.",
     "empty": "No Data"
   },
-  "title": "Point Group Information",
-  "titleEdit": "Update Point Group",
+  "title": "Point Group Registration",
+  "titleEdit": "Point Group Update",
   "pointRegistrationTitle": "Point Registration Information",
   "labels": {
     "pointGroupSelect": "Point Group Select",
@@ -55,9 +56,9 @@
     "groupTypeRequired": "Group type is required",
     "parentGroupRequired": "Parent group is required",
     "groupDescriptionMaxLength": "Group description must be less than 50 characters",
-    "groupNameMaxLength": "Group name must be less than 20 characters",
-    "groupDescriptionLineOver": "Group description must be less than 10 lines",
+    "groupNameMaxLength": "Group name must be 20 characters or less",
     "groupDescriptionProhibition": "Group description cannot contain special characters",
-    "groupNameProhibition": "Group name contains prohibited characters"
+    "groupNameProhibition": "Group name contains prohibited characters",
+    "descriptionProhibition": "Group description contains prohibited characters"
   }
 }

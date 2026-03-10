@@ -1,4 +1,4 @@
-import type { GroupMasterResponse } from "@/types";
+import type { PointGroupTreeData } from "@/types";
 import type { ColumnDef } from "@tanstack/react-table";
 import type { TFunction } from "i18next";
 
@@ -11,31 +11,33 @@ interface GetPointGroupColumnsProps {
 
 export const getOPointGroupColumns = ({
   t,
-}: GetPointGroupColumnsProps): ColumnDef<GroupMasterResponse>[] => [
+}: GetPointGroupColumnsProps): ColumnDef<PointGroupTreeData>[] => [
   /**
    * id
    */
   {
-    id: "id",
-    accessorKey: "id",
+    id: "groupId",
+    accessorKey: "groupId",
     header: ({ column }) => <ATableColumnHeader column={column} label={t("table.groupId")} />,
-    cell: () => <Body2 className="text-left">-</Body2>,
-    size: 60,
+    cell: ({ cell }) => (
+      <Body2 className="text-left">{cell.getValue<PointGroupTreeData["groupId"]>()}</Body2>
+    ),
+    size: 120,
   },
 
   /**
    *id point
    */
   {
-    id: "id",
-    accessorKey: "id",
+    id: "pointId",
+    accessorKey: "pointId",
     header: ({ column }) => <ATableColumnHeader column={column} label={t("table.pointId")} />,
     enableColumnFilter: true,
     enableHiding: false,
     cell: ({ cell }) => (
-      <div className="w-[80px]">{cell.getValue<GroupMasterResponse["id"]>()}</div>
+      <div className="text-left">{cell.getValue<PointGroupTreeData["pointId"]>()}</div>
     ),
-    maxSize: 120,
+    size: 120,
   },
 
   /**
@@ -44,12 +46,12 @@ export const getOPointGroupColumns = ({
   {
     id: "name",
     accessorKey: "name",
-    header: ({ column }) => <ATableColumnHeader column={column} label={t("table.pointName")} />,
+    header: ({ column }) => <ATableColumnHeader column={column} label={t("table.pointNameEdit")} />,
     enableColumnFilter: true,
     enableHiding: false,
     cell: ({ cell }) => (
-      <div className="w-[80px]">{cell.getValue<GroupMasterResponse["name"]>()}</div>
+      <div className="w-[80px]">{cell.getValue<PointGroupTreeData["name"]>()}</div>
     ),
-    maxSize: 120,
+    size: 120,
   },
 ];

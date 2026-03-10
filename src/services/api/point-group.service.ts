@@ -159,6 +159,17 @@ export const pointGroupService = {
     );
     return response.data;
   },
+  /**
+   * Get sub group list by group ID
+   * @param groupId - The group ID to get sub groups for
+   * @returns List of sub group master items
+   */
+  async getSubPointList(groupId: number): Promise<PointInfoResponse[]> {
+    const response = await get<PointInfoResponse[]>(
+      `${API_ENDPOINTS.POINT_GROUP.GET_SUB_POINT_LIST}?groupId=${groupId}`,
+    );
+    return response.data;
+  },
 
   /**
    * Get data type list for point groups

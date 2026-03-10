@@ -6,8 +6,8 @@ export type PointGroupFormData = {
   groupType: GroupTypeValueType;
   groupName: string;
   groupDescription: string;
-  mainGroupId: string | null;
-  parentGroupId: string | null;
+  mainGroupId?: string | null;
+  parentGroupId?: string | null;
 };
 export interface PointGroupPoint {
   groupId: string;
@@ -119,6 +119,12 @@ export const PointGroupEditMod = {
 export const GroupTypeValue = {
   SUB: "Sub",
   MAIN: "main",
+};
+
+export type PointGroupTreeData = {
+  groupId: number | undefined;
+  pointId: number | undefined;
+  name: string;
 };
 export type GroupTypeValueType = (typeof GroupTypeValue)[keyof typeof GroupTypeValue];
 
