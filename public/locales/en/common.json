@@ -94,7 +94,6 @@
       "pointGroupSettings": "Point Group Settings",
       "pointGroupCreate": "Point Group Registration",
       "userSettings": "User Settings",
-      "monitoringSettings": "Monitoring Settings",
       "monitoringControlSettings": "Monitoring/Control",
       "databaseConstruction": "Database Construction",
       "controlListDetail": "Control List Detail",
@@ -103,7 +102,8 @@
       "deviceEdit": "Device Edit",
       "pointGroupEdit": "Point Group Update",
       "pointGroupConnect": "Point Group Connect",
-      "surveillanceInfoList": "Surveillance Info List"
+
+      "surveillanceInfoList": "Monitoring Settings"
     }
   },
   "breadcrumb": {
@@ -126,8 +126,90 @@
       "userCreate": "User Registration",
       "userUpdate": "User Update",
       "userList": "User List",
-      "surveillanceInfoList": "Surveillance Info List",
-      "surveillanceInfoDetail": "Surveillance Info Detail"
+
+      "surveillanceInfoList": "Monitoring Settings",
+      "surveillanceInfoDetail": "Surveillance Info Details",
+      "surveillanceTermInfo": "Surveillance Info Setting"
+    }
+  },
+  "title": {
+    "simpleGraph": {
+      "root": "Simple Graph",
+      "simpleDemand": "Simplified Demand Graph",
+      "simpleDemandNoLogin": "Simplified Demand Graph"
+    },
+    "demandGraph": {
+      "root": "Demand Graph",
+      "thirtyMinutes": "Demand Graph (30 min)",
+      "sixtyMinutes": "Demand Graph (60 min)"
+    },
+    "trendGraph": {
+      "root": "Trend Graph",
+      "view": "Trend Graph"
+    },
+    "managementGraph": {
+      "root": "Management Graph",
+      "realTime": "Real-Time Management",
+      "history": "History Management"
+    },
+    "list": {
+      "root": "List",
+      "view": "List",
+      "detail": "List Detail"
+    },
+    "alarm": {
+      "root": "Alarm",
+      "history": "Alarm History",
+      "popup": "Alarm Popup"
+    },
+    "reports": {
+      "root": "Report",
+      "dailyMonthlyYearly": "Daily/Monthly/Yearly",
+      "rawData": "Raw Data Report",
+      "demandData": "Demand Data Report"
+    },
+    "graphic": {
+      "root": "Graphic",
+      "view": "Graphic",
+      "list": "Graphic List",
+      "edit": "Graphic Edit",
+      "templateList": "Template List",
+      "templateEdit": "Template Edit"
+    },
+    "control": {
+      "root": "Control",
+      "settings": "Control Settings",
+      "settingsPopup": "Individual Control Settings"
+    },
+    "solarViewR": {
+      "root": "SolarView®",
+      "pcsStatus": "PCS Status Information"
+    },
+    "account": {
+      "root": "Account",
+      "settings": "Account Settings"
+    },
+    "utility": {
+      "root": "Utility",
+      "deviceSettings": "Device Settings",
+      "pointSettings": "Point Settings",
+      "pointInfoEdit": "Point Update",
+      "pointInfoEditComplete": "Point Update Completion",
+      "pointGroupSettings": "Point Group Settings",
+      "pointGroupCreate": "Point Group Registration",
+      "userSettings": "User Settings",
+      "monitoringControlSettings": "Monitoring/Control",
+      "databaseConstruction": "Database Construction",
+      "controlListDetail": "Control List Detail",
+      "userUpdate": "User Update",
+      "cyclePatternList": "Cycle Pattern Settings",
+      "deviceEdit": "Device Edit",
+      "pointGroupEdit": "Point Group Edit",
+      "pointGroupConnect": "Point Group Connect",
+
+      "surveillanceInfoList": "Surveillance List",
+      "surveillanceInfoDetail": "Surveillance Info Details",
+      "surveillanceTermInfo": "Upper and lower limit monitoring period"
     }
   },
   "header": {

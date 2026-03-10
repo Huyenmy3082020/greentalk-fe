@@ -107,6 +107,8 @@ export const QUERY_KEYS = {
       ["surveillance-info", "lists", { ...payload }] as const,
     GET_DETAIL: (surveillanceId?: string) =>
       ["surveillance-info", "detail", surveillanceId] as const,
+    GET_ALERT_HISTORY: (surveillanceId?: string) =>
+      ["surveillance-info", "alert", surveillanceId] as const,
   },
   USER: {
     LIST: (filter?: UserFilter) => ["user", "list", { ...filter }] as const,

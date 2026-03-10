@@ -79,6 +79,28 @@ export function getMenuIds(menu: MenuList[]) {
   return new Set(menu?.map((m) => m.menuId));
 }
 
+type RouteTitleContext = {
+  pathname: string;
+  search: string;
+};
+
+export function resolveBreadcrumbTitle(route?: RouteConfig, ctx?: RouteTitleContext): string {
+  if (!route) return "";
+  const context = ctx ?? { pathname: route.path, search: "" };
+  return route.getBreadcrumbTitle?.(context) ?? route.breadcrumbTitle ?? "";
+}
+
+export function resolveRouteTitle(route?: RouteConfig, ctx?: RouteTitleContext): string {
+  if (!route) return "";
+  const context = ctx ?? { pathname: route.path, search: "" };
+  return route.getBreadcrumbTitle?.(context) ?? route.title ?? "";
+}
+
+export function getRouteTitle(pathname: string, search = ""): string {
+  const route = getRouteByPath(pathname);
+  return resolveRouteTitle(route, { pathname, search });
+}
+
 // Render sidebar by menu item form api
 export function getSidebarRoutes(menu?: MenuList[]): RouteConfig[] {
   if (!menu) return [];
@@ -134,7 +156,6 @@ export function isPathActive(
   return currentPath.startsWith(routePath + "/");
 }
 
-// Get breadcrumb items from path
 /**
  * Build breadcrumb items for a location.
  * @param pathname - current location pathname (no query string)
@@ -142,17 +163,6 @@ export function isPathActive(
  */
 export function getBreadcrumbs(pathname: string, search = ""): ABreadcrumbItem[] {
   const breadcrumbs: ABreadcrumbItem[] = [];
-
-  /**
-   * Resolve the breadcrumb title key for a route.
-   * @param route - matched route config
-   * @param ctx - current location context
-   */
-  const resolveBreadcrumbTitle: (
-    route: RouteConfig,
-    ctx: { pathname: string; search: string },
-  ) => string = (route, ctx) =>
-    route.getBreadcrumbTitle?.(ctx) ?? route.breadcrumbTitle ?? route.title ?? "";
 
   const findBreadcrumbs = (routes: RouteConfig[], targetPathname: string): boolean => {
     for (const route of routes) {

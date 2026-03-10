@@ -1,23 +1,32 @@
-import type { SurveillanceDetailSettings, SurveillanceDetailModeType } from "@/types";
+import { Trash2Icon } from "lucide-react";
+import { Link } from "react-router";
+
+import type { SurveillanceDetailSettings, SurveillanceDetail } from "@/types";
 import type { ColumnDef } from "@tanstack/react-table";
 import type { TFunction } from "i18next";
 
-import { ATableColumnHeader } from "@/components/atoms/a-table";
+import { AButton } from "@/components/atoms/a-button";
+import { ATableColumnHeader, type ATableRowAction } from "@/components/atoms/a-table";
+import { ATree } from "@/components/atoms/a-tree";
+import { Body2, Caption } from "@/components/atoms/a-typography";
+import { ROUTES, serializeUrl } from "@/lib/configs";
 
 interface Props {
   t: TFunction;
-  mode: SurveillanceDetailModeType;
+  detail?: SurveillanceDetail;
   selectRow: SurveillanceDetailSettings | null;
   onSelectRow: (selectRow: SurveillanceDetailSettings | null) => void;
+  setRowAction: (rowsAction: ATableRowAction<SurveillanceDetailSettings>) => void;
 }
 
 export const getOSurveillanceDetailSettingsColumns = ({
   t,
-  mode,
+  detail,
   selectRow,
   onSelectRow,
+  setRowAction,
 }: Props): ColumnDef<SurveillanceDetailSettings>[] => {
-  const sharedColumns: ColumnDef<SurveillanceDetailSettings>[] = [
+  const columns: ColumnDef<SurveillanceDetailSettings>[] = [
     {
       id: "select",
       header: () => null,
@@ -53,77 +62,71 @@ export const getOSurveillanceDetailSettingsColumns = ({
       cell: ({ row }) => row.original.surveillanceTypeName,
       maxSize: 160,
     },
-    // {
-    //   id: "surveillanceName",
-    //   accessorKey: "periodGroupName",
-    //   header: ({ column }) => (
-    //     <ATableColumnHeader
-    //       column={column}
-    //       label={t("detail.surveillanceTable.surveillanceName")}
-    //     />
-    //   ),
-    //   enableColumnFilter: false,
-    //   enableHiding: false,
-    //   cell: ({ row }) => {
-    //     const controlPoints = row.original.controlPoints;
-
-    //     return (
-    //       <ATree
-    //         items={[
-    //           {
-    //             id: `period-group-${row.original.periodGroupId}`,
-    //             label: (
-    //               <Body2 className="whitespace-normal">
-    //                 {toDisplayValue(row.original.periodGroupName)}
-    //               </Body2>
-    //             ),
-    //             children:
-    //               controlPoints.length > 0
-    //                 ? controlPoints.map((controlPoint, index) => ({
-    //                     id: `control-point-${row.original.periodGroupId}-${controlPoint.pointId}-${index}`,
-    //                     label: controlPoint.canAccessControlDetail ? (
-    //                       <Link
-    //                         to={serializeUrl(ROUTES.DASHBOARD.UTILITY.POINT_CONTROL_DETAIL, {
-    //                           pid: String(controlPoint.pointId),
-    //                         })}
-    //                         className="text-primary hover:underline"
-    //                       >
-    //                         {controlPoint.pointName}
-    //                       </Link>
-    //                     ) : (
-    //                       <Body2 className="whitespace-normal">{controlPoint.pointName}</Body2>
-    //                     ),
-    //                   }))
-    //                 : [
-    //                     {
-    //                       id: `control-point-${row.original.periodGroupId}-empty`,
-    //                       label: (
-    //                         <Body2 className="whitespace-normal">{toDisplayValue(null)}</Body2>
-    //                       ),
-    //                     },
-    //                   ],
-    //           },
-    //         ]}
-    //       />
-    //     );
-    //   },
-    //   maxSize: 360,
-    // },
+    {
+      id: "surveillanceName",
+      accessorKey: "periodGroupName",
+      header: ({ column }) => (
+        <ATableColumnHeader
+          column={column}
+          label={t("detail.surveillanceTable.surveillanceName")}
+        />
+      ),
+      enableColumnFilter: false,
+      enableHiding: false,
+      cell: ({ row }) => {
+        const surveillance = row.original;
+        const controlPoints = row.original?.pointList ?? [];
+        return (
+          <ATree
+            className="min-w-60"
+            items={[
+              {
+                id: `period-group-${row.original.periodGroupId}`,
+                label: (
+                  <Link
+                    to={serializeUrl(ROUTES.DASHBOARD.UTILITY.SURVEILLANCE_TERM_INFO, {
+                      pgid: String(surveillance.periodGroupId),
+                      pid: String(detail?.pointId),
+                    })}
+                    className="text-blue-700 hover:underline"
+                  >
+                    <Body2 className="whitespace-normal">{row.original.periodGroupName}</Body2>
+                  </Link>
+                ),
+                children: controlPoints.map((controlPoint, index) => ({
+                  id: `control-point-${row.original.periodGroupId}-${controlPoint.pointId}-${index}`,
+                  label: (
+                    <Link
+                      to={serializeUrl(ROUTES.DASHBOARD.UTILITY.POINT_CONTROL_DETAIL, {
+                        pid: String(controlPoint.pointId),
+                      })}
+                      className="text-blue-700 hover:underline"
+                    >
+                      <Caption>{controlPoint.pointName}</Caption>
+                    </Link>
+                  ),
+                })),
+              },
+            ]}
+          />
+        );
+      },
+      maxSize: 320,
+    },
   ];
 
-  if (mode === "demand") {
-    return [
-      ...sharedColumns,
-      // {
-      //   id: "desiredValue",
-      //   accessorKey: "desiredValue",
-      //   header: ({ column }) => (
-      //     <ATableColumnHeader column={column} label={t("detail.surveillanceTable.desiredValue")} />
-      //   ),
-      //   enableColumnFilter: false,
-      //   enableHiding: false,
-      //   cell: ({ row }) => row.original.desiredValue,
-      // },
+  if (detail?.demandFlg === 1) {
+    columns.push(
+      {
+        id: "demandTypeName",
+        accessorKey: "demandTypeName",
+        header: ({ column }) => (
+          <ATableColumnHeader column={column} label={t("detail.surveillanceTable.demandType")} />
+        ),
+        enableColumnFilter: false,
+        enableHiding: false,
+        cell: ({ row }) => row.original.demandTypeName,
+      },
       {
         id: "level1",
         accessorKey: "upperAlertValue",
@@ -164,12 +167,11 @@ export const getOSurveillanceDetailSettingsColumns = ({
         enableHiding: false,
         cell: ({ row }) => row.original.lowerAlertRestorationValue,
       },
-    ];
+    );
   }
 
-  if (mode === "analog") {
-    return [
-      ...sharedColumns,
+  if (detail?.demandFlg === 0 && detail.analogFlg === 1) {
+    columns.push(
       {
         id: "upperOccurrence",
         accessorKey: "upperAlertValue",
@@ -216,11 +218,10 @@ export const getOSurveillanceDetailSettingsColumns = ({
         enableHiding: false,
         cell: ({ row }) => row.original.lowerAlertRestorationValue,
       },
-    ];
+    );
   }
 
-  return [
-    ...sharedColumns,
+  columns.push(
     {
       id: "startTime",
       accessorKey: "upperAlertValue",
@@ -241,5 +242,31 @@ export const getOSurveillanceDetailSettingsColumns = ({
       enableHiding: false,
       cell: ({ row }) => row.original.upperAlertRestorationValue,
     },
-  ];
+    {
+      id: "actions",
+      accessorKey: "actions",
+      header: () => null,
+      enableColumnFilter: false,
+      enableHiding: false,
+      maxSize: 64,
+      cell: ({ row }) => {
+        return (
+          <div className="flex items-center justify-end">
+            <AButton
+              variant="ghost"
+              size="icon-sm"
+              onClick={(event) => {
+                event.stopPropagation();
+                setRowAction({ row, variant: "delete" });
+              }}
+            >
+              <Trash2Icon className="size-5 text-red-500" />
+            </AButton>
+          </div>
+        );
+      },
+    },
+  );
+
+  return columns;
 };

@@ -39,6 +39,7 @@ export interface RouteConfig {
    * Used for sidebar labels, breadcrumbs, page titles, etc.
    */
   title?: string;
+  sidebarTitle?: string;
   /**
    * Optional breadcrumb title override.
    * If provided, it will be used by breadcrumbs/page header instead of `title`.

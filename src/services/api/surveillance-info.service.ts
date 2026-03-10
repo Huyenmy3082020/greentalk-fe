@@ -3,6 +3,8 @@ import queryString from "query-string";
 import type {
   ApiListData,
   ApiResponse,
+  DeleteSurveillanceSettingsQueryParams,
+  SurveillanceDetail,
   SurveillanceInfo,
   SurveillanceInfoListParams,
 } from "@/types";
@@ -14,10 +16,12 @@ export const surveillanceInfoService = {
   /**
    * Get surveillance info list.
    */
-  async getSurveillanceInfoList(payload?: SurveillanceInfoListParams): Promise<SurveillanceInfo[]> {
-    const queryParams = payload ? queryString.stringify(payload) : "";
+  async getSurveillanceInfoList(
+    queryParams?: SurveillanceInfoListParams,
+  ): Promise<SurveillanceInfo[]> {
+    const queryStr = queryParams ? queryString.stringify(queryParams) : "";
     const response = await get<ApiListData<SurveillanceInfo>>(
-      `${API_ENDPOINTS.SURVEILLANCE_INFO.GET_LIST}?${queryParams}`,
+      `${API_ENDPOINTS.SURVEILLANCE_INFO.GET_LIST}?${queryStr}`,
     );
     return response.data.content;
   },
@@ -25,17 +29,44 @@ export const surveillanceInfoService = {
   /**
    * Get surveillance detail by point id.
    */
-  async getSurveillanceInfoDetail(surveillanceId?: string): Promise<SurveillanceInfo> {
-    const response = await get<SurveillanceInfo>(
+  async getSurveillanceInfoDetail(surveillanceId?: string): Promise<SurveillanceDetail> {
+    const response = await get<SurveillanceDetail>(
       API_ENDPOINTS.SURVEILLANCE_INFO.GET_DETAIL(surveillanceId),
     );
     return response.data;
   },
 
   /**
-   * Delete surveillance info by point id.
+   * Get surveillance alert history by point id.
+   */
+
+  async getSurveillanceInfoDetailAlert(surveillanceId?: string): Promise<SurveillanceDetail> {
+    const params = {
+      surveillanceId,
+    };
+    const response = await get<SurveillanceDetail>(
+      API_ENDPOINTS.SURVEILLANCE_INFO.GET_ALERT_HISTORY,
+      params,
+    );
+    return response.data;
+  },
+
+  /**
+   * Delete surveillance info
    */
   async deleteSurveillanceInfo(surveillanceId: string): Promise<ApiResponse<SurveillanceInfo>> {
     return await del<SurveillanceInfo>(API_ENDPOINTS.SURVEILLANCE_INFO.DELETE(surveillanceId));
+  },
+
+  /**
+   * Delete surveillance detail settings
+   */
+  async deleteSurveillanceSettings(
+    queryParams: DeleteSurveillanceSettingsQueryParams,
+  ): Promise<ApiResponse<SurveillanceDetail>> {
+    const queryStr = queryParams ? queryString.stringify(queryParams) : "";
+    return await del<SurveillanceDetail>(
+      `${API_ENDPOINTS.SURVEILLANCE_INFO.DELETE_SETTINGS}?${queryStr}`,
+    );
   },
 };

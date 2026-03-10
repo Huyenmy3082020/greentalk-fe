@@ -13,22 +13,6 @@ export type SurveillanceDetailPoint = {
   userCheck: number;
 };
 
-export type SurveillanceDetail = {
-  surveillanceId: string;
-  surveillanceType: number[];
-  surveillanceTypeName: string;
-  periodGroupId: number;
-  periodGroupName: string;
-  pointName: string;
-  pointList: SurveillanceDetailPoint[];
-  desiredValue: number | null;
-  upperAlertValue: string[];
-  upperAlertRestorationValue: string[];
-  lowerAlertValue: string[];
-  lowerAlertRestorationValue: string[];
-  check: number | null;
-};
-
 export type SurveillanceDetailAlertHistory = {
   // base
   alertOutbreakTime: number;
@@ -42,9 +26,18 @@ export type SurveillanceDetailAlertHistory = {
   alertValue: number | null;
 };
 
+export type SurveillancePointItem = {
+  pointId: number;
+  pointName: string;
+  userId: string;
+  userType: number;
+  userCheck: number;
+};
+
 export type SurveillanceDetailSettings = {
   // base
   check: number;
+  surveillanceType: number[];
   surveillanceTypeName: string;
   pointName: string;
   surveillanceId: string;
@@ -64,4 +57,28 @@ export type SurveillanceDetailSettings = {
   upperAlertValue2: string;
   upperAlertValue3: string;
   upperAlertValue4: string;
+
+  pointList: SurveillancePointItem[];
+  desiredValue: number;
+};
+
+export type SurveillanceDetail = {
+  message: string;
+  demandFlg: number;
+  analogFlg: number;
+  demandCount: number;
+  pointId: number;
+  pointName: string;
+  deviceName: string;
+  measureType: string;
+  alertHistoryList: SurveillanceDetailAlertHistory[];
+  surveillanceInfoDetailBeanList: SurveillanceDetailSettings[];
+  hideSurveillanceId: string;
+  hidePeriodGroupId: number;
+  hidePeriodGroupName: string;
+};
+
+export type DeleteSurveillanceSettingsQueryParams = {
+  pointId?: number;
+  hidePeriodGroupId?: string;
 };
