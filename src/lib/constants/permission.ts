@@ -8,6 +8,10 @@ export const PERMISSIONS = {
     VIEW_INDIVIDUAL: "POINT_VIEW_INDIVIDUAL",
     VIEW_DETAIL: "POINT_VIEW_DETAIL",
   },
+  POINT_GROUP: {
+    CREATE: "POINT_GROUP_CREATE",
+    DELETE: "POINT_GROUP_DELETE",
+  },
 } as const;
 
 export type Permission = ValueOf<{

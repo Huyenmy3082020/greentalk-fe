@@ -10,13 +10,17 @@ import { ASelect } from "@/components/atoms/a-select/a-select";
 interface OPointGroupToolbarActionsProps {
   table: Table<PointGroupInfoResponse>;
   onClickCreate?: () => void;
+  canCreate?: boolean;
   onSearch?: (groupId: number | undefined) => void;
+  onChange?: (groupId: number | undefined) => void;
   mainGroups?: GroupMasterResponse[];
 }
 export const OPointGroupToolbarActions = ({
   table: _table,
   onClickCreate,
+  canCreate,
   onSearch,
+  onChange,
   mainGroups = [],
 }: OPointGroupToolbarActionsProps) => {
   const { t } = useTranslation("point-group");
@@ -41,7 +45,12 @@ export const OPointGroupToolbarActions = ({
           options={groupOptions}
           placeholder={t("fields.mainGroupIdPlaceholder")}
           value={draftGroupId}
-          onChange={(value) => setDraftGroupId(value)}
+          onChange={(value) => {
+            setDraftGroupId(value);
+            if (!value) {
+              onChange?.(undefined);
+            }
+          }}
           classNames={{
             wrapper: "lg:w-[350px] w-[230px]",
           }}
@@ -59,7 +68,7 @@ export const OPointGroupToolbarActions = ({
         </AButton>
       </div>
 
-      <AButtonCreate onClick={onClickCreate} />
+      {canCreate && <AButtonCreate onClick={onClickCreate} />}
     </div>
   );
 };

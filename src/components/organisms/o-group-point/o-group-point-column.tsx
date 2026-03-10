@@ -1,7 +1,7 @@
 import { SquarePenIcon, Trash2Icon } from "lucide-react";
 import { Link } from "react-router";
 
-import type { ColumnDef } from "@tanstack/react-table";
+import type { ColumnDef, Row } from "@tanstack/react-table";
 import type { TFunction } from "i18next";
 
 import { AButton } from "@/components/atoms/a-button";
@@ -15,11 +15,13 @@ import { GroupTypeValue, type PointGroupInfoResponse } from "@/types";
 interface GetOPointGroupTableColumnProps {
   t: TFunction;
   setRowsAction: (rowsAction: ATableRowsAction<PointGroupInfoResponse>) => void;
+  canDelete?: boolean;
 }
 
 export function getOPointGroupTableColumn({
   t,
   setRowsAction,
+  canDelete,
 }: GetOPointGroupTableColumnProps): ColumnDef<PointGroupInfoResponse>[] {
   return [
     {
@@ -113,32 +115,38 @@ export function getOPointGroupTableColumn({
         <Body2 className="whitespace-pre-line">{row.original.note || TABLE_CONFIG.cellEmpty}</Body2>
       ),
     },
-    {
-      id: "actions",
-      accessorKey: "actions",
-      header: () => null,
-      enableColumnFilter: false,
-      enableHiding: false,
-      maxSize: 64,
-      cell: ({ row }) => {
-        const canDelete = row.original.delete !== 0;
+    ...(canDelete
+      ? [
+          {
+            id: "actions",
+            accessorKey: "actions",
+            header: () => null,
+            enableColumnFilter: false,
+            enableHiding: false,
+            maxSize: 64,
+            cell: ({ row }: { row: Row<PointGroupInfoResponse> }) => {
+              const isDeletable = row.original.delete !== 0;
 
-        return (
-          <div className="flex items-center justify-end">
-            <AButton
-              variant="ghost"
-              size="icon-sm"
-              disabled={!canDelete}
-              onClick={(e) => {
-                e.stopPropagation();
-                setRowsAction({ rows: [row], variant: "delete" });
-              }}
-            >
-              <Trash2Icon className={cn("size-5", canDelete ? "text-red-500" : "text-gray-200")} />
-            </AButton>
-          </div>
-        );
-      },
-    },
+              return (
+                <div className="flex items-center justify-end">
+                  <AButton
+                    variant="ghost"
+                    size="icon-sm"
+                    disabled={!isDeletable}
+                    onClick={(e: React.MouseEvent) => {
+                      e.stopPropagation();
+                      setRowsAction({ rows: [row], variant: "delete" });
+                    }}
+                  >
+                    <Trash2Icon
+                      className={cn("size-5", isDeletable ? "text-red-500" : "text-gray-200")}
+                    />
+                  </AButton>
+                </div>
+              );
+            },
+          } satisfies ColumnDef<PointGroupInfoResponse>,
+        ]
+      : []),
   ];
 }
