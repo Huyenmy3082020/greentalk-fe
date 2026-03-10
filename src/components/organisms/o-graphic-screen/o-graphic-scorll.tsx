@@ -12,8 +12,9 @@ export function ScrollText({ data, mode }: { data: TextGraphicItem; mode?: Graph
           display: "flex",
           alignItems: "center",
         }}
+        className="scroll-text"
       >
-        <div className="scroll-text">{data.textValue}</div>
+        <div>{data.textValue}</div>
       </div>
     </LinkableGraphicWrapper>
   );

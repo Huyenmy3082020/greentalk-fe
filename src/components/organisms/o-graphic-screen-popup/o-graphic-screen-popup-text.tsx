@@ -178,7 +178,6 @@ export function TextModal({ open, onClose, graphicId }: Props) {
           {/* text color */}
           <div className="flex flex-col gap-1">
             <ASelect
-              className="w-40"
               label={t("text.label.textColor")}
               value={textColor}
               onChange={setTextColor}
@@ -190,7 +189,7 @@ export function TextModal({ open, onClose, graphicId }: Props) {
 
           {/* font type */}
           <div className="flex flex-col gap-1">
-            <span className="text-sm text-gray-500">{t("text.label.textType")}</span>
+            <span className="text-sm font-bold ">{t("text.label.textType")}</span>
 
             <div className="flex items-center gap-6 pt-2">
               <ACheckbox
@@ -256,6 +255,10 @@ export function TextModal({ open, onClose, graphicId }: Props) {
             value={backgroundColor}
             onChange={setBackgroundColor}
             options={COLOR_OPTIONS}
+            className="bg-transparent"
+            classNames={{
+              label: "bg-[#F8FAFC]",
+            }}
           />
         </AExpandableSetting>
 
@@ -272,6 +275,9 @@ export function TextModal({ open, onClose, graphicId }: Props) {
                 value={borderColor}
                 onChange={setBorderColor}
                 options={COLOR_OPTIONS}
+                classNames={{
+                  label: "bg-[#F8FAFC]",
+                }}
               />
             </div>
 
@@ -286,6 +292,9 @@ export function TextModal({ open, onClose, graphicId }: Props) {
                   { label: t("text.label.borderTypes.solid"), value: "1" },
                   { label: t("text.label.borderTypes.dashed"), value: "2" },
                 ]}
+                classNames={{
+                  label: "bg-[#F8FAFC]",
+                }}
               />
             </div>
           </div>
@@ -342,7 +351,6 @@ export function TextModal({ open, onClose, graphicId }: Props) {
           label={t("text.label.linkSetting")}
           value={linkSetting}
           onChange={(v) => setLinkSetting(v || null)}
-          classNames={{ label: "bg-white" }}
           options={linkMaster}
         />
       </div>

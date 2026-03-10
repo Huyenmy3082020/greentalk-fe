@@ -179,6 +179,7 @@ export const QUERY_KEYS = {
   },
   GRAPHIC: {
     GET_GRAPH: (graphicId: number) => ["graphic", "get", graphicId] as const,
+    GET_LIST_POINT: ["demand-30-60", "demand-info"] as const,
     LINK_MASTER: (param?: GraphicLinkMasterParam) =>
       ["graphic", "link-master", { ...param }] as const,
     GET_LIST: (param?: GraphicListQuery) => ["graphic", "get-list", { ...param }] as const,

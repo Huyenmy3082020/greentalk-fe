@@ -16,7 +16,7 @@
   "table": {
     "graphicId": "ID",
     "graphicName": "グラフィック名称",
-
+    "sortNo": "表示順序",
     "updateTime": "最終更新日時"
   },
   "button": {

@@ -62,7 +62,9 @@ export function OGraphicEditActions({ graphicId }: Props) {
         <TextModal key="text" open graphicId={graphicId} onClose={() => setModal(null)} />
       )}
 
-      {modal === "scrollText" && <ScrollTextModal open onClose={() => setModal(null)} />}
+      {modal === "scrollText" && (
+        <ScrollTextModal open onClose={() => setModal(null)} graphicId={graphicId} />
+      )}
 
       {modal === "graph" && <GraphModal open onClose={() => setModal(null)} />}
 

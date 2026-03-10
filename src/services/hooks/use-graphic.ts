@@ -194,7 +194,7 @@ export const useRegisterGraphicMutation = () => {
 };
 export const useGetGraphicPointQuery = (enabled: boolean = true) => {
   const query = useQuery<GraphicPointListResponse>({
-    queryKey: QUERY_KEYS.POINT_CONTROL.GET_LIST,
+    queryKey: QUERY_KEYS.GRAPHIC.GET_LIST_POINT,
     queryFn: () => graphicService.getGraphicPointList(),
     enabled: enabled,
   });
