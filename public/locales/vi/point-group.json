@@ -8,7 +8,7 @@
   "notes": "Mô tả",
   "fields": {
     "groupType": "Loại nhóm",
-    "mainGroup": "Tên nhóm chính",
+    "mainGroup": "Tên nhóm Main",
     "subGroup": "Nhóm Sub",
     "mainGroupLabel": "Nhóm Main",
     "groupName": "Tên nhóm",
@@ -32,6 +32,7 @@
     "groupId": "ID nhóm",
     "pointId": "ID điểm",
     "pointName": "Tên nhóm",
+    "pointNameEdit": "Tên",
     "empty": "Không có dữ liệu",
     "unit": "Đơn vị",
     "dataType": "Loại dữ liệu",
@@ -40,7 +41,7 @@
       "sub": "sub"
     }
   },
-  "title": "Thông tin nhóm",
+  "title": "Đăng ký nhóm điểm",
   "titleEdit": "Cập nhật nhóm điểm",
   "pointRegistrationTitle": "Thông tin đăng ký điểm",
   "labels": {
@@ -55,8 +56,8 @@
     "parentGroupRequired": "Nhóm cha không được để trống",
     "groupDescriptionMaxLength": "Mô tả nhóm không được vượt quá 50 ký tự",
     "groupNameMaxLength": "Tên nhóm không được vượt quá 20 ký tự",
-    "groupDescriptionLineOver": "Mô tả nhóm không được vượt quá 10 dòng",
     "groupDescriptionProhibition": "Mô tả nhóm không được chứa ký tự cấm",
-    "groupNameProhibition": "Tên nhóm không được chứa ký tự cấm"
+    "groupNameProhibition": "Tên nhóm không được chứa ký tự cấm",
+    "descriptionProhibition": "Mô tả nhóm chứa các ký tự bị cấm"
   }
 }

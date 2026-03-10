@@ -80,6 +80,7 @@ export const API_ENDPOINTS = {
     GET_POINT_LIST: "/point-group/get-point-list",
     GET_MAIN_GROUPS: "/point-group/get-main-groups",
     GET_SUB_GROUP_LIST: "/point-group/get-group-list",
+    GET_SUB_POINT_LIST: "/point-group/get-point-list",
     GET_DATA_TYPE_LIST: "/point-group/get-data-type-list",
     DETAIL: (groupId: number) => `/point-group/detail/${groupId}`,
     DELETE_GROUP: (groupId: number) => `/point-group/delete/${groupId}`,

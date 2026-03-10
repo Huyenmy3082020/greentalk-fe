@@ -17,9 +17,10 @@ interface Props {
   form: UseFormReturn<PointGroupFormData>;
   mode: PointGroupEditModType;
   pointGroupId?: string;
+  isPointMainDefault: boolean;
 }
 
-export const OPointGroupBasicFields = ({ form, mode, pointGroupId }: Props) => {
+export const OPointGroupBasicFields = ({ form, mode, pointGroupId, isPointMainDefault }: Props) => {
   const { t } = useTranslation("point-group");
   const groupTypeValue = form.watch("groupType");
   /** Maps groupType value to its display label */
@@ -34,7 +35,7 @@ export const OPointGroupBasicFields = ({ form, mode, pointGroupId }: Props) => {
           <div>{pointGroupId}</div>
         </div>
       )}
-      {pointGroupId && +pointGroupId === 0 ? (
+      {pointGroupId && isPointMainDefault ? (
         <div className="flex items-center gap-8">
           <Subtitle1>{t("fields.groupType")}:</Subtitle1>
           <Content1>{groupTypeLabel}</Content1>

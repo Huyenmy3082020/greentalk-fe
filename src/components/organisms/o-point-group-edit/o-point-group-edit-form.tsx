@@ -29,10 +29,12 @@ export const OPointGroupForm = () => {
     ? PointGroupEditMod.EDIT
     : PointGroupEditMod.REGISTER;
 
+  const isPointMainDefault = pointGroupId === "0";
+
   const { t } = useTranslation("point-group");
 
   const form = useI18nForm<PointGroupFormData>({
-    schema: pointGroupSchema(t),
+    schema: pointGroupSchema(t, isPointMainDefault),
     defaultValues: {
       groupType: GroupTypeValue.MAIN,
       groupName: "",
@@ -53,22 +55,20 @@ export const OPointGroupForm = () => {
   );
 
   useEffect(() => {
-    if (dataPointGroupDetail) {
+    if (dataPointGroupDetail && mode === PointGroupEditMod.EDIT) {
       form.reset({
         groupDescription: dataPointGroupDetail.note,
         groupName: dataPointGroupDetail.groupName,
         mainGroupId:
-          dataPointGroupDetail.mainGroupId === null
-            ? ""
-            : String(dataPointGroupDetail.mainGroupId || 0),
+          dataPointGroupDetail.mainGroupId === null ? "" : String(dataPointGroupDetail.mainGroupId),
         parentGroupId:
           dataPointGroupDetail.upperGroupId === null
             ? ""
-            : String(dataPointGroupDetail.upperGroupId || 0),
+            : String(dataPointGroupDetail.upperGroupId),
         groupType: dataPointGroupDetail.groupKind,
       });
     }
-  }, [dataPointGroupDetail, form]);
+  }, [dataPointGroupDetail, form, mode]);
 
   const { create, update } = usePointGroupMutations();
 
@@ -125,14 +125,21 @@ export const OPointGroupForm = () => {
         <Card>
           <CardContent className="px-4">
             <FieldGroup className="gap-4">
-              <OPointGroupBasicFields form={form} mode={mode} pointGroupId={pointGroupId} />
-
-              <OPointGroupParentSelect
+              <OPointGroupBasicFields
                 form={form}
                 mode={mode}
-                disabled={groupType === GroupTypeValue.MAIN}
                 pointGroupId={pointGroupId}
+                isPointMainDefault={isPointMainDefault}
               />
+
+              {!isPointMainDefault && (
+                <OPointGroupParentSelect
+                  form={form}
+                  mode={mode}
+                  disabled={groupType === GroupTypeValue.MAIN}
+                  pointGroupId={pointGroupId}
+                />
+              )}
             </FieldGroup>
           </CardContent>
         </Card>
@@ -141,7 +148,12 @@ export const OPointGroupForm = () => {
           <OPointGroupInformation pointGroupId={pointGroupId} />
         )}
 
-        <OPointGroupActions onCancel={() => navigate(ROUTES.DASHBOARD.UTILITY.POINT_GROUP_LIST)} />
+        <OPointGroupActions
+          onCancel={() => {
+            form.reset({});
+            navigate(ROUTES.DASHBOARD.UTILITY.POINT_GROUP_LIST);
+          }}
+        />
       </form>
     </div>
   );

@@ -8,7 +8,7 @@
   "notes": "説明",
   "fields": {
     "groupType": "グループ種類",
-    "mainGroup": "メイングループ ",
+    "mainGroup": "メイングループ名",
     "subGroup": "サブグループ",
     "groupName": "グループ名",
     "mainGroupLabel": "メイングループ ",
@@ -20,7 +20,7 @@
     "parentGroupIdPlaceholder": "デフォルトグループ"
   },
   "actions": {
-    "cancel": "中止",
+    "cancel": "一覧へ戻る",
     "submit": "登録",
     "relationSetting": "関連付け設定"
   },
@@ -28,6 +28,7 @@
     "groupId": "グループID",
     "pointId": "ポイントID",
     "pointName": "名称",
+    "pointNameEdit": "名称",
     "empty": "データがありません",
     "unit": "単位",
     "dataType": "種別",
@@ -38,10 +39,10 @@
   },
   "information": {
     "title": "ポイントグループ情報",
-    "description": "ポイントグループ情報の編集を行います。",
+    "description": "このグループに現在登録されているサブグループ、ポイントを表示します。",
     "empty": "データがありません"
   },
-  "title": "ポイントグループ編集",
+  "title": "ポイントグループ登録",
   "titleEdit": "ポイントグループ更新",
   "pointRegistrationTitle": "ポイント登録情報",
   "labels": {
@@ -55,9 +56,9 @@
     "groupTypeRequired": "グループ種類を選択してください",
     "parentGroupRequired": "親グループを選択してください",
     "groupDescriptionMaxLength": "グループの説明は50文字以内で入力してください",
-    "groupNameMaxLength": "グループ名は20文字以内で入力してください",
-    "groupDescriptionLineOver": "グループの説明は10行以内で入力してください",
+    "groupNameMaxLength": "ポイントグループ名は20文字以内で入力してください。",
     "groupDescriptionProhibition": "グループの説明に禁止文字が含まれています",
-    "groupNameProhibition": "グループ名に禁則文字が混入しています。"
+    "groupNameProhibition": "グループ名に禁則文字が混入しています。",
+    "descriptionProhibition": "グループの説明に禁則文字が混入しています。"
   }
 }

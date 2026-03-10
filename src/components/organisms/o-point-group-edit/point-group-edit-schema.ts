@@ -8,7 +8,7 @@ import { GroupTypeValue } from "@/types";
 /**
  * Base fields common point group
  */
-const prohibitedRegex = /[<>;"']/;
+
 const POINT_GROUP_NS = "point-group";
 
 const BasePointGroupFields = (t: TFunction) => ({
@@ -28,11 +28,8 @@ const BasePointGroupFields = (t: TFunction) => ({
     .max(50, {
       error: t("validation.groupDescriptionMaxLength", { ns: POINT_GROUP_NS }),
     })
-    .refine((v) => v.split("\n").length <= 10, {
-      error: t("validation.groupDescriptionLineOver", { ns: POINT_GROUP_NS }),
-    })
-    .refine((v) => !prohibitedRegex.test(v), {
-      error: t("validation.groupDescriptionProhibition", { ns: POINT_GROUP_NS }),
+    .refine((v) => !PROHIBITED_CHARS_REGEX.test(v), {
+      error: t("validation.descriptionProhibition", { ns: POINT_GROUP_NS }),
     })
     .default(""),
 });
@@ -41,18 +38,22 @@ const BasePointGroupFields = (t: TFunction) => ({
  * メイングループ schema
  *
  */
-const MainGroupSchema = (t: TFunction) =>
+const MainGroupSchema = (t: TFunction, isPointMainDefault?: boolean) =>
   z.object({
     groupType: z.literal(GroupTypeValue.MAIN),
     ...BasePointGroupFields(t),
 
-    mainGroupId: z.string().min(1, {
-      error: t("validation.mainGroupRequired", { ns: POINT_GROUP_NS }),
-    }),
+    mainGroupId: isPointMainDefault
+      ? z.string().optional()
+      : z.string().min(1, {
+          message: t("validation.mainGroupRequired", { ns: POINT_GROUP_NS }),
+        }),
 
-    parentGroupId: z.string().min(1, {
-      error: t("validation.parentGroupRequired", { ns: POINT_GROUP_NS }),
-    }),
+    parentGroupId: isPointMainDefault
+      ? z.string().optional()
+      : z.string().min(1, {
+          message: t("validation.parentGroupRequired", { ns: POINT_GROUP_NS }),
+        }),
   });
 
 /**
@@ -77,8 +78,8 @@ const SubGroupSchema = (t: TFunction) =>
  * Root schema
  * discriminated by groupType
  */
-export const pointGroupSchema = (t: TFunction) =>
-  z.discriminatedUnion("groupType", [MainGroupSchema(t), SubGroupSchema(t)]);
+export const pointGroupSchema = (t: TFunction, isPointMainDefault: boolean) =>
+  z.discriminatedUnion("groupType", [MainGroupSchema(t, isPointMainDefault), SubGroupSchema(t)]);
 
 /**
  * Form data type

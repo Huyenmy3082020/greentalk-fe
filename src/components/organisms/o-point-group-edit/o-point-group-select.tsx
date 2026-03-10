@@ -3,7 +3,7 @@ import React, { useEffect } from "react";
 import { Controller, type UseFormReturn } from "react-hook-form";
 import { useTranslation } from "react-i18next";
 
-import { AField } from "@/components/atoms/a-field";
+import { AField, AFieldError } from "@/components/atoms/a-field";
 import { ASelect } from "@/components/atoms/a-select/a-select";
 import { usePointGroupMainGroupsQuery, usePointGroupUpperGroupsQuery } from "@/services/hooks";
 import { PointGroupEditMod, type PointGroupEditModType, type PointGroupFormData } from "@/types";
@@ -83,7 +83,7 @@ export const OPointGroupParentSelect = ({
       <Controller
         name="mainGroupId"
         control={form.control}
-        render={({ field }) => (
+        render={({ field, fieldState }) => (
           <AField>
             <ASelect
               id="mainGroupId"
@@ -97,6 +97,7 @@ export const OPointGroupParentSelect = ({
               placeholder={t("fields.mainGroupIdPlaceholder")}
               options={groupOptions}
             />
+            {fieldState.error && <AFieldError>{fieldState.error.message}</AFieldError>}
           </AField>
         )}
       />
@@ -104,7 +105,7 @@ export const OPointGroupParentSelect = ({
       <Controller
         name="parentGroupId"
         control={form.control}
-        render={({ field }) => (
+        render={({ field, fieldState }) => (
           <AField>
             <ASelect
               id="parentGroupId"
@@ -115,6 +116,7 @@ export const OPointGroupParentSelect = ({
               placeholder={t("fields.parentGroupIdPlaceholder")}
               options={upperGroupsOptions}
             />
+            {fieldState.error && <AFieldError>{fieldState.error.message}</AFieldError>}
           </AField>
         )}
       />

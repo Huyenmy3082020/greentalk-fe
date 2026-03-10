@@ -133,6 +133,7 @@ export const QUERY_KEYS = {
     GET_MAIN_GROUPS: (params?: PointGroupMainGroupsParams) =>
       [POINT_GROUP_KEY, "main-groups", { ...params }] as const,
     GET_SUB_GROUP_LIST: (groupId: number) => [POINT_GROUP_KEY, "sub-group-list", groupId] as const,
+    GET_SUB_POINT_LIST: (groupId: number) => [POINT_GROUP_KEY, "sub-point-list", groupId] as const,
     GET_DATA_TYPE_LIST: [POINT_GROUP_KEY, "data-type-list"] as const,
     DETAIL: (groupId: number) => [POINT_GROUP_KEY, "detail", groupId] as const,
   },
