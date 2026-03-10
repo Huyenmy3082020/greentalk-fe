@@ -96,11 +96,28 @@ export const ORawDataReportExport = ({
   );
 
   //
-  const minDate =
-    typeof MinDateDownload === "string"
-      ? parse(MinDateDownload, "yyyy-MM-dd HH:mm:ss.S", new Date())
-      : undefined;
+  const minDate = React.useMemo(() => {
+    if (typeof MinDateDownload !== "string") return undefined;
 
+    return parse(MinDateDownload, "yyyy-MM-dd HH:mm:ss.S", new Date());
+  }, [MinDateDownload]);
+
+  React.useEffect(() => {
+    if (!minDate) return;
+
+    setValueExport((prev) => {
+      const newDateFrom =
+        prev.dateFrom && minDate.getTime() > prev.dateFrom.getTime() ? minDate : prev.dateFrom;
+
+      const newDateTo =
+        prev.dateTo && minDate.getTime() > prev.dateTo.getTime() ? minDate : prev.dateTo;
+      return {
+        ...prev,
+        dateFrom: newDateFrom,
+        dateTo: newDateTo,
+      };
+    });
+  }, [minDate]);
   return (
     <div className={cn("mt-4 rounded-2xl bg-card p-4 shadow-sm space-y-8")}>
       <div className="flex w-full items-end gap-2">
