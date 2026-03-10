@@ -55,7 +55,7 @@
     "groupDescriptionRequired": "グループの説明を入力してください",
     "groupTypeRequired": "グループ種類を選択してください",
     "parentGroupRequired": "親グループを選択してください",
-    "groupDescriptionMaxLength": "グループの説明の長さが最大値(50)を超えています",
+    "groupDescriptionMaxLength": "グループの説明の長さが最大値(50)を超えています。",
     "groupNameMaxLength": "ポイントグループ名は20文字以内で入力してください。",
     "groupNameProhibition": "グループ名に禁則文字が混入しています。",
     "groupDescriptionProhibition": "グループの説明に禁則文字が混入しています。"
