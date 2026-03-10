@@ -60,7 +60,7 @@
     },
     "reports": {
       "root": "Báo cáo",
-      "dailyMonthlyYearly": "Báo cáo/Biểu mẫu",
+      "dailyMonthlyYearly": "Báo cáo chung",
       "rawData": "Dữ liệu thô",
       "demandData": "Báo cáo dữ liệu nhu cầu"
     },
@@ -100,7 +100,7 @@
       "userUpdate": "Cập nhật người dùng",
       "cyclePatternSettings": "Cài đặt mẫu chu kỳ",
       "deviceEdit": "Chỉnh sửa thiết bị",
-      "pointGroupEdit": "Chỉnh sửa nhóm điểm",
+      "pointGroupEdit": "Cập nhật nhóm điểm",
       "pointGroupConnect": "Cài đặt nhóm điểm",
 
       "surveillanceInfoList": "Cài đặt giám sát"
@@ -137,7 +137,7 @@
     },
     "reports": {
       "root": "Báo cáo",
-      "dailyMonthlyYearly": "Báo cáo/Biểu mẫu",
+      "dailyMonthlyYearly": "Báo cáo chung",
       "rawData": "Dữ liệu thô",
       "demandData": "Báo cáo dữ liệu nhu cầu"
     },
@@ -172,7 +172,7 @@
       "userUpdate": "Cập nhật người dùng",
       "pointGroup": "Danh sách nhóm điểm",
       "pointGroupCreate": "Đăng ký nhóm điểm",
-      "pointGroupEdit": "Chỉnh sửa nhóm điểm",
+      "pointGroupEdit": "Cập nhật nhóm điểm",
       "pointInfoList": "Danh sách điểm",
       "pointInfoRegister": "Đăng ký điểm",
       "pointInfoUpdate": "Cập nhật điểm",
@@ -216,7 +216,7 @@
       "popup": "Cửa sổ cảnh báo"
     },
     "reports": {
-      "dailyMonthlyYearly": "Báo cáo/Biểu mẫu",
+      "dailyMonthlyYearly": "Báo cáo chung",
       "rawData": "Dữ liệu thô",
       "demandData": "Báo cáo dữ liệu nhu cầu"
     },
@@ -252,7 +252,7 @@
       "controlListDetail": "Chi tiết danh sách điều khiển",
       "userUpdate": "Cập nhật người dùng",
       "deviceEdit": "Chỉnh sửa thiết bị",
-      "pointGroupEdit": "Chỉnh sửa nhóm điểm",
+      "pointGroupEdit": "Cập nhật nhóm điểm",
       "pointGroupConnect": "Cài đặt nhóm điểm",
 
       "cyclePatternList": "Danh sách mẫu chu kỳ",

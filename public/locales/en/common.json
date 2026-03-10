@@ -60,7 +60,7 @@
     },
     "reports": {
       "root": "Report",
-      "dailyMonthlyYearly": "Daily/Monthly/Yearly",
+      "dailyMonthlyYearly": "General Report",
       "rawData": "Raw Data Report",
       "demandData": "Demand Data Report"
     },
@@ -137,7 +137,7 @@
     },
     "reports": {
       "root": "Report",
-      "dailyMonthlyYearly": "Daily/Monthly/Yearly",
+      "dailyMonthlyYearly": "General Report",
       "rawData": "Raw Data Report",
       "demandData": "Demand Data Report"
     },
@@ -214,7 +214,7 @@
       "popup": "Alarm Popup"
     },
     "reports": {
-      "dailyMonthlyYearly": "Daily/Monthly/Yearly",
+      "dailyMonthlyYearly": "General Report",
       "rawData": "Raw Data Report",
       "demandData": "Demand Data Report"
     },

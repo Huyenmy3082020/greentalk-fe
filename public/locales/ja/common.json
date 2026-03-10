@@ -100,7 +100,7 @@
       "userUpdate": "ユーザ更新",
       "cyclePatternSettings": "サイクルパターン設定",
       "deviceEdit": "デバイス編集",
-      "pointGroupEdit": "ポイントグループ編集",
+      "pointGroupEdit": "ポイントグループ更新",
       "pointGroupConnect": "ポイントグループ設定",
 
       "surveillanceInfoList": "監視設定"
@@ -172,7 +172,7 @@
       "userUpdate": "ユーザー更新",
       "pointGroup": "ポイントグループ一覧",
       "pointGroupCreate": "ポイントグループ登録",
-      "pointGroupEdit": "ポイントグループ編集",
+      "pointGroupEdit": "ポイントグループ更新",
       "pointInfoList": "ポイント一覧",
       "pointInfoRegister": "ポイント登録",
       "pointInfoUpdate": "ポイント更新",
@@ -252,7 +252,7 @@
       "controlListDetail": "制御詳細",
       "userUpdate": "ユーザ更新",
       "deviceEdit": "デバイス編集",
-      "pointGroupEdit": "ポイントグループ編集",
+      "pointGroupEdit": "ポイントグループ更新",
       "pointGroupConnect": "ポイントグループ設定",
 
       "cyclePatternList": "サイクルパターン一覧",
