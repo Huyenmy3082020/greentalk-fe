@@ -184,7 +184,7 @@
       "userUpdate": "User Update",
       "userList": "User List",
 
-      "surveillanceInfoList": "Monitoring Settings",
+      "surveillanceInfoList": "Surveillance List",
       "surveillanceInfoDetail": "Surveillance Info Details",
       "surveillanceTermInfo": "Surveillance Info Setting"
     }
@@ -237,9 +237,11 @@
     },
     "utility": {
       "deviceSettings": "Device Settings",
-      "pointSettings": "Point Settings",
+
+      "pointInfoList": "Point List",
       "pointInfoEdit": "Point Update",
       "pointInfoEditComplete": "Point Update Completion",
+
       "pointGroupSettings": "Point Group List",
       "pointGroupCreate": "Point Group Registration",
       "userSettings": "User Settings",

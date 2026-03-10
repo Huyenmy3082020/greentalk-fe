@@ -588,7 +588,7 @@ export const dashboardRouteConfig: RouteConfig[] = [
         id: 99920,
         menuId: 999,
         path: ROUTES.DASHBOARD.UTILITY.POINT_INFO,
-        title: "title.utility.pointSettings",
+        title: "title.utility.pointInfoList",
         sidebarTitle: "sidebar.utility.pointSettings",
         breadcrumbTitle: "breadcrumb.utility.pointInfoList",
         showInSidebar: true,

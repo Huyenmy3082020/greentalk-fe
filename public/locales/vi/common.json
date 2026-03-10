@@ -186,7 +186,7 @@
       "cyclePatternCreate": "Đăng ký mẫu chu kỳ",
       "cyclePatternEdit": "Chỉnh sửa mẫu chu kỳ",
 
-      "surveillanceInfoList": "Cài đặt giám sát",
+      "surveillanceInfoList": "Danh sách giám sát",
       "surveillanceInfoDetail": "Chi tiết thông tin giám sát",
       "surveillanceTermInfo": "Thời gian giám sát giới hạn trên và dưới"
     }
@@ -239,9 +239,11 @@
     },
     "utility": {
       "deviceSettings": "Cài đặt thiết bị",
-      "pointSettings": "Cài đặt điểm",
+
+      "pointInfoList": "Danh sách điểm",
       "pointInfoEdit": "Cập nhật điểm",
       "pointInfoEditComplete": "Cập nhật điểm",
+
       "pointGroupSettings": "Cài đặt nhóm điểm",
       "pointGroupCreate": "Đăng ký nhóm điểm",
       "userSettings": "Cài đặt người dùng",

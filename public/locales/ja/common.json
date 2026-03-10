@@ -186,7 +186,7 @@
       "cyclePatternCreate": "サイクルパターン登録",
       "cyclePatternEdit": "サイクルパターン更新",
 
-      "surveillanceInfoList": "監視設定",
+      "surveillanceInfoList": "監視一覧",
       "surveillanceInfoDetail": "監視情報詳細",
       "surveillanceTermInfo": "監視情報設定画面"
     }
@@ -239,9 +239,11 @@
     },
     "utility": {
       "deviceSettings": "デバイス設定",
-      "pointSettings": "ポイント設定",
+
+      "pointInfoList": "ポイント一覧",
       "pointInfoEdit": "ポイント更新",
       "pointInfoEditComplete": "ポイント更新",
+
       "pointGroupSettings": "ポイントグループ一覧",
       "pointGroupCreate": "ポイントグループ登録",
       "userSettings": "ユーザ一覧",
