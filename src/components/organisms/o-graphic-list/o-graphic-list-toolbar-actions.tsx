@@ -53,9 +53,9 @@ export const OGraphicListToobarAction = ({
   const handleChangeKeyword = (e: React.ChangeEvent<HTMLInputElement>) => {
     const value = e.target.value;
 
-    setFilter(() => ({
+    setFilter({
       name: value,
-    }));
+    });
   };
   return (
     <div className="flex items-center justify-between">

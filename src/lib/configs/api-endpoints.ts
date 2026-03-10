@@ -131,19 +131,19 @@ export const API_ENDPOINTS = {
   GRAPHIC: {
     GET: "/graphic/get-graphic-object",
     GET_LIST: (param?: GraphicListQuery) =>
-      `/graphic/get-graphic-list?name=${param?.name ?? ""}&isSearch=${param?.isSearch ?? false}`,
+      `/graphic/get-graphic-list?name=${param?.name ?? ""}&isSearch=${param?.isSearch ?? false}&graphicId=${param?.graphicId ?? ""} `,
     GET_POINT_STATUS: (graphicId: number, graphicObjectId: number) =>
       `/graphic/get-point-status?graphicId=${graphicId}&graphicObjectId=${graphicObjectId}`,
     CREATE: (graphicId: number, graphicObjectId: number) =>
       `/graphic/create-graph?graphicId=${graphicId}&graphicObjectId=${graphicObjectId}`,
     LOCK_SECESSION: `/graphic/lock-secession`,
     DELETE: `/graphic/delete`,
-    REGISTER_OBJECT: `graphic/register-graphic`,
     GET_GRAPHIC_LIST: "/point/point-graphic-list",
     SAVE_INEX_POINT: "/graphic/save-index-point",
     DELETE_ITEM_POINT: "/remove-graphic-object",
     UPDATE_STACK_ORDER: "/graphic/update-stacking-order",
     SAVE_GRAPHIC: "/graphic/save-graphic",
+    SAVE_GRAPHIC_OBJECT: "/graphic/image-register",
   },
   GRAPHIC_TEMPLATE: {
     GET: "/graphic/get-template-list",

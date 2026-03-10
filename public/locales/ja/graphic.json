@@ -68,5 +68,115 @@
     "displayOrderInvalidChars": "表示順序に禁則文字を含んでいます。",
     "displayOrderMaxLength": "表示順序の長さが最大値3を超えています。"
   },
-  "newGraphicName": "新しいグラフィック"
+  "newGraphicName": "新しいグラフィック",
+  "background": {
+    "title": "背景画像",
+    "button": {
+      "upload": "ファイル選択",
+      "cancel": "中止",
+      "save": "保存"
+    },
+    "radio": {
+      "keep": "アスベクト比を固定して全体に表示",
+      "stretch": "アスベクト比を無視して全体に表示"
+    },
+    "text": {
+      "notSelected": "ファイルが選択されていません"
+    }
+  },
+  "text": {
+    "title": "テキスト",
+    "label": {
+      "text": "テキスト",
+      "textSize": "文字サイズ",
+      "textColor": "文字色",
+      "textType": "文字種類",
+      "bold": "太字",
+      "italic": "斜体",
+      "textPosition": "文字位置",
+      "backgroundFill": "背景塗りつぶし",
+      "backgroundColor": "背景色",
+      "border": "ボーダー",
+      "borderColor": "ボーダー色",
+      "borderType": "ボーダー種類",
+      "sizeSpecification": "サイズ指定",
+      "width": "幅",
+      "height": "高さ",
+      "linkSetting": "リンク設定"
+    }
+  },
+  "scrollText": {
+    "title": "スクロールテキスト",
+    "label": {
+      "text": "テキスト",
+      "textSize": "文字サイズ",
+      "textColor": "文字色",
+      "textType": "文字種類",
+      "bold": "太字",
+      "italic": "斜体",
+      "backgroundFill": "背景塗りつぶし",
+      "backgroundColor": "背景色",
+      "border": "ボーダー",
+      "borderColor": "ボーダー色",
+      "borderType": "ボーダー種類",
+      "scrollWidth": "スクロール幅",
+      "sizeSpecification": "サイズ指定",
+      "height": "高さ"
+    }
+  },
+  "graphic": {
+    "title": "グラフ",
+    "label": {
+      "graphType": "グラフ種類",
+      "graphWidth": "グラフ幅",
+      "graphHeight": "グラフ高",
+      "point": "ポイント",
+      "point1": "ポイント1",
+      "point2": "ポイント2",
+      "point3": "ポイント3",
+      "point4": "ポイント4",
+      "point5": "ポイント5",
+      "time": "期間",
+      "linkSetting": "リンク設定"
+    },
+    "graphTypeOptions": {
+      "demand30": "需要グラフ（30分）",
+      "demand60": "需要グラフ（60分）",
+      "managementHour": "管理グラフ（時間）",
+      "managementDay": "管理グラフ（日）",
+      "managementMonth": "管理グラフ（月）",
+      "pieHour": "円グラフ（時間）",
+      "pieDay": "円グラフ（日）",
+      "pieMonth": "円グラフ（月）"
+    },
+    "timeOptions": {
+      "now": "現在",
+      "day1": "1日前",
+      "week1": "1週間前",
+      "month1": "1ヶ月前",
+      "month3": "3ヶ月前",
+      "halfYear": "半年前",
+      "year1": "1年前",
+      "year2": "2年前",
+      "year3": "3年前",
+      "year4": "4年前",
+      "year5": "5年前"
+    },
+    "button": {
+      "cancel": "中止",
+      "save": "保存"
+    },
+    "message": {
+      "invalidWidthLength": "グラフ幅は3文字以内で入力してください",
+      "invalidWidthCharacter": "グラフ幅に不正な文字が含まれています",
+      "invalidHeightLength": "グラフ高さは3文字以内で入力してください",
+      "invalidHeightCharacter": "グラフ高さに不正な文字が含まれています",
+      "maxPoint": "ポイントは最大5つまで選択できます",
+      "sameUnit": "ポイント2～5はポイント1と同じ単位である必要があります"
+    }
+  },
+  "errors": {
+    "textMaxLength": "最大60文字まで入力できます",
+    "invalidCharacter": "無効な文字が入力されています"
+  }
 }

@@ -8,10 +8,12 @@ import type {
   GraphicGetPointStatusResponse,
   GraphicListQuery,
   GraphicListResponse,
+  GraphicObjectList,
   GraphicObjectQueryParams,
   GraphicObjectResponse,
   GraphicPointListResponse,
   GraphicRegisterRequest,
+  GraphicSaveObjectRequest,
   GraphicSavePointIndexRequest,
   GraphicSaveRequest,
   GraphicUpdateStackOrder,
@@ -96,10 +98,14 @@ export const graphicService = {
   /**
    * register graphic
    */
-  async registerGraphic(graphicName: GraphicRegisterRequest): Promise<ApiResponse<void>> {
-    return await post<void>(API_ENDPOINTS.GRAPHIC.REGISTER_OBJECT, {
-      graphicName: graphicName.graphicName,
+  async registerGraphic(payload: GraphicRegisterRequest): Promise<GraphicObjectList> {
+    const res = await post<GraphicObjectList>(API_ENDPOINTS.GRAPHIC.SAVE_GRAPHIC, {
+      graphicName: payload.graphicName,
+      graphicId: payload?.graphicId,
+      sortNo: payload?.sortNo,
+      displayFlg: payload?.displayFlg,
     });
+    return res.data;
   },
   /**
    * graphic point list
@@ -147,5 +153,27 @@ export const graphicService = {
    */
   async saveGraphic(payload: GraphicSaveRequest): Promise<ApiResponse<void>> {
     return await post<void>(API_ENDPOINTS.GRAPHIC.SAVE_GRAPHIC, { displayFlg: payload.displayFlg });
+  },
+  /**
+   * save  graphic
+   */
+  async saveGraphicObject(payload: GraphicSaveObjectRequest): Promise<ApiResponse<void>> {
+    const formData = new FormData();
+
+    Object.entries(payload).forEach(([key, value]) => {
+      if (value === undefined || value === null) return;
+
+      if (value instanceof File) {
+        formData.append("file", value); // tên phải đúng với backend
+      } else {
+        formData.append(key, String(value));
+      }
+    });
+
+    return post(API_ENDPOINTS.GRAPHIC.SAVE_GRAPHIC_OBJECT, formData, {
+      headers: {
+        "Content-Type": "multipart/form-data",
+      },
+    });
   },
 };

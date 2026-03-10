@@ -12,6 +12,7 @@ import type {
   GraphicObjectResponse,
   GraphicPointListResponse,
   GraphicRegisterRequest,
+  GraphicSaveObjectRequest,
   GraphicSavePointIndexRequest,
   GraphicSaveRequest,
   GraphicUpdateStackOrder,
@@ -166,8 +167,16 @@ export const useGraphicMutations = () => {
 };
 
 export const useRegisterGraphicMutation = () => {
+  const queryClient = useQueryClient();
+
   const createMutation = useMutation({
     mutationFn: (payload: GraphicRegisterRequest) => graphicService.registerGraphic(payload),
+
+    onSuccess: async (variables) => {
+      await queryClient.invalidateQueries({
+        queryKey: QUERY_KEYS.GRAPHIC.GET_GRAPH(Number(variables?.graphicId)),
+      });
+    },
 
     onError: (error: AppError) => {
       handleError(error, true);
@@ -176,9 +185,11 @@ export const useRegisterGraphicMutation = () => {
 
   return {
     create: createMutation.mutateAsync,
+    data: createMutation.data,
+    isLoading: createMutation.isPending,
+    error: createMutation.error,
   };
 };
-
 export const useGetGraphicPointQuery = (enabled: boolean = true) => {
   const query = useQuery<GraphicPointListResponse>({
     queryKey: QUERY_KEYS.POINT_CONTROL.GET_LIST,
@@ -258,5 +269,28 @@ export const useSaveGraphicMutation = () => {
 
   return {
     saveGraphic: saveGraphic.mutateAsync,
+  };
+};
+
+export const useSaveGraphicObjectMutation = () => {
+  const queryClient = useQueryClient();
+
+  const saveGraphicObject = useMutation({
+    mutationFn: (payload: GraphicSaveObjectRequest) => graphicService.saveGraphicObject(payload),
+
+    onSuccess: async (_data, variables) => {
+      await queryClient.invalidateQueries({
+        queryKey: QUERY_KEYS.GRAPHIC.GET_GRAPH(variables.graphicId),
+      });
+      notification.success(_data?.message);
+    },
+
+    onError: (error: AppError) => {
+      handleError(error, true);
+    },
+  });
+
+  return {
+    saveGraphicObject: saveGraphicObject.mutateAsync,
   };
 };

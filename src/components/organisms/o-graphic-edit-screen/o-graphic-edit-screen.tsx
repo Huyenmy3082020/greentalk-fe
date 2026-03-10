@@ -2,10 +2,9 @@
 
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useQueryStates } from "nuqs";
-import { useEffect, useMemo, useRef } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { useForm } from "react-hook-form";
 import { useTranslation } from "react-i18next";
-import { useLocation } from "react-router";
 
 import { mapGraphicObjectResponse } from "../o-graphic-screen/o-graphic-helper";
 import { GraphicRenderer } from "../o-graphic-screen/o-graphic-render";
@@ -22,6 +21,7 @@ import { AButton } from "@/components/atoms/a-button";
 import { searchParams } from "@/lib/configs";
 import {
   useGetGraphicPointQuery,
+  useGraphicListQuery,
   useGraphicQuery,
   useRegisterGraphicMutation,
   useSaveGraphicIndexPointMutation,
@@ -36,21 +36,17 @@ export function OGraphicEditScreen() {
   const { t } = useTranslation("graphic");
 
   const { data } = useGraphicQuery(Number(params.grid));
-  const location = useLocation();
-  const graphicFromList = location.state?.graphic;
+
+  const { data: dataGraphicList } = useGraphicListQuery({
+    graphicId: Number(params.grid),
+  });
+
+  const [graphicId, setGraphicId] = useState<number | null>(
+    params.grid ? Number(params.grid) : null,
+  );
   const { create } = useRegisterGraphicMutation();
 
-  useEffect(() => {
-    if (params.grid) return;
-
-    const registerGraph = async () => {
-      await create({
-        graphicName: t("newGraphicName") as string,
-      });
-    };
-
-    registerGraph();
-  }, [params.grid, create, t]);
+  const hasCreatedRef = useRef(false);
 
   const schema = createGraphicFormSchema(t);
   const form = useForm<GraphicFormData>({
@@ -64,14 +60,44 @@ export function OGraphicEditScreen() {
   });
 
   useEffect(() => {
-    if (!graphicFromList) return;
+    if (params.grid) return;
+    if (hasCreatedRef.current) return;
+
+    hasCreatedRef.current = true;
+
+    const registerGraph = async () => {
+      const res = await create({
+        graphicName: t("newGraphicName") as string,
+      });
+
+      setGraphicId(res.graphicId);
+
+      form.reset({
+        graphicName: res?.graphicName || "",
+        displayOrder: String(res.sortNo),
+        popupEnabled: res.displayFlg === "1",
+      });
+    };
+
+    registerGraph();
+  }, [params.grid, create, t, form]);
+  const hasInitRef = useRef(false);
+
+  useEffect(() => {
+    if (!dataGraphicList?.length) return;
+    if (hasInitRef.current) return;
+
+    hasInitRef.current = true;
+
+    const firstGraphic = dataGraphicList[0];
 
     form.reset({
-      graphicName: graphicFromList.graphicName,
-      displayOrder: graphicFromList.sortNo,
-      popupEnabled: graphicFromList.displayFlg,
+      graphicName: firstGraphic.graphicName,
+      displayOrder: String(firstGraphic.sortNo),
+      popupEnabled: firstGraphic.displayFlg === "1",
     });
-  }, [graphicFromList, form]);
+  }, [dataGraphicList, form]);
+
   const dataGraphicObject = useMemo(() => data?.map(mapGraphicObjectResponse) ?? [], [data]);
   const hasCallApiPoint = useMemo(() => {
     return (
@@ -83,6 +109,7 @@ export function OGraphicEditScreen() {
   const { data: dataGraphicPointList } = useGetGraphicPointQuery(hasCallApiPoint);
   // const onSubmit = (formData: GraphicFormData) => {
   // };
+
   const { updatePosition } = useSaveGraphicIndexPointMutation();
   const handlePositionChange = (
     graphicObjectId: number,
@@ -117,7 +144,7 @@ export function OGraphicEditScreen() {
 
   return (
     // <form onSubmit={form.handleSubmit(onSubmit)} className="flex h-full w-full gap-6">
-    <form className="flex h-full w-full gap-6">
+    <div className="flex h-full w-full gap-6">
       <div className="flex-3 min-w-0">
         <div className="h-full rounded-xl bg-white p-6 overflow-auto">
           <div
@@ -178,10 +205,10 @@ export function OGraphicEditScreen() {
       {/* RIGHT - Control Panel */}
       <div className="flex-[0.8] flex flex-col gap-5">
         {/* Form */}
-        <OGraphicEditForm form={form} />
+        <OGraphicEditForm form={form} graphicId={Number(graphicId)} />
 
         {/* Action Buttons */}
-        <OGraphicEditActions />
+        <OGraphicEditActions graphicId={Number(graphicId)} />
 
         {/* Submit */}
         <div className="flex justify-end mt-10">
@@ -190,6 +217,6 @@ export function OGraphicEditScreen() {
           </AButton>
         </div>
       </div>
-    </form>
+    </div>
   );
 }

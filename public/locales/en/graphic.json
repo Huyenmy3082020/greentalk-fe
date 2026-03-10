@@ -67,5 +67,115 @@
     "displayOrderInvalidChars": "Display Order contains prohibited characters",
     "displayOrderMaxLength": "Display Order must not exceed 3 characters"
   },
-  "newGraphicName": "New Graphic"
+  "newGraphicName": "New Graphic",
+  "background": {
+    "title": "Background Image",
+    "button": {
+      "upload": "Choose File",
+      "cancel": "Cancel",
+      "save": "Save"
+    },
+    "radio": {
+      "keep": "Display the whole image with the aspect ratio fixed",
+      "stretch": "Display the whole image while ignoring the aspect ratio"
+    },
+    "text": {
+      "notSelected": "No File Choosen"
+    }
+  },
+  "text": {
+    "title": "Text",
+    "label": {
+      "text": "Text",
+      "textSize": "Text Size",
+      "textColor": "Text Color",
+      "textType": "Text Type",
+      "bold": "Bold",
+      "italic": "Italics",
+      "textPosition": "Text Position",
+      "backgroundFill": "Background Fill",
+      "backgroundColor": "Background Color",
+      "border": "Border",
+      "borderColor": "Border Color",
+      "borderType": "Border Type",
+      "sizeSpecification": "Size Specification",
+      "width": "Width",
+      "height": "Height",
+      "linkSetting": "Link Setting"
+    }
+  },
+  "scrollText": {
+    "title": "Scroll Text",
+    "label": {
+      "text": "Text",
+      "textSize": "Text Size",
+      "textColor": "Text Color",
+      "textType": "Text Type",
+      "bold": "Bold",
+      "italic": "Italics",
+      "backgroundFill": "Background Fill",
+      "backgroundColor": "Background Color",
+      "border": "Border",
+      "borderColor": "Border Color",
+      "borderType": "Border Type",
+      "scrollWidth": "Scroll Width",
+      "sizeSpecification": "Size Specification",
+      "height": "Height"
+    }
+  },
+  "graphic": {
+    "title": "Graph",
+    "label": {
+      "graphType": "Graph Type",
+      "graphWidth": "Graph Width",
+      "graphHeight": "Graph Height",
+      "point": "Point",
+      "point1": "Point 1",
+      "point2": "Point 2",
+      "point3": "Point 3",
+      "point4": "Point 4",
+      "point5": "Point 5",
+      "time": "Time",
+      "linkSetting": "Link Setting"
+    },
+    "graphTypeOptions": {
+      "demand30": "Demand Graph (30 minutes)",
+      "demand60": "Demand Graph (60 minutes)",
+      "managementHour": "Management Graph (Hourly)",
+      "managementDay": "Management Graph (Daily)",
+      "managementMonth": "Management Graph (Monthly)",
+      "pieHour": "Pie Chart (Hourly)",
+      "pieDay": "Pie Chart (Daily)",
+      "pieMonth": "Pie Chart (Monthly)"
+    },
+    "timeOptions": {
+      "now": "Now",
+      "day1": "1 Day ago",
+      "week1": "1 Week ago",
+      "month1": "1 Month ago",
+      "month3": "3 Months ago",
+      "halfYear": "Half year ago",
+      "year1": "1 Year ago",
+      "year2": "2 Years ago",
+      "year3": "3 Years ago",
+      "year4": "4 Years ago",
+      "year5": "5 Years ago"
+    },
+    "button": {
+      "cancel": "Cancel",
+      "save": "Save"
+    },
+    "message": {
+      "invalidWidthLength": "Graph width must not exceed 3 characters",
+      "invalidWidthCharacter": "Graph width contains invalid characters",
+      "invalidHeightLength": "Graph height must not exceed 3 characters",
+      "invalidHeightCharacter": "Graph height contains invalid characters",
+      "maxPoint": "Maximum of 5 points can be selected",
+      "sameUnit": "Points must have the same unit as Point 1"
+    }
+  },
+  "errors": {
+    "textMaxLength": "最大60文字まで入力できます",
+    "invalidCharacter": "無効な文字が入力されています"
+  }
 }
