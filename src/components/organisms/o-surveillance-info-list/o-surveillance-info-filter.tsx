@@ -1,15 +1,13 @@
 import React from "react";
 import { useTranslation } from "react-i18next";
 
-import { surveillancePointTypeOptions } from "./o-surveillance-info.helper";
-
 import type { SurveillanceInfoListParams } from "@/types";
 
-import { AMultiSelect } from "@/components/atoms/a-multi-select";
+import { AMultiSelect, type AMultiSelectOption } from "@/components/atoms/a-multi-select";
 import { ASelect, type ASelectOption } from "@/components/atoms/a-select";
 import { MCardFilter } from "@/components/molecules/m-card-filter";
 import { EMPTY_DATA } from "@/lib/constants";
-import { usePointGroupQuery } from "@/services/hooks";
+import { usePointGroupQuery, usePointTypeListQuery } from "@/services/hooks";
 
 interface OSurveillanceInfoFilterProps {
   open?: boolean;
@@ -28,6 +26,7 @@ export const OSurveillanceInfoFilter = ({
 }: OSurveillanceInfoFilterProps) => {
   const { t } = useTranslation("surveillance-info");
   const { data: pointGroups } = usePointGroupQuery();
+  const { data: pointTypes } = usePointTypeListQuery({});
 
   const pointGroupOptions: ASelectOption[] = React.useMemo(() => {
     if (!pointGroups || pointGroups.length === 0) return [];
@@ -36,6 +35,16 @@ export const OSurveillanceInfoFilter = ({
       label: group.name || EMPTY_DATA,
     }));
   }, [pointGroups]);
+
+  const pointTypeOptions: AMultiSelectOption[] = React.useMemo(() => {
+    if (!pointTypes || pointTypes?.length === 0) return [];
+    return (
+      pointTypes?.map((item) => ({
+        value: item?.pointTypeId?.toString() || "",
+        label: item?.pointTypeName || EMPTY_DATA,
+      })) ?? []
+    );
+  }, [pointTypes]);
 
   return (
     <MCardFilter
@@ -50,8 +59,8 @@ export const OSurveillanceInfoFilter = ({
         id="group"
         label={t("group")}
         placeholder={t("group")}
-        value={filter.group}
-        onChange={(value) => setFilter({ ...filter, group: value })}
+        value={filter.groupId}
+        onChange={(value) => setFilter({ ...filter, groupId: value })}
         options={pointGroupOptions}
         clearable
         classNames={{
@@ -70,7 +79,7 @@ export const OSurveillanceInfoFilter = ({
             typeList: selected.map(Number),
           });
         }}
-        options={surveillancePointTypeOptions}
+        options={pointTypeOptions}
         showSearch={false}
       />
     </MCardFilter>

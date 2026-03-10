@@ -165,7 +165,12 @@ axiosInstance.interceptors.response.use(
     clearAbortController(originalRequest);
 
     if (isRequestCanceled(error)) {
-      await handleSessionTimeout();
+      router.navigate(ROUTES.SYSTEM_ERROR, {
+        replace: true,
+        state: {
+          message: error?.response?.data,
+        },
+      });
       return Promise.reject(error);
     }
 

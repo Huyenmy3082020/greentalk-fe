@@ -18,7 +18,7 @@ export const OSurveillanceInfoList = () => {
     UseQueryStatesKeysMap<SurveillanceInfoListParams>
   >({
     keyword: parseAsString.withDefault(initSearchParams.keyword),
-    group: parseAsString.withDefault(initSearchParams.group),
+    groupId: parseAsString.withDefault(initSearchParams.groupId),
     typeList: parseAsArrayOf(parseAsInteger, ";").withDefault(initSearchParams.typeList),
   });
 

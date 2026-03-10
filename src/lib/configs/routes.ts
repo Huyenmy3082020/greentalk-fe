@@ -109,8 +109,7 @@ const PointGroupConnectPage = lazy(
 );
 
 export const ROUTES = {
-  NOT_FOUND: "/404",
-  SYSTEM_ERROR: "*",
+  SYSTEM_ERROR: "/system-error",
   SESSION_TIMEOUT: "/session-timeout",
   // Authentication
   AUTH: {
@@ -233,6 +232,7 @@ export const dashboardRouteConfig: RouteConfig[] = [
     id: 10,
     path: ROUTES.DASHBOARD.SIMPLE_GRAPH.ROOT,
     sidebarTitle: "sidebar.simpleGraph.root",
+    breadcrumbTitle: "sidebar.simpleGraph.root",
     icon: ChartColumnIcon,
     showInSidebar: true,
     children: [
@@ -263,6 +263,7 @@ export const dashboardRouteConfig: RouteConfig[] = [
     id: 20,
     path: ROUTES.DASHBOARD.DEMAND_GRAPH.ROOT,
     sidebarTitle: "sidebar.demandGraph.root",
+    breadcrumbTitle: "sidebar.demandGraph.root",
     icon: ChartBarIcon,
     showInSidebar: true,
     children: [
@@ -271,6 +272,7 @@ export const dashboardRouteConfig: RouteConfig[] = [
         menuId: 20,
         path: ROUTES.DASHBOARD.DEMAND_GRAPH.THIRTY_MINUTES,
         title: "title.demandGraph.thirtyMinutes",
+        breadcrumbTitle: "breadcrumb.demandGraph.thirtyMinutes",
         sidebarTitle: "sidebar.demandGraph.thirtyMinutes",
         showInSidebar: true,
         component: DemandGraph30Page,
@@ -280,6 +282,7 @@ export const dashboardRouteConfig: RouteConfig[] = [
         menuId: 20,
         path: ROUTES.DASHBOARD.DEMAND_GRAPH.SIXTY_MINUTES,
         title: "title.demandGraph.sixtyMinutes",
+        breadcrumbTitle: "breadcrumb.demandGraph.sixtyMinutes",
         sidebarTitle: "sidebar.demandGraph.sixtyMinutes",
         showInSidebar: true,
         component: DemandGraph60Page,
@@ -290,6 +293,7 @@ export const dashboardRouteConfig: RouteConfig[] = [
     id: 30,
     path: ROUTES.DASHBOARD.TREND_GRAPH.ROOT,
     sidebarTitle: "sidebar.trendGraph.root",
+    breadcrumbTitle: "sidebar.trendGraph.root",
     icon: ChartPieIcon,
     showInSidebar: true,
     children: [
@@ -308,6 +312,7 @@ export const dashboardRouteConfig: RouteConfig[] = [
     id: 40,
     path: ROUTES.DASHBOARD.MANAGEMENT_GRAPH.ROOT,
     sidebarTitle: "sidebar.managementGraph.root",
+    breadcrumbTitle: "sidebar.managementGraph.root",
     icon: AlignEndHorizontalIcon,
     showInSidebar: true,
     children: [
@@ -337,6 +342,7 @@ export const dashboardRouteConfig: RouteConfig[] = [
     id: 50,
     path: ROUTES.DASHBOARD.LIST.ROOT,
     sidebarTitle: "sidebar.list.root",
+    breadcrumbTitle: "sidebar.list.root",
     icon: LayoutListIcon,
     showInSidebar: true,
     children: [
@@ -365,6 +371,7 @@ export const dashboardRouteConfig: RouteConfig[] = [
     id: 60,
     path: ROUTES.DASHBOARD.ALARM.ROOT,
     sidebarTitle: "sidebar.alarm.root",
+    breadcrumbTitle: "sidebar.alarm.root",
     icon: TriangleAlertIcon,
     showInSidebar: true,
     children: [
@@ -383,6 +390,7 @@ export const dashboardRouteConfig: RouteConfig[] = [
     id: 70,
     path: ROUTES.DASHBOARD.REPORTS.ROOT,
     sidebarTitle: "sidebar.reports.root",
+    breadcrumbTitle: "sidebar.reports.root",
     icon: FileTextIcon,
     showInSidebar: true,
     children: [
@@ -415,11 +423,11 @@ export const dashboardRouteConfig: RouteConfig[] = [
       },
     ],
   },
-
   {
     id: 90,
     path: ROUTES.DASHBOARD.GRAPHIC.ROOT,
     sidebarTitle: "sidebar.graphic.root",
+    breadcrumbTitle: "sidebar.graphic.root",
     icon: ComponentIcon,
     showInSidebar: true,
     children: [
@@ -467,11 +475,11 @@ export const dashboardRouteConfig: RouteConfig[] = [
       },
     ],
   },
-
   {
     id: 100,
     path: ROUTES.DASHBOARD.CONTROL.ROOT,
     sidebarTitle: "sidebar.control.root",
+    breadcrumbTitle: "sidebar.control.root",
     icon: Settings2Icon,
     showInSidebar: true,
     children: [
@@ -486,11 +494,11 @@ export const dashboardRouteConfig: RouteConfig[] = [
       },
     ],
   },
-
   {
     id: 110,
     path: ROUTES.DASHBOARD.SOLAR_VIEW_R.ROOT,
     sidebarTitle: "sidebar.solarViewR.root",
+    breadcrumbTitle: "sidebar.solarViewR.root",
     icon: LucideSunMedium,
     showInSidebar: true,
     children: [
@@ -505,11 +513,11 @@ export const dashboardRouteConfig: RouteConfig[] = [
       },
     ],
   },
-
   {
     id: 998,
     path: ROUTES.DASHBOARD.ACCOUNT.ROOT,
     sidebarTitle: "sidebar.account.root",
+    breadcrumbTitle: "sidebar.account.root",
     icon: UserCogIcon,
     showInSidebar: true,
     children: [
@@ -524,11 +532,11 @@ export const dashboardRouteConfig: RouteConfig[] = [
       },
     ],
   },
-
   {
     id: 999,
     path: ROUTES.DASHBOARD.UTILITY.ROOT,
     sidebarTitle: "sidebar.utility.root",
+    breadcrumbTitle: "sidebar.utility.root",
     icon: LayoutGridIcon,
     showInSidebar: true,
     children: [

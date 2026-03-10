@@ -87,7 +87,7 @@ type RouteTitleContext = {
 export function resolveBreadcrumbTitle(route?: RouteConfig, ctx?: RouteTitleContext): string {
   if (!route) return "";
   const context = ctx ?? { pathname: route.path, search: "" };
-  return route.getBreadcrumbTitle?.(context) ?? route.breadcrumbTitle ?? "";
+  return route.getBreadcrumbTitle?.(context) ?? route.breadcrumbTitle ?? route.sidebarTitle ?? "";
 }
 
 export function resolveRouteTitle(route?: RouteConfig, ctx?: RouteTitleContext): string {
