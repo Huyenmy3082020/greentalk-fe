@@ -56,6 +56,11 @@ export const ADatePicker = React.forwardRef<HTMLButtonElement, ADateSinglePicker
       }
     };
 
+    React.useEffect(() => {
+      if (selected) {
+        setDate(selected);
+      }
+    }, [selected]);
     const handleSelect = (date: Date | undefined) => {
       setDate(date);
       onSelect?.(date);
