@@ -1,5 +1,24 @@
 import type { ApiListData } from "./api.types";
 
+export type AlertLevelType = 0 | 10 | 20 | 30 | 40 | 100 | 200 | 300 | 400;
+export type AlertType =
+  | 0
+  | 1
+  | 100
+  | 101
+  | 102
+  | 103
+  | 200
+  | 201
+  | 202
+  | 203
+  | 300
+  | 301
+  | 400
+  | 401
+  | 1000
+  | 1100;
+
 export type Alarm = {
   eventId: string;
   lastUpdate: number;

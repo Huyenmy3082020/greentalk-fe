@@ -46,6 +46,7 @@ export const ADialog = ({
   description,
   disableOutsideClick,
   onInteractOutside,
+  confirmButtonProps,
 }: ADialogProps) => {
   const { t } = useTranslation("common");
 
@@ -109,6 +110,7 @@ export const ADialog = ({
                 className="min-w-[90px] h-10"
                 onClick={handleConfirm}
                 loading={isLoading}
+                {...confirmButtonProps}
               >
                 <ButtonText className="text-white">{confirmText ?? t("button.confirm")}</ButtonText>
               </AButton>

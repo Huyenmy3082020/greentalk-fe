@@ -366,5 +366,34 @@
   "weekdays": ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"],
   "chart": {
     "loadingData": "Loading Data..."
+  },
+  "alertLevel": {
+    "0": "No Alert",
+    "10": "Alert level 1",
+    "20": "Alert level 2",
+    "30": "Alert level 3",
+    "40": "Alert level 4",
+    "100": "Notice",
+    "200": "Attention",
+    "300": "Alert",
+    "400": "Severe Alarm"
+  },
+  "alertType": {
+    "0": "No Alert",
+    "1": "Abnormal",
+    "100": "Upper Limit Exceeded",
+    "101": "Lower Limit Exceeded",
+    "102": "Temperature Upper Limit Exceeded",
+    "103": "Temperature Lower Limit Exceeded",
+    "200": "Demand Upper Limit Exceeded",
+    "201": "Demand Lower Limit Exceeded",
+    "202": "Power Demand Upper Limit Exceeded",
+    "203": "Power Demand Lower Limit Exceeded",
+    "300": "Total Operating Time Exceeded",
+    "301": "Daily Operating Time Exceeded",
+    "400": "Total Start/Stop Count Exceeded",
+    "401": "Daily Start/Stop Count Exceeded",
+    "1000": "Full Water",
+    "1100": "Fire"
   }
 }

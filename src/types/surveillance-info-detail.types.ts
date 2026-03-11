@@ -1,9 +1,21 @@
+import type { AlertLevelType, AlertType } from "./alarm.type";
+
 export const SurveillanceDetailMode = {
   DEMAND: "demand",
   NORMAL: "normal",
 };
 export type SurveillanceDetailModeType =
   (typeof SurveillanceDetailMode)[keyof typeof SurveillanceDetailMode];
+
+export const SurveillanceTypeKey = {
+  UPDOWN: "LABELS_TYPE_UPDOWN",
+  DEMAND: "LABELS_TYPE_DEMAND",
+  CYCLE: "LABELS_TYPE_CYCLE",
+  SCHEDULE: "LABELS_TYPE_SCHEDULE",
+} as const;
+
+export type SurveillanceTypeKeyType =
+  (typeof SurveillanceTypeKey)[keyof typeof SurveillanceTypeKey];
 
 export type SurveillanceDetailPoint = {
   pointId: number;
@@ -18,9 +30,11 @@ export type SurveillanceDetailAlertHistory = {
   alertOutbreakTime: number;
   alertRestorationTime: number | null;
   alertLevelName: string;
+  alertLevel: AlertLevelType;
   bgcolor: string;
   // demandFlg = 0
   alertTypeName: string;
+  alertType: AlertType;
   // demandFlg = 1
   demandAnticipationValue: number | null;
   alertValue: number | null;
@@ -38,6 +52,7 @@ export type SurveillanceDetailSettings = {
   // base
   check: number;
   surveillanceType: number[];
+  surveillanceTypeKey: SurveillanceTypeKeyType;
   surveillanceTypeName: string;
   pointName: string;
   surveillanceId: string;
@@ -64,8 +79,9 @@ export type SurveillanceDetailSettings = {
 
 export type SurveillanceDetail = {
   message: string;
-  demandFlg: number;
-  analogFlg: number;
+  // demandFlg = 0 && analogFlg = 0 => remain point type
+  demandFlg: number; // demandFlg = 1 => Pi
+  analogFlg: number; // analogFlg = 1 => Ai
   demandCount: number;
   pointId: number;
   pointName: string;

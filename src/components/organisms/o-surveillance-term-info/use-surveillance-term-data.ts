@@ -9,7 +9,7 @@ export const useSurveillanceTermData = () => {
 
   React.useEffect(() => {
     if (params.pid || params.pgid) return;
-    setOpenBasicPopup(true);
+    setOpenBasicPopup(false);
   }, [params]);
   return {
     openBasicPopup,

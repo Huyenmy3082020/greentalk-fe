@@ -1,6 +1,8 @@
 import { Trash2Icon } from "lucide-react";
 import { Link } from "react-router";
 
+import { getSurveillanceTypeName } from "./o-surveillance-detail.helper";
+
 import type { SurveillanceDetailSettings, SurveillanceDetail } from "@/types";
 import type { ColumnDef } from "@tanstack/react-table";
 import type { TFunction } from "i18next";
@@ -10,6 +12,7 @@ import { ATableColumnHeader, type ATableRowAction } from "@/components/atoms/a-t
 import { ATree } from "@/components/atoms/a-tree";
 import { Body2, Caption } from "@/components/atoms/a-typography";
 import { ROUTES, serializeUrl } from "@/lib/configs";
+import { EMPTY_DATA } from "@/lib/constants";
 
 interface Props {
   t: TFunction;
@@ -59,8 +62,15 @@ export const getOSurveillanceDetailSettingsColumns = ({
       ),
       enableColumnFilter: false,
       enableHiding: false,
-      cell: ({ row }) => row.original.surveillanceTypeName,
-      maxSize: 160,
+      cell: ({ row }) => {
+        const surveillanceTypeKey = row?.original?.surveillanceTypeKey;
+        if (surveillanceTypeKey) {
+          const surveillanceTypeName = getSurveillanceTypeName(surveillanceTypeKey, t);
+          return t(surveillanceTypeName);
+        }
+        return EMPTY_DATA;
+      },
+      maxSize: 320,
     },
     {
       id: "surveillanceName",
@@ -118,54 +128,70 @@ export const getOSurveillanceDetailSettingsColumns = ({
   if (detail?.demandFlg === 1) {
     columns.push(
       {
-        id: "demandTypeName",
-        accessorKey: "demandTypeName",
+        id: "desiredValue",
+        accessorKey: "desiredValue",
         header: ({ column }) => (
-          <ATableColumnHeader column={column} label={t("detail.surveillanceTable.demandType")} />
+          <ATableColumnHeader column={column} label={t("detail.surveillanceTable.desiredValue")} />
         ),
         enableColumnFilter: false,
         enableHiding: false,
-        cell: ({ row }) => row.original.demandTypeName,
+        cell: ({ row }) => row.original?.desiredValue ?? EMPTY_DATA,
       },
       {
         id: "level1",
         accessorKey: "upperAlertValue",
         header: ({ column }) => (
-          <ATableColumnHeader column={column} label={t("detail.surveillanceTable.level1")} />
+          <ATableColumnHeader
+            column={column}
+            label={t("detail.surveillanceTable.level1")}
+            subLabel={t("detail.surveillanceTable.triggerRecovery")}
+          />
         ),
         enableColumnFilter: false,
         enableHiding: false,
-        cell: ({ row }) => row.original.upperAlertValue,
+        cell: ({ row }) => row.original?.upperAlertValue ?? EMPTY_DATA,
       },
       {
         id: "level2",
         accessorKey: "upperAlertRestorationValue",
         header: ({ column }) => (
-          <ATableColumnHeader column={column} label={t("detail.surveillanceTable.level2")} />
+          <ATableColumnHeader
+            column={column}
+            label={t("detail.surveillanceTable.level2")}
+            subLabel={t("detail.surveillanceTable.triggerRecovery")}
+          />
         ),
         enableColumnFilter: false,
         enableHiding: false,
-        cell: ({ row }) => row.original.upperAlertRestorationValue,
+        cell: ({ row }) => row.original?.upperAlertRestorationValue ?? EMPTY_DATA,
       },
       {
         id: "level3",
         accessorKey: "lowerAlertValue",
         header: ({ column }) => (
-          <ATableColumnHeader column={column} label={t("detail.surveillanceTable.level3")} />
+          <ATableColumnHeader
+            column={column}
+            label={t("detail.surveillanceTable.level3")}
+            subLabel={t("detail.surveillanceTable.triggerRecovery")}
+          />
         ),
         enableColumnFilter: false,
         enableHiding: false,
-        cell: ({ row }) => row.original.lowerAlertValue,
+        cell: ({ row }) => row.original?.lowerAlertValue ?? EMPTY_DATA,
       },
       {
         id: "level4",
         accessorKey: "lowerAlertRestorationValue",
         header: ({ column }) => (
-          <ATableColumnHeader column={column} label={t("detail.surveillanceTable.level4")} />
+          <ATableColumnHeader
+            column={column}
+            label={t("detail.surveillanceTable.level4")}
+            subLabel={t("detail.surveillanceTable.triggerRecovery")}
+          />
         ),
         enableColumnFilter: false,
         enableHiding: false,
-        cell: ({ row }) => row.original.lowerAlertRestorationValue,
+        cell: ({ row }) => row.original?.lowerAlertRestorationValue ?? EMPTY_DATA,
       },
     );
   }
@@ -183,7 +209,7 @@ export const getOSurveillanceDetailSettingsColumns = ({
         ),
         enableColumnFilter: false,
         enableHiding: false,
-        cell: ({ row }) => row.original.upperAlertValue,
+        cell: ({ row }) => row.original?.upperAlertValue ?? EMPTY_DATA,
       },
       {
         id: "upperRecovery",
@@ -193,7 +219,7 @@ export const getOSurveillanceDetailSettingsColumns = ({
         ),
         enableColumnFilter: false,
         enableHiding: false,
-        cell: ({ row }) => row.original.upperAlertRestorationValue,
+        cell: ({ row }) => row.original?.upperAlertRestorationValue ?? EMPTY_DATA,
       },
       {
         id: "lowerOccurrence",
@@ -206,7 +232,7 @@ export const getOSurveillanceDetailSettingsColumns = ({
         ),
         enableColumnFilter: false,
         enableHiding: false,
-        cell: ({ row }) => row.original.lowerAlertValue,
+        cell: ({ row }) => row.original?.lowerAlertValue ?? EMPTY_DATA,
       },
       {
         id: "lowerRecovery",
@@ -216,7 +242,7 @@ export const getOSurveillanceDetailSettingsColumns = ({
         ),
         enableColumnFilter: false,
         enableHiding: false,
-        cell: ({ row }) => row.original.lowerAlertRestorationValue,
+        cell: ({ row }) => row.original?.lowerAlertRestorationValue ?? EMPTY_DATA,
       },
     );
   }
@@ -230,7 +256,7 @@ export const getOSurveillanceDetailSettingsColumns = ({
       ),
       enableColumnFilter: false,
       enableHiding: false,
-      cell: ({ row }) => row.original.upperAlertValue,
+      cell: ({ row }) => row.original?.upperAlertValue ?? EMPTY_DATA,
     },
     {
       id: "endTime",
@@ -240,7 +266,7 @@ export const getOSurveillanceDetailSettingsColumns = ({
       ),
       enableColumnFilter: false,
       enableHiding: false,
-      cell: ({ row }) => row.original.upperAlertRestorationValue,
+      cell: ({ row }) => row.original?.upperAlertRestorationValue ?? EMPTY_DATA,
     },
     {
       id: "actions",

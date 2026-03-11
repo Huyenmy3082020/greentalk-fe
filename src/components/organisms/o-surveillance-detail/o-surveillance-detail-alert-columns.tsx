@@ -1,7 +1,11 @@
+import { getAlertLevelName, getAlertTypeName } from "../o-alarm/o-alarm-helper";
+
 import type { ColumnDef } from "@tanstack/react-table";
 import type { TFunction } from "i18next";
 
 import { ATableColumnHeader } from "@/components/atoms/a-table";
+import { EMPTY_DATA } from "@/lib/constants";
+import { formatDateTime } from "@/lib/helpers";
 import { type SurveillanceDetail, type SurveillanceDetailAlertHistory } from "@/types";
 
 interface Props {
@@ -22,7 +26,11 @@ export const getOSurveillanceInfoDetailAlertColumns = ({
       ),
       enableColumnFilter: false,
       enableHiding: false,
-      cell: ({ row }) => row.original.alertOutbreakTime,
+      cell: ({ row }) => {
+        const alertOutbreakTime = row.original?.alertOutbreakTime;
+        if (!alertOutbreakTime) return EMPTY_DATA;
+        return formatDateTime(alertOutbreakTime, "DISPLAY_WITH_TIME");
+      },
       maxSize: 220,
     },
   ];
@@ -37,7 +45,7 @@ export const getOSurveillanceInfoDetailAlertColumns = ({
         ),
         enableColumnFilter: false,
         enableHiding: false,
-        cell: ({ row }) => row.original.demandAnticipationValue,
+        cell: ({ row }) => row.original?.demandAnticipationValue ?? EMPTY_DATA,
       },
       {
         id: "alertValue",
@@ -47,7 +55,7 @@ export const getOSurveillanceInfoDetailAlertColumns = ({
         ),
         enableColumnFilter: false,
         enableHiding: false,
-        cell: ({ row }) => row.original.alertValue,
+        cell: ({ row }) => row.original?.alertValue ?? EMPTY_DATA,
       },
     );
   } else {
@@ -59,7 +67,11 @@ export const getOSurveillanceInfoDetailAlertColumns = ({
       ),
       enableColumnFilter: false,
       enableHiding: false,
-      cell: ({ row }) => row.original.alertTypeName,
+      cell: ({ row }) => {
+        const alertType = row?.original?.alertType;
+        if (!alertType) return EMPTY_DATA;
+        return getAlertTypeName(t, alertType);
+      },
     });
   }
 
@@ -72,7 +84,11 @@ export const getOSurveillanceInfoDetailAlertColumns = ({
       ),
       enableColumnFilter: false,
       enableHiding: false,
-      cell: ({ row }) => row.original.alertLevelName,
+      cell: ({ row }) => {
+        const alertLevel = row.original?.alertLevel;
+        if (!alertLevel) return EMPTY_DATA;
+        return getAlertLevelName(t, alertLevel);
+      },
     },
     {
       id: "alertRestorationTime",
@@ -82,7 +98,11 @@ export const getOSurveillanceInfoDetailAlertColumns = ({
       ),
       enableColumnFilter: false,
       enableHiding: false,
-      cell: ({ row }) => row.original.alertRestorationTime,
+      cell: ({ row }) => {
+        const alertRestorationTime = row.original?.alertRestorationTime;
+        if (!alertRestorationTime) return EMPTY_DATA;
+        return formatDateTime(alertRestorationTime, "DISPLAY_WITH_TIME");
+      },
       maxSize: 220,
     },
   );
