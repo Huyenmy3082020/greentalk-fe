@@ -16,5 +16,14 @@
   "fileType": "File Format:",
   "startDate": "Start Date",
   "endDate": "End Date",
-  "Export": "Download"
+  "Export": "Download",
+  "validation": {
+    "selectPoints": "Select the points to output."
+  },
+  "compareDate": {
+    "previousDay": "Compare with yesterday",
+    "weekBefore": "Compare with last week",
+    "previousMonth": "Compare with last month",
+    "previousYear": "Compare with last year"
+  }
 }

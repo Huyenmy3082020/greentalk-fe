@@ -219,6 +219,10 @@ export const QUERY_KEYS = {
     GET_MIN_DATE: (param: MinDateExportRawDataQueryParams) =>
       ["min-date-raw-data-report", "get-time", { ...param }] as const,
   },
+  DAILY_REPORT: {
+    GET_LIST: (param: RawDataReportQueryParams) =>
+      ["daily-report", "get-list", { ...param }] as const,
+  },
   REPORT_DEMAND: {
     SEARCH_DEMAND_DATA: (groupId?: string) => ["report", "search-demand-data", groupId] as const,
   },

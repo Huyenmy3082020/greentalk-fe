@@ -16,5 +16,14 @@
   "fileType": "Định dạng tệp tin:",
   "startDate": "Ngày bắt đầu",
   "endDate": "Ngày kết thúc",
-  "Export": "Tải xuống"
+  "Export": "Tải xuống",
+  "validation": {
+    "selectPoints": "Chọn các điểm cần xuất dữ liệu."
+  },
+  "compareDate": {
+    "previousDay": "So sánh với hôm trước",
+    "weekBefore": "So sánh với tuần trước",
+    "previousMonth": "So sánh với tháng trước",
+    "previousYear": "So sánh với năm trước"
+  }
 }
