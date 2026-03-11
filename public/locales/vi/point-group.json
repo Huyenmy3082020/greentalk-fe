@@ -17,7 +17,8 @@
     "groupDescriptionPlaceholder": "Mô tả nhóm",
     "groupNamePlaceholder": "Tên nhóm",
     "mainGroupIdPlaceholder": "Nhóm chính",
-    "parentGroupIdPlaceholder": "Nhóm mặc định"
+    "parentGroupIdPlaceholder": "Nhóm mặc định",
+    "placeholderSearch": "Nhóm chính"
   },
   "actions": {
     "cancel": "Quay lại danh sách",

@@ -51,7 +51,7 @@
     "list": {
       "root": "List",
       "view": "List",
-      "detail": "List Detail"
+      "detail": "List Details"
     },
     "alarm": {
       "root": "Alarm",
@@ -60,7 +60,7 @@
     },
     "reports": {
       "root": "Report",
-      "dailyMonthlyYearly": "Daily/Monthly/Yearly",
+      "dailyMonthlyYearly": "General Report",
       "rawData": "Raw Data Report",
       "demandData": "Demand Data Report"
     },
@@ -98,7 +98,7 @@
       "databaseConstruction": "Database Construction",
       "controlListDetail": "Control List Detail",
       "userUpdate": "User Update",
-      "cyclePatternList": "Cycle Pattern Settings",
+      "cyclePatternSettings": "Cycle Pattern Settings",
       "deviceEdit": "Device Edit",
       "pointGroupEdit": "Point Group Update",
       "pointGroupConnect": "Point Group Connect",
@@ -108,30 +108,83 @@
   },
   "breadcrumb": {
     "simpleGraph": {
+      "root": "Simple Graph",
       "simpleDemand": "Simplified Demand Graph",
       "simpleDemandNoLogin": "Simplified Demand Graph"
     },
     "demandGraph": {
+      "root": "Demand Graph",
       "thirtyMinutes": "Demand Graph (30 min)",
       "sixtyMinutes": "Demand Graph (60 min)"
     },
+    "trendGraph": {
+      "root": "Trend Graph",
+      "view": "Trend Graph"
+    },
     "managementGraph": {
+      "root": "Management Graph",
       "history": "History Management",
       "realTime": "Real-Time Management"
     },
+    "list": {
+      "root": "List",
+      "view": "List",
+      "detail": "List Detail"
+    },
+    "alarm": {
+      "root": "Alarm",
+      "history": "Alarm History"
+    },
+    "reports": {
+      "root": "Report",
+      "dailyMonthlyYearly": "General Report",
+      "rawData": "Raw Data Report",
+      "demandData": "Demand Data Report"
+    },
+    "graphic": {
+      "root": "Graphic",
+      "view": "Graphic",
+      "list": "Graphic List",
+      "edit": "Graphic Update",
+      "templateList": "Template List",
+      "create": "Graphic Registration",
+      "templateEdit": "Template Edit"
+    },
+    "control": {
+      "root": "Control",
+      "settings": "Control Settings"
+    },
+    "solarViewR": {
+      "root": "SolarView®",
+      "pcsStatus": "PCS Status Information"
+    },
+    "account": {
+      "root": "Account",
+      "settings": "Account Settings"
+    },
     "utility": {
+      "root": "Utility",
+      "deviceSettings": "Device Settings",
       "pointInfoList": "Point List",
       "pointInfoRegister": "Point Registration",
       "pointInfoUpdate": "Point Update",
+      "pointInfoEditComplete": "Point Update Completion",
       "pointGroup": "Point Group List",
+      "pointGroupCreate": "Point Group Registration",
+      "pointGroupEdit": "Point Group Update",
+      "pointGroupConnect": "Point Group Connect",
       "cyclePatternList": "Cycle Pattern List",
       "cyclePatternCreate": "Cycle Pattern Registration",
       "cyclePatternEdit": "Cycle Pattern Update",
+      "deviceEdit": "Device Edit",
+      "monitoringControlSettings": "Monitoring/Control",
+      "controlListDetail": "Control List Detail",
+      "databaseConstruction": "Database Construction",
       "userCreate": "User Registration",
       "userUpdate": "User Update",
       "userList": "User List",
 
-      "surveillanceInfoList": "Monitoring Settings",
+      "surveillanceInfoList": "Surveillance List",
       "surveillanceInfoDetail": "Surveillance Info Details",
       "surveillanceTermInfo": "Surveillance Info Setting"
     }
@@ -161,14 +214,15 @@
       "popup": "Alarm Popup"
     },
     "reports": {
-      "dailyMonthlyYearly": "Daily/Monthly/Yearly",
+      "dailyMonthlyYearly": "General Report",
       "rawData": "Raw Data Report",
       "demandData": "Demand Data Report"
     },
     "graphic": {
       "view": "Graphic",
       "list": "Graphic List",
-      "edit": "Graphic Edit",
+      "edit": "Graphic Update",
+      "create": "Graphic Registration",
       "templateList": "Template List",
       "templateEdit": "Template Edit"
     },
@@ -184,20 +238,25 @@
     },
     "utility": {
       "deviceSettings": "Device Settings",
-      "pointSettings": "Point Settings",
+
+      "pointInfoList": "Point List",
       "pointInfoEdit": "Point Update",
       "pointInfoEditComplete": "Point Update Completion",
-      "pointGroupSettings": "Point Group Settings",
+
+      "pointGroupSettings": "Point Group List",
       "pointGroupCreate": "Point Group Registration",
-      "userSettings": "User Settings",
+      "userSettings": "User List",
       "monitoringControlSettings": "Monitoring/Control",
       "databaseConstruction": "Database Construction",
       "controlListDetail": "Control List Detail",
       "userUpdate": "User Update",
-      "cyclePatternList": "Cycle Pattern Settings",
       "deviceEdit": "Device Edit",
       "pointGroupEdit": "Point Group Edit",
       "pointGroupConnect": "Point Group Connect",
+
+      "cyclePatternList": "Cycle Pattern List",
+      "cyclePatternCreate": "Cycle Pattern Registration",
+      "cyclePatternEdit": "Cycle Pattern Update",
 
       "surveillanceInfoList": "Surveillance List",
       "surveillanceInfoDetail": "Surveillance Info Details",

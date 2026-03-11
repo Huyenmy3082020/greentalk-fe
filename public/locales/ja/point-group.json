@@ -17,7 +17,8 @@
     "groupDescriptionPlaceholder": "グループの説明",
     "groupNamePlaceholder": "テスト用",
     "mainGroupIdPlaceholder": "デフォルトグループ",
-    "parentGroupIdPlaceholder": "デフォルトグループ"
+    "parentGroupIdPlaceholder": "メイングループ",
+    "placeholderSearch": "メイングループ"
   },
   "actions": {
     "cancel": "一覧へ戻る",
