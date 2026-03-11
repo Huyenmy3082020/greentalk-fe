@@ -6,6 +6,9 @@ import type {
   GraphicDeleteItemRequest,
   GraphicGetPointStatusParam,
   GraphicGetPointStatusResponse,
+  GraphicLinkMasterParam,
+  GraphicLinkMasterResponse,
+  GraphicListGraphResponse,
   GraphicListQuery,
   GraphicListResponse,
   GraphicObjectList,
@@ -17,6 +20,7 @@ import type {
   GraphicSavePointIndexRequest,
   GraphicSaveRequest,
   GraphicUpdateStackOrder,
+  PointGraphResponse,
 } from "@/types";
 import type { GraphicTemplateListResponse } from "@/types/graphic-template";
 
@@ -164,7 +168,7 @@ export const graphicService = {
       if (value === undefined || value === null) return;
 
       if (value instanceof File) {
-        formData.append("file", value); // tên phải đúng với backend
+        formData.append("file", value);
       } else {
         formData.append(key, String(value));
       }
@@ -175,5 +179,40 @@ export const graphicService = {
         "Content-Type": "multipart/form-data",
       },
     });
+  },
+  /**
+   * GET graphic link master
+   */
+  async getGraphicLinkMaster(filter: GraphicLinkMasterParam): Promise<GraphicLinkMasterResponse> {
+    const params = queryString.stringify(filter);
+    const response = await get<GraphicLinkMasterResponse>(
+      `${API_ENDPOINTS.GRAPHIC.LINK_MASTER}?${params}`,
+    );
+    return response.data;
+  },
+  /**
+   * GET graphic list
+   */
+  async getListGraph(): Promise<GraphicListGraphResponse> {
+    const response = await get<GraphicListGraphResponse>(`${API_ENDPOINTS.GRAPHIC.LIST_GRAPH}`);
+    return response.data;
+  },
+
+  /**
+   * GET point graph
+   */
+  async getListPointGraph(graphId: number): Promise<PointGraphResponse> {
+    const response = await get<PointGraphResponse>(`${API_ENDPOINTS.GRAPHIC.POINT_GRAPH(graphId)}`);
+    return response.data;
+  },
+
+  /**
+   * GET point graph
+   */
+  async getListPointUnitGraph(graphId: number, pointId: number): Promise<PointGraphResponse> {
+    const response = await get<PointGraphResponse>(
+      `${API_ENDPOINTS.GRAPHIC.POINT_GRAPH_UNIT(graphId, pointId)}`,
+    );
+    return response.data;
   },
 };

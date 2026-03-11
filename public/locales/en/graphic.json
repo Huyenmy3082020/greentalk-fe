@@ -99,28 +99,20 @@
       "borderColor": "Border Color",
       "borderType": "Border Type",
       "sizeSpecification": "Size Specification",
+      "scrollWidth": "Scroll Width",
       "width": "Width",
       "height": "Height",
-      "linkSetting": "Link Setting"
-    }
-  },
-  "scrollText": {
-    "title": "Scroll Text",
-    "label": {
-      "text": "Text",
-      "textSize": "Text Size",
-      "textColor": "Text Color",
-      "textType": "Text Type",
-      "bold": "Bold",
-      "italic": "Italics",
-      "backgroundFill": "Background Fill",
-      "backgroundColor": "Background Color",
-      "border": "Border",
-      "borderColor": "Border Color",
-      "borderType": "Border Type",
-      "scrollWidth": "Scroll Width",
-      "sizeSpecification": "Size Specification",
-      "height": "Height"
+      "linkSetting": "Link Setting",
+      "borderTypes": {
+        "solid": "Single line",
+        "dashed": "Double line"
+      }
+    },
+    "errors": {
+      "textLabelMaxLength": "Text must not exceed 60 characters",
+      "textMaxWidthLength": "Width must not exceed 3 characters",
+      "textMaxHeightLength": "Height must not exceed 3 characters",
+      "invalidCharacter": "Text contains prohibited characters"
     }
   },
   "graphic": {

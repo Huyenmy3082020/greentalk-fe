@@ -16,7 +16,7 @@
   "table": {
     "graphicId": "ID",
     "graphicName": "グラフィック名称",
-
+    "sortNo": "表示順序",
     "updateTime": "最終更新日時"
   },
   "button": {
@@ -102,7 +102,18 @@
       "sizeSpecification": "サイズ指定",
       "width": "幅",
       "height": "高さ",
-      "linkSetting": "リンク設定"
+      "linkSetting": "リンク設定",
+      "borderTypes": {
+        "solid": "本線",
+        "dashed": "本線"
+      }
+    },
+
+    "errors": {
+      "textLabelMaxLength": "テキストの長さが最大値60を超えています。",
+      "textMaxWidthLength": "幅の長さが最大値3を超えています。",
+      "textMaxHeightLength": "高さの長さが最大値3を超えています。",
+      "invalidCharacter": "テキストに禁則文字を含んでいます。"
     }
   },
   "scrollText": {
@@ -121,7 +132,11 @@
       "borderType": "ボーダー種類",
       "scrollWidth": "スクロール幅",
       "sizeSpecification": "サイズ指定",
-      "height": "高さ"
+      "height": "高さ",
+      "borderTypes": {
+        "solid": "本線",
+        "dashed": "本線"
+      }
     }
   },
   "graphic": {

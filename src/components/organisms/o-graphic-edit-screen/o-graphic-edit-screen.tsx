@@ -60,7 +60,7 @@ export function OGraphicEditScreen() {
   });
 
   useEffect(() => {
-    if (params.grid) return;
+    if (params.grid || graphicId) return;
     if (hasCreatedRef.current) return;
 
     hasCreatedRef.current = true;
