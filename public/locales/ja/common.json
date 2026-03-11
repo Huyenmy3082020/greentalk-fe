@@ -102,7 +102,6 @@
       "deviceEdit": "デバイス編集",
       "pointGroupEdit": "ポイントグループ更新",
       "pointGroupConnect": "ポイントグループ設定",
-
       "surveillanceInfoList": "監視設定"
     }
   },
@@ -178,14 +177,12 @@
       "pointInfoUpdate": "ポイント更新",
       "pointInfoEditComplete": "ポイント更新",
       "pointGroupConnect": "ポイントグループ設定",
-      "monitoringControlSettings": "監視制御設定",
+      "monitoringControlSettings": "制御一覧",
       "controlListDetail": "制御詳細",
       "databaseConstruction": "データベース構築",
-
       "cyclePatternList": "サイクルパターン一覧",
       "cyclePatternCreate": "サイクルパターン登録",
       "cyclePatternEdit": "サイクルパターン更新",
-
       "surveillanceInfoList": "監視一覧",
       "surveillanceInfoDetail": "監視情報詳細",
       "surveillanceTermInfo": "監視情報設定画面"
@@ -240,26 +237,22 @@
     },
     "utility": {
       "deviceSettings": "デバイス設定",
-
       "pointInfoList": "ポイント一覧",
       "pointInfoEdit": "ポイント更新",
       "pointInfoEditComplete": "ポイント更新",
-
       "pointGroupSettings": "ポイントグループ一覧",
       "pointGroupCreate": "ポイントグループ登録",
       "userSettings": "ユーザ一一覧",
-      "monitoringControlSettings": "監視制御設定",
+      "monitoringControlSettings": "制御一覧",
       "databaseConstruction": "データベース構築",
       "controlListDetail": "制御詳細",
       "userUpdate": "ユーザ更新",
       "deviceEdit": "デバイス編集",
       "pointGroupEdit": "ポイントグループ更新",
       "pointGroupConnect": "ポイントグループ設定",
-
       "cyclePatternList": "サイクルパターン一覧",
       "cyclePatternCreate": "サイクルパターン登録",
       "cyclePatternEdit": "サイクルパターン更新",
-
       "surveillanceInfoList": "監視一覧",
       "surveillanceInfoDetail": "監視情報詳細",
       "surveillanceTermInfo": "上下限監視期間情報"

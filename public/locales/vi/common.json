@@ -62,7 +62,7 @@
       "root": "Báo cáo",
       "dailyMonthlyYearly": "Báo cáo chung",
       "rawData": "Dữ liệu thô",
-      "demandData": "Báo cáo dữ liệu nhu cầu"
+      "demandData": "Dữ liệu nhu cầu"
     },
     "graphic": {
       "root": "Đồ họa",
@@ -73,7 +73,7 @@
       "templateEdit": "Chỉnh sửa mẫu"
     },
     "control": {
-      "root": "Điều khiển/Cài đặt",
+      "root": "Điều khiển",
       "settings": "Cài đặt điều khiển",
       "settingsPopup": "Cài đặt điều khiển cá nhân"
     },
@@ -94,7 +94,7 @@
       "pointGroupSettings": "Cài đặt nhóm điểm",
       "pointGroupCreate": "Đăng ký nhóm điểm",
       "userSettings": "Cài đặt người dùng",
-      "monitoringControlSettings": "Giám sát & điều khiển",
+      "monitoringControlSettings": "Điều khiển giám sát",
       "databaseConstruction": "Xây dựng cơ sở dữ liệu",
       "controlListDetail": "Chi tiết danh sách điều khiển",
       "userUpdate": "Cập nhật người dùng",
@@ -102,7 +102,6 @@
       "deviceEdit": "Chỉnh sửa thiết bị",
       "pointGroupEdit": "Cập nhật nhóm điểm",
       "pointGroupConnect": "Cài đặt nhóm điểm",
-
       "surveillanceInfoList": "Cài đặt giám sát"
     }
   },
@@ -139,7 +138,7 @@
       "root": "Báo cáo",
       "dailyMonthlyYearly": "Báo cáo chung",
       "rawData": "Dữ liệu thô",
-      "demandData": "Báo cáo dữ liệu nhu cầu"
+      "demandData": "Dữ liệu nhu cầu"
     },
     "graphic": {
       "root": "Đồ họa",
@@ -151,7 +150,7 @@
       "templateEdit": "Chỉnh sửa mẫu"
     },
     "control": {
-      "root": "Điều khiển/Cài đặt",
+      "root": "Điều khiển",
       "settings": "Cài đặt điều khiển"
     },
     "solarViewR": {
@@ -178,14 +177,12 @@
       "pointInfoUpdate": "Cập nhật điểm",
       "pointInfoEditComplete": "Cập nhật điểm",
       "pointGroupConnect": "Cài đặt nhóm điểm",
-      "monitoringControlSettings": "Giám sát & điều khiển",
-      "controlListDetail": "Chi tiết danh sách điều khiển",
+      "monitoringControlSettings": "Danh sách điều khiển",
+      "controlListDetail": "Chi tiết thông tin điều khiển",
       "databaseConstruction": "Xây dựng cơ sở dữ liệu",
-
       "cyclePatternList": "Danh sách mẫu chu kỳ",
       "cyclePatternCreate": "Đăng ký mẫu chu kỳ",
       "cyclePatternEdit": "Chỉnh sửa mẫu chu kỳ",
-
       "surveillanceInfoList": "Danh sách giám sát",
       "surveillanceInfoDetail": "Chi tiết thông tin giám sát",
       "surveillanceTermInfo": "Thời gian giám sát giới hạn trên và dưới"
@@ -218,7 +215,7 @@
     "reports": {
       "dailyMonthlyYearly": "Báo cáo chung",
       "rawData": "Dữ liệu thô",
-      "demandData": "Báo cáo dữ liệu nhu cầu"
+      "demandData": "Dữ liệu nhu cầu"
     },
     "graphic": {
       "view": "Đồ họa",
@@ -240,26 +237,22 @@
     },
     "utility": {
       "deviceSettings": "Cài đặt thiết bị",
-
       "pointInfoList": "Danh sách điểm",
       "pointInfoEdit": "Cập nhật điểm",
       "pointInfoEditComplete": "Cập nhật điểm",
-
       "pointGroupSettings": "Cài đặt nhóm điểm",
       "pointGroupCreate": "Đăng ký nhóm điểm",
       "userSettings": "Danh sách người dùng",
-      "monitoringControlSettings": "Giám sát & điều khiển",
+      "monitoringControlSettings": "Danh sách điều khiển",
       "databaseConstruction": "Xây dựng cơ sở dữ liệu",
-      "controlListDetail": "Chi tiết danh sách điều khiển",
+      "controlListDetail": "Chi tiết thông tin điều khiển",
       "userUpdate": "Cập nhật người dùng",
       "deviceEdit": "Chỉnh sửa thiết bị",
       "pointGroupEdit": "Cập nhật nhóm điểm",
       "pointGroupConnect": "Cài đặt nhóm điểm",
-
       "cyclePatternList": "Danh sách mẫu chu kỳ",
       "cyclePatternCreate": "Đăng ký mẫu chu kỳ",
       "cyclePatternEdit": "Chỉnh sửa mẫu chu kỳ",
-
       "surveillanceInfoList": "Danh sách giám sát",
       "surveillanceInfoDetail": "Chi tiết thông tin giám sát",
       "surveillanceTermInfo": "Thời gian giám sát giới hạn trên và dưới"
