@@ -11,7 +11,6 @@ export const MPageHeader = () => {
 
   const breadcrumbItems: ABreadcrumbItem[] = getBreadcrumbs(location.pathname, location.search);
   const currentTitle = getRouteTitle(location.pathname, location.search);
-
   return (
     <div className="space-y-2">
       <ABreadcrumb items={breadcrumbItems} />

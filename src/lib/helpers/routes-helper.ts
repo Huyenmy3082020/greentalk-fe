@@ -5,6 +5,8 @@ import { dashboardRouteConfig } from "../configs/routes";
 import type { ABreadcrumbItem } from "@/components/atoms/a-breadcrumb";
 import type { MenuList, RouteConfig } from "@/types";
 
+import { useRouteSearchStore } from "@/stores";
+
 export function generateRoutes(configs: RouteConfig[]): RouteObject[] {
   const routes: RouteObject[] = [];
 
@@ -96,6 +98,10 @@ export function resolveRouteTitle(route?: RouteConfig, ctx?: RouteTitleContext):
   return route.getBreadcrumbTitle?.(context) ?? route.title ?? "";
 }
 
+export function getRememberedRouteSearch(pathname: string): string {
+  return useRouteSearchStore.getState().getRememberedSearch(pathname);
+}
+
 export function getRouteTitle(pathname: string, search = ""): string {
   const route = getRouteByPath(pathname);
   return resolveRouteTitle(route, { pathname, search });
@@ -164,20 +170,24 @@ export function isPathActive(
 export function getBreadcrumbs(pathname: string, search = ""): ABreadcrumbItem[] {
   const breadcrumbs: ABreadcrumbItem[] = [];
 
+  const buildBreadcrumbItem = (route: RouteConfig, targetPathname: string): ABreadcrumbItem => {
+    const routeSearch =
+      route.path === targetPathname ? search : getRememberedRouteSearch(route.path);
+
+    return {
+      title: resolveBreadcrumbTitle(route, { pathname: route.path, search: routeSearch }),
+      path: routeSearch ? `${route.path}${routeSearch}` : route.path,
+    };
+  };
+
   const findBreadcrumbs = (routes: RouteConfig[], targetPathname: string): boolean => {
     for (const route of routes) {
       if (matchPath({ path: route.path, end: true }, targetPathname)) {
-        breadcrumbs.push({
-          title: resolveBreadcrumbTitle(route, { pathname: targetPathname, search }),
-          path: route.path,
-        });
+        breadcrumbs.push(buildBreadcrumbItem(route, targetPathname));
         return true;
       }
       if (route.children && findBreadcrumbs(route.children, targetPathname)) {
-        breadcrumbs.unshift({
-          title: resolveBreadcrumbTitle(route, { pathname: targetPathname, search }),
-          path: route.path,
-        });
+        breadcrumbs.unshift(buildBreadcrumbItem(route, targetPathname));
         return true;
       }
     }
