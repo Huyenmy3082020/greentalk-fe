@@ -7,6 +7,7 @@ export const STORAGE_KEYS = {
   MG_REAL_TIME_STORAGE: "mg-real-time-storage",
   MG_HISTORY_STORAGE: "mg-history-storage",
   TREND_GRAPH_STORAGE: "trend-graph-storage",
+  ROUTE_SEARCH_STORAGE: "route-search-storage",
   THEME: "theme",
   LANGUAGE: "language",
 } as const;

@@ -40,4 +40,6 @@ export type ADialogProps = {
   header?: React.ReactNode;
   showCancelButton?: boolean;
   showConfirmButton?: boolean;
+  disableOutsideClick?: boolean;
+  onInteractOutside?: () => void;
 };

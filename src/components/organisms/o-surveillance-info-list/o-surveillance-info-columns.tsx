@@ -15,13 +15,11 @@ import { notification } from "@/lib/notification";
 interface GetOSurveillanceInfoTableColumnProps {
   t: TFunction;
   setRowAction: (rowsAction: ATableRowAction<SurveillanceInfo>) => void;
-  onPrefetchDetail: (surveillanceId: string) => void;
 }
 
 export const getOSurveillanceInfoTableColumn = ({
   t,
   setRowAction,
-  onPrefetchDetail,
 }: GetOSurveillanceInfoTableColumnProps): ColumnDef<SurveillanceInfo>[] => {
   return [
     {
@@ -64,8 +62,6 @@ export const getOSurveillanceInfoTableColumn = ({
                 to={serializeUrl(ROUTES.DASHBOARD.UTILITY.SURVEILLANCE_INFO_DETAIL, {
                   pid: String(surveillanceId),
                 })}
-                onMouseEnter={() => onPrefetchDetail(surveillanceId)}
-                onClick={(event) => event.stopPropagation()}
               >
                 <SquarePenIcon className="size-5 text-primary" />
               </Link>

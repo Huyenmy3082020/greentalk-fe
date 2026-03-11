@@ -44,6 +44,8 @@ export const ADialog = ({
   trigger,
   header,
   description,
+  disableOutsideClick,
+  onInteractOutside,
 }: ADialogProps) => {
   const { t } = useTranslation("common");
 
@@ -65,6 +67,7 @@ export const ADialog = ({
       )}
 
       <DialogContent
+        onInteractOutside={disableOutsideClick ? (e) => e.preventDefault() : onInteractOutside}
         aria-describedby={undefined}
         className={cn("rounded-2xl p-6 gap-6", className)}
         showCloseButton={showCloseButton}
