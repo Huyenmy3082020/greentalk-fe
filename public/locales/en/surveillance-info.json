@@ -42,15 +42,17 @@
       "pi": {}
     },
     "alertTable": {
-      "title": "Alert Occurrence Information",
-      "outbreakTime": "Occurrence Time",
       "alertType": "Alert Type",
-
       "alertLevel": "Alert Level",
-
       "demandAnticipation": "Demand Forecast Value",
+      "title": "Alert Occurrence Information",
       "alertValue": "Alert Trigger Value",
+      "outbreakTime": "Occurrence Time",
       "restorationTime": "Recovery Time"
+    },
+    "message": {
+      "registerDemand": "Demand surveillance cannot be configured multiple times.",
+      "registerScheduleCycle": "Cycle Surveillance and schedule monitoring can each be configured only once."
     }
   },
   "surveillanceType": {

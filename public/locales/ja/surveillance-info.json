@@ -44,12 +44,14 @@
       "title": "警報発生情報",
       "outbreakTime": "発生時刻",
       "alertType": "警報タイプ",
-
       "alertLevel": "警報レベル",
-
       "demandAnticipation": "デマンド予想値",
       "alertValue": "警報発生値",
       "restorationTime": "復旧時刻"
+    },
+    "message": {
+      "registerDemand": "デマンド監視は複数設定することは出来ません。",
+      "registerScheduleCycle": "サイクル監視・スケジュール監視は各一つずつしか設定出来ません。"
     }
   },
   "surveillanceType": {
