@@ -49,9 +49,10 @@ export const OPointListToolbarActions = ({
 
     setFilter(nextFilter);
 
-    if (!keyword) {
+    if (!keyword.trim()) {
       await queryClient.refetchQueries({
-        queryKey: QUERY_KEYS.LIST.POINTS(),
+        queryKey: QUERY_KEYS.LIST.POINTS(nextFilter),
+        exact: false,
       });
     }
 

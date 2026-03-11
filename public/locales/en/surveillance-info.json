@@ -26,18 +26,20 @@
       "select": "Select surveillance",
       "surveillanceType": "Surveillance Category",
       "surveillanceName": "Surveillance Name",
-      "desiredValue": "Desired Value",
-      "level1": "Level 1",
-      "level2": "Level 2",
-      "level3": "Level 3",
-      "level4": "Level 4",
+      "desiredValue": "Target Value",
+      "level1": "Notice",
+      "level2": "Attention",
+      "level3": "Alert",
+      "level4": "Severe Alarm",
+      "triggerRecovery": "Trigger/Recovery Value",
       "upperOccurrence": "Upper Limit Trigger Value",
       "upperRecovery": "Upper Limit Recovery Value",
       "lowerOccurrence": "Lower Limit Trigger Value",
       "lowerRecovery": "Lower Limit Recovery Value",
       "startTime": "Start Time",
       "endTime": "End Time",
-      "demandType": "Demand Type"
+      "demandType": "Demand Type",
+      "pi": {}
     },
     "alertTable": {
       "title": "Alert Occurrence Information",
@@ -50,5 +52,11 @@
       "alertValue": "Alert Trigger Value",
       "restorationTime": "Recovery Time"
     }
+  },
+  "surveillanceType": {
+    "updown": "Upper/Lower Limit Surveillance",
+    "demand": "Demand Surveillance",
+    "cycle": "Cycle Surveillance",
+    "schedule": "Schedule Surveillance"
   }
 }

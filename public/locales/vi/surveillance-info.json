@@ -28,10 +28,11 @@
       "surveillanceType": "Phân loại giám sát",
       "surveillanceName": "Tên giám sát",
       "desiredValue": "Giá trị mục tiêu",
-      "level1": "Cấp độ 1",
-      "level2": "Cấp độ 2",
-      "level3": "Cấp độ 3",
-      "level4": "Cấp độ 4",
+      "level1": "Chú ý",
+      "level2": "Cần lưu ý",
+      "level3": "Cảnh báo nhẹ",
+      "level4": "Cảnh báo nghiêm trọng",
+      "triggerRecovery": "Giá trị phát sinh/phục hồi",
       "upperOccurrence": "Giá trị kích hoạt ngưỡng trên",
       "upperRecovery": "Giá trị phục hồi ngưỡng trên",
       "lowerOccurrence": "Giá trị kích hoạt ngưỡng dưới",
@@ -50,5 +51,11 @@
       "alertLevel": "Mức độ cảnh báo",
       "restorationTime": "Thời điểm khôi phục"
     }
+  },
+  "surveillanceType": {
+    "updown": "Giám sát ngưỡng trên/dưới",
+    "demand": "Giám sát nhu cầu",
+    "cycle": "Giám sát chu kỳ",
+    "schedule": "Giám sát theo lịch"
   }
 }

@@ -21,6 +21,7 @@ export const useSurveillanceDetailData = () => {
   const { data: surveillanceDetailAlert, isLoading: isLoadingDetailAlert } =
     useSurveillanceDetailAlertQuery(selectSurveillance?.surveillanceId ?? "", {
       enabled: !!selectSurveillance,
+      staleTime: 0,
     });
 
   return {

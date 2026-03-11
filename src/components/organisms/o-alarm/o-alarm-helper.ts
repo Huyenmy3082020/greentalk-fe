@@ -1,4 +1,5 @@
 import type { ASelectOption } from "@/components/atoms/a-select/a-select.types";
+import type { AlertLevelType, AlertType } from "@/types";
 import type { TFunction } from "i18next";
 
 /**
@@ -38,3 +39,9 @@ export const getAlertLevelLabel = (t: TFunction, level: number): string => {
   };
   return levelMap[level] ?? "";
 };
+
+export const getAlertLevelName = (t: TFunction, alertLevel: AlertLevelType) =>
+  t(`common:alertLevel.${alertLevel}`);
+
+export const getAlertTypeName = (t: TFunction, alertType: AlertType) =>
+  t(`common:alertType.${alertType}`);

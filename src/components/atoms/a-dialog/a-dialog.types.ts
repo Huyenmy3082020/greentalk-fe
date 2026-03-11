@@ -1,3 +1,5 @@
+import type { AButtonProps } from "../a-button";
+
 /**
  * Props for `ADialog`.
  *
@@ -42,4 +44,5 @@ export type ADialogProps = {
   showConfirmButton?: boolean;
   disableOutsideClick?: boolean;
   onInteractOutside?: () => void;
+  confirmButtonProps?: AButtonProps;
 };

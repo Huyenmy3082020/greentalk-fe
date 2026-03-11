@@ -45,6 +45,7 @@ export const OGraphicListToobarAction = ({
     if (!keyword.trim()) {
       await queryClient.refetchQueries({
         queryKey: QUERY_KEYS.GRAPHIC.GET_LIST(nextFilter),
+        exact: false,
       });
     }
 

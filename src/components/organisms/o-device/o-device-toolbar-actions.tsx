@@ -51,9 +51,12 @@ export const ODeviceToolbarActions = ({
     const newFilter = { ...filter, deviceName: value };
     setFilter(newFilter);
 
-    await queryClient.refetchQueries({
-      queryKey: QUERY_KEYS.DEVICE.LIST(newFilter),
-    });
+    if (!value.trim()) {
+      await queryClient.refetchQueries({
+        queryKey: QUERY_KEYS.DEVICE.LIST(newFilter),
+        exact: true,
+      });
+    }
 
     setIsFetchingDeviceList(false);
   };

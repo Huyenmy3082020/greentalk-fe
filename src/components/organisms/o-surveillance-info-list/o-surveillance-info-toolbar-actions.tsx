@@ -32,9 +32,10 @@ export const OSurveillanceInfoToolbarActions = ({
   const handleSearch = async (value?: string | number | readonly string[]) => {
     const keyword = String(value ?? "").trim();
     setIsSearching(true);
-    if (!keyword) {
+    if (keyword.trim().length === 0) {
       await queryClient.refetchQueries({
-        queryKey: QUERY_KEYS.SURVEILLANCE_INFO.GET_LIST(),
+        queryKey: QUERY_KEYS.SURVEILLANCE_INFO.GET_LIST(filter),
+        exact: false,
       });
     }
     setFilter({

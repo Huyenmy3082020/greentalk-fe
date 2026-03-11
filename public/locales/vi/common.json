@@ -420,5 +420,34 @@
   "weekdays": ["CN", "T2", "T3", "T4", "T5", "T6", "T7"],
   "chart": {
     "loadingData": "Đang tải dữ liệu..."
+  },
+  "alertLevel": {
+    "0": "Không cảnh báo",
+    "10": "Cảnh báo mức độ 1",
+    "20": "Cảnh báo mức độ 2",
+    "30": "Cảnh báo mức độ 3",
+    "40": "Cảnh báo mức độ 4",
+    "100": "Chú ý",
+    "200": "Cần lưu ý",
+    "300": "Cảnh báo nhẹ",
+    "400": "Cảnh báo nghiêm trọng"
+  },
+  "alertType": {
+    "0": "Không cảnh báo",
+    "1": "Bất thường",
+    "100": "Vượt giá trị giới hạn trên",
+    "101": "Vượt giá trị giới hạn dưới",
+    "102": "Vượt ngưỡng nhiệt độ trên",
+    "103": "Vượt ngưỡng nhiệt độ dưới",
+    "200": "Vượt ngưỡng nhu cầu trên",
+    "201": "Vượt ngưỡng nhu cầu dưới",
+    "202": "Vượt ngưỡng nhu cầu điện năng trên",
+    "203": "Vượt ngưỡng nhu cầu điện năng dưới",
+    "300": "Vượt tổng thời gian vận hành",
+    "301": "Vượt thời gian vận hành trong ngày",
+    "400": "Vượt tổng số lần khởi động/dừng",
+    "401": "Vượt số lần khởi động/dừng trong ngày",
+    "1000": "Đầy nước",
+    "1100": "Cháy"
   }
 }
