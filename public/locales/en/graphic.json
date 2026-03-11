@@ -115,29 +115,6 @@
       "invalidCharacter": "Text contains prohibited characters"
     }
   },
-  "scrollText": {
-    "title": "Scroll Text",
-    "label": {
-      "text": "Text",
-      "textSize": "Text Size",
-      "textColor": "Text Color",
-      "textType": "Text Type",
-      "bold": "Bold",
-      "italic": "Italics",
-      "backgroundFill": "Background Fill",
-      "backgroundColor": "Background Color",
-      "border": "Border",
-      "borderColor": "Border Color",
-      "borderType": "Border Type",
-      "scrollWidth": "Scroll Width",
-      "sizeSpecification": "Size Specification",
-      "height": "Height",
-      "borderTypes": {
-        "solid": "Single line",
-        "dashed": "Double line"
-      }
-    }
-  },
   "graphic": {
     "title": "Graph",
     "label": {

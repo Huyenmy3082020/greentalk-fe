@@ -50,19 +50,12 @@ export const OGraphicListToobarAction = ({
 
     setIsFetchingGraphicList(false);
   };
-  const handleChangeKeyword = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const value = e.target.value;
 
-    setFilter({
-      name: value,
-    });
-  };
   return (
     <div className="flex items-center justify-between">
       <MInputSearch
         placeholder={t("search.placeholder")}
         value={filter.name ?? ""}
-        onChange={handleChangeKeyword}
         onSearch={handleSearch}
         className="w-40 lg:w-56"
         maxLength={20}

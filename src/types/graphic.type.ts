@@ -393,3 +393,14 @@ export type GraphicLinkMasterParam = {
   graphicId: number;
 };
 export type GraphicLinkMasterResponse = ApiListData<GraphicLinkMaster>;
+export type GraphicListGraph = {
+  graphId: number;
+  graphName: string;
+};
+export type GraphicListGraphResponse = ApiListData<GraphicListGraph>;
+export type PointGraph = {
+  pointId: number;
+  pointName: string;
+  oldType: number;
+};
+export type PointGraphResponse = ApiListData<PointGraph>;

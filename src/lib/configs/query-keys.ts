@@ -191,6 +191,10 @@ export const QUERY_KEYS = {
       ["graphic", "lock", { ...query }] as const,
     CREATE_GRAPHIC: (query: GraphicGetPointStatusParam) =>
       ["graphic", "create-graphic", { ...query }] as const,
+    LIST_GRAPH: () => ["graphic", "list-graph"] as const,
+    POINT_GRAPH: (graphId: number) => ["point-graph", "point-list-graph", graphId] as const,
+    POINT_GRAPH_UNIT: (graphId: number) =>
+      ["point-graph_unit", "point-list-graph-unit", graphId] as const,
   },
   GRAPHIC_TEMPLATE: {
     GET_LIST: () => ["graphic-template", "get-list"] as const,

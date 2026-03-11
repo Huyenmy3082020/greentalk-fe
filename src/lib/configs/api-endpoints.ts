@@ -145,6 +145,10 @@ export const API_ENDPOINTS = {
     SAVE_GRAPHIC: "/graphic/save-graphic",
     SAVE_GRAPHIC_OBJECT: "/graphic/save-graphic-object",
     LINK_MASTER: "/graphic/get-link-master",
+    LIST_GRAPH: "/graphic/graph-list",
+    POINT_GRAPH: (graphId: number) => `/graphic/graph-point?graphId=${graphId}}`,
+    POINT_GRAPH_UNIT: (graphId: number, pointId: number) =>
+      `/graphic/graph-point?graphId=${graphId}&pointId=${pointId}}`,
   },
   GRAPHIC_TEMPLATE: {
     GET: "/graphic/get-template-list",

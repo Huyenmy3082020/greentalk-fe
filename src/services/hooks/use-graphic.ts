@@ -9,6 +9,7 @@ import type {
   GraphicGetPointStatusParam,
   GraphicLinkMasterParam,
   GraphicLinkMasterResponse,
+  GraphicListGraphResponse,
   GraphicListQuery,
   GraphicListResponse,
   GraphicObjectResponse,
@@ -18,6 +19,7 @@ import type {
   GraphicSavePointIndexRequest,
   GraphicSaveRequest,
   GraphicUpdateStackOrder,
+  PointGraphResponse,
 } from "@/types";
 
 import { QUERY_KEYS } from "@/lib/configs/query-keys";
@@ -296,12 +298,59 @@ export const useSaveGraphicObjectMutation = () => {
     saveGraphicObject: saveGraphicObject.mutateAsync,
   };
 };
+export function useGraphicListGraphQuery(enabled?: boolean) {
+  const query = useQuery<GraphicListGraphResponse>({
+    queryKey: QUERY_KEYS.GRAPHIC.LIST_GRAPH(),
+    queryFn: () => graphicService.getListGraph(),
+    enabled,
+  });
+
+  return {
+    data: query?.data?.content ?? [],
+    isLoading: query.isLoading,
+    isError: query.isError,
+    error: query.error,
+    refetch: query.refetch,
+  };
+}
+
 export function useGraphicLinkMasterQuery(param: GraphicLinkMasterParam, enabled?: boolean) {
   const query = useQuery<GraphicLinkMasterResponse>({
     queryKey: QUERY_KEYS.GRAPHIC.LINK_MASTER(param),
     queryFn: () => graphicService.getGraphicLinkMaster(param),
     enabled,
     refetchOnMount: true,
+  });
+
+  return {
+    data: query?.data?.content ?? [],
+    isLoading: query.isLoading,
+    isError: query.isError,
+    error: query.error,
+    refetch: query.refetch,
+  };
+}
+
+export function usePointGraphQuery(graphId: number, enabled?: boolean) {
+  const query = useQuery<PointGraphResponse>({
+    queryKey: QUERY_KEYS.GRAPHIC.POINT_GRAPH(graphId),
+    queryFn: () => graphicService.getListPointGraph(graphId),
+    enabled,
+  });
+
+  return {
+    data: query?.data?.content ?? [],
+    isLoading: query.isLoading,
+    isError: query.isError,
+    error: query.error,
+    refetch: query.refetch,
+  };
+}
+export function usePointGraphUnitQuery(graphId: number, pointId: number, enabled?: boolean) {
+  const query = useQuery<PointGraphResponse>({
+    queryKey: QUERY_KEYS.GRAPHIC.POINT_GRAPH(graphId),
+    queryFn: () => graphicService.getListPointUnitGraph(graphId, pointId),
+    enabled,
   });
 
   return {

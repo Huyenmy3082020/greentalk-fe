@@ -8,6 +8,7 @@ import type {
   GraphicGetPointStatusResponse,
   GraphicLinkMasterParam,
   GraphicLinkMasterResponse,
+  GraphicListGraphResponse,
   GraphicListQuery,
   GraphicListResponse,
   GraphicObjectList,
@@ -19,6 +20,7 @@ import type {
   GraphicSavePointIndexRequest,
   GraphicSaveRequest,
   GraphicUpdateStackOrder,
+  PointGraphResponse,
 } from "@/types";
 import type { GraphicTemplateListResponse } from "@/types/graphic-template";
 
@@ -185,6 +187,31 @@ export const graphicService = {
     const params = queryString.stringify(filter);
     const response = await get<GraphicLinkMasterResponse>(
       `${API_ENDPOINTS.GRAPHIC.LINK_MASTER}?${params}`,
+    );
+    return response.data;
+  },
+  /**
+   * GET graphic list
+   */
+  async getListGraph(): Promise<GraphicListGraphResponse> {
+    const response = await get<GraphicListGraphResponse>(`${API_ENDPOINTS.GRAPHIC.LIST_GRAPH}`);
+    return response.data;
+  },
+
+  /**
+   * GET point graph
+   */
+  async getListPointGraph(graphId: number): Promise<PointGraphResponse> {
+    const response = await get<PointGraphResponse>(`${API_ENDPOINTS.GRAPHIC.POINT_GRAPH(graphId)}`);
+    return response.data;
+  },
+
+  /**
+   * GET point graph
+   */
+  async getListPointUnitGraph(graphId: number, pointId: number): Promise<PointGraphResponse> {
+    const response = await get<PointGraphResponse>(
+      `${API_ENDPOINTS.GRAPHIC.POINT_GRAPH_UNIT(graphId, pointId)}`,
     );
     return response.data;
   },
