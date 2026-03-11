@@ -14,6 +14,7 @@ interface OPointGroupToolbarActionsProps {
   onSearch?: (groupId: number | undefined) => void;
   onChange?: (groupId: number | undefined) => void;
   mainGroups?: GroupMasterResponse[];
+  canView: boolean;
 }
 export const OPointGroupToolbarActions = ({
   table: _table,
@@ -22,6 +23,7 @@ export const OPointGroupToolbarActions = ({
   onSearch,
   onChange,
   mainGroups = [],
+  canView,
 }: OPointGroupToolbarActionsProps) => {
   const { t } = useTranslation("point-group");
 
@@ -39,34 +41,36 @@ export const OPointGroupToolbarActions = ({
 
   return (
     <div className="flex items-center justify-between mb-4">
-      <div className="flex items-center gap-2">
-        <ASelect
-          id="groupId"
-          options={groupOptions}
-          placeholder={t("fields.placeholderSearch")}
-          value={draftGroupId}
-          onChange={(value) => {
-            setDraftGroupId(value);
-            if (!value) {
-              onChange?.(undefined);
-            }
-          }}
-          classNames={{
-            wrapper: "lg:w-[350px] w-[230px]",
-          }}
-          size={"lg"}
-          clearable
-        />
+      {canView && (
+        <div className="flex items-center gap-2">
+          <ASelect
+            id="groupId"
+            options={groupOptions}
+            placeholder={t("fields.placeholderSearch")}
+            value={draftGroupId}
+            onChange={(value) => {
+              setDraftGroupId(value);
+              if (!value) {
+                onChange?.(undefined);
+              }
+            }}
+            classNames={{
+              wrapper: "lg:w-[350px] w-[230px]",
+            }}
+            size={"lg"}
+            clearable
+          />
 
-        <AButton
-          onClick={() => {
-            const groupId = draftGroupId ? Number(draftGroupId) : undefined;
-            onSearch?.(groupId);
-          }}
-        >
-          {t("search")}
-        </AButton>
-      </div>
+          <AButton
+            onClick={() => {
+              const groupId = draftGroupId ? Number(draftGroupId) : undefined;
+              onSearch?.(groupId);
+            }}
+          >
+            {t("search")}
+          </AButton>
+        </div>
+      )}
 
       {canCreate && <AButtonCreate onClick={onClickCreate} />}
     </div>

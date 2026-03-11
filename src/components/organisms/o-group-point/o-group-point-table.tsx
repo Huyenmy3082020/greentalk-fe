@@ -23,6 +23,7 @@ export const OPointGroupTable = () => {
   const { t } = useTranslation("point-group");
   const canCreate = usePermission(PERMISSIONS.POINT_GROUP.CREATE);
   const canDelete = usePermission(PERMISSIONS.POINT_GROUP.DELETE);
+  const canView = usePermission(PERMISSIONS.POINT_GROUP.VIEW);
 
   const [searchGroupId, setSearchGroupId] = React.useState<number | undefined>(undefined);
 
@@ -93,6 +94,7 @@ export const OPointGroupTable = () => {
           onChange={handleGroupChange}
           onSearch={handleSearch}
           mainGroups={mainGroups}
+          canView={canView}
         />
       </ATable>
       <OGroupPointDelete
