@@ -22,6 +22,17 @@ export function getOUserListColumns({
   return [
     {
       id: "select",
+      header: ({ table }) => (
+        <ACheckbox
+          checked={
+            table.getIsAllPageRowsSelected() ||
+            (table.getIsSomePageRowsSelected() && "indeterminate")
+          }
+          onCheckedChange={(value) => table.toggleAllPageRowsSelected(!!value)}
+          aria-label="Select all"
+          className="size-5 bg-white"
+        />
+      ),
       cell: ({ row }) => (
         <ACheckbox
           checked={row.getIsSelected()}

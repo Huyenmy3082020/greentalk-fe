@@ -34,8 +34,8 @@
     "unit": "Unit",
     "dataType": "Data Type",
     "type": {
-      "main": "main",
-      "sub": "sub"
+      "main": "Main",
+      "sub": "Sub"
     }
   },
   "information": {

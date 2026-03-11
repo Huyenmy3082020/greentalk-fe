@@ -38,8 +38,8 @@
     "unit": "Đơn vị",
     "dataType": "Loại dữ liệu",
     "type": {
-      "main": "main",
-      "sub": "sub"
+      "main": "Main",
+      "sub": "Sub"
     }
   },
   "title": "Đăng ký nhóm điểm",
