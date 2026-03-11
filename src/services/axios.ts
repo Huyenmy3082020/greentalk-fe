@@ -59,8 +59,17 @@ const processQueue = (error: AxiosError | null): void => {
   failedQueue = [];
 };
 
-const isRequestCanceled = (error: unknown): error is AxiosError =>
+/** Check if request was intentionally aborted (e.g. by AbortController, navigation, logout) */
+const isRequestAborted = (error: unknown): error is AxiosError =>
+  axios.isAxiosError(error) && error.code === "ERR_CANCELED";
+
+/** Check if request timed out */
+const isRequestTimeout = (error: unknown): error is AxiosError =>
   axios.isAxiosError(error) && error.code === "ECONNABORTED";
+
+/** Combined check for both abort and timeout */
+const isRequestCanceledOrTimeout = (error: unknown): error is AxiosError =>
+  isRequestAborted(error) || isRequestTimeout(error);
 
 const clearAbortController = (config?: CustomAxiosRequestConfig) => {
   const controller = config?._requestAbortController;
@@ -94,7 +103,7 @@ const toAbsoluteApiUrl = (path: string) => {
   return `${normalizedBaseUrl}${normalizedPath}`;
 };
 
-const handleSessionTimeout = async () => {
+const handleSessionTimeout = async (redirectTo: string = ROUTES.SESSION_TIMEOUT) => {
   if (isHandlingSessionTimeout) return;
   isHandlingSessionTimeout = true;
 
@@ -115,7 +124,7 @@ const handleSessionTimeout = async () => {
     // Ignore backend logout failure: local logout is already done.
   } finally {
     storeRegistry.resetAllExcept([STORAGE_KEYS.AUTH_STORAGE]);
-    router.navigate(ROUTES.SESSION_TIMEOUT, { replace: true });
+    router.navigate(redirectTo, { replace: true });
     isHandlingSessionTimeout = false;
   }
 };
@@ -164,13 +173,17 @@ axiosInstance.interceptors.response.use(
     const originalRequest = error.config as CustomAxiosRequestConfig | undefined;
     clearAbortController(originalRequest);
 
-    if (isRequestCanceled(error)) {
-      router.navigate(ROUTES.SYSTEM_ERROR, {
-        replace: true,
-        state: {
-          message: error?.response?.data,
-        },
-      });
+    // Silently reject aborted requests (e.g. user navigated away, logout)
+    if (isRequestAborted(error)) {
+      return Promise.reject(error);
+    }
+
+    // Timeout (e.g. DB down, server unreachable) — show system error + logout
+    if (isRequestTimeout(error)) {
+      const isAuthenticated = useAuthStore.getState().isAuthenticated;
+      if (isAuthenticated) {
+        await handleSessionTimeout(ROUTES.SYSTEM_ERROR);
+      }
       return Promise.reject(error);
     }
 
@@ -239,7 +252,7 @@ axiosInstance.interceptors.response.use(
         // Refresh failed - reject all requests in queue
         const normalizedRefreshError = refreshError as AxiosError;
         processQueue(normalizedRefreshError);
-        if (!isRequestCanceled(normalizedRefreshError)) {
+        if (!isRequestCanceledOrTimeout(normalizedRefreshError)) {
           await handleSessionTimeout();
         }
         return Promise.reject(refreshError);
@@ -250,7 +263,9 @@ axiosInstance.interceptors.response.use(
     }
 
     if (statusCode === 403) {
-      router.navigate(ROUTES.AUTH.LOGIN, { replace: true });
+      if (isAuthenticated) {
+        await handleSessionTimeout();
+      }
       return Promise.reject(error);
     }
 
