@@ -93,6 +93,9 @@ export const ODemandDataReportExport = ({
                 disabledDay={{ after: endDate ?? today }}
                 calendarProps={{ toMonth: today }}
                 className="w-[150px] sm:w-[165px] lg:w-[230px] h-[44px] bg-white"
+                classNames={{
+                  label: "bg-white",
+                }}
                 dateFormat="DISPLAY_WITH_WEEKDAY"
               />
               <span className="flex w-6 h-10 items-center justify-center text-gray-400 text-base leading-5">
@@ -105,6 +108,9 @@ export const ODemandDataReportExport = ({
                 disabledDay={{ before: startDate, after: today }}
                 calendarProps={{ toMonth: today }}
                 className="w-[150px] sm:w-[165px] lg:w-[230px] h-[44px] bg-white"
+                classNames={{
+                  label: "bg-white",
+                }}
                 dateFormat="DISPLAY_WITH_WEEKDAY"
               />
             </div>
