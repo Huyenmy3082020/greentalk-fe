@@ -14,8 +14,11 @@ export const ODeleteSurveillanceDialog = ({ open, surveillance, onOpenChange }: 
 
   const handleDelete = async () => {
     if (!surveillance?.id) return;
-    await removeSurveillance(surveillance.id);
-    onOpenChange?.(false);
+    await removeSurveillance(surveillance.id, {
+      onSettled: () => {
+        onOpenChange?.(false);
+      },
+    });
   };
 
   return (

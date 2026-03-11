@@ -40,6 +40,7 @@ export const OCyclePatternToolbarAction = ({
           ...filter,
           keyword: "",
         }),
+        exact: false,
       });
     }
 
