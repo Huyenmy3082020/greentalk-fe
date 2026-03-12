@@ -1,6 +1,8 @@
 import { Controller, type UseFormReturn } from "react-hook-form";
 import { useTranslation } from "react-i18next";
 
+import { DetailRow } from "./o-detail-row ";
+
 import { AField, AFieldError } from "@/components/atoms/a-field";
 import { AInput } from "@/components/atoms/a-input";
 import { ARadioGroup } from "@/components/atoms/a-radio-group";
@@ -32,7 +34,21 @@ export const OPointGroupBasicFields = ({
   const groupTypeValue = form.watch("groupType");
   /** Maps groupType value to its display label */
   const groupTypeLabel =
-    groupTypeValue === GroupTypeValue.MAIN ? t("fields.mainGroup") : t("fields.subGroup");
+    groupTypeValue === GroupTypeValue.MAIN ? t("fields.mainGroupLabel") : t("fields.subGroup");
+
+  if (!canEdit) {
+    return (
+      <>
+        <DetailRow label={`${t("groupId")}:`} value={pointGroupId} />
+        <DetailRow label={`${t("fields.groupType")}:`} value={form.watch("groupType")} />
+        <DetailRow label={`${t("fields.groupName")}:`} value={form.watch("groupName")} />
+        <DetailRow
+          label={`${t("fields.groupDescription")}:`}
+          value={form.watch("groupDescription")}
+        />
+      </>
+    );
+  }
 
   return (
     <>

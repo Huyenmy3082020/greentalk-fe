@@ -15,6 +15,7 @@ import { useI18nForm } from "@/hooks";
 import { usePermission } from "@/hooks/use-permission";
 import { getSearchParamValue, ROUTES } from "@/lib/configs";
 import { PERMISSIONS } from "@/lib/constants";
+import { cn } from "@/lib/utils";
 import { usePointGroupDetailQuery, usePointGroupMutations } from "@/services/hooks";
 import {
   GroupTypeValue,
@@ -125,9 +126,10 @@ export const OPointGroupForm = () => {
         className="space-y-4"
       >
         {/* ===== BASIC FORM ===== */}
-        <Card>
-          <CardContent className="px-4">
-            <FieldGroup className="gap-4">
+
+        <Card className="p-0">
+          <CardContent className="p-4">
+            <FieldGroup className={cn(canEdit ? "gap-4" : "gap-2")}>
               <OPointGroupBasicFields
                 form={form}
                 mode={mode}
@@ -159,6 +161,7 @@ export const OPointGroupForm = () => {
 
         <OPointGroupActions
           canEdit={canEdit}
+          isUpdate={!!pointGroupId}
           onCancel={() => {
             form.reset({});
             navigate(ROUTES.DASHBOARD.UTILITY.POINT_GROUP_LIST);

@@ -3,6 +3,8 @@ import React, { useEffect } from "react";
 import { Controller, type UseFormReturn } from "react-hook-form";
 import { useTranslation } from "react-i18next";
 
+import { DetailRow } from "./o-detail-row ";
+
 import { AField, AFieldError } from "@/components/atoms/a-field";
 import { ASelect } from "@/components/atoms/a-select/a-select";
 import { usePointGroupMainGroupsQuery, usePointGroupUpperGroupsQuery } from "@/services/hooks";
@@ -75,6 +77,18 @@ export const OPointGroupParentSelect = ({
     [upperGroups],
   );
 
+  if (!canEdit) {
+    return (
+      <>
+        <DetailRow label={`${t("fields.mainGroup")}:`} value={form.watch("mainGroupId")} />
+        <DetailRow
+          label={`${t("fields.parentGroup")}:`}
+          value={form.watch("parentGroupId")}
+          showDivider={false}
+        />
+      </>
+    );
+  }
   return (
     <div
       className={clsx(
