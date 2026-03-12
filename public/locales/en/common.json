@@ -101,7 +101,8 @@
       "cyclePatternSettings": "Cycle Pattern Settings",
       "deviceEdit": "Device Edit",
       "pointGroupEdit": "Point Group Update",
-      "pointGroupConnect": "Point Group Connect",
+      "pointGroupConnect": "Point Group Update",
+
       "surveillanceInfoList": "Monitoring Settings"
     }
   },
@@ -171,7 +172,7 @@
       "pointGroup": "Point Group List",
       "pointGroupCreate": "Point Group Registration",
       "pointGroupEdit": "Point Group Update",
-      "pointGroupConnect": "Point Group Connect",
+      "pointGroupConnect": "Point Group Update",
       "cyclePatternList": "Cycle Pattern List",
       "cyclePatternCreate": "Cycle Pattern Registration",
       "cyclePatternEdit": "Cycle Pattern Update",
@@ -248,7 +249,7 @@
       "userUpdate": "User Update",
       "deviceEdit": "Device Edit",
       "pointGroupEdit": "Point Group Edit",
-      "pointGroupConnect": "Point Group Connect",
+      "pointGroupConnect": "Point Group Update",
       "cyclePatternList": "Cycle Pattern List",
       "cyclePatternCreate": "Cycle Pattern Registration",
       "cyclePatternEdit": "Cycle Pattern Update",

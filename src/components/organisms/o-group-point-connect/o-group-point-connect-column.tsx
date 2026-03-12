@@ -1,6 +1,6 @@
 import { Minus, Plus } from "lucide-react";
 
-import type { PointTableRow } from "@/types";
+import type { GroupPointResponse } from "@/types";
 import type { ColumnDef } from "@tanstack/react-table";
 import type { TFunction } from "i18next";
 
@@ -11,43 +11,51 @@ type TableMode = "register" | "select";
 interface GetPointConnectColumnsProps {
   t: TFunction;
   mode: TableMode;
-  onAction: (row: PointTableRow) => void;
+  onAction: (row: GroupPointResponse) => void;
 }
 
 export function getPointConnectColumns({
   t,
   mode,
   onAction,
-}: GetPointConnectColumnsProps): ColumnDef<PointTableRow>[] {
+}: GetPointConnectColumnsProps): ColumnDef<GroupPointResponse>[] {
   const isRegister = mode === "register";
 
   return [
     {
       accessorKey: "pointId",
       minSize: 120,
-      header: ({ column }) => <ATableColumnHeader column={column} label={t("table.pointId")} />,
+      header: ({ column }) => (
+        <ATableColumnHeader column={column} label={t("groupConnect.table.id")} />
+      ),
       cell: ({ row }) => <Body2>{row.original.pointId}</Body2>,
     },
 
     {
       accessorKey: "pointName",
       minSize: 240,
-      header: ({ column }) => <ATableColumnHeader column={column} label={t("table.pointName")} />,
+      header: ({ column }) => (
+        <ATableColumnHeader column={column} label={t("groupConnect.table.name")} />
+      ),
       cell: ({ row }) => <Body2>{row.original.pointName}</Body2>,
     },
 
     {
       accessorKey: "dataType",
       minSize: 180,
-      header: ({ column }) => <ATableColumnHeader column={column} label={t("table.dataType")} />,
-      cell: ({ row }) => <Body2>{row.original.dataType}</Body2>,
+      header: ({ column }) => (
+        <ATableColumnHeader column={column} label={t("groupConnect.table.dataType")} />
+      ),
+      cell: ({ row }) => <Body2>{row.original.pointType}</Body2>,
     },
 
     {
       accessorKey: "unit",
       minSize: 120,
-      header: ({ column }) => <ATableColumnHeader column={column} label={t("table.unit")} />,
-      cell: ({ row }) => <Body2>{row.original.unit}</Body2>,
+      header: ({ column }) => (
+        <ATableColumnHeader column={column} label={t("groupConnect.table.unit")} />
+      ),
+      cell: ({ row }) => <Body2>{row.original.pointUnit}</Body2>,
     },
 
     {

@@ -280,6 +280,8 @@ export const usePointGroupSubGroupListQuery = (groupId: number, enabled = true) 
     queryKey: QUERY_KEYS.POINT_GROUP.GET_SUB_GROUP_LIST(groupId),
     queryFn: () => pointGroupService.getSubGroupList(groupId),
     enabled,
+    refetchOnMount: "always",
+    staleTime: 0,
   });
 
   return {
@@ -300,6 +302,8 @@ export const usePointGroupSubPointListQuery = (groupId: number, enabled = true) 
     queryKey: QUERY_KEYS.POINT_GROUP.GET_SUB_POINT_LIST(groupId),
     queryFn: () => pointGroupService.getSubPointList(groupId),
     enabled,
+    refetchOnMount: "always",
+    staleTime: 0,
   });
 
   return {

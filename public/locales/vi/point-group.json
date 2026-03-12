@@ -16,13 +16,11 @@
     "parentGroup": "Tên nhóm cha",
     "groupDescriptionPlaceholder": "Mô tả nhóm",
     "groupNamePlaceholder": "Tên nhóm",
-    "mainGroupIdPlaceholder": "Nhóm chính",
-    "parentGroupIdPlaceholder": "Nhóm mặc định",
+    "mainGroupIdPlaceholder": "Tên nhóm Main",
+    "parentGroupIdPlaceholder": "Tên nhóm cha",
     "placeholderSearch": "Nhóm chính"
   },
   "actions": {
-    "cancel": "Quay lại danh sách",
-    "submit": "Đăng ký",
     "relationSetting": "Thiết lập liên kết"
   },
   "information": {
@@ -35,8 +33,6 @@
     "pointName": "Tên nhóm",
     "pointNameEdit": "Tên",
     "empty": "Không có dữ liệu",
-    "unit": "Đơn vị",
-    "dataType": "Loại dữ liệu",
     "type": {
       "main": "Main",
       "sub": "Sub"
@@ -44,12 +40,6 @@
   },
   "title": "Đăng ký nhóm điểm",
   "titleEdit": "Cập nhật nhóm điểm",
-  "pointRegistrationTitle": "Thông tin đăng ký điểm",
-  "labels": {
-    "pointGroupSelect": "Chọn nhóm điểm",
-    "descriptionPointGroupRegister": "Số điểm hiện đang được đăng ký trong nhóm này: Số điểm đã đăng ký: ",
-    "pointGroupRegister": "Đăng ký nhóm điểm"
-  },
   "validation": {
     "groupNameRequired": "Tên nhóm chưa được nhập",
     "groupDescriptionRequired": "Mô tả nhóm không được để trống",
@@ -58,6 +48,25 @@
     "groupDescriptionMaxLength": "Mô tả nhóm không được vượt quá 50 ký tự",
     "groupNameMaxLength": "Tên nhóm không được vượt quá 20 ký tự",
     "groupNameProhibition": "Tên nhóm chứa các ký tự bị cấm",
-    "groupDescriptionProhibition": "Mô tả nhóm chứa các ký tự bị cấm"
+    "groupDescriptionProhibition": "Mô tả nhóm chứa các ký tự bị cấm",
+    "groupDescriptionMaxLine": "tiếng việt: Mô tả nhóm không được vượt quá 10 lần xuống dòng."
+  },
+  "groupConnect": {
+    "groupName": "Tên nhóm",
+    "pointRegistrationTitle": "Thông tin đăng ký điểm",
+    "title": "Thông tin nhóm điểm",
+    "pointGroupRegister": "Đăng ký điểm",
+    "descriptionPointGroupRegister": "Số lượng điểm được đăng ký hiện tại cho nhóm này",
+    "pointGroupSelect": "Thông tin điểm được thiết lập",
+    "table": {
+      "id": "ID điểm",
+      "name": "Tên",
+      "dataType": "Loại",
+      "unit": "Đơn vị"
+    },
+    "label": {
+      "pointName": "Tên điểm",
+      "dataType": "Loại"
+    }
   }
 }

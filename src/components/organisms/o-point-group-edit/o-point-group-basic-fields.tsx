@@ -38,8 +38,8 @@ export const OPointGroupBasicFields = ({
     <>
       {mode === PointGroupEditMod.EDIT && (
         <div className="flex gap-8">
-          <div>{t("groupId")}:</div>
-          <div>{pointGroupId}</div>
+          <Subtitle1>{t("groupId")}:</Subtitle1>
+          <Content1>{pointGroupId}</Content1>
         </div>
       )}
       {pointGroupId && isPointMainDefault ? (
@@ -84,12 +84,14 @@ export const OPointGroupBasicFields = ({
         render={({ field, fieldState }) => (
           <AField data-invalid={fieldState.invalid}>
             <AInput
+              {...field}
               disabled={!canEdit}
               required
               placeholder={t("fields.groupName")}
               label={t("fields.groupName")}
               value={field.value}
               onChange={field.onChange}
+              aria-invalid={fieldState.invalid}
             />
             {fieldState.error && <AFieldError>{fieldState.error.message}</AFieldError>}
           </AField>
@@ -102,12 +104,14 @@ export const OPointGroupBasicFields = ({
         render={({ field, fieldState }) => (
           <AField>
             <ATextarea
+              {...field}
               disabled={!canEdit}
               placeholder={t("fields.groupDescription")}
               label={t("fields.groupDescription")}
               rows={4}
               value={field.value}
               onChange={field.onChange}
+              aria-invalid={fieldState.invalid}
             />
             {fieldState.error && <AFieldError>{fieldState.error.message}</AFieldError>}
           </AField>

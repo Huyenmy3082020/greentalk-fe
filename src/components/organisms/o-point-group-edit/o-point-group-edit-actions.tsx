@@ -12,13 +12,13 @@ export const OPointGroupActions = ({ onCancel, canEdit }: Props) => {
 
   return (
     <div className="flex justify-end gap-4">
-      <AButton type="button" variant="outline" onClick={onCancel}>
-        {t("actions.cancel")}
+      <AButton type="button" className="w-[154px]" variant="outline" onClick={onCancel}>
+        {t("common:button.cancel")}
       </AButton>
 
       {canEdit && (
-        <AButton type="submit" className="btn-primary">
-          {t("actions.submit")}
+        <AButton type="submit" className="w-[154px]">
+          {t("common:button.register")}
         </AButton>
       )}
     </div>

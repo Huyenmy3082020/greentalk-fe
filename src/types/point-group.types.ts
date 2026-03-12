@@ -14,12 +14,6 @@ export interface PointGroupPoint {
   pointId: string;
   pointName: string;
 }
-export interface PointTableRow {
-  pointId: string;
-  pointName: string;
-  dataType: string;
-  unit: string;
-}
 
 /** Request body for create/update point group */
 export interface PointGroupRegistrationRequest {
@@ -84,7 +78,10 @@ export interface PointRegisterListParams {
   groupId: number;
   pointName?: string;
   dataTypeNumber?: number;
+  registered: boolean;
 }
+
+export type PointRegisterListFilter = Omit<PointRegisterListParams, "groupId" | "registered">;
 
 /** Response item from point register list */
 export interface GroupPointResponse {

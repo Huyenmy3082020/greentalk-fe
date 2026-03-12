@@ -16,13 +16,11 @@
     "parentGroup": "Parent Group Name",
     "groupDescriptionPlaceholder": "Group Description Placeholder",
     "groupNamePlaceholder": "Group Name",
-    "mainGroupIdPlaceholder": "Main Group",
-    "parentGroupIdPlaceholder": "Default Group",
+    "mainGroupIdPlaceholder": "Main Group Name",
+    "parentGroupIdPlaceholder": "Parent Group Name",
     "placeholderSearch": "Main Group"
   },
   "actions": {
-    "cancel": "Back To List",
-    "submit": "Registration",
     "relationSetting": "Association Settings"
   },
   "table": {
@@ -31,8 +29,6 @@
     "pointName": "Group Name",
     "pointNameEdit": "Name",
     "empty": "No Data",
-    "unit": "Unit",
-    "dataType": "Data Type",
     "type": {
       "main": "Main",
       "sub": "Sub"
@@ -45,12 +41,6 @@
   },
   "title": "Point Group Registration",
   "titleEdit": "Point Group Update",
-  "pointRegistrationTitle": "Point Registration Information",
-  "labels": {
-    "pointGroupSelect": "Point Group Select",
-    "descriptionPointGroupRegister": "Points Currently Registered In This Group: Number Of Points Registered: ",
-    "pointGroupRegister": "Point Group Register"
-  },
   "validation": {
     "groupNameRequired": "Group name is required",
     "groupDescriptionRequired": "Group description is required",
@@ -59,6 +49,25 @@
     "groupDescriptionMaxLength": "Group description must be 50 characters or less",
     "groupNameMaxLength": "Group name must be 20 characters or less",
     "groupNameProhibition": "Group name contains prohibited characters",
-    "groupDescriptionProhibition": "Group description contains prohibited characters"
+    "groupDescriptionProhibition": "Group description contains prohibited characters",
+    "groupDescriptionMaxLine": "The group description must not contain more than 10 line breaks."
+  },
+  "groupConnect": {
+    "groupName": "Group Name",
+    "pointRegistrationTitle": "Point Registration Info",
+    "title": "Point Group Info",
+    "pointGroupRegister": "Point Registration",
+    "descriptionPointGroupRegister": "Number of registered points for this group",
+    "pointGroupSelect": "Configured Point Info",
+    "table": {
+      "id": "Point ID",
+      "name": "Name",
+      "dataType": "Type",
+      "unit": "Unit"
+    },
+    "label": {
+      "pointName": "Point Name",
+      "dataType": "Type"
+    }
   }
 }
