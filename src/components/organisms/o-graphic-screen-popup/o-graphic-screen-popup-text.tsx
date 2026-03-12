@@ -17,6 +17,7 @@ import { ACheckbox } from "@/components/atoms/a-checkbox";
 import { AField, AFieldError } from "@/components/atoms/a-field";
 import { AInput } from "@/components/atoms/a-input";
 import { ASelect } from "@/components/atoms/a-select";
+import { Subtitle1 } from "@/components/atoms/a-typography";
 import {
   useGraphicLinkMasterQuery,
   useSaveGraphicObjectMutation,
@@ -162,14 +163,15 @@ export function TextModal({ open, onClose, graphicId }: Props) {
             )}
           />
 
-          <div className="flex items-center gap-2 ">
+          <div className="flex items-start gap-2">
             <ASelect
-              label={t("text.label.textSize")}
               value={textSize}
               onChange={setTextSize}
+              label={t("text.label.textSize")}
               options={TEXT_SIZE_OPTIONS}
             />
-            <span className="text-sm ">px</span>
+
+            <span className="text-sm pb-1">px</span>
           </div>
         </div>
 
@@ -185,13 +187,13 @@ export function TextModal({ open, onClose, graphicId }: Props) {
             />
           </div>
 
-          <div className="h-10 w-px bg-gray-300" />
+          <div className="w-px bg-gray-300 self-stretch" />
 
           {/* font type */}
           <div className="flex flex-col gap-1">
-            <span className="text-sm font-bold ">{t("text.label.textType")}</span>
+            <Subtitle1 className="text-sm font-wieght ">{t("text.label.textType")}</Subtitle1>
 
-            <div className=" gap-6 pt-2">
+            <div className="flex items-center gap-6 pt-2">
               <ACheckbox
                 checked={bold}
                 onCheckedChange={() => setBold(!bold)}
@@ -207,11 +209,10 @@ export function TextModal({ open, onClose, graphicId }: Props) {
             </div>
           </div>
 
-          <div className="h-10 w-px bg-gray-300" />
-
+          <div className="w-px bg-gray-300 self-stretch" />
           {/* text align */}
           <div className="flex flex-col gap-1">
-            <span className="text-sm text-gray-500">{t("text.label.textPosition")}</span>
+            <Subtitle1>{t("text.label.textPosition")}</Subtitle1>
 
             <div className="flex items-center gap-2 pt-2">
               <button
@@ -281,7 +282,7 @@ export function TextModal({ open, onClose, graphicId }: Props) {
               />
             </div>
 
-            <div className="self-center h-8 w-px bg-gray-300" />
+            <div className="w-px bg-gray-300 self-stretch" />
 
             <div className="flex flex-col  w-full ">
               <ASelect
@@ -318,6 +319,9 @@ export function TextModal({ open, onClose, graphicId }: Props) {
                     value={field.value}
                     aria-invalid={fieldState.invalid}
                     onChange={(e) => field.onChange(e.target.value)}
+                    classNames={{
+                      label: "bg-[#F8FAFC]",
+                    }}
                   />
 
                   {fieldState.invalid && <AFieldError errors={[fieldState.error]} />}
@@ -336,6 +340,9 @@ export function TextModal({ open, onClose, graphicId }: Props) {
                     value={field.value}
                     aria-invalid={fieldState.invalid}
                     onChange={(e) => field.onChange(e.target.value)}
+                    classNames={{
+                      label: "bg-[#F8FAFC]",
+                    }}
                   />
 
                   {fieldState.invalid && <AFieldError errors={[fieldState.error]} />}

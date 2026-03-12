@@ -136,14 +136,14 @@ export const graphicService = {
    */
   async deleteGraphicItem(payload: GraphicDeleteItemRequest): Promise<ApiResponse<void>> {
     return await del<void>(API_ENDPOINTS.GRAPHIC.DELETE_ITEM_POINT, {
-      params: {
+      data: {
         graphicId: payload.graphicId,
         graphicObjectId: payload.graphicObjectId,
       },
     });
   },
   /**
-   * delete item graphic
+   * update stack order  item graphic
    */
   async updateStackOrder(payload: GraphicUpdateStackOrder): Promise<ApiResponse<void>> {
     return await post<void>(API_ENDPOINTS.GRAPHIC.UPDATE_STACK_ORDER, {

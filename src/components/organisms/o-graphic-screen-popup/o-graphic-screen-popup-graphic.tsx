@@ -1,13 +1,13 @@
 "use client";
 
 import { zodResolver } from "@hookform/resolvers/zod";
-import { useMemo, useState } from "react";
+import React, { useMemo, useState } from "react";
 import { Controller, useForm } from "react-hook-form";
 import { useTranslation } from "react-i18next";
 
-import { getTimeOptions } from "./o-graphic-screen-popup-helper";
+import { getTimeOptions } from "./helper/o-graphic-screen-popup-graph-helper";
+import { createGraphSchema, type GraphFormData } from "./o-graphic-graph-schema";
 import { AGenericModal } from "./o-graphic-screen-popup-render";
-import { createTextSchema, type TextFormData } from "./o-graphic-text-schema";
 
 import type { AMultiSelectOption } from "@/components/atoms/a-multi-select";
 
@@ -66,6 +66,7 @@ export function GraphModal({ open, onClose, graphicId }: Props) {
   const { data: dataPointGraph } = usePointGraphQuery(graphType, open && !!graphType);
   const { data: dataPointGraphUnit } = usePointGraphUnitQuery(graphType, pointId, !!pointId);
 
+  console.log("ád", dataPointGraph);
   const unitOptions: AMultiSelectOption[] = useMemo(() => {
     return (
       dataPointGraphUnit?.map((item) => ({
@@ -91,24 +92,30 @@ export function GraphModal({ open, onClose, graphicId }: Props) {
   const [point4, setPoint4] = useState("-1");
   const [point5, setPoint5] = useState("-1");
 
-  const [time1, setTime1] = useState("-1");
-  const [time2, setTime2] = useState("-1");
-  const [time3, setTime3] = useState("-1");
-  const [time4, setTime4] = useState("-1");
-  const [time5, setTime5] = useState("-1");
-  // useEffect(() => {
-  //   if (graphList.length > 0 && graphType === 0) {
-  //     setGraphType(Number(graphList[0].value));
-  //   }
-  // }, [graphList]);
+  const [time1, setTime1] = useState("0");
+  const [time2, setTime2] = useState("0");
+  const [time3, setTime3] = useState("0");
+  const [time4, setTime4] = useState("0");
+  const [time5, setTime5] = useState("0");
+  React.useEffect(() => {
+    if (graphList.length > 0 && graphType === 0) {
+      setGraphType(Number(graphList[0].value));
+    }
+  }, [graphList]);
+
+  React.useEffect(() => {
+    if (pointOptions.length > 0 && point1 === "-1") {
+      setPoint1(pointOptions[0].value);
+    }
+  }, [pointOptions]);
   const [linkSetting, setLinkSetting] = useState<string | null>(null);
 
   const { saveGraphicObject } = useSaveGraphicObjectMutation();
 
   const timeOptions = useMemo(() => getTimeOptions(graphType, t), [graphType, t]);
-  const schema = createTextSchema(t);
+  const schema = createGraphSchema(t);
 
-  const form = useForm<TextFormData>({
+  const form = useForm<GraphFormData>({
     resolver: zodResolver(schema),
     defaultValues: {
       width: "300",
