@@ -60,7 +60,7 @@ export function GraphicRenderer({ item, mode, onPositionChange }: GraphicRendere
         position: "absolute",
         top: item.ypoint ?? 0,
         left: item.xpoint ?? 0,
-        zIndex: item.stackingOrder ?? 0,
+        zIndex: isBackground ? 0 : (item.stackingOrder ?? 1),
       }}
     >
       {content}

@@ -43,7 +43,6 @@ export function ScrollTextModal({ open, onClose, graphicId }: Props) {
     await saveGraphicObject({
       graphicId,
       graphicItemId: 3,
-
       textValue: formData.text,
 
       fontSize: Number(textSize),
@@ -119,7 +118,7 @@ export function ScrollTextModal({ open, onClose, graphicId }: Props) {
     >
       <div className="flex flex-col gap-6 w-full">
         {/* text */}
-        <div className="grid grid-cols-[1fr_140px] gap-6">
+        <div className="grid grid-cols-[1fr_140px] gap-6 item-start min-h-[72px]">
           <Controller
             name="text"
             control={form.control}
@@ -138,7 +137,7 @@ export function ScrollTextModal({ open, onClose, graphicId }: Props) {
             )}
           />
 
-          <div className="flex items-end gap-2">
+          <div className="flex items-start gap-2">
             <ASelect
               value={textSize}
               onChange={setTextSize}

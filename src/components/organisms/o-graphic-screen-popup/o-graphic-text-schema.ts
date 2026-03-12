@@ -12,7 +12,6 @@ export const createTextSchema = (t: TFunction) =>
       .refine((val) => !PROHIBITED_CHARS_REGEX.test(val), {
         message: t("text.errors.invalidCharacter"),
       }),
-
     width: z.string().max(3, { message: t("text.errors.textMaxWidthLength") }),
     height: z.string().max(3, { message: t("text.errors.textMaxHeightLength") }),
   });

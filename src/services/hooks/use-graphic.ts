@@ -247,9 +247,16 @@ export const useDeleteGraphicItemMutation = () => {
   };
 };
 export const useGraphicUpdateStackOrderMutation = () => {
+  const queryClient = useQueryClient();
+
   const updateStackOrder = useMutation({
     mutationFn: (payload: GraphicUpdateStackOrder) => graphicService.updateStackOrder(payload),
 
+    onSuccess: (_, variables) => {
+      queryClient.invalidateQueries({
+        queryKey: QUERY_KEYS.GRAPHIC.GET_GRAPH(Number(variables?.graphicId)),
+      });
+    },
     onError: (error: AppError) => {
       handleError(error, true);
     },

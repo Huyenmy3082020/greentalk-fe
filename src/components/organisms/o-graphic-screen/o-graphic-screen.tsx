@@ -37,8 +37,8 @@ export function OGraphicScreen() {
     return data.map((item) => mapGraphicObjectResponse(item));
   }, [data]);
 
-  const { data: dataGraphicList } = useGraphicListQuery({ graphicId: graphicObjectId });
-  console.log("dataa", data);
+  const { data: dataGraphicList } = useGraphicListQuery();
+
   const graphicListOptions = useMemo(() => {
     if (!dataGraphicList) return [];
     return dataGraphicList.map((item) => ({
@@ -46,7 +46,6 @@ export function OGraphicScreen() {
       value: String(item.graphicId),
     }));
   }, [dataGraphicList]);
-
   const hasCallApiGraph = useMemo(() => {
     return dataGraphicObject?.some((item) => item.graphicItemId === GraphicItemType.GRAPH) ?? false;
   }, [dataGraphicObject]);

@@ -18,13 +18,12 @@ export function BackgroundImage({ data, mode }: BackgroundImageProps) {
   if (!imageUrl) return null;
 
   return (
-    <LinkableGraphicWrapper obj={data ?? undefined} zIndex={data.stackingOrder} type={mode}>
+    <LinkableGraphicWrapper obj={data ?? undefined} zIndex={0} type={mode}>
       <img
         src={imageUrl}
         alt=""
         style={{
           ...BuildBackgroundImageStyle(data, MAX_WIDTH, MAX_HEIGHT),
-          zIndex: -1,
         }}
       />
     </LinkableGraphicWrapper>
