@@ -1,8 +1,7 @@
 import type { ApiResponse, LoginRequest, LoginResponse, RefreshTokenResponse } from "@/types";
-import type { AxiosRequestConfig } from "axios";
 
 import { API_ENDPOINTS } from "@/lib/configs";
-import { post } from "@/services/axios";
+import { post, type RequestConfig } from "@/services/axios";
 
 export const authService = {
   /**
@@ -18,7 +17,7 @@ export const authService = {
   async logout(): Promise<ApiResponse> {
     return post(API_ENDPOINTS.AUTH.LOGOUT, undefined, {
       _skipAuthRefresh: true,
-    } as AxiosRequestConfig);
+    } as RequestConfig);
   },
 
   /**

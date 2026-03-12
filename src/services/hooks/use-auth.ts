@@ -1,11 +1,12 @@
-import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { useMutation } from "@tanstack/react-query";
 import { useNavigate } from "react-router";
 import { useShallow } from "zustand/shallow";
 
 import type { LoginRequest, Profile } from "@/types";
 
-import { QUERY_KEYS, DEFAULT_ROUTE, ROUTES, STORAGE_KEYS } from "@/lib/configs";
+import { DEFAULT_ROUTE, ROUTES, STORAGE_KEYS } from "@/lib/configs";
 import { getRouteById } from "@/lib/helpers/routes-helper";
+import { resetRedirectState } from "@/lib/http-handler";
 import { notification } from "@/lib/notification";
 import { authService } from "@/services/api";
 import { abortAllRequests } from "@/services/axios";
@@ -16,7 +17,6 @@ interface LogoutOptions {
 }
 
 export const useAuth = () => {
-  const queryClient = useQueryClient();
   const navigate = useNavigate();
 
   const { user, rememberMe, loginStore, setRoutes, clearAuthStorage, isAuthenticated } =
@@ -48,8 +48,12 @@ export const useAuth = () => {
 
       loginStore({ user: currentUser, path, rememberMe });
       setRoutes(data.menuList);
-      // Invalidate menu cache to ensure fresh data on next fetch
-      queryClient.invalidateQueries({ queryKey: QUERY_KEYS.AUTH.MENU });
+      // Allow auth-error-handler to trigger redirects again for the new session.
+      resetRedirectState();
+      // queryClient.clear() is already called on logout, so there is no stale
+      // profile cache here. Avoid invalidateQueries: it would mark the cache
+      // stale and force the protectedRouteLoader to refetch /account/me
+      // immediately, introducing an unnecessary failure point right after login.
       navigate(path);
     },
   });
