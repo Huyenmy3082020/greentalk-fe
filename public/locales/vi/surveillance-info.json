@@ -42,14 +42,18 @@
       "demandType": "Loại nhu cầu"
     },
     "alertTable": {
-      "title": "Thông tin phát sinh cảnh báo",
-      "outbreakTime": "Thời điểm phát sinh",
       "alertType": "Loại cảnh báo",
-
+      "alertLevel": "Mức độ cảnh báo",
       "demandAnticipation": "Giá trị dự đoán nhu cầu",
       "alertValue": "Giá trị phát sinh cảnh báo",
-      "alertLevel": "Mức độ cảnh báo",
-      "restorationTime": "Thời điểm khôi phục"
+      "restorationTime": "Thời điểm khôi phục",
+
+      "title": "Thông tin phát sinh cảnh báo",
+      "outbreakTime": "Thời điểm phát sinh"
+    },
+    "message": {
+      "registerDemand": "Giám sát nhu cầu không thể được thiết lập nhiều lần.",
+      "registerScheduleCycle": "Giám sát theo chu kỳ và giám sát theo lịch chỉ có thể được thiết lập mỗi loại một lần."
     }
   },
   "surveillanceType": {

@@ -91,7 +91,7 @@ export function ODailyReportExport({ selectedRows }: { selectedRows: DailyReport
       const url = window.URL.createObjectURL(new Blob([blob]));
       const link = document.createElement("a");
       link.href = url;
-      link.setAttribute("download", `raw_data_${formatDateTime(new Date(), "TIMESTAMP")}.zip`);
+      link.setAttribute("download", `Report_${formatDateTime(new Date(), "TIMESTAMP")}.zip`);
       document.body.appendChild(link);
       link.click();
       link.parentNode?.removeChild(link);

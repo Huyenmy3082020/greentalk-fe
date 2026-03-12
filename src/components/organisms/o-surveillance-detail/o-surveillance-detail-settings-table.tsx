@@ -15,6 +15,7 @@ import { ATable, type ATableRowAction } from "@/components/atoms/a-table";
 import { H6 } from "@/components/atoms/a-typography";
 import { useTable } from "@/hooks";
 import { ROUTES } from "@/lib/configs";
+import { notification } from "@/lib/notification";
 
 interface Props {
   isLoading?: boolean;
@@ -46,9 +47,23 @@ export const OSurveillanceSettingsTable = ({
     [t, detail, selectSurveillance, setSelectSurveillance],
   );
 
-  const handleNavigateTermInfo = () => {
+  const handleSurveillanceRegister = React.useCallback(() => {
+    // Demand has already been registered
+    if (detail?.demandFlg === 1 && detail?.demandCount > 0) {
+      notification.error(t("detail.message.registerDemand"));
+      return;
+    }
+
+    // Schedule/Cycle has already registered 2
+    if (detail?.demandFlg === 0 && detail?.analogFlg === 0 && detail?.demandCount > 0) {
+      notification.error(t("detail.message.registerScheduleCycle"));
+      if (detail?.demandCount > 1) {
+        return;
+      }
+    }
+
     navigate(ROUTES.DASHBOARD.UTILITY.SURVEILLANCE_TERM_INFO);
-  };
+  }, [t, detail, navigate]);
 
   const { table } = useTable<SurveillanceDetailSettings>({
     data: detail?.surveillanceInfoDetailBeanList ?? [],
@@ -63,7 +78,7 @@ export const OSurveillanceSettingsTable = ({
     <div className="flex flex-col gap-2">
       <div className="flex justify-between items-end">
         <H6 className="text-foreground">{t("detail.surveillanceTable.title")}</H6>
-        <AButton onClick={handleNavigateTermInfo}>{t("detail.surveillanceRegister")}</AButton>
+        <AButton onClick={handleSurveillanceRegister}>{t("detail.surveillanceRegister")}</AButton>
       </div>
       <ATable table={table} isLoading={isLoading} />
       <ODeleteSurveillanceDetailDialog
