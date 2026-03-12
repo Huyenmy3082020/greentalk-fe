@@ -7,6 +7,7 @@ import type { TFunction } from "i18next";
 import { AButton } from "@/components/atoms/a-button";
 import { ATableColumnHeader } from "@/components/atoms/a-table";
 import { Body2 } from "@/components/atoms/a-typography";
+import { EMPTY_DATA } from "@/lib/constants";
 type TableMode = "register" | "select";
 interface GetPointConnectColumnsProps {
   t: TFunction;
@@ -37,7 +38,7 @@ export function getPointConnectColumns({
       header: ({ column }) => (
         <ATableColumnHeader column={column} label={t("groupConnect.table.name")} />
       ),
-      cell: ({ row }) => <Body2>{row.original.pointName}</Body2>,
+      cell: ({ row }) => <Body2>{row.original.pointName || EMPTY_DATA}</Body2>,
     },
 
     {
@@ -46,7 +47,7 @@ export function getPointConnectColumns({
       header: ({ column }) => (
         <ATableColumnHeader column={column} label={t("groupConnect.table.dataType")} />
       ),
-      cell: ({ row }) => <Body2>{row.original.pointType}</Body2>,
+      cell: ({ row }) => <Body2>{row.original.pointType || EMPTY_DATA}</Body2>,
     },
 
     {
@@ -55,7 +56,7 @@ export function getPointConnectColumns({
       header: ({ column }) => (
         <ATableColumnHeader column={column} label={t("groupConnect.table.unit")} />
       ),
-      cell: ({ row }) => <Body2>{row.original.pointUnit}</Body2>,
+      cell: ({ row }) => <Body2>{row.original.pointUnit || EMPTY_DATA}</Body2>,
     },
 
     {

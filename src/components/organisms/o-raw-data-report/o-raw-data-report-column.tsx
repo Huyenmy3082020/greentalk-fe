@@ -15,10 +15,10 @@ export const getORawDataReportTableColumn = ({ t }: Props): ColumnDef<RawDataRep
       id: "select",
       header: ({ table }) => (
         <ACheckbox
-          // checked={
-          //   table.getIsAllPageRowsSelected() ||
-          //   (table.getIsSomePageRowsSelected() && "indeterminate")
-          // }
+          checked={
+            table.getIsAllPageRowsSelected() ||
+            (table.getIsSomePageRowsSelected() && "indeterminate")
+          }
           onCheckedChange={(value) => table.toggleAllPageRowsSelected(!!value)}
           aria-label="Select all"
           className="translate-y-0.5 size-5"
