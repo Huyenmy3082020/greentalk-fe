@@ -109,7 +109,7 @@
   "breadcrumb": {
     "simpleGraph": {
       "root": "簡易グラフ",
-      "simpleDemand": "デマンドグラフ簡易AP",
+      "simpleDemand": "簡易デマンド",
       "simpleDemandNoLogin": "簡易デマンド（ログインなし）"
     },
     "demandGraph": {

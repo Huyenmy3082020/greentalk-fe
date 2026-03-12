@@ -402,7 +402,7 @@
     "dayWithValue": "{{value}} ngày",
     "weekWithValue": "{{value}} tuần",
     "monthWithValue": "{{value}} tháng",
-    "yearWithValue": "{{value}} năm"
+    "yearWithValue": "Năm {{value}}"
   },
   "datePicker": {
     "selectDate": "Chọn ngày",

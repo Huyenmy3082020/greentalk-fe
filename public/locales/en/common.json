@@ -30,7 +30,7 @@
   },
   "sidebar": {
     "simpleGraph": {
-      "root": "Simple Graph",
+      "root": "Simplified Graph",
       "simpleDemand": "Simplified Demand Graph",
       "simpleDemandNoLogin": "Simplified Demand Graph"
     },
@@ -402,7 +402,7 @@
     "dayWithValue": "{{value}} Days",
     "weekWithValue": "{{value}} Weeks",
     "monthWithValue": "{{value}} Months",
-    "yearWithValue": "{{value}} Years"
+    "yearWithValue": "Year {{value}} "
   },
   "datePicker": {
     "selectDate": "Select Date",
