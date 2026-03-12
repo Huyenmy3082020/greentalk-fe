@@ -41,7 +41,7 @@ export const ODailyReportDateRange = ({ value, onChange, today }: ODailyReportDa
         onSelect={handleStartDateSelect}
         disabledDay={{ after: value.dateTo ?? today }}
         calendarProps={{ toMonth: today }}
-        classNames={{ wrapper: "flex-1 min-w-0" }}
+        classNames={{ wrapper: "flex-1 min-w-0", label: "bg-card" }}
         className="w-full"
         dateFormat="DISPLAY_WITH_WEEKDAY"
       />
@@ -57,7 +57,7 @@ export const ODailyReportDateRange = ({ value, onChange, today }: ODailyReportDa
           after: today,
         }}
         calendarProps={{ toMonth: today }}
-        classNames={{ wrapper: "flex-1 min-w-0" }}
+        classNames={{ wrapper: "flex-1 min-w-0", label: "bg-card" }}
         className="w-full"
         dateFormat="DISPLAY_WITH_WEEKDAY"
       />

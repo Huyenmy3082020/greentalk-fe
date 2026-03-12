@@ -1,5 +1,4 @@
-import { useQueryClient } from "@tanstack/react-query";
-import React, { useMemo } from "react";
+import React from "react";
 import { useTranslation } from "react-i18next";
 import { useLocation, useNavigate } from "react-router";
 
@@ -11,7 +10,7 @@ import type { GroupPointResponse, PointRegisterListParams } from "@/types";
 import { AButton } from "@/components/atoms/a-button";
 import { H6, Subtitle1 } from "@/components/atoms/a-typography";
 import { Card, CardContent } from "@/components/ui/card";
-import { getSearchParamValue, QUERY_KEYS, ROUTES } from "@/lib/configs";
+import { getSearchParamValue, ROUTES } from "@/lib/configs";
 import {
   usePointGroupDetailQuery,
   usePointGroupMutations,
@@ -31,14 +30,11 @@ export const OGroupPointConnect = () => {
 
   const { data: DetailPointGroup } = usePointGroupDetailQuery(Number(pointGroupId), !!pointGroupId);
 
-  const paramsCacheRegistered = useMemo(() => {
-    return {
+  const { data: dataPoint, isLoading: isLoadingDataPoint } = usePointRegisterListQuery(
+    {
       groupId: Number(pointGroupId),
       registered: true,
-    };
-  }, []);
-  const { data: dataPoint, isLoading: isLoadingDataPoint } = usePointRegisterListQuery(
-    paramsCacheRegistered,
+    },
     !!pointGroupId,
   );
 
@@ -58,7 +54,7 @@ export const OGroupPointConnect = () => {
   };
 
   React.useEffect(() => {
-    if (dataPoint.length) setRegisterData(dataPoint);
+    if (dataPoint) setRegisterData(dataPoint);
   }, [dataPoint]);
 
   const selectData = React.useMemo(() => {
@@ -81,7 +77,6 @@ export const OGroupPointConnect = () => {
     });
   };
 
-  const queryClient = useQueryClient();
   const handleRegister = async () => {
     if (!pointGroupId) return;
     const res = await registerPoints({
@@ -89,10 +84,6 @@ export const OGroupPointConnect = () => {
       pointIds: registerData.map((item) => item.pointId),
     });
     if (res) {
-      setRegisterData([]);
-      queryClient.removeQueries({
-        queryKey: QUERY_KEYS.POINT_GROUP.GET_POINT_REGISTER_LIST(paramsCacheRegistered),
-      });
       navigate(routeDirection, {
         replace: true,
       });

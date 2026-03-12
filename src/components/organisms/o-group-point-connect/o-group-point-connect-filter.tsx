@@ -67,7 +67,7 @@ export const OGroupPointConnectFilter = ({
         onChange={(value) => {
           setValueFilter({
             ...valueFilter,
-            dataTypeNumber: +value,
+            dataTypeNumber: value ? +value : undefined,
           });
         }}
         placeholder={t("groupConnect.label.dataType")}
