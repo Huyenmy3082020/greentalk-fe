@@ -2,9 +2,10 @@
 
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useQueryStates } from "nuqs";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef } from "react";
 import { useForm } from "react-hook-form";
 import { useTranslation } from "react-i18next";
+import { useLocation } from "react-router";
 
 import { mapGraphicObjectResponse } from "../o-graphic-screen/o-graphic-helper";
 import { GraphicRenderer } from "../o-graphic-screen/o-graphic-render";
@@ -23,7 +24,6 @@ import {
   useGetGraphicPointQuery,
   useGraphicListQuery,
   useGraphicQuery,
-  useRegisterGraphicMutation,
   useSaveGraphicIndexPointMutation,
 } from "@/services/hooks/use-graphic";
 import { GraphicEditMode, GraphicItemType, type GraphicSavePointIndexRequest } from "@/types";
@@ -35,18 +35,15 @@ export function OGraphicEditScreen() {
   const [params] = useQueryStates(searchParams);
   const { t } = useTranslation("graphic");
 
-  const { data } = useGraphicQuery(Number(params.grid));
+  const location = useLocation();
+  const dataRegister = location.state;
+  const graphicId = params.grid ? Number(params.grid) : dataRegister?.graphicId;
+  const { data } = useGraphicQuery(graphicId);
 
   const { data: dataGraphicList } = useGraphicListQuery({
-    graphicId: Number(params.grid),
+    graphicId: graphicId,
+    isSearch: true,
   });
-
-  const [graphicId, setGraphicId] = useState<number | null>(
-    params.grid ? Number(params.grid) : null,
-  );
-  const { create } = useRegisterGraphicMutation();
-
-  const hasCreatedRef = useRef(false);
 
   const schema = createGraphicFormSchema(t);
   const form = useForm<GraphicFormData>({
@@ -58,29 +55,6 @@ export function OGraphicEditScreen() {
     },
     mode: "onChange",
   });
-
-  useEffect(() => {
-    if (params.grid || graphicId) return;
-    if (hasCreatedRef.current) return;
-
-    hasCreatedRef.current = true;
-
-    const registerGraph = async () => {
-      const res = await create({
-        graphicName: t("newGraphicName") as string,
-      });
-
-      setGraphicId(res.graphicId);
-
-      form.reset({
-        graphicName: res?.graphicName || "",
-        displayOrder: String(res.sortNo),
-        popupEnabled: res.displayFlg === "1",
-      });
-    };
-
-    registerGraph();
-  }, [params.grid, create, t, form]);
   const hasInitRef = useRef(false);
 
   useEffect(() => {
@@ -205,10 +179,10 @@ export function OGraphicEditScreen() {
       {/* RIGHT - Control Panel */}
       <div className="flex-[0.8] flex flex-col gap-5">
         {/* Form */}
-        <OGraphicEditForm form={form} graphicId={Number(graphicId)} />
+        <OGraphicEditForm form={form} graphicId={graphicId} />
 
         {/* Action Buttons */}
-        <OGraphicEditActions graphicId={Number(graphicId)} />
+        <OGraphicEditActions graphicId={graphicId} />
 
         {/* Submit */}
         <div className="flex justify-end mt-10">

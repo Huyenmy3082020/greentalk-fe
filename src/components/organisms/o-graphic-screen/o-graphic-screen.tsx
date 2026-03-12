@@ -37,8 +37,8 @@ export function OGraphicScreen() {
     return data.map((item) => mapGraphicObjectResponse(item));
   }, [data]);
 
-  const { data: dataGraphicList } = useGraphicListQuery();
-
+  const { data: dataGraphicList } = useGraphicListQuery({ graphicId: graphicObjectId });
+  console.log("dataa", data);
   const graphicListOptions = useMemo(() => {
     if (!dataGraphicList) return [];
     return dataGraphicList.map((item) => ({
@@ -126,7 +126,6 @@ export function OGraphicScreen() {
               navigate(`${ROUTES.DASHBOARD.GRAPHIC.VIEW}?grid=${val}`);
             }}
             className="w-full"
-            classNames={{ label: "bg-white" }}
           />
         </div>
       </div>

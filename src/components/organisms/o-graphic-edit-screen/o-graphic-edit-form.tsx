@@ -1,6 +1,5 @@
 "use client";
 
-import { useEffect } from "react";
 import { Controller, type UseFormReturn } from "react-hook-form";
 import { useTranslation } from "react-i18next";
 
@@ -20,10 +19,13 @@ interface Props {
 }
 export const OGraphicEditForm = ({ form, graphicId }: Props) => {
   const { t } = useTranslation("graphic");
-  const { create, data } = useRegisterGraphicMutation();
+  const { create } = useRegisterGraphicMutation();
 
-  const handleChange = (name: keyof GraphicFormData, value: any) => {
+  const handleChange = async (name: keyof GraphicFormData, value: any) => {
     form.setValue(name, value);
+    const isValid = await form.trigger();
+
+    if (!isValid) return;
 
     const values = form.getValues();
 
@@ -31,18 +33,10 @@ export const OGraphicEditForm = ({ form, graphicId }: Props) => {
       graphicId,
       graphicName: name === "graphicName" ? value : values.graphicName,
       sortNo: Number(name === "displayOrder" ? value : values.displayOrder),
-      displayFlg: (name === "popupEnabled" ? value : values.popupEnabled) ? "1" : "0",
+      displayFlg: (name === "popupEnabled" ? value : values.popupEnabled) ? "0" : "1",
     });
   };
-  useEffect(() => {
-    if (!data) return;
 
-    form.reset({
-      graphicName: data.graphicName,
-      displayOrder: String(data.sortNo),
-      popupEnabled: data.displayFlg === "1",
-    });
-  }, [data, form]);
   return (
     <Card className="py-4 border-none">
       <CardContent className="px-4 flex flex-col">
@@ -79,6 +73,7 @@ export const OGraphicEditForm = ({ form, graphicId }: Props) => {
                   id="displayOrder"
                   label={t("editScreen.displayOrder")}
                   value={field.value}
+                  type="number"
                   aria-invalid={fieldState.invalid}
                   onChange={(e) => {
                     const value = e.target.value;

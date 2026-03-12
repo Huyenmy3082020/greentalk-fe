@@ -80,7 +80,7 @@
       "stretch": "Display the whole image while ignoring the aspect ratio"
     },
     "text": {
-      "notSelected": "No File Choosen"
+      "notSelected": "No File Chosen"
     }
   },
   "text": {
@@ -114,6 +114,9 @@
       "textMaxHeightLength": "Height must not exceed 3 characters",
       "invalidCharacter": "Text contains prohibited characters"
     }
+  },
+  "scrollText": {
+    "title": "Scroll Text"
   },
   "graphic": {
     "title": "Graph",

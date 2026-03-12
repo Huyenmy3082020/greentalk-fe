@@ -33,7 +33,7 @@ export function ScrollTextModal({ open, onClose, graphicId }: Props) {
     resolver: zodResolver(schema),
     defaultValues: {
       text: "",
-      height: "300",
+      height: "16",
       width: "500",
     },
     mode: "onChange",
@@ -142,7 +142,7 @@ export function ScrollTextModal({ open, onClose, graphicId }: Props) {
             <ASelect
               value={textSize}
               onChange={setTextSize}
-              label={t("scrollText.label.textSize")}
+              label={t("text.label.textSize")}
               options={TEXT_SIZE_OPTIONS}
             />
 
@@ -154,7 +154,7 @@ export function ScrollTextModal({ open, onClose, graphicId }: Props) {
         <div className="grid grid-cols-[auto_1px_auto] items-center">
           <div className="flex flex-col gap-1 pr-4">
             <ASelect
-              label={t("scrollText.label.textColor")}
+              label={t("text.label.textColor")}
               value={textColor}
               onChange={setTextColor}
               options={COLOR_OPTIONS}
@@ -164,19 +164,19 @@ export function ScrollTextModal({ open, onClose, graphicId }: Props) {
           <div className="w-px bg-gray-300 self-stretch" />
 
           <div className="flex flex-col gap-1 pl-4">
-            <span className="text-sm font-bold">{t("scrollText.label.textType")}</span>
+            <span className="text-sm font-bold">{t("text.label.textType")}</span>
 
             <div className="flex items-center gap-6 pt-2">
               <ACheckbox
                 checked={bold}
                 onCheckedChange={() => setBold(!bold)}
-                label={t("scrollText.label.bold")}
+                label={t("text.label.bold")}
               />
 
               <ACheckbox
                 checked={italic}
                 onCheckedChange={() => setItalic(!italic)}
-                label={t("scrollText.label.italic")}
+                label={t("text.label.italic")}
               />
             </div>
           </div>
@@ -184,12 +184,12 @@ export function ScrollTextModal({ open, onClose, graphicId }: Props) {
 
         {/* background */}
         <AExpandableSetting
-          title={t("scrollText.label.backgroundFill")}
+          title={t("text.label.backgroundFill")}
           checked={fill}
           onCheckedChange={setFill}
         >
           <ASelect
-            label={t("scrollText.label.backgroundColor")}
+            label={t("text.label.backgroundColor")}
             value={backgroundColor}
             onChange={setBackgroundColor}
             options={COLOR_OPTIONS}
@@ -201,13 +201,13 @@ export function ScrollTextModal({ open, onClose, graphicId }: Props) {
 
         {/* border */}
         <AExpandableSetting
-          title={t("scrollText.label.border")}
+          title={t("text.label.border")}
           checked={border}
           onCheckedChange={setBorder}
         >
           <div className="grid grid-cols-[1fr_auto_1fr] gap-6 items-center">
             <ASelect
-              label={t("scrollText.label.borderColor")}
+              label={t("text.label.borderColor")}
               value={borderColor}
               onChange={setBorderColor}
               options={COLOR_OPTIONS}
@@ -219,19 +219,19 @@ export function ScrollTextModal({ open, onClose, graphicId }: Props) {
             <div className="w-px bg-gray-300 self-stretch" />
 
             <ASelect
-              label={t("scrollText.label.borderType")}
+              label={t("text.label.borderType")}
               value={borderType}
               onChange={setBorderType}
               options={[
-                { label: t("scrollText.label.borderTypes.solid"), value: "1" },
-                { label: t("scrollText.label.borderTypes.dashed"), value: "2" },
+                { label: t("text.label.borderTypes.solid"), value: "1" },
+                { label: t("text.label.borderTypes.dashed"), value: "2" },
               ]}
             />
           </div>
         </AExpandableSetting>
 
         {/* scroll width */}
-        <div className="flex items-end gap-2">
+        <div className="flex items-center gap-2">
           <Controller
             name="width"
             control={form.control}
@@ -249,12 +249,12 @@ export function ScrollTextModal({ open, onClose, graphicId }: Props) {
               </AField>
             )}
           />
-          <span className="text-sm pb-1">px</span>
+          <span className="text-sm">px</span>
         </div>
 
         {/* height */}
         <AExpandableSetting
-          title={t("scrollText.label.sizeSpecification")}
+          title={t("text.label.sizeSpecification")}
           checked={size}
           onCheckedChange={setSize}
         >
@@ -264,13 +264,13 @@ export function ScrollTextModal({ open, onClose, graphicId }: Props) {
             render={({ field, fieldState }) => (
               <AField data-invalid={fieldState.invalid}>
                 <AInput
-                  label={t("text.label.height")}
+                  label={t("text.label.sizeSpecification")}
                   type="number"
                   value={field.value}
                   aria-invalid={fieldState.invalid}
                   onChange={(e) => field.onChange(e.target.value)}
                   classNames={{
-                    label: "bg-[#F8FAFC]",
+                    label: "bg-[#FAFAFA]",
                   }}
                 />
 

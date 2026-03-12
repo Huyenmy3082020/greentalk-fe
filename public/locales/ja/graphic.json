@@ -21,7 +21,7 @@
   },
   "button": {
     "template": "テンプレート一覧",
-    "newRegistration": "規登録"
+    "newRegistration": "新規登録"
   },
   "search": {
     "placeholder": "グラフィック名称"
@@ -104,8 +104,8 @@
       "height": "高さ",
       "linkSetting": "リンク設定",
       "borderTypes": {
-        "solid": "本線",
-        "dashed": "本線"
+        "solid": "一本線",
+        "dashed": "二本線"
       }
     },
 
@@ -116,28 +116,9 @@
       "invalidCharacter": "テキストに禁則文字を含んでいます。"
     }
   },
+
   "scrollText": {
-    "title": "スクロールテキスト",
-    "label": {
-      "text": "テキスト",
-      "textSize": "文字サイズ",
-      "textColor": "文字色",
-      "textType": "文字種類",
-      "bold": "太字",
-      "italic": "斜体",
-      "backgroundFill": "背景塗りつぶし",
-      "backgroundColor": "背景色",
-      "border": "ボーダー",
-      "borderColor": "ボーダー色",
-      "borderType": "ボーダー種類",
-      "scrollWidth": "スクロール幅",
-      "sizeSpecification": "サイズ指定",
-      "height": "高さ",
-      "borderTypes": {
-        "solid": "本線",
-        "dashed": "本線"
-      }
-    }
+    "title": "スクロールテキスト"
   },
   "graphic": {
     "title": "グラフ",

@@ -162,14 +162,14 @@ export function TextModal({ open, onClose, graphicId }: Props) {
             )}
           />
 
-          <div className="flex items-start gap-2 ">
+          <div className="flex items-center gap-2 ">
             <ASelect
               label={t("text.label.textSize")}
               value={textSize}
               onChange={setTextSize}
               options={TEXT_SIZE_OPTIONS}
             />
-            <span className="text-sm pt-2">px</span>
+            <span className="text-sm ">px</span>
           </div>
         </div>
 
@@ -191,7 +191,7 @@ export function TextModal({ open, onClose, graphicId }: Props) {
           <div className="flex flex-col gap-1">
             <span className="text-sm font-bold ">{t("text.label.textType")}</span>
 
-            <div className="flex items-center gap-6 pt-2">
+            <div className=" gap-6 pt-2">
               <ACheckbox
                 checked={bold}
                 onCheckedChange={() => setBold(!bold)}
@@ -268,8 +268,8 @@ export function TextModal({ open, onClose, graphicId }: Props) {
           checked={border}
           onCheckedChange={setBorder}
         >
-          <div className="flex items-end gap-8 ]">
-            <div className="flex flex-col    w-full ">
+          <div className="flex items-end gap-8 ">
+            <div className="flex flex-col  w-full ">
               <ASelect
                 label={t("text.label.borderColor")}
                 value={borderColor}

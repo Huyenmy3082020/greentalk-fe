@@ -1,16 +1,27 @@
 "use client";
 
+import { zodResolver } from "@hookform/resolvers/zod";
 import { useMemo, useState } from "react";
+import { Controller, useForm } from "react-hook-form";
 import { useTranslation } from "react-i18next";
 
+import { getTimeOptions } from "./o-graphic-screen-popup-helper";
 import { AGenericModal } from "./o-graphic-screen-popup-render";
+import { createTextSchema, type TextFormData } from "./o-graphic-text-schema";
 
 import type { AMultiSelectOption } from "@/components/atoms/a-multi-select";
 
 import { AButton } from "@/components/atoms/a-button";
+import { AField, AFieldError } from "@/components/atoms/a-field";
 import { AInput } from "@/components/atoms/a-input";
 import { ASelect } from "@/components/atoms/a-select";
-import { useGraphicListGraphQuery } from "@/services/hooks/use-graphic";
+import {
+  useGraphicLinkMasterQuery,
+  useGraphicListGraphQuery,
+  usePointGraphQuery,
+  usePointGraphUnitQuery,
+  useSaveGraphicObjectMutation,
+} from "@/services/hooks/use-graphic";
 
 interface Props {
   open: boolean;
@@ -18,12 +29,11 @@ interface Props {
   graphicId: number;
 }
 
-export function GraphModal({ open, onClose }: Props) {
+export function GraphModal({ open, onClose, graphicId }: Props) {
   const { t } = useTranslation("graphic");
 
   const { data } = useGraphicListGraphQuery(open);
 
-  /* graph type */
   const graphList: AMultiSelectOption[] = useMemo(() => {
     return (
       data?.map((item) => ({
@@ -32,76 +42,105 @@ export function GraphModal({ open, onClose }: Props) {
       })) ?? []
     );
   }, [data]);
-  // const { data: dataLinkMaster } = useGraphicLinkMasterQuery({ graphicId }, open);
+  const { data: dataLinkMaster } = useGraphicLinkMasterQuery({ graphicId }, open);
 
-  // const linkMaster: AMultiSelectOption[] = useMemo(() => {
-  //   return (
-  //     dataLinkMaster?.map((item) => {
-  //       if (item.menuItemId === null) {
-  //         return {
-  //           value: item.graphicId.toString(),
-  //           label: item.graphicName,
-  //         };
-  //       }
+  const linkMaster: AMultiSelectOption[] = useMemo(() => {
+    return (
+      dataLinkMaster?.map((item) => {
+        if (item.menuItemId === null) {
+          return {
+            value: item.linkId.toString(),
+            label: item.graphicName,
+          };
+        }
 
-  //       return {
-  //         value: item.menuItemId.toString(),
-  //         label: item.menuItemName,
-  //       };
-  //     }) ?? []
-  //   );
-  // }, [dataLinkMaster]);
+        return {
+          value: item.linkId.toString(),
+          label: item.menuItemName,
+        };
+      }) ?? []
+    );
+  }, [dataLinkMaster]);
+  const [graphType, setGraphType] = useState<number>(0);
+  const [pointId, setPointId] = useState<number>(0);
+  const { data: dataPointGraph } = usePointGraphQuery(graphType, open && !!graphType);
+  const { data: dataPointGraphUnit } = usePointGraphUnitQuery(graphType, pointId, !!pointId);
 
-  const [graphType, setGraphType] = useState<string | undefined>();
+  const unitOptions: AMultiSelectOption[] = useMemo(() => {
+    return (
+      dataPointGraphUnit?.map((item) => ({
+        label: item.pointName,
+        value: item.pointId.toString(),
+      })) ?? []
+    );
+  }, [dataPointGraphUnit]);
+  const pointOptions: AMultiSelectOption[] = useMemo(() => {
+    return (
+      dataPointGraph?.map((item) => ({
+        label: item.pointName,
+        value: item.pointId.toString(),
+      })) ?? []
+    );
+  }, [dataPointGraph]);
 
-  /* width height */
-  const [width, setWidth] = useState("500");
-  const [height, setHeight] = useState("500");
+  const isTimeGraph = graphType === 3 || graphType === 4 || graphType === 5;
 
-  /* link */
-  const [link, setLink] = useState<string>();
+  const [point1, setPoint1] = useState("-1");
+  const [point2, setPoint2] = useState("-1");
+  const [point3, setPoint3] = useState("-1");
+  const [point4, setPoint4] = useState("-1");
+  const [point5, setPoint5] = useState("-1");
 
-  /* point + time state */
-  const [points, setPoints] = useState([
-    { point: "", time: "now" },
-    { point: "", time: "1m" },
-    { point: "", time: "3m" },
-    { point: "", time: "6m" },
-    { point: "", time: "1y" },
-  ]);
+  const [time1, setTime1] = useState("-1");
+  const [time2, setTime2] = useState("-1");
+  const [time3, setTime3] = useState("-1");
+  const [time4, setTime4] = useState("-1");
+  const [time5, setTime5] = useState("-1");
+  // useEffect(() => {
+  //   if (graphList.length > 0 && graphType === 0) {
+  //     setGraphType(Number(graphList[0].value));
+  //   }
+  // }, [graphList]);
+  const [linkSetting, setLinkSetting] = useState<string | null>(null);
 
-  const isTimeGraph = graphType === "1";
+  const { saveGraphicObject } = useSaveGraphicObjectMutation();
 
-  const timeOptions = [
-    { label: t("graphic.timeOptions.now"), value: "now" },
-    { label: t("graphic.timeOptions.day1"), value: "1d" },
-    { label: t("graphic.timeOptions.week1"), value: "1w" },
-    { label: t("graphic.timeOptions.month1"), value: "1m" },
-    { label: t("graphic.timeOptions.month3"), value: "3m" },
-    { label: t("graphic.timeOptions.halfYear"), value: "6m" },
-    { label: t("graphic.timeOptions.year1"), value: "1y" },
-    { label: t("graphic.timeOptions.year2"), value: "2y" },
-    { label: t("graphic.timeOptions.year3"), value: "3y" },
-    { label: t("graphic.timeOptions.year4"), value: "4y" },
-    { label: t("graphic.timeOptions.year5"), value: "5y" },
-  ];
+  const timeOptions = useMemo(() => getTimeOptions(graphType, t), [graphType, t]);
+  const schema = createTextSchema(t);
 
-  const handlePointChange = (index: number, value: string) => {
-    setPoints((prev) => {
-      const next = [...prev];
-      next[index].point = value;
-      return next;
+  const form = useForm<TextFormData>({
+    resolver: zodResolver(schema),
+    defaultValues: {
+      width: "300",
+      height: "250",
+    },
+    mode: "onChange",
+  });
+
+  const handleSubmit = form.handleSubmit(async (formData) => {
+    await saveGraphicObject({
+      graphicItemId: 4,
+      graphicId: graphicId,
+      graphId: Number(graphType),
+      width: Number(formData.width),
+      height: Number(formData.height),
+
+      pointId1: Number(point1),
+      pointId2: Number(point2),
+      pointId3: Number(point3),
+      pointId4: Number(point4),
+      pointId5: Number(point5),
+
+      pointDate1: Number(time1),
+      pointDate2: Number(time2),
+      pointDate3: Number(time3),
+      pointDate4: Number(time4),
+      pointDate5: Number(time5),
+      linkId: linkSetting ? Number(linkSetting) : undefined,
     });
-  };
 
-  const handleTimeChange = (index: number, value: string) => {
-    setPoints((prev) => {
-      const next = [...prev];
-      next[index].time = value;
-      return next;
-    });
-  };
-
+    onClose();
+  });
   return (
     <AGenericModal
       open={open}
@@ -113,7 +152,7 @@ export function GraphModal({ open, onClose }: Props) {
             {t("graphic.button.cancel")}
           </AButton>
 
-          <AButton>{t("graphic.button.save")}</AButton>
+          <AButton onClick={handleSubmit}>{t("graphic.button.save")}</AButton>
         </>
       }
     >
@@ -121,27 +160,51 @@ export function GraphModal({ open, onClose }: Props) {
         {/* graph type */}
         <ASelect
           label={t("graphic.label.graphType")}
-          value={graphType}
-          onChange={(v) => setGraphType(v)}
+          value={graphType.toString()}
+          onChange={(v) => setGraphType(Number(v))}
           options={graphList}
         />
 
         {/* width height */}
         <div className="grid grid-cols-2 gap-6">
-          <div className="flex items-end gap-2">
-            <AInput
-              label={t("graphic.label.graphWidth")}
-              value={width}
-              onChange={(e) => setWidth(e.target.value)}
+          <div className="flex items-end gap-2 min-h-[72px]">
+            <Controller
+              name="width"
+              control={form.control}
+              render={({ field, fieldState }) => (
+                <AField data-invalid={fieldState.invalid}>
+                  <AInput
+                    label={t("text.label.width")}
+                    type="number"
+                    value={field.value}
+                    aria-invalid={fieldState.invalid}
+                    onChange={(e) => field.onChange(e.target.value)}
+                  />
+
+                  {fieldState.invalid && <AFieldError errors={[fieldState.error]} />}
+                </AField>
+              )}
             />
             <span className="text-sm pb-1">px</span>
           </div>
 
-          <div className="flex items-end gap-2">
-            <AInput
-              label={t("graphic.label.graphHeight")}
-              value={height}
-              onChange={(e) => setHeight(e.target.value)}
+          <div className="flex items-end gap-2 min-h-[72px]">
+            <Controller
+              name="height"
+              control={form.control}
+              render={({ field, fieldState }) => (
+                <AField data-invalid={fieldState.invalid}>
+                  <AInput
+                    label={t("text.label.height")}
+                    type="number"
+                    value={field.value}
+                    aria-invalid={fieldState.invalid}
+                    onChange={(e) => field.onChange(e.target.value)}
+                  />
+
+                  {fieldState.invalid && <AFieldError errors={[fieldState.error]} />}
+                </AField>
+              )}
             />
             <span className="text-sm pb-1">px</span>
           </div>
@@ -154,43 +217,113 @@ export function GraphModal({ open, onClose }: Props) {
             <div className="w-px bg-gray-300" />
 
             <div className="flex flex-col gap-4">
-              {points.map((item, index) => (
-                <div
-                  key={index}
-                  className={`grid ${isTimeGraph ? "grid-cols-2" : "grid-cols-1"} gap-4`}
-                >
-                  <ASelect
-                    label={t(`graphic.label.point${index + 1}`)}
-                    value={item.point}
-                    onChange={(v) => handlePointChange(index, v)}
-                    options={[
-                      {
-                        label: t(`graphic.label.point${index + 1}`),
-                        value: `p${index + 1}`,
-                      },
-                    ]}
-                  />
+              {/* point1 */}
+              <div className={`grid ${isTimeGraph ? "grid-cols-2" : "grid-cols-1"} gap-4`}>
+                <ASelect
+                  label={t("graphic.label.point1")}
+                  value={point1}
+                  onChange={(v) => {
+                    setPoint1(v);
+                    setPointId(Number(v));
+                  }}
+                  options={pointOptions}
+                />
 
-                  {isTimeGraph && (
-                    <ASelect
-                      label={t("graphic.label.time")}
-                      value={item.time}
-                      onChange={(v) => handleTimeChange(index, v)}
-                      options={timeOptions}
-                    />
-                  )}
-                </div>
-              ))}
+                {isTimeGraph && (
+                  <ASelect
+                    label={t("graphic.label.time")}
+                    value={time1}
+                    onChange={(v) => setTime1(v)}
+                    options={timeOptions}
+                  />
+                )}
+              </div>
+
+              {/* point2 */}
+              <div className={`grid ${isTimeGraph ? "grid-cols-2" : "grid-cols-1"} gap-4`}>
+                <ASelect
+                  label={t("graphic.label.point2")}
+                  value={point2}
+                  onChange={(v) => setPoint2(v)}
+                  options={unitOptions}
+                />
+
+                {isTimeGraph && (
+                  <ASelect
+                    label={t("graphic.label.time")}
+                    value={time2}
+                    onChange={(v) => setTime2(v)}
+                    options={timeOptions}
+                  />
+                )}
+              </div>
+
+              {/* point3 */}
+              <div className={`grid ${isTimeGraph ? "grid-cols-2" : "grid-cols-1"} gap-4`}>
+                <ASelect
+                  label={t("graphic.label.point3")}
+                  value={point3}
+                  onChange={(v) => setPoint3(v)}
+                  options={unitOptions}
+                />
+
+                {isTimeGraph && (
+                  <ASelect
+                    label={t("graphic.label.time")}
+                    value={time3}
+                    onChange={(v) => setTime3(v)}
+                    options={timeOptions}
+                  />
+                )}
+              </div>
+
+              {/* point4 */}
+              <div className={`grid ${isTimeGraph ? "grid-cols-2" : "grid-cols-1"} gap-4`}>
+                <ASelect
+                  label={t("graphic.label.point4")}
+                  value={point4}
+                  onChange={(v) => setPoint4(v)}
+                  options={unitOptions}
+                />
+
+                {isTimeGraph && (
+                  <ASelect
+                    label={t("graphic.label.time")}
+                    value={time4}
+                    onChange={(v) => setTime4(v)}
+                    options={timeOptions}
+                  />
+                )}
+              </div>
+
+              {/* point5 */}
+              <div className={`grid ${isTimeGraph ? "grid-cols-2" : "grid-cols-1"} gap-4`}>
+                <ASelect
+                  label={t("graphic.label.point5")}
+                  value={point5}
+                  onChange={(v) => setPoint5(v)}
+                  options={unitOptions}
+                />
+
+                {isTimeGraph && (
+                  <ASelect
+                    label={t("graphic.label.time")}
+                    value={time5}
+                    onChange={(v) => setTime5(v)}
+                    options={timeOptions}
+                  />
+                )}
+              </div>
             </div>
           </div>
         </div>
 
         {/* link */}
         <ASelect
-          label={t("graphic.label.link")}
-          value={link}
-          onChange={(v) => setLink(v)}
-          // options={linkMaster}
+          label={t("text.label.linkSetting")}
+          value={linkSetting}
+          onChange={(v) => setLinkSetting(v)}
+          options={linkMaster}
         />
       </div>
     </AGenericModal>

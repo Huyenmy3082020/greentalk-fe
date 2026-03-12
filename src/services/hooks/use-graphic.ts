@@ -17,7 +17,6 @@ import type {
   GraphicRegisterRequest,
   GraphicSaveObjectRequest,
   GraphicSavePointIndexRequest,
-  GraphicSaveRequest,
   GraphicUpdateStackOrder,
   PointGraphResponse,
 } from "@/types";
@@ -34,6 +33,7 @@ export function useGraphicQuery(graphicId: number) {
     staleTime: Infinity,
     refetchInterval: REFRESH_INTERVAL_MS,
     refetchIntervalInBackground: true,
+    enabled: !!graphicId,
   });
 
   return {
@@ -230,15 +230,12 @@ export const useSaveGraphicIndexPointMutation = () => {
   };
 };
 export const useDeleteGraphicItemMutation = () => {
-  const invalidateGraphicList = async (graphicId: number) => {
-    await queryClient.invalidateQueries({
-      queryKey: [QUERY_KEYS.GRAPHIC.CREATE_GRAPH, graphicId],
-    });
-  };
   const deleteGraphic = useMutation({
     mutationFn: (payload: GraphicDeleteItemRequest) => graphicService.deleteGraphicItem(payload),
     onSuccess: (_, variables) => {
-      invalidateGraphicList(variables.graphicId);
+      queryClient.invalidateQueries({
+        queryKey: QUERY_KEYS.GRAPHIC.GET_GRAPH(Number(variables?.graphicId)),
+      });
     },
     onError: (error: AppError) => {
       handleError(error, true);
@@ -262,29 +259,15 @@ export const useGraphicUpdateStackOrderMutation = () => {
     updateStackOrder: updateStackOrder.mutateAsync,
   };
 };
-export const useSaveGraphicMutation = () => {
-  const saveGraphic = useMutation({
-    mutationFn: (payload: GraphicSaveRequest) => graphicService.saveGraphic(payload),
-
-    onError: (error: AppError) => {
-      handleError(error, true);
-    },
-  });
-
-  return {
-    saveGraphic: saveGraphic.mutateAsync,
-  };
-};
 
 export const useSaveGraphicObjectMutation = () => {
   const queryClient = useQueryClient();
 
   const saveGraphicObject = useMutation({
     mutationFn: (payload: GraphicSaveObjectRequest) => graphicService.saveGraphicObject(payload),
-
     onSuccess: async (_data, variables) => {
       await queryClient.invalidateQueries({
-        queryKey: QUERY_KEYS.GRAPHIC.GET_GRAPH(variables.graphicId),
+        queryKey: QUERY_KEYS.GRAPHIC.GET_GRAPH(Number(variables.graphicId)),
       });
       notification.success(_data?.message);
     },
@@ -348,7 +331,7 @@ export function usePointGraphQuery(graphId: number, enabled?: boolean) {
 }
 export function usePointGraphUnitQuery(graphId: number, pointId: number, enabled?: boolean) {
   const query = useQuery<PointGraphResponse>({
-    queryKey: QUERY_KEYS.GRAPHIC.POINT_GRAPH(graphId),
+    queryKey: QUERY_KEYS.GRAPHIC.POINT_GRAPH_UNIT(graphId, pointId),
     queryFn: () => graphicService.getListPointUnitGraph(graphId, pointId),
     enabled,
   });
