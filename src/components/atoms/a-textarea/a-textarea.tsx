@@ -18,7 +18,7 @@ export const textareaVariants = cva(
     "w-full min-w-0 rounded-md border bg-transparent",
     "shadow-xs",
     "transition-[color,box-shadow] outline-none",
-    "disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:border-input",
+    "disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 disabled:bg-gray-100 disabled:hover:border-input",
     "md:text-sm",
     "focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-[2px]",
     "aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40",

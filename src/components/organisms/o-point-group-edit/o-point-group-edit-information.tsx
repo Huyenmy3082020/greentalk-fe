@@ -8,22 +8,28 @@ import type { GroupMasterResponse, PointGroupTreeData, PointInfoResponse } from 
 
 import { AButton } from "@/components/atoms/a-button";
 import { Content1, H6 } from "@/components/atoms/a-typography";
-import { ROUTES } from "@/lib/configs";
+import { ROUTES, serializeUrl } from "@/lib/configs";
 import { usePointGroupSubGroupListQuery, usePointGroupSubPointListQuery } from "@/services/hooks";
 
 export const OPointGroupInformation = ({
   pointGroupId,
   canEdit,
+  isPointMainDefault,
 }: {
   pointGroupId: string;
   canEdit: boolean;
+  isPointMainDefault: boolean;
 }) => {
   const { t } = useTranslation("point-group");
 
   const navigate = useNavigate();
 
   const handleOnConnect = () => {
-    navigate(ROUTES.DASHBOARD.UTILITY.POINT_GROUP_CONNECT);
+    navigate(
+      serializeUrl(ROUTES.DASHBOARD.UTILITY.POINT_GROUP_CONNECT, {
+        gid: String(pointGroupId),
+      }),
+    );
   };
   const { data: dataGroup, isLoading: isLoadingGroup } = usePointGroupSubGroupListQuery(
     Number(pointGroupId || 0),
@@ -66,7 +72,7 @@ export const OPointGroupInformation = ({
       <div className="flex items-center  justify-between">
         <Content1 className="text-secondary-foreground">{t("information.description")}</Content1>
 
-        {canEdit && (
+        {canEdit && !isPointMainDefault && (
           <AButton
             type="button"
             variant="outline"

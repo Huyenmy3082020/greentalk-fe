@@ -150,7 +150,11 @@ export const OPointGroupForm = () => {
         </Card>
 
         {mode === PointGroupEditMod.EDIT && pointGroupId && (
-          <OPointGroupInformation canEdit={canEdit} pointGroupId={pointGroupId} />
+          <OPointGroupInformation
+            canEdit={canEdit}
+            pointGroupId={pointGroupId}
+            isPointMainDefault={isPointMainDefault}
+          />
         )}
 
         <OPointGroupActions

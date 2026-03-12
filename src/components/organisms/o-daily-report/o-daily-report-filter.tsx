@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useState } from "react";
 import { useTranslation } from "react-i18next";
 
 import type { ASelectOption } from "@/components/atoms/a-select/a-select.types";
@@ -28,14 +28,17 @@ export const ODailyReportFilter = ({ filter, setFilter, isLoading }: ODailyRepor
     );
   }, [pointGroups]);
   const { t } = useTranslation(["alarm", "common"]);
-  const handleFilter = () => {};
+  const [valueSelect, setValueSelect] = useState(filter.groupId);
+  const handleFilter = () => {
+    setFilter({ ...filter, groupId: valueSelect });
+  };
   return (
     <div className="flex gap-2">
       <ASelect
         id="group"
         placeholder={t("alarm:group")}
-        value={filter.groupId}
-        onChange={(value) => setFilter({ ...filter, groupId: value })}
+        value={valueSelect}
+        onChange={setValueSelect}
         options={pointGroupOptions}
         clearable
         classNames={{
