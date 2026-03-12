@@ -219,6 +219,8 @@ export const usePointRegisterListQuery = (params: PointRegisterListParams, enabl
     queryKey: QUERY_KEYS.POINT_GROUP.GET_POINT_REGISTER_LIST(params),
     queryFn: () => pointGroupService.getPointRegisterList(params),
     enabled,
+    refetchOnMount: "always",
+    staleTime: 0,
   });
 
   return {
