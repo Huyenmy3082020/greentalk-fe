@@ -8,7 +8,12 @@ import { DetailRow } from "./o-detail-row ";
 import { AField, AFieldError } from "@/components/atoms/a-field";
 import { ASelect } from "@/components/atoms/a-select/a-select";
 import { usePointGroupMainGroupsQuery, usePointGroupUpperGroupsQuery } from "@/services/hooks";
-import { PointGroupEditMod, type PointGroupEditModType, type PointGroupFormData } from "@/types";
+import {
+  GroupTypeValue,
+  PointGroupEditMod,
+  type PointGroupEditModType,
+  type PointGroupFormData,
+} from "@/types";
 
 interface OPointGroupParentSelectProps {
   form: UseFormReturn<PointGroupFormData>;
@@ -30,7 +35,7 @@ export const OPointGroupParentSelect = ({
 
   const mainGroupId = form.watch("mainGroupId");
   const parentGroupId = form.watch("parentGroupId");
-
+  const groupTypeValue = form.watch("groupType");
   const { data: upperGroups } = usePointGroupUpperGroupsQuery(
     {
       mainGroupId: mainGroupId ? +mainGroupId : undefined,
@@ -78,12 +83,22 @@ export const OPointGroupParentSelect = ({
   );
 
   if (!canEdit) {
+    if (groupTypeValue === GroupTypeValue.MAIN) return <></>;
     return (
       <>
-        <DetailRow label={`${t("fields.mainGroup")}:`} value={form.watch("mainGroupId")} />
+        <DetailRow
+          label={`${t("fields.mainGroup")}:`}
+          value={
+            form.watch("mainGroupId") &&
+            groupOptions.find((item) => item.value === form.watch("mainGroupId"))?.label
+          }
+        />
         <DetailRow
           label={`${t("fields.parentGroup")}:`}
-          value={form.watch("parentGroupId")}
+          value={
+            form.watch("parentGroupId") &&
+            upperGroupsOptions.find((item) => item.value === parentGroupId)?.label
+          }
           showDivider={false}
         />
       </>
