@@ -51,13 +51,18 @@ export function ODailyReportExport({ selectedRows }: { selectedRows: DailyReport
 
   const handleDownload = async () => {
     try {
+      const isDailyOff = valueExport.outputDaily === 0;
+      const isMonthlyOff = valueExport.outputMonthly === 0;
+      const isAnnualOff = valueExport.outputAnnual === 0;
       if (!selectedRows.length) {
         notification.warning(t("validation.selectPoints"));
         return;
       }
-      const isDailyOff = valueExport.outputDaily === 0;
-      const isMonthlyOff = valueExport.outputMonthly === 0;
-      const isAnnualOff = valueExport.outputAnnual === 0;
+
+      if (isDailyOff && isMonthlyOff && isAnnualOff) {
+        notification.warning(t("validation.report"));
+        return;
+      }
       const downloadFilter: DailyReportExportValueParams = {
         ...valueExport,
         pointIds: selectedRows.map((item) => item.pointId),
