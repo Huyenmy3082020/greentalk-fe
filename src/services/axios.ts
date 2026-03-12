@@ -5,62 +5,62 @@ import axios, {
   AxiosError,
 } from "axios";
 
+import { handleForbidden, handleServerError, handleSessionExpired } from "../lib/http-handler";
+
 import type { ApiResponse } from "@/types";
 
-import { API_ENDPOINTS, ENV, ROUTES, STORAGE_KEYS } from "@/lib/configs";
-import { handleError } from "@/lib/error-handler";
+import { API_ENDPOINTS, ENV } from "@/lib/configs";
 import i18n from "@/lib/i18n";
-import { router } from "@/providers/router";
-import { useAuthStore, storeRegistry } from "@/stores";
 
-/** Extended config để track retry status */
+// ============================================
+// Types
+// ============================================
+
+/**
+ * Extended config for internal interceptor use only.
+ * Not exposed to callers.
+ */
 interface CustomAxiosRequestConfig extends InternalAxiosRequestConfig {
   _retry?: boolean;
-  /**
-   * Skip 401 refresh-token handling for this request.
-   * Used for refresh-token endpoint itself to avoid deadlock/loop.
-   */
   _skipAuthRefresh?: boolean;
   _requestAbortController?: AbortController;
 }
 
-/** Queue item cho pending requests khi đang refresh token */
+/**
+ * Public request config — extends AxiosRequestConfig with project-specific fields.
+ * Use this type in all HTTP helper methods and any caller code that needs
+ * to pass custom options (e.g. _skipAuthRefresh).
+ */
+export interface RequestConfig extends AxiosRequestConfig {
+  /**
+   * Skip 401 refresh-token handling for this request.
+   * Used internally for the refresh-token endpoint itself to avoid deadlock,
+   * but can also be set by callers that manage their own auth retry logic.
+   */
+  _skipAuthRefresh?: boolean;
+}
+
 interface QueueItem {
   resolve: () => void;
   reject: (error: AxiosError) => void;
 }
 
 // ============================================
-// Token Refresh Queue Management
+// Request Cancellation
 // ============================================
 
-/** FFlag to track token refresh status */
-let isRefreshing = false;
-let isHandlingSessionTimeout = false;
-
-/** Queue contains requests waiting for token refresh */
-let failedQueue: QueueItem[] = [];
 const activeAbortControllers = new Set<AbortController>();
 
-/**
- * Process the queue after the token refresh is completed
- * @param error - Error if refresh failed, null if successful
- */
-const processQueue = (error: AxiosError | null): void => {
-  failedQueue.forEach((prom) => {
-    if (error) {
-      prom.reject(error);
-    } else {
-      prom.resolve();
-    }
-  });
+export const abortAllRequests = () => {
+  activeAbortControllers.forEach((c) => c.abort());
+  activeAbortControllers.clear();
 
-  // Clear queue after processing
-  failedQueue = [];
+  if (failedQueue.length > 0) {
+    processQueue(new AxiosError("Request canceled", "ERR_CANCELED"));
+  }
+
+  isRefreshing = false;
 };
-
-const isRequestCanceled = (error: unknown): error is AxiosError =>
-  axios.isAxiosError(error) && error.code === "ECONNABORTED";
 
 const clearAbortController = (config?: CustomAxiosRequestConfig) => {
   const controller = config?._requestAbortController;
@@ -69,64 +69,55 @@ const clearAbortController = (config?: CustomAxiosRequestConfig) => {
   delete config._requestAbortController;
 };
 
-export const abortAllRequests = () => {
-  activeAbortControllers.forEach((controller) => {
-    controller.abort();
-  });
-  activeAbortControllers.clear();
+// ============================================
+// Token Refresh Queue
+// ============================================
 
-  if (failedQueue.length > 0) {
-    processQueue(new AxiosError("Request canceled due to logout", "ERR_CANCELED"));
-  }
+let isRefreshing = false;
+let failedQueue: QueueItem[] = [];
 
-  isRefreshing = false;
+const processQueue = (error: AxiosError | null): void => {
+  failedQueue.forEach((item) => (error ? item.reject(error) : item.resolve()));
+  failedQueue = [];
 };
 
-/** Get current language to send with requests; fallback to i18n fallbackLng */
+// ============================================
+// Helpers
+// ============================================
+
+export const isRequestAborted = (error: unknown): error is AxiosError =>
+  axios.isAxiosError(error) && error.code === "ERR_CANCELED";
+
+export const isRequestTimeout = (error: unknown): error is AxiosError =>
+  axios.isAxiosError(error) && error.code === "ECONNABORTED";
+
 const getAcceptLanguage = () => i18n.resolvedLanguage ?? i18n.language ?? "ja";
 
-const toAbsoluteApiUrl = (path: string) => {
-  if (/^https?:\/\//i.test(path)) return path;
-
-  const normalizedBaseUrl = ENV.VITE_API_URL.replace(/\/+$/, "");
-  const normalizedPath = path.startsWith("/") ? path : `/${path}`;
-
-  return `${normalizedBaseUrl}${normalizedPath}`;
+/**
+ * Clone a request config for retry, stripping the old signal and
+ * AbortController so the request interceptor creates fresh ones.
+ */
+const cloneConfigForRetry = (config: CustomAxiosRequestConfig): CustomAxiosRequestConfig => {
+  const clone = { ...config };
+  delete clone.signal;
+  delete clone._requestAbortController;
+  return clone;
 };
 
-const handleSessionTimeout = async () => {
-  if (isHandlingSessionTimeout) return;
-  isHandlingSessionTimeout = true;
-
-  // Clear local session first to stop all ongoing/re-triggered API calls.
-  abortAllRequests();
-  storeRegistry.reset(STORAGE_KEYS.AUTH_STORAGE);
-
-  try {
-    await axios.post(toAbsoluteApiUrl(API_ENDPOINTS.AUTH.LOGOUT), undefined, {
-      withCredentials: true,
-      timeout: 10000,
-      headers: {
-        "Content-Type": "application/json",
-        "Accept-Language": getAcceptLanguage(),
-      },
-    });
-  } catch {
-    // Ignore backend logout failure: local logout is already done.
-  } finally {
-    storeRegistry.resetAllExcept([STORAGE_KEYS.AUTH_STORAGE]);
-    router.navigate(ROUTES.SESSION_TIMEOUT, { replace: true });
-    isHandlingSessionTimeout = false;
-  }
-};
+// ============================================
+// Axios Instance
+// ============================================
 
 axios.defaults.xsrfCookieName = "XSRF-TOKEN";
 axios.defaults.xsrfHeaderName = "X-XSRF-TOKEN";
+
 const axiosInstance = axios.create({
   baseURL: ENV.VITE_API_URL,
   timeout: 10000,
   headers: {
-    "Content-Type": "application/json",
+    // Content-Type is intentionally NOT set globally.
+    // axios sets it automatically per request type (JSON, FormData, etc.)
+    // and the browser sets the correct boundary for multipart/form-data.
     "Accept-Language": getAcceptLanguage(),
   },
   xsrfCookieName: "XSRF-TOKEN",
@@ -134,9 +125,12 @@ const axiosInstance = axios.create({
   withCredentials: true,
 });
 
+// ============================================
+// Request Interceptor
+// ============================================
+
 axiosInstance.interceptors.request.use(
   (config) => {
-    // Always send latest language for every request
     const headers = (config.headers ?? {}) as AxiosRequestHeaders;
     headers["Accept-Language"] = getAcceptLanguage();
     config.headers = headers;
@@ -150,13 +144,15 @@ axiosInstance.interceptors.request.use(
 
     return config;
   },
-  (error) => {
-    return Promise.reject(error);
-  },
+  (error) => Promise.reject(error),
 );
 
+// ============================================
+// Response Interceptor
+// ============================================
+
 axiosInstance.interceptors.response.use(
-  async (response) => {
+  (response) => {
     clearAbortController(response.config as CustomAxiosRequestConfig);
     return response;
   },
@@ -164,206 +160,125 @@ axiosInstance.interceptors.response.use(
     const originalRequest = error.config as CustomAxiosRequestConfig | undefined;
     clearAbortController(originalRequest);
 
-    if (isRequestCanceled(error)) {
-      router.navigate(ROUTES.SYSTEM_ERROR, {
-        replace: true,
-        state: {
-          message: error?.response?.data,
-        },
+    // Silently reject aborted requests (logout, navigation, HMR)
+    if (isRequestAborted(error)) {
+      return Promise.reject(error);
+    }
+
+    const statusCode = error.response?.status as number | undefined;
+    // Exact match — avoids false positives from URLs that happen to contain the refresh path
+    const isRefreshEndpoint = originalRequest?.url === API_ENDPOINTS.AUTH.REFRESH;
+
+    // Any error on the refresh endpoint = session expired (covers 401, 500, network, etc.)
+    // Must be checked before the generic 500 handler below.
+    if (isRefreshEndpoint) {
+      abortAllRequests();
+      handleSessionExpired();
+      return Promise.reject(error);
+    }
+
+    // 403 Forbidden — user has no access, logout and go to login
+    if (statusCode === 403) {
+      abortAllRequests();
+      handleForbidden();
+      return Promise.reject(error);
+    }
+
+    // >= 500 Server Error — unrecoverable, logout and go to system-error
+    if (statusCode !== undefined && statusCode >= 500) {
+      abortAllRequests();
+      handleServerError({
+        status: statusCode,
+        message: error.response?.data?.message as string | undefined,
       });
       return Promise.reject(error);
     }
 
-    // Network error (timeout, connection refused, etc.)
-    if (!error.response) {
-      const appError = handleError(error, false);
-      return Promise.reject(appError);
-    }
-
-    const statusCode = error.response.status;
-    const isAuthenticated = useAuthStore.getState().isAuthenticated;
-
-    const requestUrl = originalRequest?.url ?? "";
-    const isRefreshEndpoint = requestUrl.includes(API_ENDPOINTS.AUTH.REFRESH);
-
-    // If the refresh-token endpoint itself fails with 401, we cannot recover.
-    if (statusCode === 401 && isRefreshEndpoint) {
-      if (isAuthenticated) {
-        await handleSessionTimeout();
-      }
-      return Promise.reject(error);
-    }
-
+    // 401 on a regular endpoint — attempt a token refresh then retry
     if (
       statusCode === 401 &&
-      isAuthenticated &&
       originalRequest &&
       !originalRequest._retry &&
       !originalRequest._skipAuthRefresh
     ) {
-      /**
-       * If you are refreshing the token, queue this request again
-       * When refresh is complete, all requests in the queue will be retried
-       */
-
       if (isRefreshing) {
-        // Mark as retried so if it still 401 after refresh we don't loop.
+        // Another refresh is already in flight — queue this request
         originalRequest._retry = true;
-
         return new Promise<void>((resolve, reject) => {
-          failedQueue.push({
-            resolve: () => resolve(),
-            reject: (err) => reject(err),
-          });
-        }).then(() => {
-          // Retry request with original config
-          return axiosInstance(originalRequest);
-        });
+          failedQueue.push({ resolve: () => resolve(), reject: (err) => reject(err) });
+        }).then(() => axiosInstance(cloneConfigForRetry(originalRequest)));
       }
 
       originalRequest._retry = true;
       isRefreshing = true;
 
       try {
-        // Call refresh token API (skip refresh handling to avoid deadlock/loop)
-        await axiosInstance.post(API_ENDPOINTS.AUTH.REFRESH, {}, {
+        await axiosInstance.post<never, never, never>(API_ENDPOINTS.AUTH.REFRESH, undefined, {
           withCredentials: true,
           _skipAuthRefresh: true,
-        } as AxiosRequestConfig);
-
-        // Refresh success - handle queue, then retry the original request
+        } as RequestConfig);
         processQueue(null);
-
-        return axiosInstance(originalRequest);
+        return axiosInstance(cloneConfigForRetry(originalRequest));
       } catch (refreshError) {
-        // Refresh failed - reject all requests in queue
-        const normalizedRefreshError = refreshError as AxiosError;
-        processQueue(normalizedRefreshError);
-        if (!isRequestCanceled(normalizedRefreshError)) {
-          await handleSessionTimeout();
-        }
+        processQueue(refreshError as AxiosError);
+        // Refresh failed for a non-401 reason (network, timeout, etc.)
+        // The refresh endpoint's own 401 is already handled by the isRefreshEndpoint
+        // check above, which runs inside this same interceptor for the nested request.
+        handleSessionExpired();
         return Promise.reject(refreshError);
       } finally {
-        // Reset refresh status
         isRefreshing = false;
       }
     }
 
-    if (statusCode === 403) {
-      router.navigate(ROUTES.AUTH.LOGIN, { replace: true });
-      return Promise.reject(error);
-    }
-
-    if (statusCode >= 500) {
-      router.navigate(ROUTES.SYSTEM_ERROR, {
-        replace: true,
-        state: {
-          message: error.response?.data,
-          error: error.response?.error,
-        },
-      });
-      return Promise.reject(error);
-    }
+    // All other errors — propagate to the caller
     return Promise.reject(error);
   },
 );
 
 // ============================================
-// API Methods - Consistent Return Types
-// ==========================================
+// HTTP Methods
+// ============================================
 
-/**
- * GET request
- *
- * @param url - API endpoint
- * @param params - Query parameters
- * @returns Promise với ApiResponse<T>
- *
- * @example
- * const { data } = await get<User[]>('/users', { page: 1 });
- */
 export const get = async <T>(
   url: string,
   params?: Record<string, unknown>,
+  config?: RequestConfig,
 ): Promise<ApiResponse<T>> => {
-  const response = await axiosInstance.get<ApiResponse<T>>(url, { params });
+  const response = await axiosInstance.get<ApiResponse<T>>(url, { ...config, params });
   return response.data;
 };
 
-/**
- * POST request
- *
- * @param url - API endpoint
- * @param data - Request body
- * @param config - Additional axios config (headers, etc.)
- * @returns Promise với ApiResponse<T>
- *
- * @example
- * const { data } = await post<User>('/users', { name: 'John' });
- */
 export const post = async <T, D = unknown>(
   url: string,
   data?: D,
-  config?: AxiosRequestConfig,
+  config?: RequestConfig,
 ): Promise<ApiResponse<T>> => {
   const response = await axiosInstance.post<ApiResponse<T>>(url, data, config);
   return response.data;
 };
 
-/**
- * PUT request
- *
- * @param url - API endpoint
- * @param data - Request body
- * @param config - Additional axios config
- * @returns Promise với ApiResponse<T>
- *
- * @example
- * const { data } = await put<User>('/users/1', { name: 'Jane' });
- */
 export const put = async <T, D = unknown>(
   url: string,
   data?: D,
-  config?: AxiosRequestConfig,
+  config?: RequestConfig,
 ): Promise<ApiResponse<T>> => {
   const response = await axiosInstance.put<ApiResponse<T>>(url, data, config);
   return response.data;
 };
 
-/**
- * PATCH request
- *
- * @param url - API endpoint
- * @param data - Partial request body
- * @param config - Additional axios config
- * @returns Promise với ApiResponse<T>
- *
- * @example
- * const { data } = await patch<User>('/users/1', { name: 'Jane' });
- */
 export const patch = async <T, D = unknown>(
   url: string,
   data?: D,
-  config?: AxiosRequestConfig,
+  config?: RequestConfig,
 ): Promise<ApiResponse<T>> => {
   const response = await axiosInstance.patch<ApiResponse<T>>(url, data, config);
   return response.data;
 };
 
-/**
- * DELETE request
- *
- * @param url - API endpoint
- * @param config - Additional axios config
- * @returns Promise với ApiResponse<T>
- *
- * @example
- * await del<void>('/users/1');
- */
-export const del = async <T>(url: string, config?: AxiosRequestConfig): Promise<ApiResponse<T>> => {
+export const del = async <T>(url: string, config?: RequestConfig): Promise<ApiResponse<T>> => {
   const response = await axiosInstance.delete<ApiResponse<T>>(url, config);
   return response.data;
 };
 
-// Export instance cho advanced use cases
 export default axiosInstance;

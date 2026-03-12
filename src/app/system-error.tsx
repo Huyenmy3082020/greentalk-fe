@@ -1,4 +1,3 @@
-import React from "react";
 import { useTranslation } from "react-i18next";
 import { useLocation, useNavigate } from "react-router";
 
@@ -7,23 +6,14 @@ import { ALogo } from "@/components/atoms/a-logo";
 import { ALogoCompany } from "@/components/atoms/a-logo/a-logo-company";
 import { Content1, H1, H6, Subtitle1 } from "@/components/atoms/a-typography";
 import { ROUTES } from "@/lib/configs";
-import { useAuth } from "@/services/hooks";
 
 const SystemError = () => {
   const { t } = useTranslation("common");
   const { state } = useLocation();
   const navigate = useNavigate();
-  const { logout, isAuthenticated, isLoggingOut } = useAuth();
-
   const handleBackToLogin = async () => {
     navigate(ROUTES.AUTH.LOGIN, { replace: true });
   };
-
-  React.useEffect(() => {
-    if (!isAuthenticated) return;
-    logout();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [isAuthenticated]);
 
   return (
     <div className="flex min-h-screen flex-col bg-background text-foreground">
@@ -67,7 +57,6 @@ const SystemError = () => {
           className="mt-2"
           style={{ minWidth: "300px" }}
           onClick={handleBackToLogin}
-          loading={isLoggingOut}
         >
           {t("button.backToLogin", { ns: "common" })}
         </AButton>

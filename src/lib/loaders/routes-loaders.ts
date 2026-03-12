@@ -1,14 +1,14 @@
 import { redirect } from "react-router";
 
 import { isPathAllowed } from "../helpers";
+import { handleForbidden } from "../http-handler";
 
 import type { Profile } from "@/types";
 
-import { QUERY_KEYS, DEFAULT_ROUTE, ROUTES, STORAGE_KEYS } from "@/lib/configs";
+import { QUERY_KEYS, DEFAULT_ROUTE, ROUTES } from "@/lib/configs";
 import { queryClient } from "@/providers/query-client";
-import { accountService, authService } from "@/services/api";
-import { abortAllRequests } from "@/services/axios";
-import { useAuthStore, storeRegistry } from "@/stores";
+import { accountService } from "@/services/api";
+import { useAuthStore } from "@/stores";
 
 /**
  * Protected route loader for dashboard routes
@@ -34,7 +34,7 @@ export async function protectedRouteLoader({ request }: { request: Request }) {
     const profile = await queryClient.fetchQuery<Profile>({
       queryKey: QUERY_KEYS.AUTH.MENU,
       queryFn: () => accountService.getProfile(),
-      staleTime: 24 * 60 * 1000, // 24
+      staleTime: 24 * 60 * 60 * 1000, // 24h
     });
 
     setUser({
@@ -50,32 +50,11 @@ export async function protectedRouteLoader({ request }: { request: Request }) {
     // Skip validation for dashboard root path (will be redirected by index route)
     if (currentPath !== ROUTES.DASHBOARD.ROOT && !isPathAllowed(currentPath, profile.menuList)) {
       // Path is not allowed, logout and redirect to login
-      // Force local logout first to prevent re-fetch/race on protected screens.
-      abortAllRequests();
-      storeRegistry.reset(STORAGE_KEYS.AUTH_STORAGE);
-      try {
-        await authService.logout();
-      } catch {
-        // Ignore backend logout failure: local logout is already done.
-      } finally {
-        storeRegistry.resetAllExcept([STORAGE_KEYS.AUTH_STORAGE]);
-      }
-      return redirect(ROUTES.AUTH.LOGIN);
+      return handleForbidden();
     }
-
     return null;
   } catch {
-    // Force local logout first to prevent re-fetch/race on protected screens.
-    abortAllRequests();
-    storeRegistry.reset(STORAGE_KEYS.AUTH_STORAGE);
-    try {
-      await authService.logout();
-    } catch {
-      // Ignore backend logout failure: local logout is already done.
-    } finally {
-      storeRegistry.resetAllExcept([STORAGE_KEYS.AUTH_STORAGE]);
-    }
-    return redirect(ROUTES.AUTH.LOGIN);
+    return handleForbidden();
   }
 }
 
