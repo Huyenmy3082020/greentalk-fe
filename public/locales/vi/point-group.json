@@ -49,7 +49,7 @@
     "groupNameMaxLength": "Tên nhóm không được vượt quá 20 ký tự",
     "groupNameProhibition": "Tên nhóm chứa các ký tự bị cấm",
     "groupDescriptionProhibition": "Mô tả nhóm chứa các ký tự bị cấm",
-    "groupDescriptionMaxLine": "tiếng việt: Mô tả nhóm không được vượt quá 10 lần xuống dòng."
+    "groupDescriptionMaxLine": "Mô tả nhóm không được vượt quá 10 lần xuống dòng."
   },
   "groupConnect": {
     "groupName": "Tên nhóm",
