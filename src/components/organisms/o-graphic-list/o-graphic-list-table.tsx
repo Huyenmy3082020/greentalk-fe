@@ -11,6 +11,7 @@ import type { ColumnDef } from "@tanstack/react-table";
 import { ATable, type ATableRowsAction } from "@/components/atoms/a-table";
 import { useTable } from "@/hooks";
 import { ROUTES } from "@/lib/configs";
+import { useRegisterGraphicMutation } from "@/services/hooks/use-graphic";
 import { type GraphicListQuery, type GraphicObjectList } from "@/types";
 
 type OPointListTableProps = {
@@ -26,6 +27,7 @@ export const OGraphicListTable = ({ isLoading, data, filter, setFilter }: OPoint
   const [rowsAction, setRowsAction] = React.useState<ATableRowsAction<GraphicObjectList> | null>(
     null,
   );
+  const { create } = useRegisterGraphicMutation();
   const columns = React.useMemo<ColumnDef<GraphicObjectList>[]>(
     () => getOGraphicListTableColumn({ t, setRowsAction }),
     [t],
@@ -46,9 +48,14 @@ export const OGraphicListTable = ({ isLoading, data, filter, setFilter }: OPoint
   const handleOnClickTemplate = () => {
     navigate(ROUTES.DASHBOARD.GRAPHIC.TEMPLATE_LIST);
   };
+  const handleOnClickNewRegistration = async () => {
+    const res = await create({
+      graphicName: t("newGraphicName") as string,
+    });
 
-  const handleOnClickNewRegistration = () => {
-    navigate(ROUTES.DASHBOARD.GRAPHIC.EDIT);
+    navigate(ROUTES.DASHBOARD.GRAPHIC.EDIT, {
+      state: res,
+    });
   };
   return (
     <>

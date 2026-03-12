@@ -50,7 +50,7 @@
   "editScreen": {
     "graphicName": "Tên đồ hoạ",
     "displayOrder": "Thứ tự hiển thị",
-    "popupEnabled": "Hiển thị popup",
+    "popupEnabled": "Không hiển thị",
     "backgroundImage": "Hình nền",
     "text": "Văn bản",
     "scrollText": "Văn bản trượt",
@@ -77,7 +77,7 @@
     },
     "radio": {
       "keep": "Hiển thị toàn bộ với tỷ lệ khung hình cố định",
-      "stretch": "Hiển thị toàn bộ trong khi bỏ qua tỷ lệ khung hình"
+      "stretch": "Hiển thị toàn bộ mà bỏ qua tỷ lệ khung hình"
     },
     "text": {
       "notSelected": ""
@@ -114,28 +114,9 @@
       "invalidCharacter": "Văn bản chứa ký tự không hợp lệ"
     }
   },
+
   "scrollText": {
-    "title": "Văn bản trượt",
-    "label": {
-      "text": "Văn bản",
-      "textSize": "Kích cỡ văn bản",
-      "textColor": "Màu văn bản",
-      "textType": "Loại văn bản",
-      "bold": "In đậm",
-      "italic": "In nghiêng",
-      "backgroundFill": "Tô nền",
-      "backgroundColor": "Màu nền",
-      "border": "Viền",
-      "borderColor": "Màu viền",
-      "borderType": "Loại viền",
-      "scrollWidth": "Chiều rộng trượt",
-      "sizeSpecification": "Kích thước chỉ định",
-      "height": "Chiều cao",
-      "borderTypes": {
-        "solid": "Viền đơn",
-        "dashed": "Viền kép"
-      }
-    }
+    "title": "Văn bản trượt"
   },
   "graphic": {
     "title": "Biểu đồ",

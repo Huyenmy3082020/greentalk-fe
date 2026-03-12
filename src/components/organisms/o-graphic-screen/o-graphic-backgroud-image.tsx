@@ -14,7 +14,7 @@ interface BackgroundImageProps {
 }
 
 export function BackgroundImage({ data, mode }: BackgroundImageProps) {
-  const imageUrl = getFullUrl(data.imagePath);
+  const imageUrl = `${getFullUrl(data.imagePath)}?t=${Date.now()}`;
   if (!imageUrl) return null;
 
   return (
@@ -24,6 +24,7 @@ export function BackgroundImage({ data, mode }: BackgroundImageProps) {
         alt=""
         style={{
           ...BuildBackgroundImageStyle(data, MAX_WIDTH, MAX_HEIGHT),
+          zIndex: -1,
         }}
       />
     </LinkableGraphicWrapper>

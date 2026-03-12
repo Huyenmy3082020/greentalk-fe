@@ -143,15 +143,15 @@ export const API_ENDPOINTS = {
     DELETE: `/graphic/delete`,
     GET_GRAPHIC_LIST: "/point/point-graphic-list",
     SAVE_INEX_POINT: "/graphic/save-index-point",
-    DELETE_ITEM_POINT: "/remove-graphic-object",
+    DELETE_ITEM_POINT: "graphic/remove-graphic-object",
     UPDATE_STACK_ORDER: "/graphic/update-stacking-order",
     SAVE_GRAPHIC: "/graphic/save-graphic",
     SAVE_GRAPHIC_OBJECT: "/graphic/save-graphic-object",
     LINK_MASTER: "/graphic/get-link-master",
     LIST_GRAPH: "/graphic/graph-list",
-    POINT_GRAPH: (graphId: number) => `/graphic/graph-point?graphId=${graphId}}`,
+    POINT_GRAPH: (graphId: number) => `/point/graph-point?graphId=${graphId}`,
     POINT_GRAPH_UNIT: (graphId: number, pointId: number) =>
-      `/graphic/graph-point?graphId=${graphId}&pointId=${pointId}}`,
+      `/point/graph-point-unit?graphId=${graphId}&pointId=${pointId}`,
   },
   GRAPHIC_TEMPLATE: {
     GET: "/graphic/get-template-list",

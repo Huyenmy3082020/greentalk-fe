@@ -90,14 +90,14 @@ export function LinkableGraphicWrapper({
 
   const handleDelete = (obj?: GraphicObject) => {
     deleteGraphicItem({
-      graphicId: obj?.graphId ?? 0,
+      graphicId: obj?.graphicId ?? 0,
       graphicObjectId: obj?.graphicObjectId ?? 0,
     });
   };
 
   const handleBringForward = (obj?: GraphicObject) => {
     updateStackOrder({
-      graphicId: obj?.graphId ?? 0,
+      graphicId: obj?.graphicId ?? 0,
       graphicObjectId: obj?.graphicObjectId ?? 0,
       bring: GraphicBringRequest.BRING_FORWARD,
     });
@@ -105,7 +105,7 @@ export function LinkableGraphicWrapper({
 
   const handleBringToFront = () => {
     updateStackOrder({
-      graphicId: obj?.graphId ?? 0,
+      graphicId: obj?.graphicId ?? 0,
       graphicObjectId: obj?.graphicObjectId ?? 0,
       bring: GraphicBringRequest.BRING_TO_FRONT,
     });
@@ -113,7 +113,7 @@ export function LinkableGraphicWrapper({
 
   const handleSendBackward = () => {
     updateStackOrder({
-      graphicId: obj?.graphId ?? 0,
+      graphicId: obj?.graphicId ?? 0,
       graphicObjectId: obj?.graphicObjectId ?? 0,
       bring: GraphicBringRequest.SEND_BACKWARD,
     });
@@ -121,7 +121,7 @@ export function LinkableGraphicWrapper({
 
   const handleSendToBack = () => {
     updateStackOrder({
-      graphicId: obj?.graphId ?? 0,
+      graphicId: obj?.graphicId ?? 0,
       graphicObjectId: obj?.graphicObjectId ?? 0,
       bring: GraphicBringRequest.SEND_TO_BACK,
     });
