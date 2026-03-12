@@ -21,6 +21,7 @@
     "selectPoints": "Chọn các điểm cần xuất dữ liệu."
   },
   "compareDate": {
+    "none": "Không so sánh",
     "previousDay": "So sánh với hôm trước",
     "weekBefore": "So sánh với tuần trước",
     "previousMonth": "So sánh với tháng trước",
