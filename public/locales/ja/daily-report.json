@@ -21,6 +21,7 @@
     "selectPoints": "出力するポイントを選択してください。"
   },
   "compareDate": {
+    "none": "比較なし",
     "previousDay": "前日比較",
     "weekBefore": "前週比較",
     "previousMonth": "前月比較",

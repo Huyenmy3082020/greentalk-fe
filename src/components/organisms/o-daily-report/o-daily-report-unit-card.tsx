@@ -78,7 +78,7 @@ export const ReportUnitCard = ({
         value={(valueExport[selectName] as unknown as string) ?? ""}
         onChange={handleComparisonChange}
         options={comparisonOptions}
-        size="md"
+        size="xl"
         classNames={{
           wrapper: "w-full",
         }}

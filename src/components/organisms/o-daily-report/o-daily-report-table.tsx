@@ -40,7 +40,7 @@ export const ODailyReportTable = ({
     data: data,
     columns,
     pageCount: 1,
-    getRowId: (row) => String(row.pointName) + String(row.pointName),
+    getRowId: (row) => String(row.pointName) + String(row.pointId),
     shallow: false,
     clearOnDefault: true,
     defaultColumn: {
