@@ -8,7 +8,7 @@ import { useTranslation } from "react-i18next";
 
 import { AExpandableSetting } from "./o-graphic-screen-popup-expandable";
 import { AGenericModal } from "./o-graphic-screen-popup-render";
-import { createTextSchema, type TextFormData } from "./o-graphic-text-schema";
+import { createTextSchema, type TextFormData } from "./schema/o-graphic-text-schema";
 
 import type { AMultiSelectOption } from "@/components/atoms/a-multi-select";
 
@@ -22,14 +22,17 @@ import {
   useGraphicLinkMasterQuery,
   useSaveGraphicObjectMutation,
 } from "@/services/hooks/use-graphic";
+import { GraphicItemType, type GraphicObject, type GraphicPopupType } from "@/types";
 
 interface Props {
   open: boolean;
   onClose: () => void;
   graphicId: number;
+  type?: GraphicPopupType;
+  obj?: GraphicObject;
 }
 
-export function TextModal({ open, onClose, graphicId }: Props) {
+export function TextModal({ open, onClose, graphicId, type, obj }: Props) {
   const { t } = useTranslation("graphic");
 
   const TEXT_SIZE_OPTIONS = [8, 10, 12, 16, 18, 24, 32, 48, 72].map((size) => ({
@@ -49,13 +52,13 @@ export function TextModal({ open, onClose, graphicId }: Props) {
       data?.map((item) => {
         if (item.menuItemId === null) {
           return {
-            value: item.graphicId.toString(),
+            value: item.linkId.toString(),
             label: item.graphicName,
           };
         }
 
         return {
-          value: item.menuItemId.toString(),
+          value: item.linkId.toString(),
           label: item.menuItemName,
         };
       }) ?? []
@@ -98,16 +101,48 @@ export function TextModal({ open, onClose, graphicId }: Props) {
     resolver: zodResolver(schema),
     defaultValues: {
       width: "300",
-      height: "250",
+      height: "16",
     },
     mode: "onChange",
   });
+
+  React.useEffect(() => {
+    if (!open || (!obj && type !== "edit")) return;
+
+    form.reset({
+      text: obj?.textValue ?? "",
+      width: obj?.width?.toString() ?? "300",
+      height: obj?.height?.toString() ?? "16",
+    });
+
+    setTextSize(obj?.fontSize?.toString() ?? "16");
+    setTextColor(obj?.fontColor ?? COLOR_OPTIONS[3].value);
+
+    setBold(obj?.valueType === 1 || obj?.valueType === 3);
+    setItalic(obj?.valueType === 2 || obj?.valueType === 3);
+
+    if (obj?.valuePosition === 1) setAlign("center");
+    else if (obj?.valuePosition === 2) setAlign("right");
+    else setAlign("left");
+
+    setFill(obj?.backgroundEnable === "1");
+    setBackgroundColor(obj?.backgroundColor ?? COLOR_OPTIONS[3].value);
+
+    setBorder(obj?.borderEnable === "1");
+    setBorderColor(obj?.borderColor ?? COLOR_OPTIONS[3].value);
+    setBorderType(obj?.borderType?.toString() ?? "1");
+
+    setSize(obj?.autoSizeEnable !== "1");
+    setLinkSetting(obj?.linkId ? String(obj?.linkId) : null);
+  }, [open, obj]);
+  /* -------------------- UI -------------------- */
+
   const { saveGraphicObject } = useSaveGraphicObjectMutation();
 
   const handleSubmit = form.handleSubmit(async (formData) => {
     await saveGraphicObject({
       graphicId: graphicId,
-      graphicItemId: 2,
+      graphicItemId: GraphicItemType.STATIC_TEXT,
       textValue: formData.text,
       fontSize: Number(textSize),
       fontColor: textColor,
@@ -119,11 +154,10 @@ export function TextModal({ open, onClose, graphicId }: Props) {
       borderEnable: border,
       borderColor: borderColor,
       borderType: Number(borderType),
-
-      autoSizeEnable: size,
+      autoSizeEnable: !size,
       width: Number(formData.width),
       height: Number(formData.height),
-      linkId: linkSetting ? Number(linkSetting) + 100000 : undefined,
+      linkId: linkSetting ? Number(linkSetting) : undefined,
     });
 
     onClose();
@@ -170,8 +204,7 @@ export function TextModal({ open, onClose, graphicId }: Props) {
               label={t("text.label.textSize")}
               options={TEXT_SIZE_OPTIONS}
             />
-
-            <span className="text-sm pb-1">px</span>
+            <span className="text-sm self-center">px</span>
           </div>
         </div>
 
@@ -191,7 +224,7 @@ export function TextModal({ open, onClose, graphicId }: Props) {
 
           {/* font type */}
           <div className="flex flex-col gap-1">
-            <Subtitle1 className="text-sm font-wieght ">{t("text.label.textType")}</Subtitle1>
+            <Subtitle1>{t("text.label.textType")}</Subtitle1>
 
             <div className="flex items-center gap-6 pt-2">
               <ACheckbox
@@ -356,6 +389,7 @@ export function TextModal({ open, onClose, graphicId }: Props) {
         <ASelect
           className="w-full"
           label={t("text.label.linkSetting")}
+          placeholder={t("text.label.linkSetting")}
           value={linkSetting}
           onChange={(v) => setLinkSetting(v || null)}
           options={linkMaster}

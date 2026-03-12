@@ -1,6 +1,17 @@
+"use client";
+
 import { useState, useRef, useEffect, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router";
+
+import {
+  BackgroundImageModal,
+  GraphModal,
+  ImageModal,
+  PointModal,
+  TextModal,
+} from "../o-graphic-screen-popup";
+import { ScrollTextModal } from "../o-graphic-screen-popup/o-graphic-screen-popup-scorll";
 
 import { buildGraphicMenu, GraphicMenu } from "./o-point-graphic-button";
 
@@ -9,7 +20,12 @@ import {
   useDeleteGraphicItemMutation,
   useGraphicUpdateStackOrderMutation,
 } from "@/services/hooks/use-graphic";
-import { GraphicBringRequest, type GraphicEditModeType, type GraphicObject } from "@/types";
+import {
+  GraphicBringRequest,
+  GraphicItemType,
+  type GraphicEditModeType,
+  type GraphicObject,
+} from "@/types";
 
 interface LinkableGraphicWrapperProps {
   obj?: GraphicObject;
@@ -17,6 +33,7 @@ interface LinkableGraphicWrapperProps {
   children: ReactNode;
   type?: GraphicEditModeType;
 }
+
 export function LinkableGraphicWrapper({
   obj,
   zIndex,
@@ -24,13 +41,27 @@ export function LinkableGraphicWrapper({
   type,
 }: LinkableGraphicWrapperProps) {
   const { t } = useTranslation("graphic");
-  const [showMenu, setShowMenu] = useState(false);
-  const isDraggingRef = useRef(false);
-  const startPosRef = useRef({ x: 0, y: 0 });
-  const [menuPos, setMenuPos] = useState<{ x: number; y: number } | null>(null);
+  const navigate = useNavigate();
 
   const wrapperRef = useRef<HTMLDivElement>(null);
-  const navigate = useNavigate();
+  const isDraggingRef = useRef(false);
+  const startPosRef = useRef({ x: 0, y: 0 });
+
+  const [showMenu, setShowMenu] = useState(false);
+  const [menuPos, setMenuPos] = useState<{ x: number; y: number } | null>(null);
+
+  /* ---------------- popup state ---------------- */
+
+  const [openBackgroundPopup, setOpenBackgroundPopup] = useState(false);
+  const [openTextPopup, setOpenTextPopup] = useState(false);
+  const [openScrollTextPopup, setOpenScrollTextPopup] = useState(false);
+  const [openGraphPopup, setOpenGraphPopup] = useState(false);
+  const [openImagePopup, setOpenImagePopup] = useState(false);
+  const [openPointMonitorPopup, setOpenPointMonitorPopup] = useState(false);
+
+  const [editingObject, setEditingObject] = useState<GraphicObject | null>(null);
+
+  /* ---------------- click outside ---------------- */
 
   useEffect(() => {
     const handleClickOutside = (e: MouseEvent) => {
@@ -44,6 +75,8 @@ export function LinkableGraphicWrapper({
     return () => document.removeEventListener("mousedown", handleClickOutside);
   }, []);
 
+  /* ---------------- menu click ---------------- */
+
   const handleClick = (e: React.MouseEvent) => {
     e.stopPropagation();
 
@@ -55,6 +88,9 @@ export function LinkableGraphicWrapper({
       y: e.clientY,
     });
   };
+
+  /* ---------------- link navigation ---------------- */
+
   const handleOnLink = () => {
     if (obj?.linkId === null) return;
 
@@ -82,11 +118,51 @@ export function LinkableGraphicWrapper({
     setShowMenu(false);
   };
 
+  /* ---------------- API ---------------- */
+
   const { deleteGraphicItem } = useDeleteGraphicItemMutation();
   const { updateStackOrder } = useGraphicUpdateStackOrderMutation();
-  const handleEdit = () => {
-    console.log("edit object");
+
+  /* ---------------- EDIT ---------------- */
+
+  const handleEdit = (obj?: GraphicObject) => {
+    if (!obj) return;
+
+    setEditingObject(obj);
+
+    switch (obj.graphicItemId) {
+      case GraphicItemType.BACKGROUND_IMAGE:
+        setOpenBackgroundPopup(true);
+        break;
+
+      case GraphicItemType.STATIC_TEXT:
+        setOpenTextPopup(true);
+        break;
+
+      case GraphicItemType.SCROLL_TEXT:
+        setOpenScrollTextPopup(true);
+        break;
+
+      case GraphicItemType.GRAPH:
+        setOpenGraphPopup(true);
+        break;
+
+      case GraphicItemType.IMAGE:
+        setOpenImagePopup(true);
+        break;
+
+      case GraphicItemType.POINT_MONITOR:
+        setOpenPointMonitorPopup(true);
+        break;
+
+      default:
+        console.warn("Unknown graphicItemId:", obj.graphicItemId);
+    }
+
+    setShowMenu(false);
   };
+
+  /* ---------------- DELETE ---------------- */
 
   const handleDelete = (obj?: GraphicObject) => {
     deleteGraphicItem({
@@ -94,6 +170,8 @@ export function LinkableGraphicWrapper({
       graphicObjectId: obj?.graphicObjectId ?? 0,
     });
   };
+
+  /* ---------------- Z-INDEX ---------------- */
 
   const handleBringForward = (obj?: GraphicObject) => {
     updateStackOrder({
@@ -126,6 +204,9 @@ export function LinkableGraphicWrapper({
       bring: GraphicBringRequest.SEND_TO_BACK,
     });
   };
+
+  /* ---------------- MENU ---------------- */
+
   const menuItems = buildGraphicMenu(t, {
     type,
     obj: obj,
@@ -139,6 +220,9 @@ export function LinkableGraphicWrapper({
       onLink: handleOnLink,
     },
   });
+
+  /* ---------------- drag detect ---------------- */
+
   const handleMouseMove = (e: React.MouseEvent) => {
     const dx = Math.abs(e.clientX - startPosRef.current.x);
     const dy = Math.abs(e.clientY - startPosRef.current.y);
@@ -147,6 +231,7 @@ export function LinkableGraphicWrapper({
       isDraggingRef.current = true;
     }
   };
+
   const handleMouseDown = (e: React.MouseEvent) => {
     startPosRef.current = {
       x: e.clientX,
@@ -154,32 +239,71 @@ export function LinkableGraphicWrapper({
     };
     isDraggingRef.current = false;
   };
-  return (
-    <div
-      ref={wrapperRef}
-      onClick={handleClick}
-      onMouseDown={handleMouseDown}
-      onMouseMove={handleMouseMove}
-      style={{
-        zIndex: zIndex ?? 0,
-        cursor: obj?.linkId ? "pointer" : "default",
-      }}
-    >
-      {children}
 
-      {showMenu && menuPos && (
-        <div
-          style={{
-            position: "fixed",
-            top: menuPos.y,
-            left: menuPos.x,
-            zIndex: 9999,
-          }}
-          onClick={(e) => e.stopPropagation()}
-        >
-          <GraphicMenu items={menuItems} />
-        </div>
-      )}
-    </div>
+  return (
+    <>
+      <div
+        ref={wrapperRef}
+        onClick={handleClick}
+        onMouseDown={handleMouseDown}
+        onMouseMove={handleMouseMove}
+        style={{
+          zIndex: zIndex ?? 0,
+          cursor: obj?.linkId ? "pointer" : "default",
+        }}
+      >
+        {children}
+
+        {showMenu && menuPos && (
+          <div
+            style={{
+              position: "fixed",
+              top: menuPos.y,
+              left: menuPos.x,
+              zIndex: 9999,
+            }}
+            onClick={(e) => e.stopPropagation()}
+          >
+            <GraphicMenu items={menuItems} />
+          </div>
+        )}
+      </div>
+
+      <BackgroundImageModal
+        open={openBackgroundPopup}
+        onClose={() => setOpenBackgroundPopup(false)}
+        graphicId={editingObject?.graphicId ?? 0}
+        type="edit"
+        obj={obj}
+      />
+
+      <TextModal
+        open={openTextPopup}
+        onClose={() => setOpenTextPopup(false)}
+        graphicId={editingObject?.graphicId ?? 0}
+        type="edit"
+        obj={obj}
+      />
+
+      <ScrollTextModal
+        open={openScrollTextPopup}
+        onClose={() => setOpenScrollTextPopup(false)}
+        graphicId={editingObject?.graphicId ?? 0}
+      />
+
+      <GraphModal
+        open={openGraphPopup}
+        onClose={() => setOpenGraphPopup(false)}
+        graphicId={editingObject?.graphicId ?? 0}
+      />
+
+      <ImageModal
+        open={openImagePopup}
+        onClose={() => setOpenImagePopup(false)}
+        graphicId={editingObject?.graphicId ?? 0}
+      />
+
+      <PointModal open={openPointMonitorPopup} onClose={() => setOpenPointMonitorPopup(false)} />
+    </>
   );
 }

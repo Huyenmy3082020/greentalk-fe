@@ -92,7 +92,7 @@ export function ATable<TData>({
       {children && <div className="shrink-0">{children}</div>}
       <div
         className={cn(
-          "relative h-full flex-1 min-h-fit sm:min-h-0 3xl:min-h-[500px] overflow-hidden rounded-2xl p-4 bg-white shadow-sm",
+          "relative h-full flex-1 min-h-fit sm:min-h-0 3xl:min-h-[500px] rounded-2xl p-4 bg-white shadow-sm",
           "**:data-[slot=table-container]:pb-4 **:data-[slot=table-container]:overflow-y-auto **:data-[slot=table-container]:h-full",
           classNames?.container,
         )}

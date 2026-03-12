@@ -24,7 +24,7 @@ interface BuildMenuOptions {
     onControl?: (url: string) => void;
     onLockSecession?: (type: "lock" | "secession") => void;
     onLink?: () => void;
-    onEdit?: () => void;
+    onEdit?: (obj?: GraphicObject) => void;
     onDelete?: (obj?: GraphicObject) => void;
     onBringForward?: (obj?: GraphicObject) => void;
     onBringToFront?: (obj?: GraphicObject) => void;
@@ -46,7 +46,7 @@ export function buildGraphicMenu(t: TFunction, options: BuildMenuOptions): MenuI
       {
         key: "edit",
         label: t("selected.edit"),
-        onClick: actions.onEdit ?? (() => {}),
+        onClick: () => actions.onEdit?.(obj),
       },
       {
         key: "delete",

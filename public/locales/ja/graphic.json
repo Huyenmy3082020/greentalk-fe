@@ -111,14 +111,21 @@
 
     "errors": {
       "textLabelMaxLength": "テキストの長さが最大値60を超えています。",
-      "textMaxWidthLength": "幅の長さが最大値3を超えています。",
+      "textMaxWidthLength": "スクロール幅の長さが最大値3を超えています。",
       "textMaxHeightLength": "高さの長さが最大値3を超えています。",
       "invalidCharacter": "テキストに禁則文字を含んでいます。"
     }
   },
 
   "scrollText": {
-    "title": "スクロールテキスト"
+    "title": "スクロールテキスト",
+    "errors": {
+      "textLabelMaxLength": "テキストの長さが最大値60を超えています。",
+      "textMaxWidthLength": "スクロール幅の長さが最大値3を超えています。",
+      "textMaxHeightLength": "高さの長さが最大値3を超えています。",
+      "invalidCharacter": "テキストに禁則文字を含んでいます。"
+    },
+    "width": "スクロール幅"
   },
   "graphic": {
     "title": "グラフ",
@@ -172,7 +179,15 @@
     }
   },
   "errors": {
-    "textMaxLength": "最大60文字まで入力できます",
-    "invalidCharacter": "無効な文字が入力されています"
+    "textMaxWidthLength": "グラフ幅の長さが最大値3を超えています",
+    "textMaxHeightLength": "グラフ高の長さが最大値3を超えています。"
+  },
+  "image": {
+    "errors": {
+      "textMaxWidthLength": " 画像幅の長さが最大値3を超えています。",
+      "textMaxHeightLength": " 画像高の長さが最大値3を超えています。",
+      "textWidthInvalid": "画像幅は必須です。",
+      "textHeightInvalid": "画像高は必須です。"
+    }
   }
 }

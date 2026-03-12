@@ -296,7 +296,7 @@ export type GraphicBaseRequest = {
 };
 export type SaveBackgroundRequest = GraphicBaseRequest & {
   graphicItemId: 1;
-  aspectRatio: string;
+  aspectRatio?: string;
   file: File;
 };
 export type SaveTextRequest = GraphicBaseRequest & {
@@ -318,9 +318,9 @@ export type SaveTextRequest = GraphicBaseRequest & {
 };
 export type SaveImageRequest = GraphicBaseRequest & {
   graphicItemId: 5;
-  fileName: string;
   width: number;
   height: number;
+  file: File;
 };
 export type SaveScrollTextRequest = GraphicBaseRequest & {
   graphicItemId: 3;
@@ -404,3 +404,4 @@ export type PointGraph = {
   oldType: number;
 };
 export type PointGraphResponse = ApiListData<PointGraph>;
+export type GraphicPopupType = "create" | "edit";

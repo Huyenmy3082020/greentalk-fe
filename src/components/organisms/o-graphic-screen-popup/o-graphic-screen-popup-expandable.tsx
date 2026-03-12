@@ -16,7 +16,7 @@ export function AExpandableSetting({ title, checked, onCheckedChange, children }
   return (
     <div className="flex flex-col gap-3 bg-[#F8FAFC] rounded-lg">
       <div className="flex items-center justify-between px-4 py-3">
-        <Subtitle1>{title}</Subtitle1>
+        <Subtitle1 className="text-sm ">{title}</Subtitle1>
         <ASwitch checked={checked} onCheckedChange={onCheckedChange} />
       </div>
 

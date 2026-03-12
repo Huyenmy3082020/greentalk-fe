@@ -25,13 +25,14 @@ export function getOGraphicListTableColumn({
       id: "graphicId",
       accessorKey: "graphicId",
       minSize: 140,
+      size: 140,
       header: ({ column }) => <ATableColumnHeader column={column} label={t("table.graphicId")} />,
       cell: ({ row }) => {
         const graphicId = row?.original?.graphicId;
 
         return (
           <div className="flex justify-between gap-2">
-            <Body2 className="truncate">{graphicId ?? TABLE_CONFIG.cellEmpty}</Body2>
+            <Body2>{graphicId ?? TABLE_CONFIG.cellEmpty}</Body2>
           </div>
         );
       },
@@ -41,15 +42,17 @@ export function getOGraphicListTableColumn({
     {
       id: "graphicName",
       accessorKey: "graphicName",
-      minSize: 270,
+      size: 400,
+      minSize: 400,
       header: ({ column }) => <ATableColumnHeader column={column} label={t("table.graphicName")} />,
       cell: ({ row }) => {
         const graphicName = row?.original?.graphicName;
 
         return (
           <div className="flex items-center justify-between">
-            <span>{graphicName ?? TABLE_CONFIG.cellEmpty}</span>
-
+            <Body2 className="break-words whitespace-normal">
+              {graphicName ?? TABLE_CONFIG.cellEmpty}
+            </Body2>
             <Link
               to={serializeUrl(ROUTES.DASHBOARD.GRAPHIC.EDIT, {
                 grid: String(row.original.graphicId),
@@ -68,13 +71,14 @@ export function getOGraphicListTableColumn({
       id: "sortNo",
       accessorKey: "sortNo",
       minSize: 140,
+      size: 140,
       header: ({ column }) => <ATableColumnHeader column={column} label={t("table.sortNo")} />,
       cell: ({ row }) => {
         const sortNo = row?.original?.sortNo;
 
         return (
           <div className="flex justify-between gap-2">
-            <Body2 className="truncate">{sortNo ?? TABLE_CONFIG.cellEmpty}</Body2>
+            <Body2>{sortNo ?? TABLE_CONFIG.cellEmpty}</Body2>
           </div>
         );
       },
@@ -84,6 +88,7 @@ export function getOGraphicListTableColumn({
     {
       id: "updateTime",
       accessorKey: "updateTime",
+      size: 270,
       minSize: 270,
       header: ({ column }) => <ATableColumnHeader column={column} label={t("table.updateTime")} />,
       cell: ({ row }) => {
@@ -91,7 +96,7 @@ export function getOGraphicListTableColumn({
 
         return (
           <div className="flex justify-between gap-2">
-            <Body2 className="truncate">
+            <Body2>
               {formatDateTime(updateTime, "DISPLAY_WITH_TIME") ?? TABLE_CONFIG.cellEmpty}
             </Body2>
           </div>
@@ -106,6 +111,7 @@ export function getOGraphicListTableColumn({
       enableColumnFilter: false,
       enableHiding: false,
       maxSize: 40,
+      size: 40,
       cell: ({ row }) => (
         <div className="flex items-center justify-end">
           <AButton

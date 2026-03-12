@@ -6,8 +6,8 @@ import { Controller, useForm } from "react-hook-form";
 import { useTranslation } from "react-i18next";
 
 import { getTimeOptions } from "./helper/o-graphic-screen-popup-graph-helper";
-import { createGraphSchema, type GraphFormData } from "./o-graphic-graph-schema";
 import { AGenericModal } from "./o-graphic-screen-popup-render";
+import { createGraphSchema, type GraphFormData } from "./schema/o-graphic-graph-schema";
 
 import type { AMultiSelectOption } from "@/components/atoms/a-multi-select";
 
@@ -22,6 +22,7 @@ import {
   usePointGraphUnitQuery,
   useSaveGraphicObjectMutation,
 } from "@/services/hooks/use-graphic";
+import { GraphicItemType } from "@/types";
 
 interface Props {
   open: boolean;
@@ -118,15 +119,15 @@ export function GraphModal({ open, onClose, graphicId }: Props) {
   const form = useForm<GraphFormData>({
     resolver: zodResolver(schema),
     defaultValues: {
-      width: "300",
-      height: "250",
+      width: "500",
+      height: "500",
     },
     mode: "onChange",
   });
 
   const handleSubmit = form.handleSubmit(async (formData) => {
     await saveGraphicObject({
-      graphicItemId: 4,
+      graphicItemId: GraphicItemType.GRAPH,
       graphicId: graphicId,
       graphId: Number(graphType),
       width: Number(formData.width),
@@ -331,6 +332,7 @@ export function GraphModal({ open, onClose, graphicId }: Props) {
           value={linkSetting}
           onChange={(v) => setLinkSetting(v)}
           options={linkMaster}
+          placeholder={t("text.label.linkSetting")}
         />
       </div>
     </AGenericModal>
