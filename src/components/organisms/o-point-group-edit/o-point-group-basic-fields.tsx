@@ -40,9 +40,10 @@ export const OPointGroupBasicFields = ({
     return (
       <>
         <DetailRow label={`${t("groupId")}:`} value={pointGroupId} />
-        <DetailRow label={`${t("fields.groupType")}:`} value={form.watch("groupType")} />
+        <DetailRow label={`${t("fields.groupType")}:`} value={groupTypeLabel} />
         <DetailRow label={`${t("fields.groupName")}:`} value={form.watch("groupName")} />
         <DetailRow
+          showDivider={groupTypeValue === GroupTypeValue.SUB ? true : false}
           label={`${t("fields.groupDescription")}:`}
           value={form.watch("groupDescription")}
         />
