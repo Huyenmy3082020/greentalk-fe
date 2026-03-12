@@ -137,7 +137,7 @@ export const ORawDataReportExport = ({
             after: valueExport.dateTo ?? today,
           }}
           calendarProps={{ toMonth: today }}
-          classNames={{ wrapper: "flex-1 min-w-0" }}
+          classNames={{ wrapper: "flex-1 min-w-0", label: "bg-card" }}
           className="w-full"
           dateFormat="DISPLAY_WITH_WEEKDAY"
         />
@@ -154,7 +154,7 @@ export const ORawDataReportExport = ({
             after: today,
           }}
           calendarProps={{ toMonth: today }}
-          classNames={{ wrapper: "flex-1 min-w-0" }}
+          classNames={{ wrapper: "flex-1 min-w-0", label: "bg-card" }}
           className="w-full"
           dateFormat="DISPLAY_WITH_WEEKDAY"
         />

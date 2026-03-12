@@ -224,7 +224,7 @@ export const usePointRegisterListQuery = (params: PointRegisterListParams, enabl
   });
 
   return {
-    data: registerListQuery.data?.content ?? [],
+    data: registerListQuery.data?.content,
     isLoading: registerListQuery.isLoading,
     isError: registerListQuery.isError,
     error: registerListQuery.error,
