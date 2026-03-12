@@ -18,7 +18,8 @@
   "endDate": "Ngày kết thúc",
   "Export": "Tải xuống",
   "validation": {
-    "selectPoints": "Chọn các điểm cần xuất dữ liệu."
+    "selectPoints": "Vui lòng chọn điểm cần xuất",
+    "report": "Vui lòng chọn báo cáo cần xuất"
   },
   "compareDate": {
     "none": "Không so sánh",

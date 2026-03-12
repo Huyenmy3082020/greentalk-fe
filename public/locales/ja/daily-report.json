@@ -18,7 +18,8 @@
   "endDate": "終了日",
   "Export": "ダウンロード",
   "validation": {
-    "selectPoints": "出力するポイントを選択してください。"
+    "selectPoints": "出力するポイントを選択してください",
+    "report": "出力する報告書を選択してください"
   },
   "compareDate": {
     "none": "比較なし",

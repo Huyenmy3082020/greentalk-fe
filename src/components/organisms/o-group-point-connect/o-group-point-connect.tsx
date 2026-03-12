@@ -1,4 +1,5 @@
-import React from "react";
+import { useQueryClient } from "@tanstack/react-query";
+import React, { useMemo } from "react";
 import { useTranslation } from "react-i18next";
 import { useLocation, useNavigate } from "react-router";
 
@@ -10,7 +11,7 @@ import type { GroupPointResponse, PointRegisterListParams } from "@/types";
 import { AButton } from "@/components/atoms/a-button";
 import { H6, Subtitle1 } from "@/components/atoms/a-typography";
 import { Card, CardContent } from "@/components/ui/card";
-import { getSearchParamValue, ROUTES } from "@/lib/configs";
+import { getSearchParamValue, QUERY_KEYS, ROUTES } from "@/lib/configs";
 import {
   usePointGroupDetailQuery,
   usePointGroupMutations,
@@ -22,7 +23,6 @@ export const OGroupPointConnect = () => {
   const location = useLocation();
   const pointGroupId = getSearchParamValue(location.search, "gid") || "";
 
-  const [selectData, setSelectData] = React.useState<GroupPointResponse[]>([]);
   const [registerData, setRegisterData] = React.useState<GroupPointResponse[]>([]);
   const [filterPointRegister, setFilterPointRegister] = React.useState<PointRegisterListParams>({
     groupId: Number(pointGroupId),
@@ -30,11 +30,15 @@ export const OGroupPointConnect = () => {
   });
 
   const { data: DetailPointGroup } = usePointGroupDetailQuery(Number(pointGroupId), !!pointGroupId);
-  const { data: dataPoint, isLoading: isLoadingDataPoint } = usePointRegisterListQuery(
-    {
+
+  const paramsCacheRegistered = useMemo(() => {
+    return {
       groupId: Number(pointGroupId),
       registered: true,
-    },
+    };
+  }, []);
+  const { data: dataPoint, isLoading: isLoadingDataPoint } = usePointRegisterListQuery(
+    paramsCacheRegistered,
     !!pointGroupId,
   );
 
@@ -43,8 +47,6 @@ export const OGroupPointConnect = () => {
   const { isRegistering, registerPoints } = usePointGroupMutations();
 
   const handleAddPoint = (point: GroupPointResponse) => {
-    setSelectData((prev) => prev.filter((p) => p.pointId !== point.pointId));
-
     setRegisterData((prev) => {
       if (prev.some((p) => p.pointId === point.pointId)) return prev;
       return [...prev, point];
@@ -53,29 +55,18 @@ export const OGroupPointConnect = () => {
 
   const handleRemovePoint = (point: GroupPointResponse) => {
     setRegisterData((prev) => prev.filter((p) => p.pointId !== point.pointId));
-    const isCheckExist = PointRegisterList?.some((p) => p.pointId === point.pointId);
-    if (isCheckExist) {
-      setSelectData((prev) => {
-        if (prev.some((p) => p.pointId === point.pointId)) return prev;
-        return [...prev, point];
-      });
-    }
   };
 
   React.useEffect(() => {
     if (dataPoint.length) setRegisterData(dataPoint);
   }, [dataPoint]);
 
-  React.useEffect(() => {
-    if (PointRegisterList.length) {
-      if (registerData.length) {
-        const pointIds = registerData.map((p) => p.pointId);
-        const newPointRegisterList = PointRegisterList.filter((p) => !pointIds.includes(p.pointId));
-        setSelectData(newPointRegisterList);
-      } else {
-        setSelectData(PointRegisterList);
-      }
-    }
+  const selectData = React.useMemo(() => {
+    if (!PointRegisterList?.length) return [];
+    if (!registerData?.length) return PointRegisterList;
+
+    const registeredIds = new Set(registerData.map((p) => p.pointId));
+    return PointRegisterList.filter((p) => !registeredIds.has(p.pointId));
   }, [PointRegisterList, registerData]);
 
   const navigate = useNavigate();
@@ -90,6 +81,7 @@ export const OGroupPointConnect = () => {
     });
   };
 
+  const queryClient = useQueryClient();
   const handleRegister = async () => {
     if (!pointGroupId) return;
     const res = await registerPoints({
@@ -97,6 +89,10 @@ export const OGroupPointConnect = () => {
       pointIds: registerData.map((item) => item.pointId),
     });
     if (res) {
+      setRegisterData([]);
+      queryClient.removeQueries({
+        queryKey: QUERY_KEYS.POINT_GROUP.GET_POINT_REGISTER_LIST(paramsCacheRegistered),
+      });
       navigate(routeDirection, {
         replace: true,
       });
@@ -112,7 +108,7 @@ export const OGroupPointConnect = () => {
             {/* Row 1 */}
             <div className="grid grid-cols-[120px_1fr] items-center">
               <Subtitle1 className="font-semibold">{t("groupId")}</Subtitle1>
-              <Subtitle1 className="text-muted-foreground font-semibold">
+              <Subtitle1 className="text-secondary-foreground font-semibold">
                 {DetailPointGroup?.groupId}
               </Subtitle1>
             </div>
@@ -123,7 +119,7 @@ export const OGroupPointConnect = () => {
             {/* Row 2 */}
             <div className="grid grid-cols-[120px_1fr] items-center ">
               <Subtitle1 className="font-semibold">{t("groupConnect.groupName")}</Subtitle1>
-              <Subtitle1 className=" text-muted-foreground font-semibold">
+              <Subtitle1 className=" text-secondary-foreground font-semibold">
                 {DetailPointGroup?.groupName}
               </Subtitle1>
             </div>

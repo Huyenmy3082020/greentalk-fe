@@ -18,7 +18,8 @@
   "endDate": "End Date",
   "Export": "Download",
   "validation": {
-    "selectPoints": "Select the points to output."
+    "selectPoints": "Select the points to export.",
+    "report": "Select the report to export."
   },
   "compareDate": {
     "none": "Do not compare",
