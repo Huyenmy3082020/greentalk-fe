@@ -1,7 +1,7 @@
 "use client";
 
 import { zodResolver } from "@hookform/resolvers/zod";
-import { AlignCenter, AlignLeft, AlignRight } from "lucide-react";
+import { AlignLeftIcon, AlignRightIcon } from "lucide-react";
 import React, { useState } from "react";
 import { Controller, useForm } from "react-hook-form";
 import { useTranslation } from "react-i18next";
@@ -135,8 +135,6 @@ export function TextModal({ open, onClose, graphicId, type, obj }: Props) {
     setSize(obj?.autoSizeEnable !== "1");
     setLinkSetting(obj?.linkId ? String(obj?.linkId) : null);
   }, [open, obj]);
-  /* -------------------- UI -------------------- */
-
   const { saveGraphicObject } = useSaveGraphicObjectMutation();
 
   const handleSubmit = form.handleSubmit(async (formData) => {
@@ -144,6 +142,7 @@ export function TextModal({ open, onClose, graphicId, type, obj }: Props) {
       graphicId: graphicId,
       graphicItemId: GraphicItemType.STATIC_TEXT,
       textValue: formData.text,
+      graphicObjectId: obj?.graphicObjectId,
       fontSize: Number(textSize),
       fontColor: textColor,
       valueType: (bold ? 1 : 0) + (italic ? 2 : 0),
@@ -250,29 +249,23 @@ export function TextModal({ open, onClose, graphicId, type, obj }: Props) {
             <div className="flex items-center gap-2 pt-2">
               <button
                 onClick={() => setAlign("left")}
-                className={`p-2 rounded-md ${
-                  align === "left" ? "bg-gray-200" : "hover:bg-gray-100"
-                }`}
+                className={`p-1 rounded  ${align === "left" ? "bg-gray-200" : "hover:bg-gray-100"}`}
               >
-                <AlignLeft size={18} />
+                <AlignLeftIcon size={18} />
               </button>
 
               <button
                 onClick={() => setAlign("center")}
-                className={`p-2 rounded-md ${
-                  align === "center" ? "bg-gray-200" : "hover:bg-gray-100"
-                }`}
+                className={`p-1  rounded ${align === "center" ? "bg-gray-200" : "hover:bg-gray-100"}`}
               >
-                <AlignCenter size={18} />
+                <AlignRightIcon size={18} />
               </button>
 
               <button
                 onClick={() => setAlign("right")}
-                className={`p-2 rounded-md ${
-                  align === "right" ? "bg-gray-200" : "hover:bg-gray-100"
-                }`}
+                className={`p-1 rounded  ${align === "right" ? "bg-gray-200" : "hover:bg-gray-100"}`}
               >
-                <AlignRight size={18} />
+                <AlignRightIcon size={18} />
               </button>
             </div>
           </div>
@@ -291,7 +284,7 @@ export function TextModal({ open, onClose, graphicId, type, obj }: Props) {
             options={COLOR_OPTIONS}
             className="bg-transparent"
             classNames={{
-              label: "bg-[#F8FAFC]",
+              label: "bg-slate-50",
             }}
           />
         </AExpandableSetting>
@@ -310,7 +303,7 @@ export function TextModal({ open, onClose, graphicId, type, obj }: Props) {
                 onChange={setBorderColor}
                 options={COLOR_OPTIONS}
                 classNames={{
-                  label: "bg-[#F8FAFC]",
+                  label: "bg-slate-50",
                 }}
               />
             </div>
@@ -327,7 +320,7 @@ export function TextModal({ open, onClose, graphicId, type, obj }: Props) {
                   { label: t("text.label.borderTypes.dashed"), value: "2" },
                 ]}
                 classNames={{
-                  label: "bg-[#F8FAFC]",
+                  label: "bg-slate-50",
                 }}
               />
             </div>
@@ -348,12 +341,11 @@ export function TextModal({ open, onClose, graphicId, type, obj }: Props) {
                 <AField data-invalid={fieldState.invalid}>
                   <AInput
                     label={t("text.label.width")}
-                    type="number"
                     value={field.value}
                     aria-invalid={fieldState.invalid}
                     onChange={(e) => field.onChange(e.target.value)}
                     classNames={{
-                      label: "bg-[#F8FAFC]",
+                      label: "bg-slate-50",
                     }}
                   />
 
@@ -369,12 +361,11 @@ export function TextModal({ open, onClose, graphicId, type, obj }: Props) {
                 <AField data-invalid={fieldState.invalid}>
                   <AInput
                     label={t("text.label.height")}
-                    type="number"
                     value={field.value}
                     aria-invalid={fieldState.invalid}
                     onChange={(e) => field.onChange(e.target.value)}
                     classNames={{
-                      label: "bg-[#F8FAFC]",
+                      label: "bg-slate-50",
                     }}
                   />
 

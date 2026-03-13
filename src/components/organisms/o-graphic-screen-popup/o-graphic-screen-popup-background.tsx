@@ -50,6 +50,7 @@ export function BackgroundImageModal({ open, onClose, graphicId, obj, type }: Pr
     await saveGraphicObject({
       graphicId,
       graphicItemId: 1,
+      graphicObjectId: obj?.graphicObjectId,
       aspectRatio: data.aspectRatio,
       file: data.file,
     });

@@ -16,6 +16,8 @@ export function StaticText({ data, mode }: StaticTextProps) {
           ...BuildTextStyle(data, false),
           zIndex: data.stackingOrder ?? 0,
           cursor: data.linkId ? "pointer" : "default",
+          display: "flex",
+          alignItems: "center",
         }}
       >
         {data.textValue}

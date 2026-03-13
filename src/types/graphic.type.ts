@@ -275,10 +275,10 @@ export const GraphicEditMode = {
 } as const;
 export type GraphicEditModeType = (typeof GraphicEditMode)[keyof typeof GraphicEditMode];
 export const GraphicBringRequest = {
-  BRING_FORWARD: 1,
-  BRING_TO_FRONT: 2,
-  SEND_BACKWARD: 3,
-  SEND_TO_BACK: 4,
+  BRING_FORWARD: 2,
+  BRING_TO_FRONT: 1,
+  SEND_BACKWARD: 4,
+  SEND_TO_BACK: 3,
 } as const;
 export type GraphicSaveRequest = {
   displayFlg: string;

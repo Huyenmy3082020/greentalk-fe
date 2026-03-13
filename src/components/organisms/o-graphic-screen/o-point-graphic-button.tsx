@@ -57,14 +57,14 @@ export function buildGraphicMenu(t: TFunction, options: BuildMenuOptions): MenuI
     if (obj?.graphicItemId !== GraphicItemType.BACKGROUND_IMAGE) {
       items.push(
         {
-          key: "bringForward",
-          label: t("selected.bringForward"),
-          onClick: () => actions.onBringForward?.(obj),
-        },
-        {
           key: "bringToFront",
           label: t("selected.bringToFront"),
           onClick: () => actions.onBringToFront?.(obj),
+        },
+        {
+          key: "bringForward",
+          label: t("selected.bringForward"),
+          onClick: () => actions.onBringForward?.(obj),
         },
         {
           key: "sendBackward",

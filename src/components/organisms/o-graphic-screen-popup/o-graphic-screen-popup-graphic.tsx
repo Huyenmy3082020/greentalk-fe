@@ -15,6 +15,7 @@ import { AButton } from "@/components/atoms/a-button";
 import { AField, AFieldError } from "@/components/atoms/a-field";
 import { AInput } from "@/components/atoms/a-input";
 import { ASelect } from "@/components/atoms/a-select";
+import { Subtitle1 } from "@/components/atoms/a-typography";
 import {
   useGraphicLinkMasterQuery,
   useGraphicListGraphQuery,
@@ -67,7 +68,6 @@ export function GraphModal({ open, onClose, graphicId }: Props) {
   const { data: dataPointGraph } = usePointGraphQuery(graphType, open && !!graphType);
   const { data: dataPointGraphUnit } = usePointGraphUnitQuery(graphType, pointId, !!pointId);
 
-  console.log("ád", dataPointGraph);
   const unitOptions: AMultiSelectOption[] = useMemo(() => {
     return (
       dataPointGraphUnit?.map((item) => ({
@@ -106,7 +106,10 @@ export function GraphModal({ open, onClose, graphicId }: Props) {
 
   React.useEffect(() => {
     if (pointOptions.length > 0 && point1 === "-1") {
-      setPoint1(pointOptions[0].value);
+      const firstPoint = pointOptions[0].value;
+
+      setPoint1(firstPoint);
+      setPointId(Number(firstPoint));
     }
   }, [pointOptions]);
   const [linkSetting, setLinkSetting] = useState<string | null>(null);
@@ -168,6 +171,7 @@ export function GraphModal({ open, onClose, graphicId }: Props) {
         {/* graph type */}
         <ASelect
           label={t("graphic.label.graphType")}
+          placeholder={t("graphic.label.graphType")}
           value={graphType.toString()}
           onChange={(v) => setGraphType(Number(v))}
           options={graphList}
@@ -175,15 +179,15 @@ export function GraphModal({ open, onClose, graphicId }: Props) {
 
         {/* width height */}
         <div className="grid grid-cols-2 gap-6">
-          <div className="flex items-end gap-2 min-h-[72px]">
+          <div className="flex items-start gap-2 min-h-[72px]">
             <Controller
               name="width"
               control={form.control}
               render={({ field, fieldState }) => (
                 <AField data-invalid={fieldState.invalid}>
                   <AInput
-                    label={t("text.label.width")}
-                    type="number"
+                    label={t("graphic.label.graphWidth")}
+                    placeholder={t("graphic.label.graphWidth")}
                     value={field.value}
                     aria-invalid={fieldState.invalid}
                     onChange={(e) => field.onChange(e.target.value)}
@@ -193,18 +197,18 @@ export function GraphModal({ open, onClose, graphicId }: Props) {
                 </AField>
               )}
             />
-            <span className="text-sm pb-1">px</span>
+            <span className="text-sm self-center">px</span>
           </div>
 
-          <div className="flex items-end gap-2 min-h-[72px]">
+          <div className="flex items-start gap-2 min-h-[72px]">
             <Controller
               name="height"
               control={form.control}
               render={({ field, fieldState }) => (
                 <AField data-invalid={fieldState.invalid}>
                   <AInput
-                    label={t("text.label.height")}
-                    type="number"
+                    label={t("graphic.label.graphHeight")}
+                    placeholder={t("graphic.label.graphHeight")}
                     value={field.value}
                     aria-invalid={fieldState.invalid}
                     onChange={(e) => field.onChange(e.target.value)}
@@ -214,14 +218,13 @@ export function GraphModal({ open, onClose, graphicId }: Props) {
                 </AField>
               )}
             />
-            <span className="text-sm pb-1">px</span>
+            <span className="text-sm self-center">px</span>
           </div>
         </div>
 
-        <div className="bg-[#F8FAFC] rounded-lg p-4">
+        <div className="bg-slate-50 rounded-lg p-4">
           <div className="grid grid-cols-[120px_1px_1fr] gap-6">
-            <div className="text-sm text-gray-600 pt-2">{t("graphic.label.point")}</div>
-
+            <Subtitle1 className="text-sm ">{t("graphic.label.point")}</Subtitle1>
             <div className="w-px bg-gray-300" />
 
             <div className="flex flex-col gap-4">
@@ -229,20 +232,29 @@ export function GraphModal({ open, onClose, graphicId }: Props) {
               <div className={`grid ${isTimeGraph ? "grid-cols-2" : "grid-cols-1"} gap-4`}>
                 <ASelect
                   label={t("graphic.label.point1")}
+                  placeholder={t("graphic.label.point1")}
                   value={point1}
                   onChange={(v) => {
                     setPoint1(v);
                     setPointId(Number(v));
                   }}
                   options={pointOptions}
+                  classNames={{
+                    label: "bg-slate-50",
+                  }}
                 />
 
                 {isTimeGraph && (
                   <ASelect
                     label={t("graphic.label.time")}
+                    placeholder={t("graphic.label.time")}
                     value={time1}
                     onChange={(v) => setTime1(v)}
                     options={timeOptions}
+                    classNames={{
+                      label: "bg-slate-50",
+                    }}
+                    clearable
                   />
                 )}
               </div>
@@ -251,9 +263,13 @@ export function GraphModal({ open, onClose, graphicId }: Props) {
               <div className={`grid ${isTimeGraph ? "grid-cols-2" : "grid-cols-1"} gap-4`}>
                 <ASelect
                   label={t("graphic.label.point2")}
+                  placeholder={t("graphic.label.point2")}
                   value={point2}
                   onChange={(v) => setPoint2(v)}
                   options={unitOptions}
+                  classNames={{
+                    label: "bg-slate-50",
+                  }}
                 />
 
                 {isTimeGraph && (
@@ -262,6 +278,10 @@ export function GraphModal({ open, onClose, graphicId }: Props) {
                     value={time2}
                     onChange={(v) => setTime2(v)}
                     options={timeOptions}
+                    classNames={{
+                      label: "bg-slate-50",
+                    }}
+                    clearable
                   />
                 )}
               </div>
@@ -270,17 +290,26 @@ export function GraphModal({ open, onClose, graphicId }: Props) {
               <div className={`grid ${isTimeGraph ? "grid-cols-2" : "grid-cols-1"} gap-4`}>
                 <ASelect
                   label={t("graphic.label.point3")}
+                  placeholder={t("graphic.label.point3")}
                   value={point3}
                   onChange={(v) => setPoint3(v)}
                   options={unitOptions}
+                  classNames={{
+                    label: "bg-slate-50",
+                  }}
                 />
 
                 {isTimeGraph && (
                   <ASelect
                     label={t("graphic.label.time")}
+                    placeholder={t("graphic.label.time")}
                     value={time3}
                     onChange={(v) => setTime3(v)}
                     options={timeOptions}
+                    classNames={{
+                      label: "bg-slate-50",
+                    }}
+                    clearable
                   />
                 )}
               </div>
@@ -289,9 +318,13 @@ export function GraphModal({ open, onClose, graphicId }: Props) {
               <div className={`grid ${isTimeGraph ? "grid-cols-2" : "grid-cols-1"} gap-4`}>
                 <ASelect
                   label={t("graphic.label.point4")}
+                  placeholder={t("graphic.label.point4")}
                   value={point4}
                   onChange={(v) => setPoint4(v)}
                   options={unitOptions}
+                  classNames={{
+                    label: "bg-slate-50",
+                  }}
                 />
 
                 {isTimeGraph && (
@@ -300,6 +333,9 @@ export function GraphModal({ open, onClose, graphicId }: Props) {
                     value={time4}
                     onChange={(v) => setTime4(v)}
                     options={timeOptions}
+                    classNames={{
+                      label: "bg-slate-50",
+                    }}
                   />
                 )}
               </div>
@@ -308,17 +344,23 @@ export function GraphModal({ open, onClose, graphicId }: Props) {
               <div className={`grid ${isTimeGraph ? "grid-cols-2" : "grid-cols-1"} gap-4`}>
                 <ASelect
                   label={t("graphic.label.point5")}
+                  placeholder={t("graphic.label.point5")}
                   value={point5}
                   onChange={(v) => setPoint5(v)}
                   options={unitOptions}
+                  classNames={{
+                    label: "bg-slate-50",
+                  }}
                 />
 
                 {isTimeGraph && (
                   <ASelect
                     label={t("graphic.label.time")}
+                    placeholder={t("graphic.label.time")}
                     value={time5}
                     onChange={(v) => setTime5(v)}
                     options={timeOptions}
+                    clearable
                   />
                 )}
               </div>
@@ -333,6 +375,7 @@ export function GraphModal({ open, onClose, graphicId }: Props) {
           onChange={(v) => setLinkSetting(v)}
           options={linkMaster}
           placeholder={t("text.label.linkSetting")}
+          clearable
         />
       </div>
     </AGenericModal>

@@ -112,7 +112,9 @@
       "textLabelMaxLength": "Text must not exceed 60 characters",
       "textMaxWidthLength": "Width must not exceed 3 characters",
       "textMaxHeightLength": "Height must not exceed 3 characters",
-      "invalidCharacter": "Text contains prohibited characters"
+      "invalidCharacter": "Text contains prohibited characters",
+      "textMaxWidthLengthInvalid": "Width contains prohibited characters",
+      "textMaxHeightLengthInvalid": "Height contains prohibited characters"
     }
   },
   "scrollText": {
@@ -121,7 +123,9 @@
       "textLabelMaxLength": "Text must not exceed 60 characters",
       "textMaxWidthLength": "Scroll Width must not exceed 3 characters",
       "textMaxHeightLength": "Height must not exceed 3 characters",
-      "invalidCharacter": "Text contains prohibited characters"
+      "invalidCharacter": "Text contains prohibited characters",
+      "textMaxWidthLengthInvalid": " Scroll Width contains prohibited characters",
+      "textMaxHeightLengthInvalid": "Height contains prohibited characters"
     },
     "width": "Scroll Width"
   },
@@ -139,6 +143,12 @@
       "point5": "Point 5",
       "time": "Time",
       "linkSetting": "Link Setting"
+    },
+    "errors": {
+      "textMaxWidthLength": "Graph Width must not exceed 3 characters",
+      "textMaxHeightLength": "Graph Height must not exceed 3 characters",
+      "textMaxWidthLengthInvalid": "Graph Width contains prohibited characters",
+      "textMaxHeightLengthInvalid": "Graph Height contains prohibited characters"
     },
     "graphTypeOptions": {
       "demand30": "Demand Graph (30 minutes)",
@@ -176,16 +186,15 @@
       "sameUnit": "Points must have the same unit as Point 1"
     }
   },
-  "errors": {
-    "textMaxWidthLength": "Graph Width must not exceed 3 characters",
-    "textMaxHeightLength": "Graph Height must not exceed 3 characters"
-  },
+
   "image": {
     "errors": {
       "textMaxWidthLength": "Image Width must not exceed 3 characters",
       "textMaxHeightLength": "Image Height must not exceed 3 characters",
       "textWidthInvalid": "Image Width is reqiured",
-      "textHeightInvalid": "Image Height is reqiured"
+      "textHeightInvalid": "Image Height is reqiured",
+      "textMaxWidthLengthInvalid": "Image Width contains prohibited characters",
+      "textMaxHeightLengthInvalid": "Image Height contains prohibited characters"
     }
   }
 }

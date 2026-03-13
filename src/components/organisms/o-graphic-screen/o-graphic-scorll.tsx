@@ -9,8 +9,6 @@ export function ScrollText({ data, mode }: { data: TextGraphicItem; mode?: Graph
         style={{
           ...BuildTextStyle(data, true),
           overflow: "hidden",
-          display: "flex",
-          alignItems: "center",
         }}
       >
         <div className="scroll-text">{data.textValue}</div>

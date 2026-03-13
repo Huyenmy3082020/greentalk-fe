@@ -111,7 +111,9 @@
       "textLabelMaxLength": "Văn bản không vượt quá 60 ký tự",
       "textMaxWidthLength": "Chiều rộng không vượt quá 3 ký tự",
       "textMaxHeightLength": "Chiều dài không vượt quá 3 ký tự",
-      "invalidCharacter": "Văn bản chứa ký tự không hợp lệ"
+      "invalidCharacter": "Văn bản chứa ký tự không hợp lệ",
+      "textMaxWidthLengthInvalid": "Chiều rộng chứa ký tự không hợp lệ",
+      "textMaxHeightLengthInvalid": "Chiều cao chứa ký tự không hợp lệ"
     }
   },
 
@@ -121,7 +123,9 @@
       "textLabelMaxLength": "Văn bản không vượt quá 60 ký tự",
       "textMaxWidthLength": "Chiều rộng trượt không vượt quá 3 ký tự",
       "textMaxHeightLength": "Chiều dài không vượt quá 3 ký tự",
-      "invalidCharacter": "Văn bản chứa ký tự không hợp lệ"
+      "invalidCharacter": "Văn bản chứa ký tự không hợp lệ",
+      "textMaxWidthLengthInvalid": "Chiều rộng trượt chứa ký tự không hợp lệ",
+      "textMaxHeightLengthInvalid": "Chiều cao chứa ký tự không hợp lệ"
     },
     "width": "Chiều rộng trượt"
   },
@@ -139,6 +143,12 @@
       "point5": "Điểm 5",
       "time": "Thời gian",
       "linkSetting": "Thiết lập liên kết"
+    },
+    "errors": {
+      "textMaxWidthLength": "Chiều rộng biểu đồ không vượt quá 3 ký tự",
+      "textMaxHeightLength": "Chiều cao biểu đồ không vượt quá 3 ký tự",
+      "textMaxWidthLengthInvalid": "Chiều rộng biểu đồ chứa ký tự không hợp lệ",
+      "textMaxHeightLengthInvalid": "Chiều cao biểu đồ chứa ký tự không hợp lệ"
     },
     "graphTypeOptions": {
       "demand30": "Biểu đồ nhu cầu (30 phút)",
@@ -176,16 +186,15 @@
       "sameUnit": "Các điểm phải có cùng đơn vị với Điểm 1"
     }
   },
-  "errors": {
-    "textMaxWidthLength": "Chiều rộng biểu đồ không vượt quá 3 ký tự",
-    "textMaxHeightLength": "Chiều cao biểu đồ không vượt quá 3 ký tự"
-  },
+
   "image": {
     "errors": {
       "textMaxWidthLength": "Chiều rộng ảnh không vượt quá 3 ký tự",
       "textMaxHeightLength": "Chiều cao ảnh không vượt quá 3 ký tự",
       "textWidthInvalid": "Chiều rộng ảnh là bắt buộc",
-      "textHeightInvalid": "Chiều cao ảnh là bắt buộc"
+      "textHeightInvalid": "Chiều cao ảnh là bắt buộc",
+      "textMaxWidthLengthInvalid": "Chiều rộng ảnh chứa ký tự không hợp lệ",
+      "textMaxHeightLengthInvalid": "Chiều cao ảnh chứa ký tự không hợp lệ"
     }
   }
 }

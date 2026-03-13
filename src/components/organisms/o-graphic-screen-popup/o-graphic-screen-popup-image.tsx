@@ -43,8 +43,8 @@ export function ImageModal({ open, onClose, graphicId }: Props) {
     resolver: zodResolver(schema),
     defaultValues: {
       file: undefined,
-      width: "500",
-      height: "500",
+      width: "300",
+      height: "300",
     },
     mode: "onChange",
   });
@@ -150,7 +150,6 @@ export function ImageModal({ open, onClose, graphicId }: Props) {
               <AField data-invalid={fieldState.invalid}>
                 <AInput
                   label={t("text.label.width")}
-                  type="number"
                   value={field.value}
                   aria-invalid={fieldState.invalid}
                   onChange={(e) => field.onChange(e.target.value)}
@@ -170,7 +169,6 @@ export function ImageModal({ open, onClose, graphicId }: Props) {
               <AField data-invalid={fieldState.invalid}>
                 <AInput
                   label={t("text.label.height")}
-                  type="number"
                   value={field.value}
                   aria-invalid={fieldState.invalid}
                   onChange={(e) => field.onChange(e.target.value)}
