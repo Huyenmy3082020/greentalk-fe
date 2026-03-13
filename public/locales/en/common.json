@@ -108,7 +108,7 @@
   },
   "breadcrumb": {
     "simpleGraph": {
-      "root": "Simple Graph",
+      "root": "Simplified Graph",
       "simpleDemand": "Simplified Demand Graph",
       "simpleDemandNoLogin": "Simplified Demand Graph"
     },
