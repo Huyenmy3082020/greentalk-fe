@@ -27,7 +27,7 @@ export const OSurveillanceInfoBasic = ({ detail }: Props) => {
       </div>
 
       <Card className="flex-1 grid grid-cols-1 gap-3 border-none p-4">
-        <div className="space-y-1 flex">
+        <div className="space-y-1 flex gap-2">
           <Subtitle2 className="font-medium min-w-[120px]">
             {t("detail.pointInfo.pointId")}
           </Subtitle2>
@@ -37,7 +37,7 @@ export const OSurveillanceInfoBasic = ({ detail }: Props) => {
         </div>
         <Separator />
 
-        <div className="space-y-1 flex">
+        <div className="space-y-1 flex gap-2">
           <Subtitle2 className="font-medium min-w-[120px]">
             {t("detail.pointInfo.pointName")}
           </Subtitle2>
@@ -47,7 +47,7 @@ export const OSurveillanceInfoBasic = ({ detail }: Props) => {
         </div>
         <Separator />
 
-        <div className="space-y-1 flex">
+        <div className="space-y-1 flex gap-2">
           <Subtitle2 className="font-medium min-w-[120px]">
             {t("detail.pointInfo.deviceName")}
           </Subtitle2>
@@ -57,7 +57,7 @@ export const OSurveillanceInfoBasic = ({ detail }: Props) => {
         </div>
         <Separator />
 
-        <div className="space-y-1 flex">
+        <div className="space-y-1 flex gap-2">
           <Subtitle2 className="font-medium min-w-[120px]">
             {t("detail.pointInfo.measureType")}
           </Subtitle2>

@@ -247,52 +247,30 @@ export const getOSurveillanceDetailSettingsColumns = ({
     );
   }
 
-  columns.push(
-    {
-      id: "startTime",
-      accessorKey: "upperAlertValue",
-      header: ({ column }) => (
-        <ATableColumnHeader column={column} label={t("detail.surveillanceTable.startTime")} />
-      ),
-      enableColumnFilter: false,
-      enableHiding: false,
-      cell: ({ row }) => row.original?.upperAlertValue ?? EMPTY_DATA,
+  columns.push({
+    id: "actions",
+    accessorKey: "actions",
+    header: () => null,
+    enableColumnFilter: false,
+    enableHiding: false,
+    maxSize: 64,
+    cell: ({ row }) => {
+      return (
+        <div className="flex items-center justify-end">
+          <AButton
+            variant="ghost"
+            size="icon-sm"
+            onClick={(event) => {
+              event.stopPropagation();
+              setRowAction({ row, variant: "delete" });
+            }}
+          >
+            <Trash2Icon className="size-5 text-red-500" />
+          </AButton>
+        </div>
+      );
     },
-    {
-      id: "endTime",
-      accessorKey: "upperAlertRestorationValue",
-      header: ({ column }) => (
-        <ATableColumnHeader column={column} label={t("detail.surveillanceTable.endTime")} />
-      ),
-      enableColumnFilter: false,
-      enableHiding: false,
-      cell: ({ row }) => row.original?.upperAlertRestorationValue ?? EMPTY_DATA,
-    },
-    {
-      id: "actions",
-      accessorKey: "actions",
-      header: () => null,
-      enableColumnFilter: false,
-      enableHiding: false,
-      maxSize: 64,
-      cell: ({ row }) => {
-        return (
-          <div className="flex items-center justify-end">
-            <AButton
-              variant="ghost"
-              size="icon-sm"
-              onClick={(event) => {
-                event.stopPropagation();
-                setRowAction({ row, variant: "delete" });
-              }}
-            >
-              <Trash2Icon className="size-5 text-red-500" />
-            </AButton>
-          </div>
-        );
-      },
-    },
-  );
+  });
 
   return columns;
 };
