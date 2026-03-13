@@ -17,7 +17,7 @@ export const ODailyReportFileType = ({ value, onChange }: ODailyReportFileTypePr
   const { t } = useTranslation("daily-report");
 
   return (
-    <div>
+    <div className="flex    flex-1 flex-col gap-2">
       <AFieldLabel className="static mb-1 text-black" label={t("fileType")} />
 
       <ARadio
