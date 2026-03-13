@@ -34,7 +34,7 @@ export const ODailyReportDateRange = ({ value, onChange, today }: ODailyReportDa
   };
 
   return (
-    <div className="flex w-full gap-2 items-end ">
+    <div className="flex max-sm:w-full  gap-2 items-end ">
       <ADatePicker
         label={t("startDate")}
         selected={value.dateFrom}
@@ -42,7 +42,7 @@ export const ODailyReportDateRange = ({ value, onChange, today }: ODailyReportDa
         disabledDay={{ after: value.dateTo ?? today }}
         calendarProps={{ toMonth: today }}
         classNames={{ wrapper: "flex-1 min-w-0", label: "bg-card" }}
-        className="w-full"
+        className="w-full sm:w-[165px] lg:w-[230px] h-[44px] bg-white"
         dateFormat="DISPLAY_WITH_WEEKDAY"
       />
 
@@ -58,7 +58,7 @@ export const ODailyReportDateRange = ({ value, onChange, today }: ODailyReportDa
         }}
         calendarProps={{ toMonth: today }}
         classNames={{ wrapper: "flex-1 min-w-0", label: "bg-card" }}
-        className="w-full"
+        className="w-full sm:w-[165px] lg:w-[230px] h-[44px] bg-white"
         dateFormat="DISPLAY_WITH_WEEKDAY"
       />
     </div>

@@ -83,18 +83,19 @@ export const ODemandDataReportExport = ({
       {/* Date range + File format section */}
       <div className="flex w-full flex-col gap-8">
         <div className="flex w-full flex-col gap-6">
-          <div className="flex w-full gap-8">
+          <div className="flex gap-4 sm:gap-8 max-sm:flex-col items-start">
             {/* Date range pickers */}
-            <div className="flex items-end gap-2 flex-row flex-wrap sm:flex-nowrap">
+            <div className="flex max-sm:w-full  gap-2 items-end ">
               <ADatePicker
                 label={t("startDate")}
                 selected={startDate}
                 onSelect={handleStartDateSelect}
                 disabledDay={{ after: endDate ?? today }}
                 calendarProps={{ toMonth: today }}
-                className="w-[150px] sm:w-[165px] lg:w-[230px] h-[44px] bg-white"
+                className="w-full sm:w-[165px] lg:w-[230px] h-[44px] bg-white"
                 classNames={{
                   label: "bg-white",
+                  wrapper: "flex-1 min-w-0",
                 }}
                 dateFormat="DISPLAY_WITH_WEEKDAY"
               />
@@ -107,16 +108,17 @@ export const ODemandDataReportExport = ({
                 onSelect={handleEndDateSelect}
                 disabledDay={{ before: startDate, after: today }}
                 calendarProps={{ toMonth: today }}
-                className="w-[150px] sm:w-[165px] lg:w-[230px] h-[44px] bg-white"
+                className="w-full sm:w-[165px] lg:w-[230px] h-[44px] bg-white"
                 classNames={{
                   label: "bg-white",
+                  wrapper: "flex-1 min-w-0",
                 }}
                 dateFormat="DISPLAY_WITH_WEEKDAY"
               />
             </div>
 
             {/* File format radio */}
-            <div className="flex flex-1 flex-col gap-2">
+            <div className="flex    flex-1 flex-col gap-2">
               <Subtitle2 className="text-foreground">{t("fileFormat")}</Subtitle2>
               <ARadioGroup
                 value={String(fileFormat)}

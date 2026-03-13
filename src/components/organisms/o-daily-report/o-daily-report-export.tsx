@@ -105,8 +105,9 @@ export function ODailyReportExport({ selectedRows }: { selectedRows: DailyReport
   return (
     <div className="mt-4 rounded-2xl bg-card p-4 shadow-sm">
       {/* Top controls: date range + file format */}
-      <div className="grid gap-6 md:grid-cols-[minmax(0,2fr)_minmax(0,1.5fr)] items-start">
+      <div className="flex gap-4 sm:gap-8 max-sm:flex-col items-start">
         <ODailyReportDateRange value={valueExport} onChange={setValueExport} today={today} />
+
         <ODailyReportFileType value={valueExport} onChange={setValueExport} />
       </div>
 

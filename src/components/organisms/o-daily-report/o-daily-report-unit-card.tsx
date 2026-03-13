@@ -62,7 +62,7 @@ export const ReportUnitCard = ({
       )}
     >
       <div className="flex items-center pb-2 justify-between">
-        <span className="font-medium text-emerald-900">{switchLabel}</span>
+        <span className="font-medium text-foreground">{switchLabel}</span>
         <ASwitchWrapper className="gap-2">
           <ASwitch
             checked={Boolean(valueExport[switchName] === VALUE_SWITCH_REPORT.ON ? true : false)}
