@@ -193,7 +193,7 @@ export function ScrollTextModal({ open, onClose, graphicId }: Props) {
             onChange={setBackgroundColor}
             options={COLOR_OPTIONS}
             classNames={{
-              label: "bg-[#F8FAFC]",
+              label: "bg-slate-50",
             }}
           />
         </AExpandableSetting>
@@ -211,7 +211,7 @@ export function ScrollTextModal({ open, onClose, graphicId }: Props) {
               onChange={setBorderColor}
               options={COLOR_OPTIONS}
               classNames={{
-                label: "bg-[#F8FAFC]",
+                label: "bg-slate-50",
               }}
             />
 
@@ -225,6 +225,9 @@ export function ScrollTextModal({ open, onClose, graphicId }: Props) {
                 { label: t("text.label.borderTypes.solid"), value: "1" },
                 { label: t("text.label.borderTypes.dashed"), value: "2" },
               ]}
+              classNames={{
+                label: "bg-[#F8FAFC]",
+              }}
             />
           </div>
         </AExpandableSetting>
@@ -237,8 +240,7 @@ export function ScrollTextModal({ open, onClose, graphicId }: Props) {
             render={({ field, fieldState }) => (
               <AField data-invalid={fieldState.invalid}>
                 <AInput
-                  label={t("text.label.width")}
-                  type="number"
+                  label={t("scrollText.width")}
                   value={field.value}
                   aria-invalid={fieldState.invalid}
                   onChange={(e) => field.onChange(e.target.value)}
@@ -263,13 +265,12 @@ export function ScrollTextModal({ open, onClose, graphicId }: Props) {
             render={({ field, fieldState }) => (
               <AField data-invalid={fieldState.invalid}>
                 <AInput
-                  label={t("text.label.sizeSpecification")}
-                  type="number"
+                  label={t("text.label.height")}
                   value={field.value}
                   aria-invalid={fieldState.invalid}
                   onChange={(e) => field.onChange(e.target.value)}
                   classNames={{
-                    label: "bg-[#FAFAFA]",
+                    label: "bg-[#F8FAFC]",
                   }}
                 />
 

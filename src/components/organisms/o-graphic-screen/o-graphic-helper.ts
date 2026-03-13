@@ -198,6 +198,8 @@ export function BuildTextStyle(data: TextGraphicItem, isScroll: boolean = false)
     color: data.fontColor ?? "#000",
     fontSize: data.fontSize ?? 12,
     zIndex: data.stackingOrder ?? 0,
+    width: data.width,
+    height: data.height,
   };
 
   if (data.backgroundEnable === "1") {

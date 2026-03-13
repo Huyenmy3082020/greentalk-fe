@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useRef, useEffect, type ReactNode } from "react";
+import { createPortal } from "react-dom";
 import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router";
 
@@ -62,10 +63,15 @@ export function LinkableGraphicWrapper({
   const [editingObject, setEditingObject] = useState<GraphicObject | null>(null);
 
   /* ---------------- click outside ---------------- */
-
+  const menuRef = useRef<HTMLDivElement>(null);
   useEffect(() => {
     const handleClickOutside = (e: MouseEvent) => {
-      if (!wrapperRef.current?.contains(e.target as Node)) {
+      const target = e.target as Node;
+
+      const clickedInsideWrapper = wrapperRef.current?.contains(target);
+      const clickedInsideMenu = menuRef.current?.contains(target);
+
+      if (!clickedInsideWrapper && !clickedInsideMenu) {
         setShowMenu(false);
         setMenuPos(null);
       }
@@ -254,19 +260,32 @@ export function LinkableGraphicWrapper({
       >
         {children}
 
-        {showMenu && menuPos && (
-          <div
-            style={{
-              position: "fixed",
-              top: menuPos.y,
-              left: menuPos.x,
-              zIndex: 9999,
-            }}
-            onClick={(e) => e.stopPropagation()}
-          >
-            <GraphicMenu items={menuItems} />
-          </div>
-        )}
+        {showMenu &&
+          menuPos &&
+          createPortal(
+            <div
+              style={{
+                position: "fixed",
+                inset: 0,
+                zIndex: 2147483647,
+                pointerEvents: "none",
+              }}
+            >
+              <div
+                ref={menuRef}
+                style={{
+                  position: "absolute",
+                  top: menuPos.y,
+                  left: menuPos.x,
+                  pointerEvents: "auto",
+                }}
+                onClick={(e) => e.stopPropagation()}
+              >
+                <GraphicMenu items={menuItems} />
+              </div>
+            </div>,
+            document.body,
+          )}
       </div>
 
       <BackgroundImageModal

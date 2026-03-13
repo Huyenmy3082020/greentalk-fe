@@ -81,7 +81,6 @@ export const OGraphicEditForm = ({ form, graphicId }: Props) => {
                   id="displayOrder"
                   label={t("editScreen.displayOrder")}
                   value={field.value}
-                  type="number"
                   aria-invalid={fieldState.invalid}
                   onChange={(e) => {
                     const value = e.target.value;

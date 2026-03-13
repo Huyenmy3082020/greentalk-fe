@@ -38,14 +38,6 @@ export const OGraphicScreenChartRenderer = ({
                 height={obj.height}
                 graphicId={obj.graphId}
               />
-
-              <div
-                style={{
-                  position: "absolute",
-                  inset: 0,
-                  zIndex: 10,
-                }}
-              />
             </div>
           </LinkableGraphicWrapper>
         );

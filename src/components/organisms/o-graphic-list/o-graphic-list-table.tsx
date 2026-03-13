@@ -27,10 +27,11 @@ export const OGraphicListTable = ({ isLoading, data, filter, setFilter }: OPoint
   const [rowsAction, setRowsAction] = React.useState<ATableRowsAction<GraphicObjectList> | null>(
     null,
   );
+
   const { create } = useRegisterGraphicMutation();
   const columns = React.useMemo<ColumnDef<GraphicObjectList>[]>(
     () => getOGraphicListTableColumn({ t, setRowsAction }),
-    [t],
+    [t, setRowsAction],
   );
   const { table } = useTable<GraphicObjectList>({
     data,
@@ -57,6 +58,7 @@ export const OGraphicListTable = ({ isLoading, data, filter, setFilter }: OPoint
       state: res,
     });
   };
+
   return (
     <>
       <ATable table={table} withPagination={false} isLoading={isLoading}>
