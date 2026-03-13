@@ -41,10 +41,6 @@ export const DeviceFilter: React.FC<DeviceFilterProps> = ({
     [makers],
   );
 
-  const handleApply = () => {
-    onFilter(draftFilter);
-  };
-
   const handleReset = () => {
     setDraftFilter({
       ...draftFilter,
@@ -57,7 +53,6 @@ export const DeviceFilter: React.FC<DeviceFilterProps> = ({
       open={open}
       onOpenChange={onOpenChange}
       onReset={handleReset}
-      onApply={handleApply}
       classNames={{ content: "grid-cols-1" }}
     >
       <AMultiSelect
@@ -66,7 +61,7 @@ export const DeviceFilter: React.FC<DeviceFilterProps> = ({
         options={makerOptions}
         selected={(draftFilter.deviceMakerId ?? []).map(String)}
         onChange={(selected: string[]) =>
-          setDraftFilter({
+          onFilter({
             ...draftFilter,
             deviceMakerId: selected.map((id) => Number(id)),
           })

@@ -75,8 +75,14 @@ export const useDemandDataReport = () => {
 
     downloadMutation.mutate({
       pointIdList: selectedPointIds,
-      dateFrom: formatDateTime(startDate, "DISPLAY_WITH_TIME"),
-      dateTo: formatDateTime(endDate, "DISPLAY_WITH_TIME"),
+      dateFrom: formatDateTime(
+        new Date(new Date(startDate).setHours(0, 0, 0, 0)),
+        "DISPLAY_WITH_TIME",
+      ),
+      dateTo: formatDateTime(
+        new Date(new Date(endDate).setHours(23, 59, 59, 999)),
+        "DISPLAY_WITH_TIME",
+      ),
       exportType: fileFormat,
       reportTypeList: reportTypes,
     });
