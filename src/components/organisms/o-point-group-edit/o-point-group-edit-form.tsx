@@ -64,10 +64,12 @@ export const OPointGroupForm = () => {
         groupDescription: dataPointGroupDetail.note,
         groupName: dataPointGroupDetail.groupName,
         mainGroupId:
-          dataPointGroupDetail.mainGroupId === null ? "" : String(dataPointGroupDetail.mainGroupId),
+          dataPointGroupDetail.mainGroupId === null
+            ? "0"
+            : String(dataPointGroupDetail.mainGroupId),
         parentGroupId:
           dataPointGroupDetail.upperGroupId === null
-            ? ""
+            ? "0"
             : String(dataPointGroupDetail.upperGroupId),
         groupType: dataPointGroupDetail.groupKind,
       });
@@ -163,7 +165,6 @@ export const OPointGroupForm = () => {
           canEdit={canEdit}
           isUpdate={!!pointGroupId}
           onCancel={() => {
-            form.reset({});
             navigate(ROUTES.DASHBOARD.UTILITY.POINT_GROUP_LIST);
           }}
         />

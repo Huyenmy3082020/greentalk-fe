@@ -33,7 +33,6 @@ export const ODemandDataReportTable = ({
     () => getDemandDataReportColumns({ t, tAccount }),
     [t, tAccount],
   );
-
   const { table } = useTable<DemandDataPoint>({
     data,
     columns,
@@ -56,5 +55,14 @@ export const ODemandDataReportTable = ({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [rowSelection, onRowSelectionChange]);
 
-  return <ATable table={table} withPagination={false} isLoading={isLoading} />;
+  return (
+    <ATable
+      classNames={{
+        wrapper: "**:data-[slot=table-container]:max-h-[500px]",
+      }}
+      table={table}
+      withPagination={false}
+      isLoading={isLoading}
+    />
+  );
 };

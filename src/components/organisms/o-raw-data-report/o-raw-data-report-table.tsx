@@ -45,11 +45,18 @@ export const ORawDataReportTable = ({
   const selectedRows = table.getSelectedRowModel().rows.map((row) => row.original);
 
   return (
-    <>
-      <ATable table={table} withPagination={false} isLoading={isLoading}>
+    <div className="flex flex-col">
+      <ATable
+        classNames={{
+          wrapper: "**:data-[slot=table-container]:max-h-[500px]",
+        }}
+        table={table}
+        withPagination={false}
+        isLoading={isLoading}
+      >
         <ORawDataReportFilter filter={filter} setFilter={setFilter} isLoading={isLoading} />
       </ATable>
       <ORawDataReportExport selectedRows={selectedRows} data={data} />
-    </>
+    </div>
   );
 };
