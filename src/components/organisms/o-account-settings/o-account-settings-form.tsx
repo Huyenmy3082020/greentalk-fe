@@ -128,8 +128,12 @@ export const OAccountSettingsForm = () => {
     return <div>{t("noProfile")}</div>;
   }
 
-  // Handler for basicInfo tab
-  const handleBasicInfoSubmit = form.handleSubmit(async (data) => {
+  // Handler for basicInfo tab — only validates basicInfo fields
+  const handleBasicInfoSubmit = async () => {
+    const isValid = await form.trigger(["username", "menuItemId"]);
+    if (!isValid) return;
+
+    const data = form.getValues();
     await changeInformationMutation.mutateAsync({
       username: data.username,
       menuItemId: data.menuItemId,
@@ -140,10 +144,14 @@ export const OAccountSettingsForm = () => {
     if (updatedProfile) {
       setUser(updatedProfile);
     }
-  });
+  };
 
-  // Handler for managementSettings tab
-  const handleManagementSettingsSubmit = form.handleSubmit(async (data) => {
+  // Handler for managementSettings tab — only validates alarm fields
+  const handleManagementSettingsSubmit = async () => {
+    const isValid = await form.trigger(["popupEnabled", "emailConfigs"]);
+    if (!isValid) return;
+
+    const data = form.getValues();
     const emailPayload: EmailPointConfig = {
       userPopupEffective: data.popupEnabled,
       emailAlertConfigList: data.emailConfigs.map((config) => ({
@@ -185,7 +193,7 @@ export const OAccountSettingsForm = () => {
         );
       }
     }
-  });
+  };
 
   // Handler for functionSettings tab
   const handleFunctionSettingsSubmit = async () => {
@@ -290,7 +298,7 @@ export const OAccountSettingsForm = () => {
           className="w-full flex-1 gap-0 overflow-hidden"
           actionSlot={
             <AButton
-              type="submit"
+              type="button"
               className="bg-primary hover:bg-primary/90 text-primary-foreground px-12 h-10"
               onClick={activeHandler}
               loading={isSubmitting}
