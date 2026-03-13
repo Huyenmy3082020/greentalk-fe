@@ -1,13 +1,35 @@
 {
   "deviceId": "デバイスID",
   "deviceName": "デバイス名称",
-  "makerName": "メーカ名称",
-  "deviceProductName": "製品名（型番）",
+  "makerName": "デバイスメーカー",
+  "deviceProductName": "デバイス機器（型番）",
   "deviceSetting": "設定項目",
   "deviceParentName": "親デバイス名称",
   "deviceSettingSize": "デバイス設定数",
   "pointSettingSize": "ポイント設定数",
   "deviceDeleteRestrictedDialog": {
     "description": "子デバイス登録を解除してから再度削除してください。"
+  },
+  "form": {
+    "deviceRegistration": "デバイス登録",
+    "deviceType": "デバイスタイプ",
+    "parentDevice": "親デバイス",
+    "serialNumber": "シリアル番号",
+    "purchaseDate": "購入日",
+    "rating": "CT定格",
+    "ctSetting": "CT設定",
+    "samplingTime": "サンプリング時間",
+    "requestInterval": "要求間隔（分）",
+    "startingMinute": "起点時刻（分）",
+    "startingSecond": "起点時刻（秒）",
+    "backToList": "一覧へ戻る",
+    "register": "登録",
+    "validation": {
+      "deviceNameRequired": "デバイス名称は必須です。",
+      "deviceNameMaxLength": "デバイス名称は100文字以内で入力してください。",
+      "makerRequired": "メーカーは必須です。",
+      "deviceTypeRequired": "デバイスタイプは必須です。",
+      "deviceInfoRequired": "製品名は必須です。"
+    }
   }
 }

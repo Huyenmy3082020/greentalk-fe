@@ -99,36 +99,119 @@ export interface DeviceFilterQuery {
   deviceMakerId: number[];
 }
 
-export type UpsertDevice = {
-  deviceId?: number;
+/** POST /devices/save — Sampling configuration */
+export interface DeviceSampling {
+  enabled: boolean;
+  requestInterval: number;
+  startingMinute: number;
+  startingSecond: number;
+}
 
+/** POST /devices/save — Dynamic property item */
+export interface DevicePropertyItem {
+  propertyId: number;
+  value: string;
+}
+
+/** POST /devices/save — Request body (upsert) */
+export interface DeviceSaveRequest {
+  deviceId: number;
+  deviceInfoId: number;
+  parentDeviceId: number;
   deviceName: string;
-
-  deviceMakerId: string;
-  deviceMakerName: string;
-
-  deviceTypeId: string;
-  deviceTypeName: string;
-
-  deviceInfoId: string;
-  deviceProductName: string;
-
-  deviceParentId?: string;
-  deviceParentName?: string;
-
-  deviceIpaddressFlag: 0 | 1;
-
-  requestInterval?: number;
-  startingMinute?: number;
-  startingSecond?: number;
-
+  serialNumber?: string;
+  acquisitionDate?: string;
+  sampling?: DeviceSampling;
   ctRating?: number;
-  deviceDataId?: string;
+  properties: DevicePropertyItem[];
+}
 
-  acquisitionYear?: number;
-  acquisitionMonth?: number;
-  acquisitionDay?: number;
-};
+/** GET /devices/get-device-type — Response item */
+export interface DeviceType {
+  deviceTypeId: number;
+  deviceTypeName: string;
+  registTime: string;
+  updateTime: string;
+}
+
+/** GET /devices/get-device-info (by dtid) — Response item */
+export interface DeviceInfoByType {
+  deviceInfoId: number;
+  deviceTypeId: number;
+  deviceMakerId: number;
+  deviceProductName: string;
+  deviceModelNumber: string;
+  deviceFeed: string;
+  deviceRegistPointCount: number;
+  deviceIpaddressFlag: string;
+  dataRequestInterval: number;
+  protocolId: number;
+  dataMax: number;
+  scaleValue: number;
+  notes: string;
+}
+
+/** GET /devices/get-device-setting (by diid) — Response item */
+export interface DeviceSettingItem {
+  devicePropertyId: number;
+  devicePropertyName: string;
+  devicePropertyValue: string;
+  devicePropertyValueReg: string;
+  devicePropertyValueBase: number;
+}
+
+/** GET /devices/get-parent-devices (by diid) — Response item */
+export interface DeviceParent {
+  deviceId: number;
+  deviceName: string;
+  deviceParentId: number;
+  deviceParentName: string;
+}
+
+/** GET /devices/get-ct-ratting (by diid) — Response item */
+export interface DeviceCtRating {
+  deviceInfoId: number;
+  deviceDataId: number;
+  ctRating: number;
+  scaleId: number;
+  scaleMValue: number;
+  unitId: number;
+}
+
+/** GET /devices/get-sampling-time (by diid) — Response object */
+export interface DeviceSamplingTime {
+  enabled: boolean;
+  requestInterval: number;
+  startingMinute: number;
+  startingSecond: number;
+}
+
+/** Params types for new endpoints */
+export interface DeviceTypeParams {
+  dmid: number;
+}
+
+export interface DeviceInfoByTypeParams {
+  dmid: number;
+  dtid: number;
+}
+
+export interface DeviceSettingParams {
+  diid: number;
+}
+
+export interface DeviceParentParams {
+  diid: number;
+}
+
+export interface DeviceCtRatingParams {
+  diid: number;
+}
+
+export interface DeviceSamplingTimeParams {
+  diid: number;
+}
+
 export type DeviceMaker = {
   deviceMakerId: number;
   companyName: string;

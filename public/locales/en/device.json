@@ -2,12 +2,34 @@
   "deviceName": "Device Name",
   "deviceId": "Device ID",
   "makerName": "Manufacturer",
-  "deviceProductName": "Device Product Name (Model Number)",
-  "deviceParentName": "Father Device Name",
+  "deviceProductName": "Device Product (Model Number)",
+  "deviceParentName": "Parent Device",
   "deviceSetting": "Setting Items",
-  "deviceSettingSize": "Device Setting Amount",
-  "pointSettingSize": "Point Setting Amount",
+  "deviceSettingSize": "Device Setting Count",
+  "pointSettingSize": "Point Setting Count",
   "deviceDeleteRestrictedDialog": {
-    "description": "Please Unregister The Child Device Before Attempting To Delete It Again."
+    "description": "Please unregister the child device before attempting to delete it again."
+  },
+  "form": {
+    "deviceRegistration": "Device Registration",
+    "deviceType": "Device Type",
+    "parentDevice": "Parent Device",
+    "serialNumber": "Serial Number",
+    "purchaseDate": "Purchase Date",
+    "rating": "CT Rating",
+    "ctSetting": "CT Setting",
+    "samplingTime": "Sampling Time",
+    "requestInterval": "Request Interval (min)",
+    "startingMinute": "Starting Minute",
+    "startingSecond": "Starting Second",
+    "backToList": "Back to List",
+    "register": "Register",
+    "validation": {
+      "deviceNameRequired": "Device name is required.",
+      "deviceNameMaxLength": "Device name must be 100 characters or less.",
+      "makerRequired": "Manufacturer is required.",
+      "deviceTypeRequired": "Device type is required.",
+      "deviceInfoRequired": "Product name is required."
+    }
   }
 }
