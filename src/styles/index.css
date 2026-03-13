@@ -175,12 +175,12 @@ input[type="password"]::-ms-clear {
 .scroll-text {
   white-space: nowrap;
   display: inline-block;
-  animation: scroll-left 5s linear infinite;
+  animation: scrollText 5s linear infinite;
 }
 
-@keyframes scroll-left {
+@keyframes scrollText {
   from {
-    transform: translateX(0);
+    transform: translateX(100%);
   }
   to {
     transform: translateX(-100%);

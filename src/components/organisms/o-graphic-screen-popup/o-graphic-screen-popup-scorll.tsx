@@ -7,7 +7,7 @@ import { useTranslation } from "react-i18next";
 
 import { AExpandableSetting } from "./o-graphic-screen-popup-expandable";
 import { AGenericModal } from "./o-graphic-screen-popup-render";
-import { createTextSchema, type TextFormData } from "./o-graphic-text-schema";
+import { createScorllSchema, type TextScorllFormData } from "./schema/o-graphic-scroll.schema";
 
 import { AButton } from "@/components/atoms/a-button";
 import { ACheckbox } from "@/components/atoms/a-checkbox";
@@ -15,6 +15,7 @@ import { AField, AFieldError } from "@/components/atoms/a-field";
 import { AInput } from "@/components/atoms/a-input";
 import { ASelect } from "@/components/atoms/a-select";
 import { useSaveGraphicObjectMutation } from "@/services/hooks/use-graphic";
+import { GraphicItemType } from "@/types";
 
 interface Props {
   open: boolean;
@@ -27,9 +28,9 @@ export function ScrollTextModal({ open, onClose, graphicId }: Props) {
 
   const { saveGraphicObject } = useSaveGraphicObjectMutation();
 
-  const schema = createTextSchema(t);
+  const schema = createScorllSchema(t);
 
-  const form = useForm<TextFormData>({
+  const form = useForm<TextScorllFormData>({
     resolver: zodResolver(schema),
     defaultValues: {
       text: "",
@@ -42,7 +43,7 @@ export function ScrollTextModal({ open, onClose, graphicId }: Props) {
   const handleSubmit = form.handleSubmit(async (formData) => {
     await saveGraphicObject({
       graphicId,
-      graphicItemId: 3,
+      graphicItemId: GraphicItemType.SCROLL_TEXT,
       textValue: formData.text,
 
       fontSize: Number(textSize),
@@ -144,8 +145,7 @@ export function ScrollTextModal({ open, onClose, graphicId }: Props) {
               label={t("text.label.textSize")}
               options={TEXT_SIZE_OPTIONS}
             />
-
-            <span className="text-sm pb-1">px</span>
+            <span className="text-sm self-center">px</span>
           </div>
         </div>
 

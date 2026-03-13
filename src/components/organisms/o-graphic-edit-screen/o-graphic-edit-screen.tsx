@@ -5,7 +5,7 @@ import { useQueryStates } from "nuqs";
 import { useEffect, useMemo, useRef } from "react";
 import { useForm } from "react-hook-form";
 import { useTranslation } from "react-i18next";
-import { useLocation } from "react-router";
+import { useLocation, useNavigate } from "react-router";
 
 import { mapGraphicObjectResponse } from "../o-graphic-screen/o-graphic-helper";
 import { GraphicRenderer } from "../o-graphic-screen/o-graphic-render";
@@ -19,7 +19,8 @@ import { GraphicPointValue } from "./o-graphic-edit-screen-point";
 import { createGraphicFormSchema, type GraphicFormData } from "./o-graphic-edit-screnn-schema";
 
 import { AButton } from "@/components/atoms/a-button";
-import { searchParams } from "@/lib/configs";
+import { QUERY_KEYS, ROUTES, searchParams } from "@/lib/configs";
+import { queryClient } from "@/providers/query-client";
 import {
   useGetGraphicPointQuery,
   useGraphicListQuery,
@@ -68,7 +69,7 @@ export function OGraphicEditScreen() {
     form.reset({
       graphicName: firstGraphic.graphicName,
       displayOrder: String(firstGraphic.sortNo),
-      popupEnabled: firstGraphic.displayFlg === "1",
+      popupEnabled: firstGraphic.displayFlg === "0",
     });
   }, [dataGraphicList, form]);
 
@@ -81,8 +82,6 @@ export function OGraphicEditScreen() {
   }, [dataGraphicObject]);
 
   const { data: dataGraphicPointList } = useGetGraphicPointQuery(hasCallApiPoint);
-  // const onSubmit = (formData: GraphicFormData) => {
-  // };
 
   const { updatePosition } = useSaveGraphicIndexPointMutation();
   const handlePositionChange = (
@@ -116,8 +115,15 @@ export function OGraphicEditScreen() {
     );
   }, [dataGraphicObject]);
 
+  const navigate = useNavigate();
+  const handleBackToList = async () => {
+    await queryClient.refetchQueries({
+      queryKey: QUERY_KEYS.GRAPHIC.GET_LIST(),
+      exact: false,
+    });
+    navigate(ROUTES.DASHBOARD.GRAPHIC.LIST);
+  };
   return (
-    // <form onSubmit={form.handleSubmit(onSubmit)} className="flex h-full w-full gap-6">
     <div className="flex h-full w-full gap-6">
       <div className="flex-3 min-w-0">
         <div className="h-full rounded-xl bg-white p-6 overflow-auto">
@@ -176,7 +182,6 @@ export function OGraphicEditScreen() {
         </div>
       </div>
 
-      {/* RIGHT - Control Panel */}
       <div className="flex-[0.8] flex flex-col gap-5">
         {/* Form */}
         <OGraphicEditForm form={form} graphicId={graphicId} />
@@ -186,7 +191,7 @@ export function OGraphicEditScreen() {
 
         {/* Submit */}
         <div className="flex justify-end mt-10">
-          <AButton type="submit" variant="outline" className="w-1/2">
+          <AButton type="submit" variant="outline" className="w-1/2" onClick={handleBackToList}>
             {t("editScreen.backToList")}
           </AButton>
         </div>

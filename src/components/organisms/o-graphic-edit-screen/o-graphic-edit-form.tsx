@@ -2,6 +2,7 @@
 
 import { Controller, type UseFormReturn } from "react-hook-form";
 import { useTranslation } from "react-i18next";
+import { useDebounceCallback } from "usehooks-ts";
 
 import type { GraphicFormData } from "./o-graphic-edit-screnn-schema";
 
@@ -20,7 +21,14 @@ interface Props {
 export const OGraphicEditForm = ({ form, graphicId }: Props) => {
   const { t } = useTranslation("graphic");
   const { create } = useRegisterGraphicMutation();
+  const debounceMs = 1000;
 
+  const debouncedCreate = useDebounceCallback(
+    (data: { graphicId: number; graphicName: string; sortNo: number; displayFlg: string }) => {
+      create(data);
+    },
+    debounceMs,
+  );
   const handleChange = async (name: keyof GraphicFormData, value: any) => {
     form.setValue(name, value);
     const isValid = await form.trigger();
@@ -28,12 +36,12 @@ export const OGraphicEditForm = ({ form, graphicId }: Props) => {
     if (!isValid) return;
 
     const values = form.getValues();
-
-    create({
+    const popupValue = name === "popupEnabled" ? value : values.popupEnabled;
+    debouncedCreate({
       graphicId,
       graphicName: name === "graphicName" ? value : values.graphicName,
       sortNo: Number(name === "displayOrder" ? value : values.displayOrder),
-      displayFlg: (name === "popupEnabled" ? value : values.popupEnabled) ? "0" : "1",
+      displayFlg: popupValue ? "0" : "1",
     });
   };
 

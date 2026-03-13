@@ -1,54 +1,87 @@
 "use client";
 
+import { zodResolver } from "@hookform/resolvers/zod";
 import { Separator } from "@radix-ui/react-separator";
 import { Upload } from "lucide-react";
-import { useRef } from "react";
+import React, { useRef, useState } from "react";
 import { Controller, useForm } from "react-hook-form";
 import { useTranslation } from "react-i18next";
 
 import { AGenericModal } from "./o-graphic-screen-popup-render";
+import { createImageSchema } from "./schema/o-graphic-image-schema";
+
+import type { AMultiSelectOption } from "@/components/atoms/a-multi-select";
 
 import { AButton } from "@/components/atoms/a-button";
 import { AField, AFieldError } from "@/components/atoms/a-field";
 import { AInput } from "@/components/atoms/a-input";
 import { ASelect } from "@/components/atoms/a-select";
+import {
+  useGraphicLinkMasterQuery,
+  useSaveGraphicObjectMutation,
+} from "@/services/hooks/use-graphic";
+import { GraphicItemType } from "@/types";
 interface Props {
   open: boolean;
   onClose: () => void;
+  graphicId: number;
 }
 
 type FormValues = {
-  file: File | null;
+  file: File;
   width: string;
   height: string;
 };
 
-export function ImageModal({ open, onClose }: Props) {
+export function ImageModal({ open, onClose, graphicId }: Props) {
   const { t } = useTranslation("graphic");
 
   const fileInputRef = useRef<HTMLInputElement>(null);
+  const schema = createImageSchema(t);
 
   const form = useForm<FormValues>({
+    resolver: zodResolver(schema),
     defaultValues: {
-      file: null,
+      file: undefined,
       width: "500",
       height: "500",
     },
     mode: "onChange",
   });
+  const { data } = useGraphicLinkMasterQuery({ graphicId }, open);
 
-  // const { saveGraphicObject } = useSaveGraphicObjectMutation();
+  const linkMaster: AMultiSelectOption[] = React.useMemo(() => {
+    return (
+      data?.map((item) => {
+        if (item.menuItemId === null) {
+          return {
+            value: item.linkId.toString(),
+            label: item.graphicName,
+          };
+        }
+
+        return {
+          value: item.linkId.toString(),
+          label: item.menuItemName,
+        };
+      }) ?? []
+    );
+  }, [data]);
+  const [linkSetting, setLinkSetting] = useState<string | null>(null);
+
+  const { saveGraphicObject } = useSaveGraphicObjectMutation();
 
   const handleSubmit = form.handleSubmit(async (data) => {
     if (!data.file) return;
 
-    // await saveGraphicObject({
-    //   graphicId,
-    //   graphicItemId: 1,
-    //   file: data.file,
-    //   width: Number(data.width),
-    //   height: Number(data.height),
-    // });
+    await saveGraphicObject({
+      graphicId,
+      graphicItemId: GraphicItemType.IMAGE,
+      file: data.file,
+      width: Number(data.width),
+      height: Number(data.height),
+      linkId: linkSetting ? Number(linkSetting) : undefined,
+    });
 
     onClose();
   });
@@ -149,11 +182,12 @@ export function ImageModal({ open, onClose }: Props) {
           />
         </div>
         <ASelect
+          className="w-full"
           label={t("text.label.linkSetting")}
-          options={[
-            { label: "管理グラフ（リアルタイム）", value: "realtime" },
-            { label: "管理グラフ（履歴）", value: "history" },
-          ]}
+          placeholder={t("text.label.linkSetting")}
+          value={linkSetting}
+          onChange={(v) => setLinkSetting(v || null)}
+          options={linkMaster}
         />
       </form>
     </AGenericModal>

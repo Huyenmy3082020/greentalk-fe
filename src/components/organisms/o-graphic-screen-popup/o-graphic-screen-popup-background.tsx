@@ -2,11 +2,13 @@
 
 import { Separator } from "@radix-ui/react-separator";
 import { Upload } from "lucide-react";
-import { useRef } from "react";
+import { useEffect, useRef } from "react";
 import { useForm, Controller } from "react-hook-form";
 import { useTranslation } from "react-i18next";
 
 import { AGenericModal } from "./o-graphic-screen-popup-render";
+
+import type { GraphicObject, GraphicPopupType } from "@/types";
 
 import { AButton } from "@/components/atoms/a-button";
 import { ARadio, ARadioItem } from "@/components/atoms/a-radio";
@@ -16,13 +18,15 @@ interface Props {
   open: boolean;
   onClose: () => void;
   graphicId: number;
+  obj?: GraphicObject;
+  type?: GraphicPopupType;
 }
 type FormValues = {
   file: File;
   aspectRatio: "1" | "2";
 };
 
-export function BackgroundImageModal({ open, onClose, graphicId }: Props) {
+export function BackgroundImageModal({ open, onClose, graphicId, obj, type }: Props) {
   const { t } = useTranslation("graphic");
 
   const fileInputRef = useRef<HTMLInputElement>(null);
@@ -33,7 +37,15 @@ export function BackgroundImageModal({ open, onClose, graphicId }: Props) {
     },
   });
   const { saveGraphicObject } = useSaveGraphicObjectMutation();
-
+  const { reset } = form;
+  useEffect(() => {
+    if (type === "edit" && obj) {
+      reset({
+        aspectRatio: (obj.aspectRatio ?? "1") as "1" | "2",
+        file: undefined,
+      });
+    }
+  }, [type, obj, reset]);
   const handleSubmit = form.handleSubmit(async (data) => {
     await saveGraphicObject({
       graphicId,

@@ -80,7 +80,7 @@
       "stretch": "Hiển thị toàn bộ mà bỏ qua tỷ lệ khung hình"
     },
     "text": {
-      "notSelected": ""
+      "notSelected": "Không có tệp nào được chọn"
     }
   },
   "text": {
@@ -116,7 +116,14 @@
   },
 
   "scrollText": {
-    "title": "Văn bản trượt"
+    "title": "Văn bản trượt",
+    "errors": {
+      "textLabelMaxLength": "Văn bản không vượt quá 60 ký tự",
+      "textMaxWidthLength": "Chiều rộng trượt không vượt quá 3 ký tự",
+      "textMaxHeightLength": "Chiều dài không vượt quá 3 ký tự",
+      "invalidCharacter": "Văn bản chứa ký tự không hợp lệ"
+    },
+    "width": "Chiều rộng trượt"
   },
   "graphic": {
     "title": "Biểu đồ",
@@ -170,7 +177,15 @@
     }
   },
   "errors": {
-    "textMaxLength": "Tối đa 60 ký tự",
-    "invalidCharacter": "Nhập các ký tự không hợp lệ"
+    "textMaxWidthLength": "Chiều rộng biểu đồ không vượt quá 3 ký tự",
+    "textMaxHeightLength": "Chiều cao biểu đồ không vượt quá 3 ký tự"
+  },
+  "image": {
+    "errors": {
+      "textMaxWidthLength": "Chiều rộng ảnh không vượt quá 3 ký tự",
+      "textMaxHeightLength": "Chiều cao ảnh không vượt quá 3 ký tự",
+      "textWidthInvalid": "Chiều rộng ảnh là bắt buộc",
+      "textHeightInvalid": "Chiều cao ảnh là bắt buộc"
+    }
   }
 }
