@@ -48,12 +48,14 @@ export const ODemandDataReportTable = ({
 
   const rowSelection = table.getState().rowSelection;
 
+  const dataKey = React.useMemo(() => data.map((d) => d.pointId).join(","), [data]);
+
   React.useEffect(() => {
     const selectedRows = table.getFilteredSelectedRowModel().rows;
     const selectedIds = selectedRows.map((row) => row.original.pointId);
     onRowSelectionChange?.(selectedIds);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [rowSelection, onRowSelectionChange]);
+  }, [rowSelection, onRowSelectionChange, dataKey]);
 
   return (
     <ATable

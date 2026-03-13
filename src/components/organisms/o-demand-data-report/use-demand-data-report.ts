@@ -8,7 +8,7 @@ import {
   useDemandDataDownloadMutation,
   useDemandDataSearchQuery,
 } from "@/services/hooks/use-report-demand";
-import { FileFormatValue, ReportTypeValue, type FileFormat, type ReportType } from "@/types";
+import { FileFormatValue, type FileFormat, type ReportType } from "@/types";
 
 /**
  * Description: Custom hook that encapsulates all state and logic for the demand data report page.
@@ -33,7 +33,7 @@ export const useDemandDataReport = () => {
   const [startDate, setStartDate] = React.useState<Date | undefined>(new Date());
   const [endDate, setEndDate] = React.useState<Date | undefined>(new Date());
   const [fileFormat, setFileFormat] = React.useState<FileFormat>(FileFormatValue.PDF);
-  const [reportTypes, setReportTypes] = React.useState<ReportType[]>([ReportTypeValue.DAILY]);
+  const [reportTypes, setReportTypes] = React.useState<ReportType[]>([]);
 
   const downloadMutation = useDemandDataDownloadMutation();
 
