@@ -18,6 +18,7 @@ export const OManagementRealtime = ({ selectedPoints }: Props) => {
     shouldShowPiChart,
     isChartLoading,
     isRefetching,
+    zoomOptions,
     refetchRealTime,
   } = useManagementRealtimeData({
     selectedPoints,
@@ -29,6 +30,7 @@ export const OManagementRealtime = ({ selectedPoints }: Props) => {
           isLoading={isChartLoading}
           isRefetching={isRefetching}
           onRefetchRealTime={refetchRealTime}
+          zoomOptions={zoomOptions}
         />
         <OManagementRealtimeStats data={data} />
         <OManagementRealtimeChartContainer
@@ -36,6 +38,7 @@ export const OManagementRealtime = ({ selectedPoints }: Props) => {
           shouldShowAiChart={shouldShowAiChart}
           shouldShowPiChart={shouldShowPiChart}
           isLoading={isChartLoading}
+          zoomOptions={zoomOptions}
         />
       </div>
     </HighchartsProvider>
