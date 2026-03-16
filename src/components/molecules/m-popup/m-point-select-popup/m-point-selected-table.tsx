@@ -91,6 +91,10 @@ export const MPointSelectedTable = ({
       },
     },
     getRowId: getSelectedPointRowKey,
+    throttleMs: Infinity,
+    queryKeys: {
+      sort: "point-selected",
+    },
   });
 
   return (

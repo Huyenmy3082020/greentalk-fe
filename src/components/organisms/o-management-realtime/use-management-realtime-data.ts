@@ -14,165 +14,12 @@ import { DEMAND_POINT_AVG_COLORS, DEMAND_POINT_SELECTED_COLORS } from "@/lib/con
 import { useManagementRealtimeQuery } from "@/services/hooks";
 import { useMGRealTimeStore } from "@/stores";
 import {
-  MGRealTimePeriod,
   MGRealTimeView,
   type DemandPointSelect,
   type MGRealTimeChartOutput,
-  type MGRealTimePeriodType,
   type MGRealtimeGraphInfoQueryParams,
   type MGRealtimeGraphInfoResponse,
 } from "@/types";
-
-type MGRealtimeRecordLike = {
-  pointId?: number;
-  dataDate?: string;
-  [key: string]: unknown;
-};
-
-/**
- * Build a stable signature for grouped records to detect meaningful payload changes.
- */
-const buildGroupSignature = (
-  recordsByPoint: MGRealtimeRecordLike[][],
-  tailKeys: string[],
-): string => {
-  let totalRecords = 0;
-  const tokens: string[] = [];
-
-  for (let index = 0; index < recordsByPoint.length; index += 1) {
-    const records = Array.isArray(recordsByPoint[index]) ? recordsByPoint[index] : [];
-    const size = records.length;
-    totalRecords += size;
-
-    if (size === 0) {
-      tokens.push("empty");
-      continue;
-    }
-
-    const firstRecord = records[0];
-    const lastRecord = records[size - 1];
-    const pointId = Number(lastRecord?.pointId ?? firstRecord?.pointId ?? Number.NaN);
-    const firstDate = String(firstRecord?.dataDate ?? "");
-    const lastDate = String(lastRecord?.dataDate ?? "");
-    const tailToken = tailKeys
-      .map((key) => {
-        const value = lastRecord?.[key];
-        return Number.isFinite(Number(value)) ? Number(value) : String(value ?? "");
-      })
-      .join(",");
-
-    tokens.push(
-      `${Number.isFinite(pointId) ? pointId : "x"}:${size}:${firstDate}:${lastDate}:${tailToken}`,
-    );
-  }
-
-  return `${totalRecords}#${tokens.join("|")}`;
-};
-
-/**
- * Select analog groups by period.
- */
-const selectAnalogGroupsByPeriod = (
-  payload: MGRealtimeGraphInfoResponse,
-  period: MGRealTimePeriodType,
-): MGRealtimeRecordLike[][] => {
-  if (period === MGRealTimePeriod.TIME) return payload.analogDataHourly as MGRealtimeRecordLike[][];
-  if (period === MGRealTimePeriod.DAY) return payload.analogDataDaily as MGRealtimeRecordLike[][];
-  return payload.analogDataMonthly as MGRealtimeRecordLike[][];
-};
-
-/**
- * Select pulse groups by period.
- */
-const selectPulseGroupsByPeriod = (
-  payload: MGRealtimeGraphInfoResponse,
-  period: MGRealTimePeriodType,
-): MGRealtimeRecordLike[][] => {
-  if (period === MGRealTimePeriod.TIME) return payload.pulseDataHourly as MGRealtimeRecordLike[][];
-  if (period === MGRealTimePeriod.DAY) return payload.pulseDataDaily as MGRealtimeRecordLike[][];
-  return payload.pulseDataMonthly as MGRealtimeRecordLike[][];
-};
-
-/**
- * Pick analog tail keys used in signature by period.
- */
-const getAnalogTailKeysByPeriod = (period: MGRealTimePeriodType): string[] => {
-  if (period === MGRealTimePeriod.TIME) {
-    return ["analogHourlyAverage", "analogHourlyMax", "analogHourlyMin"];
-  }
-  if (period === MGRealTimePeriod.DAY) {
-    return ["analogDailyAverage", "analogDailyMax", "analogDailyMin"];
-  }
-  return ["analogMonthlyAverage", "analogMonthlyMax", "analogMonthlyMin"];
-};
-
-/**
- * Pick pulse tail keys used in signature by period.
- */
-const getPulseTailKeysByPeriod = (period: MGRealTimePeriodType): string[] => {
-  if (period === MGRealTimePeriod.TIME) return ["pulseValueHour"];
-  if (period === MGRealTimePeriod.DAY) return ["pulseValueDay"];
-  return ["pulseValueMonth"];
-};
-
-/**
- * Build chart payload signature for memoized chart output cache.
- */
-const buildChartPayloadSignature = (
-  payload: MGRealtimeGraphInfoResponse,
-  period: MGRealTimePeriodType,
-  tickMode: string,
-  scaleMode: string,
-  labels: { average: string; lostData: string; pointClassAi: string; pointClassPi: string },
-): string => {
-  const analogSignature = buildGroupSignature(
-    selectAnalogGroupsByPeriod(payload, period),
-    getAnalogTailKeysByPeriod(period),
-  );
-  const pulseSignature = buildGroupSignature(
-    selectPulseGroupsByPeriod(payload, period),
-    getPulseTailKeysByPeriod(period),
-  );
-
-  return [
-    period,
-    tickMode,
-    scaleMode,
-    Number(payload.manualScale ?? DEFAULT_MANUAL_SCALE),
-    payload.lastUpdate ?? "",
-    payload.pointProperties.length,
-    payload.analogPointProperty.length,
-    payload.pulsePointProperty.length,
-    payload.graphColors?.join(",") ?? "",
-    payload.averageColors?.join(",") ?? "",
-    labels.average,
-    labels.lostData,
-    labels.pointClassAi,
-    labels.pointClassPi,
-    analogSignature,
-    pulseSignature,
-  ].join("::");
-};
-
-const CHART_OUTPUT_CACHE_LIMIT = 6;
-const chartOutputBySignatureCache = new Map<string, MGRealTimeChartOutput>();
-
-/**
- * Insert chart output into LRU-like cache with size guard.
- */
-const setChartOutputCache = (signature: string, output: MGRealTimeChartOutput): void => {
-  if (chartOutputBySignatureCache.has(signature)) {
-    chartOutputBySignatureCache.delete(signature);
-  }
-
-  chartOutputBySignatureCache.set(signature, output);
-
-  while (chartOutputBySignatureCache.size > CHART_OUTPUT_CACHE_LIMIT) {
-    const oldestKey = chartOutputBySignatureCache.keys().next().value;
-    if (!oldestKey) break;
-    chartOutputBySignatureCache.delete(oldestKey);
-  }
-};
 
 interface Props {
   selectedPoints: DemandPointSelect[];
@@ -193,6 +40,11 @@ export const useManagementRealtimeData = ({ selectedPoints }: Props) => {
       tickMode: state.tickMode,
     })),
   );
+
+  const [currentTime, setCurrentTime] = React.useState<number>(() => {
+    const today = new Date();
+    return today.getTime();
+  });
 
   const queryParams: MGRealtimeGraphInfoQueryParams = React.useMemo(() => {
     const timeType = getTimeTypeByPeriod(period);
@@ -215,29 +67,20 @@ export const useManagementRealtimeData = ({ selectedPoints }: Props) => {
     };
   }, [groupId, period, selectedPoints, view]);
 
-  const hasQueryTarget = React.useMemo(() => {
-    if (view === MGRealTimeView.POINT) {
-      return (selectedPoints?.length ?? 0) > 0;
-    }
-
-    const parsedGroupId = groupId ? Number(groupId) : Number.NaN;
-    return Number.isFinite(parsedGroupId);
-  }, [groupId, selectedPoints, view]);
-
   const queryKeyMeta = React.useMemo(() => {
     return {
       scaleMode,
       tickMode,
+      time: currentTime,
     };
-  }, [scaleMode, tickMode]);
+  }, [scaleMode, tickMode, currentTime]);
 
-  const { data, isLoading, isFetching, refetch } = useManagementRealtimeQuery({
+  const { data, isLoading, isFetching } = useManagementRealtimeQuery({
     view,
     queryParams,
     queryKeyMeta,
     options: {
       staleTime: 0,
-      gcTime: 0,
       refetchInterval: REALTIME_UPDATE_INTERVAL_SECONDS * 1000,
       refetchIntervalInBackground: true,
       refetchOnWindowFocus: false,
@@ -286,21 +129,9 @@ export const useManagementRealtimeData = ({ selectedPoints }: Props) => {
   }, [data]);
 
   const chartOutput = React.useMemo<MGRealTimeChartOutput | null>(() => {
-    if (!hasQueryTarget) return null;
     if (!normalizedPayload) return null;
 
-    const payloadSignature = buildChartPayloadSignature(
-      normalizedPayload,
-      period,
-      tickMode,
-      scaleMode,
-      labels,
-    );
-
-    const cachedOutput = chartOutputBySignatureCache.get(payloadSignature);
-    if (cachedOutput) return cachedOutput;
-
-    const output = buildChartConfig(
+    return buildChartConfig(
       {
         period,
         pointProperties: normalizedPayload.pointProperties,
@@ -315,13 +146,10 @@ export const useManagementRealtimeData = ({ selectedPoints }: Props) => {
       },
       normalizedPayload,
     );
+  }, [labels, normalizedPayload, period, scaleMode, tickMode]);
 
-    setChartOutputCache(payloadSignature, output);
-    return output;
-  }, [hasQueryTarget, labels, normalizedPayload, period, scaleMode, tickMode]);
-
-  const isChartLoading = hasQueryTarget && isLoading && chartOutput === null;
-  const isRefetching = hasQueryTarget && isFetching && !isLoading;
+  const isChartLoading = isLoading && chartOutput === null;
+  const isRefetching = isFetching && !isLoading;
   const hasAiChart = Boolean(chartOutput?.hasAi);
   const hasPiChart = Boolean(chartOutput?.hasPi);
 
@@ -329,6 +157,11 @@ export const useManagementRealtimeData = ({ selectedPoints }: Props) => {
     hasAi: false,
     hasPi: false,
   });
+
+  const refetchRealTime = () => {
+    const today = new Date();
+    setCurrentTime(today.getTime());
+  };
 
   React.useEffect(() => {
     if (!data) return;
@@ -353,6 +186,6 @@ export const useManagementRealtimeData = ({ selectedPoints }: Props) => {
     shouldShowPiChart,
     isChartLoading,
     isRefetching,
-    refetchRealTime: refetch,
+    refetchRealTime,
   };
 };
