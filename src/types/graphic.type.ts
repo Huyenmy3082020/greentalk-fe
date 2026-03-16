@@ -277,8 +277,8 @@ export type GraphicEditModeType = (typeof GraphicEditMode)[keyof typeof GraphicE
 export const GraphicBringRequest = {
   BRING_FORWARD: 2,
   BRING_TO_FRONT: 1,
-  SEND_BACKWARD: 4,
-  SEND_TO_BACK: 3,
+  SEND_BACKWARD: 3,
+  SEND_TO_BACK: 4,
 } as const;
 export type GraphicSaveRequest = {
   displayFlg: string;

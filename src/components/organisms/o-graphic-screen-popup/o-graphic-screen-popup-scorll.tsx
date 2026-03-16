@@ -254,10 +254,6 @@ export function ScrollTextModal({ open, onClose, graphicId, type, obj }: Props) 
                   inputMode="numeric"
                   onKeyDown={preventInvalidNumberInput}
                   type="number"
-                  onChange={(e) => {
-                    const value = e.target.value.replace(/\D/g, "");
-                    field.onChange(value);
-                  }}
                 />
 
                 {fieldState.invalid && <AFieldError errors={[fieldState.error]} />}
@@ -279,14 +275,15 @@ export function ScrollTextModal({ open, onClose, graphicId, type, obj }: Props) 
             render={({ field, fieldState }) => (
               <AField data-invalid={fieldState.invalid}>
                 <AInput
-                  label={t("text.label.height")}
-                  value={field.value}
+                  label={t("scrollText.label.height")}
                   inputMode="numeric"
                   type="number"
+                  value={field.value}
                   onKeyDown={preventInvalidNumberInput}
                   aria-invalid={fieldState.invalid}
+                  onChange={(e) => field.onChange(e.target.value)}
                   classNames={{
-                    label: "bg-[#F8FAFC]",
+                    label: "bg-slate-50",
                   }}
                 />
 

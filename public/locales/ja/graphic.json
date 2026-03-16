@@ -111,7 +111,7 @@
 
     "errors": {
       "textLabelMaxLength": "テキストの長さが最大値60を超えています。",
-      "textMaxWidthLength": "スクロール幅の長さが最大値3を超えています。",
+      "textMaxWidthLength": "幅の長さが最大値3を超えています。",
       "textMaxHeightLength": "高さの長さが最大値3を超えています。",
       "invalidCharacter": "テキストに禁則文字を含んでいます。",
       "textMaxWidthLengthInvalid": "幅に禁則文字を含んでいます。",

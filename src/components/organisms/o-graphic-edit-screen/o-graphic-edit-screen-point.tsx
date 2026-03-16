@@ -53,7 +53,7 @@ export function GraphicPointValue({ dataGraphicObjects, dataGraphicList }: Props
 
         if (!point) return null;
 
-        const type = getPointType(point.pointSignalType, point.demandFlag);
+        const type = getPointType(point);
         const values = getValues(Number(type), object.valueType);
 
         const template = object.template;

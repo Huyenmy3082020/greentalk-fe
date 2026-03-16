@@ -316,6 +316,8 @@ export function LinkableGraphicWrapper({
         open={openGraphPopup}
         onClose={() => setOpenGraphPopup(false)}
         graphicId={editingObject?.graphicId ?? 0}
+        type="edit"
+        obj={obj}
       />
 
       <ImageModal
@@ -328,6 +330,8 @@ export function LinkableGraphicWrapper({
         open={openPointMonitorPopup}
         onClose={() => setOpenPointMonitorPopup(false)}
         graphicId={editingObject?.graphicId ?? 0}
+        type="edit"
+        obj={obj}
       />
     </>
   );
