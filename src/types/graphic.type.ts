@@ -301,7 +301,7 @@ export type SaveBackgroundRequest = GraphicBaseRequest & {
 };
 export type SaveTextRequest = GraphicBaseRequest & {
   graphicItemId: 2;
-  textValue: string;
+  textValue: string | null;
   fontSize: number;
   fontColor: string;
   valueType: number;

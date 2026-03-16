@@ -7,7 +7,6 @@ import {
   type GraphicObject,
   type GraphicObjectBase,
   type GraphicTemplate,
-  type TextGraphicItem,
 } from "@/types";
 
 function mapGraphicBase(item: GraphicObject): GraphicObjectBase {
@@ -193,53 +192,50 @@ export function buildPointStatusTextStyle(obj: GraphicObject): CSSProperties {
   return style;
 }
 
-export function BuildTextStyle(data: TextGraphicItem, isScroll: boolean = false): CSSProperties {
+export function BuildTextStyle(obj: GraphicObject, isScroll: boolean = false): CSSProperties {
   const style: CSSProperties = {
-    color: data.fontColor ?? "#000",
-    fontSize: data.fontSize ?? 12,
-    zIndex: data.stackingOrder ?? 0,
-    width: data.width,
-    height: data.height,
+    fontSize: obj.fontSize ? `${obj.fontSize}px` : undefined,
+    color: obj.fontColor ?? undefined,
   };
 
-  if (data.backgroundEnable === "1") {
-    style.backgroundColor = data.backgroundColor;
+  if (obj.backgroundEnable === "1") {
+    style.backgroundColor = obj.backgroundColor ?? undefined;
   }
 
   if (isScroll) {
-    style.width = data.width;
-    if (data.autoSizeEnable !== "1") {
-      style.height = data.height;
-    }
-    style.overflow = "hidden";
-    style.whiteSpace = "nowrap";
+    if (obj.width !== null) style.width = `${obj.width}px`;
+    if (obj.autoSizeEnable !== "1" && obj.height !== null) style.height = `${obj.height}px`;
   } else {
-    if (data.autoSizeEnable === "1") {
+    if (obj.autoSizeEnable === "1") {
       style.display = "inline";
     } else {
-      style.width = data.width;
-      style.height = data.height;
+      if (obj.width !== null) style.width = `${obj.width}px`;
+      if (obj.height !== null) style.height = `${obj.height}px`;
     }
   }
-  Object.assign(style, getBorderStyle(data));
-  // ===== Font Style =====
-  if (data.valueType === 1) {
+
+  if (obj.borderEnable === "1") {
+    const isDouble = obj.borderType !== 1;
+    style.borderColor = obj.borderColor ?? "#000";
+    style.borderStyle = isDouble ? "double" : "solid";
+    style.borderWidth = isDouble ? "3px" : "1px";
+  }
+  if (obj.valueType === 1) {
     style.fontWeight = "bold";
-  } else if (data.valueType === 2) {
+  } else if (obj.valueType === 2) {
     style.fontFamily = "ＭＳ ゴシック, sans-serif";
     style.fontStyle = "italic";
-  } else if (data.valueType === 3) {
+  } else if (obj.valueType === 3) {
     style.fontFamily = "ＭＳ ゴシック, sans-serif";
     style.fontWeight = "bold";
     style.fontStyle = "italic";
   }
 
-  // ===== Text Align =====
-  if (data.valuePosition === 0) {
+  if (obj.valuePosition === 0) {
     style.textAlign = "left";
-  } else if (data.valuePosition === 1) {
+  } else if (obj.valuePosition === 1) {
     style.textAlign = "center";
-  } else if (data.valuePosition === 2) {
+  } else if (obj.valuePosition === 2) {
     style.textAlign = "right";
   }
 

@@ -35,3 +35,8 @@ export const getTimeOptions = (graphId: number, t: any) => {
       return [{ label: t("graphic.timeOptions.now"), value: "0" }];
   }
 };
+export const preventInvalidNumberInput = (e: React.KeyboardEvent<HTMLInputElement>) => {
+  if (["e", "E", "+", "-", "."].includes(e.key)) {
+    e.preventDefault();
+  }
+};

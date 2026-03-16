@@ -198,5 +198,36 @@
       "textMaxWidthLengthInvalid": "画像幅に禁則文字を含んでいます。",
       "textMaxHeightLengthInvalid": "画像高に禁則文字を含んでいます。"
     }
+  },
+  "points": {
+    "title": "ポイント",
+    "label": {
+      "point": "ポイント",
+      "template": "テンプレート",
+      "textSize": "文字サイズ",
+      "textColor": "文字色",
+      "border": "ボーダー",
+      "borderColor": "ボーダー色",
+      "borderType": "ボーダー種類",
+      "analogValue": "アナログ値",
+      "cumulativeValue": "積算値",
+      "lastTimeCumulativeDifferentialValue": "前回からの積算差分値",
+      "oneHourDifferentialCumulativeValue": "1時間の差分積算値",
+      "oneDayDifferentialCumulativeValue": "1日の差分積算値",
+      "demandForecastValue": "デマンド予想値",
+      "demandTargetValue": "デマンド目標値",
+      "displayPosition": "表示位置",
+      "linkSetting": "リンク設定",
+      "borderTypes": {
+        "solid": "実線",
+        "dashed": "二重線"
+      },
+      "positions": {
+        "top": "上",
+        "bottom": "下",
+        "left": "左",
+        "right": "右"
+      }
+    }
   }
 }

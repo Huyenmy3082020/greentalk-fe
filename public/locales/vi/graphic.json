@@ -110,19 +110,18 @@
     "errors": {
       "textLabelMaxLength": "Văn bản không vượt quá 60 ký tự",
       "textMaxWidthLength": "Chiều rộng không vượt quá 3 ký tự",
-      "textMaxHeightLength": "Chiều dài không vượt quá 3 ký tự",
+      "textMaxHeightLength": "Chiều cao không vượt quá 3 ký tự",
       "invalidCharacter": "Văn bản chứa ký tự không hợp lệ",
       "textMaxWidthLengthInvalid": "Chiều rộng chứa ký tự không hợp lệ",
       "textMaxHeightLengthInvalid": "Chiều cao chứa ký tự không hợp lệ"
     }
   },
-
   "scrollText": {
     "title": "Văn bản trượt",
     "errors": {
       "textLabelMaxLength": "Văn bản không vượt quá 60 ký tự",
       "textMaxWidthLength": "Chiều rộng trượt không vượt quá 3 ký tự",
-      "textMaxHeightLength": "Chiều dài không vượt quá 3 ký tự",
+      "textMaxHeightLength": "Chiều cao không vượt quá 3 ký tự",
       "invalidCharacter": "Văn bản chứa ký tự không hợp lệ",
       "textMaxWidthLengthInvalid": "Chiều rộng trượt chứa ký tự không hợp lệ",
       "textMaxHeightLengthInvalid": "Chiều cao chứa ký tự không hợp lệ"
@@ -195,6 +194,37 @@
       "textHeightInvalid": "Chiều cao ảnh là bắt buộc",
       "textMaxWidthLengthInvalid": "Chiều rộng ảnh chứa ký tự không hợp lệ",
       "textMaxHeightLengthInvalid": "Chiều cao ảnh chứa ký tự không hợp lệ"
+    }
+  },
+  "points": {
+    "title": "Điểm",
+    "label": {
+      "point": "Điểm",
+      "template": "Mẫu",
+      "textSize": "Kích thước văn bản",
+      "textColor": "Màu văn bản",
+      "border": "Viền",
+      "borderColor": "Màu viền",
+      "borderType": "Loại viền",
+      "analogValue": "Giá trị analog",
+      "cumulativeValue": "Giá trị tích lũy",
+      "lastTimeCumulativeDifferentialValue": "Giá trị chênh lệch tích lũy lần trước",
+      "oneHourDifferentialCumulativeValue": "Giá trị tích lũy chênh lệch 1 giờ",
+      "oneDayDifferentialCumulativeValue": "Giá trị tích lũy chênh lệch 1 ngày",
+      "demandForecastValue": "Giá trị dự báo nhu cầu",
+      "demandTargetValue": "Giá trị mục tiêu nhu cầu",
+      "displayPosition": "Vị trí hiển thị",
+      "linkSetting": "Thiết lập liên kết",
+      "borderTypes": {
+        "solid": "Nét liền",
+        "dashed": "Nét đôi"
+      },
+      "positions": {
+        "top": "Trên",
+        "bottom": "Dưới",
+        "left": "Trái",
+        "right": "Phải"
+      }
     }
   }
 }

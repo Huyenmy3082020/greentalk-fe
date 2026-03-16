@@ -28,15 +28,6 @@ export function OGraphicScreen() {
   const navigate = useNavigate();
   const canvasRef = useRef<HTMLDivElement>(null);
 
-  const graphicObjectId = Number(searchParams.get("grid")) || 1;
-
-  const { data } = useGraphicQuery(graphicObjectId);
-
-  const dataGraphicObject = useMemo(() => {
-    if (!data) return null;
-    return data.map((item) => mapGraphicObjectResponse(item));
-  }, [data]);
-
   const { data: dataGraphicList } = useGraphicListQuery();
 
   const graphicListOptions = useMemo(() => {
@@ -46,6 +37,12 @@ export function OGraphicScreen() {
       value: String(item.graphicId),
     }));
   }, [dataGraphicList]);
+  const graphicObjectId = Number(searchParams.get("grid")) || Number(graphicListOptions[0]?.value);
+  const { data } = useGraphicQuery(graphicObjectId);
+  const dataGraphicObject = useMemo(() => {
+    if (!data) return null;
+    return data.map((item) => mapGraphicObjectResponse(item));
+  }, [data]);
   const hasCallApiGraph = useMemo(() => {
     return dataGraphicObject?.some((item) => item.graphicItemId === GraphicItemType.GRAPH) ?? false;
   }, [dataGraphicObject]);
