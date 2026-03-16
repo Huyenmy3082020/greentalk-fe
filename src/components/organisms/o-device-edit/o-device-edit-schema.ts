@@ -25,7 +25,7 @@ export const createDeviceEditSchema = (t: TFunction) =>
 
     purchaseDate: z.date().optional().nullable(),
 
-    settings: z.record(z.string(), z.string()).optional(),
+    settings: z.record(z.string(), z.string().optional()).optional(),
 
     ctRating: z.string().optional(),
 

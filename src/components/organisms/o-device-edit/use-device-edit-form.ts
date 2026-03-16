@@ -22,6 +22,7 @@ import {
 } from "@/services/hooks";
 
 const IP_FLAG_GATEWAY = "1" as const;
+const SETTING_TYPE_TEXT = "text" as const;
 
 /**
  * Description: Shared logic hook for Device Edit form.
@@ -103,7 +104,7 @@ export const useDeviceEditForm = () => {
   const { save, isSaving } = useDeviceMutations();
 
   React.useEffect(() => {
-    if (makerList.length > 0) {
+    if (makerList.length > 0 && !watchedMakerId) {
       const firstMakerId = String(makerList[0].deviceMakerId);
       form.setValue("deviceMakerId", firstMakerId);
       form.setValue("deviceTypeId", "");
@@ -115,7 +116,7 @@ export const useDeviceEditForm = () => {
       form.setValue("startingMinute", "");
       form.setValue("startingSecond", "");
     }
-  }, [deviceTypeList, makerList, form]);
+  }, [makerList, watchedMakerId, form]);
 
   React.useEffect(() => {
     if (deviceTypeList.length > 0 && !watchedTypeId) {
@@ -220,7 +221,7 @@ export const useDeviceEditForm = () => {
   );
 
   const parentDeviceOptions = React.useMemo<ASelectOption[]>(
-    () => parentDevices?.map((pd) => ({ value: String(pd.deviceId), label: pd.deviceName })) ?? [],
+    () => parentDevices?.map((pd) => ({ value: String(pd.deviceId), label: pd.notes ?? "" })) ?? [],
     [parentDevices],
   );
 
@@ -230,7 +231,45 @@ export const useDeviceEditForm = () => {
     [ctRatings],
   );
 
+  /**
+   * Description: Validates dynamic text-type settings for required + regex pattern.
+   * Uses form.setError() since Controller rules are ignored when zodResolver is active.
+   * @returns {boolean} - true if all settings are valid
+   */
+  const validateDynamicSettings = React.useCallback(() => {
+    let isValid = true;
+
+    for (const setting of deviceSettings) {
+      if (setting.type !== SETTING_TYPE_TEXT) continue;
+
+      const key = String(setting.devicePropertyId);
+      const fieldName = `settings.${key}` as const;
+      const value = form.getValues(fieldName);
+
+      if (!value || value.trim() === "") {
+        form.setError(fieldName, {
+          type: "required",
+          message: t("form.validation.settingRequired"),
+        });
+        isValid = false;
+      } else if (setting.valueReg) {
+        const regex = new RegExp(setting.valueReg);
+        if (!regex.test(value)) {
+          form.setError(fieldName, {
+            type: "pattern",
+            message: t("form.validation.settingInvalidFormat"),
+          });
+          isValid = false;
+        }
+      }
+    }
+
+    return isValid;
+  }, [deviceSettings, form, t]);
+
   const handleSubmit = form.handleSubmit(async (data) => {
+    if (!validateDynamicSettings()) return;
+
     const properties = deviceSettings.map((setting) => ({
       propertyId: setting.devicePropertyId,
       value: data.settings?.[String(setting.devicePropertyId)] ?? setting.devicePropertyValue,

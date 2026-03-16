@@ -155,17 +155,28 @@ export interface DeviceInfoByType {
 export interface DeviceSettingItem {
   devicePropertyId: number;
   devicePropertyName: string;
+  devicePropertyValueDigits: string;
   devicePropertyValue: string;
   devicePropertyValueReg: string;
   devicePropertyValueBase: number;
+  registTime: string;
+  type: string;
+  updateTime: string;
+  valueReg: string | null;
+  valueSel: string | null;
 }
 
 /** GET /devices/get-parent-devices (by diid) — Response item */
 export interface DeviceParent {
   deviceId: number;
-  deviceName: string;
-  deviceParentId: number;
-  deviceParentName: string;
+  deviceInfoId: number | null;
+  deviceParentId: number | null;
+  deviceSerialNumber: string | null;
+  deviceAcquisitionDate: string | null;
+  deviceMaintenancePeriod: string | null;
+  notes: string | null;
+  registTime: string | null;
+  updateTime: string | null;
 }
 
 /** GET /devices/get-ct-ratting (by diid) — Response item */
@@ -176,6 +187,11 @@ export interface DeviceCtRating {
   scaleId: number;
   scaleMValue: number;
   unitId: number;
+  dataTypeNumber: number;
+  pulseValueMax: number | null;
+  pointSignificantDigits: string;
+  registTime: string;
+  updateTime: string;
 }
 
 /** GET /devices/get-sampling-time (by diid) — Response object */

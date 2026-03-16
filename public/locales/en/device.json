@@ -29,7 +29,9 @@
       "deviceNameMaxLength": "Device name must be 100 characters or less.",
       "makerRequired": "Manufacturer is required.",
       "deviceTypeRequired": "Device type is required.",
-      "deviceInfoRequired": "Product name is required."
+      "deviceInfoRequired": "Product name is required.",
+      "settingRequired": "This field is required.",
+      "settingInvalidFormat": "The entered value has an invalid format."
     }
   }
 }

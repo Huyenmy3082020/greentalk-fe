@@ -29,7 +29,9 @@
       "deviceNameMaxLength": "デバイス名称は100文字以内で入力してください。",
       "makerRequired": "メーカーは必須です。",
       "deviceTypeRequired": "デバイスタイプは必須です。",
-      "deviceInfoRequired": "製品名は必須です。"
+      "deviceInfoRequired": "製品名は必須です。",
+      "settingRequired": "この項目は必須です。",
+      "settingInvalidFormat": "入力値の形式が正しくありません。"
     }
   }
 }

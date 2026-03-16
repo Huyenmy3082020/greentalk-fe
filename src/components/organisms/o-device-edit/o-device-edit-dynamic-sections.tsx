@@ -4,30 +4,38 @@ import type { DeviceEditFormData } from "./o-device-edit-schema";
 import type { ASelectOption } from "@/components/atoms/a-select/a-select.types";
 import type { DeviceSettingItem } from "@/types";
 
+import { AField, AFieldError } from "@/components/atoms/a-field";
 import { AInput } from "@/components/atoms/a-input";
 import { ASelect } from "@/components/atoms/a-select";
 import { Subtitle1 } from "@/components/atoms/a-typography";
 import { Skeleton } from "@/components/ui/skeleton";
 
-const SETTING_TYPE_TEXT = "reg" as const;
+const SETTING_TYPE_TEXT = "text" as const;
 
-const parseSettingOptions = (valueString: string): ASelectOption[] => {
+const parseSettingOptions = (valueString: string[] | string): ASelectOption[] => {
   if (!valueString) return [];
-  return valueString.split(",").map((val) => ({
-    value: val.trim(),
-    label: val.trim(),
-  }));
+  return Array.isArray(valueString)
+    ? valueString.map((val: string) => ({
+        label: val.split(":")[1],
+        value: val.split(":")[0],
+      }))
+    : valueString.split(",").map((val) => ({
+        value: val.trim(),
+        label: val.trim(),
+      }));
 };
 
 const SAMPLING_INTERVAL_OPTIONS: ASelectOption[] = [
   { value: "15", label: "15" },
   { value: "30", label: "30" },
   { value: "60", label: "60" },
+  { value: "300", label: "300" },
+  { value: "600", label: "600" },
 ];
 
-const MINUTE_OPTIONS: ASelectOption[] = Array.from({ length: 60 }, (_, i) => ({
+const MINUTE_OPTIONS: ASelectOption[] = Array.from({ length: 10 }, (_, i) => ({
   value: String(i),
-  label: String(i).padStart(2, "0"),
+  label: String(i).padStart(1, "0"),
 }));
 
 const SECOND_OPTIONS: ASelectOption[] = Array.from({ length: 60 }, (_, i) => ({
@@ -38,7 +46,7 @@ const SECOND_OPTIONS: ASelectOption[] = Array.from({ length: 60 }, (_, i) => ({
 interface ODeviceEditDynamicSectionsProps {
   form: UseFormReturn<DeviceEditFormData>;
   t: (key: string) => string;
-  deviceSettings: DeviceSettingItem[];
+  deviceSettings: Partial<DeviceSettingItem>[];
   parentDeviceOptions: ASelectOption[];
   ctRatingOptions: ASelectOption[];
   showSettings: boolean;
@@ -94,7 +102,7 @@ export const ODeviceEditDynamicSections = ({
         ) : (
           <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4">
             {deviceSettings.map((setting) => {
-              const isTextInput = setting.devicePropertyValueReg === SETTING_TYPE_TEXT;
+              const isTextInput = setting.type === SETTING_TYPE_TEXT;
 
               if (isTextInput) {
                 return (
@@ -103,21 +111,25 @@ export const ODeviceEditDynamicSections = ({
                     name={`settings.${String(setting.devicePropertyId)}`}
                     control={form.control}
                     defaultValue={setting.devicePropertyValue}
-                    render={({ field }) => (
-                      <AInput
-                        id={`setting-${setting.devicePropertyId}`}
-                        name={`setting-${setting.devicePropertyId}`}
-                        label={setting.devicePropertyName}
-                        required
-                        value={field.value}
-                        onChange={field.onChange}
-                      />
+                    render={({ field, fieldState }) => (
+                      <AField data-invalid={fieldState.invalid}>
+                        <AInput
+                          id={`setting-${setting.devicePropertyId}`}
+                          name={`setting-${setting.devicePropertyId}`}
+                          label={setting.devicePropertyName}
+                          required
+                          value={field.value}
+                          onChange={field.onChange}
+                          aria-invalid={fieldState.invalid}
+                        />
+                        {fieldState.invalid && <AFieldError errors={[fieldState.error]} />}
+                      </AField>
                     )}
                   />
                 );
               }
 
-              const selectOptions = parseSettingOptions(setting.devicePropertyValue);
+              const selectOptions = parseSettingOptions(setting.valueSel || "");
               return (
                 <Controller
                   key={setting.devicePropertyId}
@@ -133,6 +145,7 @@ export const ODeviceEditDynamicSections = ({
                       options={selectOptions}
                       value={field.value}
                       onChange={(val) => field.onChange(val)}
+                      autoFillValue
                     />
                   )}
                 />
@@ -161,6 +174,7 @@ export const ODeviceEditDynamicSections = ({
                   options={ctRatingOptions}
                   value={field.value}
                   onChange={(val) => field.onChange(val)}
+                  autoFillValue
                 />
               )}
             />
@@ -187,7 +201,7 @@ export const ODeviceEditDynamicSections = ({
                   options={parentDeviceOptions}
                   value={field.value}
                   onChange={(val) => field.onChange(val)}
-                  clearable
+                  autoFillValue
                 />
               )}
             />
@@ -196,7 +210,7 @@ export const ODeviceEditDynamicSections = ({
       </div>
     )}
 
-    {(showSampling || isLoadingSampling) && (
+    {isLoadingSampling && showSampling && (
       <div className="flex flex-col gap-4 rounded-lg border border-slate-200 p-4">
         <Subtitle1 className="text-slate-900">{t("form.samplingTime")}</Subtitle1>
         {isLoadingSampling ? (
@@ -221,6 +235,7 @@ export const ODeviceEditDynamicSections = ({
                   options={SAMPLING_INTERVAL_OPTIONS}
                   value={field.value}
                   onChange={(val) => field.onChange(val)}
+                  autoFillValue
                 />
               )}
             />
@@ -235,6 +250,7 @@ export const ODeviceEditDynamicSections = ({
                   options={MINUTE_OPTIONS}
                   value={field.value}
                   onChange={(val) => field.onChange(val)}
+                  autoFillValue
                 />
               )}
             />
@@ -249,6 +265,7 @@ export const ODeviceEditDynamicSections = ({
                   options={SECOND_OPTIONS}
                   value={field.value}
                   onChange={(val) => field.onChange(val)}
+                  autoFillValue
                 />
               )}
             />

@@ -8,6 +8,7 @@ import { H6 } from "@/components/atoms/a-typography";
 
 export const ODeviceEditForm = () => {
   const hook = useDeviceEditForm();
+  // console.log("hook", hook);
 
   return (
     <div className="flex flex-col gap-6 w-full p-6">

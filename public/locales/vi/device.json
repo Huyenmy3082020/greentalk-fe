@@ -29,7 +29,9 @@
       "deviceNameMaxLength": "Tên thiết bị không được vượt quá 100 ký tự.",
       "makerRequired": "Hãng sản xuất là bắt buộc.",
       "deviceTypeRequired": "Loại thiết bị là bắt buộc.",
-      "deviceInfoRequired": "Tên sản phẩm là bắt buộc."
+      "deviceInfoRequired": "Tên sản phẩm là bắt buộc.",
+      "settingRequired": "Trường này là bắt buộc.",
+      "settingInvalidFormat": "Giá trị nhập không đúng định dạng."
     }
   }
 }
