@@ -2,7 +2,11 @@ import React from "react";
 import { useTranslation } from "react-i18next";
 import { useShallow } from "zustand/shallow";
 
-import { buildChartConfig, getTimeTypeByPeriod } from "./o-management-realtime-chart.helper";
+import {
+  buildChartConfig,
+  getTimeTypeByPeriod,
+  getZoomOptions,
+} from "./o-management-realtime-chart.helper";
 import {
   DEFAULT_MANUAL_SCALE,
   REALTIME_UPDATE_INTERVAL_SECONDS,
@@ -45,6 +49,22 @@ export const useManagementRealtimeData = ({ selectedPoints }: Props) => {
     const today = new Date();
     return today.getTime();
   });
+
+  const zoomLabels = React.useMemo(
+    () => ({
+      twelveHours: t("zoom12Hours"),
+      oneDay: t("zoom1Day"),
+      oneWeek: t("zoom1Week"),
+      oneMonth: t("zoom1Month"),
+      threeMonths: t("zoom3Months"),
+      halfYear: t("zoomHalfYear"),
+      oneYear: t("zoom1Year"),
+      threeYears: t("zoom3Years"),
+    }),
+    [t],
+  );
+
+  const zoomOptions = React.useMemo(() => getZoomOptions(period, zoomLabels), [period, zoomLabels]);
 
   const queryParams: MGRealtimeGraphInfoQueryParams = React.useMemo(() => {
     const timeType = getTimeTypeByPeriod(period);
@@ -175,7 +195,6 @@ export const useManagementRealtimeData = ({ selectedPoints }: Props) => {
   const shouldShowAiChart =
     hasAiChart || (isChartLoading && (lastVisibleCharts.hasAi || !lastVisibleCharts.hasPi));
   const shouldShowPiChart = hasPiChart || (isChartLoading && lastVisibleCharts.hasPi);
-
   return {
     data,
     syncMode,
@@ -187,5 +206,6 @@ export const useManagementRealtimeData = ({ selectedPoints }: Props) => {
     isChartLoading,
     isRefetching,
     refetchRealTime,
+    zoomOptions,
   };
 };

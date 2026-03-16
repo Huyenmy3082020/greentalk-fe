@@ -11,7 +11,6 @@ import {
   isRangeMatchingZoomOption,
   isUserZoomTrigger,
 } from "./o-management-realtime-chart-container.helper";
-import { getZoomOptions } from "./o-management-realtime-chart.helper";
 import { OManagementRealtimePiChart } from "./o-management-realtime-pi-chart";
 import {
   REALTIME_SET_EXTREMES_TRIGGER,
@@ -31,6 +30,7 @@ import {
   type MGRealTimeChartType,
   type PendingZoomApplyState,
   type MGRealTimeZoomTrigger,
+  type MGRealTimeZoomOption,
 } from "@/types";
 
 export type Props = {
@@ -38,12 +38,14 @@ export type Props = {
   isLoading?: boolean;
   shouldShowAiChart: boolean;
   shouldShowPiChart: boolean;
+  zoomOptions: MGRealTimeZoomOption[];
 };
 export const OManagementRealtimeChartContainer = ({
   chartOutput,
   isLoading,
   shouldShowAiChart,
   shouldShowPiChart,
+  zoomOptions,
 }: Props) => {
   const { t, i18n } = useTranslation("management-graph");
   const aiChartRef = React.useRef<HighchartsReactRefObject | null>(null);
@@ -89,21 +91,6 @@ export const OManagementRealtimeChartContainer = ({
     }
   }, [syncMode, zoomKey]);
 
-  const zoomLabels = React.useMemo(
-    () => ({
-      twelveHours: t("zoom12Hours"),
-      oneDay: t("zoom1Day"),
-      oneWeek: t("zoom1Week"),
-      oneMonth: t("zoom1Month"),
-      threeMonths: t("zoom3Months"),
-      halfYear: t("zoomHalfYear"),
-      oneYear: t("zoom1Year"),
-      threeYears: t("zoom3Years"),
-    }),
-    [t],
-  );
-
-  const zoomOptions = React.useMemo(() => getZoomOptions(period, zoomLabels), [period, zoomLabels]);
   const zoomSelectorLabel = t("zoom");
 
   const reflowRealtimeCharts = React.useCallback(() => {

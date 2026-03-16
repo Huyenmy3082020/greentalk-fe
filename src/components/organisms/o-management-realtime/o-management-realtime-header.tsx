@@ -18,16 +18,19 @@ import {
   type MGRealTimePeriodType,
   type MGRealTimeViewType,
   type MGRealTimeSyncModeType,
+  type MGRealTimeZoomOption,
 } from "@/types";
 
 interface Props {
   isLoading?: boolean;
   isRefetching?: boolean;
   onRefetchRealTime: () => void;
+  zoomOptions: MGRealTimeZoomOption[];
 }
 export const OManagementRealtimeHeader = ({
   isLoading,
   isRefetching,
+  zoomOptions,
   onRefetchRealTime,
 }: Props) => {
   const { t } = useTranslation("management-graph");
@@ -39,19 +42,29 @@ export const OManagementRealtimeHeader = ({
     refetch: onRefetchGroupInfo,
   } = useManagementGroupInfoQuery();
 
-  const { view, period, groupId, syncMode, setView, setGroupId, setPeriod, setSyncMode } =
-    useMGRealTimeStore(
-      useShallow((state) => ({
-        view: state.view,
-        period: state.period,
-        groupId: state.groupId,
-        syncMode: state.syncMode,
-        setView: state.setView,
-        setGroupId: state.setGroupId,
-        setPeriod: state.setPeriod,
-        setSyncMode: state.setSyncMode,
-      })),
-    );
+  const {
+    view,
+    period,
+    groupId,
+    syncMode,
+    setView,
+    setGroupId,
+    setPeriod,
+    setSyncMode,
+    setZoomKey,
+  } = useMGRealTimeStore(
+    useShallow((state) => ({
+      view: state.view,
+      period: state.period,
+      groupId: state.groupId,
+      syncMode: state.syncMode,
+      setView: state.setView,
+      setGroupId: state.setGroupId,
+      setPeriod: state.setPeriod,
+      setSyncMode: state.setSyncMode,
+      setZoomKey: state.setZoomKey,
+    })),
+  );
 
   const displayPeriods = React.useMemo(
     () => [
@@ -86,6 +99,13 @@ export const OManagementRealtimeHeader = ({
   const handleChangeGroupId = (value?: string) => {
     setGroupId(value);
     setView(MGRealTimeView.GROUP);
+  };
+
+  const handlePeriodChange = (value: MGRealTimePeriodType) => {
+    setPeriod(value);
+    if (zoomOptions[0]) {
+      setZoomKey(zoomOptions[0].key);
+    }
   };
 
   React.useEffect(() => {
@@ -152,7 +172,7 @@ export const OManagementRealtimeHeader = ({
           <MTimePeriodSelector<MGRealTimePeriodType>
             label={t("displayType")}
             period={period}
-            onPeriodChange={setPeriod}
+            onPeriodChange={handlePeriodChange}
             periods={displayPeriods}
           />
           <ASelect
