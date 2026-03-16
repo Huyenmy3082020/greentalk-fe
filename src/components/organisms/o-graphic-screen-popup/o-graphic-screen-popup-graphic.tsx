@@ -23,12 +23,14 @@ import {
   usePointGraphUnitQuery,
   useSaveGraphicObjectMutation,
 } from "@/services/hooks/use-graphic";
-import { GraphicItemType } from "@/types";
+import { GraphicItemType, type GraphicObject, type GraphicPopupType } from "@/types";
 
 interface Props {
   open: boolean;
   onClose: () => void;
   graphicId: number;
+  type?: GraphicPopupType;
+  obj?: GraphicObject;
 }
 
 export function GraphModal({ open, onClose, graphicId }: Props) {
@@ -127,7 +129,21 @@ export function GraphModal({ open, onClose, graphicId }: Props) {
     },
     mode: "onChange",
   });
+  const resetGraphPoints = () => {
+    setPoint1("-1");
+    setPoint2("-1");
+    setPoint3("-1");
+    setPoint4("-1");
+    setPoint5("-1");
 
+    setPointId(0);
+
+    setTime1("0");
+    setTime2("0");
+    setTime3("0");
+    setTime4("0");
+    setTime5("0");
+  };
   const handleSubmit = form.handleSubmit(async (formData) => {
     await saveGraphicObject({
       graphicItemId: GraphicItemType.GRAPH,
@@ -173,7 +189,10 @@ export function GraphModal({ open, onClose, graphicId }: Props) {
           label={t("graphic.label.graphType")}
           placeholder={t("graphic.label.graphType")}
           value={graphType.toString()}
-          onChange={(v) => setGraphType(Number(v))}
+          onChange={(v) => {
+            setGraphType(Number(v));
+            resetGraphPoints();
+          }}
           options={graphList}
         />
 

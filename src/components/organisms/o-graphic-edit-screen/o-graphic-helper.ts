@@ -1,23 +1,15 @@
-export function getPointType(pointSignalType?: number, demandFlag?: boolean) {
-  if (!pointSignalType) return 1;
+import type { GraphicPointList } from "@/types";
 
-  if (
-    pointSignalType === 1 ||
-    pointSignalType === 2 ||
-    pointSignalType === 3 ||
-    pointSignalType === 4 ||
-    pointSignalType === 5 ||
-    pointSignalType === 6
-  ) {
+export function getPointType(dataPointList?: GraphicPointList): number {
+  if (!dataPointList) return 1;
+
+  const { pointSignalType, demandFlag } = dataPointList;
+
+  if ([1, 2, 3, 4, 5, 6].includes(pointSignalType)) {
     return 1;
   }
 
-  if (
-    pointSignalType === 7 ||
-    pointSignalType === 8 ||
-    pointSignalType === 9 ||
-    pointSignalType === 10
-  ) {
+  if ([7, 8, 9, 10].includes(pointSignalType)) {
     return 2;
   }
 
