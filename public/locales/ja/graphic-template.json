@@ -7,5 +7,36 @@
     "templateId": "ID",
     "templateName": "テンプレート名称",
     "updateTime": "最終更新日時"
+  },
+  "templateEdit": {
+    "templateId": "テンプレートID",
+    "templateName": "テンプレート名称",
+    "imageSize": "画像サイズ",
+    "doNotSpecify": "指定しない",
+    "specify": "指定する",
+    "width": "横幅",
+    "height": "高さ",
+    "chosenFile": "ファイルの選択",
+    "status": {
+      "normal": "正常",
+      "notice": "軽注意報発生中",
+      "attention": "重注意報発生中",
+      "alert": "軽警報発生中",
+      "severeAlarm": "重警報発生中",
+      "disconnected": "離脱中",
+      "locking": "ロック中",
+      "communicationError": "通信異常中",
+      "starting": "起動中"
+    },
+    "undo": "元に戻す",
+    "uploadEmpty": "ファイルが選択されていません",
+    "validation": {
+      "templateNameRequired": "テンプレート名称は必須です。",
+      "templateNameMaxLength": "テンプレート名称は60文字以内で入力してください。",
+      "templateNameProhibition": "テンプレート名称に禁則文字が混入しています。",
+      "normalImageRequired": "正常画像が未設定です。",
+      "fileError": "ファイルの拡張子が不正です。：{0}",
+      "imageLength": "画像サイズは4桁までの半角数字を入力してください。"
+    }
   }
 }

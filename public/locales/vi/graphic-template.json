@@ -7,5 +7,36 @@
     "templateId": "ID",
     "templateName": "Tên template",
     "updateTime": "Ngày giờ cập nhật cuối cùng"
+  },
+  "templateEdit": {
+    "templateId": "ID mẫu",
+    "templateName": "Tên biểu mẫu",
+    "imageSize": "Kích thước ảnh",
+    "doNotSpecify": "Không chỉ định",
+    "specify": "Chỉ định",
+    "width": "Chiều rộng",
+    "height": "Chiều cao",
+    "chosenFile": "Tệp đã chọn",
+    "status": {
+      "normal": "Bình thường",
+      "notice": "Chú ý",
+      "attention": "Cần lưu ý",
+      "alert": "Cảnh báo nhẹ",
+      "severeAlarm": "Cảnh báo nghiêm trọng",
+      "disconnected": "Đang ngắt",
+      "locking": "Đang khóa",
+      "communicationError": "Có lỗi giao tiếp",
+      "starting": "Đang khởi động"
+    },
+    "undo": "Hoàn tác",
+    "uploadEmpty": "Chưa có tệp nào được chọn",
+    "validation": {
+      "templateNameRequired": "Tên biểu mẫu là bắt buộc",
+      "templateNameMaxLength": "Tên biểu mẫu không vượt quá 60 ký tự",
+      "templateNameProhibition": "Tên biểu mẫu chứa ký tự không hợp lệ",
+      "normalImageRequired": "Hình ảnh trạng thái bình thường chưa được thiết lập",
+      "fileError": "Định dạng của tệp {0} không hợp lệ",
+      "imageLength": "Vui lòng nhập kích thước hình ảnh tối đa 4 chữ số"
+    }
   }
 }

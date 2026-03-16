@@ -7,5 +7,36 @@
     "templateId": "ID",
     "templateName": "Template Name",
     "updateTime": "Last Updated Date and Time"
+  },
+  "templateEdit": {
+    "templateId": "Template ID",
+    "templateName": "Template Name",
+    "imageSize": "Image Size",
+    "doNotSpecify": "Do not specify",
+    "specify": "Specify",
+    "width": "Width",
+    "height": "Height",
+    "chosenFile": "Chosen File",
+    "status": {
+      "normal": "Normal",
+      "notice": "Notice",
+      "attention": "Attention",
+      "alert": "Alert",
+      "severeAlarm": "Severe Alarm",
+      "disconnected": "Disconnected",
+      "locking": "Locking",
+      "communicationError": "Communication Error Occurring",
+      "starting": "Starting up"
+    },
+    "undo": "Undo",
+    "uploadEmpty": "No file is selected",
+    "validation": {
+      "templateNameRequired": "Template Name is required",
+      "templateNameMaxLength": "Template Name must not exceed 60 characters",
+      "templateNameProhibition": "Template Name contains prohibited characters ",
+      "normalImageRequired": "Normal image is required",
+      "fileError": "File extension is incorrect:{0}",
+      "imageLength": "Please enter a half-width number up to 4 digits for the image size "
+    }
   }
 }
