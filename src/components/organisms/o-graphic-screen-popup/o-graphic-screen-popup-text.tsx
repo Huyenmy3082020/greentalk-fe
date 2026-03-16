@@ -6,6 +6,8 @@ import React, { useState } from "react";
 import { Controller, useForm } from "react-hook-form";
 import { useTranslation } from "react-i18next";
 
+import { preventInvalidNumberInput } from "./helper/o-graphic-screen-popup-graph-helper";
+import { COLOR_OPTIONS, TEXT_SIZE_OPTIONS } from "./o-graphic-screen-popup-color";
 import { AExpandableSetting } from "./o-graphic-screen-popup-expandable";
 import { AGenericModal } from "./o-graphic-screen-popup-render";
 import { createTextSchema, type TextFormData } from "./schema/o-graphic-text-schema";
@@ -35,17 +37,6 @@ interface Props {
 export function TextModal({ open, onClose, graphicId, type, obj }: Props) {
   const { t } = useTranslation("graphic");
 
-  const TEXT_SIZE_OPTIONS = [8, 10, 12, 16, 18, 24, 32, 48, 72].map((size) => ({
-    label: String(size),
-    value: String(size),
-  }));
-
-  const colorArray = [
-    ["#FFFFFF", "#C0C0C0", "#808080", "#000000"],
-    ["#FF0000", "#800000", "#FF00FF", "#800080"],
-    ["#00FF00", "#008000", "#FFFF00", "#808000"],
-    ["#0000FF", "#000080", "#00FFFF", "#008080"],
-  ];
   const { data } = useGraphicLinkMasterQuery({ graphicId }, open);
   const linkMaster: AMultiSelectOption[] = React.useMemo(() => {
     return (
@@ -64,16 +55,6 @@ export function TextModal({ open, onClose, graphicId, type, obj }: Props) {
       }) ?? []
     );
   }, [data]);
-  const COLOR_OPTIONS = colorArray.flat().map((color) => ({
-    value: color,
-    label: color,
-    icon: (
-      <span
-        className="w-5 h-5 rounded-sm border border-gray-300 inline-block"
-        style={{ backgroundColor: color }}
-      />
-    ),
-  }));
 
   const [textSize, setTextSize] = useState("16");
   const [textColor, setTextColor] = useState(COLOR_OPTIONS[3].value);
@@ -100,6 +81,7 @@ export function TextModal({ open, onClose, graphicId, type, obj }: Props) {
   const form = useForm<TextFormData>({
     resolver: zodResolver(schema),
     defaultValues: {
+      text: "",
       width: "300",
       height: "16",
     },
@@ -141,7 +123,7 @@ export function TextModal({ open, onClose, graphicId, type, obj }: Props) {
     await saveGraphicObject({
       graphicId: graphicId,
       graphicItemId: GraphicItemType.STATIC_TEXT,
-      textValue: formData.text,
+      textValue: formData.text?.trim() ? formData.text : null,
       graphicObjectId: obj?.graphicObjectId,
       fontSize: Number(textSize),
       fontColor: textColor,
@@ -201,6 +183,7 @@ export function TextModal({ open, onClose, graphicId, type, obj }: Props) {
               value={textSize}
               onChange={setTextSize}
               label={t("text.label.textSize")}
+              placeholder={t("text.label.textSize")}
               options={TEXT_SIZE_OPTIONS}
             />
             <span className="text-sm self-center">px</span>
@@ -213,6 +196,7 @@ export function TextModal({ open, onClose, graphicId, type, obj }: Props) {
           <div className="flex flex-col gap-1">
             <ASelect
               label={t("text.label.textColor")}
+              placeholder={t("text.label.textColor")}
               value={textColor}
               onChange={setTextColor}
               options={COLOR_OPTIONS}
@@ -279,6 +263,7 @@ export function TextModal({ open, onClose, graphicId, type, obj }: Props) {
         >
           <ASelect
             label={t("text.label.backgroundColor")}
+            placeholder={t("text.label.backgroundColor")}
             value={backgroundColor}
             onChange={setBackgroundColor}
             options={COLOR_OPTIONS}
@@ -299,6 +284,7 @@ export function TextModal({ open, onClose, graphicId, type, obj }: Props) {
             <div className="flex flex-col  w-full ">
               <ASelect
                 label={t("text.label.borderColor")}
+                placeholder={t("text.label.borderColor")}
                 value={borderColor}
                 onChange={setBorderColor}
                 options={COLOR_OPTIONS}
@@ -342,8 +328,11 @@ export function TextModal({ open, onClose, graphicId, type, obj }: Props) {
                   <AInput
                     label={t("text.label.width")}
                     value={field.value}
+                    inputMode="numeric"
+                    type="number"
                     aria-invalid={fieldState.invalid}
                     onChange={(e) => field.onChange(e.target.value)}
+                    onKeyDown={preventInvalidNumberInput}
                     classNames={{
                       label: "bg-slate-50",
                     }}
@@ -361,7 +350,10 @@ export function TextModal({ open, onClose, graphicId, type, obj }: Props) {
                 <AField data-invalid={fieldState.invalid}>
                   <AInput
                     label={t("text.label.height")}
+                    inputMode="numeric"
+                    type="number"
                     value={field.value}
+                    onKeyDown={preventInvalidNumberInput}
                     aria-invalid={fieldState.invalid}
                     onChange={(e) => field.onChange(e.target.value)}
                     classNames={{

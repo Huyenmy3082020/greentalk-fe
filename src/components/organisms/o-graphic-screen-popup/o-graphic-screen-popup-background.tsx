@@ -23,6 +23,7 @@ interface Props {
 }
 type FormValues = {
   file: File;
+  fileName?: string;
   aspectRatio: "1" | "2";
 };
 
@@ -41,8 +42,8 @@ export function BackgroundImageModal({ open, onClose, graphicId, obj, type }: Pr
   useEffect(() => {
     if (type === "edit" && obj) {
       reset({
+        fileName: obj?.imagePath,
         aspectRatio: (obj.aspectRatio ?? "1") as "1" | "2",
-        file: undefined,
       });
     }
   }, [type, obj, reset]);
@@ -87,8 +88,9 @@ export function BackgroundImageModal({ open, onClose, graphicId, obj, type }: Pr
                 hidden
                 accept="image/gif,image/jpeg,image/png"
                 onChange={(e) => {
-                  const file = e.target.files?.[0] ?? null;
+                  const file = e.target.files?.[0];
                   field.onChange(file);
+                  form.setValue("fileName", file?.name ?? "");
                 }}
               />
 
@@ -103,7 +105,7 @@ export function BackgroundImageModal({ open, onClose, graphicId, obj, type }: Pr
                 <p className="text-green-600 mt-2">{t("background.button.upload")}</p>
 
                 <p className="text-sm text-gray-500">
-                  {field.value ? field.value.name : t("background.text.notSelected")}
+                  {field.value?.name || form.watch("fileName") || t("background.text.notSelected")}
                 </p>
               </div>
             </>

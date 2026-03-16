@@ -308,6 +308,8 @@ export function LinkableGraphicWrapper({
         open={openScrollTextPopup}
         onClose={() => setOpenScrollTextPopup(false)}
         graphicId={editingObject?.graphicId ?? 0}
+        type="edit"
+        obj={obj}
       />
 
       <GraphModal
@@ -322,7 +324,11 @@ export function LinkableGraphicWrapper({
         graphicId={editingObject?.graphicId ?? 0}
       />
 
-      <PointModal open={openPointMonitorPopup} onClose={() => setOpenPointMonitorPopup(false)} />
+      <PointModal
+        open={openPointMonitorPopup}
+        onClose={() => setOpenPointMonitorPopup(false)}
+        graphicId={editingObject?.graphicId ?? 0}
+      />
     </>
   );
 }

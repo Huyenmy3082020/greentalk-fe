@@ -173,16 +173,20 @@ input[type="password"]::-ms-clear {
   display: none;
 }
 .scroll-text {
+  position: absolute;
+  top: 50%;
+  left: 0;
   white-space: nowrap;
   display: inline-block;
-  animation: scrollText 5s linear infinite;
+  will-change: transform;
+  animation: scrollText var(--scroll-duration, 5s) linear infinite;
 }
 
 @keyframes scrollText {
   from {
-    transform: translateX(100%);
+    transform: translate(var(--scroll-start, 0px), -50%);
   }
   to {
-    transform: translateX(-100%);
+    transform: translate(var(--scroll-end, -100px), -50%);
   }
 }

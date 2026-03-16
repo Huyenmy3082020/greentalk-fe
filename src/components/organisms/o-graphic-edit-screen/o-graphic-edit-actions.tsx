@@ -74,7 +74,9 @@ export function OGraphicEditActions({ graphicId }: Props) {
         <ImageModal open onClose={() => setModal(null)} graphicId={graphicId} />
       )}
 
-      {modal === "point" && <PointModal open onClose={() => setModal(null)} />}
+      {modal === "point" && (
+        <PointModal open onClose={() => setModal(null)} graphicId={graphicId} />
+      )}
     </>
   );
 }
