@@ -70,7 +70,7 @@ export const ADialog = ({
       <DialogContent
         onInteractOutside={disableOutsideClick ? (e) => e.preventDefault() : onInteractOutside}
         aria-describedby={undefined}
-        className={cn("rounded-2xl p-6 gap-6", className)}
+        className={cn("max-h-[90vh] rounded-2xl p-6 gap-6 overflow-y-auto", className)}
         showCloseButton={showCloseButton}
       >
         {!header ? (
@@ -96,7 +96,7 @@ export const ADialog = ({
               <AButton
                 type="button"
                 variant="outline"
-                className="min-w-[90px] h-10 border-gray-400 text-gray-400 hover:bg-transparent hover:text-gray-500"
+                className="min-w-[90px] h-10"
                 onClick={handleCancel}
                 disabled={isLoading}
               >

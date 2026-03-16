@@ -7,6 +7,8 @@ import type {
   SurveillanceDetail,
   SurveillanceInfo,
   SurveillanceInfoListParams,
+  SurveillanceTermDetail,
+  SurveillanceTermDetailQueryParams,
 } from "@/types";
 
 import { API_ENDPOINTS } from "@/lib/configs";
@@ -68,5 +70,19 @@ export const surveillanceInfoService = {
     return await del<SurveillanceDetail>(
       `${API_ENDPOINTS.SURVEILLANCE_INFO.DELETE_SETTINGS}?${queryStr}`,
     );
+  },
+
+  /**
+   * Get surveillance term info detail
+   */
+
+  async getSurveillanceTermDetail(
+    queryParams: SurveillanceTermDetailQueryParams,
+  ): Promise<SurveillanceTermDetail> {
+    const queryStr = queryParams ? queryString.stringify(queryParams) : "";
+    const response = await get<SurveillanceTermDetail>(
+      `${API_ENDPOINTS.SURVEILLANCE_INFO.GET_TERM_DETAIL}?${queryStr}`,
+    );
+    return response.data;
   },
 };

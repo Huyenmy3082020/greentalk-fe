@@ -1,0 +1,32 @@
+{
+  "modal": {
+    "basicInfo": {
+      "title": {
+        "demand": "Thông tin cơ bản đăng ký giám sát nhu cầu",
+        "scheduleCycle": "Thông tin cơ bản đăng ký giám sát chu kỳ/theo lịch",
+        "limit": "Thông tin cơ bản đăng ký giám sát ngưỡng trên/dưới"
+      }
+    }
+  },
+  "field": {
+    "surName": "Tên giám sát",
+    "scheduleCycleType": "Loại giám sát",
+    "cycle": "Chu kỳ",
+    "mask": "Thời gian bỏ qua",
+    "demandUnit": "Đơn vị sử dụng cho nhu cầu",
+    "useAi": "Sử dụng điện năng tức thời",
+    "averageCalculation": "Cài đặt giá trị trung bình dự đoán"
+  },
+  "validation": {
+    "required": "Vui lòng nhập {{field}}.",
+    "maxLength": "Vui lòng nhập trong vòng {{max}} ký tự.",
+    "prohibitChar": "Tên giám sát chứa ký tự không được phép."
+  },
+  "message": {
+    "notRegistered": "Nếu không đăng ký kỳ hạn, thông tin giám sát cũng sẽ không được đăng ký.",
+    "wrnRegist": "Tên giám sát chưa được nhập.",
+    "infRegist": "Sau khi đăng ký giám sát, không thể thay đổi chu kỳ. Bạn có chắc không?",
+    "surNameMaxOver": "Tên giám sát vượt quá 30 ký tự.",
+    "resetupSuccess": "Thông tin cơ bản giám sát đã được cập nhật."
+  }
+}

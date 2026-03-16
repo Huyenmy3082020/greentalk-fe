@@ -24,6 +24,7 @@ import type {
   MGRealTimeViewType,
   SurveillanceInfoListParams,
   GraphicLinkMasterParam,
+  SurveillanceTermDetailQueryParams,
 } from "@/types";
 import type { AlarmFilterQuery } from "@/types/alarm.type";
 import type {
@@ -110,6 +111,8 @@ export const QUERY_KEYS = {
       ["surveillance-info", "detail", surveillanceId] as const,
     GET_ALERT_HISTORY: (surveillanceId?: string) =>
       ["surveillance-info", "alert", surveillanceId] as const,
+    GET_TERM_DETAIL: (params: SurveillanceTermDetailQueryParams) =>
+      ["surveillance-info", "term", "detail", { ...params }] as const,
   },
   USER: {
     LIST: (filter?: UserFilter) => ["user", "list", { ...filter }] as const,

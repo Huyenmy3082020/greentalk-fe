@@ -14,7 +14,7 @@ import { AButton } from "@/components/atoms/a-button";
 import { ATable, type ATableRowAction } from "@/components/atoms/a-table";
 import { H6 } from "@/components/atoms/a-typography";
 import { useTable } from "@/hooks";
-import { ROUTES } from "@/lib/configs";
+import { ROUTES, serializeUrl } from "@/lib/configs";
 import { notification } from "@/lib/notification";
 
 interface Props {
@@ -62,7 +62,13 @@ export const OSurveillanceSettingsTable = ({
       }
     }
 
-    navigate(ROUTES.DASHBOARD.UTILITY.SURVEILLANCE_TERM_INFO);
+    if (detail?.pointId) {
+      navigate(
+        serializeUrl(ROUTES.DASHBOARD.UTILITY.SURVEILLANCE_TERM_INFO, {
+          pid: String(detail?.pointId),
+        }),
+      );
+    }
   }, [t, detail, navigate]);
 
   const { table } = useTable<SurveillanceDetailSettings>({

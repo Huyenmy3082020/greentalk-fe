@@ -5,6 +5,8 @@ import type {
   DeleteSurveillanceSettingsQueryParams,
   SurveillanceDetail,
   SurveillanceInfoListParams,
+  SurveillanceTermDetail,
+  SurveillanceTermDetailQueryParams,
 } from "@/types";
 
 import { QUERY_KEYS } from "@/lib/configs";
@@ -119,5 +121,25 @@ export const useSurveillanceInfoMutations = () => {
     isSurveillanceDeleting: deleteSurveillanceMutation.isPending,
     removeSurveillanceSettings: deleteSurveillanceSetting.mutateAsync,
     isSurveillanceSettingsDeleting: deleteSurveillanceSetting.isPending,
+  };
+};
+
+export const useSurveillanceTermDetail = (
+  params: SurveillanceTermDetailQueryParams,
+  options?: Omit<UseQueryOptions<SurveillanceTermDetail>, "queryKey" | "queryFn">,
+) => {
+  const detailQuery = useQuery({
+    queryKey: QUERY_KEYS.SURVEILLANCE_INFO.GET_TERM_DETAIL(params),
+    queryFn: () => surveillanceInfoService.getSurveillanceTermDetail(params),
+    staleTime: 0,
+    ...options,
+  });
+
+  return {
+    data: detailQuery.data,
+    isLoading: detailQuery.isLoading,
+    isError: detailQuery.isError,
+    error: detailQuery.error,
+    refetch: detailQuery.refetch,
   };
 };
