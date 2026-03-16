@@ -148,6 +148,10 @@ export const MPointAvailableTable = ({
       },
     },
     getRowId: getSelectedPointRowKey,
+    throttleMs: Infinity,
+    queryKeys: {
+      sort: "point-available",
+    },
   });
 
   return (

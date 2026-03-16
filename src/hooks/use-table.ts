@@ -26,6 +26,7 @@ import {
   type UseQueryStateOptions,
   useQueryState,
   useQueryStates,
+  throttle,
 } from "nuqs";
 import * as React from "react";
 import { useDebounceCallback } from "usehooks-ts";
@@ -109,10 +110,10 @@ export function useTable<TData>(props: UseDataTableProps<TData>) {
       history,
       scroll,
       shallow,
-      throttleMs,
       debounceMs,
       clearOnDefault,
       startTransition,
+      limitUrlUpdates: throttle(throttleMs),
     }),
     [history, scroll, shallow, throttleMs, debounceMs, clearOnDefault, startTransition],
   );

@@ -37,7 +37,6 @@ export const useManagementRealtimeQuery = ({
 
   return {
     data: query.data,
-    // `isPending` can stay true forever when `enabled=false`, so avoid using it as loading signal.
     isLoading: query.isLoading,
     isFetching: query.isFetching,
     isError: query.isError,
