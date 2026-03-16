@@ -59,5 +59,8 @@
     "demand": "デマンド監視",
     "cycle": "サイクル監視",
     "schedule": "スケジュール監視"
+  },
+  "term": {
+    "monthCaption": "監視期間カレンダー {{year}}年"
   }
 }

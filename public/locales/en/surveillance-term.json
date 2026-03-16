@@ -1,0 +1,32 @@
+{
+  "modal": {
+    "basicInfo": {
+      "title": {
+        "demand": "Basic Info for Demand Surveillance Registration",
+        "scheduleCycle": "Basic Info for Cycle/Schedule Surveillance Registration",
+        "limit": "Basic Info for Upper/Lower Limit Surveillance Registration"
+      }
+    }
+  },
+  "field": {
+    "surName": "Surveillance Name",
+    "scheduleCycleType": "Surveillance Type",
+    "cycle": "Cycle",
+    "mask": "Mask Time",
+    "demandUnit": "Unit for Demand",
+    "useAi": "Use of Instantaneous Power",
+    "averageCalculation": "Predicted Average Setting"
+  },
+  "validation": {
+    "required": "Please enter {{field}}.",
+    "maxLength": "Please enter within {{max}} characters.",
+    "prohibitChar": "Prohibited characters are entered in the surveillance name."
+  },
+  "message": {
+    "notRegistered": "If no period is registered, surveillance information will not be registered either.",
+    "wrnRegist": "Surveillance name is not entered.",
+    "infRegist": "Once surveillance is registered, the cycle cannot be changed. Are you sure?",
+    "surNameMaxOver": "Surveillance name exceeds 30 characters.",
+    "resetupSuccess": "Surveillance basic information has been updated."
+  }
+}

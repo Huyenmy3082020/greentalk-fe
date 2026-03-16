@@ -1,4 +1,4 @@
-import { Trash2Icon } from "lucide-react";
+import { SquarePenIcon, Trash2Icon } from "lucide-react";
 import { Link } from "react-router";
 
 import { getSurveillanceTypeName } from "./o-surveillance-detail.helper";
@@ -87,38 +87,40 @@ export const getOSurveillanceDetailSettingsColumns = ({
         const surveillance = row.original;
         const controlPoints = row.original?.pointList ?? [];
         return (
-          <ATree
-            className="min-w-60"
-            items={[
-              {
-                id: `period-group-${row.original.periodGroupId}`,
-                label: (
-                  <Link
-                    to={serializeUrl(ROUTES.DASHBOARD.UTILITY.SURVEILLANCE_TERM_INFO, {
-                      pgid: String(surveillance.periodGroupId),
-                      pid: String(detail?.pointId),
-                    })}
-                    className="text-blue-700 hover:underline"
-                  >
-                    <Body2 className="whitespace-normal">{row.original.periodGroupName}</Body2>
-                  </Link>
-                ),
-                children: controlPoints.map((controlPoint, index) => ({
-                  id: `control-point-${row.original.periodGroupId}-${controlPoint.pointId}-${index}`,
+          <div className="flex justify-between items-start">
+            <ATree
+              className="min-w-60"
+              items={[
+                {
+                  id: `period-group-${row.original.periodGroupId}`,
                   label: (
-                    <Link
-                      to={serializeUrl(ROUTES.DASHBOARD.UTILITY.POINT_CONTROL_DETAIL, {
-                        pid: String(controlPoint.pointId),
-                      })}
-                      className="text-blue-700 hover:underline"
-                    >
-                      <Caption>{controlPoint.pointName}</Caption>
-                    </Link>
+                    <Body2 className="whitespace-normal">{row.original.periodGroupName}</Body2>
                   ),
-                })),
-              },
-            ]}
-          />
+                  children: controlPoints.map((controlPoint, index) => ({
+                    id: `control-point-${row.original.periodGroupId}-${controlPoint.pointId}-${index}`,
+                    label: (
+                      <Link
+                        to={serializeUrl(ROUTES.DASHBOARD.UTILITY.POINT_CONTROL_DETAIL, {
+                          pid: String(controlPoint.pointId),
+                        })}
+                        className="text-blue-700 hover:underline"
+                      >
+                        <Caption>{controlPoint.pointName}</Caption>
+                      </Link>
+                    ),
+                  })),
+                },
+              ]}
+            />
+            <Link
+              to={serializeUrl(ROUTES.DASHBOARD.UTILITY.SURVEILLANCE_TERM_INFO, {
+                pgid: String(surveillance.periodGroupId),
+                pid: String(detail?.pointId),
+              })}
+            >
+              <SquarePenIcon className="size-5 text-primary" />
+            </Link>
+          </div>
         );
       },
       maxSize: 320,

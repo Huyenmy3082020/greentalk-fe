@@ -1,0 +1,32 @@
+{
+  "modal": {
+    "basicInfo": {
+      "title": {
+        "demand": "デマンド監視登録基本情報",
+        "scheduleCycle": "サイクル/スケジュール監視登録基本情報",
+        "limit": "上下限監視登録基本情報"
+      }
+    }
+  },
+  "field": {
+    "surName": "監視名称",
+    "scheduleCycleType": "監視種別",
+    "cycle": "サイクル",
+    "mask": "マスク時間",
+    "demandUnit": "デマンド用単位",
+    "useAi": "瞬時電力の使用",
+    "averageCalculation": "予測平均設定"
+  },
+  "validation": {
+    "required": "{{field}}を入力してください。",
+    "maxLength": "{{max}}文字以内で入力してください。",
+    "prohibitChar": "監視名称に禁則文字が入力されています。"
+  },
+  "message": {
+    "notRegistered": "期間登録を行わない場合、監視情報も登録されません。",
+    "wrnRegist": "監視名称が入力されていません。",
+    "infRegist": "監視が登録された場合、サイクルの変更が出来なくなります。よろしいですか？",
+    "surNameMaxOver": "監視名称が30文字を超えています。",
+    "resetupSuccess": "監視基本情報を更新しました。"
+  }
+}

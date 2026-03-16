@@ -21,6 +21,7 @@ i18n
       "control-list",
       "control-detail",
       "surveillance-info",
+      "surveillance-term",
       "point-info-edit",
       "cycle-pattern",
       "cycle-pattern-edit",

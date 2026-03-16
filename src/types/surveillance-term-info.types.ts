@@ -1,0 +1,95 @@
+export const SurveillanceTermType = {
+  DEMAND: 1,
+  SCHEDULE_CYCLE: 2,
+  LIMIT: 3,
+};
+
+export type SurveillanceTermTypeType =
+  (typeof SurveillanceTermType)[keyof typeof SurveillanceTermType];
+export interface SurveillanceTermUnit {
+  unitId: number;
+  unitName: string;
+}
+
+export interface SurveillanceTermPointInfo {
+  pointId: number;
+  pointName: string;
+  demandFlag: boolean; // thay đổi: string | null → boolean
+  pointSignalType: number; // thay đổi: string | null → number
+}
+
+export interface SurveillanceTermDemandAverage {
+  averageCalculationId: string;
+  target: string;
+  averageCalculationName: string;
+}
+
+export interface SurveillanceTerm {
+  periodId: string;
+  startDate: string;
+  endDate: string;
+  type: string;
+  workSchedule: Record<string, string>;
+  unworkSchedule: Record<string, string>;
+  workDayOfWeek: string[];
+  holiday: number;
+  settingValue: string;
+  controlValue: string;
+}
+
+export type SurveillanceTermDetail = {
+  pointId: number;
+  pointName: string;
+  pointTypeName: string;
+
+  surveillanceType: SurveillanceTermTypeType;
+
+  periodGroupId: string;
+  periodGroupName: string;
+  periodId: string;
+
+  year: string;
+  minYear: string;
+  maxYear: string;
+
+  dispPeriodGroupName: string;
+  dispScheduleCycleType: string;
+  dispTypeLock: string | null; // null = unLock, string = Lock
+
+  // ── Demand ──
+  cycle: string;
+  maskTime: string;
+  demandUnitId: string;
+  demandAiId: string;
+  averageCalculationId: string;
+  dispCycleTime: string;
+  dispMaskTime: string;
+  dispDemandUnitName: string;
+  dispDemandAiName: string;
+  dispAverageCalculationName: string;
+
+  // ── Schedule/Cycle ──
+  scheduleCycleType: string;
+
+  // ── Monitoring ──
+  periodSurveillanceType: string; // "1"=通常, "2"=特殊
+  startMM: string;
+  startDD: string;
+  endMM: string;
+  endDD: string;
+  updateYear: string;
+  schedulePeriod: string;
+
+  unitBeanList: SurveillanceTermUnit[];
+  pointInfoBeanList: SurveillanceTermPointInfo[];
+  cycleList: string[];
+  maskList: string[];
+  surveillanceTypeList: string[];
+  demandAverageBeanList: SurveillanceTermDemandAverage[];
+  surveillanceList: SurveillanceTerm[];
+};
+
+export type SurveillanceTermDetailQueryParams = {
+  pointId: string;
+  periodGroupId?: string;
+};

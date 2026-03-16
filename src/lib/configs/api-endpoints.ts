@@ -56,6 +56,7 @@ export const API_ENDPOINTS = {
     DELETE_SETTINGS: `/surveillance/delete`,
     GET_DETAIL: (surveillanceId?: string) => `/surveillance/detail/${surveillanceId}`,
     GET_ALERT_HISTORY: `/surveillance/select-alert-info`,
+    GET_TERM_DETAIL: `/surveillance/term/detail`,
   },
   USER: {
     GET_LIST: "/user/search",
