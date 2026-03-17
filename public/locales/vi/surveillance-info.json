@@ -9,7 +9,7 @@
   "messages": {
     "deleteSurveillancePointSuccess": "Đã xóa {{count}} điểm giám sát.",
     "deleteNotSelected": "Vui lòng chọn một cài đặt giám sát để xóa.",
-    "deleteNotPointName": "Không thể xóa {{delPointName}}",
+    "deleteNotPointName": "Không thể xóa vì {{delPointName}} đang được thiết lập làm điểm điều khiển.",
     "noSetUp": "Chưa thiết lập điều khiển giám sát."
   },
 

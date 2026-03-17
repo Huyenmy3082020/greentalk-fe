@@ -4,6 +4,8 @@
       "title": {
         "demand": "デマンド監視登録基本情報",
         "scheduleCycle": "サイクル/スケジュール監視登録基本情報",
+        "cycle": "サイクル監視登録基本情報",
+        "schedule": "スケジュール監視登録基本情報",
         "limit": "上下限監視登録基本情報"
       }
     }
@@ -15,12 +17,15 @@
     "mask": "マスク時間",
     "demandUnit": "デマンド用単位",
     "useAi": "瞬時電力の使用",
-    "averageCalculation": "予測平均設定"
+    "averageCalculation": "予測平均設定",
+    "schedule": "スケジュール"
   },
   "validation": {
-    "required": "{{field}}を入力してください。",
-    "maxLength": "{{max}}文字以内で入力してください。",
-    "prohibitChar": "監視名称に禁則文字が入力されています。"
+    "regSurName": {
+      "required": "監視名称は必須です。",
+      "maxLength": "監視名称の長さが最大値{{max}}を超えています。",
+      "prohibitChar": "監視名称に禁則文字が入力されています。"
+    }
   },
   "message": {
     "notRegistered": "期間登録を行わない場合、監視情報も登録されません。",

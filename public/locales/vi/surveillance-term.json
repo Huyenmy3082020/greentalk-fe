@@ -4,6 +4,8 @@
       "title": {
         "demand": "Thông tin cơ bản đăng ký giám sát nhu cầu",
         "scheduleCycle": "Thông tin cơ bản đăng ký giám sát chu kỳ/theo lịch",
+        "cycle": "Thông tin cơ bản đăng ký giám sát chu kỳ",
+        "schedule": "Thông tin cơ bản đăng ký giám sát theo lịch",
         "limit": "Thông tin cơ bản đăng ký giám sát ngưỡng trên/dưới"
       }
     }
@@ -15,12 +17,15 @@
     "mask": "Thời gian bỏ qua",
     "demandUnit": "Đơn vị sử dụng cho nhu cầu",
     "useAi": "Sử dụng điện năng tức thời",
-    "averageCalculation": "Cài đặt giá trị trung bình dự đoán"
+    "averageCalculation": "Cài đặt giá trị trung bình dự đoán",
+    "schedule": "Theo lịch"
   },
   "validation": {
-    "required": "Vui lòng nhập {{field}}.",
-    "maxLength": "Vui lòng nhập trong vòng {{max}} ký tự.",
-    "prohibitChar": "Tên giám sát chứa ký tự không được phép."
+    "regSurName": {
+      "required": "Tên giám sát là bắt buộc",
+      "maxLength": "Tên giám sát không vượt quá {{max}} ký tự",
+      "prohibitChar": "Tên giám sát chứa ký tự không hợp lệ"
+    }
   },
   "message": {
     "notRegistered": "Nếu không đăng ký kỳ hạn, thông tin giám sát cũng sẽ không được đăng ký.",

@@ -1,3 +1,4 @@
+import React from "react";
 import { Controller } from "react-hook-form";
 import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router";
@@ -6,6 +7,16 @@ import {
   surveillanceTermBasicSchema,
   type SurveillanceTermBasicFormData,
 } from "./o-surveillance-term-basic-schema";
+import { useSurveillanceTermContext } from "./o-surveillance-term-provider";
+import {
+  getSurveillanceTermAverageOptions,
+  getSurveillanceTermBasicInfo,
+  getSurveillanceTermBasicPopupTitle,
+  getSurveillanceTermCycleOptions,
+  getSurveillanceTermMaskOptions,
+  getSurveillanceTermPointOptions,
+  getSurveillanceTermUnitOptions,
+} from "./o-surveillance-term.helper";
 
 import { ADialog } from "@/components/atoms/a-dialog";
 import { AField, AFieldError } from "@/components/atoms/a-field";
@@ -13,139 +24,85 @@ import { AInput } from "@/components/atoms/a-input";
 import { ASelect } from "@/components/atoms/a-select";
 import { useI18nForm } from "@/hooks";
 import { cn } from "@/lib/utils";
+import { ScheduleCycle, SurveillanceTermType } from "@/types";
 
-// ========================================================
-// Constants (tương đương cycleList / maskList trong legacy)
-// ========================================================
-
-/** Chu kỳ cố định: 30 phút hoặc 60 phút (giây) */
-const CYCLE_OPTIONS = [
-  { value: "1800", label: "30分" },
-  { value: "3600", label: "60分" },
-];
-
-/** Loại giám sát Schedule/Cycle */
-const SCHEDULE_CYCLE_OPTIONS = [
-  { value: "0", label: "サイクル" },
-  { value: "1", label: "スケジュール" },
-];
-
-/** Loại giám sát của Point — xác định field nào hiển thị */
-export type SurveillancePointType =
-  | "demand" // Pi point → hiện cycle/mask/unit/ai/average
-  | "scheduleCycle" // Do/Ao point → hiện scheduleCycleType
-  | "limit"; // Ai point → chỉ có tên
-
-export interface UnitOption {
-  value: string;
-  label: string;
-}
-
-export interface AiPointOption {
-  value: string;
-  label: string;
-}
-
-export interface AverageCalculationOption {
-  value: string;
-  label: string;
-}
-
-interface Props {
-  open?: boolean;
-  onOpenChange?: (open: boolean) => void;
-
-  /** Loại giám sát, quyết định field nào hiển thị */
-  surveillancePointType: SurveillancePointType;
-
-  /**
-   * Đã có periodGroupId chưa (đã đăng ký kỳ ít nhất 1 lần).
-   * true → lock scheduleCycleType và cycle.
-   */
-  isLocked?: boolean;
-
-  /** Tiêu đề modal theo loại giám sát */
-  title?: string;
-
-  // --- Option lists (lấy từ API, chỉ dùng khi demand) ---
-  unitOptions?: UnitOption[];
-  aiPointOptions?: AiPointOption[];
-  averageCalculationOptions?: AverageCalculationOption[];
-  defaultUnitId?: string;
-
-  onSubmit?: (data: SurveillanceTermBasicFormData) => void;
-  /** Gọi khi cancel và chưa có tên → navigate(-1) */
-  onBack?: () => void;
-}
-
-// ========================================================
-// Component
-// ========================================================
-
-export const OSurveillanceTermBasicPopup = ({
-  open,
-  onOpenChange,
-  isLocked = false,
-  title,
-  unitOptions = [],
-  aiPointOptions = [],
-  averageCalculationOptions = [],
-  defaultUnitId,
-  onSubmit,
-  onBack,
-}: Props) => {
+export const OSurveillanceTermBasicPopup = () => {
   const navigate = useNavigate();
   const { t } = useTranslation("surveillance-term");
+  const { termDetail, surveillanceType, openBasicPopup, setOpenBasicPopup, onBasicInfoChange } =
+    useSurveillanceTermContext();
 
-  /**
-   * Mask options phụ thuộc vào cycle đang chọn.
-   * cycle (giây) → mask tối đa = cycle/60 phút → options: 0, 1, ..., cycle/60
-   */
-  const getMaskOptions = (cycleSeconds: string) => {
-    const maxMinutes = Number(cycleSeconds) / 60;
-    return Array.from({ length: maxMinutes + 1 }, (_, i) => ({
-      value: String(i * 60),
-      label: `${i}分`,
-    }));
-  };
+  const title = React.useMemo(() => {
+    if (!termDetail?.surveillanceType) return "";
+    return getSurveillanceTermBasicPopupTitle(
+      t,
+      termDetail.surveillanceType,
+      termDetail.scheduleCycleType,
+    );
+  }, [t, termDetail]);
+
+  const unitOptions = React.useMemo(
+    () => getSurveillanceTermUnitOptions(termDetail?.unitBeanList),
+    [termDetail?.unitBeanList],
+  );
+  const pointOptions = React.useMemo(
+    () => getSurveillanceTermPointOptions(termDetail?.pointInfoBeanList),
+    [termDetail?.pointInfoBeanList],
+  );
+  const demandAverageOptions = React.useMemo(
+    () => getSurveillanceTermAverageOptions(termDetail?.demandAverageBeanList),
+    [termDetail?.demandAverageBeanList],
+  );
+  const cycleOptions = React.useMemo(
+    () => getSurveillanceTermCycleOptions(t, termDetail?.cycleList),
+    [termDetail?.cycleList, t],
+  );
 
   const form = useI18nForm<SurveillanceTermBasicFormData>({
     schema: surveillanceTermBasicSchema(t),
-    defaultValues: {
-      regSurName: "",
-      regScheduleCycleType: "0",
-      regCycle: "1800",
-      regMask: "0",
-      regDemandUnit: defaultUnitId ?? "",
-      regUseAi: "",
-      regAverageCalculation: "",
-    },
+    defaultValues: getSurveillanceTermBasicInfo(termDetail),
   });
 
-  const cycleValue = form.watch("regCycle") ?? "1800";
-  const maskOptions = getMaskOptions(cycleValue);
+  const cycleValue = form.watch("regCycle");
+
+  const scheduleCycleOptions = React.useMemo(() => {
+    return [
+      { value: ScheduleCycle.CYCLE, label: t("field.cycle") },
+      { value: ScheduleCycle.SCHEDULE, label: t("field.schedule") },
+    ];
+  }, [t]);
+
+  const maskOptions = React.useMemo(() => {
+    return getSurveillanceTermMaskOptions(t, cycleValue);
+  }, [t, cycleValue]);
 
   const handleSubmit = (data: SurveillanceTermBasicFormData) => {
-    onSubmit?.(data);
+    onBasicInfoChange?.(data);
+    setOpenBasicPopup?.(false);
   };
 
   const handleCancel = () => {
     const surName = form.getValues("regSurName");
     if (!surName) {
-      // Chưa nhập tên lần nào → back về màn trước (SurveillanceInfoDetail)
-      onBack?.();
+      // onBack?.();
       navigate(-1);
     } else {
-      onOpenChange?.(false);
+      setOpenBasicPopup?.(false);
     }
   };
+
+  React.useEffect(() => {
+    if (termDetail) {
+      form.reset(getSurveillanceTermBasicInfo(termDetail));
+    }
+  }, [form, termDetail]);
 
   return (
     <form onSubmit={form.handleSubmit(handleSubmit)} id="surveillance-term-basic-popup">
       <ADialog
-        open={open}
+        open={openBasicPopup}
         disableOutsideClick
-        onOpenChange={onOpenChange}
+        onOpenChange={setOpenBasicPopup}
         title={title}
         onCancel={handleCancel}
         confirmButtonProps={{
@@ -172,126 +129,150 @@ export const OSurveillanceTermBasicPopup = ({
           )}
         />
 
-        {/* ── 監視種別: Schedule / Cycle (chỉ scheduleCycle type) ── */}
-        <Controller
-          name="regScheduleCycleType"
-          control={form.control}
-          render={({ field, fieldState }) => (
-            <AField data-invalid={fieldState.invalid}>
-              <ASelect
-                {...field}
-                clearable
-                label={t("field.scheduleCycleType")}
-                placeholder={t("field.scheduleCycleType")}
-                id={field.name}
-                disabled={isLocked}
-                options={SCHEDULE_CYCLE_OPTIONS}
-                aria-invalid={fieldState.invalid}
-              />
-              {fieldState.invalid && <AFieldError errors={[fieldState.error]} />}
-            </AField>
-          )}
-        />
-
-        {/* ── Demand fields (chỉ demand type) ── */}
-
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 ">
-          {/* サイクル */}
+        {surveillanceType === SurveillanceTermType.SCHEDULE_CYCLE && (
           <Controller
-            name="regCycle"
+            name="regScheduleCycleType"
             control={form.control}
             render={({ field, fieldState }) => (
               <AField data-invalid={fieldState.invalid}>
                 <ASelect
                   {...field}
-                  label={t("field.cycle")}
-                  placeholder={t("field.cycle")}
+                  label={t("field.scheduleCycleType")}
+                  placeholder={t("field.scheduleCycleType")}
                   id={field.name}
-                  disabled={isLocked}
-                  options={CYCLE_OPTIONS}
+                  disabled={!!termDetail?.scheduleCycleType}
+                  options={scheduleCycleOptions}
                   aria-invalid={fieldState.invalid}
                 />
                 {fieldState.invalid && <AFieldError errors={[fieldState.error]} />}
               </AField>
             )}
           />
+        )}
 
-          {/* マスク時間 — options thay đổi theo cycle */}
-          <Controller
-            name="regMask"
-            control={form.control}
-            render={({ field, fieldState }) => (
-              <AField data-invalid={fieldState.invalid}>
-                <ASelect
-                  {...field}
-                  label={t("field.mask")}
-                  placeholder={t("field.mask")}
-                  id={field.name}
-                  options={maskOptions}
-                  aria-invalid={fieldState.invalid}
-                />
-                {fieldState.invalid && <AFieldError errors={[fieldState.error]} />}
-              </AField>
-            )}
-          />
-
-          {/* デマンド用単位 */}
-          <Controller
-            name="regDemandUnit"
-            control={form.control}
-            render={({ field, fieldState }) => (
-              <AField data-invalid={fieldState.invalid}>
-                <ASelect
-                  {...field}
-                  label={t("field.demandUnit")}
-                  placeholder={t("field.demandUnit")}
-                  id={field.name}
-                  options={unitOptions}
-                  aria-invalid={fieldState.invalid}
-                />
-                {fieldState.invalid && <AFieldError errors={[fieldState.error]} />}
-              </AField>
-            )}
-          />
-        </div>
-
-        {/* 瞬時電力ポイント (Ai) */}
-        <Controller
-          name="regUseAi"
-          control={form.control}
-          render={({ field, fieldState }) => (
-            <AField data-invalid={fieldState.invalid}>
-              <ASelect
-                {...field}
-                label={t("field.useAi")}
-                placeholder={t("field.useAi")}
-                id={field.name}
-                options={aiPointOptions}
-                aria-invalid={fieldState.invalid}
+        {surveillanceType === SurveillanceTermType.DEMAND && (
+          <>
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 ">
+              {/* サイクル */}
+              <Controller
+                name="regCycle"
+                control={form.control}
+                render={({ field, fieldState }) => (
+                  <AField data-invalid={fieldState.invalid}>
+                    <ASelect
+                      {...field}
+                      label={t("field.cycle")}
+                      placeholder={t("field.cycle")}
+                      id={field.name}
+                      // disabled={isLocked}
+                      options={cycleOptions}
+                      aria-invalid={fieldState.invalid}
+                      onChange={(value: string) => {
+                        field.onChange(value);
+                        form.setValue("regMask", "0");
+                      }}
+                    />
+                    {fieldState.invalid && <AFieldError errors={[fieldState.error]} />}
+                  </AField>
+                )}
               />
-              {fieldState.invalid && <AFieldError errors={[fieldState.error]} />}
-            </AField>
-          )}
-        />
 
-        {/* 予測平均計算設定 */}
-        <Controller
-          name="regAverageCalculation"
-          control={form.control}
-          render={({ field, fieldState }) => (
-            <AField data-invalid={fieldState.invalid}>
-              <ASelect
-                {...field}
-                label={t("field.averageCalculation")}
-                placeholder={t("field.averageCalculation")}
-                id={field.name}
-                options={averageCalculationOptions}
-                aria-invalid={fieldState.invalid}
+              {/* マスク時間 — options thay đổi theo cycle */}
+              <Controller
+                name="regMask"
+                control={form.control}
+                render={({ field, fieldState }) => (
+                  <AField data-invalid={fieldState.invalid}>
+                    <ASelect
+                      {...field}
+                      label={t("field.mask")}
+                      placeholder={t("field.mask")}
+                      id={field.name}
+                      options={maskOptions}
+                      aria-invalid={fieldState.invalid}
+                    />
+                    {fieldState.invalid && <AFieldError errors={[fieldState.error]} />}
+                  </AField>
+                )}
               />
-              {fieldState.invalid && <AFieldError errors={[fieldState.error]} />}
-            </AField>
-          )}
-        />
+
+              {/* デマンド用単位 */}
+              <Controller
+                name="regDemandUnit"
+                control={form.control}
+                render={({ field, fieldState }) => (
+                  <AField data-invalid={fieldState.invalid}>
+                    <ASelect
+                      {...field}
+                      label={t("field.demandUnit")}
+                      placeholder={t("field.demandUnit")}
+                      id={field.name}
+                      options={unitOptions}
+                      aria-invalid={fieldState.invalid}
+                      onChange={(value: string, options) => {
+                        field.onChange(value);
+                        if (options) {
+                          form.setValue("regDemandUnitName", options.label);
+                        }
+                      }}
+                    />
+                    {fieldState.invalid && <AFieldError errors={[fieldState.error]} />}
+                  </AField>
+                )}
+              />
+            </div>
+
+            <Controller
+              name="regUseAi"
+              control={form.control}
+              render={({ field, fieldState }) => (
+                <AField data-invalid={fieldState.invalid}>
+                  <ASelect
+                    {...field}
+                    clearable
+                    label={t("field.useAi")}
+                    placeholder={t("field.useAi")}
+                    id={field.name}
+                    options={pointOptions}
+                    aria-invalid={fieldState.invalid}
+                    onChange={(value: string, options) => {
+                      field.onChange(value);
+                      if (options) {
+                        form.setValue("regUseAiName", options.label);
+                      }
+                    }}
+                  />
+                  {fieldState.invalid && <AFieldError errors={[fieldState.error]} />}
+                </AField>
+              )}
+            />
+
+            <Controller
+              name="regAverageCalculation"
+              control={form.control}
+              render={({ field, fieldState }) => (
+                <AField data-invalid={fieldState.invalid}>
+                  <ASelect
+                    {...field}
+                    clearable
+                    label={t("field.averageCalculation")}
+                    placeholder={t("field.averageCalculation")}
+                    id={field.name}
+                    options={demandAverageOptions}
+                    aria-invalid={fieldState.invalid}
+                    onChange={(value: string, options) => {
+                      field.onChange(value);
+                      if (options) {
+                        form.setValue("regAverageCalculationName", options.label);
+                      }
+                    }}
+                  />
+                  {fieldState.invalid && <AFieldError errors={[fieldState.error]} />}
+                </AField>
+              )}
+            />
+          </>
+        )}
       </ADialog>
     </form>
   );
