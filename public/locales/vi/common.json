@@ -70,7 +70,8 @@
       "list": "Danh sách đồ họa",
       "edit": "Chỉnh sửa đồ họa",
       "templateList": "Danh sách mẫu",
-      "templateEdit": "Chỉnh sửa mẫu"
+      "templateEdit": "Cập nhật biểu mẫu",
+      "templateCreate": "Đăng ký biểu mẫu"
     },
     "control": {
       "root": "Điều khiển",
@@ -147,7 +148,8 @@
       "edit": "Cập nhật đồ họa",
       "create": "Đăng kí đồ họa",
       "templateList": "Danh sách mẫu",
-      "templateEdit": "Chỉnh sửa mẫu"
+      "templateEdit": "Cập nhật biểu mẫu",
+      "templateCreate": "Đăng ký biểu mẫu"
     },
     "control": {
       "root": "Điều khiển",
@@ -223,7 +225,8 @@
       "edit": "Cập nhật đồ họa",
       "create": "Đăng kí đồ họa",
       "templateList": "Danh sách mẫu",
-      "templateEdit": "Chỉnh sửa mẫu"
+      "templateEdit": "Cập nhật biểu mẫu",
+      "templateCreate": "Đăng ký biểu mẫu"
     },
     "control": {
       "settings": "Cài đặt điều khiển",

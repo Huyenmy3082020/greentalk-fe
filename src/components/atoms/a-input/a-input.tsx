@@ -1,10 +1,12 @@
 import { cva } from "class-variance-authority";
+import { XIcon } from "lucide-react";
 import * as React from "react";
 
 import { AFieldLabel } from "../a-field/a-field-label";
 
 import type { AInputProps } from "./a-input.types";
 
+import { InputGroupButton } from "@/components/ui/input-group";
 import { cn } from "@/lib/utils";
 
 export const inputVariants = cva(
@@ -30,7 +32,7 @@ export const inputVariants = cva(
         md: "h-9 px-3 text-sm file:pe-3 file:me-3",
         sm: "h-8 px-2.5 text-xs file:pe-2.5 file:me-2.5",
         lg: "h-10 px-4 text-base file:pe-4 file:me-4",
-        xl: "h-11 px-4 text-base  file:pe-4 file:me-4",
+        xl: "h-11 px-4 text-base file:pe-4 file:me-4",
       },
     },
     defaultVariants: {
@@ -39,16 +41,6 @@ export const inputVariants = cva(
   },
 );
 
-/**
- * AInput
- *
- * Text input with:
- * - Size variants driven by `inputVariants`
- * - Optional floating label and required indicator
- * - Full-width layout and accessible label association
- * - IME composition support for Vietnamese and other languages
- * - Strict maxLength enforcement even during IME composition
- */
 export const AInput = React.forwardRef<HTMLInputElement, AInputProps>(
   (
     {
@@ -61,6 +53,7 @@ export const AInput = React.forwardRef<HTMLInputElement, AInputProps>(
       maxLength,
       onKeyDown,
       onChange,
+      clearable = false,
       ...props
     },
     ref,
@@ -69,9 +62,6 @@ export const AInput = React.forwardRef<HTMLInputElement, AInputProps>(
     const inputId = id ?? (label ? generatedId : undefined);
     const isComposingRef = React.useRef(false);
 
-    /**
-     * Track composition state for IME
-     */
     const handleCompositionStart = () => {
       isComposingRef.current = true;
     };
@@ -79,50 +69,52 @@ export const AInput = React.forwardRef<HTMLInputElement, AInputProps>(
     const handleCompositionEnd = (e: React.CompositionEvent<HTMLInputElement>) => {
       isComposingRef.current = false;
 
-      // Enforce maxLength after composition ends
       if (maxLength && e.currentTarget.value.length > maxLength) {
         e.currentTarget.value = e.currentTarget.value.slice(0, maxLength);
 
-        // Trigger onChange to sync with parent state
         const changeEvent = new Event("input", { bubbles: true });
         e.currentTarget.dispatchEvent(changeEvent);
       }
     };
 
-    /**
-     * Handle change with strict maxLength enforcement
-     * This prevents exceeding maxLength during IME composition
-     */
     const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
       const currentValue = e.target.value;
 
-      // If composing and exceeds maxLength, truncate
       if (maxLength && currentValue.length > maxLength) {
-        // Only truncate if not currently composing to avoid breaking IME
-        // During composition, we let it exceed temporarily and fix on compositionend
         if (!isComposingRef.current) {
           e.target.value = currentValue.slice(0, maxLength);
         }
       }
 
-      // Call parent onChange
       onChange?.(e);
     };
 
-    /**
-     * Handle key down with IME composition support
-     * Prevents form submission while composing Vietnamese/Chinese/Japanese/Korean
-     */
     const handleKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
-      // If composing (e.g., typing Vietnamese), prevent default behavior for Enter
       if (e.key === "Enter" && e.nativeEvent.isComposing) {
         e.preventDefault();
         return;
       }
 
-      // Call parent onKeyDown if provided
       onKeyDown?.(e);
     };
+
+    const inputRef = React.useRef<HTMLInputElement | null>(null);
+
+    React.useImperativeHandle(ref, () => inputRef.current as HTMLInputElement);
+
+    const handleReset = () => {
+      const input = inputRef.current;
+      if (!input) return;
+
+      input.value = "";
+
+      const event = new Event("input", { bubbles: true });
+      input.dispatchEvent(event);
+
+      input.focus();
+    };
+
+    const hasValue = Boolean(props.value);
 
     return (
       <div
@@ -151,11 +143,12 @@ export const AInput = React.forwardRef<HTMLInputElement, AInputProps>(
             )}
           />
         )}
+
         <input
-          ref={ref}
+          ref={inputRef}
           id={inputId}
           data-slot="a-input"
-          className={cn(inputVariants({ variant }), className)}
+          className={cn(inputVariants({ variant }), clearable ? "pr-8" : "", className)}
           maxLength={maxLength}
           onKeyDown={handleKeyDown}
           onChange={handleChange}
@@ -163,6 +156,22 @@ export const AInput = React.forwardRef<HTMLInputElement, AInputProps>(
           onCompositionEnd={handleCompositionEnd}
           {...props}
         />
+
+        {clearable && hasValue && (
+          <InputGroupButton
+            aria-label="Reset"
+            size="icon-xs"
+            className={cn(
+              "absolute right-2 top-1/2 -translate-y-1/2 hover:bg-transparent",
+              "cursor-pointer transition",
+              hasValue ? "opacity-100" : "opacity-0 pointer-events-none",
+            )}
+            onClick={handleReset}
+            tabIndex={hasValue ? 0 : -1}
+          >
+            <XIcon size={14} />
+          </InputGroupButton>
+        )}
       </div>
     );
   },

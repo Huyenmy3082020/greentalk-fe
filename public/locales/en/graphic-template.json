@@ -6,7 +6,7 @@
   "table": {
     "templateId": "ID",
     "templateName": "Template Name",
-    "updateTime": "Last Updated Date and Time"
+    "updateTime": "Last Update"
   },
   "templateEdit": {
     "templateId": "Template ID",

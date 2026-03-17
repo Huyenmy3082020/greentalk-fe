@@ -6,7 +6,7 @@
   "table": {
     "templateId": "ID",
     "templateName": "Tên template",
-    "updateTime": "Ngày giờ cập nhật cuối cùng"
+    "updateTime": "Cập nhật lần cuối"
   },
   "templateEdit": {
     "templateId": "ID mẫu",

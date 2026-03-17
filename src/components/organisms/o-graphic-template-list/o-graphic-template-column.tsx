@@ -7,7 +7,9 @@ import type { TFunction } from "i18next";
 
 import { AButton } from "@/components/atoms/a-button";
 import { ATableColumnHeader, type ATableRowsAction } from "@/components/atoms/a-table";
+import { Body2 } from "@/components/atoms/a-typography";
 import { ROUTES, serializeUrl, TABLE_CONFIG } from "@/lib/configs";
+import { formatDateTime } from "@/lib/helpers";
 
 interface Props {
   t: TFunction;
@@ -22,7 +24,7 @@ export const getOGraphicTemplateColumn = ({
     {
       id: "templateId",
       accessorKey: "templateId",
-      minSize: 270,
+      minSize: 100,
       header: ({ column }) => <ATableColumnHeader column={column} label={t("table.templateId")} />,
       enableColumnFilter: true,
       enableHiding: false,
@@ -36,18 +38,22 @@ export const getOGraphicTemplateColumn = ({
       ),
       cell: ({ row }) => {
         const templateName = row?.original?.templateName;
-
+        const isDisabled = row?.original?.templateDeletableFlag !== "0";
         return (
-          <div className="flex items-center justify-between">
-            <span>{templateName ?? TABLE_CONFIG.cellEmpty}</span>
+          <div className="flex items-center justify-between gap-2">
+            <div className="w-[400px] whitespace-pre-line">
+              {templateName ?? TABLE_CONFIG.cellEmpty}
+            </div>
 
-            <Link
-              to={serializeUrl(ROUTES.DASHBOARD.GRAPHIC.TEMPLATE_EDIT, {
-                grid: String(row.original.templateId),
-              })}
-            >
-              <SquarePenIcon className="size-5 text-primary" />
-            </Link>
+            <AButton variant={"ghost"} className="p-0" disabled={isDisabled}>
+              <Link
+                to={serializeUrl(ROUTES.DASHBOARD.GRAPHIC.TEMPLATE_EDIT, {
+                  grid: String(row.original.templateId),
+                })}
+              >
+                <SquarePenIcon className="size-5 text-primary" />
+              </Link>
+            </AButton>
           </div>
         );
       },
@@ -61,6 +67,17 @@ export const getOGraphicTemplateColumn = ({
       header: ({ column }) => <ATableColumnHeader column={column} label={t("table.updateTime")} />,
       enableColumnFilter: true,
       enableHiding: false,
+      cell: ({ row }) => {
+        const updateTime = row?.original?.updateTime;
+
+        return (
+          <div className="flex justify-between gap-2">
+            <Body2>
+              {formatDateTime(updateTime, "DISPLAY_WITH_TIME") ?? TABLE_CONFIG.cellEmpty}
+            </Body2>
+          </div>
+        );
+      },
     },
     {
       id: "actions",

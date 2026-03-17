@@ -22,7 +22,7 @@
   "allGroups": "All groups",
   "noPointsSelected": "No points selected",
   "validation": {
-    "selectPoints": "Select the points to output.",
-    "selectReportType": "Select the report to output."
+    "selectPoints": "Select point to export.",
+    "selectReportType": "Select report to export."
   }
 }

@@ -81,11 +81,12 @@ export const ReportUnitCard = ({
         size="xl"
         classNames={{
           wrapper: "w-full",
+          label: isSwitchOn ? "  bg-green-50" : " bg-gray-50",
         }}
         clearable={false}
         disabled={!isSwitchOn}
       />
-      <div className={cn("w-full h-px", isSwitchOn ? "bg-white" : "bg-gray-200")} />
+      <div className={cn("w-full h-px", isSwitchOn ? "bg-white " : "bg-gray-200")} />
       <ACheckbox
         className={"w-5 h-5"}
         checked={Boolean(valueExport[checkboxName])}

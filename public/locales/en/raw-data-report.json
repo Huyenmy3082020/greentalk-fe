@@ -5,6 +5,6 @@
     "groupTwo": "Group 2"
   },
   "validation": {
-    "selectPoints": "Select the points to output."
+    "selectPoints": "Select point to export."
   }
 }

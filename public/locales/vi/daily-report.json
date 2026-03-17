@@ -5,9 +5,9 @@
     "groupTwo": "Nhóm 2"
   },
   "comparisonDate": "Ngày so sánh",
-  "dailyReport": "Báo cáo ngày:",
-  "monthlyReport": "Báo cáo tháng:",
-  "annualReport": "Báo cáo năm:",
+  "dailyReport": "Báo cáo ngày",
+  "monthlyReport": "Báo cáo tháng",
+  "annualReport": "Báo cáo năm",
 
   "dailyReportCheckbox": "Xuất giá trị cực trị cho mỗi giờ",
   "monthlyReportCheckbox": "Xuất giá trị cực trị cho mỗi ngày",
@@ -18,8 +18,8 @@
   "endDate": "Ngày kết thúc",
   "Export": "Tải xuống",
   "validation": {
-    "selectPoints": "Vui lòng chọn điểm cần xuất",
-    "report": "Vui lòng chọn báo cáo cần xuất"
+    "selectPoints": "Vui lòng chọn điểm cần xuất dữ liệu",
+    "report": "Vui lòng chọn báo cáo cần xuất dữ liệu"
   },
   "compareDate": {
     "none": "Không so sánh",

@@ -13,9 +13,8 @@ export function useGraphicTemplateListQuery() {
   const query = useQuery<GraphicTemplateListResponse>({
     queryKey: QUERY_KEYS.GRAPHIC_TEMPLATE.GET_LIST(),
     queryFn: () => graphicService.getGraphicTemplateList(),
-    staleTime: Infinity,
-    refetchInterval: 60 * 1000,
-    refetchIntervalInBackground: true,
+    refetchOnMount: "always",
+    staleTime: 0,
   });
 
   return {

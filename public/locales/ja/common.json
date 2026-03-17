@@ -70,7 +70,8 @@
       "list": "グラフィック一覧",
       "edit": "グラフィック編集",
       "templateList": "テンプレート一覧",
-      "templateEdit": "テンプレート編集"
+      "templateEdit": "テンプレート更新",
+      "templateCreate": "テンプレート登録"
     },
     "control": {
       "root": "制御",
@@ -148,7 +149,8 @@
       "edit": "グラフィック更新",
       "create": "グラフィック登録",
       "templateList": "テンプレート一覧",
-      "templateEdit": "テンプレート編集"
+      "templateEdit": "テンプレート更新",
+      "templateCreate": "テンプレート登録"
     },
     "control": {
       "root": "制御",
@@ -224,7 +226,8 @@
       "edit": "グラフィック更新",
       "create": "グラフィック登録",
       "templateList": "テンプレート一覧",
-      "templateEdit": "テンプレート編集"
+      "templateEdit": "テンプレート更新",
+      "templateCreate": "テンプレート登録"
     },
     "control": {
       "settings": "制御設定",
