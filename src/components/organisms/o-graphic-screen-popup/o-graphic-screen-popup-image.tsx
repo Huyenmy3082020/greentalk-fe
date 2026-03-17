@@ -91,9 +91,6 @@ export function ImageModal({ open, onClose, graphicId, type, obj }: Props) {
 
   useEffect(() => {
     if (type === GraphicPopupType.EDIT && obj) {
-      console.log("ImageModal obj:", obj);
-      console.log("graphicObjectId:", obj?.graphicObjectId);
-
       form.reset({
         fileName: obj?.imagePath,
         width: String(obj.width),
