@@ -6,7 +6,7 @@ import { ASelect } from "@/components/atoms/a-select/a-select";
 import { Body2, Subtitle1 } from "@/components/atoms/a-typography";
 import { Card, CardContent } from "@/components/ui/card";
 import { DEMAND_POINT_SELECTED_COLORS } from "@/lib/configs";
-import { MAX_SELECTED_POINTS_MANAGEMENT } from "@/lib/constants";
+import { EMPTY_NON_BREAKING_SPACE, MAX_SELECTED_POINTS_MANAGEMENT } from "@/lib/constants";
 import { useMGRealTimeStore } from "@/stores";
 import {
   MGRealTimeScaleMode,
@@ -70,10 +70,10 @@ export const OManagementRealtimeStats = ({ data }: Props) => {
                   className={`flex flex-col justify-between h-full gap-2 ${!point?.pointName ? "invisible" : ""}`}
                 >
                   <Body2 className="text-muted-foreground line-clamp-2">
-                    {point?.pointName || "\u00A0"}
+                    {point?.pointName || EMPTY_NON_BREAKING_SPACE}
                   </Body2>
                   <Subtitle1 className="text-foreground font-bold">
-                    {point?.unitName || "\u00A0"}
+                    {point?.unitName || EMPTY_NON_BREAKING_SPACE}
                   </Subtitle1>
                 </div>
                 <div className="flex-1" />

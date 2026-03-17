@@ -5,6 +5,7 @@ import type { DemandPointSelect } from "@/types";
 import { Body2, Subtitle1 } from "@/components/atoms/a-typography";
 import { Card, CardContent } from "@/components/ui/card";
 import { DEMAND_POINT_SELECTED_COLORS } from "@/lib/configs";
+import { EMPTY_NON_BREAKING_SPACE } from "@/lib/constants";
 import { formatDateTime } from "@/lib/helpers";
 
 const TOTAL_CARDS = 5;
@@ -36,14 +37,16 @@ export const OManagementGraphHistoryStats = ({ selectedPoints }: Props) => {
                 >
                   <div>
                     <Body2 className="text-muted-foreground line-clamp-2">
-                      {point?.pointName || "\u00A0"}
+                      {point?.pointName || EMPTY_NON_BREAKING_SPACE}
                     </Body2>
                     <Body2 className="text-muted-foreground">
-                      {point?.date ? `(${formatDateTime(point.date, "DISPLAY")})` : "\u00A0"}
+                      {point?.date
+                        ? `(${formatDateTime(point.date, "DISPLAY")})`
+                        : EMPTY_NON_BREAKING_SPACE}
                     </Body2>
                   </div>
                   <Subtitle1 className="text-foreground font-bold">
-                    {point?.unitName || "\u00A0"}
+                    {point?.unitName || EMPTY_NON_BREAKING_SPACE}
                   </Subtitle1>
                 </div>
                 <div className="flex-1" />
