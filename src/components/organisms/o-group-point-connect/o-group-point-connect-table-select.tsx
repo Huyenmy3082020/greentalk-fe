@@ -11,6 +11,7 @@ import { AButton } from "@/components/atoms/a-button";
 import { ATable } from "@/components/atoms/a-table";
 import { Body1 } from "@/components/atoms/a-typography";
 import { useTable } from "@/hooks/use-table";
+import { notification } from "@/lib/notification";
 
 interface OGroupPointConnectTableSelectProps {
   data: GroupPointResponse[];
@@ -48,7 +49,14 @@ export const OGroupPointConnectTableSelect = ({
     },
   });
   const selectedRows = table.getSelectedRowModel().rows.map((row) => row.original);
-
+  const handleRegisterPoint = () => {
+    if (!selectedRows.length) {
+      notification.warning(t("validation.selectPointsEmpty"));
+      return;
+    }
+    onAdd(selectedRows);
+    table.resetRowSelection();
+  };
   return (
     <div className="space-y-4">
       <div className="min-h-[40px]">
@@ -67,13 +75,7 @@ export const OGroupPointConnectTableSelect = ({
         isLoading={isLoading}
       />
       <div className="flex justify-end">
-        <AButton
-          className="w-[154px] mr-0"
-          onClick={() => {
-            onAdd(selectedRows);
-            table.resetRowSelection();
-          }}
-        >
+        <AButton className="w-[154px] mr-0" onClick={handleRegisterPoint}>
           {t("groupConnect.add")}
         </AButton>
       </div>

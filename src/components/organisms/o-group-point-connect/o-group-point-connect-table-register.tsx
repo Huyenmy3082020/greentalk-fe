@@ -10,6 +10,7 @@ import { AButton } from "@/components/atoms/a-button";
 import { ATable } from "@/components/atoms/a-table";
 import { Subtitle1 } from "@/components/atoms/a-typography";
 import { useTable } from "@/hooks/use-table";
+import { notification } from "@/lib/notification";
 
 interface OGroupPointConnectTableRegisterProps {
   data: GroupPointResponse[];
@@ -46,6 +47,14 @@ export const OGroupPointConnectTableRegister = ({
   });
   const selectedRows = table.getSelectedRowModel().rows.map((row) => row.original);
 
+  const handleRemotePoint = () => {
+    if (!selectedRows.length) {
+      notification.warning(t("validation.selectPointsEmpty"));
+      return;
+    }
+    onRemove(selectedRows);
+    table.resetRowSelection();
+  };
   return (
     <div className="space-y-8">
       <Subtitle1 className="font-semibold">{t("groupConnect.pointGroupRegister")}</Subtitle1>
@@ -67,10 +76,7 @@ export const OGroupPointConnectTableRegister = ({
         <AButton
           className="w-[154px] border-red-500 bg-transparent text-red-500"
           variant={"outline"}
-          onClick={() => {
-            onRemove(selectedRows);
-            table.resetRowSelection();
-          }}
+          onClick={handleRemotePoint}
         >
           {t("groupConnect.exclude")}
         </AButton>

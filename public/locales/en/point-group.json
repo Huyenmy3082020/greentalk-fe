@@ -50,7 +50,8 @@
     "groupNameMaxLength": "Group name must be 20 characters or less",
     "groupNameProhibition": "Group name contains prohibited characters",
     "groupDescriptionProhibition": "Group description contains prohibited characters",
-    "groupDescriptionMaxLine": "The group description must not contain more than 10 line breaks."
+    "groupDescriptionMaxLine": "The group description must not contain more than 10 line breaks.",
+    "selectPointsEmpty": "Point has not been selected"
   },
   "groupConnect": {
     "groupName": "Group Name",
