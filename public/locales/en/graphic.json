@@ -130,7 +130,8 @@
       "textMaxWidthLengthInvalid": " Scroll Width contains prohibited characters",
       "textMaxHeightLengthInvalid": "Height contains prohibited characters",
       "textWidthRequireInvalid": "Scroll Width is required",
-      "textHeightRequireInvalid": "Height is required"
+      "textHeightRequireInvalid": "Height is required",
+      "textLabelInvalid": "Text is required"
     },
     "width": "Scroll Width"
   },

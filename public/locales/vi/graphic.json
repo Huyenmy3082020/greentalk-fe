@@ -128,7 +128,8 @@
       "textMaxWidthLengthInvalid": "Chiều rộng trượt chứa ký tự không hợp lệ",
       "textMaxHeightLengthInvalid": "Chiều cao chứa ký tự không hợp lệ",
       "textWidthRequireInvalid": "Chiều rộng trượt là bắt buộc",
-      "textHeightRequireInvalid": "Chiều cao là bắt buộc"
+      "textHeightRequireInvalid": "Chiều cao là bắt buộc",
+      "textLabelInvalid": "Văn bản là bắt buộc"
     },
     "width": "Chiều rộng trượt"
   },

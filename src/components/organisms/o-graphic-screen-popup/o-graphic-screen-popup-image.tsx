@@ -29,7 +29,7 @@ interface Props {
 }
 
 type FormValues = {
-  file: File;
+  file?: File;
   width: string;
   fileName?: string;
   height: string;
@@ -91,12 +91,16 @@ export function ImageModal({ open, onClose, graphicId, type, obj }: Props) {
 
   useEffect(() => {
     if (type === GraphicPopupType.EDIT && obj) {
-      reset({
+      console.log("ImageModal obj:", obj);
+      console.log("graphicObjectId:", obj?.graphicObjectId);
+
+      form.reset({
         fileName: obj?.imagePath,
         width: String(obj.width),
         height: String(obj.height),
       });
     }
+    setLinkSetting(obj?.linkId ? String(obj?.linkId) : null);
   }, [type, obj, reset]);
 
   return (
@@ -172,6 +176,7 @@ export function ImageModal({ open, onClose, graphicId, type, obj }: Props) {
           value={linkSetting}
           onChange={(v) => setLinkSetting(v || null)}
           options={linkMaster}
+          clearable
         />
       </form>
     </AGenericModal>

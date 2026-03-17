@@ -22,12 +22,7 @@ import {
   usePointGraphUnitQuery,
   useSaveGraphicObjectMutation,
 } from "@/services/hooks/use-graphic";
-import {
-  GraphicItemType,
-  LabelClassName,
-  type GraphicObject,
-  type GraphicPopupType,
-} from "@/types";
+import { GraphicItemType, GraphicPopupType, LabelClassName, type GraphicObject } from "@/types";
 
 interface Props {
   open: boolean;
@@ -174,6 +169,46 @@ export function GraphModal({ open, onClose, graphicId, obj, type }: Props) {
 
     onClose();
   });
+
+  React.useEffect(() => {
+    if (!open) return;
+    if (type === GraphicPopupType.EDIT && obj) {
+      form.reset({
+        width: obj.width?.toString() ?? "500",
+        height: obj.height?.toString() ?? "500",
+      });
+
+      setGraphType(obj.graphId ?? 0);
+
+      setPoint1(obj.pointId1 ? String(obj.pointId1) : "-1");
+      setPoint2(obj.pointId2 ? String(obj.pointId2) : null);
+      setPoint3(obj.pointId3 ? String(obj.pointId3) : null);
+      setPoint4(obj.pointId4 ? String(obj.pointId4) : null);
+      setPoint5(obj.pointId5 ? String(obj.pointId5) : null);
+
+      setPointId(obj.pointId1 ?? 0);
+
+      setTime1(obj.pointDate1?.toString() ?? "0");
+      setTime2(obj.pointDate2?.toString() ?? "0");
+      setTime3(obj.pointDate3?.toString() ?? "0");
+      setTime4(obj.pointDate4?.toString() ?? "0");
+      setTime5(obj.pointDate5?.toString() ?? "0");
+
+      // link
+      setLinkSetting(obj.linkId ? String(obj.linkId) : null);
+
+      return;
+    }
+
+    form.reset({
+      width: "500",
+      height: "500",
+    });
+
+    setGraphType(0);
+    resetGraphPoints();
+    setLinkSetting(null);
+  }, [open, type, obj, form]);
   return (
     <AGenericModal
       open={open}
