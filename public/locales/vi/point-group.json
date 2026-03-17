@@ -67,6 +67,8 @@
     "label": {
       "pointName": "Tên điểm",
       "dataType": "Loại"
-    }
+    },
+    "add": "Thêm",
+    "exclude": "Loại"
   }
 }

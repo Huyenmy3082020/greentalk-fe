@@ -68,6 +68,8 @@
     "label": {
       "pointName": "ポイント名称",
       "dataType": "種別"
-    }
+    },
+    "add": "追加",
+    "exclude": "除外"
   }
 }

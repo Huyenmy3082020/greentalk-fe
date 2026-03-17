@@ -6,6 +6,7 @@ import { getPointConnectColumns } from "./o-group-point-connect-column";
 import type { GroupPointResponse } from "@/types";
 import type { ColumnDef } from "@tanstack/react-table";
 
+import { AButton } from "@/components/atoms/a-button";
 import { ATable } from "@/components/atoms/a-table";
 import { Subtitle1 } from "@/components/atoms/a-typography";
 import { useTable } from "@/hooks/use-table";
@@ -13,7 +14,7 @@ import { useTable } from "@/hooks/use-table";
 interface OGroupPointConnectTableRegisterProps {
   data: GroupPointResponse[];
   isLoading: boolean;
-  onRemove: (row: GroupPointResponse) => void;
+  onRemove: (row: GroupPointResponse[]) => void;
 }
 
 export const OGroupPointConnectTableRegister = ({
@@ -24,10 +25,9 @@ export const OGroupPointConnectTableRegister = ({
   const { t } = useTranslation("point-group");
 
   const columns = React.useMemo<ColumnDef<GroupPointResponse>[]>(
-    () => getPointConnectColumns({ t, mode: "register", onAction: onRemove }),
-    [t, onRemove],
+    () => getPointConnectColumns({ t }),
+    [t],
   );
-
   const { table } = useTable<GroupPointResponse>({
     data: data,
     columns,
@@ -39,7 +39,12 @@ export const OGroupPointConnectTableRegister = ({
       minSize: 80,
       maxSize: 800,
     },
+    throttleMs: Infinity,
+    queryKeys: {
+      sort: "point-group-edit-register",
+    },
   });
+  const selectedRows = table.getSelectedRowModel().rows.map((row) => row.original);
 
   return (
     <div className="space-y-8">
@@ -58,6 +63,17 @@ export const OGroupPointConnectTableRegister = ({
         withPagination={false}
         isLoading={isLoading}
       />
+      <div className="flex justify-end">
+        <AButton
+          className="w-[154px] "
+          onClick={() => {
+            onRemove(selectedRows);
+            table.resetRowSelection();
+          }}
+        >
+          {t("groupConnect.exclude")}
+        </AButton>
+      </div>
     </div>
   );
 };

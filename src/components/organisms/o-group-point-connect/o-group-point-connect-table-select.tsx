@@ -4,9 +4,10 @@ import { useTranslation } from "react-i18next";
 import { getPointConnectColumns } from "./o-group-point-connect-column";
 import { OGroupPointConnectFilter } from "./o-group-point-connect-filter";
 
-import type { PointRegisterListParams, GroupPointResponse } from "@/types";
+import type { GroupPointResponse, PointRegisterListParams } from "@/types";
 import type { ColumnDef } from "@tanstack/react-table";
 
+import { AButton } from "@/components/atoms/a-button";
 import { ATable } from "@/components/atoms/a-table";
 import { Body1 } from "@/components/atoms/a-typography";
 import { useTable } from "@/hooks/use-table";
@@ -14,7 +15,7 @@ import { useTable } from "@/hooks/use-table";
 interface OGroupPointConnectTableSelectProps {
   data: GroupPointResponse[];
   isLoading: boolean;
-  onAdd: (row: GroupPointResponse) => void;
+  onAdd: (rows: GroupPointResponse[]) => void;
   setFilter: Dispatch<SetStateAction<PointRegisterListParams>>;
 }
 export const OGroupPointConnectTableSelect = ({
@@ -26,10 +27,9 @@ export const OGroupPointConnectTableSelect = ({
   const { t } = useTranslation("point-group");
 
   const columns = React.useMemo<ColumnDef<GroupPointResponse>[]>(
-    () => getPointConnectColumns({ t, mode: "select", onAction: onAdd }),
-    [t, onAdd],
+    () => getPointConnectColumns({ t }),
+    [t],
   );
-
   const { table } = useTable<GroupPointResponse>({
     data,
     columns,
@@ -41,7 +41,13 @@ export const OGroupPointConnectTableSelect = ({
       minSize: 80,
       maxSize: 800,
     },
+
+    throttleMs: Infinity,
+    queryKeys: {
+      sort: "point-group-edit-select",
+    },
   });
+  const selectedRows = table.getSelectedRowModel().rows.map((row) => row.original);
 
   return (
     <div className="space-y-4">
@@ -60,6 +66,17 @@ export const OGroupPointConnectTableSelect = ({
         withPagination={false}
         isLoading={isLoading}
       />
+      <div className="flex justify-end">
+        <AButton
+          className="w-[154px] mr-0"
+          onClick={() => {
+            onAdd(selectedRows);
+            table.resetRowSelection();
+          }}
+        >
+          {t("groupConnect.add")}
+        </AButton>
+      </div>
     </div>
   );
 };
