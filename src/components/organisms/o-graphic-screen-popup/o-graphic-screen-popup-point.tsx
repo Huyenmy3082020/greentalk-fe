@@ -5,8 +5,8 @@ import { useTranslation } from "react-i18next";
 
 import { getPointType } from "../o-graphic-edit-screen/o-graphic-helper";
 
+import { BorderSettingSection } from "./action/o-graphic-screen-popup-border-setting";
 import { COLOR_OPTIONS, TEXT_SIZE_OPTIONS } from "./o-graphic-screen-popup-color";
-import { AExpandableSetting } from "./o-graphic-screen-popup-expandable";
 import { AGenericModal } from "./o-graphic-screen-popup-render";
 
 import type { AMultiSelectOption } from "@/components/atoms/a-multi-select";
@@ -22,7 +22,7 @@ import {
   useSaveGraphicObjectMutation,
 } from "@/services/hooks/use-graphic";
 import { useGraphicTemplateListQuery } from "@/services/hooks/use-graphic-template";
-import { GraphicItemType, type GraphicObject, type GraphicPopupType } from "@/types";
+import { GraphicItemType, GraphicPopupType, type GraphicObject } from "@/types";
 
 interface Props {
   open: boolean;
@@ -141,7 +141,6 @@ export function PointModal({ open, onClose, graphicId, type, obj }: Props) {
     return 0;
   };
   const applyValueTypeToCheckboxes = (valueType: number, pointType: number) => {
-    // reset trước
     setAnalogValue(false);
     setCumulativeValue(false);
     setLastTimeCumulativeDifferentialValue(false);
@@ -151,13 +150,11 @@ export function PointModal({ open, onClose, graphicId, type, obj }: Props) {
     setDemandTargetValue(false);
 
     if (pointType === 2) {
-      // analog
       setAnalogValue(valueType === 1);
       return;
     }
 
     if (pointType === 3) {
-      // bit mask: 8 4 2 1
       setCumulativeValue((valueType & 8) === 8);
       setLastTimeCumulativeDifferentialValue((valueType & 4) === 4);
       setOneHourDifferentialCumulativeValue((valueType & 2) === 2);
@@ -166,7 +163,6 @@ export function PointModal({ open, onClose, graphicId, type, obj }: Props) {
     }
 
     if (pointType === 4) {
-      // bit mask: 32 16 8 4 2 1
       setCumulativeValue((valueType & 32) === 32);
       setLastTimeCumulativeDifferentialValue((valueType & 16) === 16);
       setOneHourDifferentialCumulativeValue((valueType & 8) === 8);
@@ -176,7 +172,7 @@ export function PointModal({ open, onClose, graphicId, type, obj }: Props) {
     }
   };
   React.useEffect(() => {
-    if (!open || (!obj && type !== "edit")) return;
+    if (!open || (!obj && type !== GraphicPopupType.EDIT)) return;
 
     setTextSize(obj?.fontSize?.toString() ?? "16");
 
@@ -213,7 +209,7 @@ export function PointModal({ open, onClose, graphicId, type, obj }: Props) {
     onClose();
   };
   React.useEffect(() => {
-    if (!open || type !== "edit" || !obj) return;
+    if (!open || type !== GraphicPopupType.EDIT || !obj) return;
     if (!selectedPoint) return;
 
     const pointType = getPointType(selectedPoint);
@@ -245,6 +241,7 @@ export function PointModal({ open, onClose, graphicId, type, obj }: Props) {
         {/* template */}
         <ASelect
           label={t("points.label.template")}
+          placeholder={t("points.label.template")}
           options={dataGraphicTemplateList}
           value={selectedTemplate}
           onChange={(value) => setSelectedTemplate(value)}
@@ -273,42 +270,16 @@ export function PointModal({ open, onClose, graphicId, type, obj }: Props) {
         </div>
 
         {/* border */}
-        <AExpandableSetting
-          title={t("points.label.border")}
-          checked={border}
-          onCheckedChange={setBorder}
-        >
-          <div className="flex items-end gap-8">
-            <div className="flex w-full flex-col">
-              <ASelect
-                label={t("points.label.borderColor")}
-                value={borderColor}
-                onChange={setBorderColor}
-                options={COLOR_OPTIONS}
-                classNames={{
-                  label: "bg-slate-50",
-                }}
-              />
-            </div>
-
-            <div className="w-px self-stretch bg-gray-300" />
-
-            <div className="flex w-full flex-col">
-              <ASelect
-                label={t("points.label.borderType")}
-                value={borderType}
-                onChange={setBorderType}
-                options={[
-                  { label: t("points.label.borderTypes.solid"), value: "1" },
-                  { label: t("points.label.borderTypes.dashed"), value: "2" },
-                ]}
-                classNames={{
-                  label: "bg-slate-50",
-                }}
-              />
-            </div>
-          </div>
-        </AExpandableSetting>
+        <BorderSettingSection
+          border={border}
+          setBorder={setBorder}
+          borderColor={borderColor}
+          setBorderColor={setBorderColor}
+          borderType={borderType}
+          setBorderType={setBorderType}
+          typeLabel={t("points.label.borderType")}
+          colorLabel={t("points.label.borderColor")}
+        />
 
         {/* analog value */}
         <div className="space-y-2">
@@ -348,14 +319,11 @@ export function PointModal({ open, onClose, graphicId, type, obj }: Props) {
                   }
                   label={t("points.label.oneHourDifferentialCumulativeValue")}
                 />
-
                 <ACheckbox
                   className="size-5"
-                  checked={oneDayDifferentialCumulativeValue}
-                  onCheckedChange={() =>
-                    setOneDayDifferentialCumulativeValue(!oneDayDifferentialCumulativeValue)
-                  }
-                  label={t("points.label.oneDayDifferentialCumulativeValue")}
+                  checked={demandForecastValue}
+                  onCheckedChange={() => setDemandForecastValue(!demandForecastValue)}
+                  label={t("points.label.demandForecastValue")}
                 />
               </>
             )}
@@ -363,9 +331,11 @@ export function PointModal({ open, onClose, graphicId, type, obj }: Props) {
               <>
                 <ACheckbox
                   className="size-5"
-                  checked={demandForecastValue}
-                  onCheckedChange={() => setDemandForecastValue(!demandForecastValue)}
-                  label={t("points.label.demandForecastValue")}
+                  checked={oneDayDifferentialCumulativeValue}
+                  onCheckedChange={() =>
+                    setOneDayDifferentialCumulativeValue(!oneDayDifferentialCumulativeValue)
+                  }
+                  label={t("points.label.oneDayDifferentialCumulativeValue")}
                 />
                 <ACheckbox
                   className="size-5"
@@ -378,7 +348,6 @@ export function PointModal({ open, onClose, graphicId, type, obj }: Props) {
           </div>
         </div>
 
-        {/* display position */}
         {/* display position */}
         <div className="flex flex-col gap-2">
           <Subtitle1 className="text-sm">{t("points.label.displayPosition")}</Subtitle1>

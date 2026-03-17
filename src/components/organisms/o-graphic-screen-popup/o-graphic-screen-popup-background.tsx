@@ -8,11 +8,10 @@ import { useTranslation } from "react-i18next";
 
 import { AGenericModal } from "./o-graphic-screen-popup-render";
 
-import type { GraphicObject, GraphicPopupType } from "@/types";
-
 import { AButton } from "@/components/atoms/a-button";
 import { ARadio, ARadioItem } from "@/components/atoms/a-radio";
 import { useSaveGraphicObjectMutation } from "@/services/hooks/use-graphic";
+import { GraphicPopupType, type GraphicObject } from "@/types";
 
 interface Props {
   open: boolean;
@@ -40,7 +39,7 @@ export function BackgroundImageModal({ open, onClose, graphicId, obj, type }: Pr
   const { saveGraphicObject } = useSaveGraphicObjectMutation();
   const { reset } = form;
   useEffect(() => {
-    if (type === "edit" && obj) {
+    if (type === GraphicPopupType.EDIT && obj) {
       reset({
         fileName: obj?.imagePath,
         aspectRatio: (obj.aspectRatio ?? "1") as "1" | "2",

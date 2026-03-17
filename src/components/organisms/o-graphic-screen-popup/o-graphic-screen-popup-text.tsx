@@ -3,10 +3,12 @@
 import { zodResolver } from "@hookform/resolvers/zod";
 import { AlignLeftIcon, AlignRightIcon } from "lucide-react";
 import React, { useState } from "react";
-import { Controller, useForm } from "react-hook-form";
+import { useForm } from "react-hook-form";
 import { useTranslation } from "react-i18next";
 
-import { preventInvalidNumberInput } from "./helper/o-graphic-screen-popup-graph-helper";
+import { BorderSettingSection } from "./action/o-graphic-screen-popup-border-setting";
+import { SizeSettingSection } from "./action/o-graphic-screen-popup-size-setting";
+import { TextContentSettingSection } from "./action/o-graphic-screen-popup-text-content-setting";
 import { COLOR_OPTIONS, TEXT_SIZE_OPTIONS } from "./o-graphic-screen-popup-color";
 import { AExpandableSetting } from "./o-graphic-screen-popup-expandable";
 import { AGenericModal } from "./o-graphic-screen-popup-render";
@@ -16,15 +18,13 @@ import type { AMultiSelectOption } from "@/components/atoms/a-multi-select";
 
 import { AButton } from "@/components/atoms/a-button";
 import { ACheckbox } from "@/components/atoms/a-checkbox";
-import { AField, AFieldError } from "@/components/atoms/a-field";
-import { AInput } from "@/components/atoms/a-input";
 import { ASelect } from "@/components/atoms/a-select";
 import { Subtitle1 } from "@/components/atoms/a-typography";
 import {
   useGraphicLinkMasterQuery,
   useSaveGraphicObjectMutation,
 } from "@/services/hooks/use-graphic";
-import { GraphicItemType, type GraphicObject, type GraphicPopupType } from "@/types";
+import { GraphicItemType, GraphicPopupType, LabelClassName, type GraphicObject } from "@/types";
 
 interface Props {
   open: boolean;
@@ -89,7 +89,7 @@ export function TextModal({ open, onClose, graphicId, type, obj }: Props) {
   });
 
   React.useEffect(() => {
-    if (!open || (!obj && type !== "edit")) return;
+    if (!open || (!obj && type !== GraphicPopupType.EDIT)) return;
 
     form.reset({
       text: obj?.textValue ?? "",
@@ -159,40 +159,19 @@ export function TextModal({ open, onClose, graphicId, type, obj }: Props) {
     >
       <div className="flex flex-col gap-6 w-full">
         {/* text */}
-        <div className="grid grid-cols-[1fr_140px] gap-6 item-start min-h-[72px]">
-          <Controller
-            name="text"
-            control={form.control}
-            render={({ field, fieldState }) => (
-              <AField data-invalid={fieldState.invalid}>
-                <AInput
-                  label={t("text.label.text")}
-                  placeholder={t("text.label.text")}
-                  value={field.value}
-                  aria-invalid={fieldState.invalid}
-                  onChange={(e) => field.onChange(e.target.value)}
-                />
+        <TextContentSettingSection
+          control={form.control}
+          textName="text"
+          textLabel={t("text.label.text")}
+          textPlaceholder={t("text.label.text")}
+          textSize={textSize}
+          setTextSize={setTextSize}
+          textSizeLabel={t("text.label.textSize")}
+          textSizePlaceholder={t("text.label.textSize")}
+          textSizeOptions={TEXT_SIZE_OPTIONS}
+        />
 
-                {fieldState.invalid && <AFieldError errors={[fieldState.error]} />}
-              </AField>
-            )}
-          />
-
-          <div className="flex items-start gap-2">
-            <ASelect
-              value={textSize}
-              onChange={setTextSize}
-              label={t("text.label.textSize")}
-              placeholder={t("text.label.textSize")}
-              options={TEXT_SIZE_OPTIONS}
-            />
-            <span className="text-sm self-center">px</span>
-          </div>
-        </div>
-
-        {/* text options */}
         <div className="grid grid-cols-[auto_1px_auto_1px_auto] items-center gap-6">
-          {/* text color */}
           <div className="flex flex-col gap-1">
             <ASelect
               label={t("text.label.textColor")}
@@ -220,13 +199,11 @@ export function TextModal({ open, onClose, graphicId, type, obj }: Props) {
                 checked={italic}
                 onCheckedChange={() => setItalic(!italic)}
                 label={t("text.label.italic")}
-                defaultChecked
               />
             </div>
           </div>
 
           <div className="w-px bg-gray-300 self-stretch" />
-          {/* text align */}
           <div className="flex flex-col gap-1">
             <Subtitle1>{t("text.label.textPosition")}</Subtitle1>
 
@@ -255,7 +232,6 @@ export function TextModal({ open, onClose, graphicId, type, obj }: Props) {
           </div>
         </div>
 
-        {/* background fill */}
         <AExpandableSetting
           title={t("text.label.backgroundFill")}
           checked={fill}
@@ -267,106 +243,31 @@ export function TextModal({ open, onClose, graphicId, type, obj }: Props) {
             value={backgroundColor}
             onChange={setBackgroundColor}
             options={COLOR_OPTIONS}
-            className="bg-transparent"
             classNames={{
-              label: "bg-slate-50",
+              label: LabelClassName.label,
             }}
           />
         </AExpandableSetting>
+        <BorderSettingSection
+          border={border}
+          setBorder={setBorder}
+          borderColor={borderColor}
+          setBorderColor={setBorderColor}
+          borderType={borderType}
+          setBorderType={setBorderType}
+          typeLabel={t("text.label.borderType")}
+          colorLabel={t("text.label.borderColor")}
+        />
 
-        {/* border */}
-        <AExpandableSetting
-          title={t("text.label.border")}
-          checked={border}
-          onCheckedChange={setBorder}
-        >
-          <div className="flex items-end gap-8 ">
-            <div className="flex flex-col  w-full ">
-              <ASelect
-                label={t("text.label.borderColor")}
-                placeholder={t("text.label.borderColor")}
-                value={borderColor}
-                onChange={setBorderColor}
-                options={COLOR_OPTIONS}
-                classNames={{
-                  label: "bg-slate-50",
-                }}
-              />
-            </div>
-
-            <div className="w-px bg-gray-300 self-stretch" />
-
-            <div className="flex flex-col  w-full ">
-              <ASelect
-                label={t("text.label.borderType")}
-                value={borderType}
-                onChange={setBorderType}
-                options={[
-                  { label: t("text.label.borderTypes.solid"), value: "1" },
-                  { label: t("text.label.borderTypes.dashed"), value: "2" },
-                ]}
-                classNames={{
-                  label: "bg-slate-50",
-                }}
-              />
-            </div>
-          </div>
-        </AExpandableSetting>
-
-        {/* size */}
-        <AExpandableSetting
-          title={t("text.label.sizeSpecification")}
-          checked={size}
-          onCheckedChange={setSize}
-        >
-          <div className="grid grid-cols-[1fr_auto_1fr] gap-6 items-start min-h-[px]">
-            <Controller
-              name="width"
-              control={form.control}
-              render={({ field, fieldState }) => (
-                <AField data-invalid={fieldState.invalid}>
-                  <AInput
-                    label={t("text.label.width")}
-                    value={field.value}
-                    inputMode="numeric"
-                    type="number"
-                    aria-invalid={fieldState.invalid}
-                    onChange={(e) => field.onChange(e.target.value)}
-                    onKeyDown={preventInvalidNumberInput}
-                    classNames={{
-                      label: "bg-slate-50",
-                    }}
-                  />
-
-                  {fieldState.invalid && <AFieldError errors={[fieldState.error]} />}
-                </AField>
-              )}
-            />
-            <div className="w-px bg-gray-300 self-stretch" />
-            <Controller
-              name="height"
-              control={form.control}
-              render={({ field, fieldState }) => (
-                <AField data-invalid={fieldState.invalid}>
-                  <AInput
-                    label={t("text.label.height")}
-                    inputMode="numeric"
-                    type="number"
-                    value={field.value}
-                    onKeyDown={preventInvalidNumberInput}
-                    aria-invalid={fieldState.invalid}
-                    onChange={(e) => field.onChange(e.target.value)}
-                    classNames={{
-                      label: "bg-slate-50",
-                    }}
-                  />
-
-                  {fieldState.invalid && <AFieldError errors={[fieldState.error]} />}
-                </AField>
-              )}
-            />
-          </div>
-        </AExpandableSetting>
+        <SizeSettingSection
+          size={size}
+          setSize={setSize}
+          control={form.control}
+          widthName="width"
+          heightName="height"
+          widthLabel={t("text.label.width")}
+          heightLabel={t("text.label.height")}
+        />
 
         {/* link */}
         <ASelect
