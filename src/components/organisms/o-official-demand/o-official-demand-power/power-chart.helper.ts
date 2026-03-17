@@ -204,4 +204,5 @@ export const getDefaultPowerChartOptions = (): Highcharts.Options => ({
   chart: { height: OD_POWER_CHART_HEIGHT },
   title: { text: "" },
   series: [],
+  rangeSelector: { enabled: false },
 });
