@@ -31,3 +31,4 @@ export * from "./control-settings.types";
 export * from "./surveillance-info.types";
 export * from "./surveillance-info-detail.types";
 export * from "./surveillance-term-info.types";
+export * from "./graphic-template-edit.types";

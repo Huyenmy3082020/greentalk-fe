@@ -19,3 +19,4 @@ export { AlarmCheckIcon } from "./alarm-check";
 export { AlarmWarningIcon } from "./alarm-warning";
 export { PDFIcon } from "./pdf-icon";
 export { CSVIcon } from "./csv-Icon";
+export { AFolderUploadIcon } from "./a-folder-upload-icon";
