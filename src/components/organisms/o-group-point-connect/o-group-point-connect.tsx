@@ -42,17 +42,19 @@ export const OGroupPointConnect = () => {
     usePointRegisterListQuery(filterPointRegister, !!pointGroupId);
   const { isRegistering, registerPoints } = usePointGroupMutations();
 
-  const handleAddPoint = (point: GroupPointResponse) => {
+  const handleAddPoint = (points: GroupPointResponse[]) => {
     setRegisterData((prev) => {
-      if (prev.some((p) => p.pointId === point.pointId)) return prev;
-      return [...prev, point];
+      const newPoints = points.filter((point) => !prev.some((p) => p.pointId === point.pointId));
+
+      return [...prev, ...newPoints].sort((a, b) => a.pointId - b.pointId);
     });
   };
 
-  const handleRemovePoint = (point: GroupPointResponse) => {
-    setRegisterData((prev) => prev.filter((p) => p.pointId !== point.pointId));
+  const handleRemovePoint = (points: GroupPointResponse[]) => {
+    setRegisterData((prev) =>
+      prev.filter((p) => !points.some((point) => point.pointId === p.pointId)),
+    );
   };
-
   React.useEffect(() => {
     if (dataPoint) setRegisterData(dataPoint);
   }, [dataPoint]);

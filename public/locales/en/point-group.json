@@ -68,6 +68,8 @@
     "label": {
       "pointName": "Point Name",
       "dataType": "Type"
-    }
+    },
+    "add": "Add",
+    "exclude": "Exclude"
   }
 }
