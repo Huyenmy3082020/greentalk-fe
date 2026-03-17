@@ -12,7 +12,6 @@ import {
   MGRealTimeScaleMode,
   MGRealTimeTickMode,
   type MGRealtimeGraphInfoResponse,
-  type MGRealtimePointProperty,
   type MGRealTimeScaleModeType,
   type MGRealTimeTickModeType,
 } from "@/types";
@@ -35,13 +34,7 @@ export const OManagementRealtimeStats = ({ data }: Props) => {
 
   const summaryCards = React.useMemo(() => {
     const items = data?.pointProperties?.slice(0, MAX_SELECTED_POINTS_MANAGEMENT) ?? [];
-    return Array.from(
-      { length: MAX_SELECTED_POINTS_MANAGEMENT },
-      (_, i) =>
-        items[i] ?? {
-          color: DEMAND_POINT_SELECTED_COLORS[i % DEMAND_POINT_SELECTED_COLORS.length],
-        },
-    );
+    return Array.from({ length: MAX_SELECTED_POINTS_MANAGEMENT }, (_, i) => items[i] ?? null);
   }, [data]);
 
   const scaleOptions = React.useMemo(
@@ -63,20 +56,16 @@ export const OManagementRealtimeStats = ({ data }: Props) => {
   return (
     <Card className="p-4 border-none">
       <div className="grid grid-cols-1 md:grid-cols-5 gap-4">
-        {summaryCards.map((card, index) => {
-          const point = "pointName" in card ? (card as MGRealtimePointProperty) : null;
-          const color =
-            "color" in card
-              ? (card as { color: string }).color
-              : DEMAND_POINT_SELECTED_COLORS[index % DEMAND_POINT_SELECTED_COLORS.length];
+        {summaryCards.map((point, index) => {
+          const color = DEMAND_POINT_SELECTED_COLORS[index % DEMAND_POINT_SELECTED_COLORS.length];
 
           return (
-            <Card
-              key={index}
-              className="shadow-sm overflow-hidden py-0 gap-0 bg-slate-50 min-h-[60px]"
-            >
-              <CardContent className="flex items-stretch p-3 h-full">
-                <div className="w-1 rounded-full mr-3 h-full" style={{ backgroundColor: color }} />
+            <Card key={index} className="shadow-sm overflow-hidden py-0 gap-0 bg-slate-50">
+              <CardContent className="flex items-stretch p-3 min-h-[60px]">
+                <div
+                  className="w-1 min-h-[36px] self-stretch rounded-full mr-3 shrink-0"
+                  style={{ backgroundColor: color }}
+                />
                 {point?.pointName && (
                   <div className="flex flex-col justify-between h-full gap-2">
                     <Body2 className="text-muted-foreground line-clamp-2">{point.pointName}</Body2>
