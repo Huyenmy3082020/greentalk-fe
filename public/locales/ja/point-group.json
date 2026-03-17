@@ -50,7 +50,8 @@
     "groupNameMaxLength": "ポイントグループ名は20文字以内で入力してください。",
     "groupNameProhibition": "グループ名に禁則文字が混入しています。",
     "groupDescriptionProhibition": "グループの説明に禁則文字が混入しています。",
-    "groupDescriptionMaxLine": "グループの説明の改行数が最大値(10)を超えています。"
+    "groupDescriptionMaxLine": "グループの説明の改行数が最大値(10)を超えています。",
+    "selectPointsEmpty": "ポイントが選択されていません。"
   },
   "groupConnect": {
     "groupName": "グループ名",
