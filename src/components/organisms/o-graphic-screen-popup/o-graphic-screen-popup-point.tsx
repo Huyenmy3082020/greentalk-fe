@@ -377,6 +377,7 @@ export function PointModal({ open, onClose, graphicId, type, obj }: Props) {
           options={linkMaster}
           value={linkSetting}
           onChange={setLinkSetting}
+          clearable
         />
       </div>
     </AGenericModal>

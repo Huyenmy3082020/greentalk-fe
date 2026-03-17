@@ -131,7 +131,8 @@
       "textMaxWidthLengthInvalid": "スクロール幅に禁則文字を含んでいます。",
       "textMaxHeightLengthInvalid": "高さに禁則文字を含んでいます。",
       "textWidthRequireInvalid": "スクロール幅は必須です。",
-      "textHeightRequireInvalid": "高さは必須です。"
+      "textHeightRequireInvalid": "高さは必須です。",
+      "textLabelInvalid": "テキストは必須です"
     },
     "width": "スクロール幅"
   },

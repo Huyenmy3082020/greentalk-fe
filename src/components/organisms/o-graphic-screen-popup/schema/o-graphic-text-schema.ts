@@ -10,6 +10,7 @@ export const createTextSchema = (t: TFunction, isSize: boolean) =>
       text: z
         .string()
         .max(60, { message: t("text.errors.textLabelMaxLength") })
+        .min(1, { message: t("scrollText.errors.textLabelInvalid") })
         .refine((val) => !PROHIBITED_CHARS_REGEX.test(val), {
           message: t("text.errors.invalidCharacter"),
         }),

@@ -9,9 +9,10 @@ export const createScrollSchema = (t: TFunction, isSize: boolean) =>
     .object({
       text: z
         .string()
-        .max(60, { message: t("scroll.errors.textLabelMaxLength") })
+        .max(60, { message: t("scrollText.errors.textLabelMaxLength") })
+        .min(1, { message: t("scrollText.errors.textLabelInvalid") })
         .refine((val) => !PROHIBITED_CHARS_REGEX.test(val), {
-          message: t("scroll.errors.invalidCharacter"),
+          message: t("scrollText.errors.invalidCharacter"),
         }),
 
       width: z
