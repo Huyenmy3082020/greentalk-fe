@@ -54,6 +54,7 @@ export const OGroupPointConnectFilter = ({
             pointName: e.target.value,
           })
         }
+        clearable
         placeholder={t("groupConnect.label.pointName")}
       />
 

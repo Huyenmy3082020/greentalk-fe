@@ -70,7 +70,8 @@
       "list": "Graphic List",
       "edit": "Graphic Edit",
       "templateList": "Template List",
-      "templateEdit": "Template Edit"
+      "templateEdit": "Template Update",
+      "templateCreate": "Template Registration"
     },
     "control": {
       "root": "Control",
@@ -148,7 +149,8 @@
       "edit": "Graphic Update",
       "templateList": "Template List",
       "create": "Graphic Registration",
-      "templateEdit": "Template Edit"
+      "templateEdit": "Template Update",
+      "templateCreate": "Template Registration"
     },
     "control": {
       "root": "Control",
@@ -223,7 +225,8 @@
       "edit": "Graphic Update",
       "create": "Graphic Registration",
       "templateList": "Template List",
-      "templateEdit": "Template Edit"
+      "templateEdit": "Template Update",
+      "templateCreate": "Template Registration"
     },
     "control": {
       "settings": "Control Settings",

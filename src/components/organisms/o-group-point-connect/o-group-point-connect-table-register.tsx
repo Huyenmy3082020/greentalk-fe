@@ -65,7 +65,8 @@ export const OGroupPointConnectTableRegister = ({
       />
       <div className="flex justify-end">
         <AButton
-          className="w-[154px] "
+          className="w-[154px] border-red-500 bg-transparent text-red-500"
+          variant={"outline"}
           onClick={() => {
             onRemove(selectedRows);
             table.resetRowSelection();

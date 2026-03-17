@@ -39,7 +39,7 @@ export const OGraphicTemplateListTable = ({ isLoading, data }: OGraphicTemplateL
   });
 
   return (
-    <div>
+    <>
       <ATable table={table} withPagination={false} isLoading={isLoading}>
         <OGraphicTemplateAction />
       </ATable>
@@ -49,6 +49,6 @@ export const OGraphicTemplateListTable = ({ isLoading, data }: OGraphicTemplateL
         onSuccess={() => table.toggleAllRowsSelected(false)}
         onOpenChange={() => setRowsAction(null)}
       />
-    </div>
+    </>
   );
 };

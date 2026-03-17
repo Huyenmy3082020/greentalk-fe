@@ -26,6 +26,7 @@ export type AInputProps = {
   required?: boolean;
   /** Size variant of the input. */
   variant?: AInputVariant;
+  clearable?: boolean | { autoFocus?: boolean };
 } & React.InputHTMLAttributes<HTMLInputElement>;
 
 export interface InputNumberProps extends Omit<

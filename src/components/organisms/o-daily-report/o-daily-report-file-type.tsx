@@ -18,7 +18,7 @@ export const ODailyReportFileType = ({ value, onChange }: ODailyReportFileTypePr
 
   return (
     <div className="flex    flex-1 flex-col gap-2">
-      <AFieldLabel className="static mb-1 text-black" label={t("fileType")} />
+      <AFieldLabel className="static mb-1 text-black bg-transparent" label={t("fileType")} />
 
       <ARadio
         orientation="horizontal"

@@ -19,10 +19,13 @@ export const OGraphicTemplateDeleteDialog = ({
 }: OGraphicTemplateDeleteDialogProps) => {
   const { removeMany, isDeletingMany } = useGraphicTemplateMutations();
   const handleDelete = async () => {
-    if (!graphicsTemplate.length) return;
-    await removeMany(graphicsTemplate.map((g) => Number(g.templateId)));
-    onSuccess?.();
-    onOpenChange?.(false);
+    try {
+      if (!graphicsTemplate.length) return;
+      await removeMany(graphicsTemplate.map((g) => Number(g.templateId)));
+    } finally {
+      onSuccess?.();
+      onOpenChange?.(false);
+    }
   };
   return (
     <MConfirmDeleteDialog

@@ -5,9 +5,9 @@
     "groupTwo": "Group 2"
   },
   "comparisonDate": "Comparison Date",
-  "dailyReport": "Daily Report:",
-  "monthlyReport": "Monthly Report:",
-  "annualReport": "Yearly Report:",
+  "dailyReport": "Daily Report",
+  "monthlyReport": "Monthly Report",
+  "annualReport": "Yearly Report",
 
   "dailyReportCheckbox": "Export extremum value for each hour",
   "monthlyReportCheckbox": "Export Extremum Value For Each Day",
@@ -18,8 +18,8 @@
   "endDate": "End Date",
   "Export": "Download",
   "validation": {
-    "selectPoints": "Select the points to export.",
-    "report": "Select the report to export."
+    "selectPoints": "Select point to export.",
+    "report": "Select report to export."
   },
   "compareDate": {
     "none": "Do not compare",

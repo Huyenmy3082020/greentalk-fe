@@ -22,7 +22,7 @@
   "allGroups": "Tất cả nhóm",
   "noPointsSelected": "Chưa chọn điểm nào",
   "validation": {
-    "selectPoints": "Chọn các điểm cần xuất dữ liệu.",
-    "selectReportType": "Chọn báo cáo cần xuất."
+    "selectPoints": "Vui lòng chọn điểm cần xuất dữ liệu",
+    "selectReportType": "Vui lòng chọn báo cáo cần xuất dữ liệu"
   }
 }
