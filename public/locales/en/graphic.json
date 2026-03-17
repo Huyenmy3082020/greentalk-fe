@@ -115,7 +115,9 @@
       "textMaxHeightLength": "Height must not exceed 3 characters",
       "invalidCharacter": "Text contains prohibited characters",
       "textMaxWidthLengthInvalid": "Width contains prohibited characters",
-      "textMaxHeightLengthInvalid": "Height contains prohibited characters"
+      "textMaxHeightLengthInvalid": "Height contains prohibited characters",
+      "textWidthRequireInvalid": "Width is required",
+      "textHeightRequireInvalid": "Height is required"
     }
   },
   "scrollText": {
@@ -126,7 +128,9 @@
       "textMaxHeightLength": "Height must not exceed 3 characters",
       "invalidCharacter": "Text contains prohibited characters",
       "textMaxWidthLengthInvalid": " Scroll Width contains prohibited characters",
-      "textMaxHeightLengthInvalid": "Height contains prohibited characters"
+      "textMaxHeightLengthInvalid": "Height contains prohibited characters",
+      "textWidthRequireInvalid": "Scroll Width is required",
+      "textHeightRequireInvalid": "Height is required"
     },
     "width": "Scroll Width"
   },
@@ -149,7 +153,9 @@
       "textMaxWidthLength": "Graph Width must not exceed 3 characters",
       "textMaxHeightLength": "Graph Height must not exceed 3 characters",
       "textMaxWidthLengthInvalid": "Graph Width contains prohibited characters",
-      "textMaxHeightLengthInvalid": "Graph Height contains prohibited characters"
+      "textMaxHeightLengthInvalid": "Graph Height contains prohibited characters",
+      "textWidthRequireInvalid": "Graph Width is required",
+      "textHeightRequireInvalid": "Graph Height is required"
     },
     "graphTypeOptions": {
       "demand30": "Demand Graph (30 minutes)",
@@ -189,13 +195,16 @@
   },
 
   "image": {
+    "title": "Hình ảnh",
     "errors": {
       "textMaxWidthLength": "Image Width must not exceed 3 characters",
       "textMaxHeightLength": "Image Height must not exceed 3 characters",
       "textWidthInvalid": "Image Width is reqiured",
       "textHeightInvalid": "Image Height is reqiured",
       "textMaxWidthLengthInvalid": "Image Width contains prohibited characters",
-      "textMaxHeightLengthInvalid": "Image Height contains prohibited characters"
+      "textMaxHeightLengthInvalid": "Image Height contains prohibited characters",
+      "textWidthRequireInvalid": "Image Width is reqiured",
+      "textHeightRequireInvalid": "Image Height is reqiured"
     },
     "label": {
       "width": "Image Width",

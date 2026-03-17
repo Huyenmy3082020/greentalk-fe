@@ -113,7 +113,9 @@
       "textMaxHeightLength": "Chiều cao không vượt quá 3 ký tự",
       "invalidCharacter": "Văn bản chứa ký tự không hợp lệ",
       "textMaxWidthLengthInvalid": "Chiều rộng chứa ký tự không hợp lệ",
-      "textMaxHeightLengthInvalid": "Chiều cao chứa ký tự không hợp lệ"
+      "textMaxHeightLengthInvalid": "Chiều cao chứa ký tự không hợp lệ",
+      "textWidthRequireInvalid": "Chiều rộng là bắt buộc",
+      "textHeightRequireInvalid": "Chiều cao là bắt buộc"
     }
   },
   "scrollText": {
@@ -124,7 +126,9 @@
       "textMaxHeightLength": "Chiều cao không vượt quá 3 ký tự",
       "invalidCharacter": "Văn bản chứa ký tự không hợp lệ",
       "textMaxWidthLengthInvalid": "Chiều rộng trượt chứa ký tự không hợp lệ",
-      "textMaxHeightLengthInvalid": "Chiều cao chứa ký tự không hợp lệ"
+      "textMaxHeightLengthInvalid": "Chiều cao chứa ký tự không hợp lệ",
+      "textWidthRequireInvalid": "Chiều rộng trượt là bắt buộc",
+      "textHeightRequireInvalid": "Chiều cao là bắt buộc"
     },
     "width": "Chiều rộng trượt"
   },
@@ -147,7 +151,9 @@
       "textMaxWidthLength": "Chiều rộng biểu đồ không vượt quá 3 ký tự",
       "textMaxHeightLength": "Chiều cao biểu đồ không vượt quá 3 ký tự",
       "textMaxWidthLengthInvalid": "Chiều rộng biểu đồ chứa ký tự không hợp lệ",
-      "textMaxHeightLengthInvalid": "Chiều cao biểu đồ chứa ký tự không hợp lệ"
+      "textMaxHeightLengthInvalid": "Chiều cao biểu đồ chứa ký tự không hợp lệ",
+      "textWidthRequireInvalid": "Chiều rộng biểu đồ là bắt buộc",
+      "textHeightRequireInvalid": "Chiều cao biểu đồ là bắt buộc"
     },
     "graphTypeOptions": {
       "demand30": "Biểu đồ nhu cầu (30 phút)",
@@ -187,13 +193,16 @@
   },
 
   "image": {
+    "title": "Hình ảnh",
     "errors": {
       "textMaxWidthLength": "Chiều rộng ảnh không vượt quá 3 ký tự",
       "textMaxHeightLength": "Chiều cao ảnh không vượt quá 3 ký tự",
       "textWidthInvalid": "Chiều rộng ảnh là bắt buộc",
       "textHeightInvalid": "Chiều cao ảnh là bắt buộc",
       "textMaxWidthLengthInvalid": "Chiều rộng ảnh chứa ký tự không hợp lệ",
-      "textMaxHeightLengthInvalid": "Chiều cao ảnh chứa ký tự không hợp lệ"
+      "textMaxHeightLengthInvalid": "Chiều cao ảnh chứa ký tự không hợp lệ",
+      "textWidthRequireInvalid": "Chiều rộng ảnh là bắt buộc",
+      "textHeightRequireInvalid": "Chiều cao ảnh là bắt buộc"
     },
     "label": {
       "width": "Chiều rộng ảnh",

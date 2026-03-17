@@ -36,7 +36,7 @@ interface Props {
   type?: GraphicPopupType;
   obj?: GraphicObject;
 }
-export function GraphModal({ open, onClose, graphicId }: Props) {
+export function GraphModal({ open, onClose, graphicId, obj, type }: Props) {
   const { t } = useTranslation("graphic");
 
   const { data } = useGraphicListGraphQuery(open);
@@ -103,19 +103,22 @@ export function GraphModal({ open, onClose, graphicId }: Props) {
   const [time4, setTime4] = useState("0");
   const [time5, setTime5] = useState("0");
   React.useEffect(() => {
+    if (!open) return;
+
     if (graphList.length > 0 && graphType === 0) {
       setGraphType(Number(graphList[0].value));
     }
-  }, [graphList]);
-
+  }, [open, type, graphList, graphType]);
   React.useEffect(() => {
+    if (!open) return;
+
     if (pointOptions.length > 0 && point1 === "-1") {
       const firstPoint = pointOptions[0].value;
 
       setPoint1(firstPoint);
       setPointId(Number(firstPoint));
     }
-  }, [pointOptions]);
+  }, [open, type, pointOptions, point1]);
   const [linkSetting, setLinkSetting] = useState<string | null>(null);
 
   const { saveGraphicObject } = useSaveGraphicObjectMutation();
@@ -149,6 +152,7 @@ export function GraphModal({ open, onClose, graphicId }: Props) {
   const handleSubmit = form.handleSubmit(async (formData) => {
     await saveGraphicObject({
       graphicItemId: GraphicItemType.GRAPH,
+      graphicObjectId: obj?.graphicObjectId,
       graphicId: graphicId,
       graphId: Number(graphType),
       width: Number(formData.width),
@@ -204,8 +208,9 @@ export function GraphModal({ open, onClose, graphicId }: Props) {
           control={form.control}
           widthName="width"
           heightName="height"
-          widthLabel={t("graphic.label.width")}
-          heightLabel={t("graphic.label.height")}
+          widthLabel={t("graphic.label.graphWidth")}
+          heightLabel={t("graphic.label.graphHeight")}
+          showExpandable={false}
         />
 
         <div className="bg-slate-50 rounded-lg p-4">
@@ -223,6 +228,7 @@ export function GraphModal({ open, onClose, graphicId }: Props) {
                   onChange={(v) => {
                     setPoint1(v);
                     setPointId(Number(v));
+                    resetGraphPoints();
                   }}
                   options={pointOptions}
                   classNames={{

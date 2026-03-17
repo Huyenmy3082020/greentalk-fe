@@ -41,7 +41,7 @@ export function ScrollText({ data, mode }: { data: TextGraphicItem; mode?: Graph
       <div
         ref={containerRef}
         style={{
-          ...BuildTextStyle(data),
+          ...BuildTextStyle(data, true),
           overflow: "hidden",
           position: "relative",
         }}

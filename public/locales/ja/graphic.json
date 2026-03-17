@@ -115,7 +115,9 @@
       "textMaxHeightLength": "高さの長さが最大値3を超えています。",
       "invalidCharacter": "テキストに禁則文字を含んでいます。",
       "textMaxWidthLengthInvalid": "幅に禁則文字を含んでいます。",
-      "textMaxHeightLengthInvalid": "高さに禁則文字を含んでいます。"
+      "textMaxHeightLengthInvalid": "高さに禁則文字を含んでいます。",
+      "textWidthRequireInvalid": "幅は必須です。",
+      "textHeightRequireInvalid": "高さは必須です。"
     }
   },
 
@@ -127,7 +129,9 @@
       "textMaxHeightLength": "高さの長さが最大値3を超えています。",
       "invalidCharacter": "テキストに禁則文字を含んでいます。",
       "textMaxWidthLengthInvalid": "スクロール幅に禁則文字を含んでいます。",
-      "textMaxHeightLengthInvalid": "高さに禁則文字を含んでいます。"
+      "textMaxHeightLengthInvalid": "高さに禁則文字を含んでいます。",
+      "textWidthRequireInvalid": "スクロール幅は必須です。",
+      "textHeightRequireInvalid": "高さは必須です。"
     },
     "width": "スクロール幅"
   },
@@ -147,10 +151,12 @@
       "linkSetting": "リンク設定"
     },
     "errors": {
-      "textMaxWidthLength": "グラフ幅の長さが最大値3を超えています",
+      "textMaxWidthLength": "グラフ幅の長さが最大値3を超えています。",
       "textMaxHeightLength": "グラフ高の長さが最大値3を超えています。",
       "textMaxWidthLengthInvalid": "グラフ幅に禁則文字を含んでいます。",
-      "textMaxHeightLengthInvalid": "グラフ高に禁則文字を含んでいます。"
+      "textMaxHeightLengthInvalid": "グラフ高に禁則文字を含んでいます。",
+      "textWidthRequireInvalid": "グラフ幅は必須です。",
+      "textHeightRequireInvalid": "グラフ高は必須です。"
     },
     "graphTypeOptions": {
       "demand30": "需要グラフ（30分）",
@@ -190,6 +196,7 @@
   },
 
   "image": {
+    "title": "画像",
     "errors": {
       "textMaxWidthLength": " 画像幅の長さが最大値3を超えています。",
       "textMaxHeightLength": " 画像高の長さが最大値3を超えています。",
@@ -197,11 +204,13 @@
       "textHeightInvalid": "画像高は必須です。",
       "textMaxWidthLengthInvalid": "画像幅に禁則文字を含んでいます。",
       "textMaxHeightLengthInvalid": "画像高に禁則文字を含んでいます。",
-      "label": {
-        "width": "画像幅",
-        "height": "画像高",
-        "title": "画像"
-      }
+      "textWidthRequireInvalid": "画像幅は必須です。",
+      "textHeightRequireInvalid": "画像高は必須です。"
+    },
+    "label": {
+      "width": "画像幅",
+      "height": "画像高",
+      "title": "画像"
     }
   },
   "points": {

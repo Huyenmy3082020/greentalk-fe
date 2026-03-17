@@ -320,7 +320,7 @@ export type SaveImageRequest = GraphicBaseRequest & {
   graphicItemId: 5;
   width: number;
   height: number;
-  file: File;
+  file?: File;
 };
 export type SaveScrollTextRequest = GraphicBaseRequest & {
   graphicItemId: 3;

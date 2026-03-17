@@ -1,7 +1,7 @@
 "use client";
 
 import { zodResolver } from "@hookform/resolvers/zod";
-import { AlignLeftIcon, AlignRightIcon } from "lucide-react";
+import { AlignCenterIcon, AlignLeftIcon, AlignRightIcon } from "lucide-react";
 import React, { useState } from "react";
 import { useForm } from "react-hook-form";
 import { useTranslation } from "react-i18next";
@@ -76,7 +76,7 @@ export function TextModal({ open, onClose, graphicId, type, obj }: Props) {
 
   /* -------------------- UI -------------------- */
 
-  const schema = createTextSchema(t);
+  const schema = createTextSchema(t, size);
 
   const form = useForm<TextFormData>({
     resolver: zodResolver(schema),
@@ -219,7 +219,7 @@ export function TextModal({ open, onClose, graphicId, type, obj }: Props) {
                 onClick={() => setAlign("center")}
                 className={`p-1  rounded ${align === "center" ? "bg-gray-200" : "hover:bg-gray-100"}`}
               >
-                <AlignRightIcon size={18} />
+                <AlignCenterIcon size={18} />
               </button>
 
               <button

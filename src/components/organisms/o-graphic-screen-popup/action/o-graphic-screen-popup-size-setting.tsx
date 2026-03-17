@@ -13,6 +13,7 @@ import { LabelClassName } from "@/types";
 interface SizeSettingSectionProps<TFormValues extends FieldValues> {
   size?: boolean;
   setSize?: (value: boolean) => void;
+  showExpandable?: boolean;
   control: Control<TFormValues>;
   widthName: Path<TFormValues>;
   heightName: Path<TFormValues>;
@@ -23,6 +24,7 @@ interface SizeSettingSectionProps<TFormValues extends FieldValues> {
 export function SizeSettingSection<TFormValues extends FieldValues>({
   size,
   setSize,
+  showExpandable = true,
   control,
   widthName,
   heightName,
@@ -31,57 +33,65 @@ export function SizeSettingSection<TFormValues extends FieldValues>({
 }: SizeSettingSectionProps<TFormValues>) {
   const { t } = useTranslation("graphic");
 
+  const content = (
+    <div className="grid grid-cols-[1fr_auto_1fr] gap-6 items-start">
+      <Controller
+        name={widthName}
+        control={control}
+        render={({ field, fieldState }) => (
+          <AField data-invalid={fieldState.invalid}>
+            <AInput
+              label={widthLabel}
+              value={field.value}
+              inputMode="numeric"
+              type="number"
+              aria-invalid={fieldState.invalid}
+              onChange={(e) => field.onChange(e.target.value)}
+              onKeyDown={preventInvalidNumberInput}
+              classNames={showExpandable ? LabelClassName : undefined}
+            />
+
+            {fieldState.invalid && <AFieldError errors={[fieldState.error]} />}
+          </AField>
+        )}
+      />
+
+      <div className="w-px bg-gray-300 self-stretch" />
+
+      <Controller
+        name={heightName}
+        control={control}
+        render={({ field, fieldState }) => (
+          <AField data-invalid={fieldState.invalid}>
+            <AInput
+              label={heightLabel}
+              inputMode="numeric"
+              type="number"
+              value={field.value}
+              onKeyDown={preventInvalidNumberInput}
+              aria-invalid={fieldState.invalid}
+              onChange={(e) => field.onChange(e.target.value)}
+              classNames={showExpandable ? LabelClassName : undefined}
+            />
+
+            {fieldState.invalid && <AFieldError errors={[fieldState.error]} />}
+          </AField>
+        )}
+      />
+    </div>
+  );
+
+  if (!showExpandable) {
+    return content;
+  }
+
   return (
     <AExpandableSetting
       title={t("text.label.sizeSpecification")}
       checked={size ?? true}
       onCheckedChange={setSize ?? (() => {})}
     >
-      <div className="grid grid-cols-[1fr_auto_1fr] gap-6 items-start">
-        <Controller
-          name={widthName}
-          control={control}
-          render={({ field, fieldState }) => (
-            <AField data-invalid={fieldState.invalid}>
-              <AInput
-                label={widthLabel}
-                value={field.value}
-                inputMode="numeric"
-                type="number"
-                aria-invalid={fieldState.invalid}
-                onChange={(e) => field.onChange(e.target.value)}
-                onKeyDown={preventInvalidNumberInput}
-                classNames={LabelClassName}
-              />
-
-              {fieldState.invalid && <AFieldError errors={[fieldState.error]} />}
-            </AField>
-          )}
-        />
-
-        <div className="w-px bg-gray-300 self-stretch" />
-
-        <Controller
-          name={heightName}
-          control={control}
-          render={({ field, fieldState }) => (
-            <AField data-invalid={fieldState.invalid}>
-              <AInput
-                label={heightLabel}
-                inputMode="numeric"
-                type="number"
-                value={field.value}
-                onKeyDown={preventInvalidNumberInput}
-                aria-invalid={fieldState.invalid}
-                onChange={(e) => field.onChange(e.target.value)}
-                classNames={LabelClassName}
-              />
-
-              {fieldState.invalid && <AFieldError errors={[fieldState.error]} />}
-            </AField>
-          )}
-        />
-      </div>
+      {content}
     </AExpandableSetting>
   );
 }
