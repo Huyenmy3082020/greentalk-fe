@@ -103,7 +103,6 @@
       "deviceEdit": "デバイス編集",
       "pointGroupEdit": "ポイントグループ更新",
       "pointGroupConnect": "ポイントグループ更新",
-
       "surveillanceInfoList": "監視設定"
     }
   },
@@ -168,7 +167,7 @@
       "root": "ユーティリティ",
       "deviceSettings": "デバイス設定",
       "deviceList": "デバイス一覧",
-      "deviceEdit": "デバイス編集",
+      "deviceEdit": "デバイス更新",
       "userList": "ユーザ一一覧",
       "userCreate": "ユーザー登録",
       "userUpdate": "ユーザー更新",
@@ -178,6 +177,7 @@
       "pointInfoList": "ポイント一覧",
       "pointInfoRegister": "ポイント登録",
       "pointInfoUpdate": "ポイント更新",
+      "deviceRegistration": "デバイス登録",
       "pointInfoEditComplete": "ポイント更新",
       "pointGroupConnect": "ポイントグループ更新",
       "monitoringControlSettings": "監視制御設定",

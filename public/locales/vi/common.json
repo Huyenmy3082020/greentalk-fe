@@ -167,7 +167,7 @@
       "root": "Tiện ích",
       "deviceSettings": "Cài đặt thiết bị",
       "deviceList": "Danh sách thiết bị",
-      "deviceEdit": "Chỉnh sửa thiết bị",
+      "deviceEdit": "Cập nhật thiết bị",
       "userList": "Danh sách người dùng",
       "userCreate": "Đăng ký người dùng",
       "userUpdate": "Cập nhật người dùng",
@@ -177,6 +177,7 @@
       "pointInfoList": "Danh sách điểm",
       "pointInfoRegister": "Đăng ký điểm",
       "pointInfoUpdate": "Cập nhật điểm",
+      "deviceRegistration": "Đăng ký thiết bị",
       "pointInfoEditComplete": "Cập nhật điểm",
       "pointGroupConnect": "Cập nhật nhóm điểm",
       "monitoringControlSettings": "Giám sát & điều khiển",
@@ -239,7 +240,7 @@
       "settings": "Cài đặt tài khoản"
     },
     "utility": {
-      "deviceSettings": "Cài đặt thiết bị",
+      "deviceSettings": "Danh sách thiết bị",
       "pointInfoList": "Danh sách điểm",
       "pointInfoEdit": "Cập nhật điểm",
       "pointInfoEditComplete": "Cập nhật điểm",

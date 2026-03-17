@@ -86,7 +86,12 @@ export function getODeviceTableColumn({
       accessorKey: "deviceProductName",
       minSize: 220,
       header: ({ column }) => <ATableColumnHeader column={column} label={t("deviceProductName")} />,
-      cell: ({ row }) => <Body2>{row.original.deviceProductName || TABLE_CONFIG.cellEmpty}</Body2>,
+      cell: ({ row }) => (
+        <Body2>
+          {row.original.deviceProductName + " " + "(" + row.original.deviceModelNumber + ")" ||
+            TABLE_CONFIG.cellEmpty}
+        </Body2>
+      ),
     },
 
     {

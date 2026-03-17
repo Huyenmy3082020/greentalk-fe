@@ -1,0 +1,357 @@
+import { zodResolver } from "@hookform/resolvers/zod";
+import React from "react";
+import { useForm, useWatch } from "react-hook-form";
+import { useTranslation } from "react-i18next";
+import { useLocation, useNavigate } from "react-router";
+
+import { createDeviceEditSchema, type DeviceEditFormData } from "./o-device-edit-schema";
+
+import type { ASelectOption } from "@/components/atoms/a-select/a-select.types";
+import type { DeviceInfoByType, DeviceSaveRequest } from "@/types";
+
+import { getSearchParamValue, ROUTES } from "@/lib/configs";
+import {
+  useDeviceCtRatingQuery,
+  useDeviceInfoByTypeQuery,
+  useDeviceMakerListQuery,
+  useDeviceMutations,
+  useDeviceParentListQuery,
+  useDeviceSamplingTimeQuery,
+  useDeviceSettingQuery,
+  useDeviceTypeListQuery,
+} from "@/services/hooks";
+
+const IP_FLAG_GATEWAY = "1" as const;
+const SETTING_TYPE_TEXT = "text" as const;
+
+/**
+ * Description: Shared logic hook for Device Edit form.
+ * Cascade: Maker → DeviceType (dmid) → Product (dmid+dtid) → 4 dynamic sections (diid).
+ * Show/hide: CT Rating + Parent (ipFlag), Sampling (samplingFlag).
+ * @returns form, options, handlers, visibility flags, loading states
+ */
+export const useDeviceEditForm = () => {
+  const { t } = useTranslation("device");
+  const navigate = useNavigate();
+  const location = useLocation();
+
+  const deviceId = getSearchParamValue(location.search, "did");
+  const isEditMode = Boolean(deviceId);
+
+  const schema = React.useMemo(() => createDeviceEditSchema(t), [t]);
+
+  const form = useForm<DeviceEditFormData>({
+    resolver: zodResolver(schema),
+    defaultValues: {
+      deviceName: "",
+      deviceMakerId: "",
+      deviceTypeId: "",
+      deviceInfoId: "",
+      deviceParentId: "",
+      serialNumber: "",
+      purchaseDate: null,
+      settings: {},
+      ctRating: "",
+      requestInterval: "",
+      startingMinute: "",
+      startingSecond: "",
+    },
+    mode: "onSubmit",
+  });
+
+  const watchedMakerId = useWatch({ control: form.control, name: "deviceMakerId" });
+  const watchedTypeId = useWatch({ control: form.control, name: "deviceTypeId" });
+  const watchedInfoId = useWatch({ control: form.control, name: "deviceInfoId" });
+
+  const parsedMakerId = React.useMemo(
+    () => (watchedMakerId ? Number(watchedMakerId) : 0),
+    [watchedMakerId],
+  );
+  const parsedTypeId = React.useMemo(
+    () => (watchedTypeId ? Number(watchedTypeId) : 0),
+    [watchedTypeId],
+  );
+  const parsedInfoId = React.useMemo(
+    () => (watchedInfoId ? Number(watchedInfoId) : 0),
+    [watchedInfoId],
+  );
+
+  const { data: makerList, isLoading: isLoadingMakers } = useDeviceMakerListQuery();
+
+  const { data: deviceTypeList, isLoading: isLoadingDeviceTypes } = useDeviceTypeListQuery({
+    params: { dmid: parsedMakerId },
+  });
+
+  const { data: deviceInfoByType, isLoading: isLoadingInfoByType } = useDeviceInfoByTypeQuery({
+    params: { dmid: parsedMakerId, dtid: parsedTypeId },
+  });
+  const { data: deviceSettings, isLoading: isLoadingSettings } = useDeviceSettingQuery({
+    params: { diid: parsedInfoId },
+  });
+
+  const { data: parentDevices, isLoading: isLoadingParents } = useDeviceParentListQuery({
+    params: { diid: parsedInfoId },
+  });
+
+  const { data: ctRatings, isLoading: isLoadingCtRating } = useDeviceCtRatingQuery({
+    params: { diid: parsedInfoId },
+  });
+
+  const { data: samplingTime, isLoading: isLoadingSampling } = useDeviceSamplingTimeQuery({
+    params: { diid: parsedInfoId },
+  });
+
+  const { save, isSaving } = useDeviceMutations();
+
+  /** Auto-select first option only in create mode */
+  React.useEffect(() => {
+    if (isEditMode) return;
+    if (makerList.length > 0 && !watchedMakerId) {
+      const firstMakerId = String(makerList[0].deviceMakerId);
+      form.setValue("deviceMakerId", firstMakerId);
+      form.setValue("deviceTypeId", "");
+      form.setValue("deviceInfoId", "");
+      form.setValue("deviceParentId", "");
+      form.setValue("ctRating", "");
+      form.setValue("settings", {});
+      form.setValue("requestInterval", "");
+      form.setValue("startingMinute", "");
+      form.setValue("startingSecond", "");
+    }
+  }, [makerList, watchedMakerId, form, isEditMode]);
+
+  React.useEffect(() => {
+    if (isEditMode) return;
+    if (deviceTypeList.length > 0 && !watchedTypeId) {
+      const firstTypeId = String(deviceTypeList[0].deviceTypeId);
+      form.setValue("deviceTypeId", firstTypeId);
+      form.setValue("deviceInfoId", "");
+      form.setValue("deviceParentId", "");
+      form.setValue("ctRating", "");
+      form.setValue("settings", {});
+      form.setValue("requestInterval", "");
+      form.setValue("startingMinute", "");
+      form.setValue("startingSecond", "");
+    }
+  }, [deviceTypeList, watchedTypeId, form, isEditMode]);
+
+  React.useEffect(() => {
+    if (isEditMode) return;
+    if (deviceInfoByType.length > 0 && !watchedInfoId) {
+      const firstInfoId = String(deviceInfoByType[0].deviceInfoId);
+      form.setValue("deviceInfoId", firstInfoId);
+      form.setValue("deviceParentId", "");
+      form.setValue("ctRating", "");
+      form.setValue("settings", {});
+      form.setValue("requestInterval", "");
+      form.setValue("startingMinute", "");
+      form.setValue("startingSecond", "");
+    }
+  }, [deviceInfoByType, watchedInfoId, form, isEditMode]);
+
+  const selectedProduct = React.useMemo<DeviceInfoByType | undefined>(
+    () => deviceInfoByType.find((info) => String(info.deviceInfoId) === watchedInfoId),
+    [deviceInfoByType, watchedInfoId],
+  );
+
+  const ipFlag = selectedProduct?.deviceIpaddressFlag ?? "";
+
+  const showCtRating = parsedInfoId > 0 && ipFlag !== IP_FLAG_GATEWAY;
+  const showParentDevice = parsedInfoId > 0 && ipFlag !== IP_FLAG_GATEWAY;
+  const showSampling = parsedInfoId > 0 && samplingTime !== null && samplingTime?.enabled === true;
+  const showSettings = parsedInfoId > 0 && deviceSettings.length > 0;
+
+  const handleMakerChange = React.useCallback(
+    (value: string) => {
+      form.setValue("deviceMakerId", value);
+      form.setValue("deviceTypeId", "");
+      form.setValue("deviceInfoId", "");
+      form.setValue("deviceParentId", "");
+      form.setValue("ctRating", "");
+      form.setValue("settings", {});
+      form.setValue("requestInterval", "");
+      form.setValue("startingMinute", "");
+      form.setValue("startingSecond", "");
+    },
+    [form],
+  );
+
+  const handleTypeChange = React.useCallback(
+    (value: string) => {
+      form.setValue("deviceTypeId", value);
+      form.setValue("deviceInfoId", "");
+      form.setValue("deviceParentId", "");
+      form.setValue("ctRating", "");
+      form.setValue("settings", {});
+      form.setValue("requestInterval", "");
+      form.setValue("startingMinute", "");
+      form.setValue("startingSecond", "");
+    },
+    [form],
+  );
+
+  const handleProductChange = React.useCallback(
+    (value: string) => {
+      form.setValue("deviceInfoId", value);
+      form.setValue("deviceParentId", "");
+      form.setValue("ctRating", "");
+      form.setValue("settings", {});
+      form.setValue("requestInterval", "");
+      form.setValue("startingMinute", "");
+      form.setValue("startingSecond", "");
+    },
+    [form],
+  );
+
+  const makerOptions = React.useMemo<ASelectOption[]>(
+    () => makerList.map((m) => ({ value: String(m.deviceMakerId), label: m.companyName })),
+    [makerList],
+  );
+
+  const deviceTypeOptions = React.useMemo<ASelectOption[]>(
+    () =>
+      deviceTypeList?.map((dt) => ({ value: String(dt.deviceTypeId), label: dt.deviceTypeName })) ??
+      [],
+    [deviceTypeList],
+  );
+
+  const productOptions = React.useMemo<ASelectOption[]>(
+    () =>
+      deviceInfoByType?.map((info) => ({
+        value: String(info.deviceInfoId),
+        label: `${info.deviceProductName} (${info.deviceModelNumber})`,
+      })) ?? [],
+    [deviceInfoByType],
+  );
+
+  const parentDeviceOptions = React.useMemo<ASelectOption[]>(
+    () => parentDevices?.map((pd) => ({ value: String(pd.deviceId), label: pd.notes ?? "" })) ?? [],
+    [parentDevices],
+  );
+
+  const ctRatingOptions = React.useMemo<ASelectOption[]>(
+    () =>
+      ctRatings?.map((ct) => ({ value: String(ct.ctRating), label: String(ct.ctRating) })) ?? [],
+    [ctRatings],
+  );
+
+  /**
+   * Description: Validates dynamic text-type settings for required + regex pattern.
+   * Uses form.setError() since Controller rules are ignored when zodResolver is active.
+   * @returns {boolean} - true if all settings are valid
+   */
+  const validateDynamicSettings = React.useCallback(() => {
+    let isValid = true;
+
+    for (const setting of deviceSettings) {
+      if (setting.type !== SETTING_TYPE_TEXT) continue;
+
+      const key = String(setting.devicePropertyId);
+      const fieldName = `settings.${key}` as const;
+      const value = form.getValues(fieldName);
+
+      if (!value || value.trim() === "") {
+        form.setError(fieldName, {
+          type: "required",
+          message: t("form.validation.settingRequired"),
+        });
+        isValid = false;
+      } else if (setting.valueReg) {
+        const regex = new RegExp(setting.valueReg);
+        if (!regex.test(value)) {
+          form.setError(fieldName, {
+            type: "pattern",
+            message: t("form.validation.settingInvalidFormat"),
+          });
+          isValid = false;
+        }
+      }
+    }
+
+    return isValid;
+  }, [deviceSettings, form, t]);
+
+  const handleSubmit = form.handleSubmit(async (data) => {
+    if (!validateDynamicSettings()) return;
+
+    const properties = deviceSettings.map((setting) => ({
+      propertyId: setting.devicePropertyId,
+      value: data.settings?.[String(setting.devicePropertyId)] ?? setting.devicePropertyValue,
+    }));
+
+    const payload: DeviceSaveRequest = {
+      deviceId: isEditMode && deviceId ? Number(deviceId) : 0,
+      deviceInfoId: Number(data.deviceInfoId),
+      parentDeviceId: data.deviceParentId ? Number(data.deviceParentId) : 0,
+      deviceName: data.deviceName,
+      serialNumber: data.serialNumber ?? "",
+      acquisitionDate: data.purchaseDate ? data.purchaseDate.toISOString() : undefined,
+      sampling: showSampling
+        ? {
+            enabled: true,
+            requestInterval: Number(data.requestInterval) || 60,
+            startingMinute: Number(data.startingMinute) || 0,
+            startingSecond: Number(data.startingSecond) || 0,
+          }
+        : undefined,
+      ctRating: data.ctRating ? Number(data.ctRating) : undefined,
+      properties,
+    };
+
+    await save(payload);
+    navigate(ROUTES.DASHBOARD.UTILITY.DEVICE_LIST);
+  });
+
+  const handleBackToList = () => {
+    navigate(ROUTES.DASHBOARD.UTILITY.DEVICE_LIST);
+  };
+
+  const isLoadingInitialData = isLoadingMakers;
+  const isLoadingDependentData =
+    isLoadingDeviceTypes ||
+    isLoadingInfoByType ||
+    isLoadingSettings ||
+    isLoadingParents ||
+    isLoadingCtRating ||
+    isLoadingSampling;
+
+  return {
+    form,
+    isEditMode,
+    t,
+
+    handleMakerChange,
+    handleTypeChange,
+    handleProductChange,
+
+    makerOptions,
+    deviceTypeOptions,
+    productOptions,
+    parentDeviceOptions,
+    ctRatingOptions,
+
+    /** Raw data */
+    deviceSettings,
+    samplingTime,
+
+    /** Visibility flags */
+    showCtRating,
+    showParentDevice,
+    showSampling,
+    showSettings,
+
+    handleSubmit,
+    handleBackToList,
+
+    isLoadingMakers,
+    isLoadingDeviceTypes,
+    isLoadingInfoByType,
+    isLoadingSettings,
+    isLoadingParents,
+    isLoadingCtRating,
+    isLoadingSampling,
+    isLoadingInitialData,
+    isLoadingDependentData,
+    isSaving,
+  };
+};

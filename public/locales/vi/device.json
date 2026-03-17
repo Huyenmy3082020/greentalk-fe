@@ -2,12 +2,39 @@
   "deviceName": "Tên thiết bị",
   "deviceId": "ID thiết bị",
   "makerName": "Nhà sản xuất",
-  "deviceProductName": "Tên sản phẩm (Mã Model)",
+  "deviceProductName": "Tên sản phẩm (mã model)",
   "deviceParentName": "Tên thiết bị cha",
   "deviceSetting": "Hạng mục thiết lập",
   "deviceSettingSize": "Số thiết bị cài đặt",
   "pointSettingSize": "Số điểm cài đặt",
   "deviceDeleteRestrictedDialog": {
     "description": "Hãy hủy đăng ký thiết bị phụ trước rồi sau đó xóa lại."
+  },
+  "form": {
+    "deviceRegistration": "Đăng ký thiết bị",
+    "deviceEdit": "Chỉnh sửa thiết bị",
+    "deviceType": "Loại thiết bị",
+    "parentDevice": "Thiết bị cha",
+    "serialNumber": "Số serial",
+    "purchaseDate": "Ngày mua",
+    "rating": "Định mức CT",
+    "ctSetting": "Cài đặt CT",
+    "samplingTime": "Tần suất lấy mẫu",
+    "requestInterval": "Khoảng thời gian yêu cầu (phút)",
+    "startingMinute": "Thời điểm bắt đầu (phút)",
+    "startingSecond": "Thời điểm bắt đầu (giây)",
+    "backToList": "Quay lại danh sách",
+    "register": "Đăng ký",
+    "update": "Cập nhật",
+    "validation": {
+      "deviceNameRequired": "Tên thiết bị là bắt buộc.",
+      "deviceNameMaxLength": "Tên thiết bị không được vượt quá 20 ký tự.",
+      "deviceNameProhibitedChars": "Tên thiết bị chứa ký tự bị cấm.",
+      "makerRequired": "Hãng sản xuất là bắt buộc.",
+      "deviceTypeRequired": "Loại thiết bị là bắt buộc.",
+      "deviceInfoRequired": "Tên sản phẩm là bắt buộc.",
+      "settingRequired": "Trường này là bắt buộc.",
+      "settingInvalidFormat": "Giá trị nhập không đúng định dạng."
+    }
   }
 }

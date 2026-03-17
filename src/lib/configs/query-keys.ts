@@ -3,6 +3,12 @@ import type {
   DeviceFilterQuery,
   DeviceDataBaseParams,
   DeviceDataParams,
+  DeviceInfoByTypeParams,
+  DeviceTypeParams,
+  DeviceSettingParams,
+  DeviceParentParams,
+  DeviceCtRatingParams,
+  DeviceSamplingTimeParams,
   FunctionTypeParams,
   FunctionVariablesParams,
   PointInfoListRequest,
@@ -156,6 +162,18 @@ export const QUERY_KEYS = {
     GET_DATA_LIST: (params: DeviceDataParams) => ["device", "data-list", { ...params }] as const,
     GET_DATA_BASE_LIST: (params: DeviceDataBaseParams) =>
       ["device", "data-base-list", { ...params }] as const,
+    GET_DEVICE_TYPE: (params: DeviceTypeParams) =>
+      ["device", "device-type", { ...params }] as const,
+    GET_DEVICE_INFO_BY_TYPE: (params: DeviceInfoByTypeParams) =>
+      ["device", "device-info-by-type", { ...params }] as const,
+    GET_DEVICE_SETTING: (params: DeviceSettingParams) =>
+      ["device", "device-setting", { ...params }] as const,
+    GET_PARENT_DEVICES: (params: DeviceParentParams) =>
+      ["device", "parent-devices", { ...params }] as const,
+    GET_CT_RATING: (params: DeviceCtRatingParams) =>
+      ["device", "ct-rating", { ...params }] as const,
+    GET_SAMPLING_TIME: (params: DeviceSamplingTimeParams) =>
+      ["device", "sampling-time", { ...params }] as const,
   },
   FUNCTION_TYPE: {
     GET_LIST: (params: FunctionTypeParams) => ["function-type", "list", { ...params }] as const,
