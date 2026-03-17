@@ -194,6 +194,11 @@
       "textHeightInvalid": "Chiều cao ảnh là bắt buộc",
       "textMaxWidthLengthInvalid": "Chiều rộng ảnh chứa ký tự không hợp lệ",
       "textMaxHeightLengthInvalid": "Chiều cao ảnh chứa ký tự không hợp lệ"
+    },
+    "label": {
+      "width": "Chiều rộng ảnh",
+      "height": "Chiều cao ảnh",
+      "title": "Hình ảnh"
     }
   },
   "points": {

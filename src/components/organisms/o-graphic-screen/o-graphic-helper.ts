@@ -192,7 +192,7 @@ export function buildPointStatusTextStyle(obj: GraphicObject): CSSProperties {
   return style;
 }
 
-export function BuildTextStyle(obj: GraphicObject, isScroll: boolean = false): CSSProperties {
+export function BuildTextStyle(obj: GraphicObject): CSSProperties {
   const style: CSSProperties = {
     fontSize: obj.fontSize ? `${obj.fontSize}px` : undefined,
     color: obj.fontColor ?? undefined,
@@ -202,16 +202,11 @@ export function BuildTextStyle(obj: GraphicObject, isScroll: boolean = false): C
     style.backgroundColor = obj.backgroundColor ?? undefined;
   }
 
-  if (isScroll) {
-    if (obj.width !== null) style.width = `${obj.width}px`;
-    if (obj.autoSizeEnable !== "1" && obj.height !== null) style.height = `${obj.height}px`;
+  if (obj.autoSizeEnable === "1") {
+    style.display = "inline";
   } else {
-    if (obj.autoSizeEnable === "1") {
-      style.display = "inline";
-    } else {
-      if (obj.width !== null) style.width = `${obj.width}px`;
-      if (obj.height !== null) style.height = `${obj.height}px`;
-    }
+    if (obj.width !== null) style.width = `${obj.width}px`;
+    if (obj.height !== null) style.height = `${obj.height}px`;
   }
 
   if (obj.borderEnable === "1") {

@@ -191,7 +191,12 @@ export function OGraphicEditScreen() {
 
         {/* Submit */}
         <div className="flex justify-end mt-10">
-          <AButton type="submit" variant="outline" className="w-1/2" onClick={handleBackToList}>
+          <AButton
+            type="submit"
+            variant="outline"
+            className="w-full sm:w-1/2 md:w-auto md:min-w-[220px]"
+            onClick={handleBackToList}
+          >
             {t("editScreen.backToList")}
           </AButton>
         </div>

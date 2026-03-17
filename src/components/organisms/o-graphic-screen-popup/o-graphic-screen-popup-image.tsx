@@ -7,14 +7,13 @@ import React, { useRef, useState } from "react";
 import { Controller, useForm } from "react-hook-form";
 import { useTranslation } from "react-i18next";
 
+import { SizeSettingSection } from "./action/o-graphic-screen-popup-size-setting";
 import { AGenericModal } from "./o-graphic-screen-popup-render";
 import { createImageSchema } from "./schema/o-graphic-image-schema";
 
 import type { AMultiSelectOption } from "@/components/atoms/a-multi-select";
 
 import { AButton } from "@/components/atoms/a-button";
-import { AField, AFieldError } from "@/components/atoms/a-field";
-import { AInput } from "@/components/atoms/a-input";
 import { ASelect } from "@/components/atoms/a-select";
 import {
   useGraphicLinkMasterQuery,
@@ -90,7 +89,7 @@ export function ImageModal({ open, onClose, graphicId }: Props) {
     <AGenericModal
       open={open}
       onClose={onClose}
-      title={t("background.title")}
+      title={t("images.title")}
       footer={
         <>
           <AButton variant="outline" className="min-w-[154px] h-10" onClick={onClose}>
@@ -142,43 +141,15 @@ export function ImageModal({ open, onClose, graphicId }: Props) {
         <Separator className="h-px w-full bg-gray-200" />
 
         {/* width height */}
-        <div className="grid grid-cols-[1fr_auto_1fr] gap-6 items-start">
-          <Controller
-            name="width"
-            control={form.control}
-            render={({ field, fieldState }) => (
-              <AField data-invalid={fieldState.invalid}>
-                <AInput
-                  label={t("text.label.width")}
-                  value={field.value}
-                  aria-invalid={fieldState.invalid}
-                  onChange={(e) => field.onChange(e.target.value)}
-                />
 
-                {fieldState.invalid && <AFieldError errors={[fieldState.error]} />}
-              </AField>
-            )}
-          />
+        <SizeSettingSection
+          control={form.control}
+          widthName="width"
+          heightName="height"
+          widthLabel={t("image.label.width")}
+          heightLabel={t("image.label.height")}
+        />
 
-          <div className="w-px bg-gray-300 self-stretch" />
-
-          <Controller
-            name="height"
-            control={form.control}
-            render={({ field, fieldState }) => (
-              <AField data-invalid={fieldState.invalid}>
-                <AInput
-                  label={t("text.label.height")}
-                  value={field.value}
-                  aria-invalid={fieldState.invalid}
-                  onChange={(e) => field.onChange(e.target.value)}
-                />
-
-                {fieldState.invalid && <AFieldError errors={[fieldState.error]} />}
-              </AField>
-            )}
-          />
-        </div>
         <ASelect
           className="w-full"
           label={t("text.label.linkSetting")}

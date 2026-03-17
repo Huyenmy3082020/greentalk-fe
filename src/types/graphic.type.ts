@@ -404,4 +404,13 @@ export type PointGraph = {
   oldType: number;
 };
 export type PointGraphResponse = ApiListData<PointGraph>;
+
 export type GraphicPopupType = "create" | "edit";
+
+export const GraphicPopupType = {
+  CREATE: "create",
+  EDIT: "edit",
+} as const;
+export const LabelClassName = {
+  label: "bg-slate-50",
+} as const;

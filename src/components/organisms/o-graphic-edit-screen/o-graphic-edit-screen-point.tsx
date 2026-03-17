@@ -16,19 +16,19 @@ export function GraphicPointValue({ dataGraphicObjects, dataGraphicList }: Props
 
   const getValues = (type: number, valueType = 0) => {
     const labels: Record<number, string> = {
-      1: t("labelObject18"),
-      2: t("labelObject19"),
-      4: t("labelObject20"),
-      8: t("labelObject21"),
-      16: t("labelObject22"),
-      32: t("labelObject23"),
+      1: t("points.label.cumulativeValue"),
+      2: t("points.label.lastTimeCumulativeDifferentialValue"),
+      4: t("points.label.oneHourDifferentialCumulativeValue"),
+      8: t("points.label.oneDayDifferentialCumulativeValue"),
+      16: t("points.label.demandForecastValue"),
+      32: t("points.label.demandTargetValue"),
     };
 
     const result: string[] = [];
 
     if (type === 2) {
       if (valueType === 1) {
-        result.push(t("labelObject17"));
+        result.push(t("analogValue"));
       }
       return result;
     }

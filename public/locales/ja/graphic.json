@@ -196,7 +196,12 @@
       "textWidthInvalid": "画像幅は必須です。",
       "textHeightInvalid": "画像高は必須です。",
       "textMaxWidthLengthInvalid": "画像幅に禁則文字を含んでいます。",
-      "textMaxHeightLengthInvalid": "画像高に禁則文字を含んでいます。"
+      "textMaxHeightLengthInvalid": "画像高に禁則文字を含んでいます。",
+      "label": {
+        "width": "画像幅",
+        "height": "画像高",
+        "title": "画像"
+      }
     }
   },
   "points": {

@@ -83,6 +83,7 @@
       "notSelected": "No File Chosen"
     }
   },
+
   "text": {
     "title": "Text",
     "label": {
@@ -195,6 +196,11 @@
       "textHeightInvalid": "Image Height is reqiured",
       "textMaxWidthLengthInvalid": "Image Width contains prohibited characters",
       "textMaxHeightLengthInvalid": "Image Height contains prohibited characters"
+    },
+    "label": {
+      "width": "Image Width",
+      "height": "Image Height",
+      "title": "Image"
     }
   },
   "points": {

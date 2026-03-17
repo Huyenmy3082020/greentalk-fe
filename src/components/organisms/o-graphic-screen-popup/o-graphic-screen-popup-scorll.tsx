@@ -5,6 +5,8 @@ import React, { useState } from "react";
 import { Controller, useForm } from "react-hook-form";
 import { useTranslation } from "react-i18next";
 
+import { BorderSettingSection } from "./action/o-graphic-screen-popup-border-setting";
+import { TextContentSettingSection } from "./action/o-graphic-screen-popup-text-content-setting";
 import { preventInvalidNumberInput } from "./helper/o-graphic-screen-popup-graph-helper";
 import { COLOR_OPTIONS, TEXT_SIZE_OPTIONS } from "./o-graphic-screen-popup-color";
 import { AExpandableSetting } from "./o-graphic-screen-popup-expandable";
@@ -17,7 +19,7 @@ import { AField, AFieldError } from "@/components/atoms/a-field";
 import { AInput } from "@/components/atoms/a-input";
 import { ASelect } from "@/components/atoms/a-select";
 import { useSaveGraphicObjectMutation } from "@/services/hooks/use-graphic";
-import { GraphicItemType, type GraphicObject, type GraphicPopupType } from "@/types";
+import { GraphicItemType, GraphicPopupType, LabelClassName, type GraphicObject } from "@/types";
 
 interface Props {
   open: boolean;
@@ -87,7 +89,7 @@ export function ScrollTextModal({ open, onClose, graphicId, type, obj }: Props) 
   const [borderColor, setBorderColor] = useState(COLOR_OPTIONS[3].value);
   const [borderType, setBorderType] = useState("1");
   React.useEffect(() => {
-    if (!open || (!obj && type !== "edit")) return;
+    if (!open || (!obj && type !== GraphicPopupType.EDIT)) return;
 
     form.reset({
       text: obj?.textValue ?? "",
@@ -127,35 +129,17 @@ export function ScrollTextModal({ open, onClose, graphicId, type, obj }: Props) 
     >
       <div className="flex flex-col gap-6 w-full">
         {/* text */}
-        <div className="grid grid-cols-[1fr_140px] gap-6 item-start min-h-[72px]">
-          <Controller
-            name="text"
-            control={form.control}
-            render={({ field, fieldState }) => (
-              <AField data-invalid={fieldState.invalid}>
-                <AInput
-                  label={t("text.label.text")}
-                  placeholder={t("text.label.text")}
-                  value={field.value}
-                  aria-invalid={fieldState.invalid}
-                  onChange={(e) => field.onChange(e.target.value)}
-                />
-
-                {fieldState.invalid && <AFieldError errors={[fieldState.error]} />}
-              </AField>
-            )}
-          />
-
-          <div className="flex items-start gap-2">
-            <ASelect
-              value={textSize}
-              onChange={setTextSize}
-              label={t("text.label.textSize")}
-              options={TEXT_SIZE_OPTIONS}
-            />
-            <span className="text-sm self-center">px</span>
-          </div>
-        </div>
+        <TextContentSettingSection
+          control={form.control}
+          textName="text"
+          textLabel={t("text.label.text")}
+          textPlaceholder={t("text.label.text")}
+          textSize={textSize}
+          setTextSize={setTextSize}
+          textSizeLabel={t("text.label.textSize")}
+          textSizePlaceholder={t("text.label.textSize")}
+          textSizeOptions={TEXT_SIZE_OPTIONS}
+        />
 
         {/* text options */}
         <div className="grid grid-cols-[auto_1px_auto] items-center">
@@ -201,44 +185,22 @@ export function ScrollTextModal({ open, onClose, graphicId, type, obj }: Props) 
             onChange={setBackgroundColor}
             options={COLOR_OPTIONS}
             classNames={{
-              label: "bg-slate-50",
+              label: LabelClassName.label,
             }}
           />
         </AExpandableSetting>
 
         {/* border */}
-        <AExpandableSetting
-          title={t("text.label.border")}
-          checked={border}
-          onCheckedChange={setBorder}
-        >
-          <div className="grid grid-cols-[1fr_auto_1fr] gap-6 items-center">
-            <ASelect
-              label={t("text.label.borderColor")}
-              value={borderColor}
-              onChange={setBorderColor}
-              options={COLOR_OPTIONS}
-              classNames={{
-                label: "bg-slate-50",
-              }}
-            />
-
-            <div className="w-px bg-gray-300 self-stretch" />
-
-            <ASelect
-              label={t("text.label.borderType")}
-              value={borderType}
-              onChange={setBorderType}
-              options={[
-                { label: t("text.label.borderTypes.solid"), value: "1" },
-                { label: t("text.label.borderTypes.dashed"), value: "2" },
-              ]}
-              classNames={{
-                label: "bg-[#F8FAFC]",
-              }}
-            />
-          </div>
-        </AExpandableSetting>
+        <BorderSettingSection
+          border={border}
+          setBorder={setBorder}
+          borderColor={borderColor}
+          setBorderColor={setBorderColor}
+          borderType={borderType}
+          setBorderType={setBorderType}
+          typeLabel={t("text.label.borderType")}
+          colorLabel={t("text.label.borderColor")}
+        />
 
         {/* scroll width */}
         <div className="flex items-center gap-2">
@@ -254,6 +216,9 @@ export function ScrollTextModal({ open, onClose, graphicId, type, obj }: Props) 
                   inputMode="numeric"
                   onKeyDown={preventInvalidNumberInput}
                   type="number"
+                  classNames={{
+                    label: LabelClassName.label,
+                  }}
                 />
 
                 {fieldState.invalid && <AFieldError errors={[fieldState.error]} />}
@@ -275,7 +240,7 @@ export function ScrollTextModal({ open, onClose, graphicId, type, obj }: Props) 
             render={({ field, fieldState }) => (
               <AField data-invalid={fieldState.invalid}>
                 <AInput
-                  label={t("scrollText.label.height")}
+                  label={t("text.label.height")}
                   inputMode="numeric"
                   type="number"
                   value={field.value}
@@ -283,7 +248,7 @@ export function ScrollTextModal({ open, onClose, graphicId, type, obj }: Props) 
                   aria-invalid={fieldState.invalid}
                   onChange={(e) => field.onChange(e.target.value)}
                   classNames={{
-                    label: "bg-slate-50",
+                    label: LabelClassName.label,
                   }}
                 />
 
