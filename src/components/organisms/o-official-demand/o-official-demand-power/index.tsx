@@ -240,6 +240,12 @@ export const OfficialDemandPower = ({ currentPointSelected }: Props) => {
     return () => cancelAnimationFrame(rafId);
   }, [period, showChart, chartData, selectedPointId, data?.data?.pointId, i18n.language]);
 
+  React.useEffect(() => {
+    const chart = chartRef.current?.chart;
+    if (chart) {
+      chart.redraw();
+    }
+  }, [data]);
   return (
     <div className="space-y-2">
       <div className="flex justify-between" onClick={() => setShowChart(!showChart)}>

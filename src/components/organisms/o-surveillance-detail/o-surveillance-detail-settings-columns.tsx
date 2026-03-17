@@ -151,7 +151,17 @@ export const getOSurveillanceDetailSettingsColumns = ({
         ),
         enableColumnFilter: false,
         enableHiding: false,
-        cell: ({ row }) => row.original?.upperAlertValue ?? EMPTY_DATA,
+        cell: ({ row }) => {
+          const level1Array = row.original?.upperAlertValue;
+          if (!level1Array[0]) return EMPTY_DATA;
+          return (
+            <div className="flex flex-col">
+              {level1Array.map((level1) => (
+                <span>{level1}</span>
+              ))}
+            </div>
+          );
+        },
       },
       {
         id: "level2",
@@ -165,7 +175,17 @@ export const getOSurveillanceDetailSettingsColumns = ({
         ),
         enableColumnFilter: false,
         enableHiding: false,
-        cell: ({ row }) => row.original?.upperAlertRestorationValue ?? EMPTY_DATA,
+        cell: ({ row }) => {
+          const level2Array = row.original?.upperAlertRestorationValue;
+          if (!level2Array[0]) return EMPTY_DATA;
+          return (
+            <div className="flex flex-col">
+              {level2Array.map((level2) => (
+                <span>{level2}</span>
+              ))}
+            </div>
+          );
+        },
       },
       {
         id: "level3",
@@ -179,7 +199,17 @@ export const getOSurveillanceDetailSettingsColumns = ({
         ),
         enableColumnFilter: false,
         enableHiding: false,
-        cell: ({ row }) => row.original?.lowerAlertValue ?? EMPTY_DATA,
+        cell: ({ row }) => {
+          const level3Array = row.original?.lowerAlertValue;
+          if (!level3Array[0]) return EMPTY_DATA;
+          return (
+            <div className="flex flex-col">
+              {level3Array.map((level3) => (
+                <span>{level3}</span>
+              ))}
+            </div>
+          );
+        },
       },
       {
         id: "level4",
@@ -193,12 +223,20 @@ export const getOSurveillanceDetailSettingsColumns = ({
         ),
         enableColumnFilter: false,
         enableHiding: false,
-        cell: ({ row }) => row.original?.lowerAlertRestorationValue ?? EMPTY_DATA,
+        cell: ({ row }) => {
+          const level4Array = row.original?.lowerAlertRestorationValue;
+          if (!level4Array[0]) return EMPTY_DATA;
+          return (
+            <div className="flex flex-col">
+              {level4Array.map((level4) => (
+                <span>{level4}</span>
+              ))}
+            </div>
+          );
+        },
       },
     );
-  }
-
-  if (detail?.demandFlg === 0 && detail.analogFlg === 1) {
+  } else if (detail?.demandFlg === 0 && detail.analogFlg === 1) {
     columns.push(
       {
         id: "upperOccurrence",
@@ -211,7 +249,17 @@ export const getOSurveillanceDetailSettingsColumns = ({
         ),
         enableColumnFilter: false,
         enableHiding: false,
-        cell: ({ row }) => row.original?.upperAlertValue ?? EMPTY_DATA,
+        cell: ({ row }) => {
+          const upperOccurrenceArray = row.original?.upperAlertValue;
+          if (!upperOccurrenceArray[0]) return EMPTY_DATA;
+          return (
+            <div className="flex flex-col">
+              {upperOccurrenceArray.map((upperOccurrence) => (
+                <span>{upperOccurrence}</span>
+              ))}
+            </div>
+          );
+        },
       },
       {
         id: "upperRecovery",
@@ -221,7 +269,17 @@ export const getOSurveillanceDetailSettingsColumns = ({
         ),
         enableColumnFilter: false,
         enableHiding: false,
-        cell: ({ row }) => row.original?.upperAlertRestorationValue ?? EMPTY_DATA,
+        cell: ({ row }) => {
+          const upperRecoveryArray = row.original?.upperAlertRestorationValue;
+          if (!upperRecoveryArray[0]) return EMPTY_DATA;
+          return (
+            <div className="flex flex-col">
+              {upperRecoveryArray.map((upperRecovery) => (
+                <span>{upperRecovery}</span>
+              ))}
+            </div>
+          );
+        },
       },
       {
         id: "lowerOccurrence",
@@ -234,7 +292,17 @@ export const getOSurveillanceDetailSettingsColumns = ({
         ),
         enableColumnFilter: false,
         enableHiding: false,
-        cell: ({ row }) => row.original?.lowerAlertValue ?? EMPTY_DATA,
+        cell: ({ row }) => {
+          const lowerOccurrenceArray = row.original?.lowerAlertValue;
+          if (!lowerOccurrenceArray[0]) return EMPTY_DATA;
+          return (
+            <div className="flex flex-col">
+              {lowerOccurrenceArray.map((lowerOccurrence) => (
+                <span>{lowerOccurrence}</span>
+              ))}
+            </div>
+          );
+        },
       },
       {
         id: "lowerRecovery",
@@ -244,7 +312,48 @@ export const getOSurveillanceDetailSettingsColumns = ({
         ),
         enableColumnFilter: false,
         enableHiding: false,
-        cell: ({ row }) => row.original?.lowerAlertRestorationValue ?? EMPTY_DATA,
+        cell: ({ row }) => {
+          const lowerRecoveryArray = row.original?.lowerAlertRestorationValue;
+          if (!lowerRecoveryArray[0]) return EMPTY_DATA;
+          return (
+            <div className="flex flex-col">
+              {lowerRecoveryArray.map((lowerRecovery) => (
+                <span>{lowerRecovery}</span>
+              ))}
+            </div>
+          );
+        },
+      },
+    );
+  } else {
+    columns.push(
+      {
+        id: "startTime",
+        accessorKey: "upperAlertValue",
+        header: ({ column }) => (
+          <ATableColumnHeader column={column} label={t("detail.surveillanceTable.startTime")} />
+        ),
+        enableColumnFilter: false,
+        enableHiding: false,
+        cell: ({ row }) => {
+          const startTimeArray = row.original?.upperAlertValue;
+          if (!startTimeArray[0]) return EMPTY_DATA;
+          return startTimeArray[0];
+        },
+      },
+      {
+        id: "endTime",
+        accessorKey: "upperAlertRestorationValue",
+        header: ({ column }) => (
+          <ATableColumnHeader column={column} label={t("detail.surveillanceTable.endTime")} />
+        ),
+        enableColumnFilter: false,
+        enableHiding: false,
+        cell: ({ row }) => {
+          const endTimeArray = row.original?.upperAlertRestorationValue;
+          if (!endTimeArray[0]) return EMPTY_DATA;
+          return endTimeArray[0];
+        },
       },
     );
   }
