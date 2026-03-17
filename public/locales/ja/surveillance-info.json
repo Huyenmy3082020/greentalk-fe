@@ -9,7 +9,7 @@
   "messages": {
     "deleteSurveillancePointSuccess": "{{count}}件の監視ポイントを削除しました。",
     "deleteNotSelected": "削除する監視設定を選択してください。",
-    "deleteNotPointName": "{{delPointName}} を削除できません",
+    "deleteNotPointName": "{{delPointName}}が制御ポイントとして設定されているため、削除出来ません。",
     "noSetUp": "監視制御は設定されていません。"
   },
   "detail": {

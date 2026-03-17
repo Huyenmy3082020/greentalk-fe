@@ -4,6 +4,8 @@
       "title": {
         "demand": "Basic Info for Demand Surveillance Registration",
         "scheduleCycle": "Basic Info for Cycle/Schedule Surveillance Registration",
+        "cycle": "Basic Info for Cycle Surveillance Registration",
+        "schedule": "Basic Info for Schedule Surveillance Registration",
         "limit": "Basic Info for Upper/Lower Limit Surveillance Registration"
       }
     }
@@ -15,12 +17,15 @@
     "mask": "Mask Time",
     "demandUnit": "Unit for Demand",
     "useAi": "Use of Instantaneous Power",
-    "averageCalculation": "Predicted Average Setting"
+    "averageCalculation": "Predicted Average Setting",
+    "schedule": "Schedule"
   },
   "validation": {
-    "required": "Please enter {{field}}.",
-    "maxLength": "Please enter within {{max}} characters.",
-    "prohibitChar": "Prohibited characters are entered in the surveillance name."
+    "regSurName": {
+      "required": "Monitoring Name is required",
+      "maxLength": "Monitoring Name must not exceed {{max}} characters",
+      "prohibitChar": "Monitoring Name contains prohibited"
+    }
   },
   "message": {
     "notRegistered": "If no period is registered, surveillance information will not be registered either.",

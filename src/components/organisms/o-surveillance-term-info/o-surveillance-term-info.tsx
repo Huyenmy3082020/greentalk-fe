@@ -3,16 +3,15 @@ import { useNavigate } from "react-router";
 import { OSurveillanceTermBasicPopup } from "./o-surveillance-term-basic-popup";
 import { OSurveillanceTermCalendar } from "./o-surveillance-term-calendar";
 import { OSurveillanceTermLegend } from "./o-surveillance-term-legend";
+import { useSurveillanceTermContext } from "./o-surveillance-term-provider";
 import { OSurveillanceTermSettings } from "./o-surveillance-term-settings";
-import { useSurveillanceTermData } from "./use-surveillance-term-data";
 
 import { AButton } from "@/components/atoms/a-button";
 import { APageLoading } from "@/components/atoms/a-loading";
 
 export const OSurveillanceTermInfo = () => {
   const navigate = useNavigate();
-  const { isDetailLoading, basicPopupTitle, openBasicPopup, setOpenBasicPopup } =
-    useSurveillanceTermData();
+  const { isDetailLoading } = useSurveillanceTermContext();
   if (isDetailLoading) return <APageLoading />;
   return (
     <div>
@@ -30,12 +29,7 @@ export const OSurveillanceTermInfo = () => {
           戻る
         </AButton>
       </div>
-      <OSurveillanceTermBasicPopup
-        open={openBasicPopup}
-        title={basicPopupTitle}
-        onOpenChange={setOpenBasicPopup}
-        surveillancePointType="demand"
-      />
+      <OSurveillanceTermBasicPopup />
     </div>
   );
 };

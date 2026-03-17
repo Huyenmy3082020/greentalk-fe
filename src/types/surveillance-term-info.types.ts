@@ -2,10 +2,15 @@ export const SurveillanceTermType = {
   DEMAND: 1,
   SCHEDULE_CYCLE: 2,
   LIMIT: 3,
-};
-
+} as const;
 export type SurveillanceTermTypeType =
   (typeof SurveillanceTermType)[keyof typeof SurveillanceTermType];
+
+export const ScheduleCycle = {
+  CYCLE: "0",
+  SCHEDULE: "1",
+} as const;
+export type ScheduleCycleType = (typeof ScheduleCycle)[keyof typeof ScheduleCycle];
 export interface SurveillanceTermUnit {
   unitId: number;
   unitName: string;
@@ -69,7 +74,7 @@ export type SurveillanceTermDetail = {
   dispAverageCalculationName: string;
 
   // ── Schedule/Cycle ──
-  scheduleCycleType: string;
+  scheduleCycleType?: ScheduleCycleType | null;
 
   // ── Monitoring ──
   periodSurveillanceType: string; // "1"=通常, "2"=特殊

@@ -9,7 +9,7 @@
   "messages": {
     "deleteSurveillancePointSuccess": "Deleted {{count}} surveillance point(s).",
     "deleteNotSelected": "Please select a surveillance setting to delete.",
-    "deleteNotPointName": "Cannot delete {{delPointName}}",
+    "deleteNotPointName": "Cannot delete because {{delPointName}} is set as a control point.",
     "noSetUp": "No surveillance control is configured."
   },
   "detail": {
