@@ -61,11 +61,17 @@ export function LinkableGraphicWrapper({
   const [openPointMonitorPopup, setOpenPointMonitorPopup] = useState(false);
 
   const [editingObject, setEditingObject] = useState<GraphicObject | null>(null);
-
+  const isAnyPopupOpen =
+    openBackgroundPopup ||
+    openTextPopup ||
+    openScrollTextPopup ||
+    openGraphPopup ||
+    openImagePopup ||
+    openPointMonitorPopup;
   /* ---------------- click outside ---------------- */
   const menuRef = useRef<HTMLDivElement>(null);
   useEffect(() => {
-    const handleClickOutside = (e: MouseEvent) => {
+    const handlePointerDownOutside = (e: PointerEvent) => {
       const target = e.target as Node;
 
       const clickedInsideWrapper = wrapperRef.current?.contains(target);
@@ -77,22 +83,24 @@ export function LinkableGraphicWrapper({
       }
     };
 
-    document.addEventListener("mousedown", handleClickOutside);
-    return () => document.removeEventListener("mousedown", handleClickOutside);
+    document.addEventListener("pointerdown", handlePointerDownOutside);
+    return () => document.removeEventListener("pointerdown", handlePointerDownOutside);
   }, []);
-
-  /* ---------------- menu click ---------------- */
-
-  const handleClick = (e: React.MouseEvent) => {
-    e.stopPropagation();
-
-    if (isDraggingRef.current) return;
-
-    setShowMenu(true);
-    setMenuPos({
+  const handlePointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
+    startPosRef.current = {
       x: e.clientX,
       y: e.clientY,
-    });
+    };
+    isDraggingRef.current = false;
+  };
+
+  const handlePointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
+    const dx = Math.abs(e.clientX - startPosRef.current.x);
+    const dy = Math.abs(e.clientY - startPosRef.current.y);
+
+    if (dx > 3 || dy > 3) {
+      isDraggingRef.current = true;
+    }
   };
 
   /* ---------------- link navigation ---------------- */
@@ -227,35 +235,30 @@ export function LinkableGraphicWrapper({
     },
   });
 
-  /* ---------------- drag detect ---------------- */
+  const handlePointerUp = (e: React.PointerEvent<HTMLDivElement>) => {
+    e.stopPropagation();
 
-  const handleMouseMove = (e: React.MouseEvent) => {
-    const dx = Math.abs(e.clientX - startPosRef.current.x);
-    const dy = Math.abs(e.clientY - startPosRef.current.y);
+    if (isDraggingRef.current) return;
 
-    if (dx > 3 || dy > 3) {
-      isDraggingRef.current = true;
-    }
-  };
-
-  const handleMouseDown = (e: React.MouseEvent) => {
-    startPosRef.current = {
+    setShowMenu(true);
+    setMenuPos({
       x: e.clientX,
       y: e.clientY,
-    };
-    isDraggingRef.current = false;
+    });
   };
 
   return (
     <>
       <div
         ref={wrapperRef}
-        onClick={handleClick}
-        onMouseDown={handleMouseDown}
-        onMouseMove={handleMouseMove}
+        onPointerDown={handlePointerDown}
+        onPointerMove={handlePointerMove}
+        onPointerUp={handlePointerUp}
         style={{
           zIndex: zIndex ?? 0,
           cursor: obj?.linkId ? "pointer" : "default",
+          pointerEvents: isAnyPopupOpen ? "none" : "auto",
+          touchAction: isAnyPopupOpen ? "none" : "manipulation",
         }}
       >
         {children}
@@ -324,6 +327,8 @@ export function LinkableGraphicWrapper({
         open={openImagePopup}
         onClose={() => setOpenImagePopup(false)}
         graphicId={editingObject?.graphicId ?? 0}
+        type="edit"
+        obj={obj}
       />
 
       <PointModal

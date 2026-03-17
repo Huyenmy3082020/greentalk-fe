@@ -11,7 +11,7 @@ import { preventInvalidNumberInput } from "./helper/o-graphic-screen-popup-graph
 import { COLOR_OPTIONS, TEXT_SIZE_OPTIONS } from "./o-graphic-screen-popup-color";
 import { AExpandableSetting } from "./o-graphic-screen-popup-expandable";
 import { AGenericModal } from "./o-graphic-screen-popup-render";
-import { createScorllSchema, type TextScorllFormData } from "./schema/o-graphic-scroll.schema";
+import { createScrollSchema, type ScrollFormData } from "./schema/o-graphic-scroll.schema";
 
 import { AButton } from "@/components/atoms/a-button";
 import { ACheckbox } from "@/components/atoms/a-checkbox";
@@ -34,9 +34,23 @@ export function ScrollTextModal({ open, onClose, graphicId, type, obj }: Props) 
 
   const { saveGraphicObject } = useSaveGraphicObjectMutation();
 
-  const schema = createScorllSchema(t);
+  const [bold, setBold] = useState(false);
+  const [italic, setItalic] = useState(false);
 
-  const form = useForm<TextScorllFormData>({
+  const [fill, setFill] = useState(false);
+  const [border, setBorder] = useState(false);
+  const [size, setSize] = useState(false);
+
+  const [textSize, setTextSize] = useState("16");
+  const [textColor, setTextColor] = useState(COLOR_OPTIONS[3].value);
+
+  const [backgroundColor, setBackgroundColor] = useState(COLOR_OPTIONS[3].value);
+
+  const [borderColor, setBorderColor] = useState(COLOR_OPTIONS[3].value);
+  const [borderType, setBorderType] = useState("1");
+
+  const schema = createScrollSchema(t, size);
+  const form = useForm<ScrollFormData>({
     resolver: zodResolver(schema),
     defaultValues: {
       text: "",
@@ -45,7 +59,30 @@ export function ScrollTextModal({ open, onClose, graphicId, type, obj }: Props) 
     },
     mode: "onChange",
   });
+  React.useEffect(() => {
+    if (!open || (!obj && type !== GraphicPopupType.EDIT)) return;
 
+    form.reset({
+      text: obj?.textValue ?? "",
+      width: obj?.width?.toString() ?? "300",
+      height: obj?.height?.toString() ?? "16",
+    });
+
+    setTextSize(obj?.fontSize?.toString() ?? "16");
+    setTextColor(obj?.fontColor ?? COLOR_OPTIONS[3].value);
+
+    setBold(obj?.valueType === 1 || obj?.valueType === 3);
+    setItalic(obj?.valueType === 2 || obj?.valueType === 3);
+
+    setFill(obj?.backgroundEnable === "1");
+    setBackgroundColor(obj?.backgroundColor ?? COLOR_OPTIONS[3].value);
+
+    setBorder(obj?.borderEnable === "1");
+    setBorderColor(obj?.borderColor ?? COLOR_OPTIONS[3].value);
+    setBorderType(obj?.borderType?.toString() ?? "1");
+
+    setSize(obj?.autoSizeEnable !== "1");
+  }, [open, obj]);
   const handleSubmit = form.handleSubmit(async (formData) => {
     await saveGraphicObject({
       graphicId,
@@ -73,45 +110,6 @@ export function ScrollTextModal({ open, onClose, graphicId, type, obj }: Props) 
 
     onClose();
   });
-
-  const [bold, setBold] = useState(false);
-  const [italic, setItalic] = useState(false);
-
-  const [fill, setFill] = useState(false);
-  const [border, setBorder] = useState(false);
-  const [size, setSize] = useState(false);
-
-  const [textSize, setTextSize] = useState("16");
-  const [textColor, setTextColor] = useState(COLOR_OPTIONS[3].value);
-
-  const [backgroundColor, setBackgroundColor] = useState(COLOR_OPTIONS[3].value);
-
-  const [borderColor, setBorderColor] = useState(COLOR_OPTIONS[3].value);
-  const [borderType, setBorderType] = useState("1");
-  React.useEffect(() => {
-    if (!open || (!obj && type !== GraphicPopupType.EDIT)) return;
-
-    form.reset({
-      text: obj?.textValue ?? "",
-      width: obj?.width?.toString() ?? "300",
-      height: obj?.height?.toString() ?? "16",
-    });
-
-    setTextSize(obj?.fontSize?.toString() ?? "16");
-    setTextColor(obj?.fontColor ?? COLOR_OPTIONS[3].value);
-
-    setBold(obj?.valueType === 1 || obj?.valueType === 3);
-    setItalic(obj?.valueType === 2 || obj?.valueType === 3);
-
-    setFill(obj?.backgroundEnable === "1");
-    setBackgroundColor(obj?.backgroundColor ?? COLOR_OPTIONS[3].value);
-
-    setBorder(obj?.borderEnable === "1");
-    setBorderColor(obj?.borderColor ?? COLOR_OPTIONS[3].value);
-    setBorderType(obj?.borderType?.toString() ?? "1");
-
-    setSize(obj?.autoSizeEnable !== "1");
-  }, [open, obj]);
   return (
     <AGenericModal
       open={open}
@@ -212,13 +210,12 @@ export function ScrollTextModal({ open, onClose, graphicId, type, obj }: Props) 
                 <AInput
                   label={t("scrollText.width")}
                   value={field.value}
-                  aria-invalid={fieldState.invalid}
                   inputMode="numeric"
-                  onKeyDown={preventInvalidNumberInput}
                   type="number"
-                  classNames={{
-                    label: LabelClassName.label,
-                  }}
+                  aria-invalid={fieldState.invalid}
+                  onChange={(e) => field.onChange(e.target.value)}
+                  onKeyDown={preventInvalidNumberInput}
+                  classNames={LabelClassName}
                 />
 
                 {fieldState.invalid && <AFieldError errors={[fieldState.error]} />}

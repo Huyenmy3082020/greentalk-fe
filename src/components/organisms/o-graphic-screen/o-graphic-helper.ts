@@ -7,6 +7,7 @@ import {
   type GraphicObject,
   type GraphicObjectBase,
   type GraphicTemplate,
+  type TextGraphicItem,
 } from "@/types";
 
 function mapGraphicBase(item: GraphicObject): GraphicObjectBase {
@@ -192,46 +193,69 @@ export function buildPointStatusTextStyle(obj: GraphicObject): CSSProperties {
   return style;
 }
 
-export function BuildTextStyle(obj: GraphicObject): CSSProperties {
+export function BuildTextStyle(data: TextGraphicItem, isScroll: boolean = false): CSSProperties {
   const style: CSSProperties = {
-    fontSize: obj.fontSize ? `${obj.fontSize}px` : undefined,
-    color: obj.fontColor ?? undefined,
+    color: data.fontColor ?? "#000",
+    fontSize: data.fontSize ? `${data.fontSize}px` : "12px",
+    zIndex: data.stackingOrder ?? 0,
+    boxSizing: "border-box",
+    display: "flex",
+    alignItems: "center",
   };
 
-  if (obj.backgroundEnable === "1") {
-    style.backgroundColor = obj.backgroundColor ?? undefined;
+  if (data.backgroundEnable === "1") {
+    style.backgroundColor = data.backgroundColor ?? "#fff";
   }
 
-  if (obj.autoSizeEnable === "1") {
-    style.display = "inline";
+  if (isScroll) {
+    // scroll text luôn cần width để tính vùng chạy
+    style.width = data.width ? `${data.width}px` : "300px";
+
+    // nếu có size -> dùng height người dùng nhập
+    // nếu auto size -> vẫn nên có minHeight để background hiển thị ổn định
+    if (data.autoSizeEnable !== "1") {
+      style.height = data.height ? `${data.height}px` : "24px";
+    } else {
+      style.minHeight = data.fontSize ? `${Math.max(data.fontSize + 8, 24)}px` : "24px";
+    }
+
+    style.overflow = "hidden";
+    style.whiteSpace = "nowrap";
+    style.display = "flex";
+    style.alignItems = "center";
   } else {
-    if (obj.width !== null) style.width = `${obj.width}px`;
-    if (obj.height !== null) style.height = `${obj.height}px`;
+    if (data.autoSizeEnable === "1") {
+      style.display = "inline-block";
+    } else {
+      style.width = data.width ? `${data.width}px` : undefined;
+      style.height = data.height ? `${data.height}px` : undefined;
+    }
   }
 
-  if (obj.borderEnable === "1") {
-    const isDouble = obj.borderType !== 1;
-    style.borderColor = obj.borderColor ?? "#000";
-    style.borderStyle = isDouble ? "double" : "solid";
-    style.borderWidth = isDouble ? "3px" : "1px";
-  }
-  if (obj.valueType === 1) {
+  Object.assign(style, getBorderStyle(data));
+
+  // font style
+  if (data.valueType === 1) {
     style.fontWeight = "bold";
-  } else if (obj.valueType === 2) {
+  } else if (data.valueType === 2) {
     style.fontFamily = "ＭＳ ゴシック, sans-serif";
     style.fontStyle = "italic";
-  } else if (obj.valueType === 3) {
+  } else if (data.valueType === 3) {
     style.fontFamily = "ＭＳ ゴシック, sans-serif";
     style.fontWeight = "bold";
     style.fontStyle = "italic";
   }
 
-  if (obj.valuePosition === 0) {
+  // align
+  if (data.valuePosition === 0) {
     style.textAlign = "left";
-  } else if (obj.valuePosition === 1) {
+    style.justifyContent = isScroll ? "flex-start" : undefined;
+  } else if (data.valuePosition === 1) {
     style.textAlign = "center";
-  } else if (obj.valuePosition === 2) {
+    style.justifyContent = isScroll ? "center" : undefined;
+  } else if (data.valuePosition === 2) {
     style.textAlign = "right";
+    style.justifyContent = isScroll ? "flex-end" : undefined;
   }
 
   return style;

@@ -3,7 +3,7 @@
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Separator } from "@radix-ui/react-separator";
 import { Upload } from "lucide-react";
-import React, { useRef, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { Controller, useForm } from "react-hook-form";
 import { useTranslation } from "react-i18next";
 
@@ -19,20 +19,23 @@ import {
   useGraphicLinkMasterQuery,
   useSaveGraphicObjectMutation,
 } from "@/services/hooks/use-graphic";
-import { GraphicItemType } from "@/types";
+import { GraphicItemType, GraphicPopupType, type GraphicObject } from "@/types";
 interface Props {
   open: boolean;
   onClose: () => void;
   graphicId: number;
+  obj?: GraphicObject;
+  type?: GraphicPopupType;
 }
 
 type FormValues = {
   file: File;
   width: string;
+  fileName?: string;
   height: string;
 };
 
-export function ImageModal({ open, onClose, graphicId }: Props) {
+export function ImageModal({ open, onClose, graphicId, type, obj }: Props) {
   const { t } = useTranslation("graphic");
 
   const fileInputRef = useRef<HTMLInputElement>(null);
@@ -71,12 +74,11 @@ export function ImageModal({ open, onClose, graphicId }: Props) {
   const { saveGraphicObject } = useSaveGraphicObjectMutation();
 
   const handleSubmit = form.handleSubmit(async (data) => {
-    if (!data.file) return;
-
     await saveGraphicObject({
       graphicId,
       graphicItemId: GraphicItemType.IMAGE,
-      file: data.file,
+      graphicObjectId: obj?.graphicObjectId,
+      file: data?.file,
       width: Number(data.width),
       height: Number(data.height),
       linkId: linkSetting ? Number(linkSetting) : undefined,
@@ -85,11 +87,23 @@ export function ImageModal({ open, onClose, graphicId }: Props) {
     onClose();
   });
 
+  const { reset } = form;
+
+  useEffect(() => {
+    if (type === GraphicPopupType.EDIT && obj) {
+      reset({
+        fileName: obj?.imagePath,
+        width: String(obj.width),
+        height: String(obj.height),
+      });
+    }
+  }, [type, obj, reset]);
+
   return (
     <AGenericModal
       open={open}
       onClose={onClose}
-      title={t("images.title")}
+      title={t("image.title")}
       footer={
         <>
           <AButton variant="outline" className="min-w-[154px] h-10" onClick={onClose}>
@@ -131,7 +145,7 @@ export function ImageModal({ open, onClose, graphicId }: Props) {
                 <p className="text-green-600 mt-2">{t("background.button.upload")}</p>
 
                 <p className="text-sm text-gray-500">
-                  {field.value ? field.value.name : t("background.text.notSelected")}
+                  {field.value?.name || form.watch("fileName") || t("background.text.notSelected")}
                 </p>
               </div>
             </>
@@ -148,6 +162,7 @@ export function ImageModal({ open, onClose, graphicId }: Props) {
           heightName="height"
           widthLabel={t("image.label.width")}
           heightLabel={t("image.label.height")}
+          showExpandable={false}
         />
 
         <ASelect

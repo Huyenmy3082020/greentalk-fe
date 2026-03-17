@@ -12,14 +12,29 @@ export function ImageItem({ item, mode }: { item: ImageGraphicItem; mode?: Graph
 
   return (
     <LinkableGraphicWrapper obj={item ?? undefined} zIndex={item.stackingOrder} type={mode}>
-      <img
-        src={imageUrl}
-        alt=""
+      <div
         style={{
           width: item.width ?? undefined,
           height: item.height ?? undefined,
+          zIndex: item.stackingOrder ?? 0,
+          cursor: item.linkId ? "pointer" : "default",
+          overflow: "hidden",
         }}
-      />
+      >
+        <img
+          src={imageUrl}
+          alt=""
+          draggable={false}
+          onDragStart={(e) => e.preventDefault()}
+          style={{
+            width: "100%",
+            height: "100%",
+            display: "block",
+            objectFit: "fill",
+            userSelect: "none",
+          }}
+        />
+      </div>
     </LinkableGraphicWrapper>
   );
 }

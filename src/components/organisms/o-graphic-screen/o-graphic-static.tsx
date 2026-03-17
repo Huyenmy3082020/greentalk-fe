@@ -13,7 +13,7 @@ export function StaticText({ data, mode }: StaticTextProps) {
     <LinkableGraphicWrapper obj={data ?? undefined} zIndex={data.stackingOrder} type={mode}>
       <div
         style={{
-          ...BuildTextStyle(data),
+          ...BuildTextStyle(data, false),
           zIndex: data.stackingOrder ?? 0,
           cursor: data.linkId ? "pointer" : "default",
         }}
