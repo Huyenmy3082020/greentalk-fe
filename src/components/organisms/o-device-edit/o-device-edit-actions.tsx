@@ -5,6 +5,7 @@ interface ODeviceEditActionsProps {
   handleSubmit: () => void;
   handleBackToList: () => void;
   isSaving: boolean;
+  isEditMode: boolean;
 }
 
 export const ODeviceEditActions = ({
@@ -12,6 +13,7 @@ export const ODeviceEditActions = ({
   handleSubmit,
   handleBackToList,
   isSaving,
+  isEditMode,
 }: ODeviceEditActionsProps) => (
   <div className="flex items-center justify-end gap-4 pt-4">
     <AButton variant="outline" type="button" onClick={handleBackToList}>
@@ -19,7 +21,7 @@ export const ODeviceEditActions = ({
     </AButton>
 
     <AButton type="button" onClick={handleSubmit} loading={isSaving}>
-      {t("form.register")}
+      {isEditMode ? t("form.update") : t("form.register")}
     </AButton>
   </div>
 );

@@ -578,7 +578,12 @@ export const dashboardRouteConfig: RouteConfig[] = [
             menuId: 999,
             path: ROUTES.DASHBOARD.UTILITY.DEVICE_EDIT,
             title: "title.utility.deviceEdit",
-            breadcrumbTitle: "breadcrumb.utility.deviceEdit",
+            getBreadcrumbTitle: ({ search }) => {
+              const gid = getSearchParamValue(search, "gid");
+              return gid !== null && gid !== ""
+                ? "breadcrumb.utility.deviceEdit"
+                : "breadcrumb.utility.deviceRegistration";
+            },
             showInSidebar: false,
             component: DeviceEdit,
           },

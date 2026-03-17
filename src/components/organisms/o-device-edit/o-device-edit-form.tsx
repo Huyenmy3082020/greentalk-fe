@@ -4,16 +4,11 @@ import { ODeviceEditDynamicSections } from "./o-device-edit-dynamic-sections";
 import { ODeviceEditSelects } from "./o-device-edit-selects";
 import { useDeviceEditForm } from "./use-device-edit-form";
 
-import { H6 } from "@/components/atoms/a-typography";
-
 export const ODeviceEditForm = () => {
   const hook = useDeviceEditForm();
-  // console.log("hook", hook);
 
   return (
-    <div className="flex flex-col gap-6 w-full p-6">
-      <H6 className="text-slate-900">{hook.t("form.deviceRegistration")}</H6>
-
+    <div className="flex flex-col gap-6 w-full">
       <ODeviceEditSelects
         form={hook.form}
         t={hook.t}
@@ -51,6 +46,7 @@ export const ODeviceEditForm = () => {
         handleSubmit={hook.handleSubmit}
         handleBackToList={hook.handleBackToList}
         isSaving={hook.isSaving}
+        isEditMode={hook.isEditMode}
       />
     </div>
   );

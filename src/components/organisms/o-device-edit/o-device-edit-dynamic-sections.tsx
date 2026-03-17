@@ -94,7 +94,7 @@ export const ODeviceEditDynamicSections = ({
 }: ODeviceEditDynamicSectionsProps) => (
   <>
     {(showSettings || isLoadingSettings) && (
-      <div className="flex flex-col gap-4 rounded-lg border border-slate-200 p-4">
+      <div className="flex flex-col gap-4 rounded-lg border border-slate-200 bg-white p-4">
         <Subtitle1 className="text-slate-900">{t("deviceSetting")}</Subtitle1>
 
         {isLoadingSettings ? (

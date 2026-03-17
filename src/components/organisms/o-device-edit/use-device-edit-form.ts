@@ -103,7 +103,9 @@ export const useDeviceEditForm = () => {
 
   const { save, isSaving } = useDeviceMutations();
 
+  /** Auto-select first option only in create mode */
   React.useEffect(() => {
+    if (isEditMode) return;
     if (makerList.length > 0 && !watchedMakerId) {
       const firstMakerId = String(makerList[0].deviceMakerId);
       form.setValue("deviceMakerId", firstMakerId);
@@ -116,9 +118,10 @@ export const useDeviceEditForm = () => {
       form.setValue("startingMinute", "");
       form.setValue("startingSecond", "");
     }
-  }, [makerList, watchedMakerId, form]);
+  }, [makerList, watchedMakerId, form, isEditMode]);
 
   React.useEffect(() => {
+    if (isEditMode) return;
     if (deviceTypeList.length > 0 && !watchedTypeId) {
       const firstTypeId = String(deviceTypeList[0].deviceTypeId);
       form.setValue("deviceTypeId", firstTypeId);
@@ -130,9 +133,10 @@ export const useDeviceEditForm = () => {
       form.setValue("startingMinute", "");
       form.setValue("startingSecond", "");
     }
-  }, [deviceTypeList, watchedTypeId, form]);
+  }, [deviceTypeList, watchedTypeId, form, isEditMode]);
 
   React.useEffect(() => {
+    if (isEditMode) return;
     if (deviceInfoByType.length > 0 && !watchedInfoId) {
       const firstInfoId = String(deviceInfoByType[0].deviceInfoId);
       form.setValue("deviceInfoId", firstInfoId);
@@ -143,7 +147,7 @@ export const useDeviceEditForm = () => {
       form.setValue("startingMinute", "");
       form.setValue("startingSecond", "");
     }
-  }, [deviceInfoByType, watchedInfoId, form]);
+  }, [deviceInfoByType, watchedInfoId, form, isEditMode]);
 
   const selectedProduct = React.useMemo<DeviceInfoByType | undefined>(
     () => deviceInfoByType.find((info) => String(info.deviceInfoId) === watchedInfoId),

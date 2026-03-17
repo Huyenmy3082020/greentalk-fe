@@ -1,8 +1,8 @@
 {
-  "deviceId": "デバイスID",
   "deviceName": "デバイス名称",
-  "makerName": "デバイスメーカー",
-  "deviceProductName": "デバイス機器（型番）",
+  "deviceId": "デバイスID",
+  "makerName": "メーカ名称",
+  "deviceProductName": "製品名（型番）",
   "deviceSetting": "設定項目",
   "deviceParentName": "親デバイス名称",
   "deviceSettingSize": "デバイス設定数",
@@ -12,6 +12,7 @@
   },
   "form": {
     "deviceRegistration": "デバイス登録",
+    "deviceEdit": "デバイス編集",
     "deviceType": "デバイスタイプ",
     "parentDevice": "親デバイス",
     "serialNumber": "シリアル番号",
@@ -24,9 +25,11 @@
     "startingSecond": "起点時刻（秒）",
     "backToList": "一覧へ戻る",
     "register": "登録",
+    "update": "更新",
     "validation": {
       "deviceNameRequired": "デバイス名称は必須です。",
-      "deviceNameMaxLength": "デバイス名称は100文字以内で入力してください。",
+      "deviceNameMaxLength": "デバイス名称は20文字以内で入力してください。",
+      "deviceNameProhibitedChars": "デバイス名称に禁則文字を含んでいます。",
       "makerRequired": "メーカーは必須です。",
       "deviceTypeRequired": "デバイスタイプは必須です。",
       "deviceInfoRequired": "製品名は必須です。",

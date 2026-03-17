@@ -35,7 +35,7 @@ export const ODeviceEditSelects = ({
   handleTypeChange,
   handleProductChange,
 }: ODeviceEditSelectsProps) => (
-  <div className="flex flex-col gap-4 rounded-lg border border-slate-200 p-4">
+  <div className="flex flex-col gap-4 rounded-lg border border-slate-200 bg-white p-4">
     <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
       <Controller
         name="deviceName"
