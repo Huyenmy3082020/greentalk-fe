@@ -31,19 +31,21 @@ export const OManagementGraphHistoryStats = ({ selectedPoints }: Props) => {
                   className="w-1 min-h-[36px] self-stretch rounded-full mr-3 shrink-0"
                   style={{ backgroundColor: color }}
                 />
-                {point?.pointName && (
-                  <div className="flex flex-col justify-between h-full gap-2">
-                    <div>
-                      <Body2 className="text-muted-foreground line-clamp-2">
-                        {point.pointName}
-                      </Body2>
-                      <Body2 className="text-muted-foreground">
-                        {point.date ? `(${formatDateTime(point.date, "DISPLAY")})` : ""}
-                      </Body2>
-                    </div>
-                    <Subtitle1 className="text-foreground font-bold">{point.unitName}</Subtitle1>
+                <div
+                  className={`flex flex-col justify-between h-full gap-2 ${!point?.pointName ? "invisible" : ""}`}
+                >
+                  <div>
+                    <Body2 className="text-muted-foreground line-clamp-2">
+                      {point?.pointName || "\u00A0"}
+                    </Body2>
+                    <Body2 className="text-muted-foreground">
+                      {point?.date ? `(${formatDateTime(point.date, "DISPLAY")})` : "\u00A0"}
+                    </Body2>
                   </div>
-                )}
+                  <Subtitle1 className="text-foreground font-bold">
+                    {point?.unitName || "\u00A0"}
+                  </Subtitle1>
+                </div>
                 <div className="flex-1" />
               </CardContent>
             </Card>
