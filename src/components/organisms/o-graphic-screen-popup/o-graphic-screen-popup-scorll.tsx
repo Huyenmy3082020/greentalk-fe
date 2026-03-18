@@ -7,7 +7,6 @@ import { useTranslation } from "react-i18next";
 
 import { BorderSettingSection } from "./action/o-graphic-screen-popup-border-setting";
 import { TextContentSettingSection } from "./action/o-graphic-screen-popup-text-content-setting";
-import { preventInvalidNumberInput } from "./helper/o-graphic-screen-popup-graph-helper";
 import { COLOR_OPTIONS, TEXT_SIZE_OPTIONS } from "./o-graphic-screen-popup-color";
 import { AExpandableSetting } from "./o-graphic-screen-popup-expandable";
 import { AGenericModal } from "./o-graphic-screen-popup-render";
@@ -210,11 +209,8 @@ export function ScrollTextModal({ open, onClose, graphicId, type, obj }: Props) 
                 <AInput
                   label={t("scrollText.width")}
                   value={field.value}
-                  inputMode="numeric"
-                  type="number"
                   aria-invalid={fieldState.invalid}
                   onChange={(e) => field.onChange(e.target.value)}
-                  onKeyDown={preventInvalidNumberInput}
                   classNames={LabelClassName}
                 />
 
@@ -238,10 +234,7 @@ export function ScrollTextModal({ open, onClose, graphicId, type, obj }: Props) 
               <AField data-invalid={fieldState.invalid}>
                 <AInput
                   label={t("text.label.height")}
-                  inputMode="numeric"
-                  type="number"
                   value={field.value}
-                  onKeyDown={preventInvalidNumberInput}
                   aria-invalid={fieldState.invalid}
                   onChange={(e) => field.onChange(e.target.value)}
                   classNames={{

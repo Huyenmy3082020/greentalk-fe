@@ -3,7 +3,6 @@
 import { Controller, type Control, type FieldValues, type Path } from "react-hook-form";
 import { useTranslation } from "react-i18next";
 
-import { preventInvalidNumberInput } from "../helper/o-graphic-screen-popup-graph-helper";
 import { AExpandableSetting } from "../o-graphic-screen-popup-expandable";
 
 import { AField, AFieldError } from "@/components/atoms/a-field";
@@ -43,11 +42,8 @@ export function SizeSettingSection<TFormValues extends FieldValues>({
             <AInput
               label={widthLabel}
               value={field.value}
-              inputMode="numeric"
-              type="number"
               aria-invalid={fieldState.invalid}
               onChange={(e) => field.onChange(e.target.value)}
-              onKeyDown={preventInvalidNumberInput}
               classNames={showExpandable ? LabelClassName : undefined}
             />
 
@@ -65,10 +61,7 @@ export function SizeSettingSection<TFormValues extends FieldValues>({
           <AField data-invalid={fieldState.invalid}>
             <AInput
               label={heightLabel}
-              inputMode="numeric"
-              type="number"
               value={field.value}
-              onKeyDown={preventInvalidNumberInput}
               aria-invalid={fieldState.invalid}
               onChange={(e) => field.onChange(e.target.value)}
               classNames={showExpandable ? LabelClassName : undefined}

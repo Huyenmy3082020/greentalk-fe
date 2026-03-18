@@ -97,15 +97,18 @@ export function GraphModal({ open, onClose, graphicId, obj, type }: Props) {
   const [time3, setTime3] = useState("0");
   const [time4, setTime4] = useState("0");
   const [time5, setTime5] = useState("0");
+  const isEdit = type === "edit";
+
   React.useEffect(() => {
-    if (!open) return;
+    if (!open || isEdit) return;
 
     if (graphList.length > 0 && graphType === 0) {
       setGraphType(Number(graphList[0].value));
     }
-  }, [open, type, graphList, graphType]);
+  }, [open, isEdit, graphList, graphType]);
+
   React.useEffect(() => {
-    if (!open) return;
+    if (!open || isEdit) return;
 
     if (pointOptions.length > 0 && point1 === "-1") {
       const firstPoint = pointOptions[0].value;
@@ -113,7 +116,7 @@ export function GraphModal({ open, onClose, graphicId, obj, type }: Props) {
       setPoint1(firstPoint);
       setPointId(Number(firstPoint));
     }
-  }, [open, type, pointOptions, point1]);
+  }, [open, isEdit, pointOptions, point1]);
   const [linkSetting, setLinkSetting] = useState<string | null>(null);
 
   const { saveGraphicObject } = useSaveGraphicObjectMutation();
@@ -129,7 +132,20 @@ export function GraphModal({ open, onClose, graphicId, obj, type }: Props) {
     },
     mode: "onChange",
   });
-  const resetGraphPoints = () => {
+
+  const resetSubPoints = () => {
+    setPoint2(null);
+    setPoint3(null);
+    setPoint4(null);
+    setPoint5(null);
+
+    setTime2("0");
+    setTime3("0");
+    setTime4("0");
+    setTime5("0");
+  };
+
+  const resetAllGraphPoints = () => {
     setPoint1("-1");
     setPoint2(null);
     setPoint3(null);
@@ -194,7 +210,6 @@ export function GraphModal({ open, onClose, graphicId, obj, type }: Props) {
       setTime4(obj.pointDate4?.toString() ?? "0");
       setTime5(obj.pointDate5?.toString() ?? "0");
 
-      // link
       setLinkSetting(obj.linkId ? String(obj.linkId) : null);
 
       return;
@@ -206,7 +221,7 @@ export function GraphModal({ open, onClose, graphicId, obj, type }: Props) {
     });
 
     setGraphType(0);
-    resetGraphPoints();
+    resetSubPoints();
     setLinkSetting(null);
   }, [open, type, obj, form]);
   return (
@@ -232,7 +247,7 @@ export function GraphModal({ open, onClose, graphicId, obj, type }: Props) {
           value={graphType.toString()}
           onChange={(v) => {
             setGraphType(Number(v));
-            resetGraphPoints();
+            resetAllGraphPoints();
           }}
           options={graphList}
         />
@@ -263,7 +278,7 @@ export function GraphModal({ open, onClose, graphicId, obj, type }: Props) {
                   onChange={(v) => {
                     setPoint1(v);
                     setPointId(Number(v));
-                    resetGraphPoints();
+                    resetAllGraphPoints();
                   }}
                   options={pointOptions}
                   classNames={{

@@ -65,7 +65,8 @@
     "graphicNameInvalidChars": "Graphic Name contains prohibited characters",
     "displayOrderRequired": "Display Order is required",
     "displayOrderInvalidChars": "Display Order contains prohibited characters",
-    "displayOrderMaxLength": "Display Order must not exceed 3 characters"
+    "displayOrderMaxLength": "Display Order must not exceed 3 characters",
+    "displayOrderInteger": "Display Order must be an integer."
   },
   "newGraphicName": "New Graphic",
   "background": {
@@ -117,7 +118,9 @@
       "textMaxWidthLengthInvalid": "Width contains prohibited characters",
       "textMaxHeightLengthInvalid": "Height contains prohibited characters",
       "textWidthRequireInvalid": "Width is required",
-      "textHeightRequireInvalid": "Height is required"
+      "textHeightRequireInvalid": "Height is required",
+      "textWidthMustBeNumber": "Width must be an integer",
+      "textHeightMustBeNumber": "Height must be an integer"
     }
   },
   "scrollText": {
@@ -156,7 +159,9 @@
       "textMaxWidthLengthInvalid": "Graph Width contains prohibited characters",
       "textMaxHeightLengthInvalid": "Graph Height contains prohibited characters",
       "textWidthRequireInvalid": "Graph Width is required",
-      "textHeightRequireInvalid": "Graph Height is required"
+      "textHeightRequireInvalid": "Graph Height is required",
+      "textWidthMustBeNumber": "Graph Width must be an integer",
+      "textHeightMustBeNumber": "Graph Height must be an integer"
     },
     "graphTypeOptions": {
       "demand30": "Demand Graph (30 minutes)",
@@ -225,7 +230,7 @@
       "borderType": "Border Type",
       "analogValue": "Analog Value",
       "cumulativeValue": "Cumulative Value",
-      "lastTimeCumulativeDifferentialValue": "Cumulative Differential Value from Last Time",
+      "lastTimeCumulativeDifferentialValue": "Last Time Cumulative Differential Cumulative Value",
       "oneHourDifferentialCumulativeValue": "1-Hour Differential Cumulative Value",
       "oneDayDifferentialCumulativeValue": "1-Day Differential Cumulative Value",
       "demandForecastValue": "Demand Forecast Value",
@@ -237,8 +242,8 @@
         "dashed": "Double Line"
       },
       "positions": {
-        "top": "Top",
-        "bottom": "Bottom",
+        "top": "Above",
+        "bottom": "Under",
         "left": "Left",
         "right": "Right"
       }

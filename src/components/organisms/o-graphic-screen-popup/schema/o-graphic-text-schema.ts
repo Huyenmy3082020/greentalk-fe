@@ -2,7 +2,7 @@ import { z } from "zod";
 
 import type { TFunction } from "i18next";
 
-import { PROHIBITED_CHARS_REGEX, PROHIBITED_GRAPHIC_REGEX } from "@/lib/constants";
+import { PROHIBITED_CHARS_REGEX } from "@/lib/constants";
 
 export const createTextSchema = (t: TFunction, isSize: boolean) =>
   z
@@ -17,17 +17,16 @@ export const createTextSchema = (t: TFunction, isSize: boolean) =>
 
       width: z
         .string()
-        .max(3, { message: t("text.errors.textMaxWidthLength") })
-        .refine((val) => !val || !PROHIBITED_GRAPHIC_REGEX.test(val), {
-          message: t("text.errors.textMaxWidthLengthInvalid"),
-        }),
-
+        .refine((val) => !val || /^\d+$/.test(val), {
+          message: t("text.errors.textWidthMustBeNumber"),
+        })
+        .max(3, { message: t("text.errors.textMaxWidthLength") }),
       height: z
         .string()
-        .max(3, { message: t("text.errors.textMaxHeightLength") })
-        .refine((val) => !val || !PROHIBITED_GRAPHIC_REGEX.test(val), {
-          message: t("text.errors.textMaxHeightLengthInvalid"),
-        }),
+        .refine((val) => !val || /^\d+$/.test(val), {
+          message: t("text.errors.textHeightMustBeNumber"),
+        })
+        .max(3, { message: t("text.errors.textMaxHeightLength") }),
     })
     .superRefine((data, ctx) => {
       if (isSize) {

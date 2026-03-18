@@ -123,8 +123,9 @@ export function OGraphicEditScreen() {
     navigate(ROUTES.DASHBOARD.GRAPHIC.LIST);
   };
   return (
-    <div className="flex h-full w-full gap-6">
-      <div className="flex-3 min-w-0">
+    <div className="flex h-full w-full items-stretch gap-6">
+      {/* Left */}
+      <div className="flex-[3] min-w-0">
         <div className="h-full rounded-xl bg-white p-6 overflow-auto">
           <div
             ref={canvasRef}
@@ -143,11 +144,15 @@ export function OGraphicEditScreen() {
                   handlePositionChange(graphicObjectId, x, y, graphicId);
                 }}
               />
-            ))}{" "}
+            ))}
+
             {dataPointStatusFilter?.map((point) => (
-              <LinkableGraphicWrapper type={GraphicEditMode.EDIT} obj={point}>
+              <LinkableGraphicWrapper
+                key={point.graphicObjectId}
+                type={GraphicEditMode.EDIT}
+                obj={point}
+              >
                 <DraggableWrapper
-                  key={point.graphicObjectId}
                   x={point.xpoint}
                   y={point.ypoint}
                   zIndex={point.stackingOrder}
@@ -161,11 +166,15 @@ export function OGraphicEditScreen() {
                   />
                 </DraggableWrapper>
               </LinkableGraphicWrapper>
-            ))}{" "}
+            ))}
+
             {dataCreateGraphicFilter?.map((point) => (
-              <LinkableGraphicWrapper type={GraphicEditMode.EDIT} obj={point}>
+              <LinkableGraphicWrapper
+                key={point.graphicObjectId}
+                type={GraphicEditMode.EDIT}
+                obj={point}
+              >
                 <DraggableWrapper
-                  key={point.graphicObjectId}
                   x={point.xpoint}
                   zIndex={point.stackingOrder}
                   y={point.ypoint}
@@ -181,19 +190,22 @@ export function OGraphicEditScreen() {
         </div>
       </div>
 
-      <div className="flex-[0.8] flex flex-col gap-5">
-        {/* Form */}
-        <OGraphicEditForm form={form} graphicId={graphicId} />
+      {/* Right */}
+      <div className="flex-[0.8] flex h-full flex-col">
+        <div className="flex flex-col gap-5">
+          {/* Form */}
+          <OGraphicEditForm form={form} graphicId={graphicId} />
 
-        {/* Action Buttons */}
-        <OGraphicEditActions graphicId={graphicId} />
+          {/* Action Buttons */}
+          <OGraphicEditActions graphicId={graphicId} />
+        </div>
 
-        {/* Submit */}
-        <div className="flex justify-end mt-10">
+        {/* Back button pinned to bottom */}
+        <div className="mt-auto pt-5 flex justify-end">
           <AButton
-            type="submit"
+            type="button"
             variant="outline"
-            className="w-full sm:w-1/2 md:w-auto md:min-w-[220px]"
+            className="w-full xl:w-1/2"
             onClick={handleBackToList}
           >
             {t("editScreen.backToList")}

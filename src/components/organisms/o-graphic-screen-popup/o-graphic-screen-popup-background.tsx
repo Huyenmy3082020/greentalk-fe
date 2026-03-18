@@ -64,13 +64,10 @@ export function BackgroundImageModal({ open, onClose, graphicId, obj, type }: Pr
       title={t("background.title")}
       footer={
         <>
-          <AButton variant="outline" className="min-w-[154px] h-10" onClick={onClose}>
+          <AButton variant="outline" onClick={onClose}>
             {t("background.button.cancel")}
           </AButton>
-
-          <AButton className="min-w-[154px] h-10" onClick={handleSubmit}>
-            {t("background.button.save")}
-          </AButton>
+          <AButton onClick={handleSubmit}>{t("background.button.save")}</AButton>
         </>
       }
     >

@@ -107,13 +107,11 @@ export function ImageModal({ open, onClose, graphicId, type, obj }: Props) {
       title={t("image.title")}
       footer={
         <>
-          <AButton variant="outline" className="min-w-[154px] h-10" onClick={onClose}>
-            {t("background.button.cancel")}
+          <AButton variant="outline" onClick={onClose}>
+            {t("graphic.button.cancel")}
           </AButton>
 
-          <AButton className="min-w-[154px] h-10" onClick={handleSubmit}>
-            {t("background.button.save")}
-          </AButton>
+          <AButton onClick={handleSubmit}>{t("graphic.button.save")}</AButton>
         </>
       }
     >

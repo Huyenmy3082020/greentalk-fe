@@ -66,7 +66,8 @@
     "graphicNameInvalidChars": "グラフィック名称に禁則文字を含んでいます。",
     "displayOrderRequired": "表示順序は必須です。",
     "displayOrderInvalidChars": "表示順序に禁則文字を含んでいます。",
-    "displayOrderMaxLength": "表示順序の長さが最大値3を超えています。"
+    "displayOrderMaxLength": "表示順序の長さが最大値3を超えています。",
+    "displayOrderInteger": "表示順序は整数にしてください。"
   },
   "newGraphicName": "新しいグラフィック",
   "background": {
@@ -117,7 +118,9 @@
       "textMaxWidthLengthInvalid": "幅に禁則文字を含んでいます。",
       "textMaxHeightLengthInvalid": "高さに禁則文字を含んでいます。",
       "textWidthRequireInvalid": "幅は必須です。",
-      "textHeightRequireInvalid": "高さは必須です。"
+      "textHeightRequireInvalid": "高さは必須です。",
+      "textWidthMustBeNumber": "幅は整数にしてください。",
+      "textHeightMustBeNumber": " 高さは整数にしてください。"
     }
   },
 
@@ -132,7 +135,9 @@
       "textMaxHeightLengthInvalid": "高さに禁則文字を含んでいます。",
       "textWidthRequireInvalid": "スクロール幅は必須です。",
       "textHeightRequireInvalid": "高さは必須です。",
-      "textLabelInvalid": "テキストは必須です"
+      "textLabelInvalid": "テキストは必須です",
+      "textWidthMustBeNumber": "スクロール幅は整数にしてください。",
+      "textHeightMustBeNumber": "高さは整数にしてください。"
     },
     "width": "スクロール幅"
   },
@@ -157,7 +162,9 @@
       "textMaxWidthLengthInvalid": "グラフ幅に禁則文字を含んでいます。",
       "textMaxHeightLengthInvalid": "グラフ高に禁則文字を含んでいます。",
       "textWidthRequireInvalid": "グラフ幅は必須です。",
-      "textHeightRequireInvalid": "グラフ高は必須です。"
+      "textHeightRequireInvalid": "グラフ高は必須です。",
+      "textWidthMustBeNumber": "グラフ幅は整数にしてください。",
+      "textHeightMustBeNumber": "グラフ高に禁則文字を含んでいます。"
     },
     "graphTypeOptions": {
       "demand30": "需要グラフ（30分）",
@@ -206,7 +213,9 @@
       "textMaxWidthLengthInvalid": "画像幅に禁則文字を含んでいます。",
       "textMaxHeightLengthInvalid": "画像高に禁則文字を含んでいます。",
       "textWidthRequireInvalid": "画像幅は必須です。",
-      "textHeightRequireInvalid": "画像高は必須です。"
+      "textHeightRequireInvalid": "画像高は必須です。",
+      "textWidthMustBeNumber": "Chiều rộng ảnh phải là số nguyên",
+      "textHeightMustBeNumber": "Chiều cao ảnh phải là số nguyên"
     },
     "label": {
       "width": "画像幅",

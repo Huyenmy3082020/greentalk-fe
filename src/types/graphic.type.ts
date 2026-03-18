@@ -360,7 +360,7 @@ export type SaveGraphRequest = GraphicBaseRequest & {
 export type SavePointRequest = GraphicBaseRequest & {
   graphicItemId: 6;
   pointId1: number;
-  templateId: number;
+  templateId?: number;
 
   borderEnable: boolean;
   borderColor: string;
