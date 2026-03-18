@@ -1,6 +1,6 @@
 {
   "pointName": "Tên điểm",
-  "surveillance": "Giám sát",
+  "surveillance": "Giám sát hoạt động",
   "controlValue": "Giá trị điều khiển",
   "pointType": "Loại điểm",
   "pointId": "ID điểm",
@@ -8,5 +8,8 @@
   "reset": "Đặt lại",
   "type": "Loại",
   "search": "Tìm kiếm",
-  "initialize": "Khởi tạo"
+  "initialize": "Khởi tạo",
+  "select": {
+    "placeholder": "Nhóm"
+  }
 }
