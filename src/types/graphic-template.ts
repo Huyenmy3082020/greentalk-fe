@@ -25,9 +25,30 @@ export type GraphicTemplate = {
 };
 
 export type GraphicTemplateListResponse = ApiListData<GraphicTemplate>;
+export interface TemplateDetailResponse {
+  templateId: number;
+  templateName: string;
+  imageWidth: number | null;
+  imageHeight: number | null;
+  templateDeletableFlag: "0" | "1";
 
+  normalUrl: string | null;
+  minorWarningUrl: string | null;
+  majorWarningUrl: string | null;
+  minorAlarmUrl: string | null;
+  majorAlarmUrl: string | null;
+  secessionUrl: string | null;
+  lockUrl: string | null;
+  errorUrl: string | null;
+  startUrl: string | null;
+  onUrl: string | null;
+  offUrl: string | null;
+
+  registTime: string;
+  updateTime: string;
+}
 export type GraphicTemplateRequest = {
-  templateId: string;
+  templateId?: string;
   templateName: string;
   imageWidth: string;
   imageHeight: string;

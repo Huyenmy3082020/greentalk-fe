@@ -157,6 +157,9 @@ export const API_ENDPOINTS = {
     POINT_GRAPH: (graphId: number) => `/point/graph-point?graphId=${graphId}`,
     POINT_GRAPH_UNIT: (graphId: number, pointId: number) =>
       `/point/graph-point-unit?graphId=${graphId}&pointId=${pointId}`,
+    GET_TEMPLATE_DETAIL: (templateId: string) => `graphic/get-template-detail/${templateId}`,
+    CREATE_TEMPLATE: "/graphic/create-template",
+    UPDATE_TEMPLATE: "/graphic/update-template",
   },
   GRAPHIC_TEMPLATE: {
     GET: "/graphic/get-template-list",

@@ -5,34 +5,48 @@ import type { TFunction } from "i18next";
 import { PROHIBITED_CHARS_REGEX } from "@/lib/constants";
 
 const ALLOWED_TYPES = ["image/jpeg", "image/png", "image/gif"];
+export const FIELD_SUFFIX = {
+  image: "Image",
+  url: "Url",
+} as const;
 
 export const imageItemSchema = (imageKey: string, urlKey: string, t: TFunction) =>
-  z.object({
-    [imageKey]: z
-      .instanceof(File)
-      .refine((file) => ALLOWED_TYPES.includes(file.type), {
-        message: t("templateEdit.validation.fileError"),
-      })
-      .optional(),
+  z
+    .object({
+      [imageKey]: z.instanceof(File).optional(),
+      [urlKey]: z.string().optional(),
+      deleted: z.boolean().default(false),
+    })
+    .superRefine((data, ctx) => {
+      const file = data[imageKey] as File;
 
-    [urlKey]: z.string().optional(),
-    deleted: z.boolean().default(false),
-  });
-export type ImageTemplateFieldKeys =
-  | "normal"
-  | "minorWarning"
-  | "majorWarning"
-  | "minorAlarm"
-  | "majorAlarm"
-  | "secession"
-  | "lock"
-  | "error"
-  | "start"
-  | "on"
-  | "off";
+      if (file && !ALLOWED_TYPES.includes(file?.type)) {
+        ctx.addIssue({
+          path: [],
+          code: "custom",
+          message: t("templateEdit.validation.fileError"),
+        });
+      }
+    });
 
-export type ImageKeyTemplateEdit<T extends ImageTemplateFieldKeys> = `${T}Image`;
-export type UrlKeyTemplateEdit<T extends ImageTemplateFieldKeys> = `${T}Url`;
+export const IMAGE_TEMPLATE_KEYS = [
+  "normal",
+  "minorWarning",
+  "majorWarning",
+  "minorAlarm",
+  "majorAlarm",
+  "secession",
+  "lock",
+  "error",
+  "start",
+  "on",
+  "off",
+] as const;
+
+export type ImageTemplateFieldKeys = (typeof IMAGE_TEMPLATE_KEYS)[number];
+
+export type ImageKeyTemplateEdit<T extends string> = `${T}${typeof FIELD_SUFFIX.image}`;
+export type UrlKeyTemplateEdit<T extends string> = `${T}${typeof FIELD_SUFFIX.url}`;
 
 export const templateEditSchema = (t: TFunction) => {
   return z
@@ -116,13 +130,3 @@ export const templateEditSchema = (t: TFunction) => {
 };
 export type TemplateFormValues = z.infer<ReturnType<typeof templateEditSchema>>;
 export type TemplateImageField = z.infer<typeof imageItemSchema>;
-
-export interface ConvertImageFieldParams<T extends ImageTemplateFieldKeys> {
-  value?: {
-    deleted?: boolean;
-  } & Partial<Record<`${T}Image`, File>> &
-    Partial<Record<`${T}Url`, string>>;
-
-  imageKey: `${T}Image`;
-  urlKey: `${T}Url`;
-}

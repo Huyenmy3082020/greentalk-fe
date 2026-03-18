@@ -40,7 +40,6 @@ export function OGraphicEditScreen() {
   const dataRegister = location.state;
   const graphicId = params.grid ? Number(params.grid) : dataRegister?.graphicId;
   const { data } = useGraphicQuery(graphicId);
-
   const { data: dataGraphicList } = useGraphicListQuery({
     graphicId: graphicId,
     isSearch: true,

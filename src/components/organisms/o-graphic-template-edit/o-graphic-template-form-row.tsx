@@ -11,10 +11,10 @@ interface FormRowProps {
 export const OGraphicTemplateFormRow = ({ label, children, showDivider = true }: FormRowProps) => {
   return (
     <>
-      <div className="grid grid-cols-[200px_1fr] gap-4 items-center">
-        <Subtitle1 className="font-medium text-foreground">{label}</Subtitle1>
+      <div className="flex gap-4 items-center">
+        <Subtitle1 className="font-medium min-w-[200px] text-foreground">{label}</Subtitle1>
 
-        <div className="text-foreground">{children}</div>
+        <div className="text-foreground w-full ">{children}</div>
       </div>
       {showDivider && <div className="border-b" />}
     </>

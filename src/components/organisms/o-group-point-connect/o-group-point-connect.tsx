@@ -122,7 +122,7 @@ export const OGroupPointConnect = () => {
         <div>
           <H6 className="mb-2">{t("groupConnect.pointRegistrationTitle")}</H6>
           {/* Tables */}
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
+          <div className="grid grid-cols-1 xl:grid-cols-2 gap-6 mb-8">
             <Card className="p-4">
               <CardContent className="p-0">
                 <OGroupPointConnectTableRegister

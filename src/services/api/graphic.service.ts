@@ -22,10 +22,14 @@ import type {
   GraphicUpdateStackOrder,
   PointGraphResponse,
 } from "@/types";
-import type { GraphicTemplateListResponse } from "@/types/graphic-template";
+import type {
+  GraphicTemplateListResponse,
+  GraphicTemplateRequest,
+  TemplateDetailResponse,
+} from "@/types/graphic-template";
 
 import { API_ENDPOINTS } from "@/lib/configs";
-import { del, get, post } from "@/services/axios";
+import { del, get, post, put } from "@/services/axios";
 
 export const graphicService = {
   /**
@@ -214,5 +218,55 @@ export const graphicService = {
       `${API_ENDPOINTS.GRAPHIC.POINT_GRAPH_UNIT(graphId, pointId)}`,
     );
     return response.data;
+  },
+  async getTemplateDetail(temPlateId: string): Promise<TemplateDetailResponse> {
+    const response = await get<TemplateDetailResponse>(
+      `${API_ENDPOINTS.GRAPHIC.GET_TEMPLATE_DETAIL(temPlateId)}`,
+    );
+    return response.data;
+  },
+
+  async createTemplate(
+    params: GraphicTemplateRequest,
+  ): Promise<ApiResponse<TemplateDetailResponse>> {
+    const formData = new FormData();
+
+    Object.entries(params).forEach(([key, value]) => {
+      if (value === undefined || value === null) return;
+
+      if (value instanceof File) {
+        formData.append(key, value);
+      } else {
+        formData.append(key, value);
+      }
+    });
+
+    return await post<TemplateDetailResponse>(API_ENDPOINTS.GRAPHIC.CREATE_TEMPLATE, formData, {
+      headers: {
+        "Content-Type": "multipart/form-data",
+      },
+    });
+  },
+
+  async updateTemplate(
+    params: GraphicTemplateRequest,
+  ): Promise<ApiResponse<TemplateDetailResponse>> {
+    const formData = new FormData();
+
+    Object.entries(params).forEach(([key, value]) => {
+      if (value === undefined || value === null) return;
+
+      if (value instanceof File) {
+        formData.append(key, value);
+      } else {
+        formData.append(key, value);
+      }
+    });
+
+    return await put<TemplateDetailResponse>(API_ENDPOINTS.GRAPHIC.UPDATE_TEMPLATE, formData, {
+      headers: {
+        "Content-Type": "multipart/form-data",
+      },
+    });
   },
 };

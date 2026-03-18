@@ -38,22 +38,17 @@ export const getOGraphicTemplateColumn = ({
       ),
       cell: ({ row }) => {
         const templateName = row?.original?.templateName;
-        const isDisabled = row?.original?.templateDeletableFlag !== "0";
         return (
           <div className="flex items-center justify-between gap-2">
-            <div className="w-[400px] whitespace-pre-line">
-              {templateName ?? TABLE_CONFIG.cellEmpty}
-            </div>
+            <div className=" whitespace-pre-line">{templateName ?? TABLE_CONFIG.cellEmpty}</div>
 
-            <AButton variant={"ghost"} className="p-0" disabled={isDisabled}>
-              <Link
-                to={serializeUrl(ROUTES.DASHBOARD.GRAPHIC.TEMPLATE_EDIT, {
-                  grid: String(row.original.templateId),
-                })}
-              >
-                <SquarePenIcon className="size-5 text-primary" />
-              </Link>
-            </AButton>
+            <Link
+              to={serializeUrl(ROUTES.DASHBOARD.GRAPHIC.TEMPLATE_EDIT, {
+                grid: String(row.original.templateId),
+              })}
+            >
+              <SquarePenIcon className="size-5 text-primary" />
+            </Link>
           </div>
         );
       },
@@ -85,20 +80,24 @@ export const getOGraphicTemplateColumn = ({
       enableColumnFilter: false,
       enableHiding: false,
       maxSize: 40,
-      cell: ({ row }) => (
-        <div className="flex items-center justify-end">
-          <AButton
-            variant="ghost"
-            size="icon-sm"
-            onClick={(e) => {
-              e.stopPropagation();
-              setRowsAction({ rows: [row], variant: "delete" });
-            }}
-          >
-            <Trash2Icon className="size-5 text-red-500" />
-          </AButton>
-        </div>
-      ),
+      cell: ({ row }) => {
+        const isDisabled = row?.original?.templateDeletableFlag !== "0";
+        return (
+          <div className="flex items-center justify-end">
+            <AButton
+              disabled={isDisabled}
+              variant="ghost"
+              size="icon-sm"
+              onClick={(e) => {
+                e.stopPropagation();
+                setRowsAction({ rows: [row], variant: "delete" });
+              }}
+            >
+              <Trash2Icon className="size-5 text-red-500" />
+            </AButton>
+          </div>
+        );
+      },
     },
   ];
 };

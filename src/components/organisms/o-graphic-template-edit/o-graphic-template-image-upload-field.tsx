@@ -1,5 +1,5 @@
 import { X } from "lucide-react";
-import { useRef } from "react";
+import { useEffect, useRef } from "react";
 import { useController, useFormContext } from "react-hook-form";
 import { useTranslation } from "react-i18next";
 
@@ -16,6 +16,7 @@ import uploadEmpty from "@/assets/images/uploadEmpty.png";
 import { AButton } from "@/components/atoms/a-button";
 import { AFieldError } from "@/components/atoms/a-field";
 import { AFolderUploadIcon } from "@/components/atoms/a-icon";
+import { AImagePreview } from "@/components/atoms/a-image-preview";
 import { Input } from "@/components/ui/input";
 import { cn } from "@/lib/utils";
 
@@ -24,6 +25,7 @@ interface Props<T extends ImageTemplateFieldKeys> {
   label: string;
   imageKey: ImageKeyTemplateEdit<T>;
   urlKey: UrlKeyTemplateEdit<T>;
+  isDefault?: boolean;
 }
 
 export const OGraphicTemplateImageUploadField = <T extends ImageTemplateFieldKeys>({
@@ -31,6 +33,7 @@ export const OGraphicTemplateImageUploadField = <T extends ImageTemplateFieldKey
   label,
   imageKey,
   urlKey,
+  isDefault = false,
 }: Props<T>) => {
   const inputRef = useRef<HTMLInputElement>(null);
   const { t } = useTranslation("graphic-template");
@@ -76,57 +79,74 @@ export const OGraphicTemplateImageUploadField = <T extends ImageTemplateFieldKey
       deleted: !value?.deleted,
     });
   };
-
-  const fileName = file?.name || url || t("templateEdit.uploadEmpty");
+  useEffect(() => {
+    if (value && inputRef.current) {
+      inputRef.current.value = "";
+    }
+  }, [value]);
+  const fileName = file?.name;
 
   return (
     <OGraphicTemplateFormRow label={label}>
-      <div className="flex justify-between items-center gap-4">
+      <div className="flex justify-between items-center  gap-4">
         {/* File select */}
-        <div className="flex-1">
-          <div className="flex justify-between items-center ">
-            <div className="flex items-center gap-2.5">
+        <div className="flex-1 ">
+          <div className="flex justify-between items-center gap-4 ">
+            <div className="flex items-center gap-2.5 w-full ">
               <div
                 onClick={handleOpenFile}
-                className="flex cursor-pointer items-center underline gap-2"
+                className="flex cursor-pointer min-w-[160px]    items-center underline gap-2 "
               >
                 <AFolderUploadIcon className="w-8 h-8" />
                 {t("templateEdit.chosenFile")}
               </div>
 
-              <span className="text-sm text-muted-foreground">{fileName}</span>
+              <div
+                title={fileName}
+                style={{
+                  direction: "rtl",
+                  textAlign: "left",
+                }}
+                className="text-sm text-muted-foreground w-full line-clamp-1  "
+              >
+                {fileName || t("templateEdit.uploadEmpty")}
+              </div>
 
               <Input ref={inputRef} type="file" className="hidden" onChange={handleFileChange} />
             </div>
 
-            <div onClick={handleRemove} className="cursor-pointer">
+            <div onClick={handleRemove} className="cursor-pointer ">
               <X size={24} className="text-red-500" />
             </div>
           </div>
           <AFieldError>{error?.message}</AFieldError>
         </div>
         {/* preview + delete */}
-        <div className="flex gap-[28px] items-center">
+        <div className="flex gap-4 xl:gap-4  w-[200px] items-center">
           <div className="h-[28px] border-l" />
 
-          <div className="flex gap-12 items-center">
-            <img src={url || uploadEmpty} alt={t("templateEdit.chosenFile")} />
+          <div className="flex gap-4 xl:gap-12 items-center">
+            {!value?.deleted && (
+              <AImagePreview urlEmpty={uploadEmpty} className="w-[36px] h-[36px]" url={url} />
+            )}
 
-            <AButton
-              type="button"
-              disabled={!url}
-              className={cn(
-                !url && "invisible",
-                "w-[92px]",
-                value?.deleted
-                  ? "border-green-500 text-green-500 hover:text-green-500"
-                  : "border-red-500 text-red-500 hover:text-red-500",
+            <div className="w-[92px]">
+              {!isDefault && !!url && (
+                <AButton
+                  type="button"
+                  className={cn(
+                    "w-[92px]",
+                    value?.deleted
+                      ? "border-green-500 text-green-500 hover:text-green-500"
+                      : "border-red-500 text-red-500 hover:text-red-500",
+                  )}
+                  variant="outline"
+                  onClick={handleChangeStatusImage}
+                >
+                  {value?.deleted ? t("templateEdit.undo") : t("common:button.delete")}
+                </AButton>
               )}
-              variant="outline"
-              onClick={handleChangeStatusImage}
-            >
-              {value?.deleted ? t("templateEdit.undo") : t("common:button.delete")}
-            </AButton>
+            </div>
           </div>
         </div>
       </div>

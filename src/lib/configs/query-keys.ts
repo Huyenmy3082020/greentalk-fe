@@ -221,7 +221,8 @@ export const QUERY_KEYS = {
       ["point-graph_unit", "point-list-graph-unit", graphId, pointId] as const,
   },
   GRAPHIC_TEMPLATE: {
-    GET_LIST: () => ["graphic-template", "get-list"] as const,
+    GET_LIST: () => ["graphic-template", "get-list-template"] as const,
+    GET_TEMPLATE_DETAIL: (templateId?: string) => [POINT_GROUP_KEY, "detail", templateId] as const,
   },
   MANAGEMENT_GRAPH: {
     GET_REALTIME_INFO: (
