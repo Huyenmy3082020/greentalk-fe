@@ -13,8 +13,8 @@ export const ScheduleCycle = {
 export type ScheduleCycleType = (typeof ScheduleCycle)[keyof typeof ScheduleCycle];
 
 export const SurveillanceTermPeriod = {
-  NORMAL: "0",
-  SPECIAL: "1",
+  NORMAL: "1",
+  SPECIAL: "2",
 };
 export type SurveillanceTermPeriodType =
   (typeof SurveillanceTermPeriod)[keyof typeof SurveillanceTermPeriod];
@@ -36,8 +36,7 @@ export interface SurveillanceTermDemandAverage {
   target: string;
   averageCalculationName: string;
 }
-
-export interface SurveillanceTerm {
+export interface MonitoringPeriod {
   periodId: string;
   startDate: string;
   endDate: string;
@@ -99,7 +98,7 @@ export type SurveillanceTermDetail = {
   maskList: string[];
   surveillanceTypeList: string[];
   demandAverageBeanList: SurveillanceTermDemandAverage[];
-  surveillanceList: SurveillanceTerm[];
+  surveillanceList: MonitoringPeriod[];
 };
 
 export type SurveillanceTermDetailQueryParams = {

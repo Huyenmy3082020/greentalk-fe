@@ -3,7 +3,7 @@ import { matchPath, type RouteObject } from "react-router";
 import { dashboardRouteConfig } from "../configs/routes";
 
 import type { ABreadcrumbItem } from "@/components/atoms/a-breadcrumb";
-import type { MenuList, RouteConfig } from "@/types";
+import type { MenuList, RouteConfig, RouteTitleContext } from "@/types";
 
 import { useRouteSearchStore } from "@/stores";
 
@@ -81,11 +81,6 @@ export function getMenuIds(menu: MenuList[]) {
   return new Set(menu?.map((m) => m.menuId));
 }
 
-type RouteTitleContext = {
-  pathname: string;
-  search: string;
-};
-
 export function resolveBreadcrumbTitle(route?: RouteConfig, ctx?: RouteTitleContext): string {
   if (!route) return "";
   const context = ctx ?? { pathname: route.path, search: "" };
@@ -95,7 +90,7 @@ export function resolveBreadcrumbTitle(route?: RouteConfig, ctx?: RouteTitleCont
 export function resolveRouteTitle(route?: RouteConfig, ctx?: RouteTitleContext): string {
   if (!route) return "";
   const context = ctx ?? { pathname: route.path, search: "" };
-  return route.getBreadcrumbTitle?.(context) ?? route.title ?? "";
+  return route.getTitle?.(context) ?? route.getBreadcrumbTitle?.(context) ?? route.title ?? "";
 }
 
 export function getRememberedRouteSearch(pathname: string): string {

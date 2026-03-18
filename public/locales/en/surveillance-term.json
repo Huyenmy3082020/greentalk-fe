@@ -13,6 +13,7 @@
   "basicTitle": "Surveillance Basic Info",
   "periodDateTitle": "Surveillance Term Setting",
   "surveillancePeriodTitle": "Registered Surveillance Period List",
+  "monthCaption": "Surveillance Calendar {{year}}",
   "field": {
     "surName": "Surveillance Name",
     "scheduleCycleType": "Surveillance Type",
@@ -31,7 +32,16 @@
   },
   "table": {
     "type": "Type",
-    "period": "Period"
+    "period": "Period",
+    "normal": "Normal",
+    "special": "Special",
+    "monthBefore": "",
+    "monthAfter": "-",
+    "dayBefore": "",
+    "dayAfter": "",
+    "between": "～",
+    "yearBefore": "",
+    "yearAfter": ""
   },
   "button": {
     "controlSetting": "Control Setting",
@@ -45,12 +55,13 @@
     }
   },
   "message": {
-    "notRegistered": "If no period is registered, surveillance information will not be registered either.",
+    "notSelectedPeriod": "No monitoring period selected.",
+    "notRegistered": "If no monitoring period is registered, the monitoring information will not be saved.",
     "wrnRegist": "Surveillance name is not entered.",
     "infRegist": "Once surveillance is registered, the cycle cannot be changed. Are you sure?",
-    "surNameMaxOver": "Surveillance name exceeds 30 characters.",
     "resetupSuccess": "Surveillance basic information has been updated.",
-    "alertPeriodReversal": "It is not possible to set a special period that spans years."
+    "alertPeriodReversal": "It is not possible to set a special period that spans years.",
+    "alertCheckDelete": "Are you sure you want to delete the monitoring period {{value}}?"
   },
   "legends": {
     "legend": "Legend",
