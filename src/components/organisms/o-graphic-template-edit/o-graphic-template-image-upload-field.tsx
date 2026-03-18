@@ -18,6 +18,7 @@ import { AFieldError } from "@/components/atoms/a-field";
 import { AFolderUploadIcon } from "@/components/atoms/a-icon";
 import { AImagePreview } from "@/components/atoms/a-image-preview";
 import { Input } from "@/components/ui/input";
+import { getFullUrl } from "@/lib/helpers/get-url-helper";
 import { cn } from "@/lib/utils";
 
 interface Props<T extends ImageTemplateFieldKeys> {
@@ -127,7 +128,11 @@ export const OGraphicTemplateImageUploadField = <T extends ImageTemplateFieldKey
 
           <div className="flex gap-4 xl:gap-12 items-center">
             {!value?.deleted && (
-              <AImagePreview urlEmpty={uploadEmpty} className="w-[36px] h-[36px]" url={url} />
+              <AImagePreview
+                urlEmpty={uploadEmpty}
+                className="w-[36px] h-[36px]"
+                url={getFullUrl(url)}
+              />
             )}
 
             <div className="w-[92px]">
