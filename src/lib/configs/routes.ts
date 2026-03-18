@@ -214,6 +214,8 @@ export const ROUTES = {
       SURVEILLANCE_INFO_DETAIL: "/utility/surveillanceInfoList/surveillanceInfoDetail",
       SURVEILLANCE_TERM_INFO:
         "/utility/surveillanceInfoList/surveillanceInfoDetail/surveillanceTermInfo",
+      SURVEILLANCE_INFO_SETTINGS:
+        "/utility/surveillanceInfoList/surveillanceInfoDetail/surveillanceTermInfo/surveillanceInfoSetting",
       POINT_CONTROL_LIST: "/utility/pointControlList",
       POINT_CONTROL_DETAIL: "/utility/pointControlList/pointControlDetail",
       DATABASE_CONSTRUCTION: "/utility/gtEditorFileLoader",

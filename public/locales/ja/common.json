@@ -17,7 +17,10 @@
     "update": "更新",
     "newRegistration": "新規登録",
     "pointSelection": "ポイント選択",
-    "backToLogin": "ログイン画面へ戻る"
+    "backToLogin": "ログイン画面へ戻る",
+    "change": "変更",
+    "back": "戻る",
+    "edit": "編集"
   },
   "empty": {
     "select": "オプションがまだありません。"

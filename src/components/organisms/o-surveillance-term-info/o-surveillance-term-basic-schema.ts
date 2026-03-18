@@ -14,6 +14,7 @@ export const surveillanceTermBasicSchema = (t: TFunction) =>
         message: t("validation.regSurName.prohibitChar"),
       }),
     regScheduleCycleType: z.string().optional(),
+    regScheduleCycleTypeName: z.string().optional(),
     regCycle: z.string().optional(),
     regMask: z.string().optional(),
     regDemandUnit: z.string().optional(),

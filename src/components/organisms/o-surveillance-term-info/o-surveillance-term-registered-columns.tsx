@@ -2,12 +2,15 @@ import { Trash2Icon } from "lucide-react";
 
 import type { SurveillanceTerm } from "@/types";
 import type { ColumnDef } from "@tanstack/react-table";
+import type { TFunction } from "i18next";
 
 import { AButton } from "@/components/atoms/a-button";
 import { ATableColumnHeader } from "@/components/atoms/a-table";
 import { EMPTY_DATA } from "@/lib/constants";
 
-export const getOSurveillanceTermRegisteredColumns = (): ColumnDef<SurveillanceTerm>[] => {
+export const getOSurveillanceTermRegisteredColumns = (
+  t: TFunction,
+): ColumnDef<SurveillanceTerm>[] => {
   return [
     {
       id: "select",
@@ -22,7 +25,7 @@ export const getOSurveillanceTermRegisteredColumns = (): ColumnDef<SurveillanceT
     {
       id: "type",
       accessorKey: "type",
-      header: ({ column }) => <ATableColumnHeader column={column} label="種別" />,
+      header: ({ column }) => <ATableColumnHeader column={column} label={t("table.type")} />,
       enableColumnFilter: false,
       enableHiding: false,
       cell: () => EMPTY_DATA,
@@ -30,7 +33,7 @@ export const getOSurveillanceTermRegisteredColumns = (): ColumnDef<SurveillanceT
     {
       id: "level1",
       accessorKey: "upperAlertValue",
-      header: ({ column }) => <ATableColumnHeader column={column} label="期間" />,
+      header: ({ column }) => <ATableColumnHeader column={column} label={t("table.period")} />,
       enableColumnFilter: false,
       enableHiding: false,
       cell: () => EMPTY_DATA,

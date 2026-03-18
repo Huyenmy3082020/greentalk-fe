@@ -17,7 +17,10 @@
     "update": "Update",
     "newRegistration": "New Registration",
     "pointSelection": "Select Point",
-    "backToLogin": "Back To Login"
+    "backToLogin": "Back To Login",
+    "change": "Change",
+    "back": "Back",
+    "edit": "Edit"
   },
   "empty": {
     "select": "No Options Yet."

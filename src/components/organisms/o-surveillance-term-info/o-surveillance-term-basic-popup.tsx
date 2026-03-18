@@ -61,6 +61,7 @@ export const OSurveillanceTermBasicPopup = () => {
   const form = useI18nForm<SurveillanceTermBasicFormData>({
     schema: surveillanceTermBasicSchema(t),
     defaultValues: getSurveillanceTermBasicInfo(termDetail),
+    mode: "onChange",
   });
 
   const cycleValue = form.watch("regCycle");
@@ -143,6 +144,12 @@ export const OSurveillanceTermBasicPopup = () => {
                   disabled={!!termDetail?.scheduleCycleType}
                   options={scheduleCycleOptions}
                   aria-invalid={fieldState.invalid}
+                  onChange={(value: string, options) => {
+                    field.onChange(value);
+                    if (options) {
+                      form.setValue("regScheduleCycleTypeName", options?.label);
+                    }
+                  }}
                 />
                 {fieldState.invalid && <AFieldError errors={[fieldState.error]} />}
               </AField>

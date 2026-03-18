@@ -57,6 +57,7 @@ export const getSurveillanceTermBasicInfo = (
 
     // Schedule/Cycle type — lấy từ scheduleCycleType, fallback về CYCLE
     regScheduleCycleType: data.scheduleCycleType ?? ScheduleCycle.CYCLE,
+    regScheduleCycleTypeName: data.dispScheduleCycleType ?? "",
 
     // Chu kỳ — lấy từ cycle, fallback về 1800 (30 phút)
     regCycle: data.dispCycleTime ?? "",
@@ -66,12 +67,15 @@ export const getSurveillanceTermBasicInfo = (
 
     // Đơn vị demand — lấy từ demandUnitId
     regDemandUnit: data.demandUnitId ?? "",
+    regDemandUnitName: data.dispDemandUnitName ?? "",
 
     // Điểm Ai — lấy từ demandAiId
     regUseAi: data.demandAiId ?? "",
+    regUseAiName: data.dispDemandAiName ?? "",
 
     // Tính trung bình — lấy từ averageCalculationId
     regAverageCalculation: data.averageCalculationId ?? "",
+    regAverageCalculationName: data.dispAverageCalculationName ?? "",
   };
 };
 

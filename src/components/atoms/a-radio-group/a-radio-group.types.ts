@@ -11,6 +11,7 @@ export type ARadioItem = {
   value: string;
   disabled?: boolean;
   renderItem?: () => React.ReactNode;
+  className?: string;
 };
 /**
  * Props for `ARadioGroup`.

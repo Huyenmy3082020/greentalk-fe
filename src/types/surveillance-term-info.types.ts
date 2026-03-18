@@ -11,6 +11,14 @@ export const ScheduleCycle = {
   SCHEDULE: "1",
 } as const;
 export type ScheduleCycleType = (typeof ScheduleCycle)[keyof typeof ScheduleCycle];
+
+export const SurveillanceTermPeriod = {
+  NORMAL: "0",
+  SPECIAL: "1",
+};
+export type SurveillanceTermPeriodType =
+  (typeof SurveillanceTermPeriod)[keyof typeof SurveillanceTermPeriod];
+
 export interface SurveillanceTermUnit {
   unitId: number;
   unitName: string;
