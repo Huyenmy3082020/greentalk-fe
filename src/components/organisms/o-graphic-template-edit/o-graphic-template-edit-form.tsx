@@ -18,7 +18,6 @@ import type { GraphicTemplateRequest } from "@/types/graphic-template";
 
 import { useI18nForm } from "@/hooks";
 import { getSearchParamValue, ROUTES, serializeUrl } from "@/lib/configs";
-import { getFullUrl } from "@/lib/helpers/get-url-helper";
 import {
   useGraphicTemplateMutations,
   useTemplateDetailQuery,
@@ -47,41 +46,37 @@ export const OGraphicTemplateEditForm = () => {
       imageWidth: detailTemplate.imageWidth ?? undefined,
       imageHeight: detailTemplate.imageHeight ?? undefined,
 
-      normal: convertApiToImageField(
-        getFullUrl(detailTemplate.normalUrl),
-        "normalImage",
-        "normalUrl",
-      ),
+      normal: convertApiToImageField(detailTemplate.normalUrl, "normalImage", "normalUrl"),
       minorWarning: convertApiToImageField(
-        getFullUrl(detailTemplate.minorWarningUrl),
+        detailTemplate.minorWarningUrl,
         "minorWarningImage",
         "minorWarningUrl",
       ),
       majorWarning: convertApiToImageField(
-        getFullUrl(detailTemplate.majorWarningUrl),
+        detailTemplate.majorWarningUrl,
         "majorWarningImage",
         "majorWarningUrl",
       ),
       minorAlarm: convertApiToImageField(
-        getFullUrl(detailTemplate.minorAlarmUrl),
+        detailTemplate.minorAlarmUrl,
         "minorAlarmImage",
         "minorAlarmUrl",
       ),
       majorAlarm: convertApiToImageField(
-        getFullUrl(detailTemplate.majorAlarmUrl),
+        detailTemplate.majorAlarmUrl,
         "majorAlarmImage",
         "majorAlarmUrl",
       ),
       secession: convertApiToImageField(
-        getFullUrl(detailTemplate.secessionUrl),
+        detailTemplate.secessionUrl,
         "secessionImage",
         "secessionUrl",
       ),
-      lock: convertApiToImageField(getFullUrl(detailTemplate.lockUrl), "lockImage", "lockUrl"),
-      error: convertApiToImageField(getFullUrl(detailTemplate.errorUrl), "errorImage", "errorUrl"),
-      start: convertApiToImageField(getFullUrl(detailTemplate.startUrl), "startImage", "startUrl"),
-      on: convertApiToImageField(getFullUrl(detailTemplate.onUrl), "onImage", "onUrl"),
-      off: convertApiToImageField(getFullUrl(detailTemplate.offUrl), "offImage", "offUrl"),
+      lock: convertApiToImageField(detailTemplate.lockUrl, "lockImage", "lockUrl"),
+      error: convertApiToImageField(detailTemplate.errorUrl, "errorImage", "errorUrl"),
+      start: convertApiToImageField(detailTemplate.startUrl, "startImage", "startUrl"),
+      on: convertApiToImageField(detailTemplate.onUrl, "onImage", "onUrl"),
+      off: convertApiToImageField(detailTemplate.offUrl, "offImage", "offUrl"),
     });
   }, [detailTemplate, form]);
 
