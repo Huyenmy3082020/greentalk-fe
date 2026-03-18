@@ -27,6 +27,7 @@ export const searchParams = {
   grid: parseAsString.withDefault(""),
   /** Surveillance ID */
   suid: parseAsString.withDefault(""),
+  suType: parseAsString.withDefault(""),
   /** Period Group Id */
   pgid: parseAsString.withDefault(""),
 };

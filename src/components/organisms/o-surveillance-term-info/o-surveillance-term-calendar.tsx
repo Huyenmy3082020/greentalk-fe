@@ -23,8 +23,8 @@ import { getDateLocale } from "@/lib/helpers";
 import { cn } from "@/lib/utils";
 
 export const OSurveillanceTermCalendar = () => {
-  const { t, i18n } = useTranslation(["surveillance-info", "common"]);
-  const { periodRangeDate, setPeriodRangeDate, periodYear, setPeriodYear } =
+  const { t, i18n } = useTranslation(["surveillance-term", "common"]);
+  const { termDetail, periodRangeDate, setPeriodRangeDate, periodYear, setPeriodYear } =
     useSurveillanceTermContext();
 
   const defaultClassNames = getDefaultClassNames();
@@ -40,10 +40,20 @@ export const OSurveillanceTermCalendar = () => {
   const navigation = React.useMemo(() => {
     return {
       previousYear: t("timeUnitWithValue.yearWithValue", { value: periodYear - 1, ns: "common" }),
-      caption: t("term.monthCaption", { year: periodYear }),
+      caption: t("monthCaption", { year: periodYear }),
       nextYear: t("timeUnitWithValue.yearWithValue", { value: periodYear + 1, ns: "common" }),
     };
   }, [t, periodYear]);
+
+  const isNextYear = React.useMemo(() => {
+    if (!termDetail?.maxYear) return true;
+    return periodYear < Number(termDetail?.maxYear);
+  }, [periodYear, termDetail?.maxYear]);
+
+  const isPreviousYear = React.useMemo(() => {
+    if (!termDetail?.minYear) return true;
+    return periodYear > Number(termDetail?.minYear);
+  }, [periodYear, termDetail?.minYear]);
 
   const handleYearChange = (year: number) => {
     setPeriodYear(year);
@@ -60,8 +70,12 @@ export const OSurveillanceTermCalendar = () => {
     <div className="space-y-2">
       <div className="flex items-center justify-between p-2 bg-green-100 rounded-[8px]">
         <AButton
+          aria-label="previous-year"
           variant="ghost"
-          className="text-primary p-0! hover:bg-transparent"
+          className={cn(
+            "text-primary p-0! hover:bg-transparent",
+            isPreviousYear ? "visible" : "invisible",
+          )}
           onClick={() => handleYearChange(periodYear - 1)}
         >
           <ArrowLeftIcon className="size-6" />
@@ -69,8 +83,12 @@ export const OSurveillanceTermCalendar = () => {
         </AButton>
         <Subtitle1 className="text-primary">{navigation.caption}</Subtitle1>
         <AButton
+          aria-label="next-year"
           variant="ghost"
-          className="text-primary p-0! hover:bg-transparent"
+          className={cn(
+            "text-primary p-0! hover:bg-transparent",
+            isNextYear ? "visible" : "invisible",
+          )}
           onClick={() => handleYearChange(periodYear + 1)}
         >
           <Subtitle1>{navigation.nextYear}</Subtitle1>

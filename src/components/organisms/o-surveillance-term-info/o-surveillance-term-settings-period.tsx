@@ -126,7 +126,7 @@ export const OSurveillanceTermSettingsPeriod = () => {
     }
 
     navigate({
-      pathname: ROUTES.DASHBOARD.UTILITY.SURVEILLANCE_INFO_SETTINGS,
+      pathname: ROUTES.DASHBOARD.UTILITY.SURVEILLANCE_INFO_SETTING,
       search: createSearchParams({
         pid: String(termDetail?.pointId),
         pgid: termDetail?.periodGroupId ?? "",

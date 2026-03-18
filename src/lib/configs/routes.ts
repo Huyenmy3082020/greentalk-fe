@@ -93,6 +93,9 @@ const SurveillanceInfoDetailPage = lazy(
 const SurveillanceTermInfoPage = lazy(
   () => import("@/app/dashboard/utility/surveillance-info-list/surveillance-term-info"),
 );
+const SurveillanceInfoSettingPage = lazy(
+  () => import("@/app/dashboard/utility/surveillance-info-list/surveillance-info-setting"),
+);
 const MonitoringControlSettingsPage = lazy(
   () => import("@/app/dashboard/utility/point-control-list/page"),
 );
@@ -214,8 +217,10 @@ export const ROUTES = {
       SURVEILLANCE_INFO_DETAIL: "/utility/surveillanceInfoList/surveillanceInfoDetail",
       SURVEILLANCE_TERM_INFO:
         "/utility/surveillanceInfoList/surveillanceInfoDetail/surveillanceTermInfo",
-      SURVEILLANCE_INFO_SETTINGS:
+      SURVEILLANCE_INFO_SETTING:
         "/utility/surveillanceInfoList/surveillanceInfoDetail/surveillanceTermInfo/surveillanceInfoSetting",
+      SURVEILLANCE_CONTROL:
+        "/utility/surveillanceInfoList/surveillanceInfoDetail/surveillanceTermInfo/surveillanceControl",
       POINT_CONTROL_LIST: "/utility/pointControlList",
       POINT_CONTROL_DETAIL: "/utility/pointControlList/pointControlDetail",
       DATABASE_CONSTRUCTION: "/utility/gtEditorFileLoader",
@@ -708,9 +713,31 @@ export const dashboardRouteConfig: RouteConfig[] = [
                 menuId: 999,
                 path: ROUTES.DASHBOARD.UTILITY.SURVEILLANCE_TERM_INFO,
                 title: "title.utility.surveillanceTermInfo",
+                // getTitle: () => {
+                //   return ""
+                // },
                 breadcrumbTitle: "breadcrumb.utility.surveillanceTermInfo",
                 showInSidebar: false,
                 component: SurveillanceTermInfoPage,
+                children: [
+                  {
+                    id: 99963,
+                    menuId: 999,
+                    title: "",
+                    breadcrumbTitle: "",
+                    path: ROUTES.DASHBOARD.UTILITY.SURVEILLANCE_INFO_SETTING,
+                    showInSidebar: false,
+                    component: SurveillanceInfoSettingPage,
+                  },
+                  {
+                    id: 99964,
+                    menuId: 999,
+                    title: "",
+                    breadcrumbTitle: "",
+                    path: ROUTES.DASHBOARD.UTILITY.SURVEILLANCE_CONTROL,
+                    showInSidebar: false,
+                  },
+                ],
               },
             ],
           },

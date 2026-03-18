@@ -1,4 +1,4 @@
-import { useNavigate } from "react-router";
+import { useTranslation } from "react-i18next";
 
 import { OSurveillanceTermBasicPopup } from "./o-surveillance-term-basic-popup";
 import { OSurveillanceTermCalendar } from "./o-surveillance-term-calendar";
@@ -6,12 +6,13 @@ import { OSurveillanceTermLegend } from "./o-surveillance-term-legend";
 import { useSurveillanceTermContext } from "./o-surveillance-term-provider";
 import { OSurveillanceTermSettings } from "./o-surveillance-term-settings";
 
+import { AAlertDialog } from "@/components/atoms/a-alert-dialog";
 import { AButton } from "@/components/atoms/a-button";
 import { APageLoading } from "@/components/atoms/a-loading";
 
 export const OSurveillanceTermInfo = () => {
-  const navigate = useNavigate();
-  const { isDetailLoading } = useSurveillanceTermContext();
+  const { t } = useTranslation("surveillance-term");
+  const { isDetailLoading, backConfirm, setBackConfirm, onBack } = useSurveillanceTermContext();
   if (isDetailLoading) return <APageLoading />;
   return (
     <div>
@@ -25,11 +26,19 @@ export const OSurveillanceTermInfo = () => {
         </div>
       </div>
       <div className="flex justify-end">
-        <AButton variant="outline" onClick={() => navigate(-1)}>
-          戻る
+        <AButton variant="outline" onClick={() => onBack(true)}>
+          {t("button.back", { ns: "common" })}
         </AButton>
       </div>
       <OSurveillanceTermBasicPopup />
+      <AAlertDialog
+        open={backConfirm}
+        onOpenChange={setBackConfirm}
+        title={t("message.notRegistered")}
+        cancelText={t("button.cancel", { ns: "common" })}
+        actionText={t("button.confirm", { ns: "common" })}
+        onAction={() => onBack(false)}
+      />
     </div>
   );
 };

@@ -1,12 +1,13 @@
 import { useQueryStates } from "nuqs";
 import React from "react";
+import { useNavigate } from "react-router";
 
 import { getSurveillanceTermBasicInfo } from "./o-surveillance-term.helper";
 
 import type { SurveillanceTermBasicFormData } from "./o-surveillance-term-basic-schema";
 import type { DateRange } from "react-day-picker";
 
-import { searchParams } from "@/lib/configs";
+import { ROUTES, searchParams, serializeUrl } from "@/lib/configs";
 import { useSurveillanceTermDetail } from "@/services/hooks";
 import {
   SurveillanceTermPeriod,
@@ -30,11 +31,15 @@ interface SurveillanceTermContextValue {
   periodRangeDate: DateRange | undefined;
   setPeriodRangeDate: React.Dispatch<React.SetStateAction<DateRange | undefined>>;
 
-  // ── Basic popup state ──
+  // ── Popup state ──
   basicInfo: SurveillanceTermBasicFormData | null;
   openBasicPopup: boolean;
   setOpenBasicPopup: (open: boolean) => void;
+  backConfirm: boolean;
+  setBackConfirm: React.Dispatch<React.SetStateAction<boolean>>;
   onBasicInfoChange: (info: SurveillanceTermBasicFormData) => void;
+
+  onBack: (check: boolean) => void;
 }
 
 const SurveillanceTermContext = React.createContext<SurveillanceTermContextValue | undefined>(
@@ -46,8 +51,10 @@ interface SurveillanceTermProviderProps {
 }
 
 export const OSurveillanceTermProvider = ({ children }: SurveillanceTermProviderProps) => {
+  const navigate = useNavigate();
   const [params] = useQueryStates(searchParams);
-  const [openBasicPopup, setOpenBasicPopup] = React.useState(false);
+  const [openBasicPopup, setOpenBasicPopup] = React.useState<boolean>(false);
+  const [backConfirm, setBackConfirm] = React.useState<boolean>(false);
   const [period, setPeriod] = React.useState<SurveillanceTermPeriodType>(
     SurveillanceTermPeriod.NORMAL,
   );
@@ -78,6 +85,21 @@ export const OSurveillanceTermProvider = ({ children }: SurveillanceTermProvider
     setBasicInfo(info);
   }, []);
 
+  const onBack = React.useCallback(
+    (check: boolean) => {
+      if (check && !termDetail?.periodGroupId) {
+        setBackConfirm(true);
+        return;
+      }
+      navigate(
+        serializeUrl(ROUTES.DASHBOARD.UTILITY.SURVEILLANCE_INFO_DETAIL, {
+          pid: params?.pid,
+        }),
+      );
+    },
+    [termDetail?.periodGroupId, params, navigate],
+  );
+
   React.useEffect(() => {
     if (termDetail?.periodGroupId || isDetailLoading) return;
     setOpenBasicPopup(true);
@@ -102,6 +124,9 @@ export const OSurveillanceTermProvider = ({ children }: SurveillanceTermProvider
       surveillanceType,
       setOpenBasicPopup,
       onBasicInfoChange,
+      onBack,
+      backConfirm,
+      setBackConfirm,
     }),
     [
       period,
@@ -116,6 +141,9 @@ export const OSurveillanceTermProvider = ({ children }: SurveillanceTermProvider
       openBasicPopup,
       surveillanceType,
       onBasicInfoChange,
+      onBack,
+      backConfirm,
+      setBackConfirm,
     ],
   );
 

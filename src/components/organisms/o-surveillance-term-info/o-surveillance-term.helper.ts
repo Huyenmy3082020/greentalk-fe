@@ -2,16 +2,32 @@ import type { SurveillanceTermBasicFormData } from "./o-surveillance-term-basic-
 import type { ASelectOption } from "@/components/atoms/a-select";
 import type { TFunction } from "i18next";
 
+import { getSearchParamValue } from "@/lib/configs";
 import {
   ScheduleCycle,
+  SurveillanceTermPeriod,
   SurveillanceTermType,
   type ScheduleCycleType,
   type SurveillanceTermDemandAverage,
   type SurveillanceTermDetail,
+  type SurveillanceTermPeriodType,
   type SurveillanceTermPointInfo,
   type SurveillanceTermTypeType,
   type SurveillanceTermUnit,
 } from "@/types";
+
+export const getSurveillanceTermPageTitle = (ctx: Location): string => {
+  const suType = getSearchParamValue(ctx.search, "suType");
+  const pageTitleMap: Record<SurveillanceTermTypeType, string> = {
+    [SurveillanceTermType.DEMAND]: "modal.basicInfo.title.demand",
+    [SurveillanceTermType.SCHEDULE_CYCLE]: "modal.basicInfo.title.scheduleCycle",
+    [SurveillanceTermType.LIMIT]: "modal.basicInfo.title.limit",
+  };
+  const surveillanceTermType = Number(
+    suType ?? SurveillanceTermType.DEMAND,
+  ) as SurveillanceTermTypeType;
+  return pageTitleMap[surveillanceTermType];
+};
 
 export const getSurveillanceTermBasicPopupTitle = (
   t: TFunction,
@@ -128,4 +144,31 @@ export const getSurveillanceTermCycleOptions = (
       ns: "common",
     }),
   }));
+};
+
+export const getSurveillanceTermMonitoringPeriod = (
+  t: TFunction,
+  type: SurveillanceTermPeriodType,
+) => {
+  const typeMap: Record<SurveillanceTermPeriodType, string> = {
+    [SurveillanceTermPeriod.NORMAL]: t("table.normal"),
+    [SurveillanceTermPeriod.SPECIAL]: t("table.special"),
+  };
+  return typeMap[type];
+};
+
+export const formatSurveillanceTermMonitoringPeriod = (
+  startDate: string, // "0213"
+  endDate: string, // "0313"
+  t: TFunction,
+): string => {
+  const startMM = startDate.substring(0, 2);
+  const startDD = startDate.substring(2, 4);
+  const endMM = endDate.substring(0, 2);
+  const endDD = endDate.substring(2, 4);
+
+  const fmt = (mm: string, dd: string) =>
+    `${t("table.monthBefore")}${mm}${t("table.monthAfter")}${t("table.dayBefore")}${dd}${t("table.dayAfter")}`;
+
+  return `${fmt(startMM, startDD)} ${t("table.between")} ${fmt(endMM, endDD)}`;
 };

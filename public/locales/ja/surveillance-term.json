@@ -13,6 +13,7 @@
   "basicTitle": "監視基本情報",
   "periodDateTitle": "監視期間設定",
   "surveillancePeriodTitle": "登録済み監視期間一覧",
+  "monthCaption": "監視期間カレンダー{{year}}年",
   "field": {
     "surName": "監視名称",
     "scheduleCycleType": "監視種別",
@@ -31,7 +32,16 @@
   },
   "table": {
     "type": "種別",
-    "period": "期間"
+    "period": "期間",
+    "normal": "通常",
+    "special": "特殊",
+    "monthBefore": "",
+    "monthAfter": "月",
+    "dayBefore": "",
+    "dayAfter": "日",
+    "between": "～",
+    "yearBefore": "",
+    "yearAfter": "年"
   },
   "button": {
     "controlSetting": "制御設定",
@@ -45,12 +55,13 @@
     }
   },
   "message": {
+    "notSelectedPeriod": "監視期間が選択されていません。",
     "notRegistered": "期間登録を行わない場合、監視情報も登録されません。",
     "wrnRegist": "監視名称が入力されていません。",
     "infRegist": "監視が登録された場合、サイクルの変更が出来なくなります。よろしいですか？",
-    "surNameMaxOver": "監視名称が30文字を超えています。",
     "resetupSuccess": "監視基本情報を更新しました。",
-    "alertPeriodReversal": "特殊期間の年跨ぎ設定は出来ません。"
+    "alertPeriodReversal": "特殊期間の年跨ぎ設定は出来ません。",
+    "alertCheckDelete": "{{value}}の監視期間を削除します。\nよろしいですか？"
   },
   "legends": {
     "legend": "凡例",

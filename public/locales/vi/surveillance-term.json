@@ -13,6 +13,7 @@
   "basicTitle": "Thông tin cơ bản của giám sát",
   "periodDateTitle": "Thiết lập thời gian giám sát",
   "surveillancePeriodTitle": "Danh sách khoảng thời gian giám sát đã đăng ký",
+  "monthCaption": "Lịch giám sát {{year}}",
   "field": {
     "surName": "Tên giám sát",
     "scheduleCycleType": "Loại giám sát",
@@ -31,7 +32,16 @@
   },
   "table": {
     "type": "Loại",
-    "period": "Khoảng thời gian"
+    "period": "Khoảng thời gian",
+    "normal": "Thông thường",
+    "special": "Đặc biệt",
+    "monthBefore": "Tháng ",
+    "monthAfter": "",
+    "dayBefore": "Ngày ",
+    "dayAfter": "",
+    "between": "～",
+    "yearBefore": "Năm ",
+    "yearAfter": ""
   },
   "button": {
     "controlSetting": "Thiết lập điều khiển",
@@ -45,12 +55,13 @@
     }
   },
   "message": {
-    "notRegistered": "Nếu không đăng ký kỳ hạn, thông tin giám sát cũng sẽ không được đăng ký.",
+    "notSelectedPeriod": "Chưa chọn kỳ giám sát.",
+    "notRegistered": "Nếu không đăng ký kỳ giám sát, thông tin giám sát cũng sẽ không được lưu.",
     "wrnRegist": "Tên giám sát chưa được nhập.",
     "infRegist": "Sau khi đăng ký giám sát, không thể thay đổi chu kỳ. Bạn có chắc không?",
-    "surNameMaxOver": "Tên giám sát vượt quá 30 ký tự.",
     "resetupSuccess": "Thông tin cơ bản giám sát đã được cập nhật.",
-    "alertPeriodReversal": "Không thể ấn định một khoảng thời gian đặc biệt kéo dài nhiều năm."
+    "alertPeriodReversal": "Không thể ấn định một khoảng thời gian đặc biệt kéo dài nhiều năm.",
+    "alertCheckDelete": "Bạn có chắc chắn muốn xóa kỳ giám sát {{value}} không?"
   },
   "legends": {
     "legend": "Chú giải",

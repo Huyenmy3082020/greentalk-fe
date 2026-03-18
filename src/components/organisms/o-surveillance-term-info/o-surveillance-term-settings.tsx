@@ -1,4 +1,4 @@
-import { OSurveillanceTermRegisteredTable } from "./o-surveillance-term-registered-table";
+import { OSurveillanceTermMonitoringTable } from "./o-surveillance-term-monitoring-table";
 import { OSurveillanceTermSettingsBasic } from "./o-surveillance-term-settings-basic";
 import { OSurveillanceTermSettingsPeriod } from "./o-surveillance-term-settings-period";
 
@@ -8,7 +8,7 @@ export const OSurveillanceTermSettings = () => {
       <OSurveillanceTermSettingsBasic />
       <OSurveillanceTermSettingsPeriod />
       <div className="max-2xl:col-span-2">
-        <OSurveillanceTermRegisteredTable />
+        <OSurveillanceTermMonitoringTable />
       </div>
     </div>
   );

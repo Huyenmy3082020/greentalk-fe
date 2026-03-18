@@ -9,6 +9,10 @@ export type ValueOf<T> = T[keyof T];
 
 export type ID = string | number;
 
+export type RouteTitleContext = {
+  pathname: string;
+  search: string;
+};
 export interface RouteConfig {
   /**
    * Unique identifier of the route.
@@ -49,7 +53,8 @@ export interface RouteConfig {
    * Optional dynamic breadcrumb title resolver.
    * Useful when the same path needs different breadcrumb titles based on query params.
    */
-  getBreadcrumbTitle?: (ctx: { pathname: string; search: string }) => string;
+  getBreadcrumbTitle?: (ctx: RouteTitleContext) => string;
+  getTitle?: (ctx: RouteTitleContext) => string;
   /**
    * Optional icon displayed in the sidebar.
    * Usually defined at the parent (group) level.
