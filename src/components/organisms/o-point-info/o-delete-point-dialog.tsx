@@ -1,8 +1,11 @@
+import { useShallow } from "zustand/shallow";
+
 import type { PointInfo } from "@/types";
 import type { Row } from "@tanstack/react-table";
 
 import { MConfirmDeleteDialog } from "@/components/molecules/m-dialog/m-confirm-delete-dialog";
 import { usePointInfoMutations } from "@/services/hooks";
+import { usePointSelectStore } from "@/stores";
 
 interface ODeletePointDialogProps {
   open?: boolean;
@@ -18,12 +21,25 @@ export const ODeletePointDialog = ({
   onSuccess,
 }: ODeletePointDialogProps) => {
   const { remove, isDeleting } = usePointInfoMutations();
+  const { removeDeletedPoints } = usePointSelectStore(
+    useShallow((state) => ({
+      removeDeletedPoints: state.removeDeletedPoints,
+    })),
+  );
 
   const handleDeletePoint = async () => {
     if (!points.length) return;
-    await remove(points.map((p) => String(p.pointId)));
-    onSuccess?.();
-    onOpenChange?.(false);
+    const deletedPointIds = points.map((p) => String(p.pointId));
+    await remove(
+      points.map((p) => String(p.pointId)),
+      {
+        onSuccess: () => {
+          removeDeletedPoints(deletedPointIds);
+          onSuccess?.();
+          onOpenChange?.(false);
+        },
+      },
+    );
   };
 
   return (

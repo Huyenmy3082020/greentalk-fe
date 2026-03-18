@@ -98,6 +98,30 @@ export const usePointSelectStore = create<PointSelectStore>()(
         });
       },
 
+      removeDeletedPoints: (deletedPointIds: string[]) => {
+        if (deletedPointIds.length === 0) return;
+
+        const deletedSet = new Set(deletedPointIds);
+
+        set((state) => {
+          for (const screenId of Object.keys(state.pointsByScreen)) {
+            const screen = state.pointsByScreen[screenId as unknown as MenuIdType];
+            if (!screen?.selectedPoints) continue;
+
+            screen.selectedPoints = screen.selectedPoints.filter(
+              (p) => !deletedSet.has(String(p.pointId)),
+            );
+          }
+
+          if (state.currentScreenId) {
+            const currentScreen = state.pointsByScreen[state.currentScreenId];
+            if (currentScreen) {
+              state.selectedPoints = currentScreen.selectedPoints;
+            }
+          }
+        });
+      },
+
       setSelectedDate: (selectedDate) => {
         set((state) => {
           state.selectedDate = selectedDate;

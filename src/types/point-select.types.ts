@@ -55,6 +55,7 @@ export type PointSelectActions = {
   setSelectedDate: (selectedDate?: Date) => void;
   setRadioValue: (value: string) => void;
   setGroupId: (groupId?: number) => void;
+  removeDeletedPoints: (deletedPointIds: string[]) => void;
 };
 
 export type PointSelectStore = PointSelectState & PointSelectActions;
