@@ -121,6 +121,7 @@ export const OPointControlDetail = () => {
       <div className="min-w-0 overflow-x-auto">
         <OPointControlDetailSettingTable
           data={pointInfo?.controlDetailResponseList ?? []}
+          pointId={pointInfo?.pointId ?? NaN}
           onDelete={handleDeleteSetting}
           onBulkDelete={handleBulkDeleteSettings}
           onConfirmPriority={confirmPriority}

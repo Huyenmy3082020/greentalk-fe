@@ -28,6 +28,7 @@ interface OPointControlDetailSettingTableProps {
   isConfirmingPriority?: boolean;
   selectPointControlSetting: ISelectPointControlSetting;
   setSelectPointControlSetting: React.Dispatch<React.SetStateAction<ISelectPointControlSetting>>;
+  pointId: number;
 }
 
 /**
@@ -45,6 +46,7 @@ export const OPointControlDetailSettingTable = ({
   isConfirmingPriority = false,
   selectPointControlSetting,
   setSelectPointControlSetting,
+  pointId,
 }: OPointControlDetailSettingTableProps) => {
   const { t } = useTranslation("control-detail");
   const [orderedData, setOrderedData] = React.useState<ControlSettingRow[]>(data);
@@ -148,20 +150,9 @@ export const OPointControlDetailSettingTable = ({
    * @returns {void}
    */
   const handleConfirmPriority = () => {
-    const payload = orderedData.map((row, index) => ({
-      settingId: row.controlPointId,
-      monitorType: row.surveillanceType,
-      monitorName: row.surveillanceName,
-      newPriority: index + 1,
-    }));
-
-    console.log("===== 制御設定 優先度確定 =====");
-    console.log("Payload to submit:", JSON.stringify(payload, null, 2));
-    console.table(payload);
-
     const periodGroupIds = orderedData.map((row) => Number(row.periodGroupId));
     onConfirmPriority?.({
-      controlPointId: Number(selectPointControlSetting.controlPointId),
+      controlPointId: pointId,
       periodGroupIds,
     });
   };
