@@ -3,6 +3,7 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { pointControlDetailService } from "../api/point-control-detail.service";
 
 import type { ApiResponse, AppError } from "@/types";
+import type { i18n } from "i18next";
 
 import { QUERY_KEYS } from "@/lib/configs";
 import { handleError } from "@/lib/error-handler";
@@ -30,14 +31,27 @@ export function useControlDetailQuery(pointId: string) {
 
 /**
  * Description: Hook to fetch monitoring control information list.
- * @param {string} pointId - The point ID to fetch monitoring data for.
+ * @param {number} controlPointIdBase - The point ID to fetch monitoring data for.
  * @returns {object} - Query result with data array, loading state, and refetch.
  */
-export function useControlMonitoringQuery(pointId: string) {
+export function useControlMonitoringQuery(
+  controlPointIdBase: number,
+  surveillanceType: number,
+  periodGroupId: number,
+  i18n: i18n,
+) {
   const query = useQuery({
-    queryKey: QUERY_KEYS.POINT_CONTROL.GET_MONITORING(pointId),
-    queryFn: () => pointControlDetailService.getMonitoring(pointId),
-    enabled: !!pointId,
+    queryKey: [
+      ...QUERY_KEYS.POINT_CONTROL.GET_MONITORING(
+        controlPointIdBase,
+        surveillanceType,
+        periodGroupId,
+      ),
+      i18n?.language,
+    ],
+    queryFn: () =>
+      pointControlDetailService.getMonitoring(controlPointIdBase, surveillanceType, periodGroupId),
+    enabled: !!controlPointIdBase,
   });
   return {
     data: query.data ?? [],

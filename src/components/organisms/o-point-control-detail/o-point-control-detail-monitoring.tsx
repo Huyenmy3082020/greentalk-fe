@@ -1,7 +1,7 @@
 import React from "react";
 import { useTranslation } from "react-i18next";
 
-import type { ControlMonitoringRow } from "@/types";
+import type { ControlMonitoringRow, ControlMonitoringSetting } from "@/types";
 import type { ColumnDef } from "@tanstack/react-table";
 
 import { ATable, ATableColumnHeader } from "@/components/atoms/a-table";
@@ -9,16 +9,26 @@ import { Body2, H6 } from "@/components/atoms/a-typography";
 import { useTable } from "@/hooks/use-table";
 import { EMPTY_DATA } from "@/lib/constants";
 
+/**
+ * Description: Maps header keys (col2-col5) to their corresponding data accessor keys.
+ */
+const HEADER_ACCESSOR_MAP: Record<string, keyof ControlMonitoringRow> = {
+  col2: "alertValue1",
+  col3: "alertRestorationValue1",
+  col4: "alertValue2",
+  col5: "alertRestorationValue2",
+};
+
 interface OPointControlDetailMonitoringProps {
-  data: ControlMonitoringRow[];
+  data: ControlMonitoringSetting[];
   totalCount?: number;
   currentCount?: number;
 }
 
 /**
  * Description: Section 2 — Monitoring Control Information table (監視制御情報).
- * Displays a table with time range and limit values using ATable pattern,
- * or an empty state message when no data is available.
+ * Renders dynamic columns based on the header object from backend.
+ * Only columns with non-null header values are displayed.
  * @param {OPointControlDetailMonitoringProps} props - Component props containing monitoring data and counts.
  * @returns {JSX.Element} - The rendered monitoring control information table.
  */
@@ -30,82 +40,52 @@ export const OPointControlDetailMonitoring = ({
   const { t } = useTranslation("control-detail");
 
   const hasData = data.length > 0;
+  const dataHeader = hasData ? data[0].header : null;
+  const dataRows = hasData ? data[0].surveillanceList : [];
 
-  const columns = React.useMemo<ColumnDef<ControlMonitoringRow>[]>(
-    () => [
-      {
+  const columns = React.useMemo<ColumnDef<ControlMonitoringRow>[]>(() => {
+    const result: ColumnDef<ControlMonitoringRow>[] = [];
+
+    if (dataHeader?.col1) {
+      result.push({
         accessorKey: "timeRange",
         minSize: 160,
-        header: ({ column }) => <ATableColumnHeader column={column} label={t("monitoring.time")} />,
+        header: ({ column }) => <ATableColumnHeader column={column} label={dataHeader.col1} />,
         cell: ({ row }) => (
           <Body2 className="text-foreground">
-            {row.original.timeStart + " - " + row.original.timeEnd || EMPTY_DATA}
+            {row.original.timeStart && row.original.timeEnd
+              ? `${row.original.timeStart} - ${row.original.timeEnd}`
+              : EMPTY_DATA}
           </Body2>
         ),
         enableColumnFilter: false,
         enableHiding: false,
-      },
-      {
-        accessorKey: "alertValue1",
+      });
+    }
+
+    for (const [colKey, accessorKey] of Object.entries(HEADER_ACCESSOR_MAP)) {
+      const headerLabel = dataHeader?.[colKey as keyof typeof dataHeader];
+      if (!headerLabel) continue;
+
+      result.push({
+        accessorKey,
         minSize: 100,
-        header: ({ column }) => (
-          <ATableColumnHeader column={column} label={t("monitoring.upperOccurrence")} />
-        ),
+        header: ({ column }) => <ATableColumnHeader column={column} label={headerLabel} />,
         cell: ({ row }) => (
-          <Body2 className="text-foreground">{row.original.alertValue1 || EMPTY_DATA}</Body2>
+          <Body2 className="text-foreground">{row.original[accessorKey] || EMPTY_DATA}</Body2>
         ),
         enableColumnFilter: false,
         enableHiding: false,
-      },
-      {
-        accessorKey: "alertRestorationValue1",
-        minSize: 100,
-        header: ({ column }) => (
-          <ATableColumnHeader column={column} label={t("monitoring.upperRecovery")} />
-        ),
-        cell: ({ row }) => (
-          <Body2 className="text-foreground">
-            {row.original.alertRestorationValue1 || EMPTY_DATA}
-          </Body2>
-        ),
-        enableColumnFilter: false,
-        enableHiding: false,
-      },
-      {
-        accessorKey: "alertValue2",
-        minSize: 100,
-        header: ({ column }) => (
-          <ATableColumnHeader column={column} label={t("monitoring.lowerOccurrence")} />
-        ),
-        cell: ({ row }) => (
-          <Body2 className="text-foreground">{row.original.alertValue2 || EMPTY_DATA}</Body2>
-        ),
-        enableColumnFilter: false,
-        enableHiding: false,
-      },
-      {
-        accessorKey: "alertRestorationValue2",
-        minSize: 100,
-        header: ({ column }) => (
-          <ATableColumnHeader column={column} label={t("monitoring.lowerRecovery")} />
-        ),
-        cell: ({ row }) => (
-          <Body2 className="text-foreground">
-            {row.original.alertRestorationValue2 || EMPTY_DATA}
-          </Body2>
-        ),
-        enableColumnFilter: false,
-        enableHiding: false,
-      },
-    ],
-    [t],
-  );
+      });
+    }
+
+    return result;
+  }, [dataHeader]);
 
   const { table } = useTable<ControlMonitoringRow>({
-    data,
+    data: dataRows,
     columns,
     pageCount: 1,
-    // getRowId: (row) => row.id,
     shallow: false,
     clearOnDefault: true,
     defaultColumn: {

@@ -2,6 +2,7 @@ import { useTranslation } from "react-i18next";
 import { useNavigate, useSearchParams } from "react-router";
 
 import { OPointControlDetailInfo } from "./o-point-control-detail-info";
+import { OPointControlDetailMonitoring } from "./o-point-control-detail-monitoring";
 import { OPointControlDetailSettingTable } from "./o-point-control-detail-setting-table";
 
 import type { MInfoCardRow } from "@/components/molecules/m-info-card";
@@ -10,7 +11,11 @@ import type { ControlDetailPoint } from "@/types";
 import { Button } from "@/components/ui/button";
 import { ROUTES } from "@/lib/configs";
 import { EMPTY_DATA } from "@/lib/constants";
-import { useControlDetailMutations, useControlDetailQuery } from "@/services/hooks";
+import {
+  useControlDetailMutations,
+  useControlDetailQuery,
+  useControlMonitoringQuery,
+} from "@/services/hooks";
 
 /**
  * Description: Mock data for the control detail screen.
@@ -42,71 +47,6 @@ const MOCK_POINT_INFO: ControlDetailPoint = {
   ],
 };
 
-// const MOCK_MONITORING_DATA: ControlMonitoringRow[] = [
-//   {
-//     id: "1",
-//     timeRange: "00-00 ～ 24-00",
-//     upperOccurrence: "ON",
-//     upperRecovery: "ー",
-//     lowerOccurrence: "ー",
-//     lowerRecovery: "ー",
-//   },
-//   {
-//     id: "2",
-//     timeRange: "00-00 ～ 24-00",
-//     upperOccurrence: "ON",
-//     upperRecovery: "ー",
-//     lowerOccurrence: "ー",
-//     lowerRecovery: "ー",
-//   },
-//   {
-//     id: "3",
-//     timeRange: "00-00 ～ 24-00",
-//     upperOccurrence: "ON",
-//     upperRecovery: "ー",
-//     lowerOccurrence: "ー",
-//     lowerRecovery: "ー",
-//   },
-// ];
-
-// const MOCK_SETTING_DATA: ControlSettingRow[] = [
-//   {
-//     id: "1",
-//     monitorType: "1",
-//     monitorName: "テスト３１",
-//     controlContent: "ー",
-//     priority: 1,
-//   },
-//   {
-//     id: "2",
-//     monitorType: "2",
-//     monitorName: "テスト３2",
-//     controlContent: "ー",
-//     priority: 2,
-//   },
-//   {
-//     id: "3",
-//     monitorType: "3",
-//     monitorName: "テスト３3",
-//     controlContent: "ー",
-//     priority: 3,
-//   },
-//   {
-//     id: "4",
-//     monitorType: "4",
-//     monitorName: "テスト３4",
-//     controlContent: "ー",
-//     priority: 4,
-//   },
-//   {
-//     id: "5",
-//     monitorType: "5",
-//     monitorName: "テスト３5",
-//     controlContent: "ー",
-//     priority: 5,
-//   },
-// ];
-
 /**
  * Description: Main container for the Control Detail Screen (制御詳細画面).
  * Integrates custom hooks for data fetching and mutations.
@@ -115,13 +55,15 @@ const MOCK_POINT_INFO: ControlDetailPoint = {
  */
 export const OPointControlDetail = () => {
   const { t } = useTranslation("control-detail");
+  const { i18n } = useTranslation();
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
   const pointId = searchParams.get("pid") ?? "";
 
   const detailQuery = useControlDetailQuery(pointId);
-  // const monitoringQuery = useControlMonitoringQuery(pointId);
+  const monitoringQuery = useControlMonitoringQuery(13, 3, Number("12"), i18n);
   // const settingsQuery = useControlSettingsQuery(pointId);
+  console.log(monitoringQuery.data);
 
   const {
     deleteSetting,
@@ -132,8 +74,6 @@ export const OPointControlDetail = () => {
   } = useControlDetailMutations(pointId);
 
   const pointInfo = detailQuery.data ?? MOCK_POINT_INFO;
-  // const monitoringData =
-  // monitoringQuery.data.length > 0 ? monitoringQuery.data : MOCK_MONITORING_DATA;
   // const settingsData = settingsQuery.data.length > 0 ? settingsQuery.data : MOCK_SETTING_DATA;
 
   const rows: MInfoCardRow[] = [
@@ -154,9 +94,13 @@ export const OPointControlDetail = () => {
         <div className="w-full md:w-[320px] md:shrink-0 lg:w-[42%]">
           <OPointControlDetailInfo rows={rows} title={t("pointInfo.title")} />
         </div>
-        {/* <div className="min-w-0 flex-1">
-          <OPointControlDetailMonitoring data={pointInfo.controlDetailResponseList} totalCount={9} currentCount={12} />
-        </div> */}
+        <div className="min-w-0 flex-1">
+          <OPointControlDetailMonitoring
+            data={monitoringQuery.data}
+            totalCount={9}
+            currentCount={12}
+          />
+        </div>
       </div>
 
       {/* Row 2: Setting list table */}

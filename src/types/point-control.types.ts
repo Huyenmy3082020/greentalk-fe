@@ -4,8 +4,13 @@ export type ControlListPoint = {
   pointName: string;
   surveillance: string;
   controlValue: string;
-  surveillancePointId?: string;
+  surveillancePointId?: string | null;
   authorityFlag: "0" | "1";
+};
+
+export type ControlGroup = {
+  id: number;
+  name: string;
 };
 
 // export interface ControlDetailPoint {
@@ -33,6 +38,17 @@ export interface ControlSettingRow {
   controlPointId: string;
   authorityFlag: string;
   controlPointIdBase: number;
+}
+
+export interface ControlMonitoringSetting {
+  header: {
+    col1: string;
+    col2: string;
+    col3: string;
+    col4: string;
+    col5: string;
+  };
+  surveillanceList: ControlMonitoringRow[];
 }
 
 export interface ControlMonitoringRow {

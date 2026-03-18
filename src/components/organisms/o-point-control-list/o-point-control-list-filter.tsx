@@ -49,6 +49,7 @@ export const OPointControlListFilter: React.FC<OPointControlListFilterProps> = (
         selected={value}
         onChange={onChange}
         className="col-span-4 w-full"
+        maxDisplayed={100}
       />
     </MCardFilter>
   );

@@ -42,9 +42,14 @@ export const API_ENDPOINTS = {
     UPDATE: `/point/update`,
   },
   POINT_CONTROL: {
-    GET_LIST: "/point-control/list",
+    GET_LIST: (queryParam: string) =>
+      `/control/point-control-list${queryParam ? `?${queryParam}` : ""}`,
     GET_DETAIL: (pointId: string) => `/control/control-detail-info?pointId=${pointId}`,
-    GET_MONITORING: (pointId: string) => `/point-control/monitoring/${pointId}`,
+    GET_PRIORITY_DETAIL: `/control/priority-control-settings`,
+    // GET_POINT_CONTROL_LIST: `/control/point-control-list`,
+    GET_GROUP_CONTROL_LIST: `/control/group-control-list`,
+    GET_MONITORING: (controlPointIdBase: number, surveillanceType: number, periodGroupId: number) =>
+      `/control/monitoring-control-info?controlPointIdBase=${controlPointIdBase}&surveillanceType=${surveillanceType}&periodGroupId=${periodGroupId}`,
     GET_SETTINGS: (pointId: string) => `/point-control/settings/${pointId}`,
     DELETE_SETTING: (settingId: string) => `/point-control/settings/delete/${settingId}`,
     BULK_DELETE_SETTINGS: "/point-control/settings/bulk-delete",

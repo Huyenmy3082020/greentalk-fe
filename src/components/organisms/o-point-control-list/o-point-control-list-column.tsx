@@ -45,21 +45,16 @@ export function getOPointControlListColumn({
 
       header: ({ column }) => <ATableColumnHeader column={column} label={t("pointName")} />,
       cell: ({ row }) => {
-        const { pointName, pointId, authorityFlag } = row.original;
-
         return (
           <div className="flex justify-between items-center">
-            <span>{pointName ?? TABLE_CONFIG.cellEmpty}</span>
-
-            {authorityFlag === "1" && (
-              <Link
-                to={serializeUrl(ROUTES.DASHBOARD.UTILITY.POINT_CONTROL_DETAIL, {
-                  pid: pointId,
-                })}
-              >
-                <SquarePenIcon className="size-5 text-primary" />
-              </Link>
-            )}
+            <span>{row.original.pointName ?? TABLE_CONFIG.cellEmpty}</span>
+            <Link
+              to={serializeUrl(ROUTES.DASHBOARD.UTILITY.POINT_CONTROL_DETAIL, {
+                pid: row.original.pointId,
+              })}
+            >
+              <SquarePenIcon className="size-5 text-primary" />
+            </Link>
           </div>
         );
       },
@@ -72,7 +67,26 @@ export function getOPointControlListColumn({
       size: 180,
       minSize: 180,
       header: ({ column }) => <ATableColumnHeader column={column} label={t("surveillance")} />,
-      cell: ({ row }) => row.original.surveillance ?? TABLE_CONFIG.cellEmpty,
+      // cell: ({ row }) => row.original.surveillance ?? TABLE_CONFIG.cellEmpty,
+      cell: ({ row }) => {
+        const { pointId, authorityFlag } = row.original;
+
+        return (
+          <div className="flex justify-between items-center">
+            <span>{row.original.surveillance ?? TABLE_CONFIG.cellEmpty}</span>
+
+            {authorityFlag === "1" && (
+              <Link
+                to={serializeUrl(ROUTES.DASHBOARD.UTILITY.SURVEILLANCE_INFO_DETAIL, {
+                  pid: pointId,
+                })}
+              >
+                <SquarePenIcon className="size-5 text-primary" />
+              </Link>
+            )}
+          </div>
+        );
+      },
       enableColumnFilter: false,
       enableHiding: false,
     },

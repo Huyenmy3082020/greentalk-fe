@@ -105,9 +105,11 @@ export const QUERY_KEYS = {
     GET_DETAIL: (pointInfoId: string) => ["point-info", "detail", pointInfoId] as const,
   },
   POINT_CONTROL: {
-    GET_LIST: ["point-control", "lists"] as const,
+    GET_LIST: (groupId: string) => ["point-control", "lists", groupId] as const,
+    GET_GROUP_CONTROL_LIST: ["point-control", "group-lists"] as const,
     GET_DETAIL: (pointId: string) => ["point-control", "detail", pointId] as const,
-    GET_MONITORING: (pointId: string) => ["point-control", "monitoring", pointId] as const,
+    GET_MONITORING: (controlPointIdBase: number, surveillanceType: number, periodGroupId: number) =>
+      ["point-control", "monitoring", controlPointIdBase, surveillanceType, periodGroupId] as const,
     GET_SETTINGS: (pointId: string) => ["point-control", "settings", pointId] as const,
   },
   SURVEILLANCE_INFO: {
