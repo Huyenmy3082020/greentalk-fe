@@ -51,7 +51,7 @@ export const OGraphicTemplateBaseInfo = ({ templateId }: { templateId: string })
         </OGraphicTemplateFormRow>
 
         <OGraphicTemplateFormRow label={t("templateEdit.imageSize")} showDivider={false}>
-          <div className="flex flex-1 gap-4 items-center">
+          <div className="flex flex-1 gap-4 items-center flex-wrap">
             <div>
               <Controller
                 name="imageSizeMode"
@@ -62,7 +62,7 @@ export const OGraphicTemplateBaseInfo = ({ templateId }: { templateId: string })
                       value={field.value}
                       onValueChange={field.onChange}
                       items={imageSizeModeOptions(t)}
-                      className="flex gap-12"
+                      className="flex gap-4                                                                                  xl:gap-12"
                     />
                   </AField>
                 )}

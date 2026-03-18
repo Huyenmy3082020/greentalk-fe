@@ -35,7 +35,7 @@
       "templateNameMaxLength": "テンプレート名称は60文字以内で入力してください。",
       "templateNameProhibition": "テンプレート名称に禁則文字が混入しています。",
       "normalImageRequired": "正常画像が未設定です。",
-      "fileError": "ファイルの拡張子が不正です。：{0}",
+      "fileError": "ファイルの拡張子が不正です",
       "imageLength": "画像サイズは4桁までの半角数字を入力してください。"
     }
   }

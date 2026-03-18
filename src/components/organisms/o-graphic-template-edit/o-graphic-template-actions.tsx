@@ -6,9 +6,10 @@ import { ROUTES } from "@/lib/configs";
 
 interface Props {
   isUpdate: boolean;
+  isLoading: boolean;
 }
 
-export const OGraphicTemplateEditActions = ({ isUpdate }: Props) => {
+export const OGraphicTemplateEditActions = ({ isUpdate, isLoading }: Props) => {
   const { t } = useTranslation("point-group");
   const navigate = useNavigate();
   return (
@@ -23,8 +24,8 @@ export const OGraphicTemplateEditActions = ({ isUpdate }: Props) => {
       >
         {t("common:button.backToList")}
       </AButton>
-      <AButton type="submit" className="w-[154px]">
-        {isUpdate ? t("common:button.update") : t("common:button.register")}
+      <AButton loading={isLoading} type="submit" className="w-[154px]">
+        {isUpdate ? t("common:button.register") : t("common:button.register")}
       </AButton>
     </div>
   );

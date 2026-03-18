@@ -35,7 +35,7 @@
       "templateNameMaxLength": "Template Name must not exceed 60 characters",
       "templateNameProhibition": "Template Name contains prohibited characters ",
       "normalImageRequired": "Normal image is required",
-      "fileError": "File extension is incorrect:{0}",
+      "fileError": "File extension is incorrect",
       "imageLength": "Please enter a half-width number up to 4 digits for the image size "
     }
   }

@@ -42,37 +42,39 @@ export const OGroupPointConnectFilter = ({
     });
   };
   return (
-    <div className="grid grid-cols-[1fr_1fr_auto] items-end gap-4">
+    <div className="flex justify-between items-end gap-4">
       {/* Point type */}
-      <AInput
-        id="type"
-        label={t("groupConnect.label.pointName")}
-        value={valueFilter.pointName}
-        onChange={(e) =>
-          setValueFilter({
-            ...valueFilter,
-            pointName: e.target.value,
-          })
-        }
-        clearable
-        placeholder={t("groupConnect.label.pointName")}
-      />
+      <div className="flex-1 grid grid-cols-2 gap-4">
+        <AInput
+          id="type"
+          label={t("groupConnect.label.pointName")}
+          value={valueFilter.pointName}
+          onChange={(e) =>
+            setValueFilter({
+              ...valueFilter,
+              pointName: e.target.value,
+            })
+          }
+          clearable
+          placeholder={t("groupConnect.label.pointName")}
+        />
 
-      {/* Unit */}
-      <ASelect
-        id="unit"
-        label={t("groupConnect.label.dataType")}
-        clearable
-        options={formatDataTypeList}
-        value={valueFilter.dataTypeNumber}
-        onChange={(value) => {
-          setValueFilter({
-            ...valueFilter,
-            dataTypeNumber: value ? +value : undefined,
-          });
-        }}
-        placeholder={t("groupConnect.label.dataType")}
-      />
+        {/* Unit */}
+        <ASelect
+          id="unit"
+          label={t("groupConnect.label.dataType")}
+          clearable
+          options={formatDataTypeList}
+          value={valueFilter.dataTypeNumber}
+          onChange={(value) => {
+            setValueFilter({
+              ...valueFilter,
+              dataTypeNumber: value ? +value : undefined,
+            });
+          }}
+          placeholder={t("groupConnect.label.dataType")}
+        />
+      </div>
 
       {/* Search button */}
       <AButton size={"lg"} onClick={handleFilter} className=" px-5">

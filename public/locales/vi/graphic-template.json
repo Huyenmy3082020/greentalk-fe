@@ -35,7 +35,7 @@
       "templateNameMaxLength": "Tên biểu mẫu không vượt quá 60 ký tự",
       "templateNameProhibition": "Tên biểu mẫu chứa ký tự không hợp lệ",
       "normalImageRequired": "Hình ảnh trạng thái bình thường chưa được thiết lập",
-      "fileError": "Định dạng của tệp {0} không hợp lệ",
+      "fileError": "Định dạng của tệp không hợp lệ",
       "imageLength": "Vui lòng nhập kích thước hình ảnh tối đa 4 chữ số"
     }
   }

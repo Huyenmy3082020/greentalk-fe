@@ -7,13 +7,14 @@ import { Card, CardContent } from "@/components/ui/card";
 export const OGraphicTemplateImageUploadList = () => {
   const { t } = useTranslation("graphic-template");
   return (
-    <Card className="p-0">
-      <CardContent className="p-4 space-y-3">
+    <Card className="p-0 overflow-x-auto">
+      <CardContent className="p-4 space-y-3 ">
         <OGraphicTemplateImageUploadField
           name="normal"
           imageKey="normalImage"
           urlKey="normalUrl"
           label={t("templateEdit.status.normal")}
+          isDefault
         />
         <OGraphicTemplateImageUploadField
           name="minorWarning"
