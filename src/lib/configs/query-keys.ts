@@ -31,6 +31,7 @@ import type {
   SurveillanceInfoListParams,
   GraphicLinkMasterParam,
   SurveillanceTermDetailQueryParams,
+  ControlListPointQuery,
 } from "@/types";
 import type { AlarmFilterQuery } from "@/types/alarm.type";
 import type {
@@ -105,7 +106,7 @@ export const QUERY_KEYS = {
     GET_DETAIL: (pointInfoId: string) => ["point-info", "detail", pointInfoId] as const,
   },
   POINT_CONTROL: {
-    GET_LIST: (groupId: string) => ["point-control", "lists", groupId] as const,
+    GET_LIST: (param?: ControlListPointQuery) => ["point-control", "lists", param] as const,
     GET_GROUP_CONTROL_LIST: ["point-control", "group-lists"] as const,
     GET_DETAIL: (pointId: string) => ["point-control", "detail", pointId] as const,
     GET_MONITORING: (controlPointIdBase: number, surveillanceType: number, periodGroupId: number) =>

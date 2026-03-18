@@ -8,5 +8,8 @@
   "filter": "フィルター",
   "reset": "リセット",
   "search": "検索",
-  "initialize": "初期化"
+  "initialize": "初期化",
+  "select": {
+    "placeholder": "グループ"
+  }
 }

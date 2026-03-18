@@ -1,4 +1,4 @@
-import type { GraphicListQuery } from "@/types";
+import type { ControlListPointQuery, GraphicListQuery } from "@/types";
 
 export const API_ENDPOINTS = {
   AUTH: {
@@ -42,8 +42,8 @@ export const API_ENDPOINTS = {
     UPDATE: `/point/update`,
   },
   POINT_CONTROL: {
-    GET_LIST: (queryParam: string) =>
-      `/control/point-control-list${queryParam ? `?${queryParam}` : ""}`,
+    GET_LIST: (param?: ControlListPointQuery) =>
+      `/control/point-control-list?groupId=${param?.groupId ? `${param?.groupId}` : ""}`,
     GET_DETAIL: (pointId: string) => `/control/control-detail-info?pointId=${pointId}`,
     GET_PRIORITY_DETAIL: `/control/priority-control-settings`,
     // GET_POINT_CONTROL_LIST: `/control/point-control-list`,

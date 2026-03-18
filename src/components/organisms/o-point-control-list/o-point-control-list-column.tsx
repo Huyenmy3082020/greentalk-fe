@@ -36,12 +36,8 @@ export function getOPointControlListColumn({
 
     {
       accessorKey: "pointName",
-      size: 260,
-      minSize: 260,
-      meta: {
-        label: "control-list:pointName",
-        variant: "text",
-      },
+      size: 200,
+      minSize: 200,
 
       header: ({ column }) => <ATableColumnHeader column={column} label={t("pointName")} />,
       cell: ({ row }) => {
@@ -64,8 +60,8 @@ export function getOPointControlListColumn({
 
     {
       accessorKey: "surveillance",
-      size: 180,
-      minSize: 180,
+      size: 130,
+      minSize: 130,
       header: ({ column }) => <ATableColumnHeader column={column} label={t("surveillance")} />,
       // cell: ({ row }) => row.original.surveillance ?? TABLE_CONFIG.cellEmpty,
       cell: ({ row }) => {
@@ -93,8 +89,8 @@ export function getOPointControlListColumn({
 
     {
       accessorKey: "controlValue",
-      size: 180,
-      minSize: 180,
+      size: 130,
+      minSize: 130,
       header: ({ column }) => <ATableColumnHeader column={column} label={t("controlValue")} />,
       cell: ({ row }) => row.original.controlValue ?? TABLE_CONFIG.cellEmpty,
       enableColumnFilter: false,

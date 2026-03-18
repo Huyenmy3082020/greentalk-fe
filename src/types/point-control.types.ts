@@ -1,3 +1,5 @@
+import type { ApiListData } from "./api.types";
+
 export type ControlListPoint = {
   pointId: string;
   pointType: string;
@@ -7,6 +9,7 @@ export type ControlListPoint = {
   surveillancePointId?: string | null;
   authorityFlag: "0" | "1";
 };
+export type ControlListPointResponse = ApiListData<ControlListPoint>;
 
 export type ControlGroup = {
   id: number;
@@ -73,3 +76,6 @@ export interface ControlDetailPoint {
   unitName: string;
   controlDetailResponseList: ControlSettingRow[];
 }
+export type ControlListPointQuery = {
+  groupId: string;
+};

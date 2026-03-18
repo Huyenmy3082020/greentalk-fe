@@ -96,9 +96,7 @@ const SurveillanceTermInfoPage = lazy(
 const SurveillanceInfoSettingPage = lazy(
   () => import("@/app/dashboard/utility/surveillance-info-list/surveillance-info-setting"),
 );
-const MonitoringControlSettingsPage = lazy(
-  () => import("@/app/dashboard/utility/point-control-list/page"),
-);
+const PointControlListPage = lazy(() => import("@/app/dashboard/utility/point-control-list/page"));
 const DatabaseConstructionPage = lazy(
   () => import("@/app/dashboard/utility/database-construction/page"),
 );
@@ -761,7 +759,7 @@ export const dashboardRouteConfig: RouteConfig[] = [
         sidebarTitle: "sidebar.utility.monitoringControlSettings",
         breadcrumbTitle: "breadcrumb.utility.monitoringControlSettings",
         showInSidebar: true,
-        component: MonitoringControlSettingsPage,
+        component: PointControlListPage,
         children: [
           {
             id: 99971,
