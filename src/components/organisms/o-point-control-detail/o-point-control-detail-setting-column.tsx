@@ -4,11 +4,14 @@ import type { ControlSettingRow } from "@/types";
 import type { ColumnDef } from "@tanstack/react-table";
 import type { TFunction } from "i18next";
 
+import { AButton } from "@/components/atoms/a-button";
 import { ATableColumnHeader } from "@/components/atoms/a-table";
+import { Body2 } from "@/components/atoms/a-typography";
 import { EMPTY_DATA } from "@/lib/constants";
 
 interface GetControlSettingColumnProps {
   t: TFunction;
+  totalRows: number;
   selectedId?: string;
   onSelect?: (row: ControlSettingRow) => void;
   onEdit?: (row: ControlSettingRow) => void;
@@ -20,12 +23,13 @@ interface GetControlSettingColumnProps {
 /**
  * Description: Column definitions for the control setting table (制御設定一覧).
  * Uses ATableColumnHeader for sortable headers and radio buttons for row selection.
- * The 優先度 header is for the actions column (up/down/delete), not a separate data column.
+ * Hides move-up arrow for the first row and move-down arrow for the last row.
  * @param {GetControlSettingColumnProps} props - Translation function and action callbacks.
  * @returns {ColumnDef<ControlSettingRow>[]} Column definitions array.
  */
 export function getControlSettingColumn({
   t,
+  totalRows,
   selectedId,
   onSelect,
   onEdit,
@@ -44,7 +48,7 @@ export function getControlSettingColumn({
           <input
             type="radio"
             name="control-setting-select"
-            checked={selectedId === row.original.id}
+            checked={selectedId === row.original.controlPointId}
             onChange={() => onSelect?.(row.original)}
             className="size-4 cursor-pointer accent-primary"
           />
@@ -54,18 +58,18 @@ export function getControlSettingColumn({
       enableHiding: false,
     },
     {
-      accessorKey: "monitorType",
+      accessorKey: "surveillanceType",
       size: 140,
       minSize: 140,
       header: ({ column }) => (
         <ATableColumnHeader column={column} label={t("settingList.monitorType")} />
       ),
-      cell: ({ row }) => row.original.monitorType || EMPTY_DATA,
+      cell: ({ row }) => <Body2>{row.original.surveillanceType || EMPTY_DATA}</Body2>,
       enableColumnFilter: false,
       enableHiding: false,
     },
     {
-      accessorKey: "monitorName",
+      accessorKey: "surveillanceName",
       size: 200,
       minSize: 200,
       header: ({ column }) => (
@@ -73,15 +77,11 @@ export function getControlSettingColumn({
       ),
       cell: ({ row }) => (
         <div className="flex items-center justify-between gap-2">
-          <span>{row.original.monitorName || EMPTY_DATA}</span>
+          <Body2>{row.original.surveillanceName || EMPTY_DATA}</Body2>
           {onEdit && (
-            <button
-              type="button"
-              onClick={() => onEdit(row.original)}
-              className="text-primary hover:text-primary/80"
-            >
-              <SquarePenIcon className="size-4" />
-            </button>
+            <AButton variant="ghost" size="icon-sm" onClick={() => onEdit(row.original)}>
+              <SquarePenIcon className="size-4 text-primary" />
+            </AButton>
           )}
         </div>
       ),
@@ -89,13 +89,13 @@ export function getControlSettingColumn({
       enableHiding: false,
     },
     {
-      accessorKey: "controlContent",
+      accessorKey: "controlValue",
       size: 200,
       minSize: 200,
       header: ({ column }) => (
         <ATableColumnHeader column={column} label={t("settingList.controlContent")} />
       ),
-      cell: ({ row }) => row.original.controlContent || EMPTY_DATA,
+      cell: ({ row }) => <Body2>{row.original.controlValue || EMPTY_DATA}</Body2>,
       enableColumnFilter: false,
       enableHiding: false,
     },
@@ -106,28 +106,33 @@ export function getControlSettingColumn({
       header: () => (
         <span className="text-sm font-medium text-foreground">{t("settingList.priority")}</span>
       ),
-      cell: ({ row }) => (
-        <div className="flex items-center gap-1">
-          {onMoveUp && (
-            <button
-              type="button"
-              onClick={() => onMoveUp(row.original)}
-              className="rounded p-1 hover:bg-gray-100"
+      cell: ({ row }) => {
+        const isFirst = row.index === 0;
+        const isLast = row.index === totalRows - 1;
+
+        return (
+          <div className="flex items-center gap-1">
+            <AButton
+              className={isFirst ? "invisible" : ""}
+              variant="ghost"
+              size="icon-sm"
+              onClick={() => onMoveUp?.(row.original)}
             >
               <ArrowUpIcon className="size-4 text-primary" />
-            </button>
-          )}
-          {onMoveDown && (
-            <button
-              type="button"
-              onClick={() => onMoveDown(row.original)}
-              className="rounded p-1 hover:bg-gray-100"
-            >
-              <ArrowDownIcon className="size-4 text-amber-500" />
-            </button>
-          )}
-        </div>
-      ),
+            </AButton>
+            {!isLast && (
+              <AButton
+                className={isLast ? "invisible" : ""}
+                variant="ghost"
+                size="icon-sm"
+                onClick={() => onMoveDown?.(row.original)}
+              >
+                <ArrowDownIcon className="size-4 text-amber-500" />
+              </AButton>
+            )}
+          </div>
+        );
+      },
       enableSorting: false,
       enableHiding: false,
     },
@@ -138,13 +143,9 @@ export function getControlSettingColumn({
       header: () => null,
       cell: ({ row }) =>
         onDelete && (
-          <button
-            type="button"
-            onClick={() => onDelete(row.original)}
-            className="rounded p-1 hover:bg-gray-100"
-          >
+          <AButton variant="ghost" size="icon-sm" onClick={() => onDelete(row.original)}>
             <Trash2Icon className="size-4 text-red-500" />
-          </button>
+          </AButton>
         ),
       enableSorting: false,
       enableHiding: false,

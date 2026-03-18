@@ -3,7 +3,7 @@ import { del, get, post } from "../axios";
 import type {
   ApiResponse,
   ControlDetailPoint,
-  ControlMonitoringRow,
+  ControlMonitoringSetting,
   ControlSettingRow,
 } from "@/types";
 
@@ -32,11 +32,19 @@ export const pointControlDetailService = {
   /**
    * Description: Get monitoring control information list for a point.
    * @param {string} pointId - The point ID to fetch monitoring data for.
-   * @returns {Promise<ControlMonitoringRow[]>} - The monitoring rows data.
+   * @returns {Promise<ControlMonitoringSetting[]>} - The monitoring rows data.
    */
-  async getMonitoring(pointId: string): Promise<ControlMonitoringRow[]> {
-    const response = await get<ControlMonitoringRow[]>(
-      API_ENDPOINTS.POINT_CONTROL.GET_MONITORING(pointId),
+  async getMonitoring(
+    controlPointIdBase: number,
+    surveillanceType: number,
+    periodGroupId: number,
+  ): Promise<ControlMonitoringSetting[]> {
+    const response = await get<ControlMonitoringSetting[]>(
+      API_ENDPOINTS.POINT_CONTROL.GET_MONITORING(
+        controlPointIdBase,
+        surveillanceType,
+        periodGroupId,
+      ),
     );
     return response.data;
   },
