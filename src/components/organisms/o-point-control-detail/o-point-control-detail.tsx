@@ -1,3 +1,4 @@
+import React from "react";
 import { useTranslation } from "react-i18next";
 import { useNavigate, useSearchParams } from "react-router";
 
@@ -6,7 +7,6 @@ import { OPointControlDetailMonitoring } from "./o-point-control-detail-monitori
 import { OPointControlDetailSettingTable } from "./o-point-control-detail-setting-table";
 
 import type { MInfoCardRow } from "@/components/molecules/m-info-card";
-import type { ControlDetailPoint } from "@/types";
 
 import { Button } from "@/components/ui/button";
 import { ROUTES } from "@/lib/configs";
@@ -17,35 +17,12 @@ import {
   useControlMonitoringQuery,
 } from "@/services/hooks";
 
-/**
- * Description: Mock data for the control detail screen.
- * Will be replaced with API data when endpoints are available.
- */
-const MOCK_POINT_INFO: ControlDetailPoint = {
-  // pointId: "1",
-  // pointName: "テストDo2",
-  // device: "リモートI/O（Do16点） (R7E-DC16A)",
-  // measureType: "Do ()",
-
-  pointId: 13,
-  pointType: "Do ()",
-  pointName: "テストDo",
-  deviceProductName: "リモートI/O（Do16点） (R7E-DC16A)",
-  deviceModelNumber: "123",
-  unitName: "",
-  controlDetailResponseList: [
-    {
-      surveillanceType: "スケジュール監視",
-      surveillanceName: "sadsadwq",
-      controlValue: "―",
-      controlFlag: false,
-      periodGroupId: "12",
-      controlPointId: "13",
-      authorityFlag: "1",
-      controlPointIdBase: 13,
-    },
-  ],
-};
+export interface ISelectPointControlSetting {
+  controlPointId: string;
+  controlPointIdBase: number;
+  surveillanceType: number;
+  periodGroupId: number;
+}
 
 /**
  * Description: Main container for the Control Detail Screen (制御詳細画面).
@@ -60,20 +37,57 @@ export const OPointControlDetail = () => {
   const [searchParams] = useSearchParams();
   const pointId = searchParams.get("pid") ?? "";
 
-  const detailQuery = useControlDetailQuery(pointId);
-  const monitoringQuery = useControlMonitoringQuery(13, 3, Number("12"), i18n);
   // const settingsQuery = useControlSettingsQuery(pointId);
-  console.log(monitoringQuery.data);
+  const detailQuery = useControlDetailQuery(pointId);
 
-  const {
-    deleteSetting,
-    bulkDeleteSettings,
-    isBulkDeleting,
-    confirmPriority,
-    isConfirmingPriority,
-  } = useControlDetailMutations(pointId);
+  const [selectPointControlSetting, setSelectPointControlSetting] =
+    React.useState<ISelectPointControlSetting>({
+      controlPointId: "",
+      controlPointIdBase: 0,
+      surveillanceType: 0,
+      periodGroupId: 0,
+    });
 
-  const pointInfo = detailQuery.data ?? MOCK_POINT_INFO;
+  React.useEffect(() => {
+    if (
+      detailQuery.data?.controlDetailResponseList?.length &&
+      !selectPointControlSetting.controlPointId
+    ) {
+      const firstItem = detailQuery.data.controlDetailResponseList[0];
+      setSelectPointControlSetting({
+        controlPointId: firstItem.controlPointId,
+        controlPointIdBase: firstItem.controlPointIdBase,
+        surveillanceType: firstItem.surveillanceType,
+        periodGroupId: Number(firstItem.periodGroupId),
+      });
+    }
+  }, [detailQuery.data, selectPointControlSetting.controlPointId]);
+
+  const monitoringQuery = useControlMonitoringQuery(
+    selectPointControlSetting.controlPointIdBase,
+    selectPointControlSetting.surveillanceType,
+    selectPointControlSetting.periodGroupId,
+    i18n,
+  );
+
+  const { deleteItemControls, isDeletingItemControls, confirmPriority, isConfirmingPriority } =
+    useControlDetailMutations(pointId);
+
+  const handleDeleteSetting = (periodGroupId: number) => {
+    deleteItemControls({
+      controlPointId: Number(pointId),
+      periodGroupIds: [periodGroupId],
+    });
+  };
+
+  const handleBulkDeleteSettings = (periodGroupIds: number[]) => {
+    deleteItemControls({
+      controlPointId: Number(pointId),
+      periodGroupIds,
+    });
+  };
+
+  const pointInfo = detailQuery.data;
   // const settingsData = settingsQuery.data.length > 0 ? settingsQuery.data : MOCK_SETTING_DATA;
 
   const rows: MInfoCardRow[] = [
@@ -94,7 +108,7 @@ export const OPointControlDetail = () => {
         <div className="w-full md:w-[320px] md:shrink-0 lg:w-[42%]">
           <OPointControlDetailInfo rows={rows} title={t("pointInfo.title")} />
         </div>
-        <div className="min-w-0 flex-1">
+        <div className="min-w-0 flex-1 overflow-hidden">
           <OPointControlDetailMonitoring
             data={monitoringQuery.data}
             totalCount={9}
@@ -106,12 +120,14 @@ export const OPointControlDetail = () => {
       {/* Row 2: Setting list table */}
       <div className="min-w-0 overflow-x-auto">
         <OPointControlDetailSettingTable
-          data={pointInfo.controlDetailResponseList}
-          onDelete={deleteSetting}
-          onBulkDelete={bulkDeleteSettings}
+          data={pointInfo?.controlDetailResponseList ?? []}
+          onDelete={handleDeleteSetting}
+          onBulkDelete={handleBulkDeleteSettings}
           onConfirmPriority={confirmPriority}
-          isBulkDeleting={isBulkDeleting}
+          isDeleting={isDeletingItemControls}
           isConfirmingPriority={isConfirmingPriority}
+          selectPointControlSetting={selectPointControlSetting}
+          setSelectPointControlSetting={setSelectPointControlSetting}
         />
       </div>
 

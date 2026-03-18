@@ -84,7 +84,7 @@ export function useControlSettingsQuery(pointId: string) {
 
 /**
  * Description: Hook providing mutation functions for control detail actions.
- * Includes delete setting, bulk delete, and confirm priority.
+ * Includes delete control settings and confirm priority.
  * @param {string} pointId - The point ID for cache invalidation.
  * @returns {object} - Mutation functions and their loading states.
  */
@@ -102,25 +102,11 @@ export const useControlDetailMutations = (pointId: string) => {
   };
 
   /**
-   * Description: Delete a single control setting.
+   * Description: Delete item controls (single or bulk).
    */
-  const deleteSettingMutation = useMutation({
-    mutationFn: (settingId: string) => pointControlDetailService.deleteSetting(settingId),
-    onSuccess: async (data: ApiResponse<void>) => {
-      await invalidateSettings();
-      notification.success(data.message);
-    },
-    onError: (error: AppError) => {
-      handleError(error);
-    },
-  });
-
-  /**
-   * Description: Bulk delete multiple control settings.
-   */
-  const bulkDeleteMutation = useMutation({
-    mutationFn: (settingIds: string[]) =>
-      pointControlDetailService.bulkDeleteSettings({ settingIds }),
+  const deleteMutation = useMutation({
+    mutationFn: (dto: { controlPointId: number; periodGroupIds: number[] }) =>
+      pointControlDetailService.deleteItemControls(dto),
     onSuccess: async (data: ApiResponse<void>) => {
       await invalidateSettings();
       notification.success(data.message);
@@ -134,8 +120,8 @@ export const useControlDetailMutations = (pointId: string) => {
    * Description: Confirm priority order of control settings.
    */
   const confirmPriorityMutation = useMutation({
-    mutationFn: (settingIds: string[]) =>
-      pointControlDetailService.confirmPriority({ pointId, settingIds }),
+    mutationFn: (dto: { controlPointId: number; periodGroupIds: number[] }) =>
+      pointControlDetailService.confirmPriority(dto),
     onSuccess: async (data: ApiResponse<void>) => {
       await invalidateSettings();
       notification.success(data.message);
@@ -146,11 +132,8 @@ export const useControlDetailMutations = (pointId: string) => {
   });
 
   return {
-    deleteSetting: deleteSettingMutation.mutateAsync,
-    isDeletingSetting: deleteSettingMutation.isPending,
-
-    bulkDeleteSettings: bulkDeleteMutation.mutateAsync,
-    isBulkDeleting: bulkDeleteMutation.isPending,
+    deleteItemControls: deleteMutation.mutateAsync,
+    isDeletingItemControls: deleteMutation.isPending,
 
     confirmPriority: confirmPriorityMutation.mutateAsync,
     isConfirmingPriority: confirmPriorityMutation.isPending,

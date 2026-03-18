@@ -8,7 +8,7 @@
     "measureType": "Loại đo lường"
   },
   "monitoring": {
-    "title": "Thông tin giám sát điều khiển",
+    "title": "Thông tin điều khiển giám sát",
     "empty": "Chưa chọn giám sát nào.",
     "time": "Thời gian",
     "upperOccurrence": "Giới hạn trên\nPhát sinh",
@@ -17,13 +17,13 @@
     "lowerRecovery": "Giới hạn dưới\nPhục hồi"
   },
   "settingList": {
-    "title": "Danh sách cài đặt điều khiển",
+    "title": "Danh sách thiết lập điều khiển",
     "bulkDelete": "Xóa hàng loạt",
-    "confirmPriority": "Xác nhận ưu tiên",
-    "monitorType": "Loại giám sát",
+    "confirmPriority": "Xác nhận độ ưu tiên",
+    "monitorType": "Phân loại giám sát",
     "monitorName": "Tên giám sát",
     "controlContent": "Nội dung điều khiển",
-    "priority": "Mức ưu tiên"
+    "priority": "Độ ưu tiên"
   },
   "backToList": "Quay lại danh sách"
 }

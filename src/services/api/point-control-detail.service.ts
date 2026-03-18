@@ -9,13 +9,14 @@ import type {
 
 import { API_ENDPOINTS } from "@/lib/configs";
 
-interface BulkDeleteSettingsRequest {
-  settingIds: string[];
+interface DeleteItemControlsRequest {
+  controlPointId: number;
+  periodGroupIds: number[];
 }
 
 interface ConfirmPriorityRequest {
-  pointId: string;
-  settingIds: string[];
+  controlPointId: number;
+  periodGroupIds: number[];
 }
 
 export const pointControlDetailService = {
@@ -62,21 +63,12 @@ export const pointControlDetailService = {
   },
 
   /**
-   * Description: Delete a single control setting.
-   * @param {string} settingId - The setting ID to delete.
+   * Description: Delete control settings (single or bulk).
+   * @param {DeleteItemControlsRequest} dto - The control point ID and period group IDs.
    * @returns {Promise<ApiResponse<void>>} - The API response.
    */
-  async deleteSetting(settingId: string): Promise<ApiResponse<void>> {
-    return await del<void>(API_ENDPOINTS.POINT_CONTROL.DELETE_SETTING(settingId));
-  },
-
-  /**
-   * Description: Bulk delete multiple control settings.
-   * @param {BulkDeleteSettingsRequest} dto - The setting IDs to delete.
-   * @returns {Promise<ApiResponse<void>>} - The API response.
-   */
-  async bulkDeleteSettings(dto: BulkDeleteSettingsRequest): Promise<ApiResponse<void>> {
-    return await del<void>(API_ENDPOINTS.POINT_CONTROL.BULK_DELETE_SETTINGS, { data: dto });
+  async deleteItemControls(dto: DeleteItemControlsRequest): Promise<ApiResponse<void>> {
+    return await del<void>(API_ENDPOINTS.POINT_CONTROL.DELETE_ITEM_CONTROLS, { data: dto });
   },
 
   /**

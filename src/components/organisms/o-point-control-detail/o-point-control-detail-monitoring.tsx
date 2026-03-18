@@ -95,8 +95,8 @@ export const OPointControlDetailMonitoring = ({
   });
 
   return (
-    <div className="flex flex-1 flex-col gap-2">
-      <div className="flex items-center justify-between gap-2">
+    <div className="flex flex-1 flex-col gap-2 max-h-[250px] h-full min-h-0">
+      <div className="flex items-center justify-between gap-2 shrink-0">
         <H6 className="text-slate-900">{t("monitoring.title")}</H6>
         {hasData && (
           <H6 className="text-slate-900">
@@ -106,7 +106,11 @@ export const OPointControlDetailMonitoring = ({
       </div>
 
       {hasData ? (
-        <ATable table={table} withPagination={false} />
+        <ATable
+          table={table}
+          withPagination={false}
+          classNames={{ container: "min-h-0 3xl:min-h-0 flex-1" }}
+        />
       ) : (
         <div className="flex flex-1 items-center justify-center rounded-2xl bg-white p-8">
           <Body2 className="text-secondary-foreground">{t("monitoring.empty")}</Body2>
