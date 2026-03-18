@@ -15,7 +15,7 @@ export const OSurveillanceTermInfo = () => {
   if (isDetailLoading) return <APageLoading />;
   return (
     <div>
-      <div className="grid grid-cols-1 gap-4 2xl:grid-cols-12">
+      <div className="grid grid-cols-1 gap-4 2xl:grid-cols-12 2xl:space-y-6">
         <div className="2xl:col-span-8 space-y-4">
           <OSurveillanceTermCalendar />
           <OSurveillanceTermLegend />

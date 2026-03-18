@@ -10,6 +10,9 @@
       }
     }
   },
+  "basicTitle": "Surveillance Basic Info",
+  "periodDateTitle": "Surveillance Term Setting",
+  "surveillancePeriodTitle": "Registered Surveillance Period List",
   "field": {
     "surName": "Surveillance Name",
     "scheduleCycleType": "Surveillance Type",
@@ -18,7 +21,21 @@
     "demandUnit": "Unit for Demand",
     "useAi": "Use of Instantaneous Power",
     "averageCalculation": "Predicted Average Setting",
-    "schedule": "Schedule"
+    "schedule": "Schedule",
+    "normalPeriod": "Normal Period Surveillance",
+    "specialPeriod": "Special Period Surveillance",
+    "startDate": "Start Date",
+    "endDate": "End Date",
+    "month": "Month",
+    "date": "Date"
+  },
+  "table": {
+    "type": "Type",
+    "period": "Period"
+  },
+  "button": {
+    "controlSetting": "Control Setting",
+    "periodChange": "Period Change"
   },
   "validation": {
     "regSurName": {
@@ -32,6 +49,14 @@
     "wrnRegist": "Surveillance name is not entered.",
     "infRegist": "Once surveillance is registered, the cycle cannot be changed. Are you sure?",
     "surNameMaxOver": "Surveillance name exceeds 30 characters.",
-    "resetupSuccess": "Surveillance basic information has been updated."
+    "resetupSuccess": "Surveillance basic information has been updated.",
+    "alertPeriodReversal": "It is not possible to set a special period that spans years."
+  },
+  "legends": {
+    "legend": "Legend",
+    "noSchedule": "Days with no set monitoring period",
+    "workSchedule": "Days that are monitored during normal operating periods",
+    "unworkSchedule": "Days that are monitored during normal non-operating periods",
+    "specialSchedule": "Days that are monitored during special periods"
   }
 }

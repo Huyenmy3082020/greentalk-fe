@@ -10,6 +10,9 @@
       }
     }
   },
+  "basicTitle": "Thông tin cơ bản của giám sát",
+  "periodDateTitle": "Thiết lập thời gian giám sát",
+  "surveillancePeriodTitle": "Danh sách khoảng thời gian giám sát đã đăng ký",
   "field": {
     "surName": "Tên giám sát",
     "scheduleCycleType": "Loại giám sát",
@@ -18,7 +21,21 @@
     "demandUnit": "Đơn vị sử dụng cho nhu cầu",
     "useAi": "Sử dụng điện năng tức thời",
     "averageCalculation": "Cài đặt giá trị trung bình dự đoán",
-    "schedule": "Theo lịch"
+    "schedule": "Theo lịch",
+    "normalPeriod": "Giám sát thời gian thông thường",
+    "specialPeriod": "Giám sát thời gian đặc biệt",
+    "startDate": "Ngày bắt đầu",
+    "endDate": "Ngày kết thúc",
+    "month": "Tháng",
+    "date": "Ngày"
+  },
+  "table": {
+    "type": "Loại",
+    "period": "Khoảng thời gian"
+  },
+  "button": {
+    "controlSetting": "Thiết lập điều khiển",
+    "periodChange": "Thay đổi khoảng thời gian"
   },
   "validation": {
     "regSurName": {
@@ -32,6 +49,14 @@
     "wrnRegist": "Tên giám sát chưa được nhập.",
     "infRegist": "Sau khi đăng ký giám sát, không thể thay đổi chu kỳ. Bạn có chắc không?",
     "surNameMaxOver": "Tên giám sát vượt quá 30 ký tự.",
-    "resetupSuccess": "Thông tin cơ bản giám sát đã được cập nhật."
+    "resetupSuccess": "Thông tin cơ bản giám sát đã được cập nhật.",
+    "alertPeriodReversal": "Không thể ấn định một khoảng thời gian đặc biệt kéo dài nhiều năm."
+  },
+  "legends": {
+    "legend": "Chú giải",
+    "noSchedule": "Ngày chưa thiết lập khoảng thời gian giám sát",
+    "workSchedule": "Ngày thiết lập giám sát trong khoảng thời gian thông thường",
+    "unworkSchedule": "Ngày thiết lập giám sát ngoài khoảng thời gian thông thường",
+    "specialSchedule": "Ngày thiết lập giám sát trong khoảng thời gian đặc biệt"
   }
 }

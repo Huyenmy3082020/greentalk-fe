@@ -125,9 +125,9 @@ export function ATable<TData>({
 
           <TableBody>
             {table.getRowModel().rows?.length ? (
-              table.getRowModel().rows.map((row) => (
+              table.getRowModel().rows.map((row, rowIndex) => (
                 <TableRow
-                  key={row.id}
+                  key={`${row.id}-${rowIndex}`}
                   data-state={row.getIsSelected() && "selected"}
                   className={cn("border-none", getRowClassName?.(row))}
                   style={getRowStyle?.(row)}

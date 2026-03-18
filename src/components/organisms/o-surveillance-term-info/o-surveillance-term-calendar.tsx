@@ -5,13 +5,14 @@ import {
   DateLib,
   DayPicker,
   getDefaultClassNames,
-  type DateRange,
   type DayButton,
   type Weekday,
   type WeekNumber,
   type Weekdays,
 } from "react-day-picker";
 import { useTranslation } from "react-i18next";
+
+import { useSurveillanceTermContext } from "./o-surveillance-term-provider";
 
 import type { LanguageCode } from "@/lib/configs";
 
@@ -23,8 +24,8 @@ import { cn } from "@/lib/utils";
 
 export const OSurveillanceTermCalendar = () => {
   const { t, i18n } = useTranslation(["surveillance-info", "common"]);
-  const [year, setYear] = React.useState(new Date().getFullYear());
-  const [selected, setSelected] = React.useState<DateRange | undefined>();
+  const { periodRangeDate, setPeriodRangeDate, periodYear, setPeriodYear } =
+    useSurveillanceTermContext();
 
   const defaultClassNames = getDefaultClassNames();
 
@@ -33,16 +34,27 @@ export const OSurveillanceTermCalendar = () => {
     return getDateLocale(lng);
   }, [i18n]);
 
-  const startMonth = React.useMemo(() => new Date(year, 0, 1), [year]);
-  const endMonth = React.useMemo(() => new Date(year + 1, 11, 1), [year]);
+  const startMonth = React.useMemo(() => new Date(periodYear, 0, 1), [periodYear]);
+  const endMonth = React.useMemo(() => new Date(periodYear + 1, 11, 1), [periodYear]);
 
   const navigation = React.useMemo(() => {
     return {
-      previousYear: t("timeUnitWithValue.yearWithValue", { value: year - 1, ns: "common" }),
-      caption: t("term.monthCaption", { year }),
-      nextYear: t("timeUnitWithValue.yearWithValue", { value: year + 1, ns: "common" }),
+      previousYear: t("timeUnitWithValue.yearWithValue", { value: periodYear - 1, ns: "common" }),
+      caption: t("term.monthCaption", { year: periodYear }),
+      nextYear: t("timeUnitWithValue.yearWithValue", { value: periodYear + 1, ns: "common" }),
     };
-  }, [t, year]);
+  }, [t, periodYear]);
+
+  const handleYearChange = (year: number) => {
+    setPeriodYear(year);
+    setPeriodRangeDate((prev) => {
+      if (!prev) return prev;
+      return {
+        from: prev.from ? new Date(year, prev.from.getMonth(), prev.from.getDate()) : prev.from,
+        to: prev.to ? new Date(year, prev.to.getMonth(), prev.to.getDate()) : prev.to,
+      };
+    });
+  };
 
   return (
     <div className="space-y-2">
@@ -50,7 +62,7 @@ export const OSurveillanceTermCalendar = () => {
         <AButton
           variant="ghost"
           className="text-primary p-0! hover:bg-transparent"
-          onClick={() => setYear((prev) => prev - 1)}
+          onClick={() => handleYearChange(periodYear - 1)}
         >
           <ArrowLeftIcon className="size-6" />
           <Subtitle1>{navigation.previousYear}</Subtitle1>
@@ -59,7 +71,7 @@ export const OSurveillanceTermCalendar = () => {
         <AButton
           variant="ghost"
           className="text-primary p-0! hover:bg-transparent"
-          onClick={() => setYear((prev) => prev + 1)}
+          onClick={() => handleYearChange(periodYear + 1)}
         >
           <Subtitle1>{navigation.nextYear}</Subtitle1>
           <ArrowRightIcon className="size-6" />
@@ -73,8 +85,8 @@ export const OSurveillanceTermCalendar = () => {
         locale={dateLocale}
         showOutsideDays
         fixedWeeks
-        selected={selected}
-        onSelect={setSelected}
+        selected={periodRangeDate}
+        onSelect={setPeriodRangeDate}
         mode="range"
         numberOfMonths={12}
         navLayout="around"
@@ -113,7 +125,7 @@ export const OSurveillanceTermCalendar = () => {
           range_start: cn("rounded-none bg-accent", defaultClassNames.range_start),
           range_middle: cn("rounded-none", defaultClassNames.range_middle),
           range_end: cn("rounded-none bg-accent", defaultClassNames.range_end),
-          today: cn("bg-green-100 data-[selected=true]:rounded-none", defaultClassNames.today),
+          today: cn("bg-white data-[selected=true]:rounded-none", defaultClassNames.today),
           outside: cn(""),
           disabled: cn(""),
           hidden: cn(""),
@@ -168,7 +180,7 @@ function CalendarDayButton({
         "text-secondary-foreground data-[today=true]:text-green-500 cursor-pointer",
         "rounded-none flex aspect-square size-auto w-full min-w-(--cell-size) flex-col gap-1 leading-none font-normal",
         // Range
-        "data-[range-middle=true]:bg-green-100 data-[range-middle=true]:text-green-500 data-[range-start=true]:bg-green-100 data-[range-start=true]:text-green-500 data-[range-end=true]:bg-green-100 data-[range-end=true]:text-green-500 ",
+        "data-[range-middle=true]:bg-white data-[range-middle=true]:text-green-500 data-[range-start=true]:bg-white data-[range-start=true]:text-green-500 data-[range-end=true]:bg-white data-[range-end=true]:text-green-500 ",
         "group-data-[focused=true]/day:border-ring group-data-[focused=true]/day:ring-ring/50  group-data-[focused=true]/day:relative group-data-[focused=true]/day:z-10 group-data-[focused=true]/day:ring-[3px] [&>span]:text-xs [&>span]:opacity-70",
         // Outside
         "data-[outside=true]:bg-white data-[outside=true]:cursor-default",

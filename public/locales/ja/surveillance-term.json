@@ -10,6 +10,9 @@
       }
     }
   },
+  "basicTitle": "監視基本情報",
+  "periodDateTitle": "監視期間設定",
+  "surveillancePeriodTitle": "登録済み監視期間一覧",
   "field": {
     "surName": "監視名称",
     "scheduleCycleType": "監視種別",
@@ -18,7 +21,21 @@
     "demandUnit": "デマンド用単位",
     "useAi": "瞬時電力の使用",
     "averageCalculation": "予測平均設定",
-    "schedule": "スケジュール"
+    "schedule": "スケジュール",
+    "normalPeriod": "通常期間監視",
+    "specialPeriod": "特殊期間監視",
+    "startDate": "開始日付",
+    "endDate": "終了日付",
+    "month": "月",
+    "date": "日"
+  },
+  "table": {
+    "type": "種別",
+    "period": "期間"
+  },
+  "button": {
+    "controlSetting": "制御設定",
+    "periodChange": "期間変更"
   },
   "validation": {
     "regSurName": {
@@ -32,6 +49,14 @@
     "wrnRegist": "監視名称が入力されていません。",
     "infRegist": "監視が登録された場合、サイクルの変更が出来なくなります。よろしいですか？",
     "surNameMaxOver": "監視名称が30文字を超えています。",
-    "resetupSuccess": "監視基本情報を更新しました。"
+    "resetupSuccess": "監視基本情報を更新しました。",
+    "alertPeriodReversal": "特殊期間の年跨ぎ設定は出来ません。"
+  },
+  "legends": {
+    "legend": "凡例",
+    "noSchedule": "監視期間が未設定の日",
+    "workSchedule": "通常期間稼働日監視となる日",
+    "unworkSchedule": "通常期間非稼働日監視となる日",
+    "specialSchedule": "特殊期間監視となる日"
   }
 }

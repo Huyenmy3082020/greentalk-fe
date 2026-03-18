@@ -17,7 +17,10 @@
     "update": "Cập nhật",
     "newRegistration": "Tạo mới",
     "pointSelection": "Chọn điểm",
-    "backToLogin": "Quay lại màn hình đăng nhập"
+    "backToLogin": "Quay lại màn hình đăng nhập",
+    "change": "Thay đổi",
+    "back": "Quay lại",
+    "edit": "Chỉnh sửa"
   },
   "empty": {
     "select": "Chưa có lựa chọn."
