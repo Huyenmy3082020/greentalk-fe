@@ -34,7 +34,7 @@ interface Props {
  */
 export const useManagementRealtimeData = ({ selectedPoints }: Props) => {
   const { t } = useTranslation("management-graph");
-  const { groupId, view, period, scaleMode, tickMode, syncMode } = useMGRealTimeStore(
+  const { groupId, view, period, scaleMode, tickMode, syncMode, setZoomKey } = useMGRealTimeStore(
     useShallow((state) => ({
       view: state.view,
       groupId: state.groupId,
@@ -42,6 +42,7 @@ export const useManagementRealtimeData = ({ selectedPoints }: Props) => {
       syncMode: state.syncMode,
       scaleMode: state.scaleMode,
       tickMode: state.tickMode,
+      setZoomKey: state.setZoomKey,
     })),
   );
 
@@ -181,6 +182,10 @@ export const useManagementRealtimeData = ({ selectedPoints }: Props) => {
   const refetchRealTime = () => {
     const today = new Date();
     setCurrentTime(today.getTime());
+    const zoomFistKey = zoomOptions[0]?.key;
+    if (zoomFistKey) {
+      setZoomKey(zoomFistKey);
+    }
   };
 
   React.useEffect(() => {
