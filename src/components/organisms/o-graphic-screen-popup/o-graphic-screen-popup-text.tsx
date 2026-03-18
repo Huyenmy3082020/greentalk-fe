@@ -74,8 +74,6 @@ export function TextModal({ open, onClose, graphicId, type, obj }: Props) {
   const [size, setSize] = useState(false);
   const [linkSetting, setLinkSetting] = useState<string | null>(null);
 
-  /* -------------------- UI -------------------- */
-
   const schema = createTextSchema(t, size);
 
   const form = useForm<TextFormData>({

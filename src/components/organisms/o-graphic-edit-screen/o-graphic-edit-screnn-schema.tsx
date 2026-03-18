@@ -13,13 +13,14 @@ export const createGraphicFormSchema = (t: TFunction) =>
       .refine((val) => !PROHIBITED_GRAPHIC_REGEX.test(val), {
         message: t("validation.graphicNameInvalidChars"),
       }),
+
     displayOrder: z
       .string()
       .min(1, { message: t("validation.displayOrderRequired") })
-      .refine((val) => !PROHIBITED_GRAPHIC_REGEX.test(val), {
-        message: t("validation.displayOrderInvalidChars"),
-      })
-      .max(3, { message: t("validation.displayOrderMaxLength") }),
+      .regex(/^\d+$/, { message: t("validation.displayOrderInteger") })
+      .refine((val) => Number(val) <= 999, {
+        message: t("validation.displayOrderMaxLength"),
+      }),
 
     popupEnabled: z.boolean(),
   });

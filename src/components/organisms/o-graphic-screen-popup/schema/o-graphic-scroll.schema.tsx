@@ -2,7 +2,7 @@ import { z } from "zod";
 
 import type { TFunction } from "i18next";
 
-import { PROHIBITED_CHARS_REGEX, PROHIBITED_GRAPHIC_REGEX } from "@/lib/constants";
+import { PROHIBITED_CHARS_REGEX } from "@/lib/constants";
 
 export const createScrollSchema = (t: TFunction, isSize: boolean) =>
   z
@@ -19,15 +19,15 @@ export const createScrollSchema = (t: TFunction, isSize: boolean) =>
         .string()
         .max(3, { message: t("scrollText.errors.textMaxWidthLength") })
         .min(1, { message: t("scrollText.errors.textWidthRequireInvalid") })
-        .refine((val) => !PROHIBITED_GRAPHIC_REGEX.test(val), {
-          message: t("scrollText.errors.textMaxWidthLengthInvalid"),
+        .refine((val) => /^\d+$/.test(val), {
+          message: t("scrollText.errors.textWidthMustBeNumber"),
         }),
 
       height: z
         .string()
         .max(3, { message: t("scrollText.errors.textMaxHeightLength") })
-        .refine((val) => !val || !PROHIBITED_GRAPHIC_REGEX.test(val), {
-          message: t("scrollText.errors.textMaxHeightLengthInvalid"),
+        .refine((val) => !val || /^\d+$/.test(val), {
+          message: t("scrollText.errors.textHeightMustBeNumber"),
         }),
     })
     .superRefine((data, ctx) => {

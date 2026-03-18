@@ -65,7 +65,8 @@
     "graphicNameInvalidChars": "Tên đồ hoạ chứa ký tự không hợp lệ",
     "displayOrderRequired": "Thứ tự hiển thị là bắt buộc",
     "displayOrderInvalidChars": "Thứ tự hiển thị chứa ký tự không hợp lệ",
-    "displayOrderMaxLength": "Thứ tự hiển thị không vượt quá 3 ký tự"
+    "displayOrderMaxLength": "Thứ tự hiển thị không vượt quá 3 ký tự",
+    "displayOrderInteger": "Thứ tự hiển thị phải là số nguyên."
   },
   "newGraphicName": "Đồ hoạ mới",
   "background": {
@@ -115,7 +116,9 @@
       "textMaxWidthLengthInvalid": "Chiều rộng chứa ký tự không hợp lệ",
       "textMaxHeightLengthInvalid": "Chiều cao chứa ký tự không hợp lệ",
       "textWidthRequireInvalid": "Chiều rộng là bắt buộc",
-      "textHeightRequireInvalid": "Chiều cao là bắt buộc"
+      "textHeightRequireInvalid": "Chiều cao là bắt buộc",
+      "textWidthMustBeNumber": "Chiều rộng phải là số nguyên",
+      "textHeightMustBeNumber": "Chiều cao phải là số nguyên"
     }
   },
   "scrollText": {
@@ -129,7 +132,9 @@
       "textMaxHeightLengthInvalid": "Chiều cao chứa ký tự không hợp lệ",
       "textWidthRequireInvalid": "Chiều rộng trượt là bắt buộc",
       "textHeightRequireInvalid": "Chiều cao là bắt buộc",
-      "textLabelInvalid": "Văn bản là bắt buộc"
+      "textLabelInvalid": "Văn bản là bắt buộc",
+      "textWidthMustBeNumber": "Chiều rộng trượt phải là số nguyên",
+      "textHeightMustBeNumber": "Chiều cao phải là số nguyên"
     },
     "width": "Chiều rộng trượt"
   },
@@ -154,7 +159,9 @@
       "textMaxWidthLengthInvalid": "Chiều rộng biểu đồ chứa ký tự không hợp lệ",
       "textMaxHeightLengthInvalid": "Chiều cao biểu đồ chứa ký tự không hợp lệ",
       "textWidthRequireInvalid": "Chiều rộng biểu đồ là bắt buộc",
-      "textHeightRequireInvalid": "Chiều cao biểu đồ là bắt buộc"
+      "textHeightRequireInvalid": "Chiều cao biểu đồ là bắt buộc",
+      "textWidthMustBeNumber": "Chiều rộng biểu đồ phải là số nguyên",
+      "textHeightMustBeNumber": "Chiều cao biểu đồ phải là số nguyên"
     },
     "graphTypeOptions": {
       "demand30": "Biểu đồ nhu cầu (30 phút)",
@@ -203,7 +210,9 @@
       "textMaxWidthLengthInvalid": "Chiều rộng ảnh chứa ký tự không hợp lệ",
       "textMaxHeightLengthInvalid": "Chiều cao ảnh chứa ký tự không hợp lệ",
       "textWidthRequireInvalid": "Chiều rộng ảnh là bắt buộc",
-      "textHeightRequireInvalid": "Chiều cao ảnh là bắt buộc"
+      "textHeightRequireInvalid": "Chiều cao ảnh là bắt buộc",
+      "textWidthMustBeNumber": "Chiều rộng ảnh phải là số nguyên",
+      "textHeightMustBeNumber": "Chiều cao ảnh phải là số nguyên"
     },
     "label": {
       "width": "Chiều rộng ảnh",
@@ -215,7 +224,7 @@
     "title": "Điểm",
     "label": {
       "point": "Điểm",
-      "template": "Mẫu",
+      "template": "Biểu mẫu",
       "textSize": "Kích thước văn bản",
       "textColor": "Màu văn bản",
       "border": "Viền",
@@ -223,7 +232,7 @@
       "borderType": "Loại viền",
       "analogValue": "Giá trị analog",
       "cumulativeValue": "Giá trị tích lũy",
-      "lastTimeCumulativeDifferentialValue": "Giá trị chênh lệch tích lũy lần trước",
+      "lastTimeCumulativeDifferentialValue": "Giá trị tích lũy chênh lệch từ lần trước",
       "oneHourDifferentialCumulativeValue": "Giá trị tích lũy chênh lệch 1 giờ",
       "oneDayDifferentialCumulativeValue": "Giá trị tích lũy chênh lệch 1 ngày",
       "demandForecastValue": "Giá trị dự báo nhu cầu",

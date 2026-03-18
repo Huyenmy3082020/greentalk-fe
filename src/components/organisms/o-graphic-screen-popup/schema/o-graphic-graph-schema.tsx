@@ -2,23 +2,24 @@ import { z } from "zod";
 
 import type { TFunction } from "i18next";
 
-import { PROHIBITED_GRAPHIC_REGEX } from "@/lib/constants";
-
 export const createGraphSchema = (t: TFunction) =>
   z.object({
     width: z
       .string()
+      .trim()
       .max(3, { message: t("graphic.errors.textMaxWidthLength") })
       .min(1, { message: t("graphic.errors.textWidthRequireInvalid") })
-      .refine((val) => !PROHIBITED_GRAPHIC_REGEX.test(val), {
-        message: t("graphic.errors.textMaxWidthLengthInvalid"),
+      .refine((val) => /^\d+$/.test(val), {
+        message: t("graphic.errors.textWidthMustBeNumber"),
       }),
+
     height: z
       .string()
+      .trim()
       .max(3, { message: t("graphic.errors.textMaxHeightLength") })
       .min(1, { message: t("graphic.errors.textHeightRequireInvalid") })
-      .refine((val) => !PROHIBITED_GRAPHIC_REGEX.test(val), {
-        message: t("graphic.errors.textMaxHeightLengthInvalid"),
+      .refine((val) => /^\d+$/.test(val), {
+        message: t("graphic.errors.textHeightMustBeNumber"),
       }),
   });
 

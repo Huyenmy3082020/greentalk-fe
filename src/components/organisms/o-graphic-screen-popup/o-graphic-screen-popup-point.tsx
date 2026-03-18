@@ -91,7 +91,7 @@ export function PointModal({ open, onClose, graphicId, type, obj }: Props) {
 
   const [selectedTemplate, setSelectedTemplate] = useState<string>("");
   const [selectedPointId, setSelectedPointId] = useState<string>("");
-  const [position, setPosition] = useState("1");
+  const [position, setPosition] = useState("4");
   const [textSize, setTextSize] = useState("12");
 
   const selectedPoint = React.useMemo(() => {
@@ -100,10 +100,13 @@ export function PointModal({ open, onClose, graphicId, type, obj }: Props) {
     return dataGraphicPointList.find((item) => String(item.pointId) === selectedPointId);
   }, [selectedPointId, dataGraphicPointList]);
   React.useEffect(() => {
+    if (!open) return;
+    if (type === GraphicPopupType.EDIT) return;
+
     if (!selectedPointId && dataPointList.length > 0) {
       setSelectedPointId(dataPointList[0].value);
     }
-  }, [dataPointList, selectedPointId]);
+  }, [open, type, dataPointList, selectedPointId]);
   const types = getPointType(selectedPoint);
   const { saveGraphicObject } = useSaveGraphicObjectMutation();
 
@@ -191,7 +194,7 @@ export function PointModal({ open, onClose, graphicId, type, obj }: Props) {
       graphicObjectId: obj?.graphicObjectId,
 
       pointId1: Number(selectedPointId),
-      templateId: Number(selectedTemplate),
+      templateId: selectedTemplate ? Number(selectedTemplate) : undefined,
 
       fontSize: Number(textSize),
       fontColor: textColor,
@@ -319,16 +322,7 @@ export function PointModal({ open, onClose, graphicId, type, obj }: Props) {
                   }
                   label={t("points.label.oneHourDifferentialCumulativeValue")}
                 />
-                <ACheckbox
-                  className="size-5"
-                  checked={demandForecastValue}
-                  onCheckedChange={() => setDemandForecastValue(!demandForecastValue)}
-                  label={t("points.label.demandForecastValue")}
-                />
-              </>
-            )}
-            {types === 4 && (
-              <>
+
                 <ACheckbox
                   className="size-5"
                   checked={oneDayDifferentialCumulativeValue}
@@ -336,6 +330,16 @@ export function PointModal({ open, onClose, graphicId, type, obj }: Props) {
                     setOneDayDifferentialCumulativeValue(!oneDayDifferentialCumulativeValue)
                   }
                   label={t("points.label.oneDayDifferentialCumulativeValue")}
+                />
+              </>
+            )}
+            {types === 4 && (
+              <>
+                <ACheckbox
+                  className="size-5"
+                  checked={demandForecastValue}
+                  onCheckedChange={() => setDemandForecastValue(!demandForecastValue)}
+                  label={t("points.label.demandForecastValue")}
                 />
                 <ACheckbox
                   className="size-5"
@@ -374,6 +378,7 @@ export function PointModal({ open, onClose, graphicId, type, obj }: Props) {
         {/* link */}
         <ASelect
           label={t("points.label.linkSetting")}
+          placeholder={t("points.label.linkSetting")}
           options={linkMaster}
           value={linkSetting}
           onChange={setLinkSetting}
