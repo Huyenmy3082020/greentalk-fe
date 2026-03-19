@@ -105,3 +105,50 @@ export type SurveillanceTermDetailQueryParams = {
   pointId: string;
   periodGroupId?: string;
 };
+
+export type UpdateSurveillanceTermPeriodDateRequest = {
+  periodGroupId: number;
+  pointId: number;
+  periodId: number;
+  year: number;
+  surveillancePointType: string;
+  periodGroupName: string;
+  cycle: string;
+  mask: string;
+  demandAi: string;
+  demandValueUnitId: number;
+  periodSurveillanceType: string;
+  startMM: string;
+  startDD: string;
+  endMM: string;
+  endDD: string;
+  averageCalculationId: number;
+  schedulePeriod: string;
+  updateYear: string;
+  surveillanceType: number;
+};
+
+export type UpdateSurveillanceTermBasicInfoRequest = {
+  periodGroupId: number;
+  pointId: number;
+  periodId: number;
+  year: number;
+  surveillancePointType: string;
+  periodGroupName: string;
+  cycle: string;
+  mask: string;
+  demandAi: string;
+  demandAiId: string;
+  demandValueUnitId: number;
+  periodSurveillanceType: string;
+  startMM: string;
+  startDD: string;
+  endMM: string;
+  endDD: string;
+  averageCalculationId: number;
+  schedulePeriod: string;
+  updateYear: string;
+  surveillanceType: number;
+  demandUnitId: string;
+  maskTime: string;
+};

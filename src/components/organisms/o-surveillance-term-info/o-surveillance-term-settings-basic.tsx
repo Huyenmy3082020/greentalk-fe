@@ -3,6 +3,7 @@ import React from "react";
 import { useTranslation } from "react-i18next";
 
 import { useSurveillanceTermContext } from "./o-surveillance-term-provider";
+import { getScheduleCycleTypeName } from "./o-surveillance-term.helper";
 
 import { AButton } from "@/components/atoms/a-button";
 import { Content1, H6, Subtitle1 } from "@/components/atoms/a-typography";
@@ -14,11 +15,11 @@ export const OSurveillanceTermSettingsBasic = () => {
   const { t } = useTranslation("surveillance-term");
   const { basicInfo, surveillanceType, setOpenBasicPopup } = useSurveillanceTermContext();
   const data = React.useMemo(() => {
-    const regCycle = Number(basicInfo?.regCycle) / 60;
-    const regMask = Number(basicInfo?.regMask) / 60;
+    const regCycle = Number(basicInfo?.cycle) / 60;
+    const regMask = Number(basicInfo?.maskTime) / 60;
 
     return [
-      { label: t("field.surName"), value: basicInfo?.regSurName },
+      { label: t("field.surName"), value: basicInfo?.periodGroupName },
       {
         label: t("field.cycle"),
         value: t("timeUnitWithValue.minuteWithValue", { value: regCycle, ns: "common" }),
@@ -31,22 +32,22 @@ export const OSurveillanceTermSettingsBasic = () => {
       },
       {
         label: t("field.demandUnit"),
-        value: basicInfo?.regDemandUnitName,
+        value: basicInfo?.dispDemandUnitName,
         type: SurveillanceTermType.DEMAND,
       },
       {
         label: t("field.useAi"),
-        value: basicInfo?.regUseAiName,
+        value: basicInfo?.dispDemandAiName,
         type: SurveillanceTermType.DEMAND,
       },
       {
         label: t("field.averageCalculation"),
-        value: basicInfo?.regAverageCalculationName,
+        value: basicInfo?.dispAverageCalculationName,
         type: SurveillanceTermType.DEMAND,
       },
       {
         label: t("field.scheduleCycleType"),
-        value: basicInfo?.regScheduleCycleTypeName,
+        value: getScheduleCycleTypeName(t, basicInfo?.scheduleCycleType),
         type: SurveillanceTermType.SCHEDULE_CYCLE,
       },
     ];

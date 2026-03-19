@@ -3,7 +3,6 @@ import { Link } from "react-router";
 
 import { getSurveillanceTypeName } from "./o-surveillance-detail.helper";
 
-import type { SurveillanceDetailSettings, SurveillanceDetail } from "@/types";
 import type { ColumnDef } from "@tanstack/react-table";
 import type { TFunction } from "i18next";
 
@@ -13,10 +12,18 @@ import { ATree } from "@/components/atoms/a-tree";
 import { Body2, Caption } from "@/components/atoms/a-typography";
 import { ROUTES, serializeUrl } from "@/lib/configs";
 import { EMPTY_DATA } from "@/lib/constants";
+import {
+  type SurveillanceDetailSettings,
+  type SurveillanceDetail,
+  type SurveillanceTermTypeType,
+  SurveillanceTypeKey,
+  ScheduleCycle,
+} from "@/types";
 
 interface Props {
   t: TFunction;
   detail?: SurveillanceDetail;
+  surveillanceType: SurveillanceTermTypeType;
   selectRow: SurveillanceDetailSettings | null;
   onSelectRow: (selectRow: SurveillanceDetailSettings | null) => void;
   setRowAction: (rowsAction: ATableRowAction<SurveillanceDetailSettings>) => void;
@@ -26,6 +33,7 @@ export const getOSurveillanceDetailSettingsColumns = ({
   t,
   detail,
   selectRow,
+  surveillanceType,
   onSelectRow,
   setRowAction,
 }: Props): ColumnDef<SurveillanceDetailSettings>[] => {
@@ -86,6 +94,14 @@ export const getOSurveillanceDetailSettingsColumns = ({
       cell: ({ row }) => {
         const surveillance = row.original;
         const controlPoints = row.original?.pointList ?? [];
+        const surveillanceTypeKey = row?.original?.surveillanceTypeKey;
+        const scheduleCycleType =
+          surveillanceTypeKey === SurveillanceTypeKey.CYCLE
+            ? ScheduleCycle.CYCLE
+            : surveillanceTypeKey === SurveillanceTypeKey.SCHEDULE
+              ? ScheduleCycle.SCHEDULE
+              : null;
+
         return (
           <div className="flex justify-between items-start">
             <ATree
@@ -116,6 +132,8 @@ export const getOSurveillanceDetailSettingsColumns = ({
               to={serializeUrl(ROUTES.DASHBOARD.UTILITY.SURVEILLANCE_TERM_INFO, {
                 pgid: String(surveillance.periodGroupId),
                 pid: String(detail?.pointId),
+                suType: String(surveillanceType),
+                seCeType: scheduleCycleType,
               })}
             >
               <SquarePenIcon className="size-5 text-primary" />

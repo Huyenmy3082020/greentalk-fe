@@ -32,6 +32,7 @@ import { generateRoutes } from "../helpers/routes-helper";
 import type { RouteConfig } from "@/types";
 import type { RouteObject } from "react-router";
 
+import { getSurveillanceTermPageTitle } from "@/components/organisms/o-surveillance-term-info/o-surveillance-term.helper";
 import { getSearchParamValue } from "@/lib/configs/search-params";
 
 // Placeholder component for routes without implementation
@@ -722,10 +723,7 @@ export const dashboardRouteConfig: RouteConfig[] = [
                 id: 99962,
                 menuId: 999,
                 path: ROUTES.DASHBOARD.UTILITY.SURVEILLANCE_TERM_INFO,
-                title: "title.utility.surveillanceTermInfo",
-                // getTitle: () => {
-                //   return ""
-                // },
+                getTitle: getSurveillanceTermPageTitle,
                 breadcrumbTitle: "breadcrumb.utility.surveillanceTermInfo",
                 showInSidebar: false,
                 component: SurveillanceTermInfoPage,

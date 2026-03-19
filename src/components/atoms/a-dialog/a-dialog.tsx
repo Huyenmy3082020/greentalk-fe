@@ -47,6 +47,7 @@ export const ADialog = ({
   disableOutsideClick,
   onInteractOutside,
   confirmButtonProps,
+  cancelButtonProps,
 }: ADialogProps) => {
   const { t } = useTranslation("common");
 
@@ -99,6 +100,7 @@ export const ADialog = ({
                 className="min-w-[90px] h-10"
                 onClick={handleCancel}
                 disabled={isLoading}
+                {...cancelButtonProps}
               >
                 <ButtonText className="text-current">{cancelText ?? t("button.cancel")}</ButtonText>
               </AButton>

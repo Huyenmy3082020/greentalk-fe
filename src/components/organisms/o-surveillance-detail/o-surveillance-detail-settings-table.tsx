@@ -7,7 +7,6 @@ import { useNavigate } from "react-router";
 import { ODeleteSurveillanceDetailDialog } from "./o-delete-surveillance-detail-dialog";
 import { getOSurveillanceDetailSettingsColumns } from "./o-surveillance-detail-settings-columns";
 
-import type { SurveillanceDetail, SurveillanceDetailSettings } from "@/types";
 import type { ColumnDef } from "@tanstack/react-table";
 
 import { AButton } from "@/components/atoms/a-button";
@@ -16,6 +15,13 @@ import { H6 } from "@/components/atoms/a-typography";
 import { useTable } from "@/hooks";
 import { ROUTES, serializeUrl } from "@/lib/configs";
 import { notification } from "@/lib/notification";
+import {
+  ScheduleCycle,
+  SurveillanceTermType,
+  SurveillanceTypeKey,
+  type SurveillanceDetail,
+  type SurveillanceDetailSettings,
+} from "@/types";
 
 interface Props {
   isLoading?: boolean;
@@ -35,16 +41,33 @@ export const OSurveillanceSettingsTable = ({
   const [rowAction, setRowAction] =
     React.useState<ATableRowAction<SurveillanceDetailSettings> | null>(null);
 
+  const surveillanceType = React.useMemo(() => {
+    if (detail?.demandFlg === 1) return SurveillanceTermType.DEMAND;
+    if (detail?.analogFlg === 1) return SurveillanceTermType.LIMIT;
+    else return SurveillanceTermType.SCHEDULE_CYCLE;
+  }, [detail]);
+
+  const scheduleCycleType = React.useMemo(() => {
+    if (surveillanceType !== SurveillanceTermType.SCHEDULE_CYCLE) return null;
+    if (!detail?.surveillanceInfoDetailBeanList?.length) return null;
+
+    return detail.surveillanceInfoDetailBeanList[0].surveillanceTypeKey ===
+      SurveillanceTypeKey.CYCLE
+      ? ScheduleCycle.SCHEDULE
+      : ScheduleCycle.CYCLE;
+  }, [detail, surveillanceType]);
+
   const columns = React.useMemo<ColumnDef<SurveillanceDetailSettings>[]>(
     () =>
       getOSurveillanceDetailSettingsColumns({
         t,
         detail,
         selectRow: selectSurveillance,
+        surveillanceType,
         onSelectRow: setSelectSurveillance,
         setRowAction,
       }),
-    [t, detail, selectSurveillance, setSelectSurveillance],
+    [t, detail, selectSurveillance, surveillanceType, setSelectSurveillance],
   );
 
   const handleSurveillanceRegister = React.useCallback(() => {
@@ -66,10 +89,12 @@ export const OSurveillanceSettingsTable = ({
       navigate(
         serializeUrl(ROUTES.DASHBOARD.UTILITY.SURVEILLANCE_TERM_INFO, {
           pid: String(detail?.pointId),
+          suType: String(surveillanceType),
+          seCeType: scheduleCycleType ? String(scheduleCycleType) : null,
         }),
       );
     }
-  }, [t, detail, navigate]);
+  }, [t, detail, surveillanceType, scheduleCycleType, navigate]);
 
   const { table } = useTable<SurveillanceDetailSettings>({
     data: detail?.surveillanceInfoDetailBeanList ?? [],

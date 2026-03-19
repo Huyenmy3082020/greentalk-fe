@@ -261,7 +261,11 @@
       "cyclePatternEdit": "Cycle Pattern Update",
       "surveillanceInfoList": "Surveillance List",
       "surveillanceInfoDetail": "Surveillance Info Details",
-      "surveillanceTermInfo": "Upper and lower limit monitoring period"
+      "surveillanceTermInfoUpperLimit": "Upper/Lower Limit Surveillance Basic Info",
+      "surveillanceTermInfoDemand": "Demand Surveillance Basic Info",
+      "surveillanceTermInfoCycleSchedule": "Cycle/Schedule Surveillance Basic Info",
+      "surveillanceTermInfoCycle": "Cycle Surveillance Basic Info",
+      "surveillanceTermInfoSchedule": "Schedule Surveillance Basic Info"
     }
   },
   "header": {

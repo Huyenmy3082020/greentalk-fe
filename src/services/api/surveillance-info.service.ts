@@ -9,10 +9,12 @@ import type {
   SurveillanceInfoListParams,
   SurveillanceTermDetail,
   SurveillanceTermDetailQueryParams,
+  UpdateSurveillanceTermBasicInfoRequest,
+  UpdateSurveillanceTermPeriodDateRequest,
 } from "@/types";
 
 import { API_ENDPOINTS } from "@/lib/configs";
-import { del, get } from "@/services/axios";
+import { del, get, put } from "@/services/axios";
 
 export const surveillanceInfoService = {
   /**
@@ -85,4 +87,27 @@ export const surveillanceInfoService = {
     );
     return response.data;
   },
+
+  /**
+   * Update Surveillance Term Period Date Section
+   */
+  async updateSurveillanceTermPerioDate(
+    request?: UpdateSurveillanceTermPeriodDateRequest,
+  ): Promise<ApiResponse<void>> {
+    return await put<void>(API_ENDPOINTS.SURVEILLANCE_INFO.UPDATE_TERM_PERIOD_DATE, request);
+  },
+
+  /**
+   * Update Surveillance Term Basic Info Section
+   */
+
+  async updateSurveillanceTermBasicInfo(
+    request?: UpdateSurveillanceTermBasicInfoRequest,
+  ): Promise<ApiResponse<void>> {
+    return await put<void>(API_ENDPOINTS.SURVEILLANCE_INFO.UPDATE_TERM_BASIC_INFO, request);
+  },
+
+  /**
+   * Delete Monitoring Period
+   */
 };

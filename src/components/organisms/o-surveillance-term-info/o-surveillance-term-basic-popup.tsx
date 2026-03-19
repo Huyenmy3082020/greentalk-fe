@@ -9,6 +9,7 @@ import {
 } from "./o-surveillance-term-basic-schema";
 import { useSurveillanceTermContext } from "./o-surveillance-term-provider";
 import {
+  getScheduleCycleConfig,
   getSurveillanceTermAverageOptions,
   getSurveillanceTermBasicInfo,
   getSurveillanceTermBasicPopupTitle,
@@ -16,6 +17,7 @@ import {
   getSurveillanceTermMaskOptions,
   getSurveillanceTermPointOptions,
   getSurveillanceTermUnitOptions,
+  getUpdateSurveillanceTermBasicInfoRequest,
 } from "./o-surveillance-term.helper";
 
 import { ADialog } from "@/components/atoms/a-dialog";
@@ -24,13 +26,24 @@ import { AInput } from "@/components/atoms/a-input";
 import { ASelect } from "@/components/atoms/a-select";
 import { useI18nForm } from "@/hooks";
 import { cn } from "@/lib/utils";
-import { ScheduleCycle, SurveillanceTermType } from "@/types";
+import { useSurveillanceTermDetailMutations } from "@/services/hooks";
+import { SurveillanceTermType } from "@/types";
 
 export const OSurveillanceTermBasicPopup = () => {
   const navigate = useNavigate();
   const { t } = useTranslation("surveillance-term");
-  const { termDetail, surveillanceType, openBasicPopup, setOpenBasicPopup, onBasicInfoChange } =
-    useSurveillanceTermContext();
+  const {
+    termDetail,
+    surveillanceType,
+    openBasicPopup,
+    periodYear,
+    periodRangeDate,
+    selectedMonitoring,
+    setOpenBasicPopup,
+    onBasicInfoChange,
+  } = useSurveillanceTermContext();
+
+  const { updateBasicInfo, isUpdatingBasicInfo } = useSurveillanceTermDetailMutations();
 
   const title = React.useMemo(() => {
     if (!termDetail?.surveillanceType) return "";
@@ -64,27 +77,42 @@ export const OSurveillanceTermBasicPopup = () => {
     mode: "onChange",
   });
 
-  const cycleValue = form.watch("regCycle");
+  const cycleValue = form.watch("cycle");
 
   const scheduleCycleOptions = React.useMemo(() => {
-    return [
-      { value: ScheduleCycle.CYCLE, label: t("field.cycle") },
-      { value: ScheduleCycle.SCHEDULE, label: t("field.schedule") },
-    ];
+    const config = getScheduleCycleConfig(t);
+    return Object.values(config);
   }, [t]);
 
   const maskOptions = React.useMemo(() => {
     return getSurveillanceTermMaskOptions(t, cycleValue);
   }, [t, cycleValue]);
 
-  const handleSubmit = (data: SurveillanceTermBasicFormData) => {
-    onBasicInfoChange?.(data);
-    setOpenBasicPopup?.(false);
+  const handleSubmit = async (data: SurveillanceTermBasicFormData) => {
+    if (!termDetail?.periodGroupId) {
+      onBasicInfoChange?.(data);
+      setOpenBasicPopup?.(false);
+      return;
+    }
+
+    const request = getUpdateSurveillanceTermBasicInfoRequest({
+      termDetail,
+      formData: data,
+      periodYear,
+      periodRangeDate,
+      selectedMonitoring,
+    });
+    await updateBasicInfo(request, {
+      onSuccess: () => {
+        onBasicInfoChange?.(data);
+        setOpenBasicPopup?.(false);
+      },
+    });
   };
 
   const handleCancel = () => {
-    const surName = form.getValues("regSurName");
-    if (!surName) {
+    const periodGroupName = form.getValues("periodGroupName");
+    if (!periodGroupName) {
       // onBack?.();
       navigate(-1);
     } else {
@@ -109,12 +137,17 @@ export const OSurveillanceTermBasicPopup = () => {
         confirmButtonProps={{
           form: "surveillance-term-basic-popup",
           type: "submit",
+          loading: isUpdatingBasicInfo,
+          disabled: isUpdatingBasicInfo,
+        }}
+        cancelButtonProps={{
+          disabled: isUpdatingBasicInfo,
         }}
         className={cn("w-[80vw] sm:max-w-[789px]")}
       >
         {/* ── 監視名称 (tất cả loại) ── */}
         <Controller
-          name="regSurName"
+          name="periodGroupName"
           control={form.control}
           render={({ field, fieldState }) => (
             <AField data-invalid={fieldState.invalid}>
@@ -132,7 +165,7 @@ export const OSurveillanceTermBasicPopup = () => {
 
         {surveillanceType === SurveillanceTermType.SCHEDULE_CYCLE && (
           <Controller
-            name="regScheduleCycleType"
+            name="scheduleCycleType"
             control={form.control}
             render={({ field, fieldState }) => (
               <AField data-invalid={fieldState.invalid}>
@@ -147,7 +180,7 @@ export const OSurveillanceTermBasicPopup = () => {
                   onChange={(value: string, options) => {
                     field.onChange(value);
                     if (options) {
-                      form.setValue("regScheduleCycleTypeName", options?.label);
+                      form.setValue("dispScheduleCycleName", options?.label);
                     }
                   }}
                 />
@@ -162,7 +195,7 @@ export const OSurveillanceTermBasicPopup = () => {
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 ">
               {/* サイクル */}
               <Controller
-                name="regCycle"
+                name="cycle"
                 control={form.control}
                 render={({ field, fieldState }) => (
                   <AField data-invalid={fieldState.invalid}>
@@ -171,12 +204,12 @@ export const OSurveillanceTermBasicPopup = () => {
                       label={t("field.cycle")}
                       placeholder={t("field.cycle")}
                       id={field.name}
-                      // disabled={isLocked}
+                      disabled={!!termDetail?.periodGroupId}
                       options={cycleOptions}
                       aria-invalid={fieldState.invalid}
                       onChange={(value: string) => {
                         field.onChange(value);
-                        form.setValue("regMask", "0");
+                        form.setValue("maskTime", "0");
                       }}
                     />
                     {fieldState.invalid && <AFieldError errors={[fieldState.error]} />}
@@ -186,7 +219,7 @@ export const OSurveillanceTermBasicPopup = () => {
 
               {/* マスク時間 — options thay đổi theo cycle */}
               <Controller
-                name="regMask"
+                name="maskTime"
                 control={form.control}
                 render={({ field, fieldState }) => (
                   <AField data-invalid={fieldState.invalid}>
@@ -205,7 +238,7 @@ export const OSurveillanceTermBasicPopup = () => {
 
               {/* デマンド用単位 */}
               <Controller
-                name="regDemandUnit"
+                name="demandUnitId"
                 control={form.control}
                 render={({ field, fieldState }) => (
                   <AField data-invalid={fieldState.invalid}>
@@ -219,7 +252,7 @@ export const OSurveillanceTermBasicPopup = () => {
                       onChange={(value: string, options) => {
                         field.onChange(value);
                         if (options) {
-                          form.setValue("regDemandUnitName", options.label);
+                          form.setValue("dispDemandUnitName", options.label);
                         }
                       }}
                     />
@@ -230,7 +263,7 @@ export const OSurveillanceTermBasicPopup = () => {
             </div>
 
             <Controller
-              name="regUseAi"
+              name="demandAiId"
               control={form.control}
               render={({ field, fieldState }) => (
                 <AField data-invalid={fieldState.invalid}>
@@ -245,7 +278,7 @@ export const OSurveillanceTermBasicPopup = () => {
                     onChange={(value: string, options) => {
                       field.onChange(value);
                       if (options) {
-                        form.setValue("regUseAiName", options.label);
+                        form.setValue("dispDemandAiName", options.label);
                       }
                     }}
                   />
@@ -255,7 +288,7 @@ export const OSurveillanceTermBasicPopup = () => {
             />
 
             <Controller
-              name="regAverageCalculation"
+              name="averageCalculationId"
               control={form.control}
               render={({ field, fieldState }) => (
                 <AField data-invalid={fieldState.invalid}>
@@ -270,7 +303,7 @@ export const OSurveillanceTermBasicPopup = () => {
                     onChange={(value: string, options) => {
                       field.onChange(value);
                       if (options) {
-                        form.setValue("regAverageCalculationName", options.label);
+                        form.setValue("dispAverageCalculationName", options.label);
                       }
                     }}
                   />
