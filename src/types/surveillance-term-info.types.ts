@@ -40,7 +40,7 @@ export interface MonitoringPeriod {
   periodId: string;
   startDate: string;
   endDate: string;
-  type: string;
+  type: SurveillanceTermPeriodType;
   workSchedule: Record<string, string>;
   unworkSchedule: Record<string, string>;
   workDayOfWeek: string[];

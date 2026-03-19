@@ -14,6 +14,20 @@
   "periodDateTitle": "監視期間設定",
   "surveillancePeriodTitle": "登録済み監視期間一覧",
   "monthCaption": "監視期間カレンダー{{year}}年",
+  "tooltip": {
+    "noSettings": "設定なし",
+    "upperFormat1": "上限発生値：",
+    "upperFormat2": "上限復旧値：",
+    "lowerFormat1": "下限発生値：",
+    "lowerFormat2": "下限復旧値：",
+    "desiredValue": "目標値：",
+    "alertFormat1": "軽注意報値：",
+    "alertFormat2": "重注意報値：",
+    "alertFormat3": "軽警報値：",
+    "alertFormat4": "重警報値：",
+    "startValue": "時刻内制御：",
+    "stopValue": "終了時制御："
+  },
   "field": {
     "surName": "監視名称",
     "scheduleCycleType": "監視種別",
@@ -28,7 +42,9 @@
     "startDate": "開始日付",
     "endDate": "終了日付",
     "month": "月",
-    "date": "日"
+    "date": "日",
+    "year": "年",
+    "targetYear": "対象年"
   },
   "table": {
     "type": "種別",

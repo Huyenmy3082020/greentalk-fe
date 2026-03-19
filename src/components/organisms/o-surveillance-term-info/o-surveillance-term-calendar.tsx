@@ -13,13 +13,17 @@ import {
 import { useTranslation } from "react-i18next";
 
 import { useSurveillanceTermContext } from "./o-surveillance-term-provider";
-import { getSurveillanceTermCalendarDayClass } from "./o-surveillance-term.helper";
+import {
+  getSurveillanceTermCalendarDayClass,
+  getSurveillanceTermCalendarTooltipContent,
+} from "./o-surveillance-term.helper";
 
 import type { LanguageCode } from "@/lib/configs";
 
 import { AButton } from "@/components/atoms/a-button";
-import { Caption, Subtitle1 } from "@/components/atoms/a-typography";
+import { Body2, Caption, Subtitle1 } from "@/components/atoms/a-typography";
 import { Button } from "@/components/ui/button";
+import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import { getDateLocale } from "@/lib/helpers";
 import { cn } from "@/lib/utils";
 
@@ -201,60 +205,87 @@ function CalendarDayButton({
   children,
   ...props
 }: React.ComponentProps<typeof DayButton>) {
+  const { t } = useTranslation("surveillance-term");
+  const { termDetail, periodYear } = useSurveillanceTermContext();
   const defaultClassNames = getDefaultClassNames();
 
   const ref = React.useRef<HTMLButtonElement>(null);
   const isOutside = day.outside;
 
+  const tooltipContent = React.useMemo(() => {
+    if (day.outside) return "";
+    if (!termDetail?.surveillanceList?.length) return "";
+    if (!modifiers.work_schedule && !modifiers.unwork_schedule && !modifiers.sp_schedule) return "";
+
+    return getSurveillanceTermCalendarTooltipContent(
+      day.date,
+      termDetail?.surveillanceList,
+      periodYear,
+      t,
+    );
+  }, [day, modifiers, termDetail?.surveillanceList, periodYear, t]);
+
   React.useEffect(() => {
     if (modifiers.focused) ref.current?.focus();
   }, [modifiers.focused]);
   return (
-    <Button
-      ref={ref}
-      variant="ghost"
-      size="icon"
-      disabled={isOutside}
-      data-today={isToday(day.date)}
-      data-day={day.date.toLocaleDateString()}
-      data-outside={isOutside}
-      data-selected-single={
-        !isOutside &&
-        modifiers.selected &&
-        !modifiers.range_start &&
-        !modifiers.range_end &&
-        !modifiers.range_middle
-      }
-      // Default
-      data-range-start={!isOutside && modifiers.range_start}
-      data-range-end={!isOutside && modifiers.range_end}
-      data-range-middle={!isOutside && modifiers.range_middle}
-      // Surveillance Custom
-      data-work={!isOutside && modifiers.work_schedule}
-      data-unwork={!isOutside && modifiers.unwork_schedule}
-      data-sp={!isOutside && modifiers.sp_schedule}
-      className={cn(
-        "text-secondary-foreground data-[today=true]:text-primary cursor-pointer",
-        "rounded-none flex aspect-square size-auto w-full min-w-(--cell-size) flex-col gap-1 leading-none font-normal",
-        // Surveillance colors
-        "data-[sp=true]:bg-red-100 data-[sp=true]:text-red-500",
-        "data-[unwork=true]:bg-yellow-100 data-[unwork=true]:text-yellow-500",
-        "data-[work=true]:bg-green-100 data-[work=true]:text-green-500",
-        // Range
-        "data-[range-middle=true]:bg-white data-[range-middle=true]:text-primary",
-        "data-[range-start=true]:bg-white data-[range-start=true]:text-primary",
-        "data-[range-end=true]:bg-white data-[range-end=true]:text-primary",
-        "group-data-[focused=true]/day:border-ring group-data-[focused=true]/day:ring-ring/50  group-data-[focused=true]/day:relative group-data-[focused=true]/day:z-10 group-data-[focused=true]/day:ring-[3px] [&>span]:text-xs [&>span]:opacity-70",
-        // Outside
-        "data-[outside=true]:bg-white data-[outside=true]:cursor-default",
-        "data-[outside=true]:pointer-events-none data-[outside=true]:opacity-100",
-        defaultClassNames.day,
-        className,
+    <Tooltip>
+      <TooltipTrigger asChild>
+        <Button
+          ref={ref}
+          variant="ghost"
+          size="icon"
+          disabled={isOutside}
+          data-today={isToday(day.date)}
+          data-day={day.date.toLocaleDateString()}
+          data-outside={isOutside}
+          data-selected-single={
+            !isOutside &&
+            modifiers.selected &&
+            !modifiers.range_start &&
+            !modifiers.range_end &&
+            !modifiers.range_middle
+          }
+          // Default
+          data-range-start={!isOutside && modifiers.range_start}
+          data-range-end={!isOutside && modifiers.range_end}
+          data-range-middle={!isOutside && modifiers.range_middle}
+          // Surveillance Custom
+          data-work={!isOutside && modifiers.work_schedule}
+          data-unwork={!isOutside && modifiers.unwork_schedule}
+          data-sp={!isOutside && modifiers.sp_schedule}
+          className={cn(
+            "text-secondary-foreground data-[today=true]:text-primary cursor-pointer",
+            "rounded-none flex aspect-square size-auto w-full min-w-(--cell-size) flex-col gap-1 leading-none font-normal",
+            // Surveillance colors
+            "data-[sp=true]:bg-red-100 data-[sp=true]:text-red-500",
+            "data-[unwork=true]:bg-yellow-100 data-[unwork=true]:text-yellow-500",
+            "data-[work=true]:bg-green-100 data-[work=true]:text-green-500",
+            // Range
+            "data-[range-middle=true]:bg-white data-[range-middle=true]:text-primary",
+            "data-[range-start=true]:bg-white data-[range-start=true]:text-primary",
+            "data-[range-end=true]:bg-white data-[range-end=true]:text-primary",
+            "group-data-[focused=true]/day:border-ring group-data-[focused=true]/day:ring-ring/50  group-data-[focused=true]/day:relative group-data-[focused=true]/day:z-10 group-data-[focused=true]/day:ring-[3px] [&>span]:text-xs [&>span]:opacity-70",
+            // Outside
+            "data-[outside=true]:bg-white data-[outside=true]:cursor-default",
+            "data-[outside=true]:pointer-events-none data-[outside=true]:opacity-100",
+            defaultClassNames.day,
+            className,
+          )}
+          {...props}
+        >
+          {!day.outside ? children : null}
+        </Button>
+      </TooltipTrigger>
+      {tooltipContent && (
+        <TooltipContent
+          side="bottom"
+          className="bg-white shadow-sm [&_svg]:fill-white [&_svg]:bg-white"
+        >
+          <Body2 className="whitespace-pre-line text-foreground">{tooltipContent}</Body2>
+        </TooltipContent>
       )}
-      {...props}
-    >
-      {!day.outside ? children : null}
-    </Button>
+    </Tooltip>
   );
 }
 

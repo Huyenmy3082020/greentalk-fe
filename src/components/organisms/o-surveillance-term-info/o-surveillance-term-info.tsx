@@ -3,6 +3,7 @@ import { useTranslation } from "react-i18next";
 import { OSurveillanceTermBasicPopup } from "./o-surveillance-term-basic-popup";
 import { OSurveillanceTermCalendar } from "./o-surveillance-term-calendar";
 import { OSurveillanceTermLegend } from "./o-surveillance-term-legend";
+import { OSurveillanceTermPeriodDatePopup } from "./o-surveillance-term-period-date-popup";
 import { useSurveillanceTermContext } from "./o-surveillance-term-provider";
 import { OSurveillanceTermSettings } from "./o-surveillance-term-settings";
 
@@ -31,6 +32,7 @@ export const OSurveillanceTermInfo = () => {
         </AButton>
       </div>
       <OSurveillanceTermBasicPopup />
+      <OSurveillanceTermPeriodDatePopup />
       <AAlertDialog
         open={backConfirm}
         onOpenChange={setBackConfirm}
