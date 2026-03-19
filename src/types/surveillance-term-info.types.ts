@@ -31,8 +31,16 @@ export interface SurveillanceTermPointInfo {
   pointSignalType: number; // thay đổi: string | null → number
 }
 
+export const SurveillanceTermAverage = {
+  WEIGHTED: "1",
+  SIMPLE: "2",
+};
+
+export type SurveillanceTermAverageType =
+  (typeof SurveillanceTermAverage)[keyof typeof SurveillanceTermAverage];
+
 export interface SurveillanceTermDemandAverage {
-  averageCalculationId: string;
+  averageCalculationId: SurveillanceTermAverageType;
   target: string;
   averageCalculationName: string;
 }
@@ -133,22 +141,10 @@ export type UpdateSurveillanceTermBasicInfoRequest = {
   pointId: number;
   periodId: number;
   year: number;
-  surveillancePointType: string;
   periodGroupName: string;
-  cycle: string;
-  mask: string;
-  demandAi: string;
-  demandAiId: string;
-  demandValueUnitId: number;
-  periodSurveillanceType: string;
-  startMM: string;
-  startDD: string;
-  endMM: string;
-  endDD: string;
   averageCalculationId: number;
-  schedulePeriod: string;
-  updateYear: string;
   surveillanceType: number;
-  demandUnitId: string;
-  maskTime: string;
+  demandAiId?: string;
+  demandUnitId?: string;
+  maskTime?: string;
 };

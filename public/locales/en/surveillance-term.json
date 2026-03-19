@@ -44,7 +44,9 @@
     "month": "Month",
     "date": "Date",
     "year": "Year",
-    "targetYear": "Target Year"
+    "targetYear": "Target Year",
+    "weightedMovingAverage": "Weighted Moving Average",
+    "simpleMovingAverage": "Simple Moving Average"
   },
   "table": {
     "type": "Type",

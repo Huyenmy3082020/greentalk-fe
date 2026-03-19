@@ -44,7 +44,9 @@
     "month": "Tháng",
     "date": "Ngày",
     "year": "Năm",
-    "targetYear": "Năm mục tiêu"
+    "targetYear": "Năm mục tiêu",
+    "weightedMovingAverage": "Trung bình động có trọng số",
+    "simpleMovingAverage": "Trung bình động đơn giản"
   },
   "table": {
     "type": "Loại",

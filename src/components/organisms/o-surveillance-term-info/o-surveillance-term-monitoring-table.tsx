@@ -115,7 +115,7 @@ export const OSurveillanceTermMonitoringTable = () => {
       <ATable table={table} />
       <div
         className={cn(
-          "flex gap-2 items-center",
+          "flex gap-2 items-center flex-wrap",
           termDetail?.periodGroupId ? "visible" : "invisible",
         )}
       >

@@ -105,6 +105,9 @@ export const OSurveillanceTermProvider = ({ children }: SurveillanceTermProvider
         serializeUrl(ROUTES.DASHBOARD.UTILITY.SURVEILLANCE_INFO_DETAIL, {
           pid: params?.pid,
         }),
+        {
+          replace: true,
+        },
       );
     },
     [termDetail?.periodGroupId, params, navigate],

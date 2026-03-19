@@ -16,7 +16,7 @@ export const OSurveillanceTermInfo = () => {
   const { isDetailLoading, backConfirm, setBackConfirm, onBack } = useSurveillanceTermContext();
   if (isDetailLoading) return <APageLoading />;
   return (
-    <div>
+    <div className="space-y-4">
       <div className="grid grid-cols-1 gap-4 2xl:grid-cols-12 2xl:space-y-6">
         <div className="2xl:col-span-8 space-y-4">
           <OSurveillanceTermCalendar />

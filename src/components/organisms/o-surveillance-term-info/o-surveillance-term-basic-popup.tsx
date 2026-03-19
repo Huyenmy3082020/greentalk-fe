@@ -37,8 +37,6 @@ export const OSurveillanceTermBasicPopup = () => {
     surveillanceType,
     openBasicPopup,
     periodYear,
-    periodRangeDate,
-    selectedMonitoring,
     setOpenBasicPopup,
     onBasicInfoChange,
   } = useSurveillanceTermContext();
@@ -63,8 +61,8 @@ export const OSurveillanceTermBasicPopup = () => {
     [termDetail?.pointInfoBeanList],
   );
   const demandAverageOptions = React.useMemo(
-    () => getSurveillanceTermAverageOptions(termDetail?.demandAverageBeanList),
-    [termDetail?.demandAverageBeanList],
+    () => getSurveillanceTermAverageOptions(t, termDetail?.demandAverageBeanList),
+    [t, termDetail?.demandAverageBeanList],
   );
   const cycleOptions = React.useMemo(
     () => getSurveillanceTermCycleOptions(t, termDetail?.cycleList),
@@ -99,8 +97,6 @@ export const OSurveillanceTermBasicPopup = () => {
       termDetail,
       formData: data,
       periodYear,
-      periodRangeDate,
-      selectedMonitoring,
     });
     await updateBasicInfo(request, {
       onSuccess: () => {

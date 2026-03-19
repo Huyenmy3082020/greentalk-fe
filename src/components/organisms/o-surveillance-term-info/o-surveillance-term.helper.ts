@@ -1,17 +1,18 @@
 import type { SurveillanceTermBasicFormData } from "./o-surveillance-term-basic-schema";
 import type { ASelectOption } from "@/components/atoms/a-select";
 import type { TFunction } from "i18next";
-import type { DateRange } from "react-day-picker";
 
 import { getSearchParamValue } from "@/lib/configs";
 import { EMPTY_DATA } from "@/lib/constants";
 import {
   ScheduleCycle,
+  SurveillanceTermAverage,
   SurveillanceTermPeriod,
   SurveillanceTermType,
   type MonitoringPeriod,
   type RouteTitleContext,
   type ScheduleCycleType,
+  type SurveillanceTermAverageType,
   type SurveillanceTermDemandAverage,
   type SurveillanceTermDetail,
   type SurveillanceTermPeriodType,
@@ -146,13 +147,28 @@ export const getSurveillanceTermPointOptions = (
   }));
 };
 
+export const getSurveillanceTermAverageCalculationName = (
+  t: TFunction,
+  averageCalculationId?: SurveillanceTermAverageType,
+) => {
+  if (!averageCalculationId) return EMPTY_DATA;
+  const averageNameMap = {
+    [SurveillanceTermAverage.WEIGHTED]: t("field.weightedMovingAverage"),
+    [SurveillanceTermAverage.SIMPLE]: t("field.simpleMovingAverage"),
+  };
+
+  return averageNameMap[averageCalculationId];
+};
+
 export const getSurveillanceTermAverageOptions = (
+  t: TFunction,
   demandAverageList?: SurveillanceTermDemandAverage[],
 ): ASelectOption[] => {
   if (!demandAverageList) return [];
+
   return demandAverageList?.map((a) => ({
     value: a.averageCalculationId,
-    label: a.averageCalculationName,
+    label: getSurveillanceTermAverageCalculationName(t, a.averageCalculationId),
   }));
 };
 
@@ -200,45 +216,24 @@ export const getUpdateSurveillanceTermBasicInfoRequest = ({
   formData,
   periodYear,
   termDetail,
-  periodRangeDate,
-  selectedMonitoring,
 }: {
   periodYear: number;
   termDetail: SurveillanceTermDetail;
   formData: SurveillanceTermBasicFormData;
-  periodRangeDate: DateRange | undefined;
-  selectedMonitoring: MonitoringPeriod | null;
 }): UpdateSurveillanceTermBasicInfoRequest => {
-  const from = periodRangeDate?.from;
-  const to = periodRangeDate?.to;
-
   return {
     // Default
     periodGroupId: Number(termDetail.periodGroupId),
     pointId: termDetail.pointId,
     periodId: Number(termDetail.periodId),
     surveillanceType: termDetail.surveillanceType,
-    demandAiId: termDetail.demandAiId,
-    demandUnitId: termDetail.demandUnitId,
-    maskTime: termDetail.maskTime,
-    cycle: termDetail.cycle,
-    periodSurveillanceType: termDetail.periodSurveillanceType,
     // Update
+    demandAiId: formData?.demandAiId,
+    demandUnitId: formData?.demandUnitId,
+    maskTime: formData?.maskTime,
     year: periodYear,
-    surveillancePointType: "",
-    periodGroupName: formData.periodGroupName,
-    mask: formData.maskTime ?? "",
-    demandAi: formData.demandAiId ?? "",
-    demandValueUnitId: Number(formData.demandUnitId),
+    periodGroupName: formData?.periodGroupName,
     averageCalculationId: Number(formData.averageCalculationId),
-    startMM: from ? String(from.getMonth() + 1) : "",
-    startDD: from ? String(from.getDate()) : "",
-    endMM: to ? String(to.getMonth() + 1) : "",
-    endDD: to ? String(to.getDate()) : "",
-    schedulePeriod: selectedMonitoring
-      ? `${selectedMonitoring.startDate}${selectedMonitoring.endDate}${selectedMonitoring.type}`
-      : "",
-    updateYear: String(periodYear),
   };
 };
 
