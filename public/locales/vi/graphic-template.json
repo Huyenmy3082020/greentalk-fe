@@ -14,8 +14,8 @@
     "imageSize": "Kích thước ảnh",
     "doNotSpecify": "Không chỉ định",
     "specify": "Chỉ định",
-    "width": "Chiều rộng",
-    "height": "Chiều cao",
+    "width": "Chiều rộng(px)",
+    "height": "Chiều cao(px)",
     "chosenFile": "Tệp đã chọn",
     "status": {
       "normal": "Bình thường",

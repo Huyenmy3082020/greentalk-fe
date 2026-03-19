@@ -23,6 +23,6 @@
   "noPointsSelected": "ポイントが選択されていません",
   "validation": {
     "selectPoints": "出力するポイントを選択してください。",
-    "selectReportType": " 出力する報告書を選択してください。い"
+    "selectReportType": " 出力する報告書を選択してください。"
   }
 }

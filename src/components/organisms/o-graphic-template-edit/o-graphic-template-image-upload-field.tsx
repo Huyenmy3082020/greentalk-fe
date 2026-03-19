@@ -3,14 +3,13 @@ import { useEffect, useRef } from "react";
 import { useController, useFormContext } from "react-hook-form";
 import { useTranslation } from "react-i18next";
 
-import { OGraphicTemplateFormRow } from "./o-graphic-template-form-row";
-
-import type {
-  ImageKeyTemplateEdit,
-  ImageTemplateFieldKeys,
-  TemplateFormValues,
-  UrlKeyTemplateEdit,
+import {
+  type ImageKeyTemplateEdit,
+  type ImageTemplateFieldKeys,
+  type TemplateFormValues,
+  type UrlKeyTemplateEdit,
 } from "./o-graphic-template-edit-schema";
+import { OGraphicTemplateFormRow } from "./o-graphic-template-form-row";
 
 import uploadEmpty from "@/assets/images/uploadEmpty.png";
 import { AButton } from "@/components/atoms/a-button";
@@ -59,10 +58,14 @@ export const OGraphicTemplateImageUploadField = <T extends ImageTemplateFieldKey
     const newFile = e.target.files?.[0];
     if (!newFile) return;
 
-    setValue(name, {
-      ...value,
-      [imageKey]: newFile,
-    });
+    setValue(
+      name,
+      {
+        ...value,
+        [imageKey]: newFile,
+      },
+      { shouldValidate: true },
+    );
   };
 
   const handleRemove = () => {
@@ -96,7 +99,7 @@ export const OGraphicTemplateImageUploadField = <T extends ImageTemplateFieldKey
             <div className="flex items-center gap-2.5 w-full ">
               <div
                 onClick={handleOpenFile}
-                className="flex cursor-pointer min-w-[160px]    items-center underline gap-2 "
+                className="flex cursor-pointer min-w-[160px]  text-primary   items-center underline gap-2 "
               >
                 <AFolderUploadIcon className="w-8 h-8" />
                 {t("templateEdit.chosenFile")}
@@ -108,12 +111,18 @@ export const OGraphicTemplateImageUploadField = <T extends ImageTemplateFieldKey
                   direction: "rtl",
                   textAlign: "left",
                 }}
-                className="text-sm text-muted-foreground w-full line-clamp-1  "
+                className="text-sm text-slate-400 w-full line-clamp-1  "
               >
                 {fileName || t("templateEdit.uploadEmpty")}
               </div>
 
-              <Input ref={inputRef} type="file" className="hidden" onChange={handleFileChange} />
+              <Input
+                accept="image/jpeg, image/png, image/gif"
+                ref={inputRef}
+                type="file"
+                className="hidden"
+                onChange={handleFileChange}
+              />
             </div>
 
             <div onClick={handleRemove} className="cursor-pointer ">
@@ -127,12 +136,14 @@ export const OGraphicTemplateImageUploadField = <T extends ImageTemplateFieldKey
           <div className="h-[28px] border-l" />
 
           <div className="flex gap-4 xl:gap-12 items-center">
-            {!value?.deleted && (
+            {!value?.deleted ? (
               <AImagePreview
                 urlEmpty={uploadEmpty}
                 className="w-[36px] h-[36px]"
                 url={getFullUrl(url)}
               />
+            ) : (
+              <div className="w-[36px] h-[36px]" />
             )}
 
             <div className="w-[92px]">

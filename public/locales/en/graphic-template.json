@@ -14,8 +14,8 @@
     "imageSize": "Image Size",
     "doNotSpecify": "Do not specify",
     "specify": "Specify",
-    "width": "Width",
-    "height": "Height",
+    "width": "Width(px)",
+    "height": "Height(px)",
     "chosenFile": "Chosen File",
     "status": {
       "normal": "Normal",

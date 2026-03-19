@@ -14,8 +14,8 @@
     "imageSize": "画像サイズ",
     "doNotSpecify": "指定しない",
     "specify": "指定する",
-    "width": "横幅",
-    "height": "高さ",
+    "width": "横幅(px)",
+    "height": "高さ(px)",
     "chosenFile": "ファイルの選択",
     "status": {
       "normal": "正常",
