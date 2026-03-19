@@ -4,7 +4,7 @@ import type { TFunction } from "i18next";
 
 import { PROHIBITED_CHARS_REGEX } from "@/lib/constants";
 
-const ALLOWED_TYPES = ["image/jpeg", "image/png", "image/gif"];
+export const ALLOWED_TYPES = ["image/jpeg", "image/png", "image/gif"];
 export const FIELD_SUFFIX = {
   image: "Image",
   url: "Url",

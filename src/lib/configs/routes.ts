@@ -486,21 +486,23 @@ export const dashboardRouteConfig: RouteConfig[] = [
             breadcrumbTitle: "breadcrumb.graphic.templateList",
             showInSidebar: false,
             component: GraphicTemplatePage,
-          },
-          {
-            id: 9014,
-            menuId: 90,
-            path: ROUTES.DASHBOARD.GRAPHIC.TEMPLATE_EDIT,
-            title: "title.graphic.templateEdit",
-            // breadcrumbTitle: "breadcrumb.graphic.templateEdit",
-            getBreadcrumbTitle: ({ search }) => {
-              const grid = getSearchParamValue(search, "grid");
-              return grid !== null && grid !== ""
-                ? "breadcrumb.graphic.templateEdit"
-                : "breadcrumb.graphic.templateCreate";
-            },
-            showInSidebar: false,
-            component: GraphicTemplateEditPage,
+            children: [
+              {
+                id: 9014,
+                menuId: 90,
+                path: ROUTES.DASHBOARD.GRAPHIC.TEMPLATE_EDIT,
+                title: "title.graphic.templateEdit",
+                // breadcrumbTitle: "breadcrumb.graphic.templateEdit",
+                getBreadcrumbTitle: ({ search }) => {
+                  const grid = getSearchParamValue(search, "grid");
+                  return grid !== null && grid !== ""
+                    ? "breadcrumb.graphic.templateEdit"
+                    : "breadcrumb.graphic.templateCreate";
+                },
+                showInSidebar: false,
+                component: GraphicTemplateEditPage,
+              },
+            ],
           },
         ],
       },

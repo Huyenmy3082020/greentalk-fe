@@ -32,7 +32,7 @@ export const getOGraphicTemplateColumn = ({
     {
       id: "templateName",
       accessorKey: "templateName",
-      minSize: 270,
+      minSize: 450,
       header: ({ column }) => (
         <ATableColumnHeader column={column} label={t("table.templateName")} />
       ),
@@ -58,7 +58,7 @@ export const getOGraphicTemplateColumn = ({
     {
       id: "updateTime",
       accessorKey: "updateTime",
-      minSize: 270,
+      minSize: 50,
       header: ({ column }) => <ATableColumnHeader column={column} label={t("table.updateTime")} />,
       enableColumnFilter: true,
       enableHiding: false,
