@@ -45,15 +45,12 @@ export const API_ENDPOINTS = {
     GET_LIST: (param?: ControlListPointQuery) =>
       `/control/point-control-list?groupId=${param?.groupId ? `${param?.groupId}` : ""}`,
     GET_DETAIL: (pointId: string) => `/control/control-detail-info?pointId=${pointId}`,
-    GET_PRIORITY_DETAIL: `/control/priority-control-settings`,
-    // GET_POINT_CONTROL_LIST: `/control/point-control-list`,
+    CONFIRM_PRIORITY: `/control/priority-control-settings`,
     GET_GROUP_CONTROL_LIST: `/control/group-control-list`,
     GET_MONITORING: (controlPointIdBase: number, surveillanceType: number, periodGroupId: number) =>
       `/control/monitoring-control-info?controlPointIdBase=${controlPointIdBase}&surveillanceType=${surveillanceType}&periodGroupId=${periodGroupId}`,
     GET_SETTINGS: (pointId: string) => `/point-control/settings/${pointId}`,
-    DELETE_SETTING: (settingId: string) => `/point-control/settings/delete/${settingId}`,
-    BULK_DELETE_SETTINGS: "/point-control/settings/bulk-delete",
-    CONFIRM_PRIORITY: "/point-control/settings/confirm-priority",
+    DELETE_ITEM_CONTROLS: "/control/delete-item-controls",
   },
   SURVEILLANCE_INFO: {
     GET_LIST: "/surveillance/search",

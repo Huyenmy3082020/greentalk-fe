@@ -20,10 +20,10 @@
     "title": "Control Settings List",
     "bulkDelete": "Bulk Delete",
     "confirmPriority": "Confirm Priority",
-    "monitorType": "Monitor Type",
-    "monitorName": "Monitor Name",
-    "controlContent": "Control Content",
-    "priority": "Priority"
+    "monitorType": "Surveillance Category",
+    "monitorName": "Surveillance Name",
+    "controlContent": "Control Details",
+    "priority": "Priority Level"
   },
-  "backToList": "Back to List"
+  "backToList": "Back To List"
 }

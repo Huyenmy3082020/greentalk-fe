@@ -12,7 +12,7 @@ import { EMPTY_DATA } from "@/lib/constants";
 interface GetControlSettingColumnProps {
   t: TFunction;
   totalRows: number;
-  selectedId?: string;
+  isSelected?: (row: ControlSettingRow) => boolean;
   onSelect?: (row: ControlSettingRow) => void;
   onEdit?: (row: ControlSettingRow) => void;
   onMoveUp?: (row: ControlSettingRow) => void;
@@ -30,7 +30,7 @@ interface GetControlSettingColumnProps {
 export function getControlSettingColumn({
   t,
   totalRows,
-  selectedId,
+  isSelected,
   onSelect,
   onEdit,
   onMoveUp,
@@ -48,7 +48,7 @@ export function getControlSettingColumn({
           <input
             type="radio"
             name="control-setting-select"
-            checked={selectedId === row.original.controlPointId}
+            checked={isSelected?.(row.original) ?? false}
             onChange={() => onSelect?.(row.original)}
             className="size-4 cursor-pointer accent-primary"
           />

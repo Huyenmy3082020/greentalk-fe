@@ -4,6 +4,7 @@ import { useTranslation } from "react-i18next";
 
 import { getControlSettingColumn } from "./o-point-control-detail-setting-column";
 
+import type { ISelectPointControlSetting } from "./o-point-control-detail";
 import type { ControlSettingRow } from "@/types";
 import type { ColumnDef } from "@tanstack/react-table";
 
@@ -14,11 +15,20 @@ import { useTable } from "@/hooks/use-table";
 
 interface OPointControlDetailSettingTableProps {
   data: ControlSettingRow[];
-  onDelete?: (settingId: string) => void;
-  onBulkDelete?: (settingIds: string[]) => void;
-  onConfirmPriority?: (settingIds: string[]) => void;
-  isBulkDeleting?: boolean;
+  onDelete?: (periodGroupId: number) => void;
+  onBulkDelete?: (periodGroupIds: number[]) => void;
+  onConfirmPriority?: ({
+    controlPointId,
+    periodGroupIds,
+  }: {
+    controlPointId: number;
+    periodGroupIds: number[];
+  }) => void;
+  isDeleting?: boolean;
   isConfirmingPriority?: boolean;
+  selectPointControlSetting: ISelectPointControlSetting;
+  setSelectPointControlSetting: React.Dispatch<React.SetStateAction<ISelectPointControlSetting>>;
+  pointId: number;
 }
 
 /**
@@ -32,11 +42,13 @@ export const OPointControlDetailSettingTable = ({
   onDelete,
   onBulkDelete,
   onConfirmPriority,
-  isBulkDeleting = false,
+  isDeleting = false,
   isConfirmingPriority = false,
+  selectPointControlSetting,
+  setSelectPointControlSetting,
+  pointId,
 }: OPointControlDetailSettingTableProps) => {
   const { t } = useTranslation("control-detail");
-  const [selectedId, setSelectedId] = React.useState<string>(data[0]?.controlPointId ?? "");
   const [orderedData, setOrderedData] = React.useState<ControlSettingRow[]>(data);
 
   React.useEffect(() => {
@@ -49,7 +61,12 @@ export const OPointControlDetailSettingTable = ({
    */
   const handleMoveUp = (row: ControlSettingRow) => {
     setOrderedData((prev) => {
-      const index = prev.findIndex((r) => r.controlPointId === row.controlPointId);
+      const index = prev.findIndex(
+        (r) =>
+          r.controlPointIdBase === row.controlPointIdBase &&
+          r.surveillanceType === row.surveillanceType &&
+          r.periodGroupId === row.periodGroupId,
+      );
       if (index <= 0) return prev;
       const next = [...prev];
       [next[index - 1], next[index]] = [next[index], next[index - 1]];
@@ -63,7 +80,12 @@ export const OPointControlDetailSettingTable = ({
    */
   const handleMoveDown = (row: ControlSettingRow) => {
     setOrderedData((prev) => {
-      const index = prev.findIndex((r) => r.controlPointId === row.controlPointId);
+      const index = prev.findIndex(
+        (r) =>
+          r.controlPointIdBase === row.controlPointIdBase &&
+          r.surveillanceType === row.surveillanceType &&
+          r.periodGroupId === row.periodGroupId,
+      );
       if (index < 0 || index >= prev.length - 1) return prev;
       const next = [...prev];
       [next[index], next[index + 1]] = [next[index + 1], next[index]];
@@ -76,22 +98,39 @@ export const OPointControlDetailSettingTable = ({
       getControlSettingColumn({
         t,
         totalRows: orderedData.length,
-        selectedId,
-        onSelect: (row) => setSelectedId(row.controlPointId),
+        isSelected: (row) =>
+          row.controlPointIdBase === selectPointControlSetting.controlPointIdBase &&
+          row.surveillanceType === selectPointControlSetting.surveillanceType &&
+          Number(row.periodGroupId) === selectPointControlSetting.periodGroupId,
+        onSelect: (row) =>
+          setSelectPointControlSetting({
+            controlPointId: row.controlPointId,
+            controlPointIdBase: row.controlPointIdBase,
+            surveillanceType: row.surveillanceType,
+            periodGroupId: Number(row.periodGroupId),
+          }),
         onEdit: () => {},
         onMoveUp: handleMoveUp,
         onMoveDown: handleMoveDown,
-        onDelete: (row) => onDelete?.(row.controlPointId),
+        onDelete: (row) => onDelete?.(Number(row.periodGroupId)),
       }),
 
-    [t, selectedId, onDelete, orderedData.length],
+    [
+      t,
+      selectPointControlSetting.controlPointIdBase,
+      selectPointControlSetting.surveillanceType,
+      selectPointControlSetting.periodGroupId,
+      onDelete,
+      orderedData.length,
+      setSelectPointControlSetting,
+    ],
   );
 
   const { table } = useTable<ControlSettingRow>({
     data: orderedData,
     columns,
     pageCount: 1,
-    getRowId: (row) => row.controlPointId,
+    getRowId: (row) => `${row.controlPointIdBase}-${row.surveillanceType}-${row.periodGroupId}`,
     shallow: false,
     clearOnDefault: true,
     defaultColumn: {
@@ -101,8 +140,9 @@ export const OPointControlDetailSettingTable = ({
   });
 
   const handleBulkDelete = () => {
-    if (!selectedId) return;
-    onBulkDelete?.([selectedId]);
+    if (!orderedData.length) return;
+    const periodGroupIds = orderedData.map((row) => Number(row.periodGroupId));
+    onBulkDelete?.(periodGroupIds);
   };
 
   /**
@@ -110,19 +150,11 @@ export const OPointControlDetailSettingTable = ({
    * @returns {void}
    */
   const handleConfirmPriority = () => {
-    const payload = orderedData.map((row, index) => ({
-      settingId: row.controlPointId,
-      monitorType: row.surveillanceType,
-      monitorName: row.surveillanceName,
-      newPriority: index + 1,
-    }));
-
-    console.log("===== 制御設定 優先度確定 =====");
-    console.log("Payload to submit:", JSON.stringify(payload, null, 2));
-    console.table(payload);
-
-    const settingIds = orderedData.map((row) => row.controlPointId);
-    onConfirmPriority?.(settingIds);
+    const periodGroupIds = orderedData.map((row) => Number(row.periodGroupId));
+    onConfirmPriority?.({
+      controlPointId: pointId,
+      periodGroupIds,
+    });
   };
 
   return (
@@ -135,7 +167,7 @@ export const OPointControlDetailSettingTable = ({
             size="sm"
             className="border-red-500 text-red-500 hover:bg-red-50 hover:text-red-600"
             onClick={handleBulkDelete}
-            disabled={!selectedId || isBulkDeleting}
+            disabled={orderedData.length === 0 || isDeleting}
           >
             <Minus /> {t("settingList.bulkDelete")}
           </Button>

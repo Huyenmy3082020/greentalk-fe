@@ -33,7 +33,7 @@ export type ControlGroup = {
 // }
 
 export interface ControlSettingRow {
-  surveillanceType: string;
+  surveillanceType: number;
   surveillanceName: string;
   controlValue: string;
   controlFlag: boolean;
