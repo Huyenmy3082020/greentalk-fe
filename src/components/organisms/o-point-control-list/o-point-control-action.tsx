@@ -8,7 +8,7 @@ import type { ControlListPointQuery } from "@/types";
 
 import { AButton } from "@/components/atoms/a-button";
 import { ASelect } from "@/components/atoms/a-select";
-import { useGroupControlListInfo } from "@/services/hooks";
+import { useControlListMutations, useGroupControlListInfo } from "@/services/hooks";
 
 interface OPointControlListFilterProps {
   filter: ControlListPointQuery;
@@ -17,6 +17,8 @@ interface OPointControlListFilterProps {
 
 export const OPointControlListFilter = ({ filter, setFilter }: OPointControlListFilterProps) => {
   const { t } = useTranslation("control-list");
+
+  const { initPriority, isInitPriority } = useControlListMutations();
 
   const handleChangeGroup = (value: string) => {
     setFilter({ groupId: value });
@@ -33,7 +35,9 @@ export const OPointControlListFilter = ({ filter, setFilter }: OPointControlList
     );
   }, [groupOptionss]);
 
-  const handleClick = () => {};
+  const handleClick = () => {
+    initPriority();
+  };
 
   return (
     <div className="mb-4 flex w-full min-w-0 flex-col gap-3 sm:flex-row sm:items-center">
@@ -48,7 +52,7 @@ export const OPointControlListFilter = ({ filter, setFilter }: OPointControlList
       </div>
 
       <div className="w-full sm:ml-auto sm:w-auto">
-        <AButton className="w-full sm:w-auto" onClick={handleClick}>
+        <AButton className="w-full sm:w-auto" onClick={handleClick} loading={isInitPriority}>
           {t("initialize")}
         </AButton>
       </div>

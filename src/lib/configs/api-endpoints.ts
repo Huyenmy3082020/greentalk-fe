@@ -44,13 +44,14 @@ export const API_ENDPOINTS = {
   POINT_CONTROL: {
     GET_LIST: (param?: ControlListPointQuery) =>
       `/control/point-control-list?groupId=${param?.groupId ? `${param?.groupId}` : ""}`,
-    GET_DETAIL: (pointId: string) => `/control/control-detail-info?pointId=${pointId}`,
+    GET_DETAIL: (pointId: string) => `/control/control-detail-info/${pointId}`,
     CONFIRM_PRIORITY: `/control/priority-control-settings`,
     GET_GROUP_CONTROL_LIST: `/control/group-control-list`,
     GET_MONITORING: (controlPointIdBase: number, surveillanceType: number, periodGroupId: number) =>
       `/control/monitoring-control-info?controlPointIdBase=${controlPointIdBase}&surveillanceType=${surveillanceType}&periodGroupId=${periodGroupId}`,
     GET_SETTINGS: (pointId: string) => `/point-control/settings/${pointId}`,
     DELETE_ITEM_CONTROLS: "/control/delete-item-controls",
+    INIT_PRIORITY: "/control/init-priority",
   },
   SURVEILLANCE_INFO: {
     GET_LIST: "/surveillance/search",
