@@ -1,6 +1,6 @@
-import { get } from "../axios";
+import { get, post } from "../axios";
 
-import type { ControlGroup, ControlListPoint, ControlListPointQuery } from "@/types";
+import type { ApiResponse, ControlGroup, ControlListPoint, ControlListPointQuery } from "@/types";
 
 import { API_ENDPOINTS } from "@/lib/configs";
 
@@ -19,5 +19,12 @@ export const pointControlService = {
   async getGroupControlListInfo(): Promise<ControlGroup[]> {
     const response = await get<ControlGroup[]>(API_ENDPOINTS.POINT_CONTROL.GET_GROUP_CONTROL_LIST);
     return response.data;
+  },
+
+  /**
+   * Init priority
+   */
+  async initPriority(): Promise<ApiResponse<void>> {
+    return await post(API_ENDPOINTS.POINT_CONTROL.INIT_PRIORITY);
   },
 };

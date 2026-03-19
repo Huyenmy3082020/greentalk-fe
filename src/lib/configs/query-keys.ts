@@ -112,6 +112,7 @@ export const QUERY_KEYS = {
     GET_MONITORING: (controlPointIdBase: number, surveillanceType: number, periodGroupId: number) =>
       ["point-control", "monitoring", controlPointIdBase, surveillanceType, periodGroupId] as const,
     GET_SETTINGS: (pointId: string) => ["point-control", "settings", pointId] as const,
+    INIT_PRIORITY: ["point-control", "init-priority"] as const,
   },
   SURVEILLANCE_INFO: {
     GET_LIST: (payload?: SurveillanceInfoListParams) =>
