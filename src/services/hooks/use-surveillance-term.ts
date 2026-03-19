@@ -1,9 +1,11 @@
 import { useMutation, useQuery, useQueryClient, type UseQueryOptions } from "@tanstack/react-query";
 
-import { surveillanceInfoService } from "../api";
+import { surveillanceTermService } from "../api";
 
 import type {
   ApiError,
+  DeleteSurveillanceTermMonitoringParams,
+  GetSurveillanceTermMonitoringSpecialParams,
   SurveillanceTermDetail,
   SurveillanceTermDetailQueryParams,
   UpdateSurveillanceTermBasicInfoRequest,
@@ -19,9 +21,10 @@ export const useSurveillanceTermDetailQuery = (
   options?: Omit<UseQueryOptions<SurveillanceTermDetail>, "queryKey" | "queryFn">,
 ) => {
   const detailQuery = useQuery({
-    queryKey: QUERY_KEYS.SURVEILLANCE_INFO.GET_TERM_DETAIL(params),
-    queryFn: () => surveillanceInfoService.getSurveillanceTermDetail(params),
+    queryKey: QUERY_KEYS.SURVEILLANCE_TERM.GET_TERM_DETAIL(params),
+    queryFn: () => surveillanceTermService.getSurveillanceTermDetail(params),
     staleTime: 0,
+    enabled: !!params.pointId,
     ...options,
   });
 
@@ -34,19 +37,36 @@ export const useSurveillanceTermDetailQuery = (
   };
 };
 
+export const useSurveillanceTermMonitoringSpecialQuery = (
+  params: GetSurveillanceTermMonitoringSpecialParams,
+) => {
+  const query = useQuery({
+    queryKey: QUERY_KEYS.SURVEILLANCE_TERM.GET_MONITORING_SPECIAL(params),
+    queryFn: () => surveillanceTermService.getSurveillanceTermMonitoringSpecial(params),
+    enabled: !!params.pointId,
+  });
+  return {
+    data: query.data,
+    isLoading: query.isLoading,
+    isError: query.isError,
+    error: query.error,
+    refetch: query.refetch,
+  };
+};
+
 export const useSurveillanceTermDetailMutations = () => {
   const queryClient = useQueryClient();
 
   const invalidateSurveillanceTermDetail = async () => {
     await queryClient.invalidateQueries({
-      queryKey: QUERY_KEYS.SURVEILLANCE_INFO.GET_TERM_DETAIL(),
+      queryKey: QUERY_KEYS.SURVEILLANCE_TERM.GET_TERM_DETAIL(),
       exact: false,
     });
   };
 
   const updateSurveillanceTermPeriodDateMutation = useMutation({
     mutationFn: (request?: UpdateSurveillanceTermPeriodDateRequest) =>
-      surveillanceInfoService.updateSurveillanceTermPerioDate(request),
+      surveillanceTermService.updateSurveillanceTermPerioDate(request),
     onSuccess: (data) => {
       invalidateSurveillanceTermDetail();
       if (data?.message) {
@@ -60,7 +80,21 @@ export const useSurveillanceTermDetailMutations = () => {
 
   const updateSurveillanceTermBasicInfoMutation = useMutation({
     mutationFn: (request?: UpdateSurveillanceTermBasicInfoRequest) =>
-      surveillanceInfoService.updateSurveillanceTermBasicInfo(request),
+      surveillanceTermService.updateSurveillanceTermBasicInfo(request),
+    onSuccess: (data) => {
+      invalidateSurveillanceTermDetail();
+      if (data?.message) {
+        notification.success(data?.message);
+      }
+    },
+    onError: (error: ApiError) => {
+      handleError(error);
+    },
+  });
+
+  const deleteSurveillanceTermMonitoringPeriod = useMutation({
+    mutationFn: (params?: DeleteSurveillanceTermMonitoringParams) =>
+      surveillanceTermService.deleteSurveillanceTermMonitoring(params),
     onSuccess: (data) => {
       invalidateSurveillanceTermDetail();
       if (data?.message) {
@@ -77,5 +111,7 @@ export const useSurveillanceTermDetailMutations = () => {
     isUpdatingPeriodDate: updateSurveillanceTermPeriodDateMutation.isPending,
     updateBasicInfo: updateSurveillanceTermBasicInfoMutation.mutateAsync,
     isUpdatingBasicInfo: updateSurveillanceTermBasicInfoMutation.isPending,
+    deleteMonitoring: deleteSurveillanceTermMonitoringPeriod.mutateAsync,
+    isDeletingMonitoring: deleteSurveillanceTermMonitoringPeriod.isPending,
   };
 };

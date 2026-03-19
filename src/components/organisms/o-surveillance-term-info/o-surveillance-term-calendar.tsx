@@ -29,8 +29,14 @@ import { cn } from "@/lib/utils";
 
 export const OSurveillanceTermCalendar = () => {
   const { t, i18n } = useTranslation(["surveillance-term", "common"]);
-  const { termDetail, periodRangeDate, setPeriodRangeDate, periodYear, setPeriodYear } =
-    useSurveillanceTermContext();
+  const {
+    termDetail,
+    surveillanceList,
+    periodRangeDate,
+    setPeriodRangeDate,
+    periodYear,
+    setPeriodYear,
+  } = useSurveillanceTermContext();
 
   const defaultClassNames = getDefaultClassNames();
 
@@ -61,7 +67,7 @@ export const OSurveillanceTermCalendar = () => {
   }, [periodYear, termDetail?.minYear]);
 
   const surveillanceModifiers = React.useMemo(() => {
-    if (!termDetail?.surveillanceList?.length) return {};
+    if (!surveillanceList?.length) return {};
 
     const workDates: Date[] = [];
     const unworkDates: Date[] = [];
@@ -73,11 +79,7 @@ export const OSurveillanceTermCalendar = () => {
 
     for (let d = new Date(start); d <= end; d.setDate(d.getDate() + 1)) {
       const date = new Date(d);
-      const cls = getSurveillanceTermCalendarDayClass(
-        date,
-        termDetail?.surveillanceList,
-        periodYear,
-      );
+      const cls = getSurveillanceTermCalendarDayClass(date, surveillanceList, periodYear);
       if (cls === "work_schedule") workDates.push(date);
       else if (cls === "unwork_schedule") unworkDates.push(date);
       else if (cls === "sp_schedule") spDates.push(date);
@@ -88,7 +90,7 @@ export const OSurveillanceTermCalendar = () => {
       unwork_schedule: unworkDates,
       sp_schedule: spDates,
     };
-  }, [termDetail?.surveillanceList, periodYear]);
+  }, [surveillanceList, periodYear]);
 
   const handleYearChange = (year: number) => {
     setPeriodYear(year);
@@ -206,7 +208,7 @@ function CalendarDayButton({
   ...props
 }: React.ComponentProps<typeof DayButton>) {
   const { t } = useTranslation("surveillance-term");
-  const { termDetail, periodYear } = useSurveillanceTermContext();
+  const { surveillanceList, periodYear } = useSurveillanceTermContext();
   const defaultClassNames = getDefaultClassNames();
 
   const ref = React.useRef<HTMLButtonElement>(null);
@@ -214,16 +216,11 @@ function CalendarDayButton({
 
   const tooltipContent = React.useMemo(() => {
     if (day.outside) return "";
-    if (!termDetail?.surveillanceList?.length) return "";
+    if (!surveillanceList?.length) return "";
     if (!modifiers.work_schedule && !modifiers.unwork_schedule && !modifiers.sp_schedule) return "";
 
-    return getSurveillanceTermCalendarTooltipContent(
-      day.date,
-      termDetail?.surveillanceList,
-      periodYear,
-      t,
-    );
-  }, [day, modifiers, termDetail?.surveillanceList, periodYear, t]);
+    return getSurveillanceTermCalendarTooltipContent(day.date, surveillanceList, periodYear, t);
+  }, [day, modifiers, surveillanceList, periodYear, t]);
 
   React.useEffect(() => {
     if (modifiers.focused) ref.current?.focus();

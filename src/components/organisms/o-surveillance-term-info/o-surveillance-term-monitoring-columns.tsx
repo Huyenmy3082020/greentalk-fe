@@ -11,16 +11,18 @@ import type { TFunction } from "i18next";
 import { AButton } from "@/components/atoms/a-button";
 import { ATableColumnHeader, type ATableRowAction } from "@/components/atoms/a-table";
 import { EMPTY_DATA } from "@/lib/constants";
-import { type MonitoringPeriod } from "@/types";
+import { SurveillanceTermPeriod, type MonitoringPeriod } from "@/types";
 
 interface Props {
   t: TFunction;
+  year: number;
   selectRow: MonitoringPeriod | null;
   onSelectRow: (selectRow: MonitoringPeriod | null) => void;
   setRowAction: (rowsAction: ATableRowAction<MonitoringPeriod>) => void;
 }
 export const getOSurveillanceTermMonitoringColumns = ({
   t,
+  year,
   selectRow,
   onSelectRow,
   setRowAction,
@@ -67,7 +69,13 @@ export const getOSurveillanceTermMonitoringColumns = ({
       cell: ({ row }) => {
         const startDateStr = row.original.startDate;
         const endDateStr = row.original.endDate;
-        return formatSurveillanceTermMonitoringPeriod(startDateStr, endDateStr, t);
+        const monitoringPeriodType = row.original?.type;
+        const period = formatSurveillanceTermMonitoringPeriod(startDateStr, endDateStr, t);
+
+        if (monitoringPeriodType === SurveillanceTermPeriod.SPECIAL) {
+          return `${t("table.yearBefore")}${year}${t("table.yearAfter")}${period}`;
+        }
+        return period;
       },
     },
     {

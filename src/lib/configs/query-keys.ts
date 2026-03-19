@@ -32,6 +32,7 @@ import type {
   GraphicLinkMasterParam,
   SurveillanceTermDetailQueryParams,
   ControlListPointQuery,
+  GetSurveillanceTermMonitoringSpecialParams,
 } from "@/types";
 import type { AlarmFilterQuery } from "@/types/alarm.type";
 import type {
@@ -121,8 +122,12 @@ export const QUERY_KEYS = {
       ["surveillance-info", "detail", surveillanceId] as const,
     GET_ALERT_HISTORY: (surveillanceId?: string) =>
       ["surveillance-info", "alert", surveillanceId] as const,
+  },
+  SURVEILLANCE_TERM: {
     GET_TERM_DETAIL: (params?: SurveillanceTermDetailQueryParams) =>
       ["surveillance-info", "term", "detail", { ...params }] as const,
+    GET_MONITORING_SPECIAL: (params?: GetSurveillanceTermMonitoringSpecialParams) =>
+      ["surveillance-info", "term", "monitoring-special", { ...params }] as const,
   },
   USER: {
     LIST: (filter?: UserFilter) => ["user", "list", { ...filter }] as const,

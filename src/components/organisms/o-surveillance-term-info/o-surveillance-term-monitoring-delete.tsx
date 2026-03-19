@@ -1,11 +1,17 @@
 import React from "react";
 import { useTranslation } from "react-i18next";
 
-import { formatSurveillanceTermMonitoringPeriod } from "./o-surveillance-term.helper";
+import { useSurveillanceTermContext } from "./o-surveillance-term-provider";
+import {
+  formatSurveillanceTermMonitoringPeriod,
+  getSurveillanceTermSchedulePeriod,
+} from "./o-surveillance-term.helper";
 
 import { MConfirmDeleteDialog } from "@/components/molecules/m-dialog/m-confirm-delete-dialog";
+import { useSurveillanceTermDetailMutations } from "@/services/hooks";
 import {
   SurveillanceTermPeriod,
+  type DeleteSurveillanceTermMonitoringParams,
   type MonitoringPeriod,
   type SurveillanceDetailSettings,
 } from "@/types";
@@ -25,6 +31,8 @@ export const OSurveillanceTermMonitoringDelete = ({
   onSuccess,
 }: Props) => {
   const { t } = useTranslation("surveillance-term");
+  const { termDetail, periodYear } = useSurveillanceTermContext();
+  const { deleteMonitoring, isDeletingMonitoring } = useSurveillanceTermDetailMutations();
 
   const title = React.useMemo(() => {
     const type =
@@ -41,9 +49,23 @@ export const OSurveillanceTermMonitoringDelete = ({
 
   const handleDelete = async () => {
     if (!monitoringPeriod) return;
-
-    onOpenChange?.(false);
-    onSuccess?.();
+    const params: DeleteSurveillanceTermMonitoringParams = {
+      pointId: termDetail?.pointId,
+      year: periodYear,
+      periodGroupId: termDetail?.periodGroupId,
+      periodId: termDetail?.periodId,
+      schedulePeriod: getSurveillanceTermSchedulePeriod(
+        monitoringPeriod?.startDate,
+        monitoringPeriod.endDate,
+        monitoringPeriod?.type,
+      ),
+    };
+    await deleteMonitoring(params, {
+      onSuccess: () => {
+        onOpenChange?.(false);
+        onSuccess?.();
+      },
+    });
   };
 
   return (
@@ -53,6 +75,13 @@ export const OSurveillanceTermMonitoringDelete = ({
       isLoading={false}
       onOpenChange={onOpenChange}
       onDelete={handleDelete}
+      cancelButtonProps={{
+        disabled: isDeletingMonitoring,
+      }}
+      confirmButtonProps={{
+        loading: isDeletingMonitoring,
+        disabled: isDeletingMonitoring,
+      }}
     />
   );
 };

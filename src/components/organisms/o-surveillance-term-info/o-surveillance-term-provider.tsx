@@ -8,9 +8,13 @@ import type { SurveillanceTermBasicFormData } from "./o-surveillance-term-basic-
 import type { DateRange } from "react-day-picker";
 
 import { ROUTES, searchParams, serializeUrl } from "@/lib/configs";
-import { useSurveillanceTermDetailQuery } from "@/services/hooks";
+import {
+  useSurveillanceTermDetailQuery,
+  useSurveillanceTermMonitoringSpecialQuery,
+} from "@/services/hooks";
 import {
   SurveillanceTermPeriod,
+  type GetSurveillanceTermMonitoringSpecialParams,
   type MonitoringPeriod,
   type SurveillanceTermDetail,
   type SurveillanceTermDetailQueryParams,
@@ -23,6 +27,7 @@ interface SurveillanceTermContextValue {
   termDetail: SurveillanceTermDetail | undefined;
   isDetailLoading: boolean;
   surveillanceType?: SurveillanceTermTypeType;
+  surveillanceList: MonitoringPeriod[];
 
   // Period
   period: SurveillanceTermPeriodType;
@@ -79,12 +84,25 @@ export const OSurveillanceTermProvider = ({ children }: SurveillanceTermProvider
     [params],
   );
 
-  const { data: termDetail, isLoading: isDetailLoading } = useSurveillanceTermDetailQuery(
-    detailParams,
-    {
-      enabled: !!params.pid,
-    },
+  const specialParams: GetSurveillanceTermMonitoringSpecialParams = React.useMemo(
+    () => ({
+      pointId: params.pid,
+      periodGroupId: params.pgid,
+      year: periodYear,
+    }),
+    [params, periodYear],
   );
+
+  const { data: termDetail, isLoading: isDetailLoading } =
+    useSurveillanceTermDetailQuery(detailParams);
+
+  const { data: specialDetail } = useSurveillanceTermMonitoringSpecialQuery(specialParams);
+
+  const surveillanceList = React.useMemo(() => {
+    const normal = termDetail?.surveillanceList ?? [];
+    const special = specialDetail?.surveillanceList ?? [];
+    return [...normal, ...special];
+  }, [termDetail?.surveillanceList, specialDetail?.surveillanceList]);
 
   const surveillanceType = React.useMemo(
     () => termDetail?.surveillanceType,
@@ -144,6 +162,7 @@ export const OSurveillanceTermProvider = ({ children }: SurveillanceTermProvider
       setSelectedMonitoring,
       openPeriodDatePopup,
       setOpenPeriodDatePopup,
+      surveillanceList,
     }),
     [
       period,
@@ -165,6 +184,7 @@ export const OSurveillanceTermProvider = ({ children }: SurveillanceTermProvider
       setSelectedMonitoring,
       openPeriodDatePopup,
       setOpenPeriodDatePopup,
+      surveillanceList,
     ],
   );
 

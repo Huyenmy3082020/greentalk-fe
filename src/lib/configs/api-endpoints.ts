@@ -59,9 +59,13 @@ export const API_ENDPOINTS = {
     DELETE_SETTINGS: `/surveillance/delete`,
     GET_DETAIL: (surveillanceId?: string) => `/surveillance/detail/${surveillanceId}`,
     GET_ALERT_HISTORY: `/surveillance/select-alert-info`,
+  },
+  SURVEILLANCE_TERM: {
     GET_TERM_DETAIL: `/surveillance/term/detail`,
+    GET_MONITORING_SPECIAL: `/surveillance/term/receive-special-schedule`,
     UPDATE_TERM_PERIOD_DATE: "/surveillance/term/update",
     UPDATE_TERM_BASIC_INFO: "/surveillance/term/re-setup",
+    DELETE_MONITORING: "/surveillance/term/delete",
   },
   USER: {
     GET_LIST: "/user/search",
