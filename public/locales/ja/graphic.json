@@ -67,7 +67,8 @@
     "displayOrderRequired": "表示順序は必須です。",
     "displayOrderInvalidChars": "表示順序に禁則文字を含んでいます。",
     "displayOrderMaxLength": "表示順序の長さが最大値3を超えています。",
-    "displayOrderInteger": "表示順序は整数にしてください。"
+    "displayOrderInteger": "表示順序は整数にしてください。",
+    "templateOrValueRequired": "テンプレートを選択するか、表示したい項目にチェックを入れてください。"
   },
   "newGraphicName": "新しいグラフィック",
   "background": {

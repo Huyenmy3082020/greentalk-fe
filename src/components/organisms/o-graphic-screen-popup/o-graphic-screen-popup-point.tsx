@@ -16,6 +16,7 @@ import { ACheckbox } from "@/components/atoms/a-checkbox";
 import { ARadio, ARadioItem } from "@/components/atoms/a-radio";
 import { ASelect } from "@/components/atoms/a-select";
 import { Content1, Subtitle1 } from "@/components/atoms/a-typography";
+import { notification } from "@/lib/notification";
 import {
   useGetGraphicPointQuery,
   useGraphicLinkMasterQuery,
@@ -55,11 +56,11 @@ export function PointModal({ open, onClose, graphicId, type, obj }: Props) {
     );
   }, [data]);
 
-  const [border, setBorder] = useState(true);
+  const [border, setBorder] = useState(false);
   const [borderColor, setBorderColor] = useState(COLOR_OPTIONS[3].value);
   const [borderType, setBorderType] = useState("1");
 
-  const [analogValue, setAnalogValue] = useState(true);
+  const [analogValue, setAnalogValue] = useState(false);
   const [cumulativeValue, setCumulativeValue] = useState(false);
   const [lastTimeCumulativeDifferentialValue, setLastTimeCumulativeDifferentialValue] =
     useState(false);
@@ -187,29 +188,56 @@ export function PointModal({ open, onClose, graphicId, type, obj }: Props) {
     setSelectedPointId(obj?.pointId1 ? String(obj?.pointId1) : "");
     setSelectedTemplate(obj?.template?.templateId ? String(obj?.template?.templateId) : "");
   }, [open, obj]);
+  const hasAnyValueChecked = React.useMemo(() => {
+    return (
+      analogValue ||
+      cumulativeValue ||
+      lastTimeCumulativeDifferentialValue ||
+      oneHourDifferentialCumulativeValue ||
+      oneDayDifferentialCumulativeValue ||
+      demandForecastValue ||
+      demandTargetValue
+    );
+  }, [
+    analogValue,
+    cumulativeValue,
+    lastTimeCumulativeDifferentialValue,
+    oneHourDifferentialCumulativeValue,
+    oneDayDifferentialCumulativeValue,
+    demandForecastValue,
+    demandTargetValue,
+  ]);
+
   const handleSubmit = async () => {
-    await saveGraphicObject({
-      graphicId,
-      graphicItemId: GraphicItemType.POINT_MONITOR,
-      graphicObjectId: obj?.graphicObjectId,
+    const isTemplateSelected = !!selectedTemplate;
 
-      pointId1: Number(selectedPointId),
-      templateId: selectedTemplate ? Number(selectedTemplate) : undefined,
+    if (!isTemplateSelected && !hasAnyValueChecked) {
+      notification.error(t("validation.templateOrValueRequired"));
+      return;
+    } else {
+      await saveGraphicObject({
+        graphicId,
+        graphicItemId: GraphicItemType.POINT_MONITOR,
+        graphicObjectId: obj?.graphicObjectId,
 
-      fontSize: Number(textSize),
-      fontColor: textColor,
+        pointId1: Number(selectedPointId),
+        templateId: selectedTemplate ? Number(selectedTemplate) : undefined,
 
-      borderEnable: border,
-      borderColor: borderColor,
-      borderType: Number(borderType),
+        fontSize: Number(textSize),
+        fontColor: textColor,
 
-      valueType: getValueType(),
-      valuePosition: Number(position),
+        borderEnable: border,
+        borderColor: borderColor,
+        borderType: Number(borderType),
 
-      linkId: linkSetting ? Number(linkSetting) : undefined,
-    });
+        valueType: getValueType(),
+        valuePosition: Number(position),
 
-    onClose();
+        linkId: linkSetting ? Number(linkSetting) : undefined,
+      });
+
+      onClose();
+    }
   };
   React.useEffect(() => {
     if (!open || type !== GraphicPopupType.EDIT || !obj) return;
@@ -218,6 +246,7 @@ export function PointModal({ open, onClose, graphicId, type, obj }: Props) {
     const pointType = getPointType(selectedPoint);
     applyValueTypeToCheckboxes(obj.valueType ?? 0, pointType);
   }, [open, type, obj, selectedPoint]);
+
   return (
     <AGenericModal
       open={open}
@@ -247,6 +276,7 @@ export function PointModal({ open, onClose, graphicId, type, obj }: Props) {
           placeholder={t("points.label.template")}
           options={dataGraphicTemplateList}
           value={selectedTemplate}
+          clearable
           onChange={(value) => setSelectedTemplate(value)}
         />
 
@@ -260,7 +290,7 @@ export function PointModal({ open, onClose, graphicId, type, obj }: Props) {
               value={textSize}
               onChange={setTextSize}
             />
-            <span className="pb-1 text-sm">px</span>
+            <span className="text-sm">px</span>
           </div>
 
           <ASelect

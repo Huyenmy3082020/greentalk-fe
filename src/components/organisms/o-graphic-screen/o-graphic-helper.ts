@@ -91,6 +91,18 @@ export function mapGraphicObjectResponse(item: GraphicObject) {
     case GraphicItemType.GRAPH:
       return {
         ...base,
+        pointId1: item?.pointId1,
+        pointId2: item?.pointId2,
+        pointId3: item?.pointId3,
+        pointId4: item?.pointId4,
+        pointId5: item.pointId5,
+
+        pointDate1: item.pointDate1,
+        pointDate2: item.pointDate2,
+        pointDate3: item.pointDate3,
+        pointDate4: item.pointDate4,
+        pointDate5: item.pointDate5,
+
         graphicItemId: GraphicItemType.GRAPH,
         graphId: item.graphId ?? 0,
       };
