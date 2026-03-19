@@ -35,6 +35,7 @@ export const useSurveillanceInfoDetailQuery = (
     queryKey: QUERY_KEYS.SURVEILLANCE_INFO.GET_DETAIL(surveillanceId),
     queryFn: () => surveillanceInfoService.getSurveillanceInfoDetail(surveillanceId),
     staleTime: 0,
+    refetchOnMount: "always",
     ...options,
   });
 

@@ -20,8 +20,13 @@ import { SurveillanceTermType, type MonitoringPeriod } from "@/types";
 export const OSurveillanceTermMonitoringTable = () => {
   const navigate = useNavigate();
   const { t } = useTranslation("surveillance-term");
-  const { termDetail, periodYear, selectedMonitoring, setSelectedMonitoring } =
-    useSurveillanceTermContext();
+  const {
+    termDetail,
+    periodYear,
+    selectedMonitoring,
+    setOpenPeriodDatePopup,
+    setSelectedMonitoring,
+  } = useSurveillanceTermContext();
   const [rowAction, setRowAction] = React.useState<ATableRowAction<MonitoringPeriod> | null>(null);
 
   const columns = React.useMemo<ColumnDef<MonitoringPeriod>[]>(
@@ -65,6 +70,7 @@ export const OSurveillanceTermMonitoringTable = () => {
       notification.error(t("message.notSelectedPeriod"));
       return;
     }
+    setOpenPeriodDatePopup(true);
   };
 
   const handleMonitoringEdit = () => {
@@ -109,7 +115,7 @@ export const OSurveillanceTermMonitoringTable = () => {
       <ATable table={table} />
       <div
         className={cn(
-          "flex gap-2 items-center",
+          "flex gap-2 items-center flex-wrap",
           termDetail?.periodGroupId ? "visible" : "invisible",
         )}
       >

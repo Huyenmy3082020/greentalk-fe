@@ -3,7 +3,10 @@ import React from "react";
 import { useTranslation } from "react-i18next";
 
 import { useSurveillanceTermContext } from "./o-surveillance-term-provider";
-import { getScheduleCycleTypeName } from "./o-surveillance-term.helper";
+import {
+  getScheduleCycleTypeName,
+  getSurveillanceTermAverageCalculationName,
+} from "./o-surveillance-term.helper";
 
 import { AButton } from "@/components/atoms/a-button";
 import { Content1, H6, Subtitle1 } from "@/components/atoms/a-typography";
@@ -42,7 +45,7 @@ export const OSurveillanceTermSettingsBasic = () => {
       },
       {
         label: t("field.averageCalculation"),
-        value: basicInfo?.dispAverageCalculationName,
+        value: getSurveillanceTermAverageCalculationName(t, basicInfo?.averageCalculationId),
         type: SurveillanceTermType.DEMAND,
       },
       {

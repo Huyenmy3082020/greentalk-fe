@@ -40,6 +40,8 @@ interface SurveillanceTermContextValue {
   backConfirm: boolean;
   setBackConfirm: React.Dispatch<React.SetStateAction<boolean>>;
   onBasicInfoChange: (info: SurveillanceTermBasicFormData) => void;
+  openPeriodDatePopup: boolean;
+  setOpenPeriodDatePopup: React.Dispatch<React.SetStateAction<boolean>>;
 
   onBack: (check: boolean) => void;
 }
@@ -55,12 +57,14 @@ interface SurveillanceTermProviderProps {
 export const OSurveillanceTermProvider = ({ children }: SurveillanceTermProviderProps) => {
   const navigate = useNavigate();
   const [params] = useQueryStates(searchParams);
+  // Popup State
   const [openBasicPopup, setOpenBasicPopup] = React.useState<boolean>(false);
+  const [openPeriodDatePopup, setOpenPeriodDatePopup] = React.useState<boolean>(false);
   const [backConfirm, setBackConfirm] = React.useState<boolean>(false);
+  //  Period State
   const [period, setPeriod] = React.useState<SurveillanceTermPeriodType>(
     SurveillanceTermPeriod.NORMAL,
   );
-
   const [periodYear, setPeriodYear] = React.useState<number>(new Date().getFullYear());
   const [periodRangeDate, setPeriodRangeDate] = React.useState<DateRange | undefined>({
     from: new Date(),
@@ -101,6 +105,9 @@ export const OSurveillanceTermProvider = ({ children }: SurveillanceTermProvider
         serializeUrl(ROUTES.DASHBOARD.UTILITY.SURVEILLANCE_INFO_DETAIL, {
           pid: params?.pid,
         }),
+        {
+          replace: true,
+        },
       );
     },
     [termDetail?.periodGroupId, params, navigate],
@@ -135,6 +142,8 @@ export const OSurveillanceTermProvider = ({ children }: SurveillanceTermProvider
       setBackConfirm,
       selectedMonitoring,
       setSelectedMonitoring,
+      openPeriodDatePopup,
+      setOpenPeriodDatePopup,
     }),
     [
       period,
@@ -154,6 +163,8 @@ export const OSurveillanceTermProvider = ({ children }: SurveillanceTermProvider
       setBackConfirm,
       selectedMonitoring,
       setSelectedMonitoring,
+      openPeriodDatePopup,
+      setOpenPeriodDatePopup,
     ],
   );
 

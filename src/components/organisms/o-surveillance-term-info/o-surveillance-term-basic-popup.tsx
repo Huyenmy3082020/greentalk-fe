@@ -37,8 +37,6 @@ export const OSurveillanceTermBasicPopup = () => {
     surveillanceType,
     openBasicPopup,
     periodYear,
-    periodRangeDate,
-    selectedMonitoring,
     setOpenBasicPopup,
     onBasicInfoChange,
   } = useSurveillanceTermContext();
@@ -63,8 +61,8 @@ export const OSurveillanceTermBasicPopup = () => {
     [termDetail?.pointInfoBeanList],
   );
   const demandAverageOptions = React.useMemo(
-    () => getSurveillanceTermAverageOptions(termDetail?.demandAverageBeanList),
-    [termDetail?.demandAverageBeanList],
+    () => getSurveillanceTermAverageOptions(t, termDetail?.demandAverageBeanList),
+    [t, termDetail?.demandAverageBeanList],
   );
   const cycleOptions = React.useMemo(
     () => getSurveillanceTermCycleOptions(t, termDetail?.cycleList),
@@ -99,8 +97,6 @@ export const OSurveillanceTermBasicPopup = () => {
       termDetail,
       formData: data,
       periodYear,
-      periodRangeDate,
-      selectedMonitoring,
     });
     await updateBasicInfo(request, {
       onSuccess: () => {
@@ -145,174 +141,197 @@ export const OSurveillanceTermBasicPopup = () => {
         }}
         className={cn("w-[80vw] sm:max-w-[789px]")}
       >
-        {/* ── 監視名称 (tất cả loại) ── */}
-        <Controller
-          name="periodGroupName"
-          control={form.control}
-          render={({ field, fieldState }) => (
-            <AField data-invalid={fieldState.invalid}>
-              <AInput
-                {...field}
-                label={t("field.surName")}
-                placeholder={t("field.surName")}
-                id={field.name}
-                aria-invalid={fieldState.invalid}
-              />
-              {fieldState.invalid && <AFieldError errors={[fieldState.error]} />}
-            </AField>
-          )}
-        />
-
-        {surveillanceType === SurveillanceTermType.SCHEDULE_CYCLE && (
+        <div className="space-y-4 bg-slate-50 p-4 rounded-md">
+          {/* ── 監視名称 (tất cả loại) ── */}
           <Controller
-            name="scheduleCycleType"
+            name="periodGroupName"
             control={form.control}
             render={({ field, fieldState }) => (
               <AField data-invalid={fieldState.invalid}>
-                <ASelect
+                <AInput
                   {...field}
-                  label={t("field.scheduleCycleType")}
-                  placeholder={t("field.scheduleCycleType")}
+                  label={t("field.surName")}
+                  placeholder={t("field.surName")}
                   id={field.name}
-                  disabled={!!termDetail?.scheduleCycleType}
-                  options={scheduleCycleOptions}
                   aria-invalid={fieldState.invalid}
-                  onChange={(value: string, options) => {
-                    field.onChange(value);
-                    if (options) {
-                      form.setValue("dispScheduleCycleName", options?.label);
-                    }
+                  classNames={{
+                    label: "bg-slate-50",
                   }}
                 />
                 {fieldState.invalid && <AFieldError errors={[fieldState.error]} />}
               </AField>
             )}
           />
-        )}
 
-        {surveillanceType === SurveillanceTermType.DEMAND && (
-          <>
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 ">
-              {/* サイクル */}
+          {surveillanceType === SurveillanceTermType.SCHEDULE_CYCLE && (
+            <Controller
+              name="scheduleCycleType"
+              control={form.control}
+              render={({ field, fieldState }) => (
+                <AField data-invalid={fieldState.invalid}>
+                  <ASelect
+                    {...field}
+                    label={t("field.scheduleCycleType")}
+                    placeholder={t("field.scheduleCycleType")}
+                    id={field.name}
+                    disabled={!!termDetail?.scheduleCycleType}
+                    options={scheduleCycleOptions}
+                    aria-invalid={fieldState.invalid}
+                    onChange={(value: string, options) => {
+                      field.onChange(value);
+                      if (options) {
+                        form.setValue("dispScheduleCycleName", options?.label);
+                      }
+                    }}
+                    classNames={{
+                      label: "bg-slate-50",
+                    }}
+                  />
+                  {fieldState.invalid && <AFieldError errors={[fieldState.error]} />}
+                </AField>
+              )}
+            />
+          )}
+
+          {surveillanceType === SurveillanceTermType.DEMAND && (
+            <>
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 ">
+                {/* サイクル */}
+                <Controller
+                  name="cycle"
+                  control={form.control}
+                  render={({ field, fieldState }) => (
+                    <AField data-invalid={fieldState.invalid}>
+                      <ASelect
+                        {...field}
+                        label={t("field.cycle")}
+                        placeholder={t("field.cycle")}
+                        id={field.name}
+                        disabled={!!termDetail?.periodGroupId}
+                        options={cycleOptions}
+                        aria-invalid={fieldState.invalid}
+                        onChange={(value: string) => {
+                          field.onChange(value);
+                          form.setValue("maskTime", "0");
+                        }}
+                        classNames={{
+                          label: "bg-slate-50",
+                        }}
+                      />
+                      {fieldState.invalid && <AFieldError errors={[fieldState.error]} />}
+                    </AField>
+                  )}
+                />
+
+                {/* マスク時間 — options thay đổi theo cycle */}
+                <Controller
+                  name="maskTime"
+                  control={form.control}
+                  render={({ field, fieldState }) => (
+                    <AField data-invalid={fieldState.invalid}>
+                      <ASelect
+                        {...field}
+                        label={t("field.mask")}
+                        placeholder={t("field.mask")}
+                        id={field.name}
+                        options={maskOptions}
+                        aria-invalid={fieldState.invalid}
+                        classNames={{
+                          label: "bg-slate-50",
+                        }}
+                      />
+                      {fieldState.invalid && <AFieldError errors={[fieldState.error]} />}
+                    </AField>
+                  )}
+                />
+
+                {/* デマンド用単位 */}
+                <Controller
+                  name="demandUnitId"
+                  control={form.control}
+                  render={({ field, fieldState }) => (
+                    <AField data-invalid={fieldState.invalid}>
+                      <ASelect
+                        {...field}
+                        label={t("field.demandUnit")}
+                        placeholder={t("field.demandUnit")}
+                        id={field.name}
+                        options={unitOptions}
+                        aria-invalid={fieldState.invalid}
+                        onChange={(value: string, options) => {
+                          field.onChange(value);
+                          if (options) {
+                            form.setValue("dispDemandUnitName", options.label);
+                          }
+                        }}
+                        classNames={{
+                          label: "bg-slate-50",
+                        }}
+                      />
+                      {fieldState.invalid && <AFieldError errors={[fieldState.error]} />}
+                    </AField>
+                  )}
+                />
+              </div>
+
               <Controller
-                name="cycle"
+                name="demandAiId"
                 control={form.control}
                 render={({ field, fieldState }) => (
                   <AField data-invalid={fieldState.invalid}>
                     <ASelect
                       {...field}
-                      label={t("field.cycle")}
-                      placeholder={t("field.cycle")}
+                      clearable
+                      label={t("field.useAi")}
+                      placeholder={t("field.useAi")}
                       id={field.name}
-                      disabled={!!termDetail?.periodGroupId}
-                      options={cycleOptions}
-                      aria-invalid={fieldState.invalid}
-                      onChange={(value: string) => {
-                        field.onChange(value);
-                        form.setValue("maskTime", "0");
-                      }}
-                    />
-                    {fieldState.invalid && <AFieldError errors={[fieldState.error]} />}
-                  </AField>
-                )}
-              />
-
-              {/* マスク時間 — options thay đổi theo cycle */}
-              <Controller
-                name="maskTime"
-                control={form.control}
-                render={({ field, fieldState }) => (
-                  <AField data-invalid={fieldState.invalid}>
-                    <ASelect
-                      {...field}
-                      label={t("field.mask")}
-                      placeholder={t("field.mask")}
-                      id={field.name}
-                      options={maskOptions}
-                      aria-invalid={fieldState.invalid}
-                    />
-                    {fieldState.invalid && <AFieldError errors={[fieldState.error]} />}
-                  </AField>
-                )}
-              />
-
-              {/* デマンド用単位 */}
-              <Controller
-                name="demandUnitId"
-                control={form.control}
-                render={({ field, fieldState }) => (
-                  <AField data-invalid={fieldState.invalid}>
-                    <ASelect
-                      {...field}
-                      label={t("field.demandUnit")}
-                      placeholder={t("field.demandUnit")}
-                      id={field.name}
-                      options={unitOptions}
+                      options={pointOptions}
                       aria-invalid={fieldState.invalid}
                       onChange={(value: string, options) => {
                         field.onChange(value);
                         if (options) {
-                          form.setValue("dispDemandUnitName", options.label);
+                          form.setValue("dispDemandAiName", options.label);
                         }
+                      }}
+                      classNames={{
+                        label: "bg-slate-50",
                       }}
                     />
                     {fieldState.invalid && <AFieldError errors={[fieldState.error]} />}
                   </AField>
                 )}
               />
-            </div>
 
-            <Controller
-              name="demandAiId"
-              control={form.control}
-              render={({ field, fieldState }) => (
-                <AField data-invalid={fieldState.invalid}>
-                  <ASelect
-                    {...field}
-                    clearable
-                    label={t("field.useAi")}
-                    placeholder={t("field.useAi")}
-                    id={field.name}
-                    options={pointOptions}
-                    aria-invalid={fieldState.invalid}
-                    onChange={(value: string, options) => {
-                      field.onChange(value);
-                      if (options) {
-                        form.setValue("dispDemandAiName", options.label);
-                      }
-                    }}
-                  />
-                  {fieldState.invalid && <AFieldError errors={[fieldState.error]} />}
-                </AField>
-              )}
-            />
-
-            <Controller
-              name="averageCalculationId"
-              control={form.control}
-              render={({ field, fieldState }) => (
-                <AField data-invalid={fieldState.invalid}>
-                  <ASelect
-                    {...field}
-                    clearable
-                    label={t("field.averageCalculation")}
-                    placeholder={t("field.averageCalculation")}
-                    id={field.name}
-                    options={demandAverageOptions}
-                    aria-invalid={fieldState.invalid}
-                    onChange={(value: string, options) => {
-                      field.onChange(value);
-                      if (options) {
-                        form.setValue("dispAverageCalculationName", options.label);
-                      }
-                    }}
-                  />
-                  {fieldState.invalid && <AFieldError errors={[fieldState.error]} />}
-                </AField>
-              )}
-            />
-          </>
-        )}
+              <Controller
+                name="averageCalculationId"
+                control={form.control}
+                render={({ field, fieldState }) => (
+                  <AField data-invalid={fieldState.invalid}>
+                    <ASelect
+                      {...field}
+                      clearable
+                      label={t("field.averageCalculation")}
+                      placeholder={t("field.averageCalculation")}
+                      id={field.name}
+                      options={demandAverageOptions}
+                      aria-invalid={fieldState.invalid}
+                      onChange={(value: string, options) => {
+                        field.onChange(value);
+                        if (options) {
+                          form.setValue("dispAverageCalculationName", options.label);
+                        }
+                      }}
+                      classNames={{
+                        label: "bg-slate-50",
+                      }}
+                    />
+                    {fieldState.invalid && <AFieldError errors={[fieldState.error]} />}
+                  </AField>
+                )}
+              />
+            </>
+          )}
+        </div>
       </ADialog>
     </form>
   );

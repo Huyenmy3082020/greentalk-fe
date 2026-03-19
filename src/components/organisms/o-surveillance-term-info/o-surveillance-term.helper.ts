@@ -1,17 +1,18 @@
 import type { SurveillanceTermBasicFormData } from "./o-surveillance-term-basic-schema";
 import type { ASelectOption } from "@/components/atoms/a-select";
 import type { TFunction } from "i18next";
-import type { DateRange } from "react-day-picker";
 
 import { getSearchParamValue } from "@/lib/configs";
 import { EMPTY_DATA } from "@/lib/constants";
 import {
   ScheduleCycle,
+  SurveillanceTermAverage,
   SurveillanceTermPeriod,
   SurveillanceTermType,
   type MonitoringPeriod,
   type RouteTitleContext,
   type ScheduleCycleType,
+  type SurveillanceTermAverageType,
   type SurveillanceTermDemandAverage,
   type SurveillanceTermDetail,
   type SurveillanceTermPeriodType,
@@ -19,6 +20,7 @@ import {
   type SurveillanceTermTypeType,
   type SurveillanceTermUnit,
   type UpdateSurveillanceTermBasicInfoRequest,
+  type UpdateSurveillanceTermPeriodDateRequest,
 } from "@/types";
 
 export const getSurveillanceTermPageTitle = (ctx: RouteTitleContext): string => {
@@ -145,13 +147,28 @@ export const getSurveillanceTermPointOptions = (
   }));
 };
 
+export const getSurveillanceTermAverageCalculationName = (
+  t: TFunction,
+  averageCalculationId?: SurveillanceTermAverageType,
+) => {
+  if (!averageCalculationId) return EMPTY_DATA;
+  const averageNameMap = {
+    [SurveillanceTermAverage.WEIGHTED]: t("field.weightedMovingAverage"),
+    [SurveillanceTermAverage.SIMPLE]: t("field.simpleMovingAverage"),
+  };
+
+  return averageNameMap[averageCalculationId];
+};
+
 export const getSurveillanceTermAverageOptions = (
+  t: TFunction,
   demandAverageList?: SurveillanceTermDemandAverage[],
 ): ASelectOption[] => {
   if (!demandAverageList) return [];
+
   return demandAverageList?.map((a) => ({
     value: a.averageCalculationId,
-    label: a.averageCalculationName,
+    label: getSurveillanceTermAverageCalculationName(t, a.averageCalculationId),
   }));
 };
 
@@ -199,45 +216,31 @@ export const getUpdateSurveillanceTermBasicInfoRequest = ({
   formData,
   periodYear,
   termDetail,
-  periodRangeDate,
-  selectedMonitoring,
 }: {
   periodYear: number;
   termDetail: SurveillanceTermDetail;
   formData: SurveillanceTermBasicFormData;
-  periodRangeDate: DateRange | undefined;
-  selectedMonitoring: MonitoringPeriod | null;
 }): UpdateSurveillanceTermBasicInfoRequest => {
-  const from = periodRangeDate?.from;
-  const to = periodRangeDate?.to;
-
   return {
+    // Default
     periodGroupId: Number(termDetail.periodGroupId),
     pointId: termDetail.pointId,
     periodId: Number(termDetail.periodId),
-    year: periodYear,
-    surveillancePointType: "",
-    periodGroupName: formData.periodGroupName,
-    cycle: termDetail.cycle, // không update
-    mask: formData.maskTime ?? "", // update
-    demandAi: formData.demandAiId ?? "", // update
-    demandValueUnitId: Number(formData.demandUnitId), // update
-    averageCalculationId: Number(formData.averageCalculationId), // update
-    periodSurveillanceType: termDetail.periodSurveillanceType,
-    startMM: from ? String(from.getMonth() + 1) : "",
-    startDD: from ? String(from.getDate()) : "",
-    endMM: to ? String(to.getMonth() + 1) : "",
-    endDD: to ? String(to.getDate()) : "",
-    schedulePeriod: selectedMonitoring
-      ? `${selectedMonitoring.startDate}${selectedMonitoring.endDate}${selectedMonitoring.type}`
-      : "",
-    updateYear: "",
     surveillanceType: termDetail.surveillanceType,
-    demandAiId: termDetail.demandAiId,
-    demandUnitId: termDetail.demandUnitId,
-    maskTime: termDetail.maskTime,
+    // Update
+    demandAiId: formData?.demandAiId,
+    demandUnitId: formData?.demandUnitId,
+    maskTime: formData?.maskTime,
+    year: periodYear,
+    periodGroupName: formData?.periodGroupName,
+    averageCalculationId: Number(formData.averageCalculationId),
   };
 };
+
+export const getUpdateSurveillanceTermPeriodDateRequest =
+  (): UpdateSurveillanceTermPeriodDateRequest => {
+    return {} as UpdateSurveillanceTermPeriodDateRequest;
+  };
 
 export const isDateInRange = (
   date: Date,
@@ -270,7 +273,6 @@ export const getSurveillanceTermCalendarDayClass = (
   surveillanceList: MonitoringPeriod[],
   year: number,
 ): "work_schedule" | "unwork_schedule" | "sp_schedule" | "no_schedule" => {
-  // Sort type=2 lên trước để ưu tiên màu đặc biệt
   const sorted = [...surveillanceList].sort(
     (a, b) => Number(b.type) - Number(a.type), // "2" > "1"
   );
@@ -278,9 +280,9 @@ export const getSurveillanceTermCalendarDayClass = (
   for (const term of sorted) {
     if (!isDateInRange(date, term.startDate, term.endDate, year)) continue;
 
-    if (term.type === "2") return "sp_schedule";
+    if (term.type === SurveillanceTermPeriod.SPECIAL) return "sp_schedule";
 
-    if (term.type === "1") {
+    if (term.type === SurveillanceTermPeriod.NORMAL) {
       return date.getDay() !== undefined && term.workDayOfWeek[date.getDay()] === "1"
         ? "work_schedule"
         : "unwork_schedule";
@@ -288,4 +290,102 @@ export const getSurveillanceTermCalendarDayClass = (
   }
 
   return "no_schedule";
+};
+
+export const TOOLTIP_KEY_MAP: Record<string, string> = {
+  // Limit (Ai)
+  TOOLTIP_UPPER_FORMAT_1: "tooltip.upperFormat1", // 上限発生値
+  TOOLTIP_UPPER_FORMAT_2: "tooltip.upperFormat2", // 上限復旧値
+  TOOLTIP_LOWER_FORMAT_1: "tooltip.lowerFormat1", // 下限発生値
+  TOOLTIP_LOWER_FORMAT_2: "tooltip.lowerFormat2", // 下限復旧値
+
+  // Demand (Pi)
+  LABEL_DESIRED_VALUE: "tooltip.desiredValue", // 目標値
+  TOOLTIP_ALERT_FORMAT_1: "tooltip.alertFormat1", // 軽注意報値
+  TOOLTIP_ALERT_FORMAT_2: "tooltip.alertFormat2", // 重注意報値
+  TOOLTIP_ALERT_FORMAT_3: "tooltip.alertFormat3", // 軽警報値
+  TOOLTIP_ALERT_FORMAT_4: "tooltip.alertFormat4", // 重警報値
+
+  // Schedule/Cycle
+  TOOLTIP_START_VALUE: "tooltip.startValue", // 時刻内制御
+  TOOLTIP_STOP_VALUE: "tooltip.stopValue", // 終了時制御
+};
+
+const parseTooltipValue = (valueStr: string): { key: string; value: string }[] => {
+  const result: { key: string; value: string }[] = [];
+
+  // Trim toàn bộ string trước
+  const trimmed = valueStr.trim();
+
+  // Split theo pattern: tìm tất cả "KEY: value"
+  // KEY là chữ hoa + underscore, value là số (có thể có / ở giữa)
+  const regex = /\b([A-Z][A-Z_0-9]+):\s*([\d.]+(?:\/[\d.]+)?)/g;
+  let match;
+
+  while ((match = regex.exec(trimmed)) !== null) {
+    result.push({
+      key: match[1].trim(),
+      value: match[2].trim(),
+    });
+  }
+
+  return result;
+};
+
+export const buildTooltipContent = (
+  scheduleMap: Record<string, string>,
+  isWorkDay: boolean,
+  t: TFunction,
+): string => {
+  // Ngày ngoài kỳ thông thường (unwork) → "設定なし"
+  if (!isWorkDay) return t("tooltip.noSettings");
+
+  const lines: string[] = [];
+  Object.entries(scheduleMap).forEach(([timeRange, valueStr]) => {
+    const parsedValues = parseTooltipValue(valueStr);
+    if (!parsedValues.length) return;
+
+    // Dòng đầu: thời gian giám sát
+    const parts: string[] = [`${timeRange.trim()} = `];
+
+    // Các giá trị tiếp theo
+    parsedValues.forEach(({ key, value }) => {
+      const i18nKey = TOOLTIP_KEY_MAP[key];
+      if (i18nKey) {
+        parts.push(`${t(i18nKey)}${value}`);
+      }
+    });
+
+    lines.push(parts.join(" "));
+  });
+  return lines.length ? lines.join("\n") : t("tooltip.noSettings");
+};
+
+export const getSurveillanceTermCalendarTooltipContent = (
+  date: Date,
+  surveillanceList: MonitoringPeriod[],
+  year: number,
+  t: TFunction,
+): string => {
+  const sorted = [...surveillanceList].sort((a, b) => Number(b.type) - Number(a.type));
+
+  for (const term of sorted) {
+    if (!isDateInRange(date, term.startDate, term.endDate, year)) continue;
+
+    const dow = date.getDay();
+    const isWorkDay = term.workDayOfWeek[dow] === "1";
+
+    // unwork → đọc unworkSchedule, work/sp → đọc workSchedule
+    const scheduleMap =
+      term.type === SurveillanceTermPeriod.NORMAL && !isWorkDay
+        ? term.unworkSchedule
+        : term.workSchedule;
+    return buildTooltipContent(
+      scheduleMap,
+      isWorkDay || term.type === SurveillanceTermPeriod.SPECIAL,
+      t,
+    );
+  }
+
+  return "";
 };

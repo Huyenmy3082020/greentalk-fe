@@ -1,6 +1,6 @@
 import z from "zod";
 
-import type { ScheduleCycleType } from "@/types";
+import type { ScheduleCycleType, SurveillanceTermAverageType } from "@/types";
 import type { TFunction } from "i18next";
 
 import { PROHIBITED_CHARS_REGEX } from "@/lib/constants";
@@ -35,7 +35,7 @@ export const surveillanceTermBasicSchema = (t: TFunction) =>
     dispDemandAiName: z.string().optional(), // display only
 
     // averageCalculationId — UPDATE
-    averageCalculationId: z.string().optional(),
+    averageCalculationId: z.custom<SurveillanceTermAverageType>().optional(),
     dispAverageCalculationName: z.string().optional(), // display only
   });
 

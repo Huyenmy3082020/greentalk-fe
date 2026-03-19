@@ -14,6 +14,20 @@
   "periodDateTitle": "Thiết lập thời gian giám sát",
   "surveillancePeriodTitle": "Danh sách khoảng thời gian giám sát đã đăng ký",
   "monthCaption": "Lịch giám sát {{year}}",
+  "tooltip": {
+    "noSettings": "Chưa thiết lập",
+    "upperFormat1": "Giá trị kích hoạt ngưỡng trên：",
+    "upperFormat2": "Giá trị phục hồi ngưỡng trên：",
+    "lowerFormat1": "Giá trị kích hoạt ngưỡng dưới：",
+    "lowerFormat2": "Giá trị phục hồi ngưỡng dưới：",
+    "desiredValue": "Giá trị mục tiêu：",
+    "alertFormat1": "Giá trị cảnh báo Chú ý：",
+    "alertFormat2": "Giá trị cảnh báo Cần lưu ý：",
+    "alertFormat3": "Giá trị Cảnh báo nhẹ：",
+    "alertFormat4": "Giá trị Cảnh báo nghiêm trọng：",
+    "startValue": "Điều khiển trong khung giờ：",
+    "stopValue": "Điều khiển khi kết thúc："
+  },
   "field": {
     "surName": "Tên giám sát",
     "scheduleCycleType": "Loại giám sát",
@@ -28,7 +42,11 @@
     "startDate": "Ngày bắt đầu",
     "endDate": "Ngày kết thúc",
     "month": "Tháng",
-    "date": "Ngày"
+    "date": "Ngày",
+    "year": "Năm",
+    "targetYear": "Năm mục tiêu",
+    "weightedMovingAverage": "Trung bình động có trọng số",
+    "simpleMovingAverage": "Trung bình động đơn giản"
   },
   "table": {
     "type": "Loại",
