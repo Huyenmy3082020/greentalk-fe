@@ -23,6 +23,7 @@ export const OSurveillanceTermMonitoringTable = () => {
   const {
     termDetail,
     periodYear,
+    surveillanceList,
     selectedMonitoring,
     setOpenPeriodDatePopup,
     setSelectedMonitoring,
@@ -33,11 +34,12 @@ export const OSurveillanceTermMonitoringTable = () => {
     () =>
       getOSurveillanceTermMonitoringColumns({
         t,
+        year: periodYear,
         selectRow: selectedMonitoring,
         onSelectRow: setSelectedMonitoring,
         setRowAction,
       }),
-    [t, selectedMonitoring, setSelectedMonitoring],
+    [t, periodYear, selectedMonitoring, setSelectedMonitoring],
   );
 
   const isEditControlVisible =
@@ -102,10 +104,10 @@ export const OSurveillanceTermMonitoringTable = () => {
   };
 
   const { table } = useTable<MonitoringPeriod>({
-    data: termDetail?.surveillanceList ?? [],
+    data: surveillanceList,
     columns,
     pageCount: 1,
-    getRowId: (_, index) => `alert-${index}`,
+    getRowId: (_, index) => `monitoring-${index}`,
     shallow: false,
     clearOnDefault: true,
   });

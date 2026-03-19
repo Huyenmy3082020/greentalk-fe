@@ -337,7 +337,6 @@ export const buildTooltipContent = (
   isWorkDay: boolean,
   t: TFunction,
 ): string => {
-  // Ngày ngoài kỳ thông thường (unwork) → "設定なし"
   if (!isWorkDay) return t("tooltip.noSettings");
 
   const lines: string[] = [];
@@ -375,11 +374,7 @@ export const getSurveillanceTermCalendarTooltipContent = (
     const dow = date.getDay();
     const isWorkDay = term.workDayOfWeek[dow] === "1";
 
-    // unwork → đọc unworkSchedule, work/sp → đọc workSchedule
-    const scheduleMap =
-      term.type === SurveillanceTermPeriod.NORMAL && !isWorkDay
-        ? term.unworkSchedule
-        : term.workSchedule;
+    const scheduleMap = term.workSchedule;
     return buildTooltipContent(
       scheduleMap,
       isWorkDay || term.type === SurveillanceTermPeriod.SPECIAL,
@@ -388,4 +383,12 @@ export const getSurveillanceTermCalendarTooltipContent = (
   }
 
   return "";
+};
+
+export const getSurveillanceTermSchedulePeriod = (
+  startDate: string, // "MMDD"
+  endDate: string, // "MMDD"
+  type: SurveillanceTermPeriodType,
+): string => {
+  return `${startDate}${endDate}${type}`;
 };

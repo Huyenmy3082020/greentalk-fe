@@ -148,3 +148,17 @@ export type UpdateSurveillanceTermBasicInfoRequest = {
   demandUnitId?: string;
   maskTime?: string;
 };
+
+export type DeleteSurveillanceTermMonitoringParams = {
+  pointId?: number;
+  year: number;
+  periodGroupId?: string;
+  periodId?: string;
+  schedulePeriod: string;
+};
+
+export type GetSurveillanceTermMonitoringSpecialParams = {
+  periodGroupId: string;
+  pointId: string;
+  year: number;
+};

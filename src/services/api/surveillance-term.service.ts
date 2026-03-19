@@ -1,0 +1,72 @@
+import queryString from "query-string";
+
+import type {
+  ApiResponse,
+  DeleteSurveillanceTermMonitoringParams,
+  GetSurveillanceTermMonitoringSpecialParams,
+  SurveillanceTermDetail,
+  SurveillanceTermDetailQueryParams,
+  UpdateSurveillanceTermBasicInfoRequest,
+  UpdateSurveillanceTermPeriodDateRequest,
+} from "@/types";
+
+import { API_ENDPOINTS } from "@/lib/configs";
+import { del, get, put } from "@/services/axios";
+
+export const surveillanceTermService = {
+  /**
+   * Get surveillance term info detail
+   */
+
+  async getSurveillanceTermDetail(
+    queryParams: SurveillanceTermDetailQueryParams,
+  ): Promise<SurveillanceTermDetail> {
+    const queryStr = queryParams ? queryString.stringify(queryParams) : "";
+    const response = await get<SurveillanceTermDetail>(
+      `${API_ENDPOINTS.SURVEILLANCE_TERM.GET_TERM_DETAIL}?${queryStr}`,
+    );
+    return response.data;
+  },
+
+  /**
+   * Update Surveillance Term Period Date Section
+   */
+  async updateSurveillanceTermPerioDate(
+    request?: UpdateSurveillanceTermPeriodDateRequest,
+  ): Promise<ApiResponse<void>> {
+    return await put<void>(API_ENDPOINTS.SURVEILLANCE_TERM.UPDATE_TERM_PERIOD_DATE, request);
+  },
+
+  /**
+   * Update Surveillance Term Basic Info Section
+   */
+  async updateSurveillanceTermBasicInfo(
+    request?: UpdateSurveillanceTermBasicInfoRequest,
+  ): Promise<ApiResponse<void>> {
+    return await put<void>(API_ENDPOINTS.SURVEILLANCE_TERM.UPDATE_TERM_BASIC_INFO, request);
+  },
+
+  /**
+   * Delete Monitoring Period
+   */
+  async deleteSurveillanceTermMonitoring(
+    params?: DeleteSurveillanceTermMonitoringParams,
+  ): Promise<ApiResponse<void>> {
+    return await del<void>(API_ENDPOINTS.SURVEILLANCE_TERM.DELETE_MONITORING, {
+      data: params,
+    });
+  },
+
+  /**
+   * Get Monitoring Special List
+   */
+  async getSurveillanceTermMonitoringSpecial(
+    params?: GetSurveillanceTermMonitoringSpecialParams,
+  ): Promise<SurveillanceTermDetail> {
+    const response = await get<SurveillanceTermDetail>(
+      API_ENDPOINTS.SURVEILLANCE_TERM.GET_MONITORING_SPECIAL,
+      params,
+    );
+    return response.data;
+  },
+};

@@ -10,6 +10,7 @@ import { ARadioGroup } from "@/components/atoms/a-radio-group";
 import { H6 } from "@/components/atoms/a-typography";
 import { Card, CardContent, CardFooter } from "@/components/ui/card";
 import { ROUTES } from "@/lib/configs";
+import { notification } from "@/lib/notification";
 import { cn } from "@/lib/utils";
 import { SurveillanceTermPeriod } from "@/types";
 
@@ -45,7 +46,7 @@ export const OSurveillanceTermPeriodSettings = () => {
       const endDay = periodRangeDate?.to?.getDate() ?? 0;
 
       if (startMonth > endMonth || (startMonth === endMonth && startDay > endDay)) {
-        alert(t("message.alertPeriodReversal"));
+        notification.error(t("message.alertPeriodReversal"));
         return;
       }
     }

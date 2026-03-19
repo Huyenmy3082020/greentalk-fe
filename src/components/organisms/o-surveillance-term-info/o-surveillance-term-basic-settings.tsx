@@ -14,7 +14,7 @@ import { Card, CardContent, CardFooter } from "@/components/ui/card";
 import { EMPTY_DATA } from "@/lib/constants";
 import { SurveillanceTermType } from "@/types";
 
-export const OSurveillanceTermSettingsBasic = () => {
+export const OSurveillanceTermBasicSettings = () => {
   const { t } = useTranslation("surveillance-term");
   const { basicInfo, surveillanceType, setOpenBasicPopup } = useSurveillanceTermContext();
   const data = React.useMemo(() => {
