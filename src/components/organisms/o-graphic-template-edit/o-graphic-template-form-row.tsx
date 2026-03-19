@@ -14,7 +14,7 @@ export const OGraphicTemplateFormRow = ({ label, children, showDivider = true }:
       <div className="flex gap-4 items-center">
         <Subtitle1 className="font-medium min-w-[200px] text-foreground">{label}</Subtitle1>
 
-        <div className="text-foreground w-full ">{children}</div>
+        <div className="text-foreground w-full  min-w-0">{children}</div>
       </div>
       {showDivider && <div className="border-b" />}
     </>
