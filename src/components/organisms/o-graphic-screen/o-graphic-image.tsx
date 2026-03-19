@@ -27,8 +27,6 @@ export function ImageItem({ item, mode }: { item: ImageGraphicItem; mode?: Graph
           draggable={false}
           onDragStart={(e) => e.preventDefault()}
           style={{
-            width: "100%",
-            height: "100%",
             display: "block",
             objectFit: "fill",
             userSelect: "none",

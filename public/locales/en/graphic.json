@@ -66,7 +66,8 @@
     "displayOrderRequired": "Display Order is required",
     "displayOrderInvalidChars": "Display Order contains prohibited characters",
     "displayOrderMaxLength": "Display Order must not exceed 3 characters",
-    "displayOrderInteger": "Display Order must be an integer."
+    "displayOrderInteger": "Display Order must be an integer",
+    "templateOrValueRequired": "Please select a template or check the items you want to display"
   },
   "newGraphicName": "New Graphic",
   "background": {

@@ -133,18 +133,6 @@ export function GraphModal({ open, onClose, graphicId, obj, type }: Props) {
     mode: "onChange",
   });
 
-  const resetSubPoints = () => {
-    setPoint2(null);
-    setPoint3(null);
-    setPoint4(null);
-    setPoint5(null);
-
-    setTime2("0");
-    setTime3("0");
-    setTime4("0");
-    setTime5("0");
-  };
-
   const resetAllGraphPoints = () => {
     setPoint1("-1");
     setPoint2(null);
@@ -214,14 +202,6 @@ export function GraphModal({ open, onClose, graphicId, obj, type }: Props) {
 
       return;
     }
-
-    form.reset({
-      width: "500",
-      height: "500",
-    });
-
-    setGraphType(0);
-    resetSubPoints();
     setLinkSetting(null);
   }, [open, type, obj, form]);
   return (
