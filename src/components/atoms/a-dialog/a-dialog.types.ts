@@ -45,4 +45,5 @@ export type ADialogProps = {
   disableOutsideClick?: boolean;
   onInteractOutside?: () => void;
   confirmButtonProps?: AButtonProps;
+  cancelButtonProps?: AButtonProps;
 };

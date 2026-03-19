@@ -13,6 +13,7 @@ import {
 import { useTranslation } from "react-i18next";
 
 import { useSurveillanceTermContext } from "./o-surveillance-term-provider";
+import { getSurveillanceTermCalendarDayClass } from "./o-surveillance-term.helper";
 
 import type { LanguageCode } from "@/lib/configs";
 
@@ -54,6 +55,36 @@ export const OSurveillanceTermCalendar = () => {
     if (!termDetail?.minYear) return true;
     return periodYear > Number(termDetail?.minYear);
   }, [periodYear, termDetail?.minYear]);
+
+  const surveillanceModifiers = React.useMemo(() => {
+    if (!termDetail?.surveillanceList?.length) return {};
+
+    const workDates: Date[] = [];
+    const unworkDates: Date[] = [];
+    const spDates: Date[] = [];
+
+    // Duyệt từng ngày trong năm
+    const start = new Date(periodYear, 0, 1);
+    const end = new Date(periodYear, 11, 31);
+
+    for (let d = new Date(start); d <= end; d.setDate(d.getDate() + 1)) {
+      const date = new Date(d);
+      const cls = getSurveillanceTermCalendarDayClass(
+        date,
+        termDetail?.surveillanceList,
+        periodYear,
+      );
+      if (cls === "work_schedule") workDates.push(date);
+      else if (cls === "unwork_schedule") unworkDates.push(date);
+      else if (cls === "sp_schedule") spDates.push(date);
+    }
+
+    return {
+      work_schedule: workDates,
+      unwork_schedule: unworkDates,
+      sp_schedule: spDates,
+    };
+  }, [termDetail?.surveillanceList, periodYear]);
 
   const handleYearChange = (year: number) => {
     setPeriodYear(year);
@@ -111,6 +142,9 @@ export const OSurveillanceTermCalendar = () => {
         weekStartsOn={0}
         modifiers={{
           weekend: { dayOfWeek: [0, 6] }, // Sun = 0, Sat = 6
+          work_schedule: surveillanceModifiers.work_schedule ?? [],
+          unwork_schedule: surveillanceModifiers.unwork_schedule ?? [],
+          sp_schedule: surveillanceModifiers.sp_schedule ?? [],
         }}
         formatters={{
           formatWeekdayName: (weekday, options, dateLib) => {
@@ -191,14 +225,25 @@ function CalendarDayButton({
         !modifiers.range_end &&
         !modifiers.range_middle
       }
+      // Default
       data-range-start={!isOutside && modifiers.range_start}
       data-range-end={!isOutside && modifiers.range_end}
       data-range-middle={!isOutside && modifiers.range_middle}
+      // Surveillance Custom
+      data-work={!isOutside && modifiers.work_schedule}
+      data-unwork={!isOutside && modifiers.unwork_schedule}
+      data-sp={!isOutside && modifiers.sp_schedule}
       className={cn(
-        "text-secondary-foreground data-[today=true]:text-green-500 cursor-pointer",
+        "text-secondary-foreground data-[today=true]:text-primary cursor-pointer",
         "rounded-none flex aspect-square size-auto w-full min-w-(--cell-size) flex-col gap-1 leading-none font-normal",
+        // Surveillance colors
+        "data-[sp=true]:bg-red-100 data-[sp=true]:text-red-500",
+        "data-[unwork=true]:bg-yellow-100 data-[unwork=true]:text-yellow-500",
+        "data-[work=true]:bg-green-100 data-[work=true]:text-green-500",
         // Range
-        "data-[range-middle=true]:bg-white data-[range-middle=true]:text-green-500 data-[range-start=true]:bg-white data-[range-start=true]:text-green-500 data-[range-end=true]:bg-white data-[range-end=true]:text-green-500 ",
+        "data-[range-middle=true]:bg-white data-[range-middle=true]:text-primary",
+        "data-[range-start=true]:bg-white data-[range-start=true]:text-primary",
+        "data-[range-end=true]:bg-white data-[range-end=true]:text-primary",
         "group-data-[focused=true]/day:border-ring group-data-[focused=true]/day:ring-ring/50  group-data-[focused=true]/day:relative group-data-[focused=true]/day:z-10 group-data-[focused=true]/day:ring-[3px] [&>span]:text-xs [&>span]:opacity-70",
         // Outside
         "data-[outside=true]:bg-white data-[outside=true]:cursor-default",

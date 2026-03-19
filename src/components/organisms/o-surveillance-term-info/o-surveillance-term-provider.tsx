@@ -8,9 +8,10 @@ import type { SurveillanceTermBasicFormData } from "./o-surveillance-term-basic-
 import type { DateRange } from "react-day-picker";
 
 import { ROUTES, searchParams, serializeUrl } from "@/lib/configs";
-import { useSurveillanceTermDetail } from "@/services/hooks";
+import { useSurveillanceTermDetailQuery } from "@/services/hooks";
 import {
   SurveillanceTermPeriod,
+  type MonitoringPeriod,
   type SurveillanceTermDetail,
   type SurveillanceTermDetailQueryParams,
   type SurveillanceTermPeriodType,
@@ -23,14 +24,15 @@ interface SurveillanceTermContextValue {
   isDetailLoading: boolean;
   surveillanceType?: SurveillanceTermTypeType;
 
-  // Period Date
+  // Period
   period: SurveillanceTermPeriodType;
   setPeriod: React.Dispatch<React.SetStateAction<SurveillanceTermPeriodType>>;
   periodYear: number;
   setPeriodYear: React.Dispatch<React.SetStateAction<number>>;
   periodRangeDate: DateRange | undefined;
   setPeriodRangeDate: React.Dispatch<React.SetStateAction<DateRange | undefined>>;
-
+  selectedMonitoring: MonitoringPeriod | null;
+  setSelectedMonitoring: React.Dispatch<React.SetStateAction<MonitoringPeriod | null>>;
   // ── Popup state ──
   basicInfo: SurveillanceTermBasicFormData | null;
   openBasicPopup: boolean;
@@ -66,15 +68,19 @@ export const OSurveillanceTermProvider = ({ children }: SurveillanceTermProvider
   });
 
   const [basicInfo, setBasicInfo] = React.useState<SurveillanceTermBasicFormData | null>(null);
+  const [selectedMonitoring, setSelectedMonitoring] = React.useState<MonitoringPeriod | null>(null);
 
   const detailParams: SurveillanceTermDetailQueryParams = React.useMemo(
     () => ({ pointId: params.pid, periodGroupId: params.pgid }),
     [params],
   );
 
-  const { data: termDetail, isLoading: isDetailLoading } = useSurveillanceTermDetail(detailParams, {
-    enabled: !!params.pid,
-  });
+  const { data: termDetail, isLoading: isDetailLoading } = useSurveillanceTermDetailQuery(
+    detailParams,
+    {
+      enabled: !!params.pid,
+    },
+  );
 
   const surveillanceType = React.useMemo(
     () => termDetail?.surveillanceType,
@@ -127,6 +133,8 @@ export const OSurveillanceTermProvider = ({ children }: SurveillanceTermProvider
       onBack,
       backConfirm,
       setBackConfirm,
+      selectedMonitoring,
+      setSelectedMonitoring,
     }),
     [
       period,
@@ -144,6 +152,8 @@ export const OSurveillanceTermProvider = ({ children }: SurveillanceTermProvider
       onBack,
       backConfirm,
       setBackConfirm,
+      selectedMonitoring,
+      setSelectedMonitoring,
     ],
   );
 

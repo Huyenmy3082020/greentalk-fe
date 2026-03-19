@@ -28,3 +28,4 @@ export * from "./use-management-realtime";
 export * from "./use-report-demand";
 export * from "./use-database-construction";
 export * from "./use-surveillance-info";
+export * from "./use-surveillance-term";

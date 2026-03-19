@@ -20,23 +20,19 @@ import { SurveillanceTermType, type MonitoringPeriod } from "@/types";
 export const OSurveillanceTermMonitoringTable = () => {
   const navigate = useNavigate();
   const { t } = useTranslation("surveillance-term");
-  const { termDetail, periodYear } = useSurveillanceTermContext();
-  const [selectedMonitoring, setSelectedMonitoring] = React.useState<MonitoringPeriod | null>(null);
+  const { termDetail, periodYear, selectedMonitoring, setSelectedMonitoring } =
+    useSurveillanceTermContext();
   const [rowAction, setRowAction] = React.useState<ATableRowAction<MonitoringPeriod> | null>(null);
-
-  const handleMonitoringSelect = (selectRow: MonitoringPeriod | null) => {
-    setSelectedMonitoring(selectRow);
-  };
 
   const columns = React.useMemo<ColumnDef<MonitoringPeriod>[]>(
     () =>
       getOSurveillanceTermMonitoringColumns({
         t,
         selectRow: selectedMonitoring,
-        onSelectRow: handleMonitoringSelect,
+        onSelectRow: setSelectedMonitoring,
         setRowAction,
       }),
-    [t, selectedMonitoring],
+    [t, selectedMonitoring, setSelectedMonitoring],
   );
 
   const isEditControlVisible =
