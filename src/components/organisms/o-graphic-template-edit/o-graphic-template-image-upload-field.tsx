@@ -26,6 +26,7 @@ interface Props<T extends ImageTemplateFieldKeys> {
   imageKey: ImageKeyTemplateEdit<T>;
   urlKey: UrlKeyTemplateEdit<T>;
   isDefault?: boolean;
+  showDivider?: boolean;
 }
 
 export const OGraphicTemplateImageUploadField = <T extends ImageTemplateFieldKeys>({
@@ -34,6 +35,7 @@ export const OGraphicTemplateImageUploadField = <T extends ImageTemplateFieldKey
   imageKey,
   urlKey,
   isDefault = false,
+  showDivider = true,
 }: Props<T>) => {
   const inputRef = useRef<HTMLInputElement>(null);
   const { t } = useTranslation("graphic-template");
@@ -113,7 +115,7 @@ export const OGraphicTemplateImageUploadField = <T extends ImageTemplateFieldKey
   }, []);
 
   return (
-    <OGraphicTemplateFormRow label={label}>
+    <OGraphicTemplateFormRow label={label} showDivider={showDivider}>
       <div className="flex justify-between items-center  gap-4">
         {/* File select */}
         <div className="flex-1  min-w-0">

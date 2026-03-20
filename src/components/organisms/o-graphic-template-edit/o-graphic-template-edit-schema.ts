@@ -65,32 +65,8 @@ export const templateEditSchema = (t: TFunction) => {
 
       imageSizeMode: z.enum(["0", "1"]),
 
-      imageWidth: z.coerce
-        .string()
-        .min(1, {
-          message: t("templateEdit.validation.imageLength"),
-        })
-        .max(4, {
-          message: t("templateEdit.validation.imageLength"),
-        })
-        .refine((val) => /^\d+$/.test(val), {
-          message: t("templateEdit.validation.imageLength"),
-        })
-        .optional(),
-
-      imageHeight: z.coerce
-        .string()
-        .min(1, {
-          message: t("templateEdit.validation.imageLength"),
-        })
-        .max(4, {
-          message: t("templateEdit.validation.imageLength"),
-        })
-        .refine((val) => /^\d+$/.test(val), {
-          message: t("templateEdit.validation.imageLength"),
-        })
-        .optional(),
-
+      imageWidth: z.coerce.string().optional(),
+      imageHeight: z.coerce.string().optional(),
       normal: imageItemSchema("normalImage", "normalUrl", t),
       minorWarning: imageItemSchema("minorWarningImage", "minorWarningUrl", t),
       majorWarning: imageItemSchema("majorWarningImage", "majorWarningUrl", t),
@@ -106,13 +82,35 @@ export const templateEditSchema = (t: TFunction) => {
 
     .superRefine((data, ctx) => {
       const validateSize = (value: string | undefined, path: "imageWidth" | "imageHeight") => {
-        if (!value) {
+        if (!value || value.trim() === "") {
           ctx.addIssue({
             code: "custom",
             path: [path],
             message: t("templateEdit.validation.imageLength"),
           });
-        } else if (+value < 1) {
+          return;
+        }
+
+        // Không cho phép leading zeros (VD: 007, 01) nhưng cho phép số bình thường
+        if (!/^\d+$/.test(value) || /^0\d+/.test(value)) {
+          ctx.addIssue({
+            code: "custom",
+            path: [path],
+            message: t("templateEdit.validation.imageLength"),
+          });
+          return;
+        }
+
+        if (value.length < 1 || value.length > 4) {
+          ctx.addIssue({
+            code: "custom",
+            path: [path],
+            message: t("templateEdit.validation.imageLength"),
+          });
+          return;
+        }
+
+        if (+value < 1) {
           ctx.addIssue({
             code: "custom",
             path: [path],

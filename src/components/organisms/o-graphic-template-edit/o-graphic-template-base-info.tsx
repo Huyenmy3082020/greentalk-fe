@@ -13,7 +13,7 @@ import { Subtitle1 } from "@/components/atoms/a-typography";
 import { Card, CardContent } from "@/components/ui/card";
 
 export const OGraphicTemplateBaseInfo = ({ templateId }: { templateId: string }) => {
-  const { control } = useFormContext<TemplateFormValues>();
+  const { control, trigger, watch } = useFormContext<TemplateFormValues>();
 
   const { t } = useTranslation("graphic-template");
   const [imageSizeMode] = useWatch({
@@ -60,7 +60,15 @@ export const OGraphicTemplateBaseInfo = ({ templateId }: { templateId: string })
                   <AField>
                     <ARadioGroup
                       value={field.value}
-                      onValueChange={field.onChange}
+                      onValueChange={(value) => {
+                        field.onChange(value);
+                        if (watch("imageWidth")) {
+                          trigger(["imageWidth"]);
+                        }
+                        if (watch("imageHeight")) {
+                          trigger(["imageHeight"]);
+                        }
+                      }}
                       items={imageSizeModeOptions(t)}
                       className="flex gap-4                                                                                  xl:gap-12"
                     />
