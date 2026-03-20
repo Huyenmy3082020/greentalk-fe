@@ -215,6 +215,7 @@ export default function TrendGraphPage() {
         onDisplayClick={handleDisplayClick}
         openPointSelectPopup={openPointSelectPopup}
         setOpenPointSelectPopup={handleOpenPointSelectPopup}
+        onPointSelected={() => refetch()}
         lastUpdatedDate={trendData?.lastDate.split(" ")[0]}
         lastUpdatedTime={trendData?.nowTimeTo.split(" ")[1]}
         displayMethod={displayMethod}
