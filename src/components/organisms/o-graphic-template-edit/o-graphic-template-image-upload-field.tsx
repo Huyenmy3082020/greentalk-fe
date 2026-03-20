@@ -1,5 +1,5 @@
 import { X } from "lucide-react";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useController, useFormContext } from "react-hook-form";
 import { useTranslation } from "react-i18next";
 
@@ -90,13 +90,35 @@ export const OGraphicTemplateImageUploadField = <T extends ImageTemplateFieldKey
   }, [value]);
   const fileName = file?.name;
 
+  const truncateMiddle = (name: string, maxChars: number) => {
+    if (!name || name.length <= maxChars) return name;
+    const keep = Math.floor(maxChars / 2);
+    return name.slice(0, keep) + "..." + name.slice(-keep);
+  };
+
+  const textRef = useRef<HTMLDivElement>(null);
+  const [maxChars, setMaxChars] = useState(30);
+
+  useEffect(() => {
+    if (!textRef.current) return;
+
+    const observer = new ResizeObserver((entries) => {
+      const width = entries[0].contentRect.width;
+      // ~8px per char với text-sm (0.875rem)
+      setMaxChars(Math.floor(width / 8));
+    });
+
+    observer.observe(textRef.current);
+    return () => observer.disconnect();
+  }, []);
+
   return (
     <OGraphicTemplateFormRow label={label}>
       <div className="flex justify-between items-center  gap-4">
         {/* File select */}
-        <div className="flex-1 ">
+        <div className="flex-1  min-w-0">
           <div className="flex justify-between items-center gap-4 ">
-            <div className="flex items-center gap-2.5 w-full ">
+            <div className="flex items-center gap-2.5 w-full min-w-0 ">
               <div
                 onClick={handleOpenFile}
                 className="flex cursor-pointer min-w-[160px]  text-primary   items-center underline gap-2 "
@@ -105,15 +127,8 @@ export const OGraphicTemplateImageUploadField = <T extends ImageTemplateFieldKey
                 {t("templateEdit.chosenFile")}
               </div>
 
-              <div
-                title={fileName}
-                style={{
-                  direction: "rtl",
-                  textAlign: "left",
-                }}
-                className="text-sm text-slate-400 w-full line-clamp-1  "
-              >
-                {fileName || t("templateEdit.uploadEmpty")}
+              <div ref={textRef} title={fileName} className="text-sm text-slate-400 w-full min-w-0">
+                {fileName ? truncateMiddle(fileName, maxChars) : t("templateEdit.uploadEmpty")}
               </div>
 
               <Input
@@ -132,7 +147,7 @@ export const OGraphicTemplateImageUploadField = <T extends ImageTemplateFieldKey
           <AFieldError>{error?.message}</AFieldError>
         </div>
         {/* preview + delete */}
-        <div className="flex gap-4 xl:gap-4  w-[200px] items-center">
+        <div className="flex gap-4 xl:gap-4   items-center">
           <div className="h-[28px] border-l" />
 
           <div className="flex gap-4 xl:gap-12 items-center">
