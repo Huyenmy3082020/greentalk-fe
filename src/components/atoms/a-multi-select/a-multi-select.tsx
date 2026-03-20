@@ -24,7 +24,6 @@ import { cn } from "@/lib/utils";
 
 export const multiSelectVariants = cva(
   `
-   
     w-full justify-between min-h-11 pt-[11px] pb-[7px] cursor-pointer bg-inherit border-input
     hover:bg-inherit hover:border-ring
     disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 disabled:bg-gray-100 disabled:hover:border-input
@@ -46,6 +45,101 @@ export const multiSelectVariants = cva(
   },
 );
 
+/**
+ * Hook tính số badge hiển thị được dựa trên width thực tế của container.
+ * Dùng một hidden container để đo width từng badge, sau đó tính xem
+ * bao nhiêu badge fit được (trừ đi khoảng dành cho "+N other" badge).
+ */
+function useAutoFitBadges(
+  selectedOptions: { value: string; label: string }[],
+  containerRef: React.RefObject<HTMLDivElement | null>,
+) {
+  const [visibleCount, setVisibleCount] = React.useState(selectedOptions.length);
+  const measureRef = React.useRef<HTMLDivElement | null>(null);
+
+  React.useEffect(() => {
+    if (selectedOptions.length === 0) {
+      setVisibleCount(0);
+      return;
+    }
+
+    const container = containerRef.current;
+    if (!container) {
+      setVisibleCount(selectedOptions.length);
+      return;
+    }
+
+    // Dùng ResizeObserver để tính lại khi container thay đổi kích thước
+    const calculate = () => {
+      const containerWidth = container.getBoundingClientRect().width;
+      if (containerWidth === 0) {
+        setVisibleCount(selectedOptions.length);
+        return;
+      }
+
+      const measurer = measureRef.current;
+      if (!measurer) return;
+
+      // Đo width của "+N other" badge (ước lượng cho trường hợp xấu nhất)
+      const counterBadgeWidth = 95; // ~width của "+99 other" badge
+      const gap = 6; // gap-1.5 = 6px
+
+      let usedWidth = 0;
+      let fitCount = 0;
+
+      // Đo từng badge bằng cách render tạm vào measurer
+      for (let i = 0; i < selectedOptions.length; i++) {
+        const option = selectedOptions[i];
+
+        // Tạo element tạm để đo
+        const temp = document.createElement("span");
+        temp.style.cssText =
+          "display:inline-flex;align-items:center;gap:4px;padding:2px 4px 2px 8px;font-size:inherit;white-space:nowrap;visibility:hidden;position:absolute;";
+        temp.textContent = option.label + " ×";
+        measurer.appendChild(temp);
+        const badgeWidth = temp.getBoundingClientRect().width;
+        measurer.removeChild(temp);
+
+        const totalNeeded = usedWidth + badgeWidth + (fitCount > 0 ? gap : 0);
+
+        // Nếu còn badge phía sau, cần dành chỗ cho counter badge
+        const hasMore = i < selectedOptions.length - 1;
+        const reservedWidth = hasMore ? counterBadgeWidth + gap : 0;
+
+        if (totalNeeded + reservedWidth <= containerWidth) {
+          usedWidth = totalNeeded;
+          fitCount++;
+        } else {
+          break;
+        }
+      }
+
+      // Đảm bảo ít nhất hiển thị 1 badge nếu có selected
+      setVisibleCount(Math.max(1, fitCount));
+    };
+
+    // Tạo measurer container (hidden)
+    if (!measureRef.current) {
+      const div = document.createElement("div");
+      div.style.cssText =
+        "position:absolute;top:0;left:0;height:0;overflow:hidden;pointer-events:none;font:inherit;";
+      container.appendChild(div);
+      measureRef.current = div;
+    }
+
+    calculate();
+
+    const observer = new ResizeObserver(calculate);
+    observer.observe(container);
+
+    return () => {
+      observer.disconnect();
+    };
+  }, [selectedOptions, containerRef]);
+
+  return visibleCount;
+}
+
 export const AMultiSelect = React.forwardRef<HTMLButtonElement, AMultiSelectProps>(
   (
     {
@@ -55,7 +149,7 @@ export const AMultiSelect = React.forwardRef<HTMLButtonElement, AMultiSelectProp
       onChange,
       placeholder,
       className,
-      maxDisplayed = 3,
+      // maxDisplayed đã bị loại bỏ — tự động tính dựa trên width
       icon,
       label,
       required,
@@ -69,6 +163,7 @@ export const AMultiSelect = React.forwardRef<HTMLButtonElement, AMultiSelectProp
   ) => {
     const { t } = useTranslation();
     const [open, setOpen] = React.useState(false);
+    const badgeContainerRef = React.useRef<HTMLDivElement>(null);
 
     const handleSelect = (value: string) => {
       if (selected.includes(value)) {
@@ -84,9 +179,10 @@ export const AMultiSelect = React.forwardRef<HTMLButtonElement, AMultiSelectProp
     };
 
     const selectedOptions = options.filter((option) => selected.includes(option.value));
+    const visibleCount = useAutoFitBadges(selectedOptions, badgeContainerRef);
 
-    const displayedOptions = selectedOptions.slice(0, maxDisplayed);
-    // const remainingCount = selectedOptions.length - maxDisplayed;
+    const displayedOptions = selectedOptions.slice(0, visibleCount);
+    const remainingCount = selectedOptions.length - visibleCount;
 
     return (
       <div
@@ -121,7 +217,10 @@ export const AMultiSelect = React.forwardRef<HTMLButtonElement, AMultiSelectProp
               aria-expanded={open}
               className={cn(multiSelectVariants({ size }), className)}
             >
-              <div className="flex flex-nowrap gap-1.5 flex-1 overflow-hidden">
+              <div
+                ref={badgeContainerRef}
+                className="flex flex-nowrap gap-1.5 flex-1 overflow-hidden relative"
+              >
                 {selectedOptions.length === 0 ? (
                   <span className="text-muted-foreground">{placeholder}</span>
                 ) : (
@@ -132,30 +231,30 @@ export const AMultiSelect = React.forwardRef<HTMLButtonElement, AMultiSelectProp
                         variant="default"
                         className={cn(
                           badgeVariants({ size }),
-                          "gap-1 pr-1 bg-green-100 text-primary rounded-[4px] border-none min-w-0",
+                          "gap-1 pr-1 bg-green-100 text-primary rounded-[4px] border-none min-w-0 shrink-0",
                         )}
                       >
-                        {option.label}
+                        <span className="truncate">{option.label}</span>
                         <button
                           type="button"
                           onClick={(e) => handleRemove(option.value, e)}
-                          className="ml-1 rounded-full hover:bg-muted"
+                          className="ml-1 rounded-full hover:bg-muted shrink-0"
                         >
                           <X />
                         </button>
                       </ABadge>
                     ))}
-                    {/* {remainingCount > 0 && (
+                    {remainingCount > 0 && (
                       <ABadge
                         variant="secondary"
                         className={cn(
                           badgeVariants({ size }),
-                          "gap-1 bg-green-100 text-primary rounded-[4px] border-none",
+                          "gap-1 bg-green-100 text-primary rounded-[4px] border-none shrink-0",
                         )}
                       >
                         {t("multiSelect.other", { count: remainingCount })}
                       </ABadge>
-                    )} */}
+                    )}
                   </>
                 )}
               </div>

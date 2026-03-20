@@ -39,7 +39,7 @@ export const getOSurveillanceInfoTableColumn = ({
       enableHiding: false,
       cell: ({ cell }) =>
         cell.getValue<SurveillanceInfo["pointTypeName"]>() ?? TABLE_CONFIG.cellEmpty,
-      maxSize: 140,
+      maxSize: 180,
     },
     {
       id: "name",

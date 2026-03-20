@@ -1,3 +1,5 @@
+import { isNaN } from "lodash-es";
+
 import { getAlertLevelName, getAlertTypeName } from "../o-alarm/o-alarm-helper";
 
 import type { ColumnDef } from "@tanstack/react-table";
@@ -69,7 +71,7 @@ export const getOSurveillanceInfoDetailAlertColumns = ({
       enableHiding: false,
       cell: ({ row }) => {
         const alertType = row?.original?.alertType;
-        if (!alertType) return EMPTY_DATA;
+        if (isNaN(alertType)) return EMPTY_DATA;
         return getAlertTypeName(t, alertType);
       },
     });
@@ -86,7 +88,7 @@ export const getOSurveillanceInfoDetailAlertColumns = ({
       enableHiding: false,
       cell: ({ row }) => {
         const alertLevel = row.original?.alertLevel;
-        if (!alertLevel) return EMPTY_DATA;
+        if (isNaN(alertLevel)) return EMPTY_DATA;
         return getAlertLevelName(t, alertLevel);
       },
     },
