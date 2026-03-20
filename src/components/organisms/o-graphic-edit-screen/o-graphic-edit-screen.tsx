@@ -173,6 +173,7 @@ export function OGraphicEditScreen() {
                 key={point.graphicObjectId}
                 type={GraphicEditMode.EDIT}
                 obj={point}
+                zIndex={point.stackingOrder}
               >
                 <DraggableWrapper
                   x={point.xpoint}

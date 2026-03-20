@@ -295,6 +295,7 @@ export function LinkableGraphicWrapper({
         graphicId={editingObject?.graphicId ?? 0}
         type={GraphicPopupType.EDIT}
         obj={editingObject ?? undefined}
+        t={t}
       />
 
       <TextModal
@@ -303,6 +304,7 @@ export function LinkableGraphicWrapper({
         graphicId={editingObject?.graphicId ?? 0}
         type={GraphicPopupType.EDIT}
         obj={editingObject ?? undefined}
+        t={t}
       />
 
       <ScrollTextModal
@@ -311,6 +313,7 @@ export function LinkableGraphicWrapper({
         graphicId={editingObject?.graphicId ?? 0}
         type={GraphicPopupType.EDIT}
         obj={editingObject ?? undefined}
+        t={t}
       />
 
       <GraphModal
@@ -327,6 +330,7 @@ export function LinkableGraphicWrapper({
         graphicId={editingObject?.graphicId ?? 0}
         type={GraphicPopupType.EDIT}
         obj={editingObject ?? undefined}
+        t={t}
       />
 
       <PointModal
@@ -335,6 +339,7 @@ export function LinkableGraphicWrapper({
         graphicId={editingObject?.graphicId ?? 0}
         type={GraphicPopupType.EDIT}
         obj={editingObject ?? undefined}
+        t={t}
       />
     </>
   );

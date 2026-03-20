@@ -381,7 +381,19 @@ export type GraphicSaveObjectRequest =
   | SaveScrollTextRequest
   | SaveGraphRequest
   | SavePointRequest;
-export type GraphicModalType = "background" | "text" | "scrollText" | "graph" | "image" | "point";
+
+/*
+ */
+export const GRAPHIC_MODAL_TYPE = {
+  BACKGROUND: "background",
+  TEXT: "text",
+  SCROLL_TEXT: "scrollText",
+  GRAPH: "graph",
+  IMAGE: "image",
+  POINT: "point",
+} as const;
+
+export type GraphicModalType = (typeof GRAPHIC_MODAL_TYPE)[keyof typeof GRAPHIC_MODAL_TYPE];
 export interface GraphicLinkMaster {
   linkId: number;
   menuItemId: number;
@@ -414,3 +426,56 @@ export const GraphicPopupType = {
 export const LabelClassName = {
   label: "bg-slate-50",
 } as const;
+
+/*
+1: Show full image (contain) 
+2: Fill full frame (cover) 
+*/
+export const ASPECT_RATIO = {
+  ONE: "1",
+  TWO: "2",
+} as const;
+
+export type AspectRatio = (typeof ASPECT_RATIO)[keyof typeof ASPECT_RATIO];
+/*
+0: Left
+1: Center
+2: Right
+*/
+export const ALIGN_TYPE = {
+  LEFT: "left",
+  CENTER: "center",
+  RIGHT: "right",
+} as const;
+
+export type AlignType = (typeof ALIGN_TYPE)[keyof typeof ALIGN_TYPE];
+/*
+0: Disable background
+1: Enable background
+*/
+export const BACKGROUND_ENABLE = {
+  DISABLE: "0",
+  ENABLE: "1",
+} as const;
+
+export type BackgroundEnable = (typeof BACKGROUND_ENABLE)[keyof typeof BACKGROUND_ENABLE];
+/*
+0: Disable border
+1: Enable border
+*/
+export const BORDER_ENABLE = {
+  DISABLE: "0",
+  ENABLE: "1",
+} as const;
+
+export type BorderEnable = (typeof BORDER_ENABLE)[keyof typeof BORDER_ENABLE];
+/*
+0: Disable auto size (manual size)
+1: Enable auto size
+*/
+export const AUTO_SIZE_ENABLE = {
+  DISABLE: "0",
+  ENABLE: "1",
+} as const;
+
+export type AutoSizeEnable = (typeof AUTO_SIZE_ENABLE)[keyof typeof AUTO_SIZE_ENABLE];

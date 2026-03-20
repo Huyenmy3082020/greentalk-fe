@@ -5,6 +5,7 @@ import React, { useMemo, useState } from "react";
 import { useForm } from "react-hook-form";
 import { useTranslation } from "react-i18next";
 
+import { OFormActionButtons } from "./action/o-graphic-screen-form-action-button";
 import { SizeSettingSection } from "./action/o-graphic-screen-popup-size-setting";
 import { getTimeOptions } from "./helper/o-graphic-screen-popup-graph-helper";
 import { AGenericModal } from "./o-graphic-screen-popup-render";
@@ -12,7 +13,6 @@ import { createGraphSchema, type GraphFormData } from "./schema/o-graphic-graph-
 
 import type { AMultiSelectOption } from "@/components/atoms/a-multi-select";
 
-import { AButton } from "@/components/atoms/a-button";
 import { ASelect } from "@/components/atoms/a-select";
 import { Subtitle1 } from "@/components/atoms/a-typography";
 import {
@@ -222,13 +222,7 @@ export function GraphModal({ open, onClose, graphicId, obj, type }: Props) {
       title={t("graphic.title")}
       footer={
         <>
-          <AButton variant="outline" className="w-39" onClick={onClose}>
-            {t("graphic.button.cancel")}
-          </AButton>
-
-          <AButton onClick={handleSubmit} className="w-39">
-            {t("graphic.button.save")}
-          </AButton>
+          <OFormActionButtons onSubmit={handleSubmit} onCancel={onClose} />
         </>
       }
     >

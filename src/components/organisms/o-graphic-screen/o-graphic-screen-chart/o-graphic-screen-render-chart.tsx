@@ -19,16 +19,13 @@ export const OGraphicScreenChartRenderer = ({
         if (!graphicData) return null;
 
         return (
-          <LinkableGraphicWrapper
-            key={obj.graphicObjectId}
-            obj={obj ?? undefined}
-            zIndex={obj.stackingOrder}
-          >
+          <LinkableGraphicWrapper key={obj.graphicObjectId} obj={obj ?? undefined}>
             <div
               style={{
                 position: "absolute",
                 top: obj.ypoint ?? 0,
                 left: obj.xpoint ?? 0,
+                zIndex: obj.stackingOrder,
               }}
             >
               <OChartRender

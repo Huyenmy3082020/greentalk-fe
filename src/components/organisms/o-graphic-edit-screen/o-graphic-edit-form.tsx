@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect } from "react";
 import { Controller, type UseFormReturn } from "react-hook-form";
 import { useTranslation } from "react-i18next";
 import { useDebounceCallback } from "usehooks-ts";
@@ -19,10 +20,15 @@ interface Props {
   graphicId: number;
 }
 export const OGraphicEditForm = ({ form, graphicId }: Props) => {
-  const { t } = useTranslation("graphic");
+  const { t, i18n } = useTranslation("graphic");
+
   const { create } = useRegisterGraphicMutation();
   const debounceMs = 1000;
-
+  useEffect(() => {
+    if (Object.keys(form.formState.errors).length > 0) {
+      void form.trigger();
+    }
+  }, [i18n.language, form]);
   const debouncedCreate = useDebounceCallback(
     (data: { graphicId: number; graphicName: string; sortNo: number; displayFlg: string }) => {
       create(data);

@@ -1,17 +1,17 @@
 "use client";
 
 import React, { useState } from "react";
-import { useTranslation } from "react-i18next";
 
 import { getPointType } from "../o-graphic-edit-screen/o-graphic-helper";
 
+import { OFormActionButtons } from "./action/o-graphic-screen-form-action-button";
 import { BorderSettingSection } from "./action/o-graphic-screen-popup-border-setting";
 import { COLOR_OPTIONS, TEXT_SIZE_OPTIONS } from "./o-graphic-screen-popup-color";
 import { AGenericModal } from "./o-graphic-screen-popup-render";
 
 import type { AMultiSelectOption } from "@/components/atoms/a-multi-select";
+import type { TFunction } from "i18next";
 
-import { AButton } from "@/components/atoms/a-button";
 import { ACheckbox } from "@/components/atoms/a-checkbox";
 import { ARadio, ARadioItem } from "@/components/atoms/a-radio";
 import { ASelect } from "@/components/atoms/a-select";
@@ -31,11 +31,10 @@ interface Props {
   graphicId: number;
   type?: GraphicPopupType;
   obj?: GraphicObject;
+  t: TFunction;
 }
 
-export function PointModal({ open, onClose, graphicId, type, obj }: Props) {
-  const { t } = useTranslation("graphic");
-
+export function PointModal({ open, onClose, graphicId, type, obj, t }: Props) {
   const { data } = useGraphicLinkMasterQuery({ graphicId }, open);
 
   const linkMaster: AMultiSelectOption[] = React.useMemo(() => {
@@ -286,12 +285,7 @@ export function PointModal({ open, onClose, graphicId, type, obj }: Props) {
       title={t("points.title")}
       footer={
         <>
-          <AButton variant="outline" onClick={onClose} className="w-39">
-            {t("background.button.cancel")}
-          </AButton>
-          <AButton onClick={handleSubmit} className="w-39">
-            {t("background.button.save")}
-          </AButton>
+          <OFormActionButtons onSubmit={handleSubmit} onCancel={onClose} />
         </>
       }
     >

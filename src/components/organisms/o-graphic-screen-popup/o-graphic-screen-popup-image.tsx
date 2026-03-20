@@ -5,15 +5,15 @@ import { Separator } from "@radix-ui/react-separator";
 import { Upload } from "lucide-react";
 import React, { useEffect, useRef, useState } from "react";
 import { Controller, useForm } from "react-hook-form";
-import { useTranslation } from "react-i18next";
 
+import { OFormActionButtons } from "./action/o-graphic-screen-form-action-button";
 import { SizeSettingSection } from "./action/o-graphic-screen-popup-size-setting";
 import { AGenericModal } from "./o-graphic-screen-popup-render";
 import { createImageSchema } from "./schema/o-graphic-image-schema";
 
 import type { AMultiSelectOption } from "@/components/atoms/a-multi-select";
+import type { TFunction } from "i18next";
 
-import { AButton } from "@/components/atoms/a-button";
 import { ASelect } from "@/components/atoms/a-select";
 import {
   useGraphicLinkMasterQuery,
@@ -26,6 +26,7 @@ interface Props {
   graphicId: number;
   obj?: GraphicObject;
   type?: GraphicPopupType;
+  t: TFunction;
 }
 
 type FormValues = {
@@ -35,9 +36,12 @@ type FormValues = {
   height: string;
 };
 
-export function ImageModal({ open, onClose, graphicId, type, obj }: Props) {
-  const { t } = useTranslation("graphic");
+const DEFAULT_VALUE = {
+  width: "300",
+  height: "300",
+};
 
+export function ImageModal({ open, onClose, graphicId, type, obj, t }: Props) {
   const fileInputRef = useRef<HTMLInputElement>(null);
   const schema = createImageSchema(t);
 
@@ -45,8 +49,8 @@ export function ImageModal({ open, onClose, graphicId, type, obj }: Props) {
     resolver: zodResolver(schema),
     defaultValues: {
       file: undefined,
-      width: "300",
-      height: "300",
+      width: DEFAULT_VALUE.width,
+      height: DEFAULT_VALUE.height,
     },
     mode: "onChange",
   });
@@ -107,13 +111,7 @@ export function ImageModal({ open, onClose, graphicId, type, obj }: Props) {
       title={t("image.title")}
       footer={
         <>
-          <AButton variant="outline" className="w-39" onClick={onClose}>
-            {t("graphic.button.cancel")}
-          </AButton>
-
-          <AButton onClick={handleSubmit} className="w-39">
-            {t("graphic.button.save")}
-          </AButton>
+          <OFormActionButtons onCancel={onClose} onSubmit={handleSubmit} />
         </>
       }
     >
