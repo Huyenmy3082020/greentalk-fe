@@ -66,6 +66,7 @@ export const API_ENDPOINTS = {
     UPDATE_TERM_PERIOD_DATE: "/surveillance/term/update",
     UPDATE_TERM_BASIC_INFO: "/surveillance/term/re-setup",
     DELETE_MONITORING: "/surveillance/term/delete",
+    CHECK_REGISTER_PERIOD: "/surveillance/term/register-validate",
   },
   USER: {
     GET_LIST: "/user/search",

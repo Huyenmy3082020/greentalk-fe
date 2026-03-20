@@ -5,6 +5,7 @@ import { surveillanceTermService } from "../api";
 import type {
   ApiError,
   ApiResponse,
+  CheckSurveillanceTermRegisterPeriodRequest,
   DeleteSurveillanceTermMonitoringParams,
   GetSurveillanceTermMonitoringSpecialParams,
   SurveillanceTermDetail,
@@ -123,6 +124,14 @@ export const useSurveillanceTermDetailMutations = () => {
     },
   });
 
+  const checkSurveillanceTermRegisterPeriod = useMutation({
+    mutationFn: (request: CheckSurveillanceTermRegisterPeriodRequest) =>
+      surveillanceTermService.checkSurveillanceTermRegisterPeriod(request),
+    onError: (error: ApiError) => {
+      handleError(error);
+    },
+  });
+
   return {
     updatePeriodDate: updateSurveillanceTermPeriodDateMutation.mutateAsync,
     isUpdatingPeriodDate: updateSurveillanceTermPeriodDateMutation.isPending,
@@ -130,5 +139,7 @@ export const useSurveillanceTermDetailMutations = () => {
     isUpdatingBasicInfo: updateSurveillanceTermBasicInfoMutation.isPending,
     deleteMonitoring: deleteSurveillanceTermMonitoringPeriod.mutateAsync,
     isDeletingMonitoring: deleteSurveillanceTermMonitoringPeriod.isPending,
+    checkRegisterPeriod: checkSurveillanceTermRegisterPeriod.mutateAsync,
+    isCheckingRegisterPeriod: checkSurveillanceTermRegisterPeriod.isPending,
   };
 };

@@ -1,6 +1,5 @@
 import { cva, type VariantProps } from "class-variance-authority";
 import { Minus, Plus } from "lucide-react";
-import { motion, AnimatePresence } from "motion/react";
 import * as React from "react";
 
 import { cn } from "@/lib/utils";
@@ -133,40 +132,20 @@ const TreeGroupTrigger = React.forwardRef<HTMLButtonElement, TreeGroupTriggerPro
         {...props}
       >
         {showIcon && (
-          <motion.span
+          <span
             className={cn(
               "flex h-5 w-5 items-center justify-center rounded-full border-2 transition-colors",
               isOpen
                 ? "border-destructive text-destructive"
                 : "border-tree-expand text-tree-expand",
             )}
-            animate={{ rotate: isOpen ? 180 : 0 }}
-            transition={{ duration: 0.2 }}
           >
-            <AnimatePresence mode="wait" initial={false}>
-              {isOpen ? (
-                <motion.span
-                  key="minus"
-                  initial={{ scale: 0, opacity: 0 }}
-                  animate={{ scale: 1, opacity: 1 }}
-                  exit={{ scale: 0, opacity: 0 }}
-                  transition={{ duration: 0.15 }}
-                >
-                  <Minus className="h-3 w-3" strokeWidth={3} />
-                </motion.span>
-              ) : (
-                <motion.span
-                  key="plus"
-                  initial={{ scale: 0, opacity: 0 }}
-                  animate={{ scale: 1, opacity: 1 }}
-                  exit={{ scale: 0, opacity: 0 }}
-                  transition={{ duration: 0.15 }}
-                >
-                  <Plus className="h-3 w-3" strokeWidth={3} />
-                </motion.span>
-              )}
-            </AnimatePresence>
-          </motion.span>
+            {isOpen ? (
+              <Minus className="h-3 w-3" strokeWidth={3} />
+            ) : (
+              <Plus className="h-3 w-3" strokeWidth={3} />
+            )}
+          </span>
         )}
         {children}
       </button>
@@ -184,42 +163,11 @@ const TreeGroupContent = React.forwardRef<HTMLDivElement, TreeGroupContentProps>
   ({ className, children }, ref) => {
     const { isOpen } = useTreeGroup();
 
-    return (
-      <AnimatePresence initial={false}>
-        {isOpen && (
-          <motion.div
-            ref={ref}
-            initial={{ height: 0, opacity: 0 }}
-            animate={{
-              height: "auto",
-              opacity: 1,
-              transition: {
-                height: { duration: 0.3, ease: [0.4, 0, 0.2, 1] },
-                opacity: { duration: 0.25, delay: 0.05 },
-              },
-            }}
-            exit={{
-              height: 0,
-              opacity: 0,
-              transition: {
-                height: { duration: 0.25, ease: [0.4, 0, 0.2, 1] },
-                opacity: { duration: 0.15 },
-              },
-            }}
-            className={cn("overflow-hidden mt-2 pl-3", className)}
-          >
-            <motion.div
-              initial={{ y: -10 }}
-              animate={{ y: 0 }}
-              exit={{ y: -10 }}
-              transition={{ duration: 0.2 }}
-            >
-              {children}
-            </motion.div>
-          </motion.div>
-        )}
-      </AnimatePresence>
-    );
+    return isOpen ? (
+      <div ref={ref} className={cn("overflow-hidden mt-2 pl-3", className)}>
+        {children}
+      </div>
+    ) : null;
   },
 );
 TreeGroupContent.displayName = "TreeGroupContent";
@@ -233,13 +181,7 @@ interface TreeItemProps {
 const TreeItem = React.forwardRef<HTMLDivElement, TreeItemProps>(
   ({ className, children, isLast = false }, ref) => {
     return (
-      <motion.div
-        ref={ref}
-        className={cn("relative flex items-center py-0.5", className)}
-        initial={{ opacity: 0, x: -10 }}
-        animate={{ opacity: 1, x: 0 }}
-        transition={{ duration: 0.2 }}
-      >
+      <div ref={ref} className={cn("relative flex items-center py-0.5", className)}>
         {/* Tree connector lines */}
         <div className="relative mr-2 flex h-full items-center">
           {/* Vertical line */}
@@ -255,7 +197,7 @@ const TreeItem = React.forwardRef<HTMLDivElement, TreeItemProps>(
           <div className="ml-0.5 h-1.5 w-1.5 rounded-full bg-gray-400" />
         </div>
         <span className="text-sm text-muted-foreground">{children}</span>
-      </motion.div>
+      </div>
     );
   },
 );
@@ -294,25 +236,41 @@ interface TreeNodeProps {
   label: React.ReactNode;
   isLast?: boolean;
   defaultOpen?: boolean;
+  open?: boolean;
+  onOpenChange?: (open: boolean) => void;
   children?: React.ReactNode;
   className?: string;
 }
 
 const TreeNode = React.forwardRef<HTMLDivElement, TreeNodeProps>(
-  ({ label, isLast = false, defaultOpen = false, children, className }, ref) => {
-    const [isOpen, setIsOpen] = React.useState(defaultOpen);
+  (
+    {
+      label,
+      isLast = false,
+      defaultOpen = false,
+      open: controlledOpen,
+      onOpenChange,
+      children,
+      className,
+    },
+    ref,
+  ) => {
+    const [uncontrolledOpen, setUncontrolledOpen] = React.useState(defaultOpen);
+    const isOpen = controlledOpen !== undefined ? controlledOpen : uncontrolledOpen;
     const hasChildren = React.Children.count(children) > 0;
     const level = useTreeLevel();
 
+    const handleToggle = React.useCallback(() => {
+      const newState = !isOpen;
+      if (controlledOpen === undefined) {
+        setUncontrolledOpen(newState);
+      }
+      onOpenChange?.(newState);
+    }, [isOpen, controlledOpen, onOpenChange]);
+
     return (
       <TreeLevelContext.Provider value={level + 1}>
-        <motion.div
-          ref={ref}
-          className={cn("relative", className)}
-          initial={{ opacity: 0, x: -10 }}
-          animate={{ opacity: 1, x: 0 }}
-          transition={{ duration: 0.2, delay: level * 0.05 }}
-        >
+        <div ref={ref} className={cn("relative", className)}>
           {/* Tree connector lines */}
           <div className="absolute left-[3px] top-0 h-full">
             {/* Vertical line - extends full height unless last item */}
@@ -333,35 +291,17 @@ const TreeNode = React.forwardRef<HTMLDivElement, TreeNodeProps>(
               {hasChildren ? (
                 <button
                   type="button"
-                  onClick={() => setIsOpen(!isOpen)}
+                  onClick={handleToggle}
                   className={cn(
                     "ml-0.5 flex h-4 w-4 items-center justify-center rounded-sm border transition-colors",
                     isOpen ? "border-red-500 text-red-500" : "border-primary text-primary",
                   )}
                 >
-                  <AnimatePresence mode="wait" initial={false}>
-                    {isOpen ? (
-                      <motion.span
-                        key="minus"
-                        initial={{ scale: 0, opacity: 0 }}
-                        animate={{ scale: 1, opacity: 1 }}
-                        exit={{ scale: 0, opacity: 0 }}
-                        transition={{ duration: 0.15 }}
-                      >
-                        <Minus className="h-2.5 w-2.5" strokeWidth={3} />
-                      </motion.span>
-                    ) : (
-                      <motion.span
-                        key="plus"
-                        initial={{ scale: 0, opacity: 0 }}
-                        animate={{ scale: 1, opacity: 1 }}
-                        exit={{ scale: 0, opacity: 0 }}
-                        transition={{ duration: 0.15 }}
-                      >
-                        <Plus className="h-2.5 w-2.5" strokeWidth={3} />
-                      </motion.span>
-                    )}
-                  </AnimatePresence>
+                  {isOpen ? (
+                    <Minus className="h-2.5 w-2.5" strokeWidth={3} />
+                  ) : (
+                    <Plus className="h-2.5 w-2.5" strokeWidth={3} />
+                  )}
                 </button>
               ) : (
                 <div className="ml-0.5 h-1.5 w-1.5 rounded-full bg-gray-400" />
@@ -372,50 +312,15 @@ const TreeNode = React.forwardRef<HTMLDivElement, TreeNodeProps>(
           </div>
 
           {/* Children container */}
-          <AnimatePresence initial={false}>
-            {hasChildren && isOpen && (
-              <motion.div
-                initial={{ height: 0, opacity: 0 }}
-                animate={{
-                  height: "auto",
-                  opacity: 1,
-                  transition: {
-                    height: { duration: 0.3, ease: [0.4, 0, 0.2, 1] },
-                    opacity: { duration: 0.25, delay: 0.05 },
-                  },
-                }}
-                exit={{
-                  height: 0,
-                  opacity: 0,
-                  transition: {
-                    height: { duration: 0.25, ease: [0.4, 0, 0.2, 1] },
-                    opacity: { duration: 0.15 },
-                  },
-                }}
-                className="relative overflow-hidden pl-6"
-              >
-                {/* Extended vertical line for children */}
-                {!isLast && <div className="absolute left-[3px] top-0 h-full w-px bg-gray-400" />}
+          {hasChildren && isOpen && (
+            <div className="relative overflow-hidden pl-6">
+              {/* Extended vertical line for children */}
+              {!isLast && <div className="absolute left-[3px] top-0 h-full w-px bg-gray-400" />}
 
-                <motion.div
-                  initial={{ y: -10 }}
-                  animate={{ y: 0 }}
-                  exit={{ y: -10 }}
-                  transition={{ duration: 0.2 }}
-                >
-                  {React.Children.map(children, (child, index) => {
-                    if (React.isValidElement<TreeNodeProps>(child)) {
-                      return React.cloneElement(child, {
-                        isLast: index === React.Children.count(children) - 1,
-                      });
-                    }
-                    return child;
-                  })}
-                </motion.div>
-              </motion.div>
-            )}
-          </AnimatePresence>
-        </motion.div>
+              {children}
+            </div>
+          )}
+        </div>
       </TreeLevelContext.Provider>
     );
   },

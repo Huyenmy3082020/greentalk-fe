@@ -27,6 +27,8 @@ interface Props {
   selectRow: SurveillanceDetailSettings | null;
   onSelectRow: (selectRow: SurveillanceDetailSettings | null) => void;
   setRowAction: (rowsAction: ATableRowAction<SurveillanceDetailSettings>) => void;
+  expandedStates: Map<number, Set<string>>;
+  onExpandChange: (periodGroupId: number, expandedIds: Set<string>) => void;
 }
 
 export const getOSurveillanceDetailSettingsColumns = ({
@@ -36,6 +38,8 @@ export const getOSurveillanceDetailSettingsColumns = ({
   surveillanceType,
   onSelectRow,
   setRowAction,
+  expandedStates,
+  onExpandChange,
 }: Props): ColumnDef<SurveillanceDetailSettings>[] => {
   const columns: ColumnDef<SurveillanceDetailSettings>[] = [
     {
@@ -102,16 +106,21 @@ export const getOSurveillanceDetailSettingsColumns = ({
               ? ScheduleCycle.SCHEDULE
               : null;
 
+        const periodGroupId = Number(surveillance.periodGroupId);
+        const expandedIds = expandedStates.get(periodGroupId) || new Set();
+
         return (
           <div className="flex justify-between items-start">
             <ATree
               className="min-w-60"
+              onExpandedChange={(ids) => {
+                onExpandChange(periodGroupId, ids);
+              }}
+              expandedIds={expandedIds}
               items={[
                 {
                   id: `period-group-${row.original.periodGroupId}`,
-                  label: (
-                    <Body2 className="truncate max-w-[220px]">{row.original.periodGroupName}</Body2>
-                  ),
+                  label: <Body2>{row.original.periodGroupName}</Body2>,
                   children: controlPoints.map((controlPoint, index) => ({
                     id: `control-point-${row.original.periodGroupId}-${controlPoint.pointId}-${index}`,
                     label: (
@@ -141,7 +150,7 @@ export const getOSurveillanceDetailSettingsColumns = ({
           </div>
         );
       },
-      maxSize: 320,
+      maxSize: 480,
     },
   ];
 
