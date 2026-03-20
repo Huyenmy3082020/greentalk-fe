@@ -23,7 +23,8 @@
     "edit": "Edit"
   },
   "empty": {
-    "select": "No Options Yet."
+    "select": "No Options Yet.",
+    "unknown": "Unknown"
   },
   "select": {
     "startHour": "Start Hour",

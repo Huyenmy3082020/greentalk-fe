@@ -20,6 +20,13 @@ export const OSurveillanceInfoBasic = ({ detail }: Props) => {
     [detail],
   );
 
+  const translationMeasureType = (measureType: string) => {
+    const match = measureType.match(/^unknown(\(.*\))?$/i);
+    if (!match) return measureType;
+
+    return `${t("empty.unknown", { ns: "common" })}${match[1] || ""}`;
+  };
+
   return (
     <div className="col-span-1 @5xl:col-span-4 flex flex-col gap-2 min-w-full @4xl:min-w-[418px]">
       <div className="flex flex-col gap-3 md:flex-row md:items-center">
@@ -62,7 +69,7 @@ export const OSurveillanceInfoBasic = ({ detail }: Props) => {
             {t("detail.pointInfo.measureType")}
           </Subtitle1>
           <Subtitle1 className="font-medium text-secondary-foreground">
-            {getDetailValue("measureType")}
+            {translationMeasureType(getDetailValue("measureType"))}
           </Subtitle1>
         </div>
       </Card>

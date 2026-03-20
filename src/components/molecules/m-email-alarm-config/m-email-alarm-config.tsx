@@ -70,7 +70,7 @@ export const MEmailAlarmConfig = <T extends AlarmSettingsFormData>({
       />
 
       {/* Time + Day row */}
-      <div className="flex gap-4 items-end">
+      <div className="grid grid-cols-[300px_1fr] gap-4 items-end">
         <div className="flex gap-2 items-end">
           <Controller
             control={control}
@@ -113,7 +113,7 @@ export const MEmailAlarmConfig = <T extends AlarmSettingsFormData>({
           />
         </div>
 
-        <div className="flex-1">
+        <div className="w-auto">
           <Controller
             control={control}
             name={`emailConfigs.${index}.daysOfWeek` as any}
@@ -125,7 +125,6 @@ export const MEmailAlarmConfig = <T extends AlarmSettingsFormData>({
                 showSearch={false}
                 options={dayOptions}
                 size="xl"
-                className="w-full"
                 classNames={{ label: "" }}
                 maxDisplayed={7}
                 icon={

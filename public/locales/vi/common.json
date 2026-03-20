@@ -23,7 +23,8 @@
     "edit": "Chỉnh sửa"
   },
   "empty": {
-    "select": "Chưa có lựa chọn."
+    "select": "Chưa có lựa chọn.",
+    "unknown": "Không rõ"
   },
   "select": {
     "startHour": "Giờ bắt đầu",
@@ -428,15 +429,7 @@
   "checkboxTree": {
     "sub": "Sub"
   },
-  "weekdays": [
-    "CN",
-    "T2",
-    "T3",
-    "T4",
-    "T5",
-    "T6",
-    "T7"
-  ],
+  "weekdays": ["CN", "T2", "T3", "T4", "T5", "T6", "T7"],
   "chart": {
     "loadingData": "Đang tải dữ liệu..."
   },
