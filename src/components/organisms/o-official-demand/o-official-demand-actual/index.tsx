@@ -26,8 +26,9 @@ import { type DemandPointSelect, type MenuIdType } from "@/types";
 interface Props {
   currentPointSelected?: DemandPointSelect;
   menuId: MenuIdType;
+  currentTime?: number;
 }
-export const OfficialDemandActual = ({ currentPointSelected, menuId }: Props) => {
+export const OfficialDemandActual = ({ currentPointSelected, menuId, currentTime }: Props) => {
   const { t } = useTranslation("official-demand");
   const chartRef = React.useRef<HighchartsReact.RefObject>(null);
 
@@ -47,19 +48,20 @@ export const OfficialDemandActual = ({ currentPointSelected, menuId }: Props) =>
 
   const [openComparisonDate, setOpenComparisonDate] = React.useState(false);
 
-  const { data, isLoading } = useODActualQuery({
-    pathParams: {
+  const { data, isLoading } = useODActualQuery(
+    {
       pointId: currentPointSelected?.pointId,
     },
-    requestBody: {
+    {
       dates,
     },
-    options: {
+    {
       enabled: !!currentPointSelected?.pointId,
       staleTime: 0,
       refetchInterval: OFFICIAL_DEMAND_POLLING_INTERVAL_MS,
     },
-  });
+    currentTime,
+  );
 
   const chartLabels = React.useMemo(
     () => ({

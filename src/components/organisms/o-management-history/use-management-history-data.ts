@@ -26,8 +26,9 @@ import {
 
 interface Props {
   selectedPoints: DemandPointSelect[];
+  currentTime: number;
 }
-export const useManagementHistory = ({ selectedPoints }: Props) => {
+export const useManagementHistory = ({ selectedPoints, currentTime }: Props) => {
   const { t } = useTranslation("management-graph");
 
   const { period, syncMode, zoomKey, setPeriod, setSyncMode, setZoomKey } = useMGHistoryStore(
@@ -77,9 +78,7 @@ export const useManagementHistory = ({ selectedPoints }: Props) => {
   );
   const hasSelectedPoints = requestBody.keys.length > 0;
 
-  const { data: historyData, isLoading } = useManagementHistoryQuery({
-    requestBody,
-  });
+  const { data: historyData, isLoading } = useManagementHistoryQuery(currentTime, requestBody);
 
   const labels = React.useMemo(
     () => ({

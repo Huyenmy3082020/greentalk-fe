@@ -12,11 +12,12 @@ export default function ManagementGraphHistoryPage() {
     (state) => state.pointsByScreen[menuId]?.selectedPoints ?? EMPTY_POINTS,
   );
 
-  const { initScreen } = usePointSelectStore(
+  const { initScreen, currentTime } = usePointSelectStore(
     useShallow((state) => ({
       hasInitFavoriteByScreen: state.hasInitFavoriteByScreen,
       addPointsByScreen: state.addPointsByScreen,
       initScreen: state.initScreen,
+      currentTime: state.currentTime,
     })),
   );
 
@@ -24,5 +25,5 @@ export default function ManagementGraphHistoryPage() {
     initScreen(menuId);
   }, [menuId, initScreen]);
 
-  return <OManagementGraphHistory selectedPoints={selectedPoints} />;
+  return <OManagementGraphHistory selectedPoints={selectedPoints} currentTime={currentTime} />;
 }

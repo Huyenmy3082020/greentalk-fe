@@ -7,7 +7,8 @@ import { useOfficialDemandData } from "./use-official-demand-data";
 import { MenuId } from "@/types";
 
 export const OfficialDemand = () => {
-  const { pointsSelected, currentPointSelected, onSelectPoint } = useOfficialDemandData();
+  const { pointsSelected, currentPointSelected, currentTime, onSelectPoint } =
+    useOfficialDemandData();
   return (
     <div className="space-y-4">
       <OfficialDemandHeader
@@ -15,13 +16,18 @@ export const OfficialDemand = () => {
         pointsSelected={pointsSelected}
         currentPointSelected={currentPointSelected}
         isSelectedPoints
+        currentTime={currentTime}
       />
-      <OfficialDemandAnticipation currentPointSelected={currentPointSelected} />
+      <OfficialDemandAnticipation
+        currentPointSelected={currentPointSelected}
+        currentTime={currentTime}
+      />
       <OfficialDemandActual
+        currentTime={currentTime}
         currentPointSelected={currentPointSelected}
         menuId={MenuId.OFFICIAL_DEMAND}
       />
-      <OfficialDemandPower currentPointSelected={currentPointSelected} />
+      <OfficialDemandPower currentTime={currentTime} currentPointSelected={currentPointSelected} />
     </div>
   );
 };

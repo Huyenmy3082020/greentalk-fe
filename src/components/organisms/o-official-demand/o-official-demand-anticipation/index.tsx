@@ -17,12 +17,14 @@ import { useODAnticipationQuery } from "@/services/hooks";
 
 interface Props {
   currentPointSelected?: DemandPointSelect;
+  currentTime?: number;
 }
-export const OfficialDemandAnticipation = ({ currentPointSelected }: Props) => {
+export const OfficialDemandAnticipation = ({ currentTime, currentPointSelected }: Props) => {
   const { t } = useTranslation("official-demand");
   const chartRef = React.useRef<HighchartsReact.RefObject>(null);
 
   const { data, isLoading } = useODAnticipationQuery({
+    currentTime,
     pathParams: {
       pointId: currentPointSelected?.pointId,
     },

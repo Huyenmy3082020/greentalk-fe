@@ -9,8 +9,9 @@ import HighchartsProvider from "@/providers/highcharts";
 
 interface Props {
   selectedPoints: DemandPointSelect[];
+  currentTime: number;
 }
-export const OManagementRealtime = ({ selectedPoints }: Props) => {
+export const OManagementRealtime = ({ selectedPoints, currentTime }: Props) => {
   const {
     data,
     chartOutput,
@@ -22,6 +23,7 @@ export const OManagementRealtime = ({ selectedPoints }: Props) => {
     refetchRealTime,
   } = useManagementRealtimeData({
     selectedPoints,
+    currentTime,
   });
   return (
     <HighchartsProvider>

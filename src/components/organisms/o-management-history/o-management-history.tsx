@@ -12,9 +12,10 @@ import { type DemandPointSelect, type MGHistoryZoomType } from "@/types";
 
 interface Props {
   selectedPoints: DemandPointSelect[];
+  currentTime: number;
 }
 
-export const OManagementGraphHistory = ({ selectedPoints }: Props) => {
+export const OManagementGraphHistory = ({ selectedPoints, currentTime }: Props) => {
   const { t } = useTranslation("management-graph");
   const {
     chartData,
@@ -34,7 +35,7 @@ export const OManagementGraphHistory = ({ selectedPoints }: Props) => {
     piChartRef,
     handleAiSetExtremes,
     handlePiSetExtremes,
-  } = useManagementHistory({ selectedPoints });
+  } = useManagementHistory({ selectedPoints, currentTime });
 
   return (
     <div className="flex flex-col gap-4">

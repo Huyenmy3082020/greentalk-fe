@@ -8,13 +8,14 @@ import { MenuId, type DemandPointSelect } from "@/types";
 
 export function useOfficialDemandData() {
   const menuId = MenuId.OFFICIAL_DEMAND;
-  const { pointsByScreen, hasInitFavoriteByScreen, addPointsByScreen, initScreen } =
+  const { pointsByScreen, hasInitFavoriteByScreen, addPointsByScreen, initScreen, currentTime } =
     usePointSelectStore(
       useShallow((state) => ({
         pointsByScreen: state.pointsByScreen,
         hasInitFavoriteByScreen: state.hasInitFavoriteByScreen,
         addPointsByScreen: state.addPointsByScreen,
         initScreen: state.initScreen,
+        currentTime: state.currentTime,
       })),
     );
 
@@ -68,5 +69,6 @@ export function useOfficialDemandData() {
     pointsSelected,
     currentPointSelected,
     onSelectPoint: setCurrentPointSelected,
+    currentTime,
   };
 }

@@ -20,13 +20,14 @@ export default function ManagementGraphRealTimePage() {
   );
 
   /** Point Selected Store In Session Storage */
-  const { pointsByScreen, hasInitFavoriteByScreen, addPointsByScreen, initScreen } =
+  const { pointsByScreen, hasInitFavoriteByScreen, currentTime, addPointsByScreen, initScreen } =
     usePointSelectStore(
       useShallow((state) => ({
         pointsByScreen: state.pointsByScreen,
         hasInitFavoriteByScreen: state.hasInitFavoriteByScreen,
         addPointsByScreen: state.addPointsByScreen,
         initScreen: state.initScreen,
+        currentTime: state.currentTime,
       })),
     );
 
@@ -59,5 +60,5 @@ export default function ManagementGraphRealTimePage() {
     isFavoritePointLoading,
     addPointsByScreen,
   ]);
-  return <OManagementRealtime selectedPoints={selectedPoints} />;
+  return <OManagementRealtime selectedPoints={selectedPoints} currentTime={currentTime} />;
 }

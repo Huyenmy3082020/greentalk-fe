@@ -20,6 +20,7 @@ const initialState: PointSelectState = {
   pointsByScreen: {} as PointsByScreenType,
   hasInitFavoriteByScreen: {} as Record<MenuIdType, boolean>,
   currentScreenId: null,
+  currentTime: new Date().getTime(),
 };
 export const usePointSelectStore = create<PointSelectStore>()(
   persist(
@@ -33,6 +34,12 @@ export const usePointSelectStore = create<PointSelectStore>()(
           state.selectedDate = state.pointsByScreen[menuId]?.selectedDate ?? new Date();
           state.groupId = state.pointsByScreen[menuId]?.groupId;
           state.radioValue = state.pointsByScreen[menuId]?.radioValue ?? DayRadioValue.TODAY;
+        });
+      },
+
+      setCurrentTime: (currentTime: number) => {
+        set((state) => {
+          state.currentTime = currentTime;
         });
       },
 
@@ -149,6 +156,7 @@ export const usePointSelectStore = create<PointSelectStore>()(
           const { pointsByScreen, hasInitFavoriteByScreen, ...currentState } = state;
           state.pointsByScreen[currentScreenId] = { ...currentState };
           state.hasInitFavoriteByScreen[currentScreenId] = true;
+          state.currentTime = new Date().getTime();
         });
       },
 

@@ -24,6 +24,7 @@ import { useODPowerQuery } from "@/services/hooks";
 
 interface Props {
   currentPointSelected?: DemandPointSelect;
+  currentTime?: number;
 }
 
 const ODPowerPeriod = {
@@ -33,7 +34,7 @@ const ODPowerPeriod = {
 type ODPowerPeriodType = (typeof ODPowerPeriod)[keyof typeof ODPowerPeriod];
 type ODPowerRangeAnchor = "left" | "right";
 
-export const OfficialDemandPower = ({ currentPointSelected }: Props) => {
+export const OfficialDemandPower = ({ currentPointSelected, currentTime }: Props) => {
   const { t, i18n } = useTranslation("official-demand");
   const chartRef = React.useRef<HighchartsReact.RefObject>(null);
   const initialOneDayAppliedRef = React.useRef<string | null>(null);
@@ -43,6 +44,7 @@ export const OfficialDemandPower = ({ currentPointSelected }: Props) => {
   const navigatorRangeRef = React.useRef<{ min: number; max: number } | null>(null);
 
   const { data, isLoading, isFetching } = useODPowerQuery({
+    currentTime,
     pathParams: {
       pointId: selectedPointId,
     },
