@@ -59,6 +59,16 @@ export const OSurveillanceSettingsTable = ({
       : ScheduleCycle.CYCLE;
   }, [detail, surveillanceType]);
 
+  const [expandedStates, setExpandedStates] = React.useState<Map<number, Set<string>>>(new Map());
+
+  const handleExpandChange = (periodGroupId: number, expandedIds: Set<string>) => {
+    setExpandedStates((prev) => {
+      const newMap = new Map(prev);
+      newMap.set(periodGroupId, expandedIds);
+      return newMap;
+    });
+  };
+
   const columns = React.useMemo<ColumnDef<SurveillanceDetailSettings>[]>(
     () =>
       getOSurveillanceDetailSettingsColumns({
@@ -68,8 +78,10 @@ export const OSurveillanceSettingsTable = ({
         surveillanceType,
         onSelectRow: setSelectSurveillance,
         setRowAction,
+        expandedStates,
+        onExpandChange: handleExpandChange,
       }),
-    [t, detail, selectSurveillance, surveillanceType, setSelectSurveillance],
+    [t, detail, expandedStates, selectSurveillance, surveillanceType, setSelectSurveillance],
   );
 
   const handleSurveillanceRegister = React.useCallback(async () => {

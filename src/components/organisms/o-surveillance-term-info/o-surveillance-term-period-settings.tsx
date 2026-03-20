@@ -12,6 +12,7 @@ import { Card, CardContent, CardFooter } from "@/components/ui/card";
 import { ROUTES } from "@/lib/configs";
 import { notification } from "@/lib/notification";
 import { cn } from "@/lib/utils";
+import { useSurveillanceTermDetailMutations } from "@/services/hooks";
 import { SurveillanceTermPeriod } from "@/types";
 
 export const OSurveillanceTermPeriodSettings = () => {
@@ -19,6 +20,7 @@ export const OSurveillanceTermPeriodSettings = () => {
   const navigate = useNavigate();
   const { termDetail, period, setPeriod, periodFormValues, setPeriodFormValues, periodYear } =
     useSurveillanceTermContext();
+  const { checkRegisterPeriod, isCheckingRegisterPeriod } = useSurveillanceTermDetailMutations();
 
   const periodOptions = React.useMemo(() => {
     return [
@@ -38,33 +40,52 @@ export const OSurveillanceTermPeriodSettings = () => {
     ];
   }, [t, period]);
 
-  const handleRegister = () => {
-    const startMM = Number(periodFormValues.startMM);
-    const startDD = Number(periodFormValues.startDD);
-    const endMM = Number(periodFormValues.endMM);
-    const endDD = Number(periodFormValues.endDD);
+  const handleRegister = async () => {
+    const startMM = periodFormValues.startMM;
+    const startDD = periodFormValues.startDD;
+    const endMM = periodFormValues.endMM;
+    const endDD = periodFormValues.endDD;
 
     if (period === SurveillanceTermPeriod.SPECIAL) {
-      if (startMM > endMM || (startMM === endMM && startDD > endDD)) {
+      if (
+        Number(startMM) > Number(endMM) ||
+        (Number(startMM) === Number(endMM) && Number(startDD) > Number(endDD))
+      ) {
         notification.error(t("message.alertPeriodReversal"));
         return;
       }
     }
 
-    navigate({
-      pathname: ROUTES.DASHBOARD.UTILITY.SURVEILLANCE_INFO_SETTING,
-      search: createSearchParams({
-        pid: String(termDetail?.pointId),
-        pgid: termDetail?.periodGroupId ?? "",
-        periodId: termDetail?.periodId ?? "",
-        year: String(periodYear),
-        startMM: periodFormValues.startMM,
-        startDD: periodFormValues.startDD,
-        endMM: periodFormValues.endMM,
-        endDD: periodFormValues.endDD,
+    await checkRegisterPeriod(
+      {
+        pointId: termDetail?.pointId,
+        year: periodYear,
+        periodGroupId: termDetail?.periodGroupId,
         periodSurveillanceType: period,
-      }).toString(),
-    });
+        startMM: startMM.padStart(2, "0"),
+        startDD: startDD.padStart(2, "0"),
+        endMM: endMM.padStart(2, "0"),
+        endDD: endDD.padStart(2, "0"),
+      },
+      {
+        onSuccess: () => {
+          navigate({
+            pathname: ROUTES.DASHBOARD.UTILITY.SURVEILLANCE_INFO_SETTING,
+            search: createSearchParams({
+              pid: String(termDetail?.pointId),
+              pgid: termDetail?.periodGroupId ?? "",
+              periodId: termDetail?.periodId ?? "",
+              year: String(periodYear),
+              startMM: periodFormValues.startMM,
+              startDD: periodFormValues.startDD,
+              endMM: periodFormValues.endMM,
+              endDD: periodFormValues.endDD,
+              periodSurveillanceType: period,
+            }).toString(),
+          });
+        },
+      },
+    );
   };
 
   return (
@@ -86,7 +107,9 @@ export const OSurveillanceTermPeriodSettings = () => {
           />
         </CardContent>
         <CardFooter className="px-4 justify-end">
-          <AButton onClick={handleRegister}>{t("button.register", { ns: "common" })}</AButton>
+          <AButton onClick={handleRegister} loading={isCheckingRegisterPeriod}>
+            {t("button.register", { ns: "common" })}
+          </AButton>
         </CardFooter>
       </Card>
     </div>

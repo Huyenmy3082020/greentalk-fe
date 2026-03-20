@@ -2,6 +2,7 @@ import queryString from "query-string";
 
 import type {
   ApiResponse,
+  CheckSurveillanceTermRegisterPeriodRequest,
   DeleteSurveillanceTermMonitoringParams,
   GetSurveillanceTermMonitoringSpecialParams,
   SurveillanceTermDetail,
@@ -11,7 +12,7 @@ import type {
 } from "@/types";
 
 import { API_ENDPOINTS } from "@/lib/configs";
-import { del, get, put } from "@/services/axios";
+import { del, get, post, put } from "@/services/axios";
 
 export const surveillanceTermService = {
   /**
@@ -67,5 +68,15 @@ export const surveillanceTermService = {
       params,
     );
     return response.data;
+  },
+
+  /**
+   *  Check Register Period Date
+   */
+
+  async checkSurveillanceTermRegisterPeriod(
+    request?: CheckSurveillanceTermRegisterPeriodRequest,
+  ): Promise<ApiResponse<void>> {
+    return await post<void>(API_ENDPOINTS.SURVEILLANCE_TERM.CHECK_REGISTER_PERIOD, request);
   },
 };

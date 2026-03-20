@@ -175,3 +175,14 @@ export type SurveillanceTermTooltip = {
   values: { key: string; label: string; value: string }[];
   plainText?: string;
 };
+
+export type CheckSurveillanceTermRegisterPeriodRequest = {
+  pointId?: number;
+  year: number;
+  periodGroupId?: string;
+  periodSurveillanceType: string;
+  startMM: string;
+  startDD: string;
+  endMM: string;
+  endDD: string;
+};
