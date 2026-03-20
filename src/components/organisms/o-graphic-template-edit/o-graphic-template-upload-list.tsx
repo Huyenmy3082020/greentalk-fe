@@ -77,6 +77,7 @@ export const OGraphicTemplateImageUploadList = () => {
           imageKey="offImage"
           urlKey="offUrl"
           label={"OFF"}
+          showDivider={false}
         />
       </CardContent>
     </Card>
