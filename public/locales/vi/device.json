@@ -8,6 +8,8 @@
   "deviceSetting": "Hạng mục thiết lập",
   "deviceSettingSize": "Số thiết bị cài đặt",
   "pointSettingSize": "Số điểm cài đặt",
+  "deviceRegistrationCount": "Số lượng thiết bị đã đăng ký",
+  "maxDeviceRegistrationError": "Không thể đăng ký thêm thiết bị.",
   "deviceDeleteRestrictedDialog": {
     "description": "Hãy hủy đăng ký thiết bị phụ trước rồi sau đó xóa lại."
   },

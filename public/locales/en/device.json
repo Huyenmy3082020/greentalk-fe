@@ -8,6 +8,8 @@
   "deviceSetting": "Setting Items",
   "deviceSettingSize": "Device Setting Amount",
   "pointSettingSize": "Point Setting Amount",
+  "deviceRegistrationCount": "Number of registered devices",
+  "maxDeviceRegistrationError": "Cannot register any more devices.",
   "deviceDeleteRestrictedDialog": {
     "description": "Please unregister the child device before attempting to delete it again."
   },

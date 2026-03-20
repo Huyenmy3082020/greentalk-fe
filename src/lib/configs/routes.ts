@@ -72,6 +72,7 @@ const PcsStatusPage = lazy(() => import("@/app/dashboard/solar-view-r/pcs-status
 const AccountSettingsPage = lazy(() => import("@/app/dashboard/account/settings/page"));
 const DeviceSettingsPage = lazy(() => import("@/app/dashboard/utility/device-settings/page"));
 const DeviceEdit = lazy(() => import("@/app/dashboard/utility/device-settings/edit"));
+const DeviceResultPage = lazy(() => import("@/app/dashboard/utility/device-settings/result"));
 const PointsInfoPage = lazy(() => import("@/app/dashboard/utility/point-info/page"));
 const PointInfoEditPage = lazy(() => import("@/app/dashboard/utility/point-info/edit"));
 const PointInfoEditCompletePage = lazy(
@@ -209,6 +210,7 @@ export const ROUTES = {
       ROOT: "/utility",
       DEVICE_LIST: "/utility/deviceList",
       DEVICE_EDIT: "/utility/deviceList/deviceEdit",
+      DEVICE_RESULT: "/utility/deviceList/deviceResult",
       POINT_INFO: "/utility/pointInfoList",
       POINT_INFO_EDIT: "/utility/pointInfoList/pointInfoEdit",
       POINT_INFO_EDIT_COMPLETE: "/utility/pointInfoList/pointInfoEditComplete",
@@ -604,6 +606,15 @@ export const dashboardRouteConfig: RouteConfig[] = [
             },
             showInSidebar: false,
             component: DeviceEdit,
+          },
+          {
+            id: 99912,
+            menuId: 999,
+            path: ROUTES.DASHBOARD.UTILITY.DEVICE_RESULT,
+            title: "title.utility.deviceEdit",
+            breadcrumbTitle: "breadcrumb.utility.deviceRegistration",
+            showInSidebar: false,
+            component: DeviceResultPage,
           },
         ],
       },

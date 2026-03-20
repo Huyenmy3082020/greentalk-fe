@@ -27,6 +27,7 @@ import type {
   DeviceCtRatingParams,
   DeviceSamplingTime,
   DeviceSamplingTimeParams,
+  DeviceSaveResponse,
 } from "@/types";
 // import type {  } from "@tanstack/react-query";
 
@@ -373,7 +374,7 @@ export const useDeviceMutations = () => {
   /** SAVE (create or update) */
   const saveMutation = useMutation({
     mutationFn: (payload: DeviceSaveRequest) => deviceService.saveDevice(payload),
-    onSuccess: async (data: ApiResponse<void>) => {
+    onSuccess: async (data: ApiResponse<DeviceSaveResponse>) => {
       await invalidateDeviceList();
       notification.success(data.message);
     },

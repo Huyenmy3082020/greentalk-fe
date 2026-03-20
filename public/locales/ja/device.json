@@ -8,6 +8,8 @@
   "deviceParentName": "親デバイス名称",
   "deviceSettingSize": "デバイス設定数",
   "pointSettingSize": "ポイント設定数",
+  "deviceRegistrationCount": "デバイス登録数",
+  "maxDeviceRegistrationError": "これ以上登録できません。",
   "deviceDeleteRestrictedDialog": {
     "description": "子デバイス登録を解除してから再度削除してください。"
   },

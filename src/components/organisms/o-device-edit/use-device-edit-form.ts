@@ -7,9 +7,10 @@ import { useLocation, useNavigate } from "react-router";
 import { createDeviceEditSchema, type DeviceEditFormData } from "./o-device-edit-schema";
 
 import type { ASelectOption } from "@/components/atoms/a-select/a-select.types";
-import type { DeviceInfoByType, DeviceSaveRequest } from "@/types";
+import type { DeviceInfoByType, DeviceResultState, DeviceSaveRequest } from "@/types";
 
-import { getSearchParamValue, ROUTES } from "@/lib/configs";
+import { ROUTES, getSearchParamValue } from "@/lib/configs";
+import { formatDateTime } from "@/lib/helpers";
 import {
   useDeviceCtRatingQuery,
   useDeviceInfoByTypeQuery,
@@ -280,12 +281,14 @@ export const useDeviceEditForm = () => {
     }));
 
     const payload: DeviceSaveRequest = {
-      deviceId: isEditMode && deviceId ? Number(deviceId) : 0,
+      deviceId: isEditMode && deviceId ? Number(deviceId) : null,
       deviceInfoId: Number(data.deviceInfoId),
       parentDeviceId: data.deviceParentId ? Number(data.deviceParentId) : 0,
       deviceName: data.deviceName,
       serialNumber: data.serialNumber ?? "",
-      acquisitionDate: data.purchaseDate ? data.purchaseDate.toISOString() : undefined,
+      acquisitionDate: data.purchaseDate
+        ? formatDateTime(data.purchaseDate, "DISPLAY_WITH_TIME")
+        : undefined,
       sampling: showSampling
         ? {
             enabled: true,
@@ -298,8 +301,38 @@ export const useDeviceEditForm = () => {
       properties,
     };
 
-    await save(payload);
-    navigate(ROUTES.DASHBOARD.UTILITY.DEVICE_LIST);
+    const response = await save(payload);
+
+    // Build the result state manually from selected options/form data
+    const selectedMaker = makerOptions.find((o) => o.value === data.deviceMakerId);
+    const selectedType = deviceTypeOptions.find((o) => o.value === data.deviceTypeId);
+    const selectedParent = parentDeviceOptions.find((o) => o.value === data.deviceParentId);
+
+    const resultState: DeviceResultState = {
+      isEditMode,
+      deviceId: response.data.deviceId || null,
+      deviceName: data.deviceName,
+      makerName: selectedMaker?.label ?? "",
+      deviceTypeName: selectedType?.label ?? "",
+      productName: selectedProduct
+        ? `${selectedProduct.deviceProductName} (${selectedProduct.deviceModelNumber})`
+        : "",
+      ctSetting: showCtRating && data.ctRating ? String(data.ctRating) : "",
+      settingItems: properties
+        .map((prop) => {
+          const matchingSetting = deviceSettings.find(
+            (s) => s.devicePropertyId === prop.propertyId,
+          );
+          if (!matchingSetting) return "";
+          return `${matchingSetting.devicePropertyName}: ${prop.value}`;
+        })
+        .filter(Boolean),
+      parentDeviceName: showParentDevice && selectedParent ? selectedParent.label : "",
+      serialNumber: data.serialNumber ?? "",
+      purchaseDate: data.purchaseDate ? formatDateTime(data.purchaseDate, "DISPLAY_WITH_TIME") : "",
+    };
+
+    navigate(ROUTES.DASHBOARD.UTILITY.DEVICE_RESULT, { state: resultState });
   });
 
   const handleBackToList = () => {

@@ -25,6 +25,7 @@ import type {
   DeviceCtRatingParams,
   DeviceSamplingTime,
   DeviceSamplingTimeParams,
+  DeviceSaveResponse,
 } from "@/types";
 
 import { API_ENDPOINTS } from "@/lib/configs";
@@ -97,10 +98,10 @@ export const deviceService = {
   /**
    * Description: Save (create/update) device — upsert via POST
    * @param {DeviceSaveRequest} payload - device data (deviceId=0 for create)
-   * @returns {Promise<ApiResponse<void>>} - save result
+   * @returns {Promise<ApiResponse<DeviceSaveResponse>>} - save result
    */
-  async saveDevice(payload: DeviceSaveRequest): Promise<ApiResponse<void>> {
-    return await post<void, DeviceSaveRequest>(API_ENDPOINTS.DEVICE.SAVE, payload);
+  async saveDevice(payload: DeviceSaveRequest): Promise<ApiResponse<DeviceSaveResponse>> {
+    return await post<DeviceSaveResponse, DeviceSaveRequest>(API_ENDPOINTS.DEVICE.SAVE, payload);
   },
 
   /**

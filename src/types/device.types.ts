@@ -115,7 +115,7 @@ export interface DevicePropertyItem {
 
 /** POST /devices/save — Request body (upsert) */
 export interface DeviceSaveRequest {
-  deviceId: number;
+  deviceId: number | null;
   deviceInfoId: number;
   parentDeviceId: number;
   deviceName: string;
@@ -239,5 +239,23 @@ export type DeviceRequestDelete = {
   deviceId: number;
   updateTime: string;
 };
+export type DeviceSaveResponse = {
+  deviceId: number;
+};
 export type DeviceListResponse = ApiListData<Device>;
 export type DeviceMakerListResponse = ApiListData<DeviceMaker>;
+
+/** State passed to Device Result Screen via location.state */
+export interface DeviceResultState {
+  isEditMode: boolean;
+  deviceId: number | null;
+  deviceName: string;
+  makerName: string;
+  deviceTypeName: string;
+  productName: string;
+  ctSetting: string;
+  settingItems: string[];
+  parentDeviceName: string;
+  serialNumber: string;
+  purchaseDate: string;
+}
