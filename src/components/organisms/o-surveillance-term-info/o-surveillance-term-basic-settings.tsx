@@ -70,7 +70,7 @@ export const OSurveillanceTermBasicSettings = () => {
                   )}
                   <div className="flex gap-2 items-center">
                     <Subtitle1 className="min-w-[132px]">{`${item.label}:`}</Subtitle1>
-                    <Content1 className="text-secondary-foreground">{`${item?.value || EMPTY_DATA}`}</Content1>
+                    <Content1 className="text-secondary-foreground break-all">{`${item?.value || EMPTY_DATA}`}</Content1>
                   </div>
                 </div>
               );

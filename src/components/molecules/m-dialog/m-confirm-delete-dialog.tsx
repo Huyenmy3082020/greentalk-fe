@@ -10,6 +10,7 @@ export const MConfirmDeleteDialog = ({
   onDelete,
   isLoading,
   title,
+  ...props
 }: MConfirmDeleteDialogProps) => {
   const { t } = useTranslation("common");
   return (
@@ -22,8 +23,12 @@ export const MConfirmDeleteDialog = ({
       actionText={t("button.delete")}
       description={t("confirmDelete.message")}
       actionButtonProps={{ disabled: isLoading }}
+      cancelButtonProps={{
+        disabled: isLoading,
+      }}
       onAction={onDelete}
       variant="destructive"
+      {...props}
     />
   );
 };

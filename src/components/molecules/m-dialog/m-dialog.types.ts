@@ -1,4 +1,4 @@
-import type { ADialogProps } from "@/components/atoms/a-dialog";
+import type { AAlertDialogProps } from "@/components/atoms/a-alert-dialog";
 
 export type MConfirmDeleteDialogProps = {
   title?: string;
@@ -7,4 +7,4 @@ export type MConfirmDeleteDialogProps = {
   onOpenChange?: (open: boolean) => void;
   onSuccess?: () => void;
   onDelete: () => void;
-} & ADialogProps;
+} & AAlertDialogProps;

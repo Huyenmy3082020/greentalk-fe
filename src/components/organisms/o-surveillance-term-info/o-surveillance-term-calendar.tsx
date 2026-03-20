@@ -332,14 +332,18 @@ function CalendarDayButton({
                     {entry.timeRange}
                     <span className="px-1">{`=`}</span>
                   </Body2>
-                  <div className="grid grid-cols-2 gap-x-4">
-                    {entry.values.map(({ key, label, value }) => (
-                      <Body2 key={key} className="text-muted-foreground">
-                        {label}
-                        <span className="text-foreground font-medium">{value}</span>
-                      </Body2>
-                    ))}
-                  </div>
+                  {entry.plainText ? (
+                    <Body2 className="pl-2 text-foreground">{entry.plainText}</Body2>
+                  ) : (
+                    <div className="flex flex-col pl-2">
+                      {entry.values.map(({ key, label, value }) => (
+                        <Body2 key={key} className="text-muted-foreground">
+                          {label}
+                          <span className="text-foreground font-medium">{value}</span>
+                        </Body2>
+                      ))}
+                    </div>
+                  )}
                 </div>
               ))}
             </div>

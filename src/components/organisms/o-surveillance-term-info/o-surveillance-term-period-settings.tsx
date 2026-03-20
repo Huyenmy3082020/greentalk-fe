@@ -44,7 +44,6 @@ export const OSurveillanceTermPeriodSettings = () => {
     const endMM = Number(periodFormValues.endMM);
     const endDD = Number(periodFormValues.endDD);
 
-    // Chỉ validate với kỳ đặc biệt — không cho bắc năm
     if (period === SurveillanceTermPeriod.SPECIAL) {
       if (startMM > endMM || (startMM === endMM && startDD > endDD)) {
         notification.error(t("message.alertPeriodReversal"));

@@ -135,7 +135,7 @@ export const getSurveillanceTermUnitOptions = (
   if (!unitList) return [];
   return unitList
     .filter((u) => u.unitId !== 0)
-    .map((u) => ({ value: String(u.unitId), label: u.unitName ?? "" }));
+    .map((u) => ({ value: String(u.unitId), label: u.unitName ?? EMPTY_DATA }));
 };
 
 export const getSurveillanceTermPointOptions = (
@@ -230,7 +230,7 @@ export const getUpdateSurveillanceTermBasicInfoRequest = ({
     surveillanceType: termDetail.surveillanceType,
     // Update
     demandAiId: formData?.demandAiId,
-    demandUnitId: formData?.demandUnitId,
+    demandUnitId: formData?.demandUnitId || "0", // clearable = "0"
     maskTime: formData?.maskTime,
     year: periodYear,
     periodGroupName: formData?.periodGroupName,
@@ -336,7 +336,7 @@ export const buildTooltipEntries = (
   isWorkDay: boolean,
   t: TFunction,
 ): SurveillanceTermTooltip[] | null => {
-  if (!isWorkDay) return null; // null = hiện "設定なし"
+  if (!isWorkDay) return null;
 
   const entries = Object.entries(scheduleMap);
   if (!entries.length) return null;
@@ -344,19 +344,27 @@ export const buildTooltipEntries = (
   const result: SurveillanceTermTooltip[] = [];
 
   entries.forEach(([timeRange, valueStr]) => {
-    const parsedValues = parseTooltipValue(valueStr);
-    if (!parsedValues.length) return;
+    const trimmedValue = valueStr.trim();
+    const parsedValues = parseTooltipValue(trimmedValue);
 
-    const values = parsedValues
-      .map(({ key, value }) => {
-        const i18nKey = TOOLTIP_KEY_MAP[key];
-        if (!i18nKey) return null;
-        return { key, label: t(i18nKey), value };
-      })
-      .filter(Boolean) as { key: string; label: string; value: string }[];
+    if (parsedValues.length) {
+      const values = parsedValues
+        .map(({ key, value }) => {
+          const i18nKey = TOOLTIP_KEY_MAP[key];
+          if (!i18nKey) return null;
+          return { key, label: t(i18nKey), value };
+        })
+        .filter(Boolean) as { key: string; label: string; value: string }[];
 
-    if (values.length) {
-      result.push({ timeRange: timeRange.trim(), values });
+      if (values.length) {
+        result.push({ timeRange: timeRange.trim(), values });
+      }
+    } else if (trimmedValue) {
+      result.push({
+        timeRange: timeRange.trim(),
+        values: [],
+        plainText: trimmedValue,
+      });
     }
   });
 

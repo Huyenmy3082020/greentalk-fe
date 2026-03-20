@@ -1,4 +1,4 @@
-import { useQueryStates } from "nuqs";
+import { useQueryStates, type SetValues, type Values } from "nuqs";
 import React from "react";
 import { useNavigate } from "react-router";
 
@@ -26,6 +26,8 @@ import {
 
 interface SurveillanceTermContextValue {
   // ── Data ──
+  params: Values<typeof searchParams>;
+  setParams: SetValues<typeof searchParams>;
   termDetail: SurveillanceTermDetail | undefined;
   isDetailLoading: boolean;
   surveillanceType?: SurveillanceTermTypeType;
@@ -36,8 +38,6 @@ interface SurveillanceTermContextValue {
   setPeriod: React.Dispatch<React.SetStateAction<SurveillanceTermPeriodType>>;
   periodYear: number;
   setPeriodYear: React.Dispatch<React.SetStateAction<number>>;
-  // periodRangeDate: DateRange | undefined;
-  // setPeriodRangeDate: React.Dispatch<React.SetStateAction<DateRange | undefined>>;
   selectedMonitoring: MonitoringPeriod | null;
   setSelectedMonitoring: React.Dispatch<React.SetStateAction<MonitoringPeriod | null>>;
   periodFormValues: PeriodFormValues;
@@ -65,8 +65,10 @@ interface SurveillanceTermProviderProps {
 
 export const OSurveillanceTermProvider = ({ children }: SurveillanceTermProviderProps) => {
   const navigate = useNavigate();
-  const [params] = useQueryStates(searchParams);
+  const [params, setParams] = useQueryStates(searchParams);
   const { setRightContent, clearRightContent } = usePageHeader();
+
+  const isFirstMount = React.useRef<boolean>(true);
   // Popup State
   const [openBasicPopup, setOpenBasicPopup] = React.useState<boolean>(false);
   const [openPeriodDatePopup, setOpenPeriodDatePopup] = React.useState<boolean>(false);
@@ -76,10 +78,7 @@ export const OSurveillanceTermProvider = ({ children }: SurveillanceTermProvider
     SurveillanceTermPeriod.NORMAL,
   );
   const [periodYear, setPeriodYear] = React.useState<number>(new Date().getFullYear());
-  // const [periodRangeDate, setPeriodRangeDate] = React.useState<DateRange | undefined>({
-  //   from: new Date(),
-  //   to: new Date(),
-  // });
+
   const [periodFormValues, setPeriodFormValues] = React.useState<PeriodFormValues>({
     startMM: String(new Date().getMonth() + 1),
     startDD: String(new Date().getDate()),
@@ -126,7 +125,7 @@ export const OSurveillanceTermProvider = ({ children }: SurveillanceTermProvider
 
   const onBack = React.useCallback(
     (check: boolean) => {
-      if (check && !termDetail?.periodGroupId) {
+      if (check && !params?.pgid) {
         setBackConfirm(true);
         return;
       }
@@ -139,16 +138,25 @@ export const OSurveillanceTermProvider = ({ children }: SurveillanceTermProvider
         },
       );
     },
-    [termDetail?.periodGroupId, params, navigate],
+    [params, navigate],
   );
 
   React.useEffect(() => {
-    if (termDetail?.periodGroupId || isDetailLoading) return;
-    setOpenBasicPopup(true);
+    if (isDetailLoading) return;
+
+    if (isFirstMount.current) {
+      isFirstMount.current = false;
+      if (!termDetail?.periodGroupId && !termDetail?.periodGroupName) {
+        setOpenBasicPopup(true);
+      }
+      return;
+    }
   }, [termDetail, isDetailLoading]);
 
   React.useEffect(() => {
-    setBasicInfo(getSurveillanceTermBasicInfo(termDetail));
+    if (termDetail?.periodGroupId) {
+      setBasicInfo(getSurveillanceTermBasicInfo(termDetail));
+    }
   }, [termDetail]);
 
   React.useEffect(() => {
@@ -161,12 +169,12 @@ export const OSurveillanceTermProvider = ({ children }: SurveillanceTermProvider
 
   const value = React.useMemo<SurveillanceTermContextValue>(
     () => ({
+      params,
+      setParams,
       period,
       setPeriod,
       periodYear,
       setPeriodYear,
-      // periodRangeDate,
-      // setPeriodRangeDate,
       termDetail,
       isDetailLoading,
       basicInfo,
@@ -186,12 +194,12 @@ export const OSurveillanceTermProvider = ({ children }: SurveillanceTermProvider
       setPeriodFormValues,
     }),
     [
+      params,
+      setParams,
       period,
       setPeriod,
       periodYear,
       setPeriodYear,
-      // periodRangeDate,
-      // setPeriodRangeDate,
       termDetail,
       isDetailLoading,
       basicInfo,

@@ -36,6 +36,8 @@ export const ODeletePointDialog = ({
         onSuccess: () => {
           removeDeletedPoints(deletedPointIds);
           onSuccess?.();
+        },
+        onSettled: () => {
           onOpenChange?.(false);
         },
       },
