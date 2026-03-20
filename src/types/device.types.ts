@@ -259,3 +259,23 @@ export interface DeviceResultState {
   serialNumber: string;
   purchaseDate: string;
 }
+
+export interface DeviceDetailResponse {
+  deviceId: number;
+  deviceName: string;
+  deviceMakerId?: number;
+  deviceTypeId?: number;
+  deviceInfoId?: number;
+  parentDeviceId?: number | null;
+  serialNumber?: string;
+  acquisitionDate?: string;
+  ctRating?: number | null;
+  properties?: { propertyId: number; value: string }[];
+  sampling?: {
+    enabled: boolean;
+    requestInterval: number;
+    startingMinute: number;
+    startingSecond: number;
+  };
+  [key: string]: unknown;
+}

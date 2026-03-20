@@ -192,6 +192,7 @@ export const QUERY_KEYS = {
       ["device", "ct-rating", { ...params }] as const,
     GET_SAMPLING_TIME: (params: DeviceSamplingTimeParams) =>
       ["device", "sampling-time", { ...params }] as const,
+    GET_DETAIL_DEVICE: (deviceId: string) => ["device", "detail", deviceId] as const,
   },
   FUNCTION_TYPE: {
     GET_LIST: (params: FunctionTypeParams) => ["function-type", "list", { ...params }] as const,

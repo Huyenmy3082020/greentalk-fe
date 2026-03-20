@@ -1,0 +1,411 @@
+{
+  "deviceId": 2,
+  "deviceInfoId": 11600,
+  "deviceParentId": null,
+  "deviceSerialNumber": null,
+  "deviceAcquisitionDate": "2025-11-28 00:00:00.0",
+  "deviceMaintenancePeriod": null,
+  "notes": null,
+  "registTime": null,
+  "updateTime": "2025-12-29 16:41:41.543",
+  "ctValueList": [],
+  "device": {
+    "deviceId": 1,
+    "deviceInfoId": null,
+    "deviceParentId": null,
+    "deviceSerialNumber": null,
+    "deviceAcquisitionDate": null,
+    "deviceMaintenancePeriod": null,
+    "notes": "テストデバイス",
+    "registTime": null,
+    "updateTime": null
+  },
+  "deviceList": null,
+  "deviceInfo": {
+    "deviceInfoId": null,
+    "deviceTypeId": null,
+    "deviceMakerId": null,
+    "deviceProductName": "(920MHz)電力計ノード",
+    "deviceModelNumber": "SW-4260-1100",
+    "deviceFeed": null,
+    "deviceRegistPointCount": null,
+    "deviceIpaddressFlag": null,
+    "dataRequestInterval": null,
+    "notes": null,
+    "registTime": null,
+    "updateTime": null,
+    "protocolId": null,
+    "dataMax": null,
+    "scaleValue": null
+  },
+  "deviceDataScaleList": null,
+  "devicePropertyValueList": [
+    {
+      "deviceId": null,
+      "dpvDeviceInfoId": 11600,
+      "dpvDevicePropertyId": 1,
+      "devicePropertyValue": "101",
+      "devicePropertyInfo": {
+        "deviceInfoId": 11600,
+        "devicePropertyId": null,
+        "devicePropertyName": "無線ユニットID",
+        "devicePropertyValueReg": "reg^(\\d|[1]?\\d\\d|2[0-4]\\d|25[0-5])$",
+        "notes": null,
+        "devicePropertyValueBase": null,
+        "devicePropertyValueDigits": null,
+        "registTime": null,
+        "updateTime": null
+      }
+    },
+    {
+      "deviceId": null,
+      "dpvDeviceInfoId": 11600,
+      "dpvDevicePropertyId": 99,
+      "devicePropertyValue": "10",
+      "devicePropertyInfo": {
+        "deviceInfoId": 11600,
+        "devicePropertyId": null,
+        "devicePropertyName": "センサ番号",
+        "devicePropertyValueReg": "sel10:1,20:2,30:3,40:4,50:5,60:6,70:7,80:8,90:9",
+        "notes": null,
+        "devicePropertyValueBase": null,
+        "devicePropertyValueDigits": null,
+        "registTime": null,
+        "updateTime": null
+      }
+    }
+  ],
+  "ie3PointsetTreeList": [
+    {
+      "ie3PointId": "http://localhost:8080/axis2/services/GW/28",
+      "ie3ParentId": null,
+      "ie3Ispoint": null,
+      "deviceId": null,
+      "deviceInfoId": null,
+      "deviceDataId": null,
+      "registTime": null,
+      "updateTime": null
+    },
+    {
+      "ie3PointId": "http://localhost:8080/axis2/services/GW/30",
+      "ie3ParentId": null,
+      "ie3Ispoint": null,
+      "deviceId": null,
+      "deviceInfoId": null,
+      "deviceDataId": null,
+      "registTime": null,
+      "updateTime": null
+    },
+    {
+      "ie3PointId": "http://localhost:8080/axis2/services/GW/35",
+      "ie3ParentId": null,
+      "ie3Ispoint": null,
+      "deviceId": null,
+      "deviceInfoId": null,
+      "deviceDataId": null,
+      "registTime": null,
+      "updateTime": null
+    },
+    {
+      "ie3PointId": "http://localhost:8080/axis2/services/GW/1",
+      "ie3ParentId": null,
+      "ie3Ispoint": null,
+      "deviceId": null,
+      "deviceInfoId": null,
+      "deviceDataId": null,
+      "registTime": null,
+      "updateTime": null
+    },
+    {
+      "ie3PointId": "http://localhost:8080/axis2/services/GW/2",
+      "ie3ParentId": null,
+      "ie3Ispoint": null,
+      "deviceId": null,
+      "deviceInfoId": null,
+      "deviceDataId": null,
+      "registTime": null,
+      "updateTime": null
+    },
+    {
+      "ie3PointId": "http://localhost:8080/axis2/services/GW/3",
+      "ie3ParentId": null,
+      "ie3Ispoint": null,
+      "deviceId": null,
+      "deviceInfoId": null,
+      "deviceDataId": null,
+      "registTime": null,
+      "updateTime": null
+    },
+    {
+      "ie3PointId": "http://localhost:8080/axis2/services/GW/4",
+      "ie3ParentId": null,
+      "ie3Ispoint": null,
+      "deviceId": null,
+      "deviceInfoId": null,
+      "deviceDataId": null,
+      "registTime": null,
+      "updateTime": null
+    },
+    {
+      "ie3PointId": "http://localhost:8080/axis2/services/GW/5",
+      "ie3ParentId": null,
+      "ie3Ispoint": null,
+      "deviceId": null,
+      "deviceInfoId": null,
+      "deviceDataId": null,
+      "registTime": null,
+      "updateTime": null
+    },
+    {
+      "ie3PointId": "http://localhost:8080/axis2/services/GW/6",
+      "ie3ParentId": null,
+      "ie3Ispoint": null,
+      "deviceId": null,
+      "deviceInfoId": null,
+      "deviceDataId": null,
+      "registTime": null,
+      "updateTime": null
+    },
+    {
+      "ie3PointId": "http://localhost:8080/axis2/services/GW/7",
+      "ie3ParentId": null,
+      "ie3Ispoint": null,
+      "deviceId": null,
+      "deviceInfoId": null,
+      "deviceDataId": null,
+      "registTime": null,
+      "updateTime": null
+    },
+    {
+      "ie3PointId": "http://localhost:8080/axis2/services/GW/8",
+      "ie3ParentId": null,
+      "ie3Ispoint": null,
+      "deviceId": null,
+      "deviceInfoId": null,
+      "deviceDataId": null,
+      "registTime": null,
+      "updateTime": null
+    },
+    {
+      "ie3PointId": "http://localhost:8080/axis2/services/GW/9",
+      "ie3ParentId": null,
+      "ie3Ispoint": null,
+      "deviceId": null,
+      "deviceInfoId": null,
+      "deviceDataId": null,
+      "registTime": null,
+      "updateTime": null
+    },
+    {
+      "ie3PointId": "http://localhost:8080/axis2/services/GW/10",
+      "ie3ParentId": null,
+      "ie3Ispoint": null,
+      "deviceId": null,
+      "deviceInfoId": null,
+      "deviceDataId": null,
+      "registTime": null,
+      "updateTime": null
+    },
+    {
+      "ie3PointId": "http://localhost:8080/axis2/services/GW/11",
+      "ie3ParentId": null,
+      "ie3Ispoint": null,
+      "deviceId": null,
+      "deviceInfoId": null,
+      "deviceDataId": null,
+      "registTime": null,
+      "updateTime": null
+    },
+    {
+      "ie3PointId": "http://localhost:8080/axis2/services/GW/12",
+      "ie3ParentId": null,
+      "ie3Ispoint": null,
+      "deviceId": null,
+      "deviceInfoId": null,
+      "deviceDataId": null,
+      "registTime": null,
+      "updateTime": null
+    },
+    {
+      "ie3PointId": "http://localhost:8080/axis2/services/GW/37",
+      "ie3ParentId": null,
+      "ie3Ispoint": null,
+      "deviceId": null,
+      "deviceInfoId": null,
+      "deviceDataId": null,
+      "registTime": null,
+      "updateTime": null
+    },
+    {
+      "ie3PointId": "http://localhost:8080/axis2/services/GW/22",
+      "ie3ParentId": null,
+      "ie3Ispoint": null,
+      "deviceId": null,
+      "deviceInfoId": null,
+      "deviceDataId": null,
+      "registTime": null,
+      "updateTime": null
+    },
+    {
+      "ie3PointId": "http://localhost:8080/axis2/services/GW/23",
+      "ie3ParentId": null,
+      "ie3Ispoint": null,
+      "deviceId": null,
+      "deviceInfoId": null,
+      "deviceDataId": null,
+      "registTime": null,
+      "updateTime": null
+    },
+    {
+      "ie3PointId": "http://localhost:8080/axis2/services/GW/25",
+      "ie3ParentId": null,
+      "ie3Ispoint": null,
+      "deviceId": null,
+      "deviceInfoId": null,
+      "deviceDataId": null,
+      "registTime": null,
+      "updateTime": null
+    },
+    {
+      "ie3PointId": "http://localhost:8080/axis2/services/GW/70",
+      "ie3ParentId": null,
+      "ie3Ispoint": null,
+      "deviceId": null,
+      "deviceInfoId": null,
+      "deviceDataId": null,
+      "registTime": null,
+      "updateTime": null
+    },
+    {
+      "ie3PointId": "http://localhost:8080/axis2/services/GW/56",
+      "ie3ParentId": null,
+      "ie3Ispoint": null,
+      "deviceId": null,
+      "deviceInfoId": null,
+      "deviceDataId": null,
+      "registTime": null,
+      "updateTime": null
+    },
+    {
+      "ie3PointId": "http://localhost:8080/axis2/services/GW/60",
+      "ie3ParentId": null,
+      "ie3Ispoint": null,
+      "deviceId": null,
+      "deviceInfoId": null,
+      "deviceDataId": null,
+      "registTime": null,
+      "updateTime": null
+    },
+    {
+      "ie3PointId": "http://localhost:8080/axis2/services/GW/61",
+      "ie3ParentId": null,
+      "ie3Ispoint": null,
+      "deviceId": null,
+      "deviceInfoId": null,
+      "deviceDataId": null,
+      "registTime": null,
+      "updateTime": null
+    },
+    {
+      "ie3PointId": "http://localhost:8080/axis2/services/GW/63",
+      "ie3ParentId": null,
+      "ie3Ispoint": null,
+      "deviceId": null,
+      "deviceInfoId": null,
+      "deviceDataId": null,
+      "registTime": null,
+      "updateTime": null
+    },
+    {
+      "ie3PointId": "http://localhost:8080/axis2/services/GW/64",
+      "ie3ParentId": null,
+      "ie3Ispoint": null,
+      "deviceId": null,
+      "deviceInfoId": null,
+      "deviceDataId": null,
+      "registTime": null,
+      "updateTime": null
+    },
+    {
+      "ie3PointId": "http://localhost:8080/axis2/services/GW/65",
+      "ie3ParentId": null,
+      "ie3Ispoint": null,
+      "deviceId": null,
+      "deviceInfoId": null,
+      "deviceDataId": null,
+      "registTime": null,
+      "updateTime": null
+    },
+    {
+      "ie3PointId": "http://localhost:8080/axis2/services/GW/66",
+      "ie3ParentId": null,
+      "ie3Ispoint": null,
+      "deviceId": null,
+      "deviceInfoId": null,
+      "deviceDataId": null,
+      "registTime": null,
+      "updateTime": null
+    },
+    {
+      "ie3PointId": "http://localhost:8080/axis2/services/GW/67",
+      "ie3ParentId": null,
+      "ie3Ispoint": null,
+      "deviceId": null,
+      "deviceInfoId": null,
+      "deviceDataId": null,
+      "registTime": null,
+      "updateTime": null
+    },
+    {
+      "ie3PointId": "http://localhost:8080/axis2/services/GW/69",
+      "ie3ParentId": null,
+      "ie3Ispoint": null,
+      "deviceId": null,
+      "deviceInfoId": null,
+      "deviceDataId": null,
+      "registTime": null,
+      "updateTime": null
+    },
+    {
+      "ie3PointId": "http://localhost:8080/axis2/services/GW/71",
+      "ie3ParentId": null,
+      "ie3Ispoint": null,
+      "deviceId": null,
+      "deviceInfoId": null,
+      "deviceDataId": null,
+      "registTime": null,
+      "updateTime": null
+    },
+    {
+      "ie3PointId": "http://localhost:8080/axis2/services/GW/72",
+      "ie3ParentId": null,
+      "ie3Ispoint": null,
+      "deviceId": null,
+      "deviceInfoId": null,
+      "deviceDataId": null,
+      "registTime": null,
+      "updateTime": null
+    },
+    {
+      "ie3PointId": "http://localhost:8080/axis2/services/GW/73",
+      "ie3ParentId": null,
+      "ie3Ispoint": null,
+      "deviceId": null,
+      "deviceInfoId": null,
+      "deviceDataId": null,
+      "registTime": null,
+      "updateTime": null
+    },
+    {
+      "ie3PointId": "http://localhost:8080/axis2/services/GW/74",
+      "ie3ParentId": null,
+      "ie3Ispoint": null,
+      "deviceId": null,
+      "deviceInfoId": null,
+      "deviceDataId": null,
+      "registTime": null,
+      "updateTime": null
+    }
+  ],
+  "sampling": null
+}

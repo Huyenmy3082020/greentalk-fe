@@ -119,6 +119,7 @@ export const API_ENDPOINTS = {
   DEVICE: {
     GET_LIST: "/devices/search",
     SAVE: "/devices/save",
+    UPDATE: "/devices/update",
     DELETE: `/devices/delete`,
     GET_MAKER_LIST: "/devices/device-maker",
     GET_INFO_LIST: "/devices/device-info",
@@ -130,6 +131,7 @@ export const API_ENDPOINTS = {
     GET_PARENT_DEVICES: "/devices/get-parent-devices",
     GET_CT_RATING: "/devices/get-ct-ratting",
     GET_SAMPLING_TIME: "/devices/get-sampling-time",
+    GET_DETAIL_DEVICE: (deviceId: string) => `/devices/detail?deviceId=${deviceId}`,
   },
   FUNCTION_TYPE: {
     GET_LIST: "/function-type/get-function-type-list",

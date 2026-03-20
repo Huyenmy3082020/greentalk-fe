@@ -57,6 +57,7 @@ interface ODeviceEditDynamicSectionsProps {
   isLoadingParents: boolean;
   isLoadingCtRating: boolean;
   isLoadingSampling: boolean;
+  isUpdate?: boolean;
 }
 
 const SettingsSkeleton = () => (
@@ -91,6 +92,7 @@ export const ODeviceEditDynamicSections = ({
   isLoadingParents,
   isLoadingCtRating,
   isLoadingSampling,
+  isUpdate,
 }: ODeviceEditDynamicSectionsProps) => (
   <>
     {(showSettings || isLoadingSettings) && (
@@ -175,6 +177,7 @@ export const ODeviceEditDynamicSections = ({
                   value={field.value}
                   onChange={(val) => field.onChange(val)}
                   autoFillValue
+                  disabled={isUpdate}
                 />
               )}
             />

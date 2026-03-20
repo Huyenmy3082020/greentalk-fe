@@ -28,6 +28,7 @@ import type {
   DeviceSamplingTime,
   DeviceSamplingTimeParams,
   DeviceSaveResponse,
+  DeviceDetailResponse,
 } from "@/types";
 // import type {  } from "@tanstack/react-query";
 
@@ -358,6 +359,29 @@ export const useDeviceSamplingTimeQuery = ({ params, options }: DeviceSamplingTi
 };
 
 /**
+ * Description: Query hook for getting device detail information by deviceId
+ * @param {string} deviceId - Device identifier
+ * @returns device detail data
+ */
+export const useDeviceDetailQuery = (deviceId: string) => {
+  const query = useQuery<ApiResponse<DeviceDetailResponse>>({
+    queryKey: QUERY_KEYS.DEVICE.GET_DETAIL_DEVICE(deviceId),
+    queryFn: () => deviceService.getDetailDevice(deviceId),
+    staleTime: 5 * 60 * 1000,
+    retry: false,
+    enabled: deviceId !== null && deviceId !== undefined && String(deviceId).trim() !== "",
+  });
+
+  return {
+    data: query.data?.data ?? null,
+    isLoading: query.isLoading,
+    isError: query.isError,
+    error: query.error,
+    refetch: query.refetch,
+  };
+};
+
+/**
  * Description: Mutation hooks for device CRUD operations (save + delete)
  * @returns mutation functions and states
  */
@@ -371,9 +395,26 @@ export const useDeviceMutations = () => {
     });
   };
 
-  /** SAVE (create or update) */
+  /** SAVE create */
   const saveMutation = useMutation({
     mutationFn: (payload: DeviceSaveRequest) => deviceService.saveDevice(payload),
+    onSuccess: async (data: ApiResponse<DeviceSaveResponse>) => {
+      await invalidateDeviceList();
+      notification.success(data.message);
+    },
+    onError: (error) => {
+      handleError(error);
+    },
+  });
+
+  /** SAVE update */
+  const updateMutation = useMutation({
+    mutationFn: (
+      payload: Omit<
+        DeviceSaveRequest,
+        "deviceInfoId" | "parentDeviceId" | "properties" | "sampling"
+      >,
+    ) => deviceService.updateDevice(payload),
     onSuccess: async (data: ApiResponse<DeviceSaveResponse>) => {
       await invalidateDeviceList();
       notification.success(data.message);
@@ -400,6 +441,10 @@ export const useDeviceMutations = () => {
     save: saveMutation.mutateAsync,
     isSaving: saveMutation.isPending,
     saveError: saveMutation.error,
+
+    update: updateMutation.mutateAsync,
+    isUpdating: updateMutation.isPending,
+    updateError: updateMutation.error,
 
     /** Delete device */
     remove: deleteMutation.mutateAsync,
