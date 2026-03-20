@@ -66,15 +66,27 @@ export const templateEditSchema = (t: TFunction) => {
       imageSizeMode: z.enum(["0", "1"]),
 
       imageWidth: z.coerce
-        .number()
+        .string()
         .min(1, {
+          message: t("templateEdit.validation.imageLength"),
+        })
+        .max(4, {
+          message: t("templateEdit.validation.imageLength"),
+        })
+        .refine((val) => /^\d+$/.test(val), {
           message: t("templateEdit.validation.imageLength"),
         })
         .optional(),
 
       imageHeight: z.coerce
-        .number()
+        .string()
         .min(1, {
+          message: t("templateEdit.validation.imageLength"),
+        })
+        .max(4, {
+          message: t("templateEdit.validation.imageLength"),
+        })
+        .refine((val) => /^\d+$/.test(val), {
           message: t("templateEdit.validation.imageLength"),
         })
         .optional(),
@@ -93,14 +105,14 @@ export const templateEditSchema = (t: TFunction) => {
     })
 
     .superRefine((data, ctx) => {
-      const validateSize = (value: number | undefined, path: "imageWidth" | "imageHeight") => {
+      const validateSize = (value: string | undefined, path: "imageWidth" | "imageHeight") => {
         if (!value) {
           ctx.addIssue({
             code: "custom",
             path: [path],
             message: t("templateEdit.validation.imageLength"),
           });
-        } else if (value < 1) {
+        } else if (+value < 1) {
           ctx.addIssue({
             code: "custom",
             path: [path],

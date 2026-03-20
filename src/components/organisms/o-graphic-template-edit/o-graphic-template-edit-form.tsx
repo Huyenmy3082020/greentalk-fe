@@ -43,8 +43,8 @@ export const OGraphicTemplateEditForm = () => {
     form.reset({
       templateName: detailTemplate.templateName,
       imageSizeMode: detailTemplate.imageWidth ? "1" : "0",
-      imageWidth: detailTemplate.imageWidth ?? undefined,
-      imageHeight: detailTemplate.imageHeight ?? undefined,
+      imageWidth: detailTemplate.imageWidth ? String(detailTemplate.imageWidth) : undefined,
+      imageHeight: detailTemplate.imageHeight ? String(detailTemplate.imageHeight) : undefined,
 
       normal: convertApiToImageField(detailTemplate.normalUrl, "normalImage", "normalUrl"),
       minorWarning: convertApiToImageField(
