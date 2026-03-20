@@ -20,7 +20,8 @@
     "backToLogin": "Back To Login",
     "change": "Change",
     "back": "Back",
-    "edit": "Edit"
+    "edit": "Edit",
+    "save": "Save"
   },
   "empty": {
     "select": "No Options Yet.",

@@ -25,8 +25,8 @@ export const useSurveillanceTermDetailQuery = (
   const detailQuery = useQuery({
     queryKey: QUERY_KEYS.SURVEILLANCE_TERM.GET_TERM_DETAIL(params),
     queryFn: () => surveillanceTermService.getSurveillanceTermDetail(params),
-    staleTime: 0,
     enabled: !!params.pointId,
+    refetchOnMount: "always",
     ...options,
   });
 
