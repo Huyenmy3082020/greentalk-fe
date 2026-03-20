@@ -1,3 +1,6 @@
+"use client";
+
+import React from "react";
 import { useTranslation } from "react-i18next";
 
 import { getBorderStyle } from "../o-graphic-screen/o-graphic-helper";
@@ -31,12 +34,14 @@ export function GraphicPointValue({ dataGraphicObjects, dataGraphicList }: Props
         2: t("points.label.lastTimeCumulativeDifferentialValue"),
         1: t("points.label.cumulativeValue"),
       };
+
       [8, 4, 2, 1].forEach((bit) => {
         if (Math.floor(valueType / bit) === 1) {
           result.push(map3[bit]);
           valueType = valueType % bit;
         }
       });
+
       return result;
     }
 
@@ -44,8 +49,8 @@ export function GraphicPointValue({ dataGraphicObjects, dataGraphicList }: Props
       const map4: Record<number, string> = {
         32: t("points.label.cumulativeValue"),
         16: t("points.label.lastTimeCumulativeDifferentialValue"),
-        8: t("points.label.oneDayDifferentialCumulativeValue"),
-        4: t("points.label.oneHourDifferentialCumulativeValue"),
+        8: t("points.label.oneHourDifferentialCumulativeValue"),
+        4: t("points.label.oneDayDifferentialCumulativeValue"),
         2: t("points.label.demandForecastValue"),
         1: t("points.label.demandTargetValue"),
       };
@@ -55,10 +60,65 @@ export function GraphicPointValue({ dataGraphicObjects, dataGraphicList }: Props
           valueType = valueType % bit;
         }
       });
+
       return result;
     }
 
     return result;
+  };
+
+  const renderPointText = (
+    object: GraphicObject,
+    pointName: string,
+    values: string[],
+    borderStyle: React.CSSProperties,
+  ) => {
+    return (
+      <div
+        style={{
+          fontSize: object.fontSize ?? 12,
+          color: object.fontColor ?? "#000",
+          whiteSpace: "nowrap",
+          ...borderStyle,
+        }}
+      >
+        <div className="font-bold">{pointName}</div>
+
+        {values.map((label, index) => (
+          <div key={index} className="nok-wrap">
+            {label} : 999999999.9999Unit
+          </div>
+        ))}
+      </div>
+    );
+  };
+
+  const renderPointImage = (object: GraphicObject) => {
+    const template = object.template;
+    const mainImageUrl = getFullUrl(template?.normalImagePath);
+
+    const hasImage = template?.normalImagePath !== null && template?.normalImagePath !== undefined;
+
+    if (!mainImageUrl || !hasImage) return null;
+
+    const imageWidth = template?.width ?? null;
+    const imageHeight = template?.height ?? null;
+
+    return (
+      <img
+        src={mainImageUrl}
+        alt=""
+        draggable={false}
+        onDragStart={(e) => e.preventDefault()}
+        style={{
+          ...(imageWidth !== null && imageWidth !== undefined ? { width: imageWidth } : {}),
+          ...(imageHeight !== null && imageHeight !== undefined ? { height: imageHeight } : {}),
+          userSelect: "none",
+          display: "block",
+        }}
+        className="shrink-0"
+      />
+    );
   };
 
   const renderContent = (text: React.ReactNode, image: React.ReactNode, obj: GraphicObject) => {
@@ -68,34 +128,38 @@ export function GraphicPointValue({ dataGraphicObjects, dataGraphicList }: Props
     const gap = obj.borderEnable === "1" ? "6px" : "0px";
 
     switch (pos) {
-      case 1: // text above image
+      case 1:
         return (
           <div className="flex flex-col items-start" style={{ gap }}>
             {text}
             {image}
           </div>
         );
-      case 2: // image above text
+
+      case 2:
         return (
           <div className="flex flex-col items-start" style={{ gap }}>
             {image}
             {text}
           </div>
         );
-      case 3: // text left of image
+
+      case 3:
         return (
           <div className="flex items-start" style={{ gap }}>
             {text}
             {image}
           </div>
         );
-      case 4: // image left of text
+
+      case 4:
         return (
           <div className="flex items-start" style={{ gap }}>
             {image}
             {text}
           </div>
         );
+
       default:
         return image;
     }
@@ -109,61 +173,20 @@ export function GraphicPointValue({ dataGraphicObjects, dataGraphicList }: Props
 
         const type = getPointType(point);
         const values = getValues(Number(type), object.valueType);
-        const template = object.template;
         const borderStyle = getBorderStyle(object);
-        const url = getFullUrl(template?.normalImagePath);
 
-        const text = (
-          <div
-            style={{
-              position: "absolute",
-              top: 0,
-              left: 0,
-              fontSize: object.fontSize ?? 12,
-              color: object.fontColor ?? "#000",
-              ...borderStyle,
-            }}
-          >
-            <div style={{ fontWeight: "bold" }}>{point.pointName}</div>
-            {values.map((label, index) => (
-              <div key={index} style={{ whiteSpace: "nowrap" }}>
-                {label} : 999999999.9999Unit
-              </div>
-            ))}
-          </div>
-        );
-
-        const image = template?.normalImagePath ? (
-          <div
-            style={{
-              width: template.width ?? undefined,
-              height: template.height ?? undefined,
-              position: "relative",
-              overflow: "hidden",
-            }}
-          >
-            <img
-              src={url}
-              alt=""
-              draggable={false}
-              onDragStart={(e) => e.preventDefault()}
-              style={{
-                width: "100%",
-                height: "100%",
-                objectFit: "contain",
-                display: "block",
-                userSelect: "none",
-              }}
-            />
-          </div>
-        ) : null;
+        const text = renderPointText(object, point.pointName, values, borderStyle);
+        const image = renderPointImage(object);
 
         return (
           <div
             key={object.graphicObjectId}
             style={{
+              position: "absolute",
               left: object.xpoint,
-              display: "inline",
+              top: object.ypoint,
+              zIndex: object.stackingOrder ?? 0,
+              whiteSpace: "nowrap",
             }}
           >
             {renderContent(text, image, object)}

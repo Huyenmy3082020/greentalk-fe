@@ -116,11 +116,13 @@ export function ScrollTextModal({ open, onClose, graphicId, type, obj }: Props) 
       title={t("scrollText.title")}
       footer={
         <>
-          <AButton variant="outline" onClick={onClose}>
+          <AButton variant="outline" onClick={onClose} className="w-39">
             {t("background.button.cancel")}
           </AButton>
 
-          <AButton onClick={handleSubmit}>{t("background.button.save")}</AButton>
+          <AButton className="w-39" onClick={handleSubmit}>
+            {t("background.button.save")}
+          </AButton>
         </>
       }
     >

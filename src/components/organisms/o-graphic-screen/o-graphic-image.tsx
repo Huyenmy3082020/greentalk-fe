@@ -30,6 +30,8 @@ export function ImageItem({ item, mode }: { item: ImageGraphicItem; mode?: Graph
             display: "block",
             objectFit: "fill",
             userSelect: "none",
+            width: "100%",
+            height: "100%",
           }}
         />
       </div>
