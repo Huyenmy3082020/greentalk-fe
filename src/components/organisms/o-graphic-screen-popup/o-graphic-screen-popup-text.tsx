@@ -4,8 +4,8 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { AlignCenterIcon, AlignLeftIcon, AlignRightIcon } from "lucide-react";
 import React, { useState } from "react";
 import { useForm } from "react-hook-form";
-import { useTranslation } from "react-i18next";
 
+import { OFormActionButtons } from "./action/o-graphic-screen-form-action-button";
 import { BorderSettingSection } from "./action/o-graphic-screen-popup-border-setting";
 import { SizeSettingSection } from "./action/o-graphic-screen-popup-size-setting";
 import { TextContentSettingSection } from "./action/o-graphic-screen-popup-text-content-setting";
@@ -15,8 +15,8 @@ import { AGenericModal } from "./o-graphic-screen-popup-render";
 import { createTextSchema, type TextFormData } from "./schema/o-graphic-text-schema";
 
 import type { AMultiSelectOption } from "@/components/atoms/a-multi-select";
+import type { TFunction } from "i18next";
 
-import { AButton } from "@/components/atoms/a-button";
 import { ACheckbox } from "@/components/atoms/a-checkbox";
 import { ASelect } from "@/components/atoms/a-select";
 import { Subtitle1 } from "@/components/atoms/a-typography";
@@ -24,7 +24,17 @@ import {
   useGraphicLinkMasterQuery,
   useSaveGraphicObjectMutation,
 } from "@/services/hooks/use-graphic";
-import { GraphicItemType, GraphicPopupType, LabelClassName, type GraphicObject } from "@/types";
+import {
+  ALIGN_TYPE,
+  AUTO_SIZE_ENABLE,
+  BACKGROUND_ENABLE,
+  BORDER_ENABLE,
+  GraphicItemType,
+  GraphicPopupType,
+  LabelClassName,
+  type AlignType,
+  type GraphicObject,
+} from "@/types";
 
 interface Props {
   open: boolean;
@@ -32,11 +42,15 @@ interface Props {
   graphicId: number;
   type?: GraphicPopupType;
   obj?: GraphicObject;
+  t: TFunction;
 }
+const DEFAULT_VALUE = {
+  width: "300",
+  height: "16",
+  size: "16",
+};
 
-export function TextModal({ open, onClose, graphicId, type, obj }: Props) {
-  const { t } = useTranslation("graphic");
-
+export function TextModal({ open, onClose, graphicId, type, obj, t }: Props) {
   const { data } = useGraphicLinkMasterQuery({ graphicId }, open);
   const linkMaster: AMultiSelectOption[] = React.useMemo(() => {
     return (
@@ -56,13 +70,13 @@ export function TextModal({ open, onClose, graphicId, type, obj }: Props) {
     );
   }, [data]);
 
-  const [textSize, setTextSize] = useState("16");
+  const [textSize, setTextSize] = useState(DEFAULT_VALUE.size);
   const [textColor, setTextColor] = useState(COLOR_OPTIONS[3].value);
 
   const [bold, setBold] = useState(false);
   const [italic, setItalic] = useState(false);
 
-  const [align, setAlign] = useState<"left" | "center" | "right">("left");
+  const [align, setAlign] = useState<AlignType>(ALIGN_TYPE.LEFT);
 
   const [fill, setFill] = useState(false);
   const [backgroundColor, setBackgroundColor] = useState(COLOR_OPTIONS[3].value);
@@ -80,8 +94,8 @@ export function TextModal({ open, onClose, graphicId, type, obj }: Props) {
     resolver: zodResolver(schema),
     defaultValues: {
       text: "",
-      width: "300",
-      height: "16",
+      width: DEFAULT_VALUE.width,
+      height: DEFAULT_VALUE.height,
     },
     mode: "onChange",
   });
@@ -91,8 +105,8 @@ export function TextModal({ open, onClose, graphicId, type, obj }: Props) {
 
     form.reset({
       text: obj?.textValue ?? "",
-      width: obj?.width?.toString() ?? "300",
-      height: obj?.height?.toString() ?? "16",
+      width: obj?.width?.toString(),
+      height: obj?.height?.toString(),
     });
 
     setTextSize(obj?.fontSize?.toString() ?? "16");
@@ -101,18 +115,18 @@ export function TextModal({ open, onClose, graphicId, type, obj }: Props) {
     setBold(obj?.valueType === 1 || obj?.valueType === 3);
     setItalic(obj?.valueType === 2 || obj?.valueType === 3);
 
-    if (obj?.valuePosition === 1) setAlign("center");
-    else if (obj?.valuePosition === 2) setAlign("right");
-    else setAlign("left");
+    if (obj?.valuePosition === 1) setAlign(ALIGN_TYPE.CENTER);
+    else if (obj?.valuePosition === 2) setAlign(ALIGN_TYPE.RIGHT);
+    else setAlign(ALIGN_TYPE.LEFT);
 
-    setFill(obj?.backgroundEnable === "1");
+    setFill(obj?.backgroundEnable === BACKGROUND_ENABLE.ENABLE);
     setBackgroundColor(obj?.backgroundColor ?? COLOR_OPTIONS[3].value);
 
-    setBorder(obj?.borderEnable === "1");
+    setBorder(obj?.borderEnable === BORDER_ENABLE.ENABLE);
     setBorderColor(obj?.borderColor ?? COLOR_OPTIONS[3].value);
     setBorderType(obj?.borderType?.toString() ?? "1");
 
-    setSize(obj?.autoSizeEnable !== "1");
+    setSize(obj?.autoSizeEnable !== AUTO_SIZE_ENABLE.ENABLE);
     setLinkSetting(obj?.linkId ? String(obj?.linkId) : null);
   }, [open, obj]);
   const { saveGraphicObject } = useSaveGraphicObjectMutation();
@@ -126,7 +140,7 @@ export function TextModal({ open, onClose, graphicId, type, obj }: Props) {
       fontSize: Number(textSize),
       fontColor: textColor,
       valueType: (bold ? 1 : 0) + (italic ? 2 : 0),
-      valuePosition: align === "left" ? 0 : align === "center" ? 1 : 2,
+      valuePosition: align === ALIGN_TYPE.LEFT ? 0 : align === ALIGN_TYPE.CENTER ? 1 : 2,
       backgroundEnable: fill,
       backgroundColor: backgroundColor,
 
@@ -148,12 +162,7 @@ export function TextModal({ open, onClose, graphicId, type, obj }: Props) {
       title={t("text.title")}
       footer={
         <>
-          <AButton variant="outline" className="w-39" onClick={onClose}>
-            {t("background.button.cancel")}
-          </AButton>
-          <AButton onClick={handleSubmit} className="w-39">
-            {t("background.button.save")}{" "}
-          </AButton>
+          <OFormActionButtons onSubmit={handleSubmit} onCancel={onClose} />
         </>
       }
     >

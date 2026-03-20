@@ -4,14 +4,15 @@ import { Separator } from "@radix-ui/react-separator";
 import { Upload } from "lucide-react";
 import { useEffect, useRef } from "react";
 import { useForm, Controller } from "react-hook-form";
-import { useTranslation } from "react-i18next";
 
+import { OFormActionButtons } from "./action/o-graphic-screen-form-action-button";
 import { AGenericModal } from "./o-graphic-screen-popup-render";
 
-import { AButton } from "@/components/atoms/a-button";
+import type { TFunction } from "i18next";
+
 import { ARadio, ARadioItem } from "@/components/atoms/a-radio";
 import { useSaveGraphicObjectMutation } from "@/services/hooks/use-graphic";
-import { GraphicPopupType, type GraphicObject } from "@/types";
+import { ASPECT_RATIO, GraphicPopupType, type AspectRatio, type GraphicObject } from "@/types";
 
 interface Props {
   open: boolean;
@@ -19,21 +20,20 @@ interface Props {
   graphicId: number;
   obj?: GraphicObject;
   type?: GraphicPopupType;
+  t: TFunction;
 }
 type FormValues = {
   file: File;
   fileName?: string;
-  aspectRatio: "1" | "2";
+  aspectRatio: AspectRatio;
 };
 
-export function BackgroundImageModal({ open, onClose, graphicId, obj, type }: Props) {
-  const { t } = useTranslation("graphic");
-
+export function BackgroundImageModal({ open, onClose, graphicId, obj, type, t }: Props) {
   const fileInputRef = useRef<HTMLInputElement>(null);
 
   const form = useForm<FormValues>({
     defaultValues: {
-      aspectRatio: "1",
+      aspectRatio: ASPECT_RATIO.ONE,
     },
   });
   const { saveGraphicObject } = useSaveGraphicObjectMutation();
@@ -42,7 +42,7 @@ export function BackgroundImageModal({ open, onClose, graphicId, obj, type }: Pr
     if (type === GraphicPopupType.EDIT && obj) {
       reset({
         fileName: obj?.imagePath,
-        aspectRatio: (obj.aspectRatio ?? "1") as "1" | "2",
+        aspectRatio: obj.aspectRatio as AspectRatio,
       });
     }
   }, [type, obj, reset]);
@@ -64,12 +64,7 @@ export function BackgroundImageModal({ open, onClose, graphicId, obj, type }: Pr
       title={t("background.title")}
       footer={
         <>
-          <AButton variant="outline" className="w-39" onClick={onClose}>
-            {t("background.button.cancel")}
-          </AButton>
-          <AButton onClick={handleSubmit} className="w-39">
-            {t("background.button.save")}
-          </AButton>
+          <OFormActionButtons onSubmit={handleSubmit} onCancel={onClose} />
         </>
       }
     >

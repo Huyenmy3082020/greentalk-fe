@@ -3,8 +3,8 @@
 import { zodResolver } from "@hookform/resolvers/zod";
 import React, { useState } from "react";
 import { Controller, useForm } from "react-hook-form";
-import { useTranslation } from "react-i18next";
 
+import { OFormActionButtons } from "./action/o-graphic-screen-form-action-button";
 import { BorderSettingSection } from "./action/o-graphic-screen-popup-border-setting";
 import { TextContentSettingSection } from "./action/o-graphic-screen-popup-text-content-setting";
 import { COLOR_OPTIONS, TEXT_SIZE_OPTIONS } from "./o-graphic-screen-popup-color";
@@ -12,13 +12,22 @@ import { AExpandableSetting } from "./o-graphic-screen-popup-expandable";
 import { AGenericModal } from "./o-graphic-screen-popup-render";
 import { createScrollSchema, type ScrollFormData } from "./schema/o-graphic-scroll.schema";
 
-import { AButton } from "@/components/atoms/a-button";
+import type { TFunction } from "i18next";
+
 import { ACheckbox } from "@/components/atoms/a-checkbox";
 import { AField, AFieldError } from "@/components/atoms/a-field";
 import { AInput } from "@/components/atoms/a-input";
 import { ASelect } from "@/components/atoms/a-select";
 import { useSaveGraphicObjectMutation } from "@/services/hooks/use-graphic";
-import { GraphicItemType, GraphicPopupType, LabelClassName, type GraphicObject } from "@/types";
+import {
+  AUTO_SIZE_ENABLE,
+  BACKGROUND_ENABLE,
+  BORDER_ENABLE,
+  GraphicItemType,
+  GraphicPopupType,
+  LabelClassName,
+  type GraphicObject,
+} from "@/types";
 
 interface Props {
   open: boolean;
@@ -26,11 +35,15 @@ interface Props {
   graphicId: number;
   type?: GraphicPopupType;
   obj?: GraphicObject;
+  t: TFunction;
 }
-
-export function ScrollTextModal({ open, onClose, graphicId, type, obj }: Props) {
-  const { t } = useTranslation("graphic");
-
+const DEFAULT_VALUE = {
+  width: "500",
+  height: "16",
+  size: "16",
+  borderType: "1",
+};
+export function ScrollTextModal({ open, onClose, graphicId, type, obj, t }: Props) {
   const { saveGraphicObject } = useSaveGraphicObjectMutation();
 
   const [bold, setBold] = useState(false);
@@ -40,21 +53,21 @@ export function ScrollTextModal({ open, onClose, graphicId, type, obj }: Props) 
   const [border, setBorder] = useState(false);
   const [size, setSize] = useState(false);
 
-  const [textSize, setTextSize] = useState("16");
+  const [textSize, setTextSize] = useState(DEFAULT_VALUE.size);
   const [textColor, setTextColor] = useState(COLOR_OPTIONS[3].value);
 
   const [backgroundColor, setBackgroundColor] = useState(COLOR_OPTIONS[3].value);
 
   const [borderColor, setBorderColor] = useState(COLOR_OPTIONS[3].value);
-  const [borderType, setBorderType] = useState("1");
+  const [borderType, setBorderType] = useState(DEFAULT_VALUE.borderType);
 
   const schema = createScrollSchema(t, size);
   const form = useForm<ScrollFormData>({
     resolver: zodResolver(schema),
     defaultValues: {
       text: "",
-      height: "16",
-      width: "500",
+      height: DEFAULT_VALUE.height,
+      width: DEFAULT_VALUE.width,
     },
     mode: "onChange",
   });
@@ -63,24 +76,24 @@ export function ScrollTextModal({ open, onClose, graphicId, type, obj }: Props) 
 
     form.reset({
       text: obj?.textValue ?? "",
-      width: obj?.width?.toString() ?? "300",
-      height: obj?.height?.toString() ?? "16",
+      width: obj?.width?.toString() ?? DEFAULT_VALUE.width,
+      height: obj?.height?.toString() ?? DEFAULT_VALUE.height,
     });
 
-    setTextSize(obj?.fontSize?.toString() ?? "16");
+    setTextSize(obj?.fontSize?.toString() ?? DEFAULT_VALUE.size);
     setTextColor(obj?.fontColor ?? COLOR_OPTIONS[3].value);
 
     setBold(obj?.valueType === 1 || obj?.valueType === 3);
     setItalic(obj?.valueType === 2 || obj?.valueType === 3);
 
-    setFill(obj?.backgroundEnable === "1");
+    setFill(obj?.backgroundEnable === BACKGROUND_ENABLE.ENABLE);
     setBackgroundColor(obj?.backgroundColor ?? COLOR_OPTIONS[3].value);
 
-    setBorder(obj?.borderEnable === "1");
+    setBorder(obj?.borderEnable === BORDER_ENABLE.ENABLE);
     setBorderColor(obj?.borderColor ?? COLOR_OPTIONS[3].value);
     setBorderType(obj?.borderType?.toString() ?? "1");
 
-    setSize(obj?.autoSizeEnable !== "1");
+    setSize(obj?.autoSizeEnable !== AUTO_SIZE_ENABLE.ENABLE);
   }, [open, obj]);
   const handleSubmit = form.handleSubmit(async (formData) => {
     await saveGraphicObject({
@@ -116,13 +129,7 @@ export function ScrollTextModal({ open, onClose, graphicId, type, obj }: Props) 
       title={t("scrollText.title")}
       footer={
         <>
-          <AButton variant="outline" onClick={onClose} className="w-39">
-            {t("background.button.cancel")}
-          </AButton>
-
-          <AButton className="w-39" onClick={handleSubmit}>
-            {t("background.button.save")}
-          </AButton>
+          <OFormActionButtons onSubmit={handleSubmit} onCancel={onClose} />
         </>
       }
     >

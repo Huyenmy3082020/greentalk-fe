@@ -189,7 +189,6 @@ export function GraphicPointValue({ dataGraphicObjects, dataGraphicList }: Props
           <div
             key={object.graphicObjectId}
             style={{
-              position: "absolute",
               left: object.xpoint,
               top: object.ypoint,
               zIndex: object.stackingOrder ?? 0,

@@ -11,6 +11,7 @@ import { ScrollTextModal } from "../o-graphic-screen-popup/o-graphic-screen-popu
 import { TextModal } from "../o-graphic-screen-popup/o-graphic-screen-popup-text";
 
 import { AButton } from "@/components/atoms/a-button";
+import { GRAPHIC_MODAL_TYPE, type GraphicModalType } from "@/types";
 
 type Props = {
   graphicId: number;
@@ -18,64 +19,64 @@ type Props = {
 
 export function OGraphicEditActions({ graphicId }: Props) {
   const { t } = useTranslation("graphic");
-  const [modal, setModal] = useState<string | null>(null);
+  const [modal, setModal] = useState<GraphicModalType | null>(null);
 
   return (
     <>
-      <div className="rounded-xl bg-white p-5 flex flex-col gap-4">
-        <AButton className="w-full" onClick={() => setModal("background")}>
+      <div className="flex flex-col gap-4 rounded-xl bg-white p-5">
+        <AButton className="w-full" onClick={() => setModal(GRAPHIC_MODAL_TYPE.BACKGROUND)}>
           {t("editScreen.backgroundImage")}
         </AButton>
 
-        <AButton className="w-full" onClick={() => setModal("text")}>
+        <AButton className="w-full" onClick={() => setModal(GRAPHIC_MODAL_TYPE.TEXT)}>
           {t("editScreen.text")}
         </AButton>
 
-        <AButton className="w-full" onClick={() => setModal("scrollText")}>
+        <AButton className="w-full" onClick={() => setModal(GRAPHIC_MODAL_TYPE.SCROLL_TEXT)}>
           {t("editScreen.scrollText")}
         </AButton>
 
-        <AButton className="w-full" onClick={() => setModal("graph")}>
+        <AButton className="w-full" onClick={() => setModal(GRAPHIC_MODAL_TYPE.GRAPH)}>
           {t("editScreen.graph")}
         </AButton>
 
-        <AButton className="w-full" onClick={() => setModal("image")}>
+        <AButton className="w-full" onClick={() => setModal(GRAPHIC_MODAL_TYPE.IMAGE)}>
           {t("editScreen.image")}
         </AButton>
 
-        <AButton className="w-full" onClick={() => setModal("point")}>
+        <AButton className="w-full" onClick={() => setModal(GRAPHIC_MODAL_TYPE.POINT)}>
           {t("editScreen.point")}
         </AButton>
       </div>
 
-      <BackgroundImageModal
-        open={modal === "background"}
-        onClose={() => setModal(null)}
-        graphicId={graphicId}
-      />
-
-      {modal === "background" && (
-        <BackgroundImageModal open onClose={() => setModal(null)} graphicId={graphicId} />
+      {modal === GRAPHIC_MODAL_TYPE.BACKGROUND && (
+        <BackgroundImageModal open onClose={() => setModal(null)} graphicId={graphicId} t={t} />
       )}
 
-      {modal === "text" && (
-        <TextModal key="text" open graphicId={graphicId} onClose={() => setModal(null)} />
+      {modal === GRAPHIC_MODAL_TYPE.TEXT && (
+        <TextModal
+          key={GRAPHIC_MODAL_TYPE.TEXT}
+          open
+          graphicId={graphicId}
+          onClose={() => setModal(null)}
+          t={t}
+        />
       )}
 
-      {modal === "scrollText" && (
-        <ScrollTextModal open onClose={() => setModal(null)} graphicId={graphicId} />
+      {modal === GRAPHIC_MODAL_TYPE.SCROLL_TEXT && (
+        <ScrollTextModal open onClose={() => setModal(null)} graphicId={graphicId} t={t} />
       )}
 
-      {modal === "graph" && (
+      {modal === GRAPHIC_MODAL_TYPE.GRAPH && (
         <GraphModal open onClose={() => setModal(null)} graphicId={graphicId} />
       )}
 
-      {modal === "image" && (
-        <ImageModal open onClose={() => setModal(null)} graphicId={graphicId} />
+      {modal === GRAPHIC_MODAL_TYPE.IMAGE && (
+        <ImageModal open onClose={() => setModal(null)} graphicId={graphicId} t={t} />
       )}
 
-      {modal === "point" && (
-        <PointModal open onClose={() => setModal(null)} graphicId={graphicId} />
+      {modal === GRAPHIC_MODAL_TYPE.POINT && (
+        <PointModal open onClose={() => setModal(null)} graphicId={graphicId} t={t} />
       )}
     </>
   );
