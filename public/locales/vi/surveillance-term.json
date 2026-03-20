@@ -59,7 +59,7 @@
     "dayAfter": "",
     "between": "～",
     "yearBefore": "",
-    "yearAfter": ""
+    "yearAfter": "-"
   },
   "button": {
     "controlSetting": "Thiết lập điều khiển",

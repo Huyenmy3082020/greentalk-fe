@@ -20,7 +20,8 @@
     "backToLogin": "ログイン画面へ戻る",
     "change": "変更",
     "back": "戻る",
-    "edit": "編集"
+    "edit": "編集",
+    "save": "設定"
   },
   "empty": {
     "select": "オプションがまだありません。",

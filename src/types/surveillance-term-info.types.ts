@@ -169,3 +169,8 @@ export type PeriodFormValues = {
   endMM: string;
   endDD: string;
 };
+
+export type SurveillanceTermTooltip = {
+  timeRange: string;
+  values: { key: string; label: string; value: string }[];
+};

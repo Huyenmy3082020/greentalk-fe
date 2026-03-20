@@ -17,6 +17,7 @@ import {
   type SurveillanceTermDetail,
   type SurveillanceTermPeriodType,
   type SurveillanceTermPointInfo,
+  type SurveillanceTermTooltip,
   type SurveillanceTermTypeType,
   type SurveillanceTermUnit,
   type UpdateSurveillanceTermBasicInfoRequest,
@@ -316,10 +317,9 @@ const parseTooltipValue = (valueStr: string): { key: string; value: string }[] =
 
   // Trim toàn bộ string trước
   const trimmed = valueStr.trim();
-
-  // Split theo pattern: tìm tất cả "KEY: value"
-  // KEY là chữ hoa + underscore, value là số (có thể có / ở giữa)
-  const regex = /\b([A-Z][A-Z_0-9]+):\s*([\d.]+(?:\/[\d.]+)?)/g;
+  // Match: KEY: value
+  // value có thể là: số (80.0000), số/số (600/550), text (ON, OFF)
+  const regex = /\b([A-Z][A-Z_0-9]+):\s*([^\s]+)/g;
   let match;
 
   while ((match = regex.exec(trimmed)) !== null) {
@@ -328,36 +328,39 @@ const parseTooltipValue = (valueStr: string): { key: string; value: string }[] =
       value: match[2].trim(),
     });
   }
-
   return result;
 };
 
-export const buildTooltipContent = (
+export const buildTooltipEntries = (
   scheduleMap: Record<string, string>,
   isWorkDay: boolean,
   t: TFunction,
-): string => {
-  if (!isWorkDay) return t("tooltip.noSettings");
+): SurveillanceTermTooltip[] | null => {
+  if (!isWorkDay) return null; // null = hiện "設定なし"
 
-  const lines: string[] = [];
-  Object.entries(scheduleMap).forEach(([timeRange, valueStr]) => {
+  const entries = Object.entries(scheduleMap);
+  if (!entries.length) return null;
+
+  const result: SurveillanceTermTooltip[] = [];
+
+  entries.forEach(([timeRange, valueStr]) => {
     const parsedValues = parseTooltipValue(valueStr);
     if (!parsedValues.length) return;
 
-    // Dòng đầu: thời gian giám sát
-    const parts: string[] = [`${timeRange.trim()} = `];
+    const values = parsedValues
+      .map(({ key, value }) => {
+        const i18nKey = TOOLTIP_KEY_MAP[key];
+        if (!i18nKey) return null;
+        return { key, label: t(i18nKey), value };
+      })
+      .filter(Boolean) as { key: string; label: string; value: string }[];
 
-    // Các giá trị tiếp theo
-    parsedValues.forEach(({ key, value }) => {
-      const i18nKey = TOOLTIP_KEY_MAP[key];
-      if (i18nKey) {
-        parts.push(`${t(i18nKey)}${value}`);
-      }
-    });
-
-    lines.push(parts.join(" "));
+    if (values.length) {
+      result.push({ timeRange: timeRange.trim(), values });
+    }
   });
-  return lines.length ? lines.join("\n") : t("tooltip.noSettings");
+
+  return result.length ? result : null;
 };
 
 export const getSurveillanceTermCalendarTooltipContent = (
@@ -365,7 +368,7 @@ export const getSurveillanceTermCalendarTooltipContent = (
   surveillanceList: MonitoringPeriod[],
   year: number,
   t: TFunction,
-): string => {
+): SurveillanceTermTooltip[] | null => {
   const sorted = [...surveillanceList].sort((a, b) => Number(b.type) - Number(a.type));
 
   for (const term of sorted) {
@@ -373,16 +376,16 @@ export const getSurveillanceTermCalendarTooltipContent = (
 
     const dow = date.getDay();
     const isWorkDay = term.workDayOfWeek[dow] === "1";
-
     const scheduleMap = term.workSchedule;
-    return buildTooltipContent(
+
+    return buildTooltipEntries(
       scheduleMap,
       isWorkDay || term.type === SurveillanceTermPeriod.SPECIAL,
       t,
     );
   }
 
-  return "";
+  return null;
 };
 
 export const getSurveillanceTermSchedulePeriod = (

@@ -38,8 +38,6 @@ export const OSurveillanceTermCalendar = () => {
     setPeriodYear,
   } = useSurveillanceTermContext();
 
-  console.log("periodFormValues", periodFormValues);
-
   const defaultClassNames = getDefaultClassNames();
 
   const dateLocale = React.useMemo(() => {
@@ -254,11 +252,11 @@ function CalendarDayButton({
   const ref = React.useRef<HTMLButtonElement>(null);
   const isOutside = day.outside;
 
-  const tooltipContent = React.useMemo(() => {
-    if (day.outside) return "";
-    if (!surveillanceList?.length) return "";
-    if (!modifiers.work_schedule && !modifiers.unwork_schedule && !modifiers.sp_schedule) return "";
-
+  const tooltipEntries = React.useMemo(() => {
+    if (day.outside) return undefined;
+    if (!surveillanceList?.length) return undefined;
+    if (!modifiers.work_schedule && !modifiers.unwork_schedule && !modifiers.sp_schedule)
+      return undefined;
     return getSurveillanceTermCalendarTooltipContent(day.date, surveillanceList, periodYear, t);
   }, [day, modifiers, surveillanceList, periodYear, t]);
 
@@ -318,12 +316,34 @@ function CalendarDayButton({
           {!day.outside ? children : null}
         </Button>
       </TooltipTrigger>
-      {tooltipContent && (
+      {tooltipEntries !== undefined && (
         <TooltipContent
           side="bottom"
+          align="start"
           className="bg-white shadow-sm [&_svg]:fill-white [&_svg]:bg-white"
         >
-          <Body2 className="whitespace-pre-line text-foreground">{tooltipContent}</Body2>
+          {tooltipEntries === null ? (
+            <Body2 className="text-foreground">{t("tooltip.noSettings")}</Body2>
+          ) : (
+            <div className="flex flex-col gap-2">
+              {tooltipEntries.map((entry) => (
+                <div key={entry.timeRange} className="flex">
+                  <Body2 className="font-medium text-foreground">
+                    {entry.timeRange}
+                    <span className="px-1">{`=`}</span>
+                  </Body2>
+                  <div className="grid grid-cols-2 gap-x-4">
+                    {entry.values.map(({ key, label, value }) => (
+                      <Body2 key={key} className="text-muted-foreground">
+                        {label}
+                        <span className="text-foreground font-medium">{value}</span>
+                      </Body2>
+                    ))}
+                  </div>
+                </div>
+              ))}
+            </div>
+          )}
         </TooltipContent>
       )}
     </Tooltip>

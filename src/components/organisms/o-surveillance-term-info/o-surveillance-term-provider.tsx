@@ -145,9 +145,6 @@ export const OSurveillanceTermProvider = ({ children }: SurveillanceTermProvider
   React.useEffect(() => {
     if (termDetail?.periodGroupId || isDetailLoading) return;
     setOpenBasicPopup(true);
-    return () => {
-      setOpenBasicPopup(false);
-    };
   }, [termDetail, isDetailLoading]);
 
   React.useEffect(() => {

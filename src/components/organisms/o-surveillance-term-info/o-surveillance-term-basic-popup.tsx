@@ -140,6 +140,7 @@ export const OSurveillanceTermBasicPopup = () => {
           disabled: isUpdatingBasicInfo,
         }}
         className={cn("w-[80vw] sm:max-w-[789px]")}
+        confirmText={t("button.save", { ns: "common" })}
       >
         <div className="space-y-4 bg-slate-50 p-4 rounded-md">
           {/* ── 監視名称 (tất cả loại) ── */}
