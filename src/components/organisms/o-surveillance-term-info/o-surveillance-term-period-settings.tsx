@@ -17,7 +17,7 @@ import { SurveillanceTermPeriod } from "@/types";
 export const OSurveillanceTermPeriodSettings = () => {
   const { t } = useTranslation("surveillance-term");
   const navigate = useNavigate();
-  const { termDetail, period, setPeriod, periodRangeDate, setPeriodRangeDate, periodYear } =
+  const { termDetail, period, setPeriod, periodFormValues, setPeriodFormValues, periodYear } =
     useSurveillanceTermContext();
 
   const periodOptions = React.useMemo(() => {
@@ -39,13 +39,14 @@ export const OSurveillanceTermPeriodSettings = () => {
   }, [t, period]);
 
   const handleRegister = () => {
-    if (period === SurveillanceTermPeriod.SPECIAL) {
-      const startMonth = periodRangeDate?.from?.getMonth() ?? new Date().getMonth();
-      const startDay = periodRangeDate?.from?.getDate() ?? 0;
-      const endMonth = periodRangeDate?.to?.getMonth() ?? new Date().getMonth();
-      const endDay = periodRangeDate?.to?.getDate() ?? 0;
+    const startMM = Number(periodFormValues.startMM);
+    const startDD = Number(periodFormValues.startDD);
+    const endMM = Number(periodFormValues.endMM);
+    const endDD = Number(periodFormValues.endDD);
 
-      if (startMonth > endMonth || (startMonth === endMonth && startDay > endDay)) {
+    // Chỉ validate với kỳ đặc biệt — không cho bắc năm
+    if (period === SurveillanceTermPeriod.SPECIAL) {
+      if (startMM > endMM || (startMM === endMM && startDD > endDD)) {
         notification.error(t("message.alertPeriodReversal"));
         return;
       }
@@ -58,10 +59,10 @@ export const OSurveillanceTermPeriodSettings = () => {
         pgid: termDetail?.periodGroupId ?? "",
         periodId: termDetail?.periodId ?? "",
         year: String(periodYear),
-        startMM: String(periodRangeDate?.from?.getMonth() ?? 0 + 1),
-        startDD: String(periodRangeDate?.from?.getDate() ?? 1),
-        endMM: String(periodRangeDate?.to?.getMonth() ?? 0 + 1),
-        endDD: String(periodRangeDate?.to?.getDate() ?? 1),
+        startMM: periodFormValues.startMM,
+        startDD: periodFormValues.startDD,
+        endMM: periodFormValues.endMM,
+        endDD: periodFormValues.endDD,
         periodSurveillanceType: period,
       }).toString(),
     });
@@ -80,8 +81,8 @@ export const OSurveillanceTermPeriodSettings = () => {
           />
           <OSurveillanceTermPeriodForm
             updateYear={periodYear}
-            dateRange={periodRangeDate}
-            setDateRange={setPeriodRangeDate}
+            value={periodFormValues}
+            onChange={setPeriodFormValues}
             isSelectYear={false}
           />
         </CardContent>

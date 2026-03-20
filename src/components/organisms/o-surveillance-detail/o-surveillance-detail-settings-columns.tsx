@@ -110,7 +110,7 @@ export const getOSurveillanceDetailSettingsColumns = ({
                 {
                   id: `period-group-${row.original.periodGroupId}`,
                   label: (
-                    <Body2 className="whitespace-normal">{row.original.periodGroupName}</Body2>
+                    <Body2 className="truncate max-w-[220px]">{row.original.periodGroupName}</Body2>
                   ),
                   children: controlPoints.map((controlPoint, index) => ({
                     id: `control-point-${row.original.periodGroupId}-${controlPoint.pointId}-${index}`,
@@ -119,7 +119,7 @@ export const getOSurveillanceDetailSettingsColumns = ({
                         to={serializeUrl(ROUTES.DASHBOARD.UTILITY.POINT_CONTROL_DETAIL, {
                           pid: String(controlPoint.pointId),
                         })}
-                        className="text-blue-700 hover:underline"
+                        className="text-blue-700 hover:underline truncate"
                       >
                         <Caption>{controlPoint.pointName}</Caption>
                       </Link>
@@ -155,7 +155,10 @@ export const getOSurveillanceDetailSettingsColumns = ({
         ),
         enableColumnFilter: false,
         enableHiding: false,
-        cell: ({ row }) => row.original?.desiredValue ?? EMPTY_DATA,
+        cell: ({ row }) => {
+          if (!row.original?.desiredValue) return EMPTY_DATA;
+          return <Body2>{row.original?.desiredValue}</Body2>;
+        },
       },
       {
         id: "level1",

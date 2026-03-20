@@ -162,3 +162,10 @@ export type GetSurveillanceTermMonitoringSpecialParams = {
   pointId: string;
   year: number;
 };
+
+export type PeriodFormValues = {
+  startMM: string;
+  startDD: string;
+  endMM: string;
+  endDD: string;
+};

@@ -5,9 +5,10 @@ import { useNavigate } from "react-router";
 import { getSurveillanceTermBasicInfo } from "./o-surveillance-term.helper";
 
 import type { SurveillanceTermBasicFormData } from "./o-surveillance-term-basic-schema";
-import type { DateRange } from "react-day-picker";
 
+import { H4 } from "@/components/atoms/a-typography";
 import { ROUTES, searchParams, serializeUrl } from "@/lib/configs";
+import { usePageHeader } from "@/providers/page-header";
 import {
   useSurveillanceTermDetailQuery,
   useSurveillanceTermMonitoringSpecialQuery,
@@ -16,6 +17,7 @@ import {
   SurveillanceTermPeriod,
   type GetSurveillanceTermMonitoringSpecialParams,
   type MonitoringPeriod,
+  type PeriodFormValues,
   type SurveillanceTermDetail,
   type SurveillanceTermDetailQueryParams,
   type SurveillanceTermPeriodType,
@@ -34,10 +36,12 @@ interface SurveillanceTermContextValue {
   setPeriod: React.Dispatch<React.SetStateAction<SurveillanceTermPeriodType>>;
   periodYear: number;
   setPeriodYear: React.Dispatch<React.SetStateAction<number>>;
-  periodRangeDate: DateRange | undefined;
-  setPeriodRangeDate: React.Dispatch<React.SetStateAction<DateRange | undefined>>;
+  // periodRangeDate: DateRange | undefined;
+  // setPeriodRangeDate: React.Dispatch<React.SetStateAction<DateRange | undefined>>;
   selectedMonitoring: MonitoringPeriod | null;
   setSelectedMonitoring: React.Dispatch<React.SetStateAction<MonitoringPeriod | null>>;
+  periodFormValues: PeriodFormValues;
+  setPeriodFormValues: React.Dispatch<React.SetStateAction<PeriodFormValues>>;
   // ── Popup state ──
   basicInfo: SurveillanceTermBasicFormData | null;
   openBasicPopup: boolean;
@@ -62,6 +66,7 @@ interface SurveillanceTermProviderProps {
 export const OSurveillanceTermProvider = ({ children }: SurveillanceTermProviderProps) => {
   const navigate = useNavigate();
   const [params] = useQueryStates(searchParams);
+  const { setRightContent, clearRightContent } = usePageHeader();
   // Popup State
   const [openBasicPopup, setOpenBasicPopup] = React.useState<boolean>(false);
   const [openPeriodDatePopup, setOpenPeriodDatePopup] = React.useState<boolean>(false);
@@ -71,9 +76,15 @@ export const OSurveillanceTermProvider = ({ children }: SurveillanceTermProvider
     SurveillanceTermPeriod.NORMAL,
   );
   const [periodYear, setPeriodYear] = React.useState<number>(new Date().getFullYear());
-  const [periodRangeDate, setPeriodRangeDate] = React.useState<DateRange | undefined>({
-    from: new Date(),
-    to: new Date(),
+  // const [periodRangeDate, setPeriodRangeDate] = React.useState<DateRange | undefined>({
+  //   from: new Date(),
+  //   to: new Date(),
+  // });
+  const [periodFormValues, setPeriodFormValues] = React.useState<PeriodFormValues>({
+    startMM: String(new Date().getMonth() + 1),
+    startDD: String(new Date().getDate()),
+    endMM: String(new Date().getMonth() + 1),
+    endDD: String(new Date().getDate()),
   });
 
   const [basicInfo, setBasicInfo] = React.useState<SurveillanceTermBasicFormData | null>(null);
@@ -134,11 +145,22 @@ export const OSurveillanceTermProvider = ({ children }: SurveillanceTermProvider
   React.useEffect(() => {
     if (termDetail?.periodGroupId || isDetailLoading) return;
     setOpenBasicPopup(true);
+    return () => {
+      setOpenBasicPopup(false);
+    };
   }, [termDetail, isDetailLoading]);
 
   React.useEffect(() => {
     setBasicInfo(getSurveillanceTermBasicInfo(termDetail));
   }, [termDetail]);
+
+  React.useEffect(() => {
+    setRightContent(<H4 className="text-foreground">{termDetail?.pointName}</H4>);
+
+    return () => {
+      clearRightContent(); // tránh leak sang page khác
+    };
+  }, [termDetail, setRightContent, clearRightContent]);
 
   const value = React.useMemo<SurveillanceTermContextValue>(
     () => ({
@@ -146,8 +168,8 @@ export const OSurveillanceTermProvider = ({ children }: SurveillanceTermProvider
       setPeriod,
       periodYear,
       setPeriodYear,
-      periodRangeDate,
-      setPeriodRangeDate,
+      // periodRangeDate,
+      // setPeriodRangeDate,
       termDetail,
       isDetailLoading,
       basicInfo,
@@ -163,14 +185,16 @@ export const OSurveillanceTermProvider = ({ children }: SurveillanceTermProvider
       openPeriodDatePopup,
       setOpenPeriodDatePopup,
       surveillanceList,
+      periodFormValues,
+      setPeriodFormValues,
     }),
     [
       period,
       setPeriod,
       periodYear,
       setPeriodYear,
-      periodRangeDate,
-      setPeriodRangeDate,
+      // periodRangeDate,
+      // setPeriodRangeDate,
       termDetail,
       isDetailLoading,
       basicInfo,
@@ -185,6 +209,8 @@ export const OSurveillanceTermProvider = ({ children }: SurveillanceTermProvider
       openPeriodDatePopup,
       setOpenPeriodDatePopup,
       surveillanceList,
+      periodFormValues,
+      setPeriodFormValues,
     ],
   );
 
