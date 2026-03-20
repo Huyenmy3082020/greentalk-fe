@@ -148,10 +148,12 @@ export function TextModal({ open, onClose, graphicId, type, obj }: Props) {
       title={t("text.title")}
       footer={
         <>
-          <AButton variant="outline" onClick={onClose}>
+          <AButton variant="outline" className="w-39" onClick={onClose}>
             {t("background.button.cancel")}
           </AButton>
-          <AButton onClick={handleSubmit}>{t("background.button.save")} </AButton>
+          <AButton onClick={handleSubmit} className="w-39">
+            {t("background.button.save")}{" "}
+          </AButton>
         </>
       }
     >

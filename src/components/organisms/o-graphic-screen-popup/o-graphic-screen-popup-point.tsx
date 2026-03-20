@@ -144,6 +144,29 @@ export function PointModal({ open, onClose, graphicId, type, obj }: Props) {
 
     return 0;
   };
+  const applyDefaultValueTypeByPointType = (pointType: number) => {
+    setAnalogValue(false);
+    setCumulativeValue(false);
+    setLastTimeCumulativeDifferentialValue(false);
+    setOneHourDifferentialCumulativeValue(false);
+    setOneDayDifferentialCumulativeValue(false);
+    setDemandForecastValue(false);
+    setDemandTargetValue(false);
+
+    if (pointType === 2) {
+      setAnalogValue(true);
+      return;
+    }
+
+    if (pointType === 3) {
+      setCumulativeValue(true);
+      return;
+    }
+
+    if (pointType === 4) {
+      setCumulativeValue(true);
+    }
+  };
   const applyValueTypeToCheckboxes = (valueType: number, pointType: number) => {
     setAnalogValue(false);
     setCumulativeValue(false);
@@ -155,6 +178,7 @@ export function PointModal({ open, onClose, graphicId, type, obj }: Props) {
 
     if (pointType === 2) {
       setAnalogValue(valueType === 1);
+
       return;
     }
 
@@ -187,7 +211,8 @@ export function PointModal({ open, onClose, graphicId, type, obj }: Props) {
     setLinkSetting(obj?.linkId ? String(obj?.linkId) : null);
     setSelectedPointId(obj?.pointId1 ? String(obj?.pointId1) : "");
     setSelectedTemplate(obj?.template?.templateId ? String(obj?.template?.templateId) : "");
-  }, [open, obj]);
+    setPosition(obj?.valuePosition?.toString() ?? "4");
+  }, [open, obj, type]);
   const hasAnyValueChecked = React.useMemo(() => {
     return (
       analogValue ||
@@ -246,7 +271,14 @@ export function PointModal({ open, onClose, graphicId, type, obj }: Props) {
     const pointType = getPointType(selectedPoint);
     applyValueTypeToCheckboxes(obj.valueType ?? 0, pointType);
   }, [open, type, obj, selectedPoint]);
+  React.useEffect(() => {
+    if (!open) return;
+    if (type === GraphicPopupType.EDIT) return;
+    if (!selectedPoint) return;
 
+    const pointType = getPointType(selectedPoint);
+    applyDefaultValueTypeByPointType(pointType);
+  }, [open, type, selectedPoint]);
   return (
     <AGenericModal
       open={open}
@@ -254,10 +286,12 @@ export function PointModal({ open, onClose, graphicId, type, obj }: Props) {
       title={t("points.title")}
       footer={
         <>
-          <AButton variant="outline" onClick={onClose}>
+          <AButton variant="outline" onClick={onClose} className="w-39">
             {t("background.button.cancel")}
           </AButton>
-          <AButton onClick={handleSubmit}>{t("background.button.save")}</AButton>
+          <AButton onClick={handleSubmit} className="w-39">
+            {t("background.button.save")}
+          </AButton>
         </>
       }
     >

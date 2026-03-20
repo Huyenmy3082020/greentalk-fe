@@ -220,11 +220,8 @@ export function BuildTextStyle(data: TextGraphicItem, isScroll: boolean = false)
   }
 
   if (isScroll) {
-    // scroll text luôn cần width để tính vùng chạy
     style.width = data.width ? `${data.width}px` : "300px";
 
-    // nếu có size -> dùng height người dùng nhập
-    // nếu auto size -> vẫn nên có minHeight để background hiển thị ổn định
     if (data.autoSizeEnable !== "1") {
       style.height = data.height ? `${data.height}px` : "24px";
     } else {

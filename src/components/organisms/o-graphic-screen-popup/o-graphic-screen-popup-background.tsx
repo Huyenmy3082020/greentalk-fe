@@ -64,10 +64,12 @@ export function BackgroundImageModal({ open, onClose, graphicId, obj, type }: Pr
       title={t("background.title")}
       footer={
         <>
-          <AButton variant="outline" onClick={onClose}>
+          <AButton variant="outline" className="w-39" onClick={onClose}>
             {t("background.button.cancel")}
           </AButton>
-          <AButton onClick={handleSubmit}>{t("background.button.save")}</AButton>
+          <AButton onClick={handleSubmit} className="w-39">
+            {t("background.button.save")}
+          </AButton>
         </>
       }
     >
@@ -101,7 +103,9 @@ export function BackgroundImageModal({ open, onClose, graphicId, obj, type }: Pr
                 <p className="text-green-600 mt-2">{t("background.button.upload")}</p>
 
                 <p className="text-sm text-gray-500">
-                  {field.value?.name || form.watch("fileName") || t("background.text.notSelected")}
+                  {type === GraphicPopupType.EDIT
+                    ? field.value?.name || t("background.text.notSelected")
+                    : field.value?.name || t("background.text.notSelected")}
                 </p>
               </div>
             </>

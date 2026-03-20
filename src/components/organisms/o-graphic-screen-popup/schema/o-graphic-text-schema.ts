@@ -2,7 +2,7 @@ import { z } from "zod";
 
 import type { TFunction } from "i18next";
 
-import { PROHIBITED_CHARS_REGEX } from "@/lib/constants";
+import { POSITIVE_INTEGER, PROHIBITED_CHARS_REGEX } from "@/lib/constants";
 
 export const createTextSchema = (t: TFunction, isSize: boolean) =>
   z
@@ -17,34 +17,37 @@ export const createTextSchema = (t: TFunction, isSize: boolean) =>
 
       width: z
         .string()
-        .refine((val) => !val || /^\d+$/.test(val), {
-          message: t("text.errors.textWidthMustBeNumber"),
-        })
-        .max(3, { message: t("text.errors.textMaxWidthLength") }),
+        .min(1, { message: t("text.errors.textWidthRequireInvalid") })
+        .regex(POSITIVE_INTEGER, { message: t("text.errors.textWidthMustBeNumber") })
+        .refine((val) => Number(val) <= 999, {
+          message: t("text.errors.textMaxWidthLength"),
+        }),
+
       height: z
         .string()
-        .refine((val) => !val || /^\d+$/.test(val), {
-          message: t("text.errors.textHeightMustBeNumber"),
-        })
-        .max(3, { message: t("text.errors.textMaxHeightLength") }),
+        .min(1, { message: t("text.errors.textHeightRequireInvalid") })
+        .regex(POSITIVE_INTEGER, { message: t("text.errors.textHeightMustBeNumber") })
+        .refine((val) => Number(val) <= 999, {
+          message: t("text.errors.textMaxHeightLength"),
+        }),
     })
     .superRefine((data, ctx) => {
-      if (isSize) {
-        if (!data.width.trim()) {
-          ctx.addIssue({
-            code: z.ZodIssueCode.custom,
-            path: ["width"],
-            message: t("text.errors.textWidthRequireInvalid"),
-          });
-        }
+      if (!isSize) return;
 
-        if (!data.height.trim()) {
-          ctx.addIssue({
-            code: z.ZodIssueCode.custom,
-            path: ["height"],
-            message: t("text.errors.textHeightRequireInvalid"),
-          });
-        }
+      if (!data.width.trim()) {
+        ctx.addIssue({
+          code: z.ZodIssueCode.custom,
+          path: ["width"],
+          message: t("text.errors.textWidthRequireInvalid"),
+        });
+      }
+
+      if (!data.height.trim()) {
+        ctx.addIssue({
+          code: z.ZodIssueCode.custom,
+          path: ["height"],
+          message: t("text.errors.textHeightRequireInvalid"),
+        });
       }
     });
 

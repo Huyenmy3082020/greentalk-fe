@@ -205,7 +205,7 @@ export function OGraphicEditScreen() {
           <AButton
             type="button"
             variant="outline"
-            className="w-full xl:w-1/2"
+            className="w-full lg:w-1/2 h-auto min-h-11 whitespace-normal text-center break-words px-4 py-2"
             onClick={handleBackToList}
           >
             {t("editScreen.backToList")}

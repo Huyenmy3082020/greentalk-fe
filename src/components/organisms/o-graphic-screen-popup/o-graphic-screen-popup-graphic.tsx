@@ -108,7 +108,7 @@ export function GraphModal({ open, onClose, graphicId, obj, type }: Props) {
   }, [open, isEdit, graphList, graphType]);
 
   React.useEffect(() => {
-    if (!open || isEdit) return;
+    if (!open) return;
 
     if (pointOptions.length > 0 && point1 === "-1") {
       const firstPoint = pointOptions[0].value;
@@ -116,7 +116,7 @@ export function GraphModal({ open, onClose, graphicId, obj, type }: Props) {
       setPoint1(firstPoint);
       setPointId(Number(firstPoint));
     }
-  }, [open, isEdit, pointOptions, point1]);
+  }, [open, pointOptions, point1]);
   const [linkSetting, setLinkSetting] = useState<string | null>(null);
 
   const { saveGraphicObject } = useSaveGraphicObjectMutation();
@@ -143,6 +143,17 @@ export function GraphModal({ open, onClose, graphicId, obj, type }: Props) {
     setPointId(0);
 
     setTime1("0");
+    setTime2("0");
+    setTime3("0");
+    setTime4("0");
+    setTime5("0");
+  };
+  const resetSubGraphPoints = () => {
+    setPoint2(null);
+    setPoint3(null);
+    setPoint4(null);
+    setPoint5(null);
+
     setTime2("0");
     setTime3("0");
     setTime4("0");
@@ -211,11 +222,13 @@ export function GraphModal({ open, onClose, graphicId, obj, type }: Props) {
       title={t("graphic.title")}
       footer={
         <>
-          <AButton variant="outline" onClick={onClose}>
+          <AButton variant="outline" className="w-39" onClick={onClose}>
             {t("graphic.button.cancel")}
           </AButton>
 
-          <AButton onClick={handleSubmit}>{t("graphic.button.save")}</AButton>
+          <AButton onClick={handleSubmit} className="w-39">
+            {t("graphic.button.save")}
+          </AButton>
         </>
       }
     >
@@ -258,7 +271,7 @@ export function GraphModal({ open, onClose, graphicId, obj, type }: Props) {
                   onChange={(v) => {
                     setPoint1(v);
                     setPointId(Number(v));
-                    resetAllGraphPoints();
+                    resetSubGraphPoints();
                   }}
                   options={pointOptions}
                   classNames={{

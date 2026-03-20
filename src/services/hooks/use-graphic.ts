@@ -22,6 +22,7 @@ import type {
 
 import { QUERY_KEYS } from "@/lib/configs/query-keys";
 import { handleError } from "@/lib/error-handler";
+import { notification } from "@/lib/notification";
 import { queryClient } from "@/providers/query-client";
 const REFRESH_INTERVAL_MS = 60 * 1000;
 export function useGraphicQuery(graphicId: number) {
@@ -151,8 +152,9 @@ export const useGraphicMutations = () => {
   const deleteManyMutation = useMutation({
     mutationFn: (graphicIds: number[]) => graphicService.deleteGraphic(graphicIds),
 
-    onSuccess: async () => {
+    onSuccess: async (data) => {
       await invalidateGraphicList();
+      notification.success(data.message);
     },
 
     onError: (error: AppError) => {
@@ -229,7 +231,7 @@ export const useSaveGraphicIndexPointMutation = () => {
 export const useDeleteGraphicItemMutation = () => {
   const deleteGraphic = useMutation({
     mutationFn: (payload: GraphicDeleteItemRequest) => graphicService.deleteGraphicItem(payload),
-    onSuccess: (_, variables) => {
+    onSuccess: (_data, variables) => {
       queryClient.invalidateQueries({
         queryKey: QUERY_KEYS.GRAPHIC.GET_GRAPH(Number(variables?.graphicId)),
       });
