@@ -166,7 +166,7 @@ export const OGraphicTemplateImageUploadField = <T extends ImageTemplateFieldKey
                 <AButton
                   type="button"
                   className={cn(
-                    "w-[92px]",
+                    "w-[92px] bg-white",
                     value?.deleted
                       ? "border-green-500 text-green-500 hover:text-green-500"
                       : "border-red-500 text-red-500 hover:text-red-500",
