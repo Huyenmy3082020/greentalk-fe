@@ -92,7 +92,6 @@ export function GraphicPointValue({ dataGraphicObjects, dataGraphicList }: Props
       </div>
     );
   };
-
   const renderPointImage = (object: GraphicObject) => {
     const template = object.template;
     const mainImageUrl = getFullUrl(template?.normalImagePath);
@@ -105,19 +104,27 @@ export function GraphicPointValue({ dataGraphicObjects, dataGraphicList }: Props
     const imageHeight = template?.height ?? null;
 
     return (
-      <img
-        src={mainImageUrl}
-        alt=""
-        draggable={false}
-        onDragStart={(e) => e.preventDefault()}
+      <div
         style={{
-          ...(imageWidth !== null && imageWidth !== undefined ? { width: imageWidth } : {}),
-          ...(imageHeight !== null && imageHeight !== undefined ? { height: imageHeight } : {}),
-          userSelect: "none",
-          display: "block",
+          width: imageWidth ?? "auto",
+          height: imageHeight ?? "auto",
+          flexShrink: 0,
+          display: "inline-block",
         }}
-        className="shrink-0"
-      />
+      >
+        <img
+          src={mainImageUrl}
+          alt=""
+          draggable={false}
+          onDragStart={(e) => e.preventDefault()}
+          style={{
+            ...(imageWidth !== null && imageWidth !== undefined ? { width: imageWidth } : {}),
+            ...(imageHeight !== null && imageHeight !== undefined ? { height: imageHeight } : {}),
+            userSelect: "none",
+            display: "block",
+          }}
+        />
+      </div>
     );
   };
 

@@ -27,6 +27,14 @@ export function DraggableWrapper({ x, y, zIndex, onDragEnd, children }: Draggabl
   }, [x, y]);
 
   const handleMouseDown = (e: React.MouseEvent) => {
+    if (e.button !== 0) return;
+
+    const target = e.target as HTMLElement;
+    const interactive = target.closest(
+      'button, input, textarea, select, option, [role="dialog"], [data-no-drag="true"]',
+    );
+    if (interactive) return;
+
     draggingRef.current = true;
     movedRef.current = false;
 

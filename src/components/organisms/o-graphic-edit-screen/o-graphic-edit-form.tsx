@@ -46,7 +46,7 @@ export const OGraphicEditForm = ({ form, graphicId }: Props) => {
   };
 
   return (
-    <Card className="py-4 border-none">
+    <Card className="py-4 border-none shadow-none ">
       <CardContent className="px-4 flex flex-col">
         <FieldGroup className="gap-4">
           {/* Graphic Name */}
