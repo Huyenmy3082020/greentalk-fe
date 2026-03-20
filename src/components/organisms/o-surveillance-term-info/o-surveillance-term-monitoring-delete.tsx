@@ -1,5 +1,6 @@
 import React from "react";
 import { useTranslation } from "react-i18next";
+import { createSearchParams, useNavigate } from "react-router";
 
 import { useSurveillanceTermContext } from "./o-surveillance-term-provider";
 import {
@@ -8,7 +9,12 @@ import {
 } from "./o-surveillance-term.helper";
 
 import { MConfirmDeleteDialog } from "@/components/molecules/m-dialog/m-confirm-delete-dialog";
-import { useSurveillanceTermDetailMutations } from "@/services/hooks";
+import { ROUTES } from "@/lib/configs";
+import {
+  invalidateSurveillanceMonitoringSpecial,
+  invalidateSurveillanceTermDetail,
+  useSurveillanceTermDetailMutations,
+} from "@/services/hooks";
 import {
   SurveillanceTermPeriod,
   type DeleteSurveillanceTermMonitoringParams,
@@ -30,8 +36,9 @@ export const OSurveillanceTermMonitoringDelete = ({
   onOpenChange,
   onSuccess,
 }: Props) => {
+  const navigate = useNavigate();
   const { t } = useTranslation("surveillance-term");
-  const { termDetail, periodYear } = useSurveillanceTermContext();
+  const { params, termDetail, periodYear } = useSurveillanceTermContext();
   const { deleteMonitoring, isDeletingMonitoring } = useSurveillanceTermDetailMutations();
 
   const title = React.useMemo(() => {
@@ -49,7 +56,7 @@ export const OSurveillanceTermMonitoringDelete = ({
 
   const handleDelete = async () => {
     if (!monitoringPeriod) return;
-    const params: DeleteSurveillanceTermMonitoringParams = {
+    const deleteParams: DeleteSurveillanceTermMonitoringParams = {
       pointId: termDetail?.pointId,
       year: periodYear,
       periodGroupId: termDetail?.periodGroupId,
@@ -60,10 +67,35 @@ export const OSurveillanceTermMonitoringDelete = ({
         monitoringPeriod?.type,
       ),
     };
-    await deleteMonitoring(params, {
-      onSuccess: () => {
-        onOpenChange?.(false);
+    await deleteMonitoring(deleteParams, {
+      onSuccess: ({ data }) => {
         onSuccess?.();
+        if (!data.periodGroupId) {
+          navigate(
+            {
+              pathname: ROUTES.DASHBOARD.UTILITY.SURVEILLANCE_TERM_INFO,
+              search: createSearchParams({
+                pid: String(termDetail?.pointId),
+                suType: params?.suType,
+                seCeType: params?.seCeType,
+              }).toString(),
+            },
+            { replace: true },
+          );
+          invalidateSurveillanceTermDetail({
+            pointId: params.pid,
+          });
+          invalidateSurveillanceMonitoringSpecial({
+            pointId: params.pid,
+            year: periodYear,
+          });
+          return;
+        }
+        invalidateSurveillanceTermDetail();
+        invalidateSurveillanceMonitoringSpecial();
+      },
+      onSettled: () => {
+        onOpenChange?.(false);
       },
     });
   };
@@ -72,16 +104,9 @@ export const OSurveillanceTermMonitoringDelete = ({
     <MConfirmDeleteDialog
       title={title}
       open={open}
-      isLoading={false}
+      isLoading={isDeletingMonitoring}
       onOpenChange={onOpenChange}
       onDelete={handleDelete}
-      cancelButtonProps={{
-        disabled: isDeletingMonitoring,
-      }}
-      confirmButtonProps={{
-        loading: isDeletingMonitoring,
-        disabled: isDeletingMonitoring,
-      }}
     />
   );
 };

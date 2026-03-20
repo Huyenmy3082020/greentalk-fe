@@ -63,14 +63,25 @@ export const useSurveillanceTermMonitoringSpecialQuery = (
   };
 };
 
-export const useSurveillanceTermDetailMutations = () => {
-  const invalidateSurveillanceTermDetail = async () => {
-    await queryClient.invalidateQueries({
-      queryKey: QUERY_KEYS.SURVEILLANCE_TERM.GET_TERM_DETAIL(),
-      exact: false,
-    });
-  };
+export const invalidateSurveillanceTermDetail = async (
+  params?: SurveillanceTermDetailQueryParams,
+) => {
+  await queryClient.invalidateQueries({
+    queryKey: QUERY_KEYS.SURVEILLANCE_TERM.GET_TERM_DETAIL(params),
+    exact: !!params,
+  });
+};
 
+export const invalidateSurveillanceMonitoringSpecial = async (
+  params?: GetSurveillanceTermMonitoringSpecialParams,
+) => {
+  await queryClient.invalidateQueries({
+    queryKey: QUERY_KEYS.SURVEILLANCE_TERM.GET_MONITORING_SPECIAL(params),
+    exact: !!params,
+  });
+};
+
+export const useSurveillanceTermDetailMutations = () => {
   const updateSurveillanceTermPeriodDateMutation = useMutation({
     mutationFn: (request?: UpdateSurveillanceTermPeriodDateRequest) =>
       surveillanceTermService.updateSurveillanceTermPerioDate(request),
@@ -103,7 +114,6 @@ export const useSurveillanceTermDetailMutations = () => {
     mutationFn: (params?: DeleteSurveillanceTermMonitoringParams) =>
       surveillanceTermService.deleteSurveillanceTermMonitoring(params),
     onSuccess: (data) => {
-      invalidateSurveillanceTermDetail();
       if (data?.message) {
         notification.success(data?.message);
       }

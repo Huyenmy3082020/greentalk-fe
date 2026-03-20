@@ -158,7 +158,7 @@ export type DeleteSurveillanceTermMonitoringParams = {
 };
 
 export type GetSurveillanceTermMonitoringSpecialParams = {
-  periodGroupId: string;
+  periodGroupId?: string;
   pointId: string;
   year: number;
 };
@@ -173,4 +173,5 @@ export type PeriodFormValues = {
 export type SurveillanceTermTooltip = {
   timeRange: string;
   values: { key: string; label: string; value: string }[];
+  plainText?: string;
 };

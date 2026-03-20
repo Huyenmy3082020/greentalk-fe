@@ -33,6 +33,7 @@ export const OSurveillanceTermBasicPopup = () => {
   const navigate = useNavigate();
   const { t } = useTranslation("surveillance-term");
   const {
+    basicInfo,
     termDetail,
     surveillanceType,
     openBasicPopup,
@@ -107,20 +108,20 @@ export const OSurveillanceTermBasicPopup = () => {
   };
 
   const handleCancel = () => {
-    const periodGroupName = form.getValues("periodGroupName");
-    if (!periodGroupName) {
-      // onBack?.();
+    const confirmedName = termDetail?.periodGroupName || basicInfo?.periodGroupName;
+    if (!confirmedName) {
       navigate(-1);
     } else {
+      form.reset(getSurveillanceTermBasicInfo(termDetail));
       setOpenBasicPopup?.(false);
     }
   };
 
   React.useEffect(() => {
-    if (termDetail) {
-      form.reset(getSurveillanceTermBasicInfo(termDetail));
+    if (basicInfo) {
+      form.reset(basicInfo);
     }
-  }, [form, termDetail]);
+  }, [form, basicInfo]);
 
   return (
     <form onSubmit={form.handleSubmit(handleSubmit)} id="surveillance-term-basic-popup">
@@ -254,6 +255,7 @@ export const OSurveillanceTermBasicPopup = () => {
                     <AField data-invalid={fieldState.invalid}>
                       <ASelect
                         {...field}
+                        clearable
                         label={t("field.demandUnit")}
                         placeholder={t("field.demandUnit")}
                         id={field.name}

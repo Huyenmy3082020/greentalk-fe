@@ -50,8 +50,8 @@ export const surveillanceTermService = {
    */
   async deleteSurveillanceTermMonitoring(
     params?: DeleteSurveillanceTermMonitoringParams,
-  ): Promise<ApiResponse<void>> {
-    return await del<void>(API_ENDPOINTS.SURVEILLANCE_TERM.DELETE_MONITORING, {
+  ): Promise<ApiResponse<SurveillanceTermDetail>> {
+    return await del<SurveillanceTermDetail>(API_ENDPOINTS.SURVEILLANCE_TERM.DELETE_MONITORING, {
       data: params,
     });
   },

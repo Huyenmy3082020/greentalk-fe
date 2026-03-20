@@ -16,6 +16,7 @@ export const useSurveillanceInfoListQuery = (payload?: SurveillanceInfoListParam
   const listQuery = useQuery({
     queryKey: QUERY_KEYS.SURVEILLANCE_INFO.GET_LIST(payload),
     queryFn: () => surveillanceInfoService.getSurveillanceInfoList(payload),
+    refetchOnMount: "always",
   });
 
   return {
