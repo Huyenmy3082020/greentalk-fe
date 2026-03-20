@@ -74,7 +74,7 @@ export type SurveillanceDetailSettings = {
   upperAlertValue4: string;
 
   pointList: SurveillancePointItem[];
-  desiredValue: number;
+  desiredValue: string;
 };
 
 export type SurveillanceDetail = {

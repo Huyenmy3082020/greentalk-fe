@@ -32,11 +32,13 @@ export const OSurveillanceTermCalendar = () => {
   const {
     termDetail,
     surveillanceList,
-    periodRangeDate,
-    setPeriodRangeDate,
     periodYear,
+    periodFormValues,
+    setPeriodFormValues,
     setPeriodYear,
   } = useSurveillanceTermContext();
+
+  console.log("periodFormValues", periodFormValues);
 
   const defaultClassNames = getDefaultClassNames();
 
@@ -92,15 +94,44 @@ export const OSurveillanceTermCalendar = () => {
     };
   }, [surveillanceList, periodYear]);
 
+  // Custom selection mode
+  const selectedRangeModifiers = React.useMemo(() => {
+    const { startMM, startDD, endMM, endDD } = periodFormValues;
+    if (!startMM || !startDD || !endMM || !endDD) {
+      return { range_start: undefined, range_end: undefined, range_middle: [] };
+    }
+
+    const startMMDD = Number(startMM) * 100 + Number(startDD);
+    const endMMDD = Number(endMM) * 100 + Number(endDD);
+    const isCrossYear = startMMDD > endMMDD;
+
+    const rangeMiddleDates: Date[] = [];
+
+    for (
+      let d = new Date(periodYear, 0, 1);
+      d <= new Date(periodYear, 11, 31);
+      d.setDate(d.getDate() + 1)
+    ) {
+      const mmdd = (d.getMonth() + 1) * 100 + d.getDate();
+      // Bỏ start và end, chỉ lấy middle
+      if (mmdd === startMMDD || mmdd === endMMDD) continue;
+
+      const inRange = isCrossYear
+        ? mmdd > startMMDD || mmdd < endMMDD
+        : mmdd > startMMDD && mmdd < endMMDD;
+
+      if (inRange) rangeMiddleDates.push(new Date(d));
+    }
+
+    return {
+      range_start: new Date(periodYear, Number(startMM) - 1, Number(startDD)),
+      range_end: new Date(periodYear, Number(endMM) - 1, Number(endDD)),
+      range_middle: rangeMiddleDates,
+    };
+  }, [periodFormValues, periodYear]);
+
   const handleYearChange = (year: number) => {
     setPeriodYear(year);
-    setPeriodRangeDate((prev) => {
-      if (!prev) return prev;
-      return {
-        from: prev.from ? new Date(year, prev.from.getMonth(), prev.from.getDate()) : prev.from,
-        to: prev.to ? new Date(year, prev.to.getMonth(), prev.to.getDate()) : prev.to,
-      };
-    });
   };
 
   return (
@@ -133,16 +164,21 @@ export const OSurveillanceTermCalendar = () => {
         </AButton>
       </div>
       <DayPicker
-        required={false}
+        onDayClick={(day, modifiers) => {
+          if (modifiers.disabled || modifiers.hidden || modifiers.outside) return;
+          setPeriodFormValues((prev) => ({
+            startMM: prev.endMM,
+            startDD: prev.endDD,
+            endMM: String(day.getMonth() + 1),
+            endDD: String(day.getDate()),
+          }));
+        }}
         month={startMonth}
         startMonth={startMonth}
         endMonth={endMonth}
         locale={dateLocale}
         showOutsideDays
         fixedWeeks
-        selected={periodRangeDate}
-        onSelect={setPeriodRangeDate}
-        mode="range"
         numberOfMonths={12}
         navLayout="around"
         weekStartsOn={0}
@@ -151,6 +187,10 @@ export const OSurveillanceTermCalendar = () => {
           work_schedule: surveillanceModifiers.work_schedule ?? [],
           unwork_schedule: surveillanceModifiers.unwork_schedule ?? [],
           sp_schedule: surveillanceModifiers.sp_schedule ?? [],
+          // Custom Range
+          range_start: selectedRangeModifiers.range_start,
+          range_end: selectedRangeModifiers.range_end,
+          range_middle: selectedRangeModifiers.range_middle,
         }}
         formatters={{
           formatWeekdayName: (weekday, options, dateLib) => {
@@ -254,14 +294,18 @@ function CalendarDayButton({
           className={cn(
             "text-secondary-foreground data-[today=true]:text-primary cursor-pointer",
             "rounded-none flex aspect-square size-auto w-full min-w-(--cell-size) flex-col gap-1 leading-none font-normal",
+            // Text Range
+            "data-[range-middle=true]:text-primary",
+            "data-[range-start=true]:text-primary",
+            "data-[range-end=true]:text-primary",
             // Surveillance colors
             "data-[sp=true]:bg-red-100 data-[sp=true]:text-red-500",
             "data-[unwork=true]:bg-yellow-100 data-[unwork=true]:text-yellow-500",
             "data-[work=true]:bg-green-100 data-[work=true]:text-green-500",
-            // Range
-            "data-[range-middle=true]:bg-white data-[range-middle=true]:text-primary",
-            "data-[range-start=true]:bg-white data-[range-start=true]:text-primary",
-            "data-[range-end=true]:bg-white data-[range-end=true]:text-primary",
+            // Background Range
+            "data-[range-middle=true]:bg-white",
+            "data-[range-start=true]:bg-white",
+            "data-[range-end=true]:bg-white",
             "group-data-[focused=true]/day:border-ring group-data-[focused=true]/day:ring-ring/50  group-data-[focused=true]/day:relative group-data-[focused=true]/day:z-10 group-data-[focused=true]/day:ring-[3px] [&>span]:text-xs [&>span]:opacity-70",
             // Outside
             "data-[outside=true]:bg-white data-[outside=true]:cursor-default",

@@ -1,9 +1,10 @@
-import { useMutation, useQuery, useQueryClient, type UseQueryOptions } from "@tanstack/react-query";
+import { useMutation, useQuery, type UseQueryOptions } from "@tanstack/react-query";
 
 import { surveillanceTermService } from "../api";
 
 import type {
   ApiError,
+  ApiResponse,
   DeleteSurveillanceTermMonitoringParams,
   GetSurveillanceTermMonitoringSpecialParams,
   SurveillanceTermDetail,
@@ -15,10 +16,11 @@ import type {
 import { QUERY_KEYS } from "@/lib/configs";
 import { handleError } from "@/lib/error-handler";
 import { notification } from "@/lib/notification";
+import { queryClient } from "@/providers/query-client";
 
 export const useSurveillanceTermDetailQuery = (
   params: SurveillanceTermDetailQueryParams,
-  options?: Omit<UseQueryOptions<SurveillanceTermDetail>, "queryKey" | "queryFn">,
+  options?: Omit<UseQueryOptions<ApiResponse<SurveillanceTermDetail>>, "queryKey" | "queryFn">,
 ) => {
   const detailQuery = useQuery({
     queryKey: QUERY_KEYS.SURVEILLANCE_TERM.GET_TERM_DETAIL(params),
@@ -29,12 +31,19 @@ export const useSurveillanceTermDetailQuery = (
   });
 
   return {
-    data: detailQuery.data,
+    data: detailQuery?.data?.data,
     isLoading: detailQuery.isLoading,
     isError: detailQuery.isError,
     error: detailQuery.error,
     refetch: detailQuery.refetch,
   };
+};
+
+export const prefetchSurveillanceTermDetail = async (params: SurveillanceTermDetailQueryParams) => {
+  return await queryClient.fetchQuery({
+    queryKey: QUERY_KEYS.SURVEILLANCE_TERM.GET_TERM_DETAIL(params),
+    queryFn: () => surveillanceTermService.getSurveillanceTermDetail(params),
+  });
 };
 
 export const useSurveillanceTermMonitoringSpecialQuery = (
@@ -55,8 +64,6 @@ export const useSurveillanceTermMonitoringSpecialQuery = (
 };
 
 export const useSurveillanceTermDetailMutations = () => {
-  const queryClient = useQueryClient();
-
   const invalidateSurveillanceTermDetail = async () => {
     await queryClient.invalidateQueries({
       queryKey: QUERY_KEYS.SURVEILLANCE_TERM.GET_TERM_DETAIL(),

@@ -53,12 +53,12 @@
     "period": "Khoảng thời gian",
     "normal": "Thông thường",
     "special": "Đặc biệt",
-    "monthBefore": "Tháng ",
-    "monthAfter": "",
-    "dayBefore": "Ngày ",
+    "monthBefore": "",
+    "monthAfter": "-",
+    "dayBefore": "",
     "dayAfter": "",
     "between": "～",
-    "yearBefore": "Năm ",
+    "yearBefore": "",
     "yearAfter": ""
   },
   "button": {

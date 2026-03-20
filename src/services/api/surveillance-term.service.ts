@@ -20,12 +20,11 @@ export const surveillanceTermService = {
 
   async getSurveillanceTermDetail(
     queryParams: SurveillanceTermDetailQueryParams,
-  ): Promise<SurveillanceTermDetail> {
+  ): Promise<ApiResponse<SurveillanceTermDetail>> {
     const queryStr = queryParams ? queryString.stringify(queryParams) : "";
-    const response = await get<SurveillanceTermDetail>(
+    return await get<SurveillanceTermDetail>(
       `${API_ENDPOINTS.SURVEILLANCE_TERM.GET_TERM_DETAIL}?${queryStr}`,
     );
-    return response.data;
   },
 
   /**

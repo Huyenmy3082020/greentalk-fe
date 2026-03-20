@@ -2,26 +2,26 @@ import { getDaysInMonth } from "date-fns";
 import React from "react";
 import { useTranslation } from "react-i18next";
 
-import type { DateRange } from "react-day-picker";
+import type { PeriodFormValues } from "@/types";
 
 import { ASelect, type ASelectOption } from "@/components/atoms/a-select";
 import { Subtitle1 } from "@/components/atoms/a-typography";
 
 interface Props {
   updateYear: number;
-  setUpdateYear?: (updateYear: number) => void;
+  value: PeriodFormValues;
   isSelectYear: boolean;
   yearOptions?: ASelectOption[];
-  dateRange: DateRange | undefined;
-  setDateRange: React.Dispatch<React.SetStateAction<DateRange | undefined>>;
+  setUpdateYear?: (updateYear: number) => void;
+  onChange: (value: PeriodFormValues) => void;
 }
 export const OSurveillanceTermPeriodForm = ({
   updateYear,
   setUpdateYear,
-  dateRange,
   yearOptions,
   isSelectYear,
-  setDateRange,
+  value,
+  onChange,
 }: Props) => {
   const { t } = useTranslation("surveillance-term");
 
@@ -33,76 +33,50 @@ export const OSurveillanceTermPeriodForm = ({
   }, []);
 
   const startDayOptions = React.useMemo(() => {
-    const month = dateRange?.from?.getMonth() ?? 0;
-    const max = getDaysInMonth(new Date(updateYear, month, 1));
+    const max = getDaysInMonth(new Date(updateYear, Number(value.startMM || 1) - 1, 1));
     return Array.from({ length: max }, (_, i) => ({
       value: String(i + 1),
       label: String(i + 1),
     }));
-  }, [updateYear, dateRange?.from]);
+  }, [updateYear, value.startMM]);
 
   const endDayOptions = React.useMemo(() => {
-    const month = dateRange?.to?.getMonth() ?? 0;
-    const max = getDaysInMonth(new Date(updateYear, month, 1));
+    const max = getDaysInMonth(new Date(updateYear, Number(value.endMM || 1) - 1, 1));
     return Array.from({ length: max }, (_, i) => ({
       value: String(i + 1),
       label: String(i + 1),
     }));
-  }, [updateYear, dateRange?.to]);
-
-  const rangeTime = React.useMemo(() => {
-    const { from, to } = dateRange ?? {};
-    return {
-      startMM: from ? String(from.getMonth() + 1) : "",
-      startDD: from ? String(from.getDate()) : "",
-      endMM: to ? String(to.getMonth() + 1) : "",
-      endDD: to ? String(to.getDate()) : "",
-    };
-  }, [dateRange]);
+  }, [updateYear, value.endMM]);
 
   const handleUpdateYearChange = (year: string) => {
     setUpdateYear?.(Number(year));
   };
 
   const handleStartMMChange = (month: string) => {
-    setDateRange((prev) => {
-      const day = prev?.from?.getDate() ?? 1;
-      const maxDay = getDaysInMonth(new Date(updateYear, Number(month) - 1, 1));
-      return {
-        ...prev,
-        from: new Date(updateYear, Number(month) - 1, Math.min(day, maxDay)),
-      };
+    const maxDay = getDaysInMonth(new Date(updateYear, Number(month) - 1, 1));
+    onChange({
+      ...value,
+      startMM: month,
+      startDD: String(Math.min(Number(value.startDD || 1), maxDay)),
     });
   };
 
   const handleStartDDChange = (day: string) => {
-    setDateRange((prev) => {
-      const month = prev?.from?.getMonth() ?? 0;
-      return { ...prev, from: new Date(updateYear, month, Number(day)) };
-    });
+    onChange({ ...value, startDD: day });
   };
 
   const handleEndMMChange = (month: string) => {
-    setDateRange((prev) => {
-      const day = prev?.to?.getDate() ?? 1;
-      const maxDay = getDaysInMonth(new Date(updateYear, Number(month) - 1, 1));
-      return {
-        from: prev?.from ?? new Date(),
-        to: new Date(updateYear, Number(month) - 1, Math.min(day, maxDay)),
-      };
+    const maxDay = getDaysInMonth(new Date(updateYear, Number(month) - 1, 1));
+    onChange({
+      ...value,
+      endMM: month,
+      endDD: String(Math.min(Number(value.endDD || 1), maxDay)),
     });
   };
 
   const handleEndDDChange = (day: string) => {
-    setDateRange((prev) => {
-      const month = prev?.to?.getMonth() ?? 0;
-      return {
-        from: prev?.from ?? new Date(),
-        to: new Date(updateYear, month, Number(day)),
-      };
-    });
+    onChange({ ...value, endDD: day });
   };
-
   return (
     <div className="space-y-4">
       {isSelectYear && (
@@ -128,7 +102,7 @@ export const OSurveillanceTermPeriodForm = ({
             label={t("field.month")}
             placeholder={t("field.month")}
             options={monthOptions}
-            value={rangeTime.startMM}
+            value={value.startMM}
             onChange={handleStartMMChange}
           />
           <ASelect
@@ -137,7 +111,7 @@ export const OSurveillanceTermPeriodForm = ({
             label={t("field.date")}
             placeholder={t("field.date")}
             options={startDayOptions}
-            value={rangeTime.startDD}
+            value={value.startDD}
             onChange={handleStartDDChange}
           />
         </div>
@@ -151,7 +125,7 @@ export const OSurveillanceTermPeriodForm = ({
             label={t("field.month")}
             placeholder={t("field.month")}
             options={monthOptions}
-            value={rangeTime.endMM}
+            value={value.endMM}
             onChange={handleEndMMChange}
           />
           <ASelect
@@ -160,7 +134,7 @@ export const OSurveillanceTermPeriodForm = ({
             label={t("field.date")}
             placeholder={t("field.date")}
             options={endDayOptions}
-            value={rangeTime.endDD}
+            value={value.endDD}
             onChange={handleEndDDChange}
           />
         </div>

@@ -14,7 +14,9 @@ import { ATable, type ATableRowAction } from "@/components/atoms/a-table";
 import { H6 } from "@/components/atoms/a-typography";
 import { useTable } from "@/hooks";
 import { ROUTES, serializeUrl } from "@/lib/configs";
+import { handleError } from "@/lib/error-handler";
 import { notification } from "@/lib/notification";
+import { prefetchSurveillanceTermDetail } from "@/services/hooks";
 import {
   ScheduleCycle,
   SurveillanceTermType,
@@ -70,29 +72,38 @@ export const OSurveillanceSettingsTable = ({
     [t, detail, selectSurveillance, surveillanceType, setSelectSurveillance],
   );
 
-  const handleSurveillanceRegister = React.useCallback(() => {
-    // Demand has already been registered
-    if (detail?.demandFlg === 1 && detail?.demandCount > 0) {
-      notification.error(t("detail.message.registerDemand"));
-      return;
-    }
+  const handleSurveillanceRegister = React.useCallback(async () => {
+    const pointId = String(detail?.pointId ?? "");
+    try {
+      await prefetchSurveillanceTermDetail({
+        pointId,
+      });
 
-    // Schedule/Cycle has already registered 2
-    if (detail?.demandFlg === 0 && detail?.analogFlg === 0 && detail?.demandCount > 0) {
-      notification.error(t("detail.message.registerScheduleCycle"));
-      if (detail?.demandCount > 1) {
+      // Demand has already been registered
+      if (detail?.demandFlg === 1 && detail?.demandCount > 0) {
+        notification.error(t("detail.message.registerDemand"));
         return;
       }
-    }
 
-    if (detail?.pointId) {
-      navigate(
-        serializeUrl(ROUTES.DASHBOARD.UTILITY.SURVEILLANCE_TERM_INFO, {
-          pid: String(detail?.pointId),
-          suType: String(surveillanceType),
-          seCeType: scheduleCycleType ? String(scheduleCycleType) : null,
-        }),
-      );
+      // Schedule/Cycle has already registered 2
+      if (detail?.demandFlg === 0 && detail?.analogFlg === 0 && detail?.demandCount > 0) {
+        notification.error(t("detail.message.registerScheduleCycle"));
+        if (detail?.demandCount > 1) {
+          return;
+        }
+      }
+
+      if (pointId) {
+        navigate(
+          serializeUrl(ROUTES.DASHBOARD.UTILITY.SURVEILLANCE_TERM_INFO, {
+            pid: pointId,
+            suType: String(surveillanceType),
+            seCeType: scheduleCycleType ? String(scheduleCycleType) : null,
+          }),
+        );
+      }
+    } catch (error) {
+      handleError(error);
     }
   }, [t, detail, surveillanceType, scheduleCycleType, navigate]);
 
