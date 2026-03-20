@@ -77,8 +77,6 @@ export const OGraphicTemplateBaseInfo = ({ templateId }: { templateId: string })
                   <AField data-invalid={fieldState.invalid}>
                     <AInput
                       {...field}
-                      maxLength={4}
-                      type="number"
                       className="w-[150px]"
                       placeholder={t("templateEdit.width")}
                       label={t("templateEdit.width")}
@@ -101,8 +99,6 @@ export const OGraphicTemplateBaseInfo = ({ templateId }: { templateId: string })
                   <AField data-invalid={fieldState.invalid}>
                     <AInput
                       {...field}
-                      maxLength={4}
-                      type="number"
                       className="w-[150px]"
                       placeholder={t("templateEdit.height")}
                       label={t("templateEdit.height")}
