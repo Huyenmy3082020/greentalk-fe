@@ -324,7 +324,7 @@ export function PointModal({ open, onClose, graphicId, type, obj }: Props) {
               value={textSize}
               onChange={setTextSize}
             />
-            <span className="text-sm">px</span>
+            <span className="text-sm self-center">px</span>
           </div>
 
           <ASelect

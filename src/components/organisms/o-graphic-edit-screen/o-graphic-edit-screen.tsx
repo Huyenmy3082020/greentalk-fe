@@ -125,7 +125,7 @@ export function OGraphicEditScreen() {
   return (
     <div className="flex h-full w-full items-stretch gap-6">
       {/* Left */}
-      <div className="flex-[3] min-w-0">
+      <div className="flex-3 min-w-0">
         <div className="h-full rounded-xl bg-white p-6 overflow-auto">
           <div
             ref={canvasRef}
@@ -201,11 +201,11 @@ export function OGraphicEditScreen() {
         </div>
 
         {/* Back button pinned to bottom */}
-        <div className="mt-auto pt-5 flex justify-end">
+        <div className="mt-auto pt-5 flex flex-col lg:flex-row lg:justify-end gap-3">
           <AButton
             type="button"
             variant="outline"
-            className="w-full lg:w-1/2 h-auto min-h-11 whitespace-normal text-center break-words px-4 py-2"
+            className="text-center px-4 py-2"
             onClick={handleBackToList}
           >
             {t("editScreen.backToList")}
