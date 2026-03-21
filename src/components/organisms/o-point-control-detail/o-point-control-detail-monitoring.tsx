@@ -23,6 +23,7 @@ interface OPointControlDetailMonitoringProps {
   data: ControlMonitoringSetting[];
   totalCount?: number;
   currentCount?: number;
+  isLoading: boolean;
 }
 
 /**
@@ -36,6 +37,7 @@ export const OPointControlDetailMonitoring = ({
   data,
   totalCount = 0,
   currentCount = 0,
+  isLoading,
 }: OPointControlDetailMonitoringProps) => {
   const { t } = useTranslation("control-detail");
 
@@ -109,6 +111,7 @@ export const OPointControlDetailMonitoring = ({
         <ATable
           table={table}
           withPagination={false}
+          isLoading={isLoading}
           classNames={{ container: "min-h-0 3xl:min-h-0 flex-1" }}
         />
       ) : (

@@ -1,4 +1,3 @@
-import { Minus } from "lucide-react";
 import React from "react";
 import { useTranslation } from "react-i18next";
 
@@ -29,6 +28,7 @@ interface OPointControlDetailSettingTableProps {
   selectPointControlSetting: ISelectPointControlSetting;
   setSelectPointControlSetting: React.Dispatch<React.SetStateAction<ISelectPointControlSetting>>;
   pointId: number;
+  isLoading: boolean;
 }
 
 /**
@@ -47,6 +47,7 @@ export const OPointControlDetailSettingTable = ({
   selectPointControlSetting,
   setSelectPointControlSetting,
   pointId,
+  isLoading,
 }: OPointControlDetailSettingTableProps) => {
   const { t } = useTranslation("control-detail");
   const [orderedData, setOrderedData] = React.useState<ControlSettingRow[]>(data);
@@ -169,7 +170,7 @@ export const OPointControlDetailSettingTable = ({
             onClick={handleBulkDelete}
             disabled={orderedData.length === 0 || isDeleting}
           >
-            <Minus /> {t("settingList.bulkDelete")}
+            {t("settingList.bulkDelete")}
           </Button>
           <Button size="sm" onClick={handleConfirmPriority} disabled={isConfirmingPriority}>
             {t("settingList.confirmPriority")}
@@ -177,7 +178,7 @@ export const OPointControlDetailSettingTable = ({
         </div>
       </div>
 
-      <ATable table={table} withPagination={false} />
+      <ATable table={table} withPagination={false} isLoading={isLoading} />
     </div>
   );
 };
