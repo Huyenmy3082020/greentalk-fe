@@ -16,7 +16,7 @@
     "specify": "Specify",
     "width": "Width(px)",
     "height": "Height(px)",
-    "chosenFile": "Chosen File",
+    "chosenFile": "Choose File",
     "status": {
       "normal": "Normal",
       "notice": "Notice",
@@ -29,7 +29,7 @@
       "starting": "Starting up"
     },
     "undo": "Undo",
-    "uploadEmpty": "No file is selected",
+    "uploadEmpty": "No File Chosen",
     "validation": {
       "templateNameRequired": "Template Name is required",
       "templateNameMaxLength": "Template Name must not exceed 60 characters",
