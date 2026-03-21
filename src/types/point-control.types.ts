@@ -80,3 +80,10 @@ export interface ControlDetailPoint {
 export type ControlListPointQuery = {
   groupId: string;
 };
+
+export interface ISelectPointControlSetting {
+  controlPointId: string;
+  controlPointIdBase: number;
+  surveillanceType: number;
+  periodGroupId: number;
+}

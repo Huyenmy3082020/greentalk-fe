@@ -7,8 +7,9 @@ import { OPointControlDetailMonitoring } from "./o-point-control-detail-monitori
 import { OPointControlDetailSettingTable } from "./o-point-control-detail-setting-table";
 
 import type { MInfoCardRow } from "@/components/molecules/m-info-card";
+import type { ISelectPointControlSetting } from "@/types";
 
-import { Button } from "@/components/ui/button";
+import { AButton } from "@/components/atoms/a-button";
 import { ROUTES } from "@/lib/configs";
 import { EMPTY_DATA } from "@/lib/constants";
 import {
@@ -16,13 +17,6 @@ import {
   useControlDetailQuery,
   useControlMonitoringQuery,
 } from "@/services/hooks";
-
-export interface ISelectPointControlSetting {
-  controlPointId: string;
-  controlPointIdBase: number;
-  surveillanceType: number;
-  periodGroupId: number;
-}
 
 /**
  * Description: Main container for the Control Detail Screen (制御詳細画面).
@@ -80,17 +74,15 @@ export const OPointControlDetail = () => {
     { label: t("pointInfo.name"), value: pointInfo?.pointName || EMPTY_DATA },
     {
       label: t("pointInfo.device"),
-      value:
-        pointInfo?.deviceProductName && pointInfo?.deviceModelNumber
-          ? pointInfo?.deviceProductName + " " + pointInfo?.deviceModelNumber
-          : EMPTY_DATA,
+      value: pointInfo?.deviceProductName
+        ? pointInfo?.deviceProductName + " " + "( " + pointInfo?.deviceModelNumber + " )"
+        : EMPTY_DATA,
     },
     {
       label: t("pointInfo.measureType"),
-      value:
-        pointInfo?.pointType && pointInfo?.unitName
-          ? pointInfo?.pointType + " " + "(" + pointInfo?.unitName + ")"
-          : EMPTY_DATA,
+      value: pointInfo?.pointType
+        ? pointInfo?.pointType + " " + "(" + pointInfo?.unitName + ")"
+        : EMPTY_DATA,
     },
   ];
 
@@ -109,6 +101,7 @@ export const OPointControlDetail = () => {
           <OPointControlDetailMonitoring
             data={monitoringQuery.data}
             isLoading={monitoringQuery.isLoading}
+            surveillanceType={selectPointControlSetting.surveillanceType}
           />
         </div>
       </div>
@@ -131,9 +124,9 @@ export const OPointControlDetail = () => {
 
       {/* Footer: Back to list button */}
       <div className="flex justify-end">
-        <Button variant="outline" onClick={handleBackToList}>
+        <AButton variant="outline" onClick={handleBackToList}>
           {t("backToList")}
-        </Button>
+        </AButton>
       </div>
     </div>
   );

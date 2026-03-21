@@ -3,15 +3,18 @@ import { useTranslation } from "react-i18next";
 
 import { getControlSettingColumn } from "./o-point-control-detail-setting-column";
 
-import type { ISelectPointControlSetting } from "./o-point-control-detail";
-import type { ControlSettingRow } from "@/types";
+import type { ControlSettingRow, ISelectPointControlSetting } from "@/types";
 import type { ColumnDef } from "@tanstack/react-table";
 
+import { AButton } from "@/components/atoms/a-button";
 import { ATable } from "@/components/atoms/a-table";
 import { H6 } from "@/components/atoms/a-typography";
 import { MConfirmDeleteDialog } from "@/components/molecules/m-dialog/m-confirm-delete-dialog";
-import { Button } from "@/components/ui/button";
 import { useTable } from "@/hooks/use-table";
+import { notification } from "@/lib/notification";
+
+/** Surveillance types that cannot be deleted (Schedule=3, Cycle=4) */
+const NON_DELETABLE_SURVEILLANCE_TYPES = [3, 4] as const;
 
 interface OPointControlDetailSettingTableProps {
   data: ControlSettingRow[];
@@ -120,7 +123,17 @@ export const OPointControlDetailSettingTable = ({
           }),
         onMoveUp: handleMoveUp,
         onMoveDown: handleMoveDown,
-        onDelete: (row) => setDeleteDialogProps({ open: true, rowId: Number(row.periodGroupId) }),
+        onDelete: (row) => {
+          if (
+            NON_DELETABLE_SURVEILLANCE_TYPES.includes(
+              row.surveillanceType as (typeof NON_DELETABLE_SURVEILLANCE_TYPES)[number],
+            )
+          ) {
+            notification.warning(t("settingList.cannotDeleteSurveillanceType"));
+            return;
+          }
+          setDeleteDialogProps({ open: true, rowId: Number(row.periodGroupId) });
+        },
       }),
 
     [
@@ -148,6 +161,15 @@ export const OPointControlDetailSettingTable = ({
 
   const handleBulkDeleteClick = () => {
     if (!orderedData.length) return;
+    const hasBlockedType = orderedData.some((row) =>
+      NON_DELETABLE_SURVEILLANCE_TYPES.includes(
+        row.surveillanceType as (typeof NON_DELETABLE_SURVEILLANCE_TYPES)[number],
+      ),
+    );
+    if (hasBlockedType) {
+      notification.warning(t("settingList.cannotDeleteSurveillanceType"));
+      return;
+    }
     setDeleteDialogProps({ open: true, rowId: undefined });
   };
 
@@ -181,7 +203,7 @@ export const OPointControlDetailSettingTable = ({
       <div className="flex items-center justify-between">
         <H6 className="text-slate-900">{t("settingList.title")}</H6>
         <div className="flex items-center gap-2">
-          <Button
+          <AButton
             variant="outline"
             size="sm"
             className="border-red-500 text-red-500 hover:bg-red-50 hover:text-red-600 hover:cursor-pointer"
@@ -189,10 +211,10 @@ export const OPointControlDetailSettingTable = ({
             disabled={orderedData.length === 0 || isDeleting}
           >
             {t("settingList.bulkDelete")}
-          </Button>
-          <Button size="sm" onClick={handleConfirmPriority} disabled={isConfirmingPriority}>
+          </AButton>
+          <AButton size="sm" onClick={handleConfirmPriority} disabled={isConfirmingPriority}>
             {t("settingList.confirmPriority")}
-          </Button>
+          </AButton>
         </div>
       </div>
 

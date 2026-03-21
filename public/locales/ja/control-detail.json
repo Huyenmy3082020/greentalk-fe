@@ -23,7 +23,8 @@
     "monitorType": "監視種別",
     "monitorName": "監視名称",
     "controlContent": "制御内容",
-    "priority": "優先度"
+    "priority": "優先度",
+    "cannotDeleteSurveillanceType": "スケジュール監視・サイクル監視は削除できません。"
   },
   "backToList": "一覧へ戻る"
 }

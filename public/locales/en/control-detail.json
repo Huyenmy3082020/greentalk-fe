@@ -8,7 +8,7 @@
     "measureType": "Measurement Type"
   },
   "monitoring": {
-    "title": "Monitoring Control Information",
+    "title": "Surveillance Control Info",
     "empty": "No monitoring has been selected.",
     "time": "Time",
     "upperOccurrence": "Upper Limit\nOccurrence",
@@ -17,13 +17,14 @@
     "lowerRecovery": "Lower Limit\nRecovery"
   },
   "settingList": {
-    "title": "Control Settings List",
+    "title": "Control Configuration List",
     "bulkDelete": "Bulk Delete",
     "confirmPriority": "Confirm Priority",
     "monitorType": "Surveillance Category",
     "monitorName": "Surveillance Name",
     "controlContent": "Control Details",
-    "priority": "Priority Level"
+    "priority": "Priority Level",
+    "cannotDeleteSurveillanceType": "Schedule monitoring and cycle monitoring cannot be deleted."
   },
   "backToList": "Back To List"
 }
