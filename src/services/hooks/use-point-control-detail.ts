@@ -96,7 +96,7 @@ export const useControlDetailMutations = (pointId: string) => {
    */
   const invalidateSettings = async () => {
     await queryClient.invalidateQueries({
-      queryKey: QUERY_KEYS.POINT_CONTROL.GET_SETTINGS(pointId),
+      queryKey: QUERY_KEYS.POINT_CONTROL.GET_DETAIL(pointId),
       exact: false,
     });
   };

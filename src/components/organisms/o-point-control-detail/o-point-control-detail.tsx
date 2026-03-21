@@ -59,14 +59,14 @@ export const OPointControlDetail = () => {
     useControlDetailMutations(pointId);
 
   const handleDeleteSetting = (periodGroupId: number) => {
-    deleteItemControls({
+    return deleteItemControls({
       controlPointId: Number(pointId),
       periodGroupIds: [periodGroupId],
     });
   };
 
   const handleBulkDeleteSettings = (periodGroupIds: number[]) => {
-    deleteItemControls({
+    return deleteItemControls({
       controlPointId: Number(pointId),
       periodGroupIds,
     });
@@ -78,10 +78,19 @@ export const OPointControlDetail = () => {
   const rows: MInfoCardRow[] = [
     { label: t("pointInfo.id"), value: pointInfo?.pointId.toString() || EMPTY_DATA },
     { label: t("pointInfo.name"), value: pointInfo?.pointName || EMPTY_DATA },
-    { label: t("pointInfo.device"), value: pointInfo?.deviceProductName || EMPTY_DATA },
+    {
+      label: t("pointInfo.device"),
+      value:
+        pointInfo?.deviceProductName && pointInfo?.deviceModelNumber
+          ? pointInfo?.deviceProductName + " " + pointInfo?.deviceModelNumber
+          : EMPTY_DATA,
+    },
     {
       label: t("pointInfo.measureType"),
-      value: pointInfo?.pointType + " " + "(" + pointInfo?.unitName + ")" || EMPTY_DATA,
+      value:
+        pointInfo?.pointType && pointInfo?.unitName
+          ? pointInfo?.pointType + " " + "(" + pointInfo?.unitName + ")"
+          : EMPTY_DATA,
     },
   ];
 

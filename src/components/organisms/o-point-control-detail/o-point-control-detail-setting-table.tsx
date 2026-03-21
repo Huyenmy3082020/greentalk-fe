@@ -9,13 +9,14 @@ import type { ColumnDef } from "@tanstack/react-table";
 
 import { ATable } from "@/components/atoms/a-table";
 import { H6 } from "@/components/atoms/a-typography";
+import { MConfirmDeleteDialog } from "@/components/molecules/m-dialog/m-confirm-delete-dialog";
 import { Button } from "@/components/ui/button";
 import { useTable } from "@/hooks/use-table";
 
 interface OPointControlDetailSettingTableProps {
   data: ControlSettingRow[];
-  onDelete?: (periodGroupId: number) => void;
-  onBulkDelete?: (periodGroupIds: number[]) => void;
+  onDelete?: (periodGroupId: number) => Promise<unknown> | void;
+  onBulkDelete?: (periodGroupIds: number[]) => Promise<unknown> | void;
   onConfirmPriority?: ({
     controlPointId,
     periodGroupIds,
@@ -51,6 +52,13 @@ export const OPointControlDetailSettingTable = ({
 }: OPointControlDetailSettingTableProps) => {
   const { t } = useTranslation("control-detail");
   const [orderedData, setOrderedData] = React.useState<ControlSettingRow[]>(data);
+
+  const [deleteDialogProps, setDeleteDialogProps] = React.useState<{
+    open: boolean;
+    rowId?: number;
+  }>({
+    open: false,
+  });
 
   React.useEffect(() => {
     setOrderedData(data);
@@ -112,7 +120,7 @@ export const OPointControlDetailSettingTable = ({
           }),
         onMoveUp: handleMoveUp,
         onMoveDown: handleMoveDown,
-        onDelete: (row) => onDelete?.(Number(row.periodGroupId)),
+        onDelete: (row) => setDeleteDialogProps({ open: true, rowId: Number(row.periodGroupId) }),
       }),
 
     [
@@ -120,7 +128,6 @@ export const OPointControlDetailSettingTable = ({
       selectPointControlSetting.controlPointIdBase,
       selectPointControlSetting.surveillanceType,
       selectPointControlSetting.periodGroupId,
-      onDelete,
       orderedData.length,
       setSelectPointControlSetting,
     ],
@@ -139,10 +146,22 @@ export const OPointControlDetailSettingTable = ({
     },
   });
 
-  const handleBulkDelete = () => {
+  const handleBulkDeleteClick = () => {
     if (!orderedData.length) return;
-    const periodGroupIds = orderedData.map((row) => Number(row.periodGroupId));
-    onBulkDelete?.(periodGroupIds);
+    setDeleteDialogProps({ open: true, rowId: undefined });
+  };
+
+  const handleConfirmDelete = async () => {
+    try {
+      if (deleteDialogProps.rowId !== undefined) {
+        await onDelete?.(deleteDialogProps.rowId);
+      } else {
+        const periodGroupIds = orderedData.map((row) => Number(row.periodGroupId));
+        await onBulkDelete?.(periodGroupIds);
+      }
+    } finally {
+      setDeleteDialogProps({ open: false, rowId: undefined });
+    }
   };
 
   /**
@@ -165,8 +184,8 @@ export const OPointControlDetailSettingTable = ({
           <Button
             variant="outline"
             size="sm"
-            className="border-red-500 text-red-500 hover:bg-red-50 hover:text-red-600"
-            onClick={handleBulkDelete}
+            className="border-red-500 text-red-500 hover:bg-red-50 hover:text-red-600 hover:cursor-pointer"
+            onClick={handleBulkDeleteClick}
             disabled={orderedData.length === 0 || isDeleting}
           >
             {t("settingList.bulkDelete")}
@@ -178,6 +197,13 @@ export const OPointControlDetailSettingTable = ({
       </div>
 
       <ATable table={table} withPagination={false} isLoading={isLoading} />
+
+      <MConfirmDeleteDialog
+        open={deleteDialogProps.open}
+        onOpenChange={(open) => !isDeleting && setDeleteDialogProps((prev) => ({ ...prev, open }))}
+        onDelete={handleConfirmDelete}
+        isLoading={isDeleting}
+      />
     </div>
   );
 };
