@@ -4,6 +4,7 @@ import { useTranslation } from "react-i18next";
 import type { ControlMonitoringRow, ControlMonitoringSetting } from "@/types";
 import type { ColumnDef } from "@tanstack/react-table";
 
+import { ALoading } from "@/components/atoms/a-loading";
 import { ATable, ATableColumnHeader } from "@/components/atoms/a-table";
 import { Body2, H6 } from "@/components/atoms/a-typography";
 import { useTable } from "@/hooks/use-table";
@@ -21,8 +22,6 @@ const HEADER_ACCESSOR_MAP: Record<string, keyof ControlMonitoringRow> = {
 
 interface OPointControlDetailMonitoringProps {
   data: ControlMonitoringSetting[];
-  totalCount?: number;
-  currentCount?: number;
   isLoading: boolean;
 }
 
@@ -35,11 +34,14 @@ interface OPointControlDetailMonitoringProps {
  */
 export const OPointControlDetailMonitoring = ({
   data,
-  totalCount = 0,
-  currentCount = 0,
   isLoading,
 }: OPointControlDetailMonitoringProps) => {
   const { t } = useTranslation("control-detail");
+
+  const currentDate = React.useMemo(() => {
+    const today = new Date();
+    return `${String(today.getMonth() + 1).padStart(2, "0")}/${String(today.getDate()).padStart(2, "0")}`;
+  }, []);
 
   const hasData = data.length > 0;
   const dataHeader = hasData ? data[0].header : null;
@@ -100,11 +102,7 @@ export const OPointControlDetailMonitoring = ({
     <div className="flex flex-1 flex-col gap-2 max-h-[250px] h-full min-h-0">
       <div className="flex items-center justify-between gap-2 shrink-0">
         <H6 className="text-slate-900">{t("monitoring.title")}</H6>
-        {hasData && (
-          <H6 className="text-slate-900">
-            {currentCount}/{totalCount}
-          </H6>
-        )}
+        <H6 className="text-slate-900">{currentDate}</H6>
       </div>
 
       {hasData ? (
@@ -114,6 +112,10 @@ export const OPointControlDetailMonitoring = ({
           isLoading={isLoading}
           classNames={{ container: "min-h-0 3xl:min-h-0 flex-1" }}
         />
+      ) : isLoading ? (
+        <div className="flex items-center justify-center" style={{ height: 250 }}>
+          <ALoading className="size-8" />
+        </div>
       ) : (
         <div className="flex flex-1 items-center justify-center rounded-2xl bg-white p-8">
           <Body2 className="text-secondary-foreground">{t("monitoring.empty")}</Body2>

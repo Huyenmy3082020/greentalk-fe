@@ -110,7 +110,6 @@ export const OPointControlDetailSettingTable = ({
             surveillanceType: row.surveillanceType,
             periodGroupId: Number(row.periodGroupId),
           }),
-        onEdit: () => {},
         onMoveUp: handleMoveUp,
         onMoveDown: handleMoveDown,
         onDelete: (row) => onDelete?.(Number(row.periodGroupId)),
