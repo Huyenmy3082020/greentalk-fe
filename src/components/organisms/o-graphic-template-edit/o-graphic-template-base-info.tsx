@@ -62,6 +62,9 @@ export const OGraphicTemplateBaseInfo = ({ templateId }: { templateId: string })
                       value={field.value}
                       onValueChange={(value) => {
                         field.onChange(value);
+                        if (value === "0") {
+                          trigger(["imageWidth", "imageHeight"]);
+                        }
                         if (watch("imageWidth")) {
                           trigger(["imageWidth"]);
                         }
