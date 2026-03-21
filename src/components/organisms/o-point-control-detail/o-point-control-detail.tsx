@@ -48,21 +48,6 @@ export const OPointControlDetail = () => {
       periodGroupId: 0,
     });
 
-  React.useEffect(() => {
-    if (
-      detailQuery.data?.controlDetailResponseList?.length &&
-      !selectPointControlSetting.controlPointId
-    ) {
-      const firstItem = detailQuery.data.controlDetailResponseList[0];
-      setSelectPointControlSetting({
-        controlPointId: firstItem.controlPointId,
-        controlPointIdBase: firstItem.controlPointIdBase,
-        surveillanceType: firstItem.surveillanceType,
-        periodGroupId: Number(firstItem.periodGroupId),
-      });
-    }
-  }, [detailQuery.data, selectPointControlSetting.controlPointId]);
-
   const monitoringQuery = useControlMonitoringQuery(
     selectPointControlSetting.controlPointIdBase,
     selectPointControlSetting.surveillanceType,
@@ -74,14 +59,14 @@ export const OPointControlDetail = () => {
     useControlDetailMutations(pointId);
 
   const handleDeleteSetting = (periodGroupId: number) => {
-    deleteItemControls({
+    return deleteItemControls({
       controlPointId: Number(pointId),
       periodGroupIds: [periodGroupId],
     });
   };
 
   const handleBulkDeleteSettings = (periodGroupIds: number[]) => {
-    deleteItemControls({
+    return deleteItemControls({
       controlPointId: Number(pointId),
       periodGroupIds,
     });
@@ -93,8 +78,20 @@ export const OPointControlDetail = () => {
   const rows: MInfoCardRow[] = [
     { label: t("pointInfo.id"), value: pointInfo?.pointId.toString() || EMPTY_DATA },
     { label: t("pointInfo.name"), value: pointInfo?.pointName || EMPTY_DATA },
-    { label: t("pointInfo.device"), value: pointInfo?.deviceProductName || EMPTY_DATA },
-    { label: t("pointInfo.measureType"), value: pointInfo?.pointType || EMPTY_DATA },
+    {
+      label: t("pointInfo.device"),
+      value:
+        pointInfo?.deviceProductName && pointInfo?.deviceModelNumber
+          ? pointInfo?.deviceProductName + " " + pointInfo?.deviceModelNumber
+          : EMPTY_DATA,
+    },
+    {
+      label: t("pointInfo.measureType"),
+      value:
+        pointInfo?.pointType && pointInfo?.unitName
+          ? pointInfo?.pointType + " " + "(" + pointInfo?.unitName + ")"
+          : EMPTY_DATA,
+    },
   ];
 
   const handleBackToList = () => {
@@ -112,8 +109,6 @@ export const OPointControlDetail = () => {
           <OPointControlDetailMonitoring
             data={monitoringQuery.data}
             isLoading={monitoringQuery.isLoading}
-            totalCount={9}
-            currentCount={12}
           />
         </div>
       </div>

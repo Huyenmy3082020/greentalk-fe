@@ -35,6 +35,7 @@ export type ControlGroup = {
 export interface ControlSettingRow {
   surveillanceType: number;
   surveillanceName: string;
+  surveillanceTypeName: string;
   controlValue: string;
   controlFlag: boolean;
   periodGroupId: string;
