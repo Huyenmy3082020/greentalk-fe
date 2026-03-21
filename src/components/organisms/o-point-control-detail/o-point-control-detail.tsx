@@ -111,6 +111,7 @@ export const OPointControlDetail = () => {
         <div className="min-w-0 flex-1 overflow-hidden">
           <OPointControlDetailMonitoring
             data={monitoringQuery.data}
+            isLoading={monitoringQuery.isLoading}
             totalCount={9}
             currentCount={12}
           />
@@ -127,6 +128,7 @@ export const OPointControlDetail = () => {
           onConfirmPriority={confirmPriority}
           isDeleting={isDeletingItemControls}
           isConfirmingPriority={isConfirmingPriority}
+          isLoading={detailQuery.isLoading}
           selectPointControlSetting={selectPointControlSetting}
           setSelectPointControlSetting={setSelectPointControlSetting}
         />

@@ -66,6 +66,7 @@ export function getControlSettingColumn({
       ),
       cell: ({ row }) => <Body2>{row.original.surveillanceType || EMPTY_DATA}</Body2>,
       enableColumnFilter: false,
+      enableSorting: false,
       enableHiding: false,
     },
     {
@@ -86,6 +87,7 @@ export function getControlSettingColumn({
         </div>
       ),
       enableColumnFilter: false,
+      enableSorting: false,
       enableHiding: false,
     },
     {
@@ -97,6 +99,7 @@ export function getControlSettingColumn({
       ),
       cell: ({ row }) => <Body2>{row.original.controlValue || EMPTY_DATA}</Body2>,
       enableColumnFilter: false,
+      enableSorting: false,
       enableHiding: false,
     },
     {
