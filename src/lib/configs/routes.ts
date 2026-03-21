@@ -33,7 +33,10 @@ import type { RouteConfig } from "@/types";
 import type { RouteObject } from "react-router";
 
 import { getSurveillanceControlPageTitle } from "@/components/organisms/o-surveillance-control";
-import { getSurveillanceTermPageTitle } from "@/components/organisms/o-surveillance-term-info/o-surveillance-term.helper";
+import {
+  getSurveillanceInfoSettingPageTitle,
+  getSurveillanceTermPageTitle,
+} from "@/components/organisms/o-surveillance-term-info/o-surveillance-term.helper";
 import { getSearchParamValue } from "@/lib/configs/search-params";
 
 // Placeholder component for routes without implementation
@@ -734,15 +737,6 @@ export const dashboardRouteConfig: RouteConfig[] = [
                 component: SurveillanceTermInfoPage,
                 children: [
                   {
-                    id: 99963,
-                    menuId: 999,
-                    title: "",
-                    breadcrumbTitle: "",
-                    path: ROUTES.DASHBOARD.UTILITY.SURVEILLANCE_INFO_SETTING,
-                    showInSidebar: false,
-                    component: SurveillanceInfoSettingPage,
-                  },
-                  {
                     id: 99964,
                     menuId: 999,
                     getTitle: getSurveillanceControlPageTitle,
@@ -752,6 +746,15 @@ export const dashboardRouteConfig: RouteConfig[] = [
                     component: SurveillanceControlSettingPage,
                   },
                 ],
+              },
+              {
+                id: 99963,
+                menuId: 999,
+                getTitle: getSurveillanceInfoSettingPageTitle,
+                breadcrumbTitle: "breadcrumb.utility.surveillanceInfoSetting",
+                path: ROUTES.DASHBOARD.UTILITY.SURVEILLANCE_INFO_SETTING,
+                showInSidebar: false,
+                component: SurveillanceInfoSettingPage,
               },
             ],
           },

@@ -1,0 +1,131 @@
+{
+  "title": {
+    "schedule": "Cài đặt giám sát lịch trình",
+    "analog": "Cài đặt giám sát giới hạn trên/dưới",
+    "demand": "Cài đặt giám sát nhu cầu",
+    "cycle": "Cài đặt giám sát chu kỳ"
+  },
+  "workDay": "Ngày làm việc",
+  "unworkDay": "Ngày không làm việc",
+  "dayOfWeek": {
+    "sun": "CN",
+    "mon": "T2",
+    "tue": "T3",
+    "wed": "T4",
+    "thu": "T5",
+    "fri": "T6",
+    "sat": "T7"
+  },
+  "time": {
+    "start": "Bắt đầu",
+    "end": "Kết thúc",
+    "hour": "Giờ",
+    "minute": "Phút"
+  },
+  "button": {
+    "add": "Thêm",
+    "setting": "Cài đặt",
+    "cancel": "Hủy",
+    "register": "Đăng ký",
+    "delete": "Xóa({{count}})",
+    "edit": "Sửa"
+  },
+  "clock": {
+    "am": "AM",
+    "pm": "PM"
+  },
+  "table": {
+    "time": "Thời gian",
+    "checkbox": "Chọn",
+    "demand": {
+      "targetValue": "Mục tiêu",
+      "noteLight": "Chú ý (nhẹ)",
+      "noteHeavy": "Chú ý (nặng)",
+      "alertLight": "Cảnh báo (nhẹ)",
+      "alertHeavy": "Cảnh báo (nặng)"
+    },
+    "analog": {
+      "upperLimitTrigger": "Ngưỡng trên phát sinh",
+      "upperLimitRestore": "Ngưỡng trên phục hồi",
+      "lowerLimitTrigger": "Ngưỡng dưới phát sinh",
+      "lowerLimitRestore": "Ngưỡng dưới phục hồi"
+    },
+    "schedule": {
+      "inTimeAction": "Nội dung điều khiển\ntrong thời gian",
+      "endTimeAction": "Nội dung điều khiển\nkhi kết thúc",
+      "limitTime": "Thời gian giới hạn"
+    },
+    "cycle": {
+      "cyclePattern": "Mẫu chu kỳ"
+    }
+  },
+  "panel": {
+    "applyTime": "Thời gian áp dụng",
+    "demand": {
+      "title": "Cài đặt giám sát nhu cầu",
+      "targetValue": "Giá trị mục tiêu",
+      "noteLightTrigger": "Chú ý (nhẹ) phát sinh",
+      "noteLightRestore": "Chú ý (nhẹ) phục hồi",
+      "noteHeavyTrigger": "Chú ý (nặng) phát sinh",
+      "noteHeavyRestore": "Chú ý (nặng) phục hồi",
+      "alertLightTrigger": "Cảnh báo (nhẹ) phát sinh",
+      "alertLightRestore": "Cảnh báo (nhẹ) phục hồi",
+      "alertHeavyTrigger": "Cảnh báo (nặng) phát sinh",
+      "alertHeavyRestore": "Cảnh báo (nặng) phục hồi",
+      "noteLightMessage": "Tin nhắn chú ý (nhẹ)",
+      "noteHeavyMessage": "Tin nhắn chú ý (nặng)",
+      "alertLightMessage": "Tin nhắn cảnh báo (nhẹ)",
+      "alertHeavyMessage": "Tin nhắn cảnh báo (nặng)"
+    },
+    "analog": {
+      "title": "Cài đặt giới hạn trên/dưới",
+      "upperLimitTrigger": "Giá trị phát sinh giới hạn trên",
+      "upperLimitRestore": "Giá trị phục hồi giới hạn trên",
+      "lowerLimitTrigger": "Giá trị phát sinh giới hạn dưới",
+      "lowerLimitRestore": "Giá trị phục hồi giới hạn dưới",
+      "upperLimitMessage": "Tin nhắn phát sinh giới hạn trên",
+      "lowerLimitMessage": "Tin nhắn phát sinh giới hạn dưới",
+      "messageTitle": "Tin nhắn phát sinh giới hạn trên/dưới (chung)"
+    },
+    "schedule": {
+      "title": "Cài đặt giám sát lịch trình",
+      "inTimeAction": "Nội dung điều khiển trong thời gian",
+      "endTimeAction": "Nội dung điều khiển khi kết thúc",
+      "limitTime": "Thời gian giới hạn điều khiển liên tục",
+      "minute": "phút",
+      "controlCycle": "Chu kỳ điều khiển"
+    },
+    "cycle": {
+      "title": "Cài đặt giám sát chu kỳ",
+      "cyclePattern": "Mẫu chu kỳ",
+      "selectPattern": "Vui lòng chọn mẫu"
+    }
+  },
+  "validation": {
+    "numericFormat": "Tối đa 6 chữ số nguyên và 4 chữ số thập phân",
+    "message": {
+      "maxLength": "Không được vượt quá {{max}} ký tự",
+      "prohibitChar": "Chứa ký tự không được phép"
+    },
+    "demand": {
+      "targetRequired": "Giá trị mục tiêu là bắt buộc",
+      "atLeastOnePair": "Phải nhập ít nhất một cặp cảnh báo",
+      "triggerGeRestore": "Giá trị phát sinh phải ≥ giá trị phục hồi",
+      "crossLevel": "Mức cao hơn phải có giá trị lớn hơn mức thấp hơn"
+    },
+    "analog": {
+      "atLeastOnePair": "Phải nhập ít nhất một cặp giới hạn (trên hoặc dưới)",
+      "pairRequired": "Cần nhập cả giá trị phát sinh và phục hồi",
+      "upperTriggerGtRestore": "Ngưỡng trên phát sinh phải > ngưỡng trên phục hồi",
+      "lowerTriggerLtRestore": "Ngưỡng dưới phát sinh phải < ngưỡng dưới phục hồi",
+      "upperRestoreGeLowerRestore": "Phục hồi giới hạn trên phải ≥ phục hồi giới hạn dưới"
+    },
+    "schedule": {
+      "atLeastOneAction": "Phải có ít nhất một hành động điều khiển"
+    },
+    "cycle": {
+      "patternRequired": "Vui lòng chọn mẫu chu kỳ"
+    },
+    "timeOverlap": "Khoảng thời gian trùng lặp với mục đã có"
+  }
+}

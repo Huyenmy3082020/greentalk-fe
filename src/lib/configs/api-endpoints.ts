@@ -60,6 +60,10 @@ export const API_ENDPOINTS = {
     GET_DETAIL: (surveillanceId?: string) => `/surveillance/detail/${surveillanceId}`,
     GET_ALERT_HISTORY: `/surveillance/select-alert-info`,
   },
+  SURVEILLANCE_INFO_SETTING: {
+    GET: "/surveillance-info-settings", // Note: This is a placeholder based on user description, backend should implement this
+    SAVE: "/surveillance-info-settings", // Placeholder
+  },
   SURVEILLANCE_TERM: {
     GET_TERM_DETAIL: `/surveillance/term/detail`,
     GET_MONITORING_SPECIAL: `/surveillance/term/receive-special-schedule`,

@@ -37,6 +37,7 @@ import type {
   TrendQueryParams,
   DemandQueryParams,
   OldCycleDemandQueryParams,
+  GetInfoSettingParams,
 } from "@/types";
 import type { AlarmFilterQuery } from "@/types/alarm.type";
 import type {
@@ -126,6 +127,10 @@ export const QUERY_KEYS = {
       ["surveillance-info", "detail", surveillanceId] as const,
     GET_ALERT_HISTORY: (surveillanceId?: string) =>
       ["surveillance-info", "alert", surveillanceId] as const,
+  },
+  SURVEILLANCE_INFO_SETTING: {
+    base: ["surveillance-info-setting"],
+    get: (params: GetInfoSettingParams) => ["surveillance-info-setting", "get", params],
   },
   SURVEILLANCE_TERM: {
     GET_TERM_DETAIL: (params?: SurveillanceTermDetailQueryParams) =>

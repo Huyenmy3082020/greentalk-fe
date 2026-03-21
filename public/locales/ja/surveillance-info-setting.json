@@ -1,0 +1,131 @@
+{
+  "title": {
+    "schedule": "スケジュール監視通常期間設定",
+    "analog": "上下限監視通常期間設定",
+    "demand": "デマンド監視通常期間設定",
+    "cycle": "サイクル監視通常期間設定"
+  },
+  "workDay": "稼動日設定",
+  "unworkDay": "非稼動日設定",
+  "dayOfWeek": {
+    "sun": "日",
+    "mon": "月",
+    "tue": "火",
+    "wed": "水",
+    "thu": "木",
+    "fri": "金",
+    "sat": "土"
+  },
+  "time": {
+    "start": "開始",
+    "end": "終了",
+    "hour": "時",
+    "minute": "分"
+  },
+  "button": {
+    "add": "追加",
+    "setting": "設定",
+    "cancel": "中止",
+    "register": "登録",
+    "delete": "削除({{count}})",
+    "edit": "変更"
+  },
+  "clock": {
+    "am": "AM",
+    "pm": "PM"
+  },
+  "table": {
+    "time": "時刻",
+    "checkbox": "選択",
+    "demand": {
+      "targetValue": "目標値",
+      "noteLight": "注意(軽)",
+      "noteHeavy": "注意(重)",
+      "alertLight": "警報(軽)",
+      "alertHeavy": "警報(重)"
+    },
+    "analog": {
+      "upperLimitTrigger": "上限発生値",
+      "upperLimitRestore": "上限復旧値",
+      "lowerLimitTrigger": "下限発生値",
+      "lowerLimitRestore": "下限復旧値"
+    },
+    "schedule": {
+      "inTimeAction": "時間内\n制御内容",
+      "endTimeAction": "終了時\n制御内容",
+      "limitTime": "制限時間"
+    },
+    "cycle": {
+      "cyclePattern": "サイクルパターン"
+    }
+  },
+  "panel": {
+    "applyTime": "適用時刻",
+    "demand": {
+      "title": "デマンド監視設定",
+      "targetValue": "目標値",
+      "noteLightTrigger": "注意(軽)発生値",
+      "noteLightRestore": "注意(軽)復旧値",
+      "noteHeavyTrigger": "注意(重)発生値",
+      "noteHeavyRestore": "注意(重)復旧値",
+      "alertLightTrigger": "警報(軽)発生値",
+      "alertLightRestore": "警報(軽)復旧値",
+      "alertHeavyTrigger": "警報(重)発生値",
+      "alertHeavyRestore": "警報(重)復旧値",
+      "noteLightMessage": "注意(軽)メッセージ",
+      "noteHeavyMessage": "注意(重)メッセージ",
+      "alertLightMessage": "警報(軽)メッセージ",
+      "alertHeavyMessage": "警報(重)メッセージ"
+    },
+    "analog": {
+      "title": "上下限監視設定",
+      "upperLimitTrigger": "上限発生値",
+      "upperLimitRestore": "上限復旧値",
+      "lowerLimitTrigger": "下限発生値",
+      "lowerLimitRestore": "下限復旧値",
+      "upperLimitMessage": "上限発生時メッセージ",
+      "lowerLimitMessage": "下限発生時メッセージ",
+      "messageTitle": "上限・下限発生時メッセージ(共通)"
+    },
+    "schedule": {
+      "title": "スケジュール監視設定",
+      "inTimeAction": "時間内制御内容",
+      "endTimeAction": "終了時制御内容",
+      "limitTime": "連続制御制限時間",
+      "minute": "分",
+      "controlCycle": "制御サイクル"
+    },
+    "cycle": {
+      "title": "サイクル監視設定",
+      "cyclePattern": "サイクルパターン",
+      "selectPattern": "パターンを選択してください"
+    }
+  },
+  "validation": {
+    "numericFormat": "整数6桁以下、小数4桁以下で入力してください",
+    "message": {
+      "maxLength": "{{max}}文字以下で入力してください",
+      "prohibitChar": "使用できない文字が含まれています"
+    },
+    "demand": {
+      "targetRequired": "目標値は必須です",
+      "atLeastOnePair": "少なくとも1つの警報レベルを入力してください",
+      "triggerGeRestore": "発生値は復旧値以上である必要があります",
+      "crossLevel": "上位レベルの値は下位レベルより大きくなければなりません"
+    },
+    "analog": {
+      "atLeastOnePair": "上限または下限のいずれかを入力してください",
+      "pairRequired": "発生値と復旧値は両方入力してください",
+      "upperTriggerGtRestore": "上限発生値は上限復旧値より大きい必要があります",
+      "lowerTriggerLtRestore": "下限発生値は下限復旧値より小さい必要があります",
+      "upperRestoreGeLowerRestore": "上限復旧値は下限復旧値以上である必要があります"
+    },
+    "schedule": {
+      "atLeastOneAction": "時間内制御または終了時制御のいずれかを入力してください"
+    },
+    "cycle": {
+      "patternRequired": "サイクルパターンを選択してください"
+    },
+    "timeOverlap": "時間帯が重複しています"
+  }
+}
