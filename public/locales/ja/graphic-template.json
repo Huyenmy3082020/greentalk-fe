@@ -16,7 +16,7 @@
     "specify": "指定する",
     "width": "横幅(px)",
     "height": "高さ(px)",
-    "chosenFile": "ファイルの選択",
+    "chosenFile": "ファイル選択",
     "status": {
       "normal": "正常",
       "notice": "軽注意報発生中",

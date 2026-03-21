@@ -6,17 +6,18 @@
   "table": {
     "templateId": "ID",
     "templateName": "Tên template",
-    "updateTime": "Cập nhật lần cuối"
+    "updateTime": "Lần cập nhật gần nhất"
   },
   "templateEdit": {
     "templateId": "ID mẫu",
     "templateName": "Tên biểu mẫu",
     "imageSize": "Kích thước ảnh",
     "doNotSpecify": "Không chỉ định",
+
     "specify": "Chỉ định",
     "width": "Chiều rộng(px)",
     "height": "Chiều cao(px)",
-    "chosenFile": "Tệp đã chọn",
+    "chosenFile": "Chọn tệp",
     "status": {
       "normal": "Bình thường",
       "notice": "Chú ý",
@@ -29,7 +30,7 @@
       "starting": "Đang khởi động"
     },
     "undo": "Hoàn tác",
-    "uploadEmpty": "Chưa có tệp nào được chọn",
+    "uploadEmpty": "Không có tệp nào được chọn",
     "validation": {
       "templateNameRequired": "Tên biểu mẫu là bắt buộc",
       "templateNameMaxLength": "Tên biểu mẫu không vượt quá 60 ký tự",

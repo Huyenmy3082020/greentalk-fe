@@ -115,7 +115,7 @@ export const OGraphicTemplateImageUploadField = <T extends ImageTemplateFieldKey
   }, []);
 
   return (
-    <OGraphicTemplateFormRow label={label} showDivider={showDivider}>
+    <OGraphicTemplateFormRow classNameLabel="max-w-[200px]" label={label} showDivider={showDivider}>
       <div className="flex justify-between items-center  gap-4">
         {/* File select */}
         <div className="flex-1  min-w-0">
