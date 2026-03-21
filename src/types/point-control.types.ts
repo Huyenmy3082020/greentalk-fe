@@ -35,6 +35,7 @@ export type ControlGroup = {
 export interface ControlSettingRow {
   surveillanceType: number;
   surveillanceName: string;
+  surveillanceTypeName: string;
   controlValue: string;
   controlFlag: boolean;
   periodGroupId: string;
@@ -79,3 +80,10 @@ export interface ControlDetailPoint {
 export type ControlListPointQuery = {
   groupId: string;
 };
+
+export interface ISelectPointControlSetting {
+  controlPointId: string;
+  controlPointIdBase: number;
+  surveillanceType: number;
+  periodGroupId: number;
+}

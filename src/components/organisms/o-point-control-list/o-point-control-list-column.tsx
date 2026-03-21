@@ -21,6 +21,11 @@ export function getOPointControlListColumn({
       size: 120,
       minSize: 120,
       header: ({ column }) => <ATableColumnHeader column={column} label={t("pointId")} />,
+      sortingFn: (rowA, rowB, columnId) => {
+        const valA = Number(rowA.getValue(columnId)) || 0;
+        const valB = Number(rowB.getValue(columnId)) || 0;
+        return valA - valB;
+      },
       enableColumnFilter: false,
       enableHiding: false,
     },

@@ -7,8 +7,9 @@ import { OPointControlDetailMonitoring } from "./o-point-control-detail-monitori
 import { OPointControlDetailSettingTable } from "./o-point-control-detail-setting-table";
 
 import type { MInfoCardRow } from "@/components/molecules/m-info-card";
+import type { ISelectPointControlSetting } from "@/types";
 
-import { Button } from "@/components/ui/button";
+import { AButton } from "@/components/atoms/a-button";
 import { ROUTES } from "@/lib/configs";
 import { EMPTY_DATA } from "@/lib/constants";
 import {
@@ -16,13 +17,6 @@ import {
   useControlDetailQuery,
   useControlMonitoringQuery,
 } from "@/services/hooks";
-
-export interface ISelectPointControlSetting {
-  controlPointId: string;
-  controlPointIdBase: number;
-  surveillanceType: number;
-  periodGroupId: number;
-}
 
 /**
  * Description: Main container for the Control Detail Screen (制御詳細画面).
@@ -48,21 +42,6 @@ export const OPointControlDetail = () => {
       periodGroupId: 0,
     });
 
-  React.useEffect(() => {
-    if (
-      detailQuery.data?.controlDetailResponseList?.length &&
-      !selectPointControlSetting.controlPointId
-    ) {
-      const firstItem = detailQuery.data.controlDetailResponseList[0];
-      setSelectPointControlSetting({
-        controlPointId: firstItem.controlPointId,
-        controlPointIdBase: firstItem.controlPointIdBase,
-        surveillanceType: firstItem.surveillanceType,
-        periodGroupId: Number(firstItem.periodGroupId),
-      });
-    }
-  }, [detailQuery.data, selectPointControlSetting.controlPointId]);
-
   const monitoringQuery = useControlMonitoringQuery(
     selectPointControlSetting.controlPointIdBase,
     selectPointControlSetting.surveillanceType,
@@ -74,14 +53,14 @@ export const OPointControlDetail = () => {
     useControlDetailMutations(pointId);
 
   const handleDeleteSetting = (periodGroupId: number) => {
-    deleteItemControls({
+    return deleteItemControls({
       controlPointId: Number(pointId),
       periodGroupIds: [periodGroupId],
     });
   };
 
   const handleBulkDeleteSettings = (periodGroupIds: number[]) => {
-    deleteItemControls({
+    return deleteItemControls({
       controlPointId: Number(pointId),
       periodGroupIds,
     });
@@ -93,8 +72,18 @@ export const OPointControlDetail = () => {
   const rows: MInfoCardRow[] = [
     { label: t("pointInfo.id"), value: pointInfo?.pointId.toString() || EMPTY_DATA },
     { label: t("pointInfo.name"), value: pointInfo?.pointName || EMPTY_DATA },
-    { label: t("pointInfo.device"), value: pointInfo?.deviceProductName || EMPTY_DATA },
-    { label: t("pointInfo.measureType"), value: pointInfo?.pointType || EMPTY_DATA },
+    {
+      label: t("pointInfo.device"),
+      value: pointInfo?.deviceProductName
+        ? pointInfo?.deviceProductName + " " + "( " + pointInfo?.deviceModelNumber + " )"
+        : EMPTY_DATA,
+    },
+    {
+      label: t("pointInfo.measureType"),
+      value: pointInfo?.pointType
+        ? pointInfo?.pointType + " " + "(" + pointInfo?.unitName + ")"
+        : EMPTY_DATA,
+    },
   ];
 
   const handleBackToList = () => {
@@ -111,8 +100,8 @@ export const OPointControlDetail = () => {
         <div className="min-w-0 flex-1 overflow-hidden">
           <OPointControlDetailMonitoring
             data={monitoringQuery.data}
-            totalCount={9}
-            currentCount={12}
+            isLoading={monitoringQuery.isLoading}
+            surveillanceType={selectPointControlSetting.surveillanceType}
           />
         </div>
       </div>
@@ -127,6 +116,7 @@ export const OPointControlDetail = () => {
           onConfirmPriority={confirmPriority}
           isDeleting={isDeletingItemControls}
           isConfirmingPriority={isConfirmingPriority}
+          isLoading={detailQuery.isLoading}
           selectPointControlSetting={selectPointControlSetting}
           setSelectPointControlSetting={setSelectPointControlSetting}
         />
@@ -134,9 +124,9 @@ export const OPointControlDetail = () => {
 
       {/* Footer: Back to list button */}
       <div className="flex justify-end">
-        <Button variant="outline" onClick={handleBackToList}>
+        <AButton variant="outline" onClick={handleBackToList}>
           {t("backToList")}
-        </Button>
+        </AButton>
       </div>
     </div>
   );

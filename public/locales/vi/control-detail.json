@@ -23,7 +23,8 @@
     "monitorType": "Phân loại giám sát",
     "monitorName": "Tên giám sát",
     "controlContent": "Nội dung điều khiển",
-    "priority": "Độ ưu tiên"
+    "priority": "Độ ưu tiên",
+    "cannotDeleteSurveillanceType": "Chức năng theo dõi lịch trình và theo dõi chu kỳ không thể bị xóa."
   },
   "backToList": "Quay lại danh sách"
 }

@@ -1,4 +1,5 @@
 import { ArrowDownIcon, ArrowUpIcon, SquarePenIcon, Trash2Icon } from "lucide-react";
+import { Link } from "react-router";
 
 import type { ControlSettingRow } from "@/types";
 import type { ColumnDef } from "@tanstack/react-table";
@@ -7,6 +8,7 @@ import type { TFunction } from "i18next";
 import { AButton } from "@/components/atoms/a-button";
 import { ATableColumnHeader } from "@/components/atoms/a-table";
 import { Body2 } from "@/components/atoms/a-typography";
+import { ROUTES, serializeUrl } from "@/lib/configs";
 import { EMPTY_DATA } from "@/lib/constants";
 
 interface GetControlSettingColumnProps {
@@ -14,7 +16,6 @@ interface GetControlSettingColumnProps {
   totalRows: number;
   isSelected?: (row: ControlSettingRow) => boolean;
   onSelect?: (row: ControlSettingRow) => void;
-  onEdit?: (row: ControlSettingRow) => void;
   onMoveUp?: (row: ControlSettingRow) => void;
   onMoveDown?: (row: ControlSettingRow) => void;
   onDelete?: (row: ControlSettingRow) => void;
@@ -32,7 +33,6 @@ export function getControlSettingColumn({
   totalRows,
   isSelected,
   onSelect,
-  onEdit,
   onMoveUp,
   onMoveDown,
   onDelete,
@@ -64,8 +64,9 @@ export function getControlSettingColumn({
       header: ({ column }) => (
         <ATableColumnHeader column={column} label={t("settingList.monitorType")} />
       ),
-      cell: ({ row }) => <Body2>{row.original.surveillanceType || EMPTY_DATA}</Body2>,
+      cell: ({ row }) => <Body2>{row.original.surveillanceTypeName || EMPTY_DATA}</Body2>,
       enableColumnFilter: false,
+      enableSorting: false,
       enableHiding: false,
     },
     {
@@ -75,17 +76,24 @@ export function getControlSettingColumn({
       header: ({ column }) => (
         <ATableColumnHeader column={column} label={t("settingList.monitorName")} />
       ),
-      cell: ({ row }) => (
-        <div className="flex items-center justify-between gap-2">
-          <Body2>{row.original.surveillanceName || EMPTY_DATA}</Body2>
-          {onEdit && (
-            <AButton variant="ghost" size="icon-sm" onClick={() => onEdit(row.original)}>
-              <SquarePenIcon className="size-4 text-primary" />
-            </AButton>
-          )}
-        </div>
-      ),
+      cell: ({ row }) => {
+        const { controlPointId } = row.original;
+
+        return (
+          <div className="flex items-center justify-between gap-2">
+            <Body2>{row.original.surveillanceName || EMPTY_DATA}</Body2>
+            <Link
+              to={serializeUrl(ROUTES.DASHBOARD.UTILITY.SURVEILLANCE_INFO_DETAIL, {
+                pid: controlPointId,
+              })}
+            >
+              <SquarePenIcon className="size-5 text-primary" />
+            </Link>
+          </div>
+        );
+      },
       enableColumnFilter: false,
+      enableSorting: false,
       enableHiding: false,
     },
     {
@@ -97,6 +105,7 @@ export function getControlSettingColumn({
       ),
       cell: ({ row }) => <Body2>{row.original.controlValue || EMPTY_DATA}</Body2>,
       enableColumnFilter: false,
+      enableSorting: false,
       enableHiding: false,
     },
     {

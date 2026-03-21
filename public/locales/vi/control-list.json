@@ -1,7 +1,7 @@
 {
   "pointName": "Tên điểm",
   "surveillance": "Giám sát hoạt động",
-  "controlValue": "Giá trị điều khiển",
+  "controlValue": "Điều khiển hoạt động",
   "pointType": "Loại điểm",
   "pointId": "ID điểm",
   "filter": "Lọc",

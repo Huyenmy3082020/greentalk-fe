@@ -80,7 +80,7 @@
     },
     "control": {
       "root": "Control",
-      "settings": "Control Settings",
+      "settings": "Control settings",
       "settingsPopup": "Individual Control Settings"
     },
     "solarViewR": {
@@ -100,7 +100,7 @@
       "pointGroupSettings": "Point Group Settings",
       "pointGroupCreate": "Point Group Registration",
       "userSettings": "User Settings",
-      "monitoringControlSettings": "Control Settings",
+      "monitoringControlSettings": "Surveillance Control",
       "databaseConstruction": "Database Construction",
       "controlListDetail": "Control List Detail",
       "userUpdate": "User Update",
@@ -158,7 +158,7 @@
     },
     "control": {
       "root": "Control",
-      "settings": "Control Settings"
+      "settings": "Surveillance Control"
     },
     "solarViewR": {
       "root": "SolarView®",
@@ -184,7 +184,7 @@
       "cyclePatternCreate": "Cycle Pattern Registration",
       "cyclePatternEdit": "Cycle Pattern Update",
       "deviceEdit": "Device Update",
-      "monitoringControlSettings": "Control Settings",
+      "monitoringControlSettings": "Control List",
       "controlListDetail": "Control Info Details",
       "databaseConstruction": "Database Construction",
       "userCreate": "User Registration",

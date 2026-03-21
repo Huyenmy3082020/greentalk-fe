@@ -4,40 +4,108 @@ import { useTranslation } from "react-i18next";
 import type { ControlMonitoringRow, ControlMonitoringSetting } from "@/types";
 import type { ColumnDef } from "@tanstack/react-table";
 
+import { ALoading } from "@/components/atoms/a-loading";
 import { ATable, ATableColumnHeader } from "@/components/atoms/a-table";
 import { Body2, H6 } from "@/components/atoms/a-typography";
 import { useTable } from "@/hooks/use-table";
 import { EMPTY_DATA } from "@/lib/constants";
 
-/**
- * Description: Maps header keys (col2-col5) to their corresponding data accessor keys.
- */
-const HEADER_ACCESSOR_MAP: Record<string, keyof ControlMonitoringRow> = {
-  col2: "alertValue1",
-  col3: "alertRestorationValue1",
-  col4: "alertValue2",
-  col5: "alertRestorationValue2",
-};
-
 interface OPointControlDetailMonitoringProps {
   data: ControlMonitoringSetting[];
-  totalCount?: number;
-  currentCount?: number;
+  surveillanceType: number;
+  isLoading: boolean;
 }
 
 /**
+ * Description: Builds time column (col1) shared across all surveillance types.
+ * @param {string} headerLabel - The header label from backend.
+ * @returns {ColumnDef<ControlMonitoringRow>} - Time range column definition.
+ */
+const buildTimeColumn = (headerLabel: string): ColumnDef<ControlMonitoringRow> => ({
+  id: "timeRange",
+  minSize: 160,
+  header: ({ column }) => <ATableColumnHeader column={column} label={headerLabel} />,
+  cell: ({ row }) => (
+    <Body2 className="text-foreground">
+      {row.original.timeStart && row.original.timeEnd
+        ? `${row.original.timeStart}～${row.original.timeEnd}`
+        : EMPTY_DATA}
+    </Body2>
+  ),
+  enableColumnFilter: false,
+  enableSorting: false,
+  enableHiding: false,
+});
+
+/**
+ * Description: Builds a single-value data column.
+ * @param {string} id - Unique column id.
+ * @param {string} headerLabel - The header label from backend.
+ * @param {keyof ControlMonitoringRow} field - The data field to display.
+ * @returns {ColumnDef<ControlMonitoringRow>} - Single-value column definition.
+ */
+const buildSingleValueColumn = (
+  id: string,
+  headerLabel: string,
+  field: keyof ControlMonitoringRow,
+): ColumnDef<ControlMonitoringRow> => ({
+  id,
+  minSize: 100,
+  header: ({ column }) => <ATableColumnHeader column={column} label={headerLabel} />,
+  cell: ({ row }) => <Body2 className="text-foreground">{row.original[field] || EMPTY_DATA}</Body2>,
+  enableColumnFilter: false,
+  enableSorting: false,
+  enableHiding: false,
+});
+
+/**
+ * Description: Builds a concatenated-value data column (value / restorationValue).
+ * @param {string} id - Unique column id.
+ * @param {string} headerLabel - The header label from backend.
+ * @param {keyof ControlMonitoringRow} valueField - The alert value field.
+ * @param {keyof ControlMonitoringRow} restorationField - The restoration value field.
+ * @returns {ColumnDef<ControlMonitoringRow>} - Concatenated column definition.
+ */
+const buildConcatenatedColumn = (
+  id: string,
+  headerLabel: string,
+  valueField: keyof ControlMonitoringRow,
+  restorationField: keyof ControlMonitoringRow,
+): ColumnDef<ControlMonitoringRow> => ({
+  id,
+  minSize: 100,
+  header: ({ column }) => <ATableColumnHeader column={column} label={headerLabel} />,
+  cell: ({ row }) => {
+    const val = row.original[valueField];
+    const rest = row.original[restorationField];
+    const display = val || rest ? `${val || EMPTY_DATA} / ${rest || EMPTY_DATA}` : EMPTY_DATA;
+    return <Body2 className="text-foreground">{display}</Body2>;
+  },
+  enableColumnFilter: false,
+  enableSorting: false,
+  enableHiding: false,
+});
+
+/**
  * Description: Section 2 — Monitoring Control Information table (監視制御情報).
- * Renders dynamic columns based on the header object from backend.
- * Only columns with non-null header values are displayed.
- * @param {OPointControlDetailMonitoringProps} props - Component props containing monitoring data and counts.
+ * Renders dynamic columns based on surveillanceType:
+ * - Type 1 (Threshold): 5 columns with direct field mapping
+ * - Type 2 (Demand): 5 columns with concatenated value/restoration pairs
+ * - Type 3/4 (Schedule/Cycle): 3 columns
+ * @param {OPointControlDetailMonitoringProps} props - Component props.
  * @returns {JSX.Element} - The rendered monitoring control information table.
  */
 export const OPointControlDetailMonitoring = ({
   data,
-  totalCount = 0,
-  currentCount = 0,
+  surveillanceType,
+  isLoading,
 }: OPointControlDetailMonitoringProps) => {
   const { t } = useTranslation("control-detail");
+
+  const currentDate = React.useMemo(() => {
+    const today = new Date();
+    return `${String(today.getMonth() + 1).padStart(2, "0")}/${String(today.getDate()).padStart(2, "0")}`;
+  }, []);
 
   const hasData = data.length > 0;
   const dataHeader = hasData ? data[0].header : null;
@@ -46,41 +114,47 @@ export const OPointControlDetailMonitoring = ({
   const columns = React.useMemo<ColumnDef<ControlMonitoringRow>[]>(() => {
     const result: ColumnDef<ControlMonitoringRow>[] = [];
 
-    if (dataHeader?.col1) {
-      result.push({
-        accessorKey: "timeRange",
-        minSize: 160,
-        header: ({ column }) => <ATableColumnHeader column={column} label={dataHeader.col1} />,
-        cell: ({ row }) => (
-          <Body2 className="text-foreground">
-            {row.original.timeStart && row.original.timeEnd
-              ? `${row.original.timeStart} - ${row.original.timeEnd}`
-              : EMPTY_DATA}
-          </Body2>
-        ),
-        enableColumnFilter: false,
-        enableHiding: false,
-      });
-    }
+    if (!dataHeader?.col1) return result;
+    result.push(buildTimeColumn(dataHeader.col1));
 
-    for (const [colKey, accessorKey] of Object.entries(HEADER_ACCESSOR_MAP)) {
-      const headerLabel = dataHeader?.[colKey as keyof typeof dataHeader];
-      if (!headerLabel) continue;
-
-      result.push({
-        accessorKey,
-        minSize: 100,
-        header: ({ column }) => <ATableColumnHeader column={column} label={headerLabel} />,
-        cell: ({ row }) => (
-          <Body2 className="text-foreground">{row.original[accessorKey] || EMPTY_DATA}</Body2>
-        ),
-        enableColumnFilter: false,
-        enableHiding: false,
-      });
+    if (surveillanceType === 1) {
+      /** Type 1 - Threshold: 5 columns, each maps to a single field */
+      if (dataHeader.col2)
+        result.push(buildSingleValueColumn("col2", dataHeader.col2, "alertValue1"));
+      if (dataHeader.col3)
+        result.push(buildSingleValueColumn("col3", dataHeader.col3, "alertRestorationValue1"));
+      if (dataHeader.col4)
+        result.push(buildSingleValueColumn("col4", dataHeader.col4, "alertValue2"));
+      if (dataHeader.col5)
+        result.push(buildSingleValueColumn("col5", dataHeader.col5, "alertRestorationValue2"));
+    } else if (surveillanceType === 2) {
+      /** Type 2 - Demand: 5 columns, each concatenates value / restoration */
+      if (dataHeader.col2)
+        result.push(
+          buildConcatenatedColumn("col2", dataHeader.col2, "alertValue1", "alertRestorationValue1"),
+        );
+      if (dataHeader.col3)
+        result.push(
+          buildConcatenatedColumn("col3", dataHeader.col3, "alertValue2", "alertRestorationValue2"),
+        );
+      if (dataHeader.col4)
+        result.push(
+          buildConcatenatedColumn("col4", dataHeader.col4, "alertValue3", "alertRestorationValue3"),
+        );
+      if (dataHeader.col5)
+        result.push(
+          buildConcatenatedColumn("col5", dataHeader.col5, "alertValue4", "alertRestorationValue4"),
+        );
+    } else {
+      /** Type 3/4 - Schedule/Cycle: 3 columns */
+      if (dataHeader.col2)
+        result.push(buildSingleValueColumn("col2", dataHeader.col2, "alertValue1"));
+      if (dataHeader.col3)
+        result.push(buildSingleValueColumn("col3", dataHeader.col3, "alertRestorationValue1"));
     }
 
     return result;
-  }, [dataHeader]);
+  }, [dataHeader, surveillanceType]);
 
   const { table } = useTable<ControlMonitoringRow>({
     data: dataRows,
@@ -98,19 +172,20 @@ export const OPointControlDetailMonitoring = ({
     <div className="flex flex-1 flex-col gap-2 max-h-[250px] h-full min-h-0">
       <div className="flex items-center justify-between gap-2 shrink-0">
         <H6 className="text-slate-900">{t("monitoring.title")}</H6>
-        {hasData && (
-          <H6 className="text-slate-900">
-            {currentCount}/{totalCount}
-          </H6>
-        )}
+        <H6 className="text-slate-900">{currentDate}</H6>
       </div>
 
       {hasData ? (
         <ATable
           table={table}
           withPagination={false}
+          isLoading={isLoading}
           classNames={{ container: "min-h-0 3xl:min-h-0 flex-1" }}
         />
+      ) : isLoading ? (
+        <div className="flex items-center justify-center" style={{ height: 250 }}>
+          <ALoading className="size-8" />
+        </div>
       ) : (
         <div className="flex flex-1 items-center justify-center rounded-2xl bg-white p-8">
           <Body2 className="text-secondary-foreground">{t("monitoring.empty")}</Body2>
