@@ -36,6 +36,9 @@ export const OSurveillanceControlTable = ({
   const [searchParams] = useSearchParams();
   const [isDeleteControl, setIsDeleteControl] = useState(false);
   const navigate = useNavigate();
+  const { isRegisterControlSetting, registerControlSettingMutation } =
+    useSurveillanceControlMutations();
+
   const handleDirectRoute = () => {
     const urlSurveillanceTermInfo = {
       pid: searchParams.get("pid") ?? "",
@@ -154,8 +157,7 @@ export const OSurveillanceControlTable = ({
         : responseData?.notWorkList) || [],
     [peropdBaseFlag, responseData],
   );
-  const { isRegisterControlSetting, registerControlSettingMutation } =
-    useSurveillanceControlMutations();
+
   const { table } = useTable<SurveillanceControlRow>({
     data: tableData,
     columns: columns,
@@ -177,7 +179,7 @@ export const OSurveillanceControlTable = ({
     try {
       const res = await registerControlSettingMutation(responseData);
       if (res) {
-        // handleDirectRoute();
+        handleDirectRoute();
       }
     } catch (e) {
       console.log(e);

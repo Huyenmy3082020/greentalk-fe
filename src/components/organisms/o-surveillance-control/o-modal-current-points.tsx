@@ -83,7 +83,7 @@ export const OModalCurrentPoints = ({
           className="text-red-500 h-9 border-red-500  hover:text-red-500"
           onClick={onDelete}
         >
-          {t("button.exclusion")}
+          {t("actions.exclusion")}
         </AButton>
       </div>
     </div>

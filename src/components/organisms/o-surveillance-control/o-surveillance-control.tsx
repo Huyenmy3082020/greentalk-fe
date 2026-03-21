@@ -44,7 +44,6 @@ export const OSurveillanceControl = () => {
     surveillanceControlParams,
     !!surveillanceControlParams,
   );
-  console.log("dataSurveillanceControl", dataSurveillanceControl);
   React.useEffect(() => {
     if (dataSurveillanceControl) {
       setResponseData(dataSurveillanceControl);
