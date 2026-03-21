@@ -68,6 +68,11 @@ export const API_ENDPOINTS = {
     DELETE_MONITORING: "/surveillance/term/delete",
     CHECK_REGISTER_PERIOD: "/surveillance/term/register-validate",
   },
+  SURVEILLANCE_CONTROL: {
+    GET_LIST: "/surveillance/surveillance-control/list",
+    DELETE: (surveillanceId: string) => `/surveillance/delete/${surveillanceId}`,
+    REGISTER: "/surveillance/surveillance-control/regist",
+  },
   USER: {
     GET_LIST: "/user/search",
     GET_DETAIL: (id: string) => `/user/detail/${id}`,

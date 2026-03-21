@@ -1,0 +1,89 @@
+{
+  "workingDays": "稼動日設定",
+  "nonWorkingDays": "非稼動日設定",
+  "days": {
+    "mon": "月",
+    "tue": "火",
+    "wed": "水",
+    "thu": "木",
+    "fri": "金",
+    "sat": "土",
+    "sun": "日"
+  },
+  "table": {
+    "periodTime": "時刻",
+    "demandDesiredValue": "目標値",
+    "control": "制御",
+    "alertLevelName100_0": "軽注意報発生値",
+    "alertLevelName100_1": "軽注意報復旧値",
+    "alertLevelName200_0": "重注意報発生値",
+    "alertLevelName200_1": "重注意報復旧値",
+    "alertLevelName300_0": "軽警報発生値",
+    "alertLevelName300_1": "軽警報復旧値",
+    "alertLevelName400_0": "重警報発生値",
+    "alertLevelName400_1": "重警報復旧値",
+
+    "upperLimitOccurrence": "上限発生値",
+    "upperLimitRestoration": "上限復旧値",
+    "lowerLimitOccurrence": "下限発生値",
+    "lowerLimitRestoration": "下限復旧値",
+    "controlEmpty": "なし"
+  },
+  "actions": {
+    "deleteControl": "制御削除",
+    "exclusion": "除外",
+    "addControl": "せいぎょついか"
+  },
+  "modal": {
+    "title": "制御設定",
+    "selectionTargetTitle": "監視対象",
+    "selectionSurveillanceTitle": "制御一覧",
+    "selectionPointTitle": "制御ポイント一覧",
+    "selectionControlTitle": "制御内容",
+    "pointGroupTitle": "グループ",
+    "pointName": "ポイント名",
+    "surveillanceType": "監視種別",
+    "periodBase": "期間種別",
+    "periodTime": "時刻",
+    "alertType": "警報種別",
+    "alertValue": "発生値",
+    "alertRestorationValue": "復旧値",
+    "keepTimeLabel": "信号出力保持期間",
+    "limitTimeLabel": "連続制御制限時間",
+
+    "alertLevelName100": "軽注意報",
+    "alertLevelName200": "重注意報",
+    "alertLevelName300": "軽警報",
+    "alertLevelName400": "重警報",
+    "upperLimit": "上限",
+    "lowerLimit": "下限",
+    "occurrence": "発生",
+    "restoration": "復旧",
+
+    "demandSurveillance": "デマンド監視",
+    "limitSurveillance": "上下限監視",
+    "periodBaseNormal": "通常稼働",
+    "periodBaseSpecial": "特別稼働",
+
+    "table0": {
+      "id": "ID",
+      "pointName": "制御ポイント名称",
+      "pointType": "制御ポイント種別",
+      "pointValue": "制御内容",
+      "keepTime": "信号出力保持期間",
+      "limitTime": "連続制御制限時間"
+    },
+    "table1": {
+      "id": "ID",
+      "pointName": "制御ポイント名称",
+      "pointType": "制御ポイント種別"
+    }
+  },
+  "label": {
+    "workSchedule": "稼働日設定",
+    "unworkSchedule": "非稼働日設定"
+  },
+  "message": {
+    "noRowSelected": "除外する制御を選択してください"
+  }
+}

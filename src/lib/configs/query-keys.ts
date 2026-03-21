@@ -33,6 +33,7 @@ import type {
   SurveillanceTermDetailQueryParams,
   ControlListPointQuery,
   GetSurveillanceTermMonitoringSpecialParams,
+  SurveillanceControlListParams,
 } from "@/types";
 import type { AlarmFilterQuery } from "@/types/alarm.type";
 import type {
@@ -128,6 +129,10 @@ export const QUERY_KEYS = {
       ["surveillance-info", "term", "detail", { ...params }] as const,
     GET_MONITORING_SPECIAL: (params?: GetSurveillanceTermMonitoringSpecialParams) =>
       ["surveillance-info", "term", "monitoring-special", { ...params }] as const,
+  },
+  SURVEILLANCE_CONTROL: {
+    GET_LIST: (payload?: SurveillanceControlListParams) =>
+      ["surveillance-control", "lists", { ...payload }] as const,
   },
   USER: {
     LIST: (filter?: UserFilter) => ["user", "list", { ...filter }] as const,

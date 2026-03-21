@@ -1,0 +1,232 @@
+import React, { useCallback, useState } from "react";
+import { useTranslation } from "react-i18next";
+import { createSearchParams, useNavigate, useSearchParams } from "react-router";
+
+import { getSurveillanceControlColumns } from "./o-surveillance-control-columns";
+import { PERIOPD_BASE_FLAG, type PeropdBaseFlagType } from "./o-surveillance-control-default";
+
+import type {
+  OnCellClickSurveillanceControlRow,
+  SurveillanceControlResponse,
+  SurveillanceControlRow,
+} from "@/types";
+import type { ColumnDef } from "@tanstack/react-table";
+
+import { AButton } from "@/components/atoms/a-button";
+import { ATable } from "@/components/atoms/a-table";
+import { useTable } from "@/hooks";
+import { ROUTES } from "@/lib/configs";
+import { notification } from "@/lib/notification";
+import { useSurveillanceControlMutations } from "@/services/hooks/use-surveillance-control";
+
+export const OSurveillanceControlTable = ({
+  responseData,
+  peropdBaseFlag,
+  isLoading,
+  onCellClick,
+  setResponseData,
+}: {
+  responseData: SurveillanceControlResponse;
+  peropdBaseFlag: PeropdBaseFlagType;
+  isLoading: boolean;
+  onCellClick: OnCellClickSurveillanceControlRow;
+  setResponseData: React.Dispatch<React.SetStateAction<SurveillanceControlResponse | undefined>>;
+}) => {
+  const { t } = useTranslation("surveillance-control");
+  const [searchParams] = useSearchParams();
+  const [isDeleteControl, setIsDeleteControl] = useState(false);
+  const navigate = useNavigate();
+  const handleDirectRoute = () => {
+    const urlSurveillanceTermInfo = {
+      pid: searchParams.get("pid") ?? "",
+      suType: searchParams.get("suType") ?? "",
+      pgid: searchParams.get("pgid") ?? "",
+    };
+    if (isDeleteControl) {
+      navigate({
+        pathname: ROUTES.DASHBOARD.UTILITY.SURVEILLANCE_INFO_DETAIL,
+        search: createSearchParams(urlSurveillanceTermInfo).toString(),
+      });
+      return;
+    }
+    navigate({
+      pathname: ROUTES.DASHBOARD.UTILITY.SURVEILLANCE_TERM_INFO,
+      search: createSearchParams(urlSurveillanceTermInfo).toString(),
+    });
+  };
+
+  const handleExclusion = useCallback(
+    (selectedRows: SurveillanceControlRow[]) => {
+      // 1. Không có hàng nào được chọn
+      if (selectedRows.length === 0) {
+        notification.error(t("message.noRowSelected"));
+        return;
+      }
+      setIsDeleteControl(true);
+      // 2. Kiểm tra quyền từng hàng
+      for (const row of selectedRows) {
+        if (row.isEdit === "0") {
+          let noAuthPointName = "";
+
+          outer: for (let li = 0; li < row.ctlPointAuths.length; li++) {
+            const level = row.ctlPointAuths[li];
+            for (let ti = 0; ti < level.length; ti++) {
+              const auths = level[ti].split(",");
+              const authIdx = auths.findIndex((a) => a === "0");
+              if (authIdx !== -1) {
+                const names = row.ctlPointNames[li]?.[ti]?.split(",") ?? [];
+                noAuthPointName = names[authIdx] ?? "";
+                break outer;
+              }
+            }
+          }
+
+          notification.error(
+            t("message.noAuthPoint", {
+              periodTime: row.periodTime,
+              pointName: noAuthPointName,
+            }),
+          );
+          return;
+        }
+      }
+
+      // 3. Có quyền → clear dữ liệu
+      const levelCount = responseData?.surveillanceType === 1 ? 4 : 2;
+
+      const emptyPair = ["", ""] as [string, string];
+      const emptyLevel = Array.from({ length: levelCount }, () => emptyPair) as [string, string][];
+      const emptyControls = Array.from(
+        { length: levelCount },
+        () => [[], []] as [string[], string[]],
+      ) as [string[], string[]][];
+
+      const clearRow = (row: SurveillanceControlRow): SurveillanceControlRow => ({
+        ...row,
+        alertLevelControls: emptyControls,
+        ctlSurveillanceIds: emptyLevel,
+        ctlPointIds: emptyLevel,
+        ctlPointNames: emptyLevel,
+        ctlPointTypes: emptyLevel,
+        ctlPointValues: emptyLevel,
+        ctlPointRealTypes: emptyLevel,
+        ctlPointRealValues: emptyLevel,
+        ctlPointUnitNames: emptyLevel,
+        ctlPointAuths: emptyLevel,
+        ctlKeepTimes: emptyLevel,
+        ctlLimitTimes: emptyLevel,
+      });
+
+      const selectedPeriodIds = new Set(selectedRows.map((r) => r.periodId));
+
+      const updateList = (list: SurveillanceControlRow[]) =>
+        list.map((row) => (selectedPeriodIds.has(row.periodId) ? clearRow(row) : row));
+
+      setResponseData((prev) => {
+        if (!prev) return prev;
+        return {
+          ...prev,
+          workList:
+            peropdBaseFlag === PERIOPD_BASE_FLAG.WORK ? updateList(prev.workList) : prev.workList,
+          notWorkList:
+            peropdBaseFlag === PERIOPD_BASE_FLAG.NOT_WORK
+              ? updateList(prev.notWorkList)
+              : prev.notWorkList,
+        };
+      });
+    },
+    [t, responseData?.surveillanceType, peropdBaseFlag, setResponseData],
+  );
+  const columns = React.useMemo<ColumnDef<SurveillanceControlRow>[]>(
+    () =>
+      getSurveillanceControlColumns({
+        t,
+        onExclusion: handleExclusion,
+        onCellClick,
+        surveillanceType: responseData?.surveillanceType,
+      }),
+    [t, onCellClick, responseData, handleExclusion],
+  );
+  const tableData = React.useMemo(
+    () =>
+      (peropdBaseFlag === PERIOPD_BASE_FLAG.WORK
+        ? responseData?.workList
+        : responseData?.notWorkList) || [],
+    [peropdBaseFlag, responseData],
+  );
+  const { isRegisterControlSetting, registerControlSettingMutation } =
+    useSurveillanceControlMutations();
+  const { table } = useTable<SurveillanceControlRow>({
+    data: tableData,
+    columns: columns,
+    pageCount: 1,
+    getRowId: (row, index) =>
+      String(row?.periodId ? `${row?.periodId}-${index}` : `${row?.periodId}-${index}`),
+    shallow: false,
+    clearOnDefault: true,
+    enableRowSelection: true,
+    throttleMs: Infinity,
+    queryKeys: {
+      sort:
+        peropdBaseFlag === PERIOPD_BASE_FLAG.WORK
+          ? "surveillance-control-work"
+          : "surveillance-control-not-work",
+    },
+  });
+  const handleRegisterControl = async () => {
+    try {
+      const res = await registerControlSettingMutation(responseData);
+      if (res) {
+        // handleDirectRoute();
+      }
+    } catch (e) {
+      console.log(e);
+    }
+  };
+  return (
+    <div className="mt-6">
+      <div className="flex justify-end mb-4">
+        <AButton
+          type="button"
+          variant="outline"
+          size="sm"
+          className="text-red-500 hover:text-red-500 border-red-500 h-9"
+          onClick={() =>
+            handleExclusion(
+              table.getSelectedRowModel().rows.map((r) => r.original), // ← .map(r => r.original)
+            )
+          }
+        >
+          {t("actions.deleteControl")}
+        </AButton>
+      </div>
+      <ATable
+        classNames={{
+          wrapper: "**:data-[slot=table-container]:max-h-[500px]",
+        }}
+        table={table}
+        isLoading={isLoading}
+      />
+      <div className="flex gap-4 mt-8 justify-end">
+        <AButton
+          onClick={handleDirectRoute}
+          type="button"
+          className="w-[154px]"
+          variant="outline"
+          size="lg"
+        >
+          {t("common:button.cancel")}
+        </AButton>
+        <AButton
+          onClick={handleRegisterControl}
+          loading={isRegisterControlSetting}
+          type="button"
+          size="lg"
+          className="w-[154px]"
+        >
+          {t("common:button.register")}
+        </AButton>
+      </div>
+    </div>
+  );
+};

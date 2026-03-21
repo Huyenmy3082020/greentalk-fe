@@ -193,7 +193,8 @@
       "cyclePatternEdit": "サイクルパターン更新",
       "surveillanceInfoList": "監視一覧",
       "surveillanceInfoDetail": "監視情報詳細",
-      "surveillanceTermInfo": "監視期間情報"
+      "surveillanceTermInfo": "監視期間情報",
+      "surveillanceTermControlSetting": "監視制御設定"
     }
   },
   "title": {
@@ -268,7 +269,9 @@
       "surveillanceTermInfoDemand": "デマンド監視基本情報",
       "surveillanceTermInfoCycleSchedule": "サイクル/スケジュール監視基本情報",
       "surveillanceTermInfoCycle": "サイクル監視基本情報",
-      "surveillanceTermInfoSchedule": "スケジュール監視基本情報"
+      "surveillanceTermInfoSchedule": "スケジュール監視基本情報",
+      "surveillanceTermInfo": "上下限監視期間情報",
+      "surveillanceTermControlSetting": "上下限監視通常期間制御設定"
     }
   },
   "header": {

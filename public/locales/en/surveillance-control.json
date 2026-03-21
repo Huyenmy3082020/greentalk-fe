@@ -1,0 +1,89 @@
+{
+  "workingDays": "Working Day Setting",
+  "nonWorkingDays": "Non-Working Day Setting",
+  "days": {
+    "mon": "Mon",
+    "tue": "Tue",
+    "wed": "Wed",
+    "thu": "Thu",
+    "fri": "Fri",
+    "sat": "Sat",
+    "sun": "Sun"
+  },
+  "table": {
+    "periodTime": "Time",
+    "demandDesiredValue": "Target Value",
+    "control": "Control",
+    "alertLevelName100_0": "Notice Trigger Value",
+    "alertLevelName100_1": "Notice Recovery Value",
+    "alertLevelName200_0": "Attention Trigger Value",
+    "alertLevelName200_1": "Attention Recovery Value",
+    "alertLevelName300_0": "Alert Trigger Value",
+    "alertLevelName300_1": "Alert Recovery Value",
+    "alertLevelName400_0": "Severe Alarm Trigger Value",
+    "alertLevelName400_1": "Severe Alarm Recovery Value",
+
+    "upperLimitOccurrence": "Upper Limit Trigger Value",
+    "upperLimitRestoration": "Upper Limit Recovery Value",
+    "lowerLimitOccurrence": "Lower Limit Trigger Value",
+    "lowerLimitRestoration": "Lower Limit Recovery Value",
+    "controlEmpty": "None"
+  },
+  "actions": {
+    "deleteControl": "Delete Control",
+    "exclusion": "Exclude",
+    "addControl": "Add Control"
+  },
+  "modal": {
+    "title": "Control Settings",
+    "selectionTargetTitle": "Monitoring Target",
+    "selectionSurveillanceTitle": "Control List",
+    "selectionPointTitle": "Control Point List",
+    "selectionControlTitle": "Control Content",
+    "pointGroupTitle": "Group",
+    "pointName": "Point Name",
+    "surveillanceType": "Surveillance Type",
+    "periodBase": "Period Type",
+    "periodTime": "Time",
+    "alertType": "Alert Type",
+    "alertValue": "Occurrence Value",
+    "alertRestorationValue": "Restoration Value",
+    "keepTimeLabel": "Signal Output Hold Duration",
+    "limitTimeLabel": "Continuous Control Time Limit",
+
+    "alertLevelName100": "Light Advisory",
+    "alertLevelName200": "Heavy Advisory",
+    "alertLevelName300": "Light Alarm",
+    "alertLevelName400": "Heavy Alarm",
+    "upperLimit": "Upper Limit",
+    "lowerLimit": "Lower Limit",
+    "occurrence": "Occurrence",
+    "restoration": "Restoration",
+
+    "demandSurveillance": "Demand Surveillance",
+    "limitSurveillance": "Upper/Lower Limit Surveillance",
+    "periodBaseNormal": "Normal Working Day",
+    "periodBaseSpecial": "Special Working Day",
+
+    "table0": {
+      "id": "ID",
+      "pointName": "Control Point Name",
+      "pointType": "Control Point Type",
+      "pointValue": "Control Content",
+      "keepTime": "Hold Duration",
+      "limitTime": "Time Limit"
+    },
+    "table1": {
+      "id": "ID",
+      "pointName": "Control Point Name",
+      "pointType": "Control Point Type"
+    }
+  },
+  "label": {
+    "workSchedule": "Working Day",
+    "unworkSchedule": "Non-working Day"
+  },
+  "message": {
+    "noRowSelected": "Please select a control to exclude"
+  }
+}

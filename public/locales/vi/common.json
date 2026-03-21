@@ -193,7 +193,8 @@
       "cyclePatternEdit": "Chỉnh sửa mẫu chu kỳ",
       "surveillanceInfoList": "Danh sách giám sát",
       "surveillanceInfoDetail": "Chi tiết thông tin giám sát",
-      "surveillanceTermInfo": "Thông tin khoảng thời gian giám sát"
+      "surveillanceTermInfo": "Thông tin khoảng thời gian giám sát",
+      "surveillanceTermControlSetting": "Thiết lập điều khiển giám sát"
     }
   },
   "title": {
@@ -268,7 +269,9 @@
       "surveillanceTermInfoDemand": "Thông tin cơ bản của giám sát nhu cầu",
       "surveillanceTermInfoCycleSchedule": "Thông tin cơ bản của giám sát chu kỳ/theo lịch",
       "surveillanceTermInfoCycle": "Thông tin cơ bản của giám sát chu kỳ",
-      "surveillanceTermInfoSchedule": "Thông tin cơ bản của giám sát theo lịch"
+      "surveillanceTermInfoSchedule": "Thông tin cơ bản của giám sát theo lịch",
+      "surveillanceTermInfo": "Thời gian giám sát giới hạn trên và dưới",
+      "surveillanceTermControlSetting": "Thiết lập điều khiển giám sát"
     }
   },
   "header": {

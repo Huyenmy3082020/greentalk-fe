@@ -192,7 +192,8 @@
       "userList": "User List",
       "surveillanceInfoList": "Surveillance List",
       "surveillanceInfoDetail": "Surveillance Info Details",
-      "surveillanceTermInfo": "Surveillance Term Info"
+      "surveillanceTermInfo": "Surveillance Term Info",
+      "surveillanceTermControlSetting": "Surveillance Control Setting"
     }
   },
   "title": {
@@ -267,7 +268,8 @@
       "surveillanceTermInfoDemand": "Demand Surveillance Basic Info",
       "surveillanceTermInfoCycleSchedule": "Cycle/Schedule Surveillance Basic Info",
       "surveillanceTermInfoCycle": "Cycle Surveillance Basic Info",
-      "surveillanceTermInfoSchedule": "Schedule Surveillance Basic Info"
+      "surveillanceTermInfoSchedule": "Schedule Surveillance Basic Info",
+      "surveillanceTermControlSetting": "Surveillance Control Setting"
     }
   },
   "header": {
