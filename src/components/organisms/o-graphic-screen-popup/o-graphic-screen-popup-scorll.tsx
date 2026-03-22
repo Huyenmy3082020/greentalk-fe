@@ -7,6 +7,7 @@ import { Controller, useForm } from "react-hook-form";
 import { OFormActionButtons } from "./action/o-graphic-screen-form-action-button";
 import { BorderSettingSection } from "./action/o-graphic-screen-popup-border-setting";
 import { TextContentSettingSection } from "./action/o-graphic-screen-popup-text-content-setting";
+import { getDefaultHeightByFontSize } from "./helper/o-graphic-screen-popup-graph-helper";
 import { COLOR_OPTIONS, TEXT_SIZE_OPTIONS } from "./o-graphic-screen-popup-color";
 import { AExpandableSetting } from "./o-graphic-screen-popup-expandable";
 import { AGenericModal } from "./o-graphic-screen-popup-render";
@@ -122,6 +123,22 @@ export function ScrollTextModal({ open, onClose, graphicId, type, obj, t }: Prop
 
     onClose();
   });
+
+  const handleToggleSize = (checked: boolean) => {
+    setSize(checked);
+
+    if (checked) {
+      form.setValue("width", DEFAULT_VALUE.width, {
+        shouldDirty: true,
+        shouldValidate: true,
+      });
+
+      form.setValue("height", getDefaultHeightByFontSize(textSize), {
+        shouldDirty: true,
+        shouldValidate: true,
+      });
+    }
+  };
   return (
     <AGenericModal
       open={open}
@@ -220,7 +237,6 @@ export function ScrollTextModal({ open, onClose, graphicId, type, obj, t }: Prop
                   value={field.value}
                   aria-invalid={fieldState.invalid}
                   onChange={(e) => field.onChange(e.target.value)}
-                  classNames={LabelClassName}
                 />
 
                 {fieldState.invalid && <AFieldError errors={[fieldState.error]} />}
@@ -234,7 +250,7 @@ export function ScrollTextModal({ open, onClose, graphicId, type, obj, t }: Prop
         <AExpandableSetting
           title={t("text.label.sizeSpecification")}
           checked={size}
-          onCheckedChange={setSize}
+          onCheckedChange={handleToggleSize}
         >
           <Controller
             name="height"

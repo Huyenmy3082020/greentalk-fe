@@ -17,29 +17,37 @@ export const createScrollSchema = (t: TFunction, isSize: boolean) =>
 
       width: z
         .string()
+        .trim()
         .min(1, { message: t("scrollText.errors.textWidthRequireInvalid") })
-        .regex(POSITIVE_INTEGER, { message: t("scrollText.errors.textWidthMustBeNumber") })
-        .refine((val) => Number(val) <= 999, {
+        .regex(POSITIVE_INTEGER, {
           message: t("scrollText.errors.textMaxWidthLength"),
         }),
 
       height: z
         .string()
+        .trim()
         .min(1, { message: t("scrollText.errors.textHeightRequireInvalid") })
-        .regex(POSITIVE_INTEGER, { message: t("scrollText.errors.textHeightMustBeNumber") })
-        .refine((val) => Number(val) <= 999, {
+        .regex(POSITIVE_INTEGER, {
           message: t("scrollText.errors.textMaxHeightLength"),
         }),
     })
     .superRefine((data, ctx) => {
-      if (isSize) {
-        if (!data.height.trim()) {
-          ctx.addIssue({
-            code: z.ZodIssueCode.custom,
-            path: ["height"],
-            message: t("scrollText.errors.textHeightRequireInvalid"),
-          });
-        }
+      if (!isSize) return;
+
+      if (!data.width.trim()) {
+        ctx.addIssue({
+          code: z.ZodIssueCode.custom,
+          path: ["width"],
+          message: t("scrollText.errors.textWidthRequireInvalid"),
+        });
+      }
+
+      if (!data.height.trim()) {
+        ctx.addIssue({
+          code: z.ZodIssueCode.custom,
+          path: ["height"],
+          message: t("scrollText.errors.textHeightRequireInvalid"),
+        });
       }
     });
 

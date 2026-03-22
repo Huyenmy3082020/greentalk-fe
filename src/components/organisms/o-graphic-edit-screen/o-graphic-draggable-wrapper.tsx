@@ -1,5 +1,8 @@
 import React, { useRef, useState, useCallback, useEffect } from "react";
 
+const CANVAS_WIDTH = 1600;
+const CANVAS_HEIGHT = 740;
+
 interface DraggableWrapperProps {
   x: number;
   y: number;
@@ -12,19 +15,10 @@ export function DraggableWrapper({ x, y, zIndex, onDragEnd, children }: Draggabl
   const ref = useRef<HTMLDivElement>(null);
 
   const [position, setPosition] = useState({ x, y });
-  const positionRef = useRef({ x, y });
 
   const draggingRef = useRef(false);
   const offsetRef = useRef({ x: 0, y: 0 });
   const movedRef = useRef(false);
-
-  // Sync props -> state
-  useEffect(() => {
-    if (x !== positionRef.current.x || y !== positionRef.current.y) {
-      const newPos = { x, y };
-      positionRef.current = newPos;
-    }
-  }, [x, y]);
 
   const handleMouseDown = (e: React.MouseEvent) => {
     if (e.button !== 0) return;
@@ -39,23 +33,32 @@ export function DraggableWrapper({ x, y, zIndex, onDragEnd, children }: Draggabl
     movedRef.current = false;
 
     offsetRef.current = {
-      x: e.clientX - positionRef.current.x,
-      y: e.clientY - positionRef.current.y,
+      x: e.clientX - position.x,
+      y: e.clientY - position.y,
     };
   };
 
   const handleMouseMove = useCallback((e: MouseEvent) => {
     if (!draggingRef.current) return;
 
+    const element = ref.current;
+    if (!element) return;
+
     movedRef.current = true;
 
-    const newX = e.clientX - offsetRef.current.x;
-    const newY = e.clientY - offsetRef.current.y;
+    let newX = e.clientX - offsetRef.current.x;
+    let newY = e.clientY - offsetRef.current.y;
 
-    const newPos = { x: newX, y: newY };
+    const maxX = Math.max(0, CANVAS_WIDTH - element.offsetWidth);
+    const maxY = Math.max(0, CANVAS_HEIGHT - element.offsetHeight);
 
-    positionRef.current = newPos;
-    setPosition(newPos);
+    newX = Math.max(0, Math.min(newX, maxX));
+    newY = Math.max(0, Math.min(newY, maxY));
+
+    setPosition((prev) => {
+      if (prev.x === newX && prev.y === newY) return prev;
+      return { x: newX, y: newY };
+    });
   }, []);
 
   const handleMouseUp = useCallback(() => {
@@ -64,10 +67,9 @@ export function DraggableWrapper({ x, y, zIndex, onDragEnd, children }: Draggabl
     draggingRef.current = false;
 
     if (movedRef.current) {
-      const { x, y } = positionRef.current;
-      onDragEnd?.(x, y);
+      onDragEnd?.(position.x, position.y);
     }
-  }, [onDragEnd]);
+  }, [onDragEnd, position.x, position.y]);
 
   useEffect(() => {
     window.addEventListener("mousemove", handleMouseMove);
@@ -83,6 +85,7 @@ export function DraggableWrapper({ x, y, zIndex, onDragEnd, children }: Draggabl
     if (movedRef.current) {
       e.stopPropagation();
       e.preventDefault();
+      movedRef.current = false;
     }
   };
 

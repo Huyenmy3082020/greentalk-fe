@@ -24,6 +24,8 @@ export function BackgroundImage({ data, mode }: BackgroundImageProps) {
         alt=""
         style={{
           ...BuildBackgroundImageStyle(data, MAX_WIDTH, MAX_HEIGHT),
+          marginLeft: "auto",
+          marginRight: "auto",
         }}
       />
     </LinkableGraphicWrapper>

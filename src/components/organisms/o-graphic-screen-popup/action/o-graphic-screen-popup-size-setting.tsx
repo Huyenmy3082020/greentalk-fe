@@ -33,22 +33,28 @@ export function SizeSettingSection<TFormValues extends FieldValues>({
   const { t } = useTranslation("graphic");
 
   const content = (
-    <div className="grid grid-cols-[1fr_auto_1fr] gap-6 items-start">
+    <div className="grid grid-cols-[1fr_auto_1fr] items-start gap-6">
       <Controller
         name={widthName}
         control={control}
         render={({ field, fieldState }) => (
-          <AField data-invalid={fieldState.invalid}>
-            <AInput
-              label={widthLabel}
-              value={field.value}
-              aria-invalid={fieldState.invalid}
-              onChange={(e) => field.onChange(e.target.value)}
-              classNames={showExpandable ? LabelClassName : undefined}
-            />
+          <div className="flex items-start gap-2">
+            <div className="flex-1">
+              <AField data-invalid={fieldState.invalid}>
+                <AInput
+                  label={widthLabel}
+                  value={field.value}
+                  aria-invalid={fieldState.invalid}
+                  onChange={(e) => field.onChange(e.target.value)}
+                  classNames={showExpandable ? LabelClassName : undefined}
+                />
 
-            {fieldState.invalid && <AFieldError errors={[fieldState.error]} />}
-          </AField>
+                {fieldState.invalid && <AFieldError errors={[fieldState.error]} />}
+              </AField>
+            </div>
+
+            <span className="text-sm self-center">px</span>
+          </div>
         )}
       />
 
@@ -58,17 +64,23 @@ export function SizeSettingSection<TFormValues extends FieldValues>({
         name={heightName}
         control={control}
         render={({ field, fieldState }) => (
-          <AField data-invalid={fieldState.invalid}>
-            <AInput
-              label={heightLabel}
-              value={field.value}
-              aria-invalid={fieldState.invalid}
-              onChange={(e) => field.onChange(e.target.value)}
-              classNames={showExpandable ? LabelClassName : undefined}
-            />
+          <div className="flex items-start gap-2">
+            <div className="flex-1">
+              <AField data-invalid={fieldState.invalid}>
+                <AInput
+                  label={heightLabel}
+                  value={field.value}
+                  aria-invalid={fieldState.invalid}
+                  onChange={(e) => field.onChange(e.target.value)}
+                  classNames={showExpandable ? LabelClassName : undefined}
+                />
 
-            {fieldState.invalid && <AFieldError errors={[fieldState.error]} />}
-          </AField>
+                {fieldState.invalid && <AFieldError errors={[fieldState.error]} />}
+              </AField>
+            </div>
+
+            <span className="text-sm self-center">px</span>
+          </div>
         )}
       />
     </div>

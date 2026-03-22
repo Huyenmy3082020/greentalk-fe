@@ -17,17 +17,17 @@ export const createTextSchema = (t: TFunction, isSize: boolean) =>
 
       width: z
         .string()
+        .trim()
         .min(1, { message: t("text.errors.textWidthRequireInvalid") })
-        .regex(POSITIVE_INTEGER, { message: t("text.errors.textWidthMustBeNumber") })
-        .refine((val) => Number(val) <= 999, {
+        .regex(POSITIVE_INTEGER, {
           message: t("text.errors.textMaxWidthLength"),
         }),
 
       height: z
         .string()
+        .trim()
         .min(1, { message: t("text.errors.textHeightRequireInvalid") })
-        .regex(POSITIVE_INTEGER, { message: t("text.errors.textHeightMustBeNumber") })
-        .refine((val) => Number(val) <= 999, {
+        .regex(POSITIVE_INTEGER, {
           message: t("text.errors.textMaxHeightLength"),
         }),
     })

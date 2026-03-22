@@ -211,7 +211,7 @@ export const useGetGraphicPointQuery = (enabled: boolean = true) => {
 export const useSaveGraphicIndexPointMutation = () => {
   const invalidateGraphicList = async (graphicId: number) => {
     await queryClient.invalidateQueries({
-      queryKey: [QUERY_KEYS.GRAPHIC.GET_GRAPH, graphicId],
+      queryKey: QUERY_KEYS.GRAPHIC.GET_GRAPH(Number(graphicId)),
     });
   };
   const updateSaveIndexPoint = useMutation({

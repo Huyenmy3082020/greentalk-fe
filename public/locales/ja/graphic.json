@@ -66,7 +66,7 @@
     "graphicNameInvalidChars": "グラフィック名称に禁則文字を含んでいます。",
     "displayOrderRequired": "表示順序は必須です。",
     "displayOrderInvalidChars": "表示順序に禁則文字を含んでいます。",
-    "displayOrderMaxLength": "表示順序の長さが最大値3を超えています。",
+    "displayOrderMaxLength": "表示順序は1から999の範囲で入力してください。",
     "displayOrderInteger": "表示順序は整数にしてください。",
     "templateOrValueRequired": "テンプレートを選択するか、表示したい項目にチェックを入れてください。"
   },
@@ -113,9 +113,9 @@
 
     "errors": {
       "textLabelMaxLength": "テキストの長さが最大値60を超えています。",
-      "textMaxWidthLength": "幅の長さが最大値3を超えています。",
-      "textMaxHeightLength": "高さの長さが最大値3を超えています。",
-      "invalidCharacter": "テキストに禁則文字を含んでいます。",
+      "textMaxWidthLength": "幅は1から999の範囲で入力してください。",
+      "textMaxHeightLength": "高さは1から999の範囲で入力してください。",
+      "invalidCharacter": "テキストは禁則文字を含んでいます。",
       "textMaxWidthLengthInvalid": "幅に禁則文字を含んでいます。",
       "textMaxHeightLengthInvalid": "高さに禁則文字を含んでいます。",
       "textWidthRequireInvalid": "幅は必須です。",
@@ -129,14 +129,14 @@
     "title": "スクロールテキスト",
     "errors": {
       "textLabelMaxLength": "テキストの長さが最大値60を超えています。",
-      "textMaxWidthLength": "スクロール幅の長さが最大値3を超えています。",
-      "textMaxHeightLength": "高さの長さが最大値3を超えています。",
-      "invalidCharacter": "テキストに禁則文字を含んでいます。",
+      "textMaxWidthLength": "スクロール幅は1から999の範囲で入力してください。",
+      "textMaxHeightLength": "高さは1から999の範囲で入力してください。",
+      "invalidCharacter": "テキストは禁則文字を含んでいます。",
       "textMaxWidthLengthInvalid": "スクロール幅に禁則文字を含んでいます。",
       "textMaxHeightLengthInvalid": "高さに禁則文字を含んでいます。",
       "textWidthRequireInvalid": "スクロール幅は必須です。",
       "textHeightRequireInvalid": "高さは必須です。",
-      "textLabelInvalid": "テキストは必須です",
+      "textLabelInvalid": "テキストを入力してください。",
       "textWidthMustBeNumber": "スクロール幅は整数にしてください。",
       "textHeightMustBeNumber": "高さは整数にしてください。"
     },
@@ -158,8 +158,8 @@
       "linkSetting": "リンク設定"
     },
     "errors": {
-      "textMaxWidthLength": "グラフ幅の長さが最大値3を超えています。",
-      "textMaxHeightLength": "グラフ高の長さが最大値3を超えています。",
+      "textMaxWidthLength": "グラフ幅は1から999の範囲で入力してください。",
+      "textMaxHeightLength": "グラフ高は1から999の範囲で入力してください。",
       "textMaxWidthLengthInvalid": "グラフ幅に禁則文字を含んでいます。",
       "textMaxHeightLengthInvalid": "グラフ高に禁則文字を含んでいます。",
       "textWidthRequireInvalid": "グラフ幅は必須です。",
@@ -207,8 +207,8 @@
   "image": {
     "title": "画像",
     "errors": {
-      "textMaxWidthLength": " 画像幅の長さが最大値3を超えています。",
-      "textMaxHeightLength": " 画像高の長さが最大値3を超えています。",
+      "textMaxWidthLength": "画像幅は1から999の範囲で入力してください。",
+      "textMaxHeightLength": "画像高は1から999の範囲で入力してください。",
       "textWidthInvalid": "画像幅は必須です。",
       "textHeightInvalid": "画像高は必須です。",
       "textMaxWidthLengthInvalid": "画像幅に禁則文字を含んでいます。",

@@ -65,7 +65,7 @@
     "graphicNameInvalidChars": "Tên đồ hoạ chứa ký tự không hợp lệ",
     "displayOrderRequired": "Thứ tự hiển thị là bắt buộc",
     "displayOrderInvalidChars": "Thứ tự hiển thị chứa ký tự không hợp lệ",
-    "displayOrderMaxLength": "Thứ tự hiển thị không vượt quá 3 ký tự",
+    "displayOrderMaxLength": "Vui lòng nhập thứ tự hiển thị trong phạm vi từ 1 đến 999.",
     "displayOrderInteger": "Thứ tự hiển thị phải là số nguyên.",
     "templateOrValueRequired": "Vui lòng chọn một mẫu hoặc đánh dấu các mục bạn muốn hiển thị."
   },
@@ -111,8 +111,8 @@
     },
     "errors": {
       "textLabelMaxLength": "Văn bản không vượt quá 60 ký tự",
-      "textMaxWidthLength": "Chiều rộng không vượt quá 3 ký tự",
-      "textMaxHeightLength": "Chiều cao không vượt quá 3 ký tự",
+      "textMaxWidthLength": "Vui lòng nhập chiều rộng trong khoảng từ 1 đến 999.",
+      "textMaxHeightLength": "Vui lòng nhập chiều cao trong khoảng từ 1 đến 999.",
       "invalidCharacter": "Văn bản chứa ký tự không hợp lệ",
       "textMaxWidthLengthInvalid": "Chiều rộng chứa ký tự không hợp lệ",
       "textMaxHeightLengthInvalid": "Chiều cao chứa ký tự không hợp lệ",
@@ -126,14 +126,14 @@
     "title": "Văn bản trượt",
     "errors": {
       "textLabelMaxLength": "Văn bản không vượt quá 60 ký tự",
-      "textMaxWidthLength": "Chiều rộng trượt không vượt quá 3 ký tự",
-      "textMaxHeightLength": "Chiều cao không vượt quá 3 ký tự",
+      "textMaxWidthLength": "Vui lòng nhập chiều rộng trượt trong khoảng từ 1 đến 999.",
+      "textMaxHeightLength": "Vui lòng nhập chiều cao trong khoảng từ 1 đến 999.",
       "invalidCharacter": "Văn bản chứa ký tự không hợp lệ",
       "textMaxWidthLengthInvalid": "Chiều rộng trượt chứa ký tự không hợp lệ",
       "textMaxHeightLengthInvalid": "Chiều cao chứa ký tự không hợp lệ",
       "textWidthRequireInvalid": "Chiều rộng trượt là bắt buộc",
       "textHeightRequireInvalid": "Chiều cao là bắt buộc",
-      "textLabelInvalid": "Văn bản là bắt buộc",
+      "textLabelInvalid": "Vui lòng nhập văn bản.",
       "textWidthMustBeNumber": "Chiều rộng trượt phải là số nguyên",
       "textHeightMustBeNumber": "Chiều cao phải là số nguyên"
     },
@@ -155,8 +155,8 @@
       "linkSetting": "Thiết lập liên kết"
     },
     "errors": {
-      "textMaxWidthLength": "Chiều rộng biểu đồ không vượt quá 3 ký tự",
-      "textMaxHeightLength": "Chiều cao biểu đồ không vượt quá 3 ký tự",
+      "textMaxWidthLength": "Vui lòng nhập chiều rộng trong khoảng từ 1 đến 999.",
+      "textMaxHeightLength": "Vui lòng nhập chiều cao trong khoảng từ 1 đến 999.",
       "textMaxWidthLengthInvalid": "Chiều rộng biểu đồ chứa ký tự không hợp lệ",
       "textMaxHeightLengthInvalid": "Chiều cao biểu đồ chứa ký tự không hợp lệ",
       "textWidthRequireInvalid": "Chiều rộng biểu đồ là bắt buộc",
@@ -204,8 +204,8 @@
   "image": {
     "title": "Hình ảnh",
     "errors": {
-      "textMaxWidthLength": "Chiều rộng ảnh không vượt quá 3 ký tự",
-      "textMaxHeightLength": "Chiều cao ảnh không vượt quá 3 ký tự",
+      "textMaxWidthLength": "Vui lòng nhập chiều rộng hình ảnh trong khoảng từ 1 đến 999.",
+      "textMaxHeightLength": "Vui lòng nhập chiều cao hình ảnh trong khoảng từ 1 đến 999.",
       "textWidthInvalid": "Chiều rộng ảnh là bắt buộc",
       "textHeightInvalid": "Chiều cao ảnh là bắt buộc",
       "textMaxWidthLengthInvalid": "Chiều rộng ảnh chứa ký tự không hợp lệ",

@@ -57,9 +57,9 @@ export function GraphicRenderer({ item, mode, onPositionChange }: GraphicRendere
   return (
     <div
       style={{
-        position: "absolute",
-        top: item.ypoint ?? 0,
-        left: item.xpoint ?? 0,
+        position: isBackground ? undefined : "absolute",
+        top: isBackground ? 0 : (item.ypoint ?? 0),
+        left: isBackground ? 0 : (item.xpoint ?? 0),
         zIndex: isBackground ? 0 : (item.stackingOrder ?? 1),
       }}
     >
