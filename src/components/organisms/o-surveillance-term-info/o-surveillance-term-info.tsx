@@ -13,7 +13,7 @@ import { APageLoading } from "@/components/atoms/a-loading";
 
 export const OSurveillanceTermInfo = () => {
   const { t } = useTranslation("surveillance-term");
-  const { isDetailLoading, backConfirm, setBackConfirm, onBack } = useSurveillanceTermContext();
+  const { isDetailLoading, blocker, onBack } = useSurveillanceTermContext();
   if (isDetailLoading) return <APageLoading />;
   return (
     <div className="space-y-4">
@@ -27,19 +27,19 @@ export const OSurveillanceTermInfo = () => {
         </div>
       </div>
       <div className="flex justify-end">
-        <AButton variant="outline" onClick={() => onBack(true)}>
+        <AButton variant="outline" onClick={() => onBack()}>
           {t("button.back", { ns: "common" })}
         </AButton>
       </div>
       <OSurveillanceTermBasicPopup />
       <OSurveillanceTermPeriodDatePopup />
       <AAlertDialog
-        open={backConfirm}
-        onOpenChange={setBackConfirm}
+        open={blocker.state === "blocked"}
         title={t("message.notRegistered")}
         cancelText={t("button.cancel", { ns: "common" })}
         actionText={t("button.confirm", { ns: "common" })}
-        onAction={() => onBack(false)}
+        onAction={() => blocker?.proceed?.()}
+        onCancel={() => blocker?.reset?.()}
       />
     </div>
   );

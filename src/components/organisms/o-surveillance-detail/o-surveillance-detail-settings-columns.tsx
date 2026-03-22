@@ -110,7 +110,7 @@ export const getOSurveillanceDetailSettingsColumns = ({
         const expandedIds = expandedStates.get(periodGroupId) || new Set();
 
         return (
-          <div className="flex justify-between items-start">
+          <div className="flex justify-between items-start gap-4">
             <ATree
               className="min-w-60"
               onExpandedChange={(ids) => {

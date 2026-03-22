@@ -1,6 +1,6 @@
 import { useQueryStates, type SetValues, type Values } from "nuqs";
 import React from "react";
-import { useNavigate } from "react-router";
+import { useBlocker, useNavigate, type Blocker } from "react-router";
 
 import { getSurveillanceTermBasicInfo } from "./o-surveillance-term.helper";
 
@@ -43,16 +43,14 @@ interface SurveillanceTermContextValue {
   periodFormValues: PeriodFormValues;
   setPeriodFormValues: React.Dispatch<React.SetStateAction<PeriodFormValues>>;
   // ── Popup state ──
+  blocker: Blocker;
   basicInfo: SurveillanceTermBasicFormData | null;
   openBasicPopup: boolean;
   setOpenBasicPopup: (open: boolean) => void;
-  backConfirm: boolean;
-  setBackConfirm: React.Dispatch<React.SetStateAction<boolean>>;
   onBasicInfoChange: (info: SurveillanceTermBasicFormData) => void;
   openPeriodDatePopup: boolean;
   setOpenPeriodDatePopup: React.Dispatch<React.SetStateAction<boolean>>;
-
-  onBack: (check: boolean) => void;
+  onBack: () => void;
 }
 
 const SurveillanceTermContext = React.createContext<SurveillanceTermContextValue | undefined>(
@@ -72,7 +70,6 @@ export const OSurveillanceTermProvider = ({ children }: SurveillanceTermProvider
   // Popup State
   const [openBasicPopup, setOpenBasicPopup] = React.useState<boolean>(false);
   const [openPeriodDatePopup, setOpenPeriodDatePopup] = React.useState<boolean>(false);
-  const [backConfirm, setBackConfirm] = React.useState<boolean>(false);
   //  Period State
   const [period, setPeriod] = React.useState<SurveillanceTermPeriodType>(
     SurveillanceTermPeriod.NORMAL,
@@ -123,23 +120,22 @@ export const OSurveillanceTermProvider = ({ children }: SurveillanceTermProvider
     setBasicInfo(info);
   }, []);
 
-  const onBack = React.useCallback(
-    (check: boolean) => {
-      if (check && !params?.pgid) {
-        setBackConfirm(true);
-        return;
-      }
-      navigate(
-        serializeUrl(ROUTES.DASHBOARD.UTILITY.SURVEILLANCE_INFO_DETAIL, {
-          pid: params?.pid,
-        }),
-        {
-          replace: true,
-        },
-      );
-    },
-    [params, navigate],
-  );
+  /** Blocker When periodGroupId is Falsy */
+  const blocker = useBlocker(({ currentLocation, nextLocation }) => {
+    const isLeavingTerm = currentLocation.pathname !== nextLocation.pathname;
+    const hasNoPeriodGroup = !params?.pgid;
+
+    return isLeavingTerm && hasNoPeriodGroup;
+  });
+
+  const onBack = React.useCallback(() => {
+    navigate(
+      serializeUrl(ROUTES.DASHBOARD.UTILITY.SURVEILLANCE_INFO_DETAIL, {
+        pid: params?.pid,
+      }),
+      { replace: true },
+    );
+  }, [params, navigate]);
 
   React.useEffect(() => {
     if (isDetailLoading) return;
@@ -159,11 +155,11 @@ export const OSurveillanceTermProvider = ({ children }: SurveillanceTermProvider
     }
   }, [termDetail]);
 
+  /** Display Point Name In Page Header */
   React.useEffect(() => {
     setRightContent(<H4 className="text-foreground">{termDetail?.pointName}</H4>);
-
     return () => {
-      clearRightContent(); // tránh leak sang page khác
+      clearRightContent();
     };
   }, [termDetail, setRightContent, clearRightContent]);
 
@@ -183,8 +179,7 @@ export const OSurveillanceTermProvider = ({ children }: SurveillanceTermProvider
       setOpenBasicPopup,
       onBasicInfoChange,
       onBack,
-      backConfirm,
-      setBackConfirm,
+      blocker,
       selectedMonitoring,
       setSelectedMonitoring,
       openPeriodDatePopup,
@@ -207,8 +202,7 @@ export const OSurveillanceTermProvider = ({ children }: SurveillanceTermProvider
       surveillanceType,
       onBasicInfoChange,
       onBack,
-      backConfirm,
-      setBackConfirm,
+      blocker,
       selectedMonitoring,
       setSelectedMonitoring,
       openPeriodDatePopup,

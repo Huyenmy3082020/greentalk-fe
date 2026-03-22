@@ -314,20 +314,32 @@ export const TOOLTIP_KEY_MAP: Record<string, string> = {
 
 const parseTooltipValue = (valueStr: string): { key: string; value: string }[] => {
   const result: { key: string; value: string }[] = [];
+  const tokens = valueStr.trim().split(/\s+/);
 
-  // Trim toàn bộ string trước
-  const trimmed = valueStr.trim();
-  // Match: KEY: value
-  // value có thể là: số (80.0000), số/số (600/550), text (ON, OFF)
-  const regex = /\b([A-Z][A-Z_0-9]+):\s*([^\s]+)/g;
-  let match;
+  let currentKey: string | null = null;
 
-  while ((match = regex.exec(trimmed)) !== null) {
-    result.push({
-      key: match[1].trim(),
-      value: match[2].trim(),
-    });
+  tokens.forEach((token) => {
+    // Bỏ dấu ":" ở cuối nếu có
+    const cleanToken = token.endsWith(":") ? token.slice(0, -1) : token;
+
+    if (cleanToken in TOOLTIP_KEY_MAP) {
+      // Gặp key mới → lưu key cũ (value rỗng), bắt đầu key mới
+      if (currentKey !== null) {
+        result.push({ key: currentKey, value: EMPTY_DATA });
+      }
+      currentKey = cleanToken;
+    } else if (currentKey !== null) {
+      // Token là value của key hiện tại
+      result.push({ key: currentKey, value: token });
+      currentKey = null;
+    }
+  });
+
+  // Key cuối cùng nếu value rỗng
+  if (currentKey !== null) {
+    result.push({ key: currentKey, value: EMPTY_DATA });
   }
+
   return result;
 };
 
