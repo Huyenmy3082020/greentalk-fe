@@ -123,10 +123,10 @@ export function OGraphicEditScreen() {
     navigate(ROUTES.DASHBOARD.GRAPHIC.LIST);
   };
   return (
-    <div className="flex h-full w-full items-stretch gap-6">
+    <div className="flex h-full w-full items-stretch gap-2">
       {/* Left */}
       <div className="flex-3 min-w-0">
-        <div className="h-full rounded-xl bg-white p-6 overflow-auto">
+        <div className="h-full  bg-white overflow-auto">
           <div
             ref={canvasRef}
             className="relative bg-white"

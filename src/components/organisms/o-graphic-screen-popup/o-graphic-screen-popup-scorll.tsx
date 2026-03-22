@@ -252,25 +252,28 @@ export function ScrollTextModal({ open, onClose, graphicId, type, obj, t }: Prop
           checked={size}
           onCheckedChange={handleToggleSize}
         >
-          <Controller
-            name="height"
-            control={form.control}
-            render={({ field, fieldState }) => (
-              <AField data-invalid={fieldState.invalid}>
-                <AInput
-                  label={t("text.label.height")}
-                  value={field.value}
-                  aria-invalid={fieldState.invalid}
-                  onChange={(e) => field.onChange(e.target.value)}
-                  classNames={{
-                    label: LabelClassName.label,
-                  }}
-                />
+          <div className="flex items-center gap-2">
+            <Controller
+              name="height"
+              control={form.control}
+              render={({ field, fieldState }) => (
+                <AField data-invalid={fieldState.invalid}>
+                  <AInput
+                    label={t("text.label.height")}
+                    value={field.value}
+                    aria-invalid={fieldState.invalid}
+                    onChange={(e) => field.onChange(e.target.value)}
+                    classNames={{
+                      label: LabelClassName.label,
+                    }}
+                  />
 
-                {fieldState.invalid && <AFieldError errors={[fieldState.error]} />}
-              </AField>
-            )}
-          />
+                  {fieldState.invalid && <AFieldError errors={[fieldState.error]} />}
+                </AField>
+              )}
+            />
+            <span className="text-sm self-center">px</span>
+          </div>
         </AExpandableSetting>
       </div>
     </AGenericModal>
