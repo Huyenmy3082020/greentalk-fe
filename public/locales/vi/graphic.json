@@ -155,8 +155,8 @@
       "linkSetting": "Thiết lập liên kết"
     },
     "errors": {
-      "textMaxWidthLength": "Vui lòng nhập chiều rộng trong khoảng từ 1 đến 999.",
-      "textMaxHeightLength": "Vui lòng nhập chiều cao trong khoảng từ 1 đến 999.",
+      "textMaxWidthLength": "Vui lòng nhập chiều rộng biểu đồ trong khoảng từ 1 đến 999.",
+      "textMaxHeightLength": "Vui lòng nhập chiều cao biểu đồ trong khoảng từ 1 đến 999.",
       "textMaxWidthLengthInvalid": "Chiều rộng biểu đồ chứa ký tự không hợp lệ",
       "textMaxHeightLengthInvalid": "Chiều cao biểu đồ chứa ký tự không hợp lệ",
       "textWidthRequireInvalid": "Chiều rộng biểu đồ là bắt buộc",

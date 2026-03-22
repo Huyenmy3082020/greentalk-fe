@@ -126,7 +126,7 @@ export function OGraphicScreen() {
         </div>
       </div>
 
-      <div className="rounded-lg bg-white shadow-sm overflow-auto p-4">
+      <div className="rounded-lg bg-white shadow-sm overflow-auto p-2">
         <div
           ref={canvasRef}
           style={{

@@ -16,6 +16,7 @@ import { ScrollTextModal } from "../o-graphic-screen-popup/o-graphic-screen-popu
 
 import { buildGraphicMenu, GraphicMenu } from "./o-point-graphic-button";
 
+import { MConfirmDeleteDialog } from "@/components/molecules/m-dialog";
 import { ROUTES, serializeUrl } from "@/lib/configs";
 import {
   useDeleteGraphicItemMutation,
@@ -62,7 +63,8 @@ export function LinkableGraphicWrapper({
   const [openPointMonitorPopup, setOpenPointMonitorPopup] = useState(false);
 
   const [editingObject, setEditingObject] = useState<GraphicObject | null>(null);
-
+  const [openDeleteDialog, setOpenDeleteDialog] = useState(false);
+  const [deletingObject, setDeletingObject] = useState<GraphicObject | null>(null);
   /* ---------------- click outside ---------------- */
   const menuRef = useRef<HTMLDivElement>(null);
   useEffect(() => {
@@ -170,14 +172,24 @@ export function LinkableGraphicWrapper({
   };
 
   /* ---------------- DELETE ---------------- */
-
   const handleDelete = (obj?: GraphicObject) => {
-    deleteGraphicItem({
-      graphicId: obj?.graphicId ?? 0,
-      graphicObjectId: obj?.graphicObjectId ?? 0,
-    });
-  };
+    if (!obj) return;
 
+    setDeletingObject(obj);
+    setOpenDeleteDialog(true);
+    setShowMenu(false);
+  };
+  const handleConfirmDelete = () => {
+    if (!deletingObject) return;
+
+    deleteGraphicItem({
+      graphicId: deletingObject.graphicId ?? 0,
+      graphicObjectId: deletingObject.graphicObjectId ?? 0,
+    });
+
+    setOpenDeleteDialog(false);
+    setDeletingObject(null);
+  };
   /* ---------------- Z-INDEX ---------------- */
 
   const handleBringForward = (obj?: GraphicObject) => {
@@ -340,6 +352,16 @@ export function LinkableGraphicWrapper({
         type={GraphicPopupType.EDIT}
         obj={editingObject ?? undefined}
         t={t}
+      />
+
+      <MConfirmDeleteDialog
+        open={openDeleteDialog}
+        onOpenChange={(open) => {
+          setOpenDeleteDialog(open);
+          if (!open) setDeletingObject(null);
+        }}
+        onDelete={handleConfirmDelete}
+        isLoading={false}
       />
     </>
   );
