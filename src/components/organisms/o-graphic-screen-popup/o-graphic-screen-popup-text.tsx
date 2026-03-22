@@ -9,6 +9,7 @@ import { OFormActionButtons } from "./action/o-graphic-screen-form-action-button
 import { BorderSettingSection } from "./action/o-graphic-screen-popup-border-setting";
 import { SizeSettingSection } from "./action/o-graphic-screen-popup-size-setting";
 import { TextContentSettingSection } from "./action/o-graphic-screen-popup-text-content-setting";
+import { getDefaultHeightByFontSize } from "./helper/o-graphic-screen-popup-graph-helper";
 import { COLOR_OPTIONS, TEXT_SIZE_OPTIONS } from "./o-graphic-screen-popup-color";
 import { AExpandableSetting } from "./o-graphic-screen-popup-expandable";
 import { AGenericModal } from "./o-graphic-screen-popup-render";
@@ -155,6 +156,22 @@ export function TextModal({ open, onClose, graphicId, type, obj, t }: Props) {
 
     onClose();
   });
+
+  const handleToggleSize = (checked: boolean) => {
+    setSize(checked);
+
+    if (checked) {
+      form.setValue("width", DEFAULT_VALUE.width, {
+        shouldDirty: true,
+        shouldValidate: true,
+      });
+
+      form.setValue("height", getDefaultHeightByFontSize(textSize), {
+        shouldDirty: true,
+        shouldValidate: true,
+      });
+    }
+  };
   return (
     <AGenericModal
       open={open}
@@ -270,7 +287,7 @@ export function TextModal({ open, onClose, graphicId, type, obj, t }: Props) {
 
         <SizeSettingSection
           size={size}
-          setSize={setSize}
+          setSize={handleToggleSize}
           control={form.control}
           widthName="width"
           heightName="height"
@@ -286,6 +303,7 @@ export function TextModal({ open, onClose, graphicId, type, obj, t }: Props) {
           value={linkSetting}
           onChange={(v) => setLinkSetting(v || null)}
           options={linkMaster}
+          clearable
         />
       </div>
     </AGenericModal>

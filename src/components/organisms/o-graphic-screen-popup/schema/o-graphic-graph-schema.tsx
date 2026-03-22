@@ -10,8 +10,7 @@ export const createGraphSchema = (t: TFunction) =>
       .string()
       .trim()
       .min(1, { message: t("graphic.errors.textWidthRequireInvalid") })
-      .regex(POSITIVE_INTEGER, { message: t("graphic.errors.textWidthMustBeNumber") })
-      .refine((val) => Number(val) <= 999, {
+      .regex(POSITIVE_INTEGER, {
         message: t("graphic.errors.textMaxWidthLength"),
       }),
 
@@ -19,8 +18,7 @@ export const createGraphSchema = (t: TFunction) =>
       .string()
       .trim()
       .min(1, { message: t("graphic.errors.textHeightRequireInvalid") })
-      .regex(POSITIVE_INTEGER, { message: t("graphic.errors.textHeightMustBeNumber") })
-      .refine((val) => Number(val) <= 999, {
+      .regex(POSITIVE_INTEGER, {
         message: t("graphic.errors.textMaxHeightLength"),
       }),
   });

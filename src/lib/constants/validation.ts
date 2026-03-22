@@ -5,9 +5,7 @@
 export const PROHIBITED_CHARS_REGEX =
   /[<>&"'\\~/[\]:;|=,+*?￣～∥￠￡￢－＼①②③④⑤⑥⑦⑧⑨⑩⑪⑫⑬⑭⑮⑯⑰⑱⑲⑳ⅠⅡⅢⅣⅤⅥⅦⅧⅨⅩ㍉㌔㌢㍍㌘㌧㌃㌶㍑㍗㌍㌦㌣㌫㍊㌻㎜㎝㎞㎎㎏㏄㎡㍻〝〟№㏍℡㊤㊥㊦㊧㊨㈱㈲㈹㍾㍽㍼≒≡∫∮∑√⊥∠∟⊿∵∩∪]/;
 
-export const PROHIBITED_GRAPHIC_REGEX =
-  /[.,<>&"'\\~/[\]:;|=,+*?￣～∥￠￡￢－＼①②③④⑤⑥⑦⑧⑨⑩⑪⑫⑬⑭⑮⑯⑰⑱⑲⑳ⅠⅡⅢⅣⅤⅥⅦⅧⅨⅩ㍉㌔㌢㍍㌘㌧㌃㌶㍑㍗㌍㌦㌣㌫㍊㌻㎜㎝㎞㎎㎏㏄㎡㍻〝〟№㏍℡㊤㊥㊦㊧㊨㈱㈲㈹㍾㍽㍼≒≡∫∮∑√⊥∠∟⊿∵∩∪]/;
-export const POSITIVE_INTEGER = /^\d+$/;
+export const POSITIVE_INTEGER = /^(?:[1-9]\d{0,2})$/;
 
 export const EMPTY_DATA = "ー";
 

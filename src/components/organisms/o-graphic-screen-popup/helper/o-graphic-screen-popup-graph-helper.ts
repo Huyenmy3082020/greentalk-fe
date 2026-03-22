@@ -40,3 +40,6 @@ export const preventInvalidNumberInput = (e: React.KeyboardEvent<HTMLInputElemen
     e.preventDefault();
   }
 };
+export const getDefaultHeightByFontSize = (fontSize: string | number) => {
+  return String(Number(fontSize));
+};

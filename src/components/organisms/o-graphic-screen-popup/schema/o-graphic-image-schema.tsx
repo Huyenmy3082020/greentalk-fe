@@ -10,8 +10,7 @@ export const createImageSchema = (t: TFunction) =>
       .string()
       .trim()
       .min(1, { message: t("image.errors.textWidthRequireInvalid") })
-      .regex(POSITIVE_INTEGER, { message: t("image.errors.textWidthMustBeNumber") })
-      .refine((val) => Number(val) <= 999, {
+      .regex(POSITIVE_INTEGER, {
         message: t("image.errors.textMaxWidthLength"),
       }),
 
@@ -19,8 +18,7 @@ export const createImageSchema = (t: TFunction) =>
       .string()
       .trim()
       .min(1, { message: t("image.errors.textHeightRequireInvalid") })
-      .regex(POSITIVE_INTEGER, { message: t("image.errors.textHeightMustBeNumber") })
-      .refine((val) => Number(val) <= 999, {
+      .regex(POSITIVE_INTEGER, {
         message: t("image.errors.textMaxHeightLength"),
       }),
 

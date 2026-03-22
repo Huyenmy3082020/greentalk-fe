@@ -65,7 +65,7 @@
     "graphicNameInvalidChars": "Graphic Name contains prohibited characters",
     "displayOrderRequired": "Display Order is required",
     "displayOrderInvalidChars": "Display Order contains prohibited characters",
-    "displayOrderMaxLength": "Display Order must not exceed 3 characters",
+    "displayOrderMaxLength": "Display order must be from 1 to 999.",
     "displayOrderInteger": "Display Order must be an integer",
     "templateOrValueRequired": "Please select a template or check the items you want to display"
   },
@@ -113,8 +113,8 @@
     },
     "errors": {
       "textLabelMaxLength": "Text must not exceed 60 characters",
-      "textMaxWidthLength": "Width must not exceed 3 characters",
-      "textMaxHeightLength": "Height must not exceed 3 characters",
+      "textMaxWidthLength": "Please enter a width between 1 and 999.",
+      "textMaxHeightLength": "Please enter a height between 1 and 999.",
       "invalidCharacter": "Text contains prohibited characters",
       "textMaxWidthLengthInvalid": "Width contains prohibited characters",
       "textMaxHeightLengthInvalid": "Height contains prohibited characters",
@@ -128,14 +128,14 @@
     "title": "Scroll Text",
     "errors": {
       "textLabelMaxLength": "Text must not exceed 60 characters",
-      "textMaxWidthLength": "Scroll Width must not exceed 3 characters",
-      "textMaxHeightLength": "Height must not exceed 3 characters",
+      "textMaxWidthLength": "Please enter a scroll width between 1 and 999.",
+      "textMaxHeightLength": "Please enter a height between 1 and 999.",
       "invalidCharacter": "Text contains prohibited characters",
       "textMaxWidthLengthInvalid": " Scroll Width contains prohibited characters",
       "textMaxHeightLengthInvalid": "Height contains prohibited characters",
       "textWidthRequireInvalid": "Scroll Width is required",
       "textHeightRequireInvalid": "Height is required",
-      "textLabelInvalid": "Text is required"
+      "textLabelInvalid": "Please enter text."
     },
     "width": "Scroll Width"
   },
@@ -155,8 +155,8 @@
       "linkSetting": "Link Setting"
     },
     "errors": {
-      "textMaxWidthLength": "Graph Width must not exceed 3 characters",
-      "textMaxHeightLength": "Graph Height must not exceed 3 characters",
+      "textMaxWidthLength": "Please enter a graph width between 1 and 999.",
+      "textMaxHeightLength": "Please enter a graph height between 1 and 999.",
       "textMaxWidthLengthInvalid": "Graph Width contains prohibited characters",
       "textMaxHeightLengthInvalid": "Graph Height contains prohibited characters",
       "textWidthRequireInvalid": "Graph Width is required",
@@ -204,8 +204,8 @@
   "image": {
     "title": "Hình ảnh",
     "errors": {
-      "textMaxWidthLength": "Image Width must not exceed 3 characters",
-      "textMaxHeightLength": "Image Height must not exceed 3 characters",
+      "textMaxWidthLength": "Please enter an image width between 1 and 999.",
+      "textMaxHeightLength": "Please enter an image height between 1 and 999.",
       "textWidthInvalid": "Image Width is reqiured",
       "textHeightInvalid": "Image Height is reqiured",
       "textMaxWidthLengthInvalid": "Image Width contains prohibited characters",
