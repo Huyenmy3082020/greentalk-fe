@@ -3,13 +3,17 @@ import { useTranslation } from "react-i18next";
 
 import { OSurveillanceTermPeriodForm } from "./o-surveillance-term-period-form";
 import { useSurveillanceTermContext } from "./o-surveillance-term-provider";
-import { getUpdateSurveillanceTermPeriodDateRequest } from "./o-surveillance-term.helper";
+import { getSurveillanceTermSchedulePeriod } from "./o-surveillance-term.helper";
 
 import { ADialog } from "@/components/atoms/a-dialog";
 import { notification } from "@/lib/notification";
 import { cn } from "@/lib/utils";
 import { useSurveillanceTermDetailMutations } from "@/services/hooks";
-import { SurveillanceTermPeriod, type PeriodFormValues } from "@/types";
+import {
+  SurveillanceTermPeriod,
+  type PeriodFormValues,
+  type UpdateSurveillanceTermPeriodDateRequest,
+} from "@/types";
 
 export const OSurveillanceTermPeriodDatePopup = () => {
   const { t } = useTranslation("surveillance-term");
@@ -41,21 +45,45 @@ export const OSurveillanceTermPeriodDatePopup = () => {
   }, [termDetail?.minYear, termDetail?.maxYear]);
 
   const handleConfirm = () => {
-    if (selectedMonitoring?.type === SurveillanceTermPeriod.SPECIAL) {
-      const startMM = Number(periodFormValues.startMM);
-      const startDD = Number(periodFormValues.startDD);
-      const endMM = Number(periodFormValues.endMM);
-      const endDD = Number(periodFormValues.endDD);
+    if (!selectedMonitoring) return;
+    const startMM = periodFormValues.startMM;
+    const startDD = periodFormValues.startDD;
+    const endMM = periodFormValues.endMM;
+    const endDD = periodFormValues.endDD;
 
-      if (startMM > endMM || (startMM === endMM && startDD > endDD)) {
+    if (selectedMonitoring?.type === SurveillanceTermPeriod.SPECIAL) {
+      if (
+        Number(startMM) > Number(endMM) ||
+        (Number(startMM) === Number(endMM) && Number(startDD) > Number(endDD))
+      ) {
         notification.error(t("message.alertPeriodReversal"));
         return;
       }
     }
 
-    const request = getUpdateSurveillanceTermPeriodDateRequest();
+    const request: UpdateSurveillanceTermPeriodDateRequest = {
+      year: periodYear,
+      pointId: termDetail?.pointId,
+      periodGroupId: termDetail?.periodGroupId,
+      periodId: selectedMonitoring?.periodId,
+      periodSurveillanceType: selectedMonitoring?.type,
+      startMM: startMM.padStart(2, "0"),
+      startDD: startDD.padStart(2, "0"),
+      endMM: endMM.padStart(2, "0"),
+      endDD: endDD.padStart(2, "0"),
+      surveillanceType: termDetail?.surveillanceType,
+      schedulePeriod: getSurveillanceTermSchedulePeriod(
+        selectedMonitoring?.startDate,
+        selectedMonitoring.endDate,
+        selectedMonitoring?.type,
+      ),
+    };
+
+    if (selectedMonitoring?.type === SurveillanceTermPeriod.SPECIAL) {
+      request.updateYear = updateYear;
+    }
     updatePeriodDate(request, {
-      onSuccess: () => {
+      onSettled: () => {
         setOpenPeriodDatePopup(false);
       },
     });
