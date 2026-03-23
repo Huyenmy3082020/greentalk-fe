@@ -137,7 +137,7 @@ export type UpdateSurveillanceTermBasicInfoRequest = {
   periodId: number;
   year: number;
   periodGroupName: string;
-  averageCalculationId: number;
+  averageCalculationId?: string;
   surveillanceType: number;
   demandAiId?: string;
   demandUnitId?: string;

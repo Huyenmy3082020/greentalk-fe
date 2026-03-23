@@ -219,7 +219,7 @@ export const getUpdateSurveillanceTermBasicInfoRequest = ({
     maskTime: formData?.maskTime,
     year: periodYear,
     periodGroupName: formData?.periodGroupName,
-    averageCalculationId: Number(formData.averageCalculationId),
+    averageCalculationId: formData.averageCalculationId,
   };
 };
 
