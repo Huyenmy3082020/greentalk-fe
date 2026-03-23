@@ -213,11 +213,11 @@ export const OSurveillanceTermCalendar = () => {
           table: cn(""),
           weekdays: cn(""),
           weekday: cn(""),
-          weeks: cn("border border-slate-200 a"),
-          week: cn(""),
+          weeks: cn("border border-slate-200"),
+          week: cn("border-b border-slate-200"),
           week_number_header: cn(""),
           week_number: cn(""),
-          day: cn("border border-slate-200"),
+          day: cn("border-l border-slate-200 aspect-square size-auto"),
           range_start: cn("rounded-none bg-accent", defaultClassNames.range_start),
           range_middle: cn("rounded-none", defaultClassNames.range_middle),
           range_end: cn("rounded-none bg-accent", defaultClassNames.range_end),
@@ -291,7 +291,7 @@ function CalendarDayButton({
           data-sp={!isOutside && modifiers.sp_schedule}
           className={cn(
             "text-secondary-foreground data-[today=true]:text-primary cursor-pointer",
-            "rounded-none flex aspect-square size-auto w-full min-w-(--cell-size) flex-col gap-1 leading-none font-normal",
+            "rounded-none flex  w-full flex-col gap-1 leading-none font-normal",
             // Text Range
             "data-[range-middle=true]:text-primary",
             "data-[range-start=true]:text-primary",

@@ -314,30 +314,25 @@ export const TOOLTIP_KEY_MAP: Record<string, string> = {
 
 const parseTooltipValue = (valueStr: string): { key: string; value: string }[] => {
   const result: { key: string; value: string }[] = [];
-  const tokens = valueStr.trim().split(/\s+/);
 
-  let currentKey: string | null = null;
+  if (!valueStr) return result;
 
-  tokens.forEach((token) => {
-    // Bỏ dấu ":" ở cuối nếu có
-    const cleanToken = token.endsWith(":") ? token.slice(0, -1) : token;
+  const normalized = valueStr.replace(/\n/g, " ").replace(/\s+/g, " ").trim();
 
-    if (cleanToken in TOOLTIP_KEY_MAP) {
-      // Gặp key mới → lưu key cũ (value rỗng), bắt đầu key mới
-      if (currentKey !== null) {
-        result.push({ key: currentKey, value: EMPTY_DATA });
-      }
-      currentKey = cleanToken;
-    } else if (currentKey !== null) {
-      // Token là value của key hiện tại
-      result.push({ key: currentKey, value: token });
-      currentKey = null;
-    }
-  });
+  const regex = /([A-Z0-9_]+)\s*:\s*([^\s]+)/g;
 
-  // Key cuối cùng nếu value rỗng
-  if (currentKey !== null) {
-    result.push({ key: currentKey, value: EMPTY_DATA });
+  let match: RegExpExecArray | null;
+
+  while ((match = regex.exec(normalized)) !== null) {
+    const key = match[1]?.trim();
+    const value = match[2]?.trim() ?? EMPTY_DATA;
+
+    if (!key || !(key in TOOLTIP_KEY_MAP)) continue;
+
+    result.push({
+      key,
+      value: value || EMPTY_DATA,
+    });
   }
 
   return result;
