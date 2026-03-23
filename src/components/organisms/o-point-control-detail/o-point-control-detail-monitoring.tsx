@@ -3,6 +3,7 @@ import { useTranslation } from "react-i18next";
 
 import type { ControlMonitoringRow, ControlMonitoringSetting } from "@/types";
 import type { ColumnDef } from "@tanstack/react-table";
+import type { TFunction } from "i18next";
 
 import { ALoading } from "@/components/atoms/a-loading";
 import { ATable, ATableColumnHeader } from "@/components/atoms/a-table";
@@ -21,10 +22,11 @@ interface OPointControlDetailMonitoringProps {
  * @param {string} headerLabel - The header label from backend.
  * @returns {ColumnDef<ControlMonitoringRow>} - Time range column definition.
  */
-const buildTimeColumn = (headerLabel: string): ColumnDef<ControlMonitoringRow> => ({
+
+const buildTimeColumn = (headerLabel: string, t: TFunction): ColumnDef<ControlMonitoringRow> => ({
   id: "timeRange",
   minSize: 160,
-  header: ({ column }) => <ATableColumnHeader column={column} label={headerLabel} />,
+  header: ({ column }) => <ATableColumnHeader column={column} label={t(headerLabel)} />,
   cell: ({ row }) => (
     <Body2 className="text-foreground">
       {row.original.timeStart && row.original.timeEnd
@@ -48,14 +50,13 @@ const buildSingleValueColumn = (
   id: string,
   headerLabel: string,
   field: keyof ControlMonitoringRow,
+  t: TFunction,
 ): ColumnDef<ControlMonitoringRow> => ({
   id,
   minSize: 100,
-  header: ({ column }) => <ATableColumnHeader column={column} label={headerLabel} />,
+  header: ({ column }) => <ATableColumnHeader column={column} label={t(headerLabel)} />,
   cell: ({ row }) => <Body2 className="text-foreground">{row.original[field] || EMPTY_DATA}</Body2>,
   enableColumnFilter: false,
-  enableSorting: false,
-  enableHiding: false,
 });
 
 /**
@@ -71,10 +72,17 @@ const buildConcatenatedColumn = (
   headerLabel: string,
   valueField: keyof ControlMonitoringRow,
   restorationField: keyof ControlMonitoringRow,
+  t: TFunction,
 ): ColumnDef<ControlMonitoringRow> => ({
   id,
   minSize: 100,
-  header: ({ column }) => <ATableColumnHeader column={column} label={headerLabel} />,
+  header: ({ column }) => (
+    <ATableColumnHeader
+      column={column}
+      label={t(headerLabel)}
+      subLabel={t("control.surveillance.demand.subDemand")}
+    />
+  ),
   cell: ({ row }) => {
     const val = row.original[valueField];
     const rest = row.original[restorationField];
@@ -82,8 +90,6 @@ const buildConcatenatedColumn = (
     return <Body2 className="text-foreground">{display}</Body2>;
   },
   enableColumnFilter: false,
-  enableSorting: false,
-  enableHiding: false,
 });
 
 /**
@@ -115,46 +121,70 @@ export const OPointControlDetailMonitoring = ({
     const result: ColumnDef<ControlMonitoringRow>[] = [];
 
     if (!dataHeader?.col1) return result;
-    result.push(buildTimeColumn(dataHeader.col1));
+    result.push(buildTimeColumn(dataHeader.col1, t));
 
     if (surveillanceType === 1) {
       /** Type 1 - Threshold: 5 columns, each maps to a single field */
       if (dataHeader.col2)
-        result.push(buildSingleValueColumn("col2", dataHeader.col2, "alertValue1"));
+        result.push(buildSingleValueColumn("col2", dataHeader.col2, "alertValue1", t));
       if (dataHeader.col3)
-        result.push(buildSingleValueColumn("col3", dataHeader.col3, "alertRestorationValue1"));
+        result.push(buildSingleValueColumn("col3", dataHeader.col3, "alertRestorationValue1", t));
       if (dataHeader.col4)
-        result.push(buildSingleValueColumn("col4", dataHeader.col4, "alertValue2"));
+        result.push(buildSingleValueColumn("col4", dataHeader.col4, "alertValue2", t));
       if (dataHeader.col5)
-        result.push(buildSingleValueColumn("col5", dataHeader.col5, "alertRestorationValue2"));
+        result.push(buildSingleValueColumn("col5", dataHeader.col5, "alertRestorationValue2", t));
     } else if (surveillanceType === 2) {
       /** Type 2 - Demand: 5 columns, each concatenates value / restoration */
       if (dataHeader.col2)
         result.push(
-          buildConcatenatedColumn("col2", dataHeader.col2, "alertValue1", "alertRestorationValue1"),
+          buildConcatenatedColumn(
+            "col2",
+            dataHeader.col2,
+            "alertValue1",
+            "alertRestorationValue1",
+            t,
+          ),
         );
       if (dataHeader.col3)
         result.push(
-          buildConcatenatedColumn("col3", dataHeader.col3, "alertValue2", "alertRestorationValue2"),
+          buildConcatenatedColumn(
+            "col3",
+            dataHeader.col3,
+            "alertValue2",
+            "alertRestorationValue2",
+            t,
+          ),
         );
       if (dataHeader.col4)
         result.push(
-          buildConcatenatedColumn("col4", dataHeader.col4, "alertValue3", "alertRestorationValue3"),
+          buildConcatenatedColumn(
+            "col4",
+            dataHeader.col4,
+            "alertValue3",
+            "alertRestorationValue3",
+            t,
+          ),
         );
       if (dataHeader.col5)
         result.push(
-          buildConcatenatedColumn("col5", dataHeader.col5, "alertValue4", "alertRestorationValue4"),
+          buildConcatenatedColumn(
+            "col5",
+            dataHeader.col5,
+            "alertValue4",
+            "alertRestorationValue4",
+            t,
+          ),
         );
     } else {
       /** Type 3/4 - Schedule/Cycle: 3 columns */
       if (dataHeader.col2)
-        result.push(buildSingleValueColumn("col2", dataHeader.col2, "alertValue1"));
+        result.push(buildSingleValueColumn("col2", dataHeader.col2, "alertValue1", t));
       if (dataHeader.col3)
-        result.push(buildSingleValueColumn("col3", dataHeader.col3, "alertRestorationValue1"));
+        result.push(buildSingleValueColumn("col3", dataHeader.col3, "alertRestorationValue1", t));
     }
 
     return result;
-  }, [dataHeader, surveillanceType]);
+  }, [dataHeader, surveillanceType, t]);
 
   const { table } = useTable<ControlMonitoringRow>({
     data: dataRows,

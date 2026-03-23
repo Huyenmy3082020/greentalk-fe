@@ -22,7 +22,7 @@ const SystemError = () => {
         <ALogo size="sm" />
       </header>
 
-      <main className="flex flex-1 flex-col items-center justify-center space-y-6">
+      <main className="flex flex-1 flex-col items-center justify-start space-y-4 px-4 py-6 md:space-y-5 md:px-6 lg:justify-center lg:space-y-6">
         <H1 className="text-center text-primary" style={{ fontSize: "64px", lineHeight: "1.2" }}>
           {t("systemError.title")}
         </H1>

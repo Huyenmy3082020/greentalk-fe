@@ -24,6 +24,8 @@ export function usePointControlListInfo(param?: ControlListPointQuery) {
   const query = useQuery<ControlListPoint[]>({
     queryKey: QUERY_KEYS.POINT_CONTROL.GET_LIST(param),
     queryFn: () => pointControlService.getPointControlListInfo(param),
+    refetchOnMount: "always",
+    staleTime: 0,
   });
 
   return {

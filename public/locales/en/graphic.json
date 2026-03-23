@@ -113,8 +113,8 @@
     },
     "errors": {
       "textLabelMaxLength": "Text must not exceed 60 characters",
-      "textMaxWidthLength": "Please enter a width between 1 and 999.",
-      "textMaxHeightLength": "Please enter a height between 1 and 999.",
+      "textMaxWidthLength": "Please enter the width between 1 and 999.",
+      "textMaxHeightLength": "Please enter the height between 1 and 999.",
       "invalidCharacter": "Text contains prohibited characters",
       "textMaxWidthLengthInvalid": "Width contains prohibited characters",
       "textMaxHeightLengthInvalid": "Height contains prohibited characters",
@@ -128,8 +128,8 @@
     "title": "Scroll Text",
     "errors": {
       "textLabelMaxLength": "Text must not exceed 60 characters",
-      "textMaxWidthLength": "Please enter a scroll width between 1 and 999.",
-      "textMaxHeightLength": "Please enter a height between 1 and 999.",
+      "textMaxWidthLength": "Please enter the scroll width between 1 and 999.",
+      "textMaxHeightLength": "Please enter the height between 1 and 999.",
       "invalidCharacter": "Text contains prohibited characters",
       "textMaxWidthLengthInvalid": " Scroll Width contains prohibited characters",
       "textMaxHeightLengthInvalid": "Height contains prohibited characters",
@@ -155,8 +155,8 @@
       "linkSetting": "Link Setting"
     },
     "errors": {
-      "textMaxWidthLength": "Please enter a graph width between 1 and 999.",
-      "textMaxHeightLength": "Please enter a graph height between 1 and 999.",
+      "textMaxWidthLength": "Please enter the graph width between 1 and 999.",
+      "textMaxHeightLength": "Please enter the graph height between 1 and 999.",
       "textMaxWidthLengthInvalid": "Graph Width contains prohibited characters",
       "textMaxHeightLengthInvalid": "Graph Height contains prohibited characters",
       "textWidthRequireInvalid": "Graph Width is required",
@@ -204,8 +204,8 @@
   "image": {
     "title": "Hình ảnh",
     "errors": {
-      "textMaxWidthLength": "Please enter an image width between 1 and 999.",
-      "textMaxHeightLength": "Please enter an image height between 1 and 999.",
+      "textMaxWidthLength": "Please enter the image width between 1 and 999.",
+      "textMaxHeightLength": "Please enter the image height between 1 and 999.",
       "textWidthInvalid": "Image Width is reqiured",
       "textHeightInvalid": "Image Height is reqiured",
       "textMaxWidthLengthInvalid": "Image Width contains prohibited characters",
