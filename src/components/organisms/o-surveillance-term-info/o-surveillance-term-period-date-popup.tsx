@@ -22,12 +22,14 @@ export const OSurveillanceTermPeriodDatePopup = () => {
     selectedMonitoring,
     periodYear,
     openPeriodDatePopup,
+    setSelectedMonitoring,
     setOpenPeriodDatePopup,
+    setPeriodFormValues,
   } = useSurveillanceTermContext();
 
   const { updatePeriodDate, isUpdatingPeriodDate } = useSurveillanceTermDetailMutations();
 
-  const [periodFormValues, setPeriodFormValues] = React.useState<PeriodFormValues>({
+  const [rangeDate, setRangeDate] = React.useState<PeriodFormValues>({
     startMM: "",
     startDD: "",
     endMM: "",
@@ -46,10 +48,10 @@ export const OSurveillanceTermPeriodDatePopup = () => {
 
   const handleConfirm = () => {
     if (!selectedMonitoring) return;
-    const startMM = periodFormValues.startMM;
-    const startDD = periodFormValues.startDD;
-    const endMM = periodFormValues.endMM;
-    const endDD = periodFormValues.endDD;
+    const startMM = rangeDate.startMM;
+    const startDD = rangeDate.startDD;
+    const endMM = rangeDate.endMM;
+    const endDD = rangeDate.endDD;
 
     if (selectedMonitoring?.type === SurveillanceTermPeriod.SPECIAL) {
       if (
@@ -83,6 +85,10 @@ export const OSurveillanceTermPeriodDatePopup = () => {
       request.updateYear = updateYear;
     }
     updatePeriodDate(request, {
+      onSuccess: () => {
+        setPeriodFormValues(rangeDate);
+        setSelectedMonitoring(null);
+      },
       onSettled: () => {
         setOpenPeriodDatePopup(false);
       },
@@ -95,7 +101,7 @@ export const OSurveillanceTermPeriodDatePopup = () => {
 
   React.useEffect(() => {
     if (!selectedMonitoring) return;
-    setPeriodFormValues({
+    setRangeDate({
       startMM: String(Number(selectedMonitoring.startDate.substring(0, 2))),
       startDD: String(Number(selectedMonitoring.startDate.substring(2, 4))),
       endMM: String(Number(selectedMonitoring.endDate.substring(0, 2))),
@@ -106,7 +112,7 @@ export const OSurveillanceTermPeriodDatePopup = () => {
 
   return (
     <ADialog
-      title="期間変更"
+      title={t("modal.periodDate.title")}
       open={openPeriodDatePopup}
       onOpenChange={setOpenPeriodDatePopup}
       onCancel={handleCancel}
@@ -131,8 +137,8 @@ export const OSurveillanceTermPeriodDatePopup = () => {
         <OSurveillanceTermPeriodForm
           updateYear={updateYear}
           setUpdateYear={setUpdateYear}
-          value={periodFormValues}
-          onChange={setPeriodFormValues}
+          value={rangeDate}
+          onChange={setRangeDate}
           isSelectYear={selectedMonitoring?.type === SurveillanceTermPeriod.SPECIAL}
           yearOptions={yearOptions}
         />

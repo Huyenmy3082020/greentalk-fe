@@ -8,6 +8,9 @@
         "schedule": "Basic Info for Schedule Surveillance Registration",
         "limit": "Basic Info for Upper/Lower Limit Surveillance Registration"
       }
+    },
+    "periodDate": {
+      "title": "Period Date Change"
     }
   },
   "basicTitle": "Surveillance Basic Info",

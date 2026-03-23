@@ -8,6 +8,9 @@
         "schedule": "スケジュール監視登録基本情報",
         "limit": "上下限監視登録基本情報"
       }
+    },
+    "periodDate": {
+      "title": "期間日付変更"
     }
   },
   "basicTitle": "監視基本情報",

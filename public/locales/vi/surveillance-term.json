@@ -8,6 +8,9 @@
         "schedule": "Thông tin cơ bản đăng ký giám sát theo lịch",
         "limit": "Thông tin cơ bản đăng ký giám sát ngưỡng trên/dưới"
       }
+    },
+    "periodDate": {
+      "title": "Thay đổi ngày cho khoảng thời gian"
     }
   },
   "basicTitle": "Thông tin cơ bản của giám sát",
