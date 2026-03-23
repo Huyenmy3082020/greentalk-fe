@@ -1,6 +1,8 @@
 import { ArrowDownIcon, ArrowUpIcon, SquarePenIcon, Trash2Icon } from "lucide-react";
 import { Link } from "react-router";
 
+import { getSurveillanceTypeLabel } from "./o-point-control-detail-hepler";
+
 import type { ControlSettingRow } from "@/types";
 import type { ColumnDef } from "@tanstack/react-table";
 import type { TFunction } from "i18next";
@@ -64,7 +66,9 @@ export function getControlSettingColumn({
       header: ({ column }) => (
         <ATableColumnHeader column={column} label={t("settingList.monitorType")} />
       ),
-      cell: ({ row }) => <Body2>{row.original.surveillanceTypeName || EMPTY_DATA}</Body2>,
+      cell: ({ row }) => (
+        <Body2>{getSurveillanceTypeLabel(row.original.surveillanceType, t) || EMPTY_DATA}</Body2>
+      ),
       enableColumnFilter: false,
       enableSorting: false,
       enableHiding: false,

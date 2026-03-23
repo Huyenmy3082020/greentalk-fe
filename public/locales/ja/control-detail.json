@@ -32,16 +32,18 @@
       "upper": {
         "lower": {
           "time": "時刻",
-          "occurrence": "上限発生値",
-          "recovery": "上限復旧値"
+          "occurrence": "上限",
+          "recovery": "上限"
         }
       },
       "lower": {
         "limit": {
-          "occurrence": "下限発生値",
-          "recovery": "下限復旧値"
+          "occurrence": "下限",
+          "recovery": "下限"
         }
       },
+      "recovery": "復旧値",
+      "active": "発生値",
       "demand": {
         "time": "時刻",
         "light": {
@@ -50,7 +52,7 @@
         },
         "heavy": {
           "advisory": "重注意報",
-          "alarm": "軽警報"
+          "alarm": "重警報"
         },
         "subDemand": "発生値/復旧値"
       },
@@ -62,5 +64,11 @@
         }
       }
     }
+  },
+  "surveillanceType": {
+    "updown": "上下限監視",
+    "demand": "デマンド監視",
+    "cycle": "サイクル監視",
+    "schedule": "スケジュール監視"
   }
 }

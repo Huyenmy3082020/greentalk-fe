@@ -11,8 +11,7 @@ import { cn } from "@/lib/utils";
  * Supports customizable colors for title, labels, values, and card container via className props.
  * @param {MInfoCardProps} props - Component props.
  * @returns {JSX.Element} - The rendered info card.
- */
-export const MInfoCard = ({
+ */ export const MInfoCard = ({
   title,
   rows,
   titleClassName = "text-slate-900",
@@ -25,18 +24,14 @@ export const MInfoCard = ({
       <H6 className={titleClassName}>{title}</H6>
       <Card
         className={cn(
-          "flex flex-1 flex-col gap-3 rounded-2xl border-0 bg-white p-4",
+          "flex flex-1 flex-col gap-3 rounded-2xl border-0 bg-white p-4 min-h-[320px]",
           cardClassName,
         )}
       >
         {rows.map((row, index) => (
           <div key={row.label}>
-            <div className="space-y-1 flex">
-              <Subtitle1
-                className={cn("font-medium w-[calc(100%-275px)] min-w-[120px]", labelClassName)}
-              >
-                {row.label}
-              </Subtitle1>
+            <div className="grid grid-cols-[140px_1fr] gap-4 items-start">
+              <Subtitle1 className={cn("font-medium", labelClassName)}>{row.label}</Subtitle1>
               <Subtitle1 className={cn("font-medium", valueClassName)}>
                 {row.value ?? EMPTY_DATA}
               </Subtitle1>
