@@ -315,19 +315,26 @@ export const TOOLTIP_KEY_MAP: Record<string, string> = {
 const parseTooltipValue = (valueStr: string): { key: string; value: string }[] => {
   const result: { key: string; value: string }[] = [];
 
-  // Trim toàn bộ string trước
-  const trimmed = valueStr.trim();
-  // Match: KEY: value
-  // value có thể là: số (80.0000), số/số (600/550), text (ON, OFF)
-  const regex = /\b([A-Z][A-Z_0-9]+):\s*([^\s]+)/g;
-  let match;
+  if (!valueStr) return result;
 
-  while ((match = regex.exec(trimmed)) !== null) {
+  const normalized = valueStr.replace(/\n/g, " ").replace(/\s+/g, " ").trim();
+
+  const regex = /([A-Z0-9_]+)\s*:\s*([^\s]+)/g;
+
+  let match: RegExpExecArray | null;
+
+  while ((match = regex.exec(normalized)) !== null) {
+    const key = match[1]?.trim();
+    const value = match[2]?.trim() ?? EMPTY_DATA;
+
+    if (!key || !(key in TOOLTIP_KEY_MAP)) continue;
+
     result.push({
-      key: match[1].trim(),
-      value: match[2].trim(),
+      key,
+      value: value || EMPTY_DATA,
     });
   }
+
   return result;
 };
 
