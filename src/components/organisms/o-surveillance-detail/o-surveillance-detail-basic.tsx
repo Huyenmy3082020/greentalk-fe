@@ -16,7 +16,7 @@ export const OSurveillanceInfoBasic = ({ detail }: Props) => {
 
   const getDetailValue = React.useCallback(
     <K extends keyof SurveillanceDetail>(key: K): SurveillanceDetail[K] | string =>
-      detail ? detail[key] : EMPTY_DATA,
+      detail?.[key] ? detail[key] : EMPTY_DATA,
     [detail],
   );
 

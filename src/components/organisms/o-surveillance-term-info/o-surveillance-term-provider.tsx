@@ -126,7 +126,9 @@ export const OSurveillanceTermProvider = ({ children }: SurveillanceTermProvider
     const isLeavingTerm =
       nextLocation.pathname === ROUTES.DASHBOARD.UTILITY.SURVEILLANCE_INFO_DETAIL;
     const hasNoPeriodGroup = !termDetail?.periodGroupId && !!basicInfo?.periodGroupName;
-
+    if (isLeavingTerm) {
+      clearBasicInfo();
+    }
     return isLeavingTerm && hasNoPeriodGroup;
   });
 
