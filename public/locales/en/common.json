@@ -269,7 +269,12 @@
       "surveillanceTermInfoCycleSchedule": "Cycle/Schedule Surveillance Basic Info",
       "surveillanceTermInfoCycle": "Cycle Surveillance Basic Info",
       "surveillanceTermInfoSchedule": "Schedule Surveillance Basic Info",
-      "surveillanceTermControlSetting": "Surveillance Control Setting"
+      "surveillanceTermControlSetting": {
+        "AiNormalPeriod": "Normal Period Upper/Lower Limit Surveillance Control Setting",
+        "AiSpecialPeriod": "Special Period Upper/Lower Limit Surveillance Control Setting",
+        "PiNormalPeriod": "Normal Period Demand Surveillance Control Setting",
+        "PiSpecialPeriod": "Special Period Demand Surveillance Control Setting"
+      }
     }
   },
   "header": {

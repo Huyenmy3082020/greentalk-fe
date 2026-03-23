@@ -65,6 +65,7 @@ export const OSurveillanceTermMonitoringTable = () => {
         endDD: selectedMonitoring.endDate.substring(2, 4),
         periodSurveillanceType: selectedMonitoring.type,
         suType: params.pgid,
+        peropdBaseFlag: selectedMonitoring.type,
       }).toString(),
     });
   };

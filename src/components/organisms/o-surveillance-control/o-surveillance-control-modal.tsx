@@ -10,7 +10,6 @@ import { POINT_TYPE, type PeropdBaseFlagType } from "./o-surveillance-control-de
 
 import type {
   AoEnumItem,
-  PointGroup,
   SearchPoint,
   SurveillanceControlPoint,
   SurveillanceModalData,
@@ -43,7 +42,6 @@ export const OSurveillanceControlModal = ({
 
   const [currentPoints, setCurrentPoints] = useState<SurveillanceControlPoint[]>([]);
   const [searchPoints, setSearchPoints] = useState<SearchPoint[]>([]);
-  const [groups] = useState<PointGroup[]>([]);
   const [selectedGroup, setSelectedGroup] = useState<string>("");
   const [selectedSearchPoint, setSelectedSearchPoint] = useState<SearchPoint | null>(null);
   const [aoValue, setAoValue] = useState<string>("");
@@ -176,7 +174,6 @@ export const OSurveillanceControlModal = ({
             <div className="w-full xl:w-[60%] min-w-0">
               <OModalSearchPoints
                 isLoading={false}
-                groups={groups}
                 selectedGroup={selectedGroup}
                 searchPoints={searchPoints}
                 selectedSearchPoint={selectedSearchPoint}
