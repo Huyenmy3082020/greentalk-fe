@@ -91,7 +91,7 @@ export const OPointControlDetail = () => {
   return (
     <div className="flex flex-col gap-4 md:gap-6">
       {/* Row 1: Info card + Monitoring table — stacked on mobile, side by side from tablet */}
-      <div className="flex flex-col gap-4 md:flex-row md:gap-6">
+      <div className="flex flex-col gap-4 md:flex-row md:gap-6 min-h-[320px]">
         <div className="w-full md:w-[320px] md:shrink-0 lg:w-[42%]">
           <OPointControlDetailInfo rows={rows} title={t("pointInfo.title")} />
         </div>

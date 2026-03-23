@@ -199,7 +199,7 @@ export const OPointControlDetailSettingTable = ({
   };
 
   return (
-    <div className="flex flex-col gap-2">
+    <div className="flex flex-col gap-2 h-100">
       <div className="flex items-center justify-between">
         <H6 className="text-slate-900">{t("settingList.title")}</H6>
         <div className="flex items-center gap-2">
@@ -217,9 +217,8 @@ export const OPointControlDetailSettingTable = ({
           </AButton>
         </div>
       </div>
-
       <ATable table={table} withPagination={false} isLoading={isLoading} />
-
+      <div />
       <MConfirmDeleteDialog
         open={deleteDialogProps.open}
         onOpenChange={(open) => !isDeleting && setDeleteDialogProps((prev) => ({ ...prev, open }))}

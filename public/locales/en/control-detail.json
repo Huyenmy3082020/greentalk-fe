@@ -32,24 +32,26 @@
       "upper": {
         "lower": {
           "time": "Time",
-          "occurrence": "Upper limit occurrence",
-          "recovery": "Upper limit recovery"
+          "occurrence": "Upper Limit",
+          "recovery": "Upper Limit"
         }
       },
       "lower": {
         "limit": {
-          "occurrence": "Lower limit occurrence",
-          "recovery": "Lower limit recovery"
+          "occurrence": "Lower Limit",
+          "recovery": "Lower Limit"
         }
       },
+      "recovery": "Recovery Value",
+      "active": "Trigger Value",
       "demand": {
         "time": "Time",
         "light": {
           "advisory": "Notice",
-          "alarm": "Attention"
+          "alarm": "Alert"
         },
         "heavy": {
-          "advisory": "Alert",
+          "advisory": "Attention",
           "alarm": "Severe Alarm"
         },
         "subDemand": "Trigger/Recovery Value"
@@ -62,5 +64,11 @@
         }
       }
     }
+  },
+  "surveillanceType": {
+    "updown": "Upper/Lower Limit Surveillance",
+    "demand": "Demand Surveillance",
+    "cycle": "Cycle Surveillance",
+    "schedule": "Schedule Surveillance"
   }
 }

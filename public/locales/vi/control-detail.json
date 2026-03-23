@@ -32,16 +32,18 @@
       "upper": {
         "lower": {
           "time": "Thời gian",
-          "occurrence": "Giá trị kích hoạt ngưỡng trên",
-          "recovery": "Giá trị phục hồi ngưỡng trên"
+          "recovery": "Ngưỡng trên",
+          "occurrence": "Ngưỡng trên"
         }
       },
       "lower": {
         "limit": {
-          "occurrence": "Giá trị kích hoạt ngưỡng dưới",
-          "recovery": "Giá trị phục hồi ngưỡng dưới"
+          "occurrence": "Ngưỡng dưới",
+          "recovery": "Ngưỡng dưới"
         }
       },
+      "recovery": "Giá trị phục hồi",
+      "active": "Giá trị kích hoạt",
       "demand": {
         "time": "Thời gian",
         "light": {
@@ -62,5 +64,11 @@
         }
       }
     }
+  },
+  "surveillanceType": {
+    "updown": "Giám sát ngưỡng trên/dưới",
+    "demand": "Giám sát nhu cầu",
+    "cycle": "Giám sát chu kỳ",
+    "schedule": "Giám sát theo lịch"
   }
 }
