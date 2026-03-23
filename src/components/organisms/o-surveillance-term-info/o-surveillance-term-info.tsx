@@ -13,8 +13,14 @@ import { APageLoading } from "@/components/atoms/a-loading";
 
 export const OSurveillanceTermInfo = () => {
   const { t } = useTranslation("surveillance-term");
-  const { isDetailLoading, blockerBack, openBasicPopup, onBack, clearBasicInfo } =
-    useSurveillanceTermContext();
+  const {
+    isDetailLoading,
+    blockerBack,
+    openBasicPopup,
+    openPeriodDatePopup,
+    onBack,
+    clearBasicInfo,
+  } = useSurveillanceTermContext();
   if (isDetailLoading) return <APageLoading />;
   return (
     <div className="space-y-4">
@@ -33,7 +39,7 @@ export const OSurveillanceTermInfo = () => {
         </AButton>
       </div>
       {openBasicPopup && <OSurveillanceTermBasicPopup />}
-      <OSurveillanceTermPeriodDatePopup />
+      {openPeriodDatePopup && <OSurveillanceTermPeriodDatePopup />}
       <AAlertDialog
         open={blockerBack.state === "blocked"}
         title={t("message.notRegistered")}

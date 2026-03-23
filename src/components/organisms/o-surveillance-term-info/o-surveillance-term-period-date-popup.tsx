@@ -21,7 +21,6 @@ export const OSurveillanceTermPeriodDatePopup = () => {
     termDetail,
     selectedMonitoring,
     periodYear,
-    openPeriodDatePopup,
     setSelectedMonitoring,
     setOpenPeriodDatePopup,
     setPeriodFormValues,
@@ -86,10 +85,10 @@ export const OSurveillanceTermPeriodDatePopup = () => {
     }
     updatePeriodDate(request, {
       onSuccess: () => {
-        setPeriodFormValues(rangeDate);
         setSelectedMonitoring(null);
       },
       onSettled: () => {
+        setPeriodFormValues(rangeDate);
         setOpenPeriodDatePopup(false);
       },
     });
@@ -113,7 +112,7 @@ export const OSurveillanceTermPeriodDatePopup = () => {
   return (
     <ADialog
       title={t("modal.periodDate.title")}
-      open={openPeriodDatePopup}
+      open
       onOpenChange={setOpenPeriodDatePopup}
       onCancel={handleCancel}
       className={cn("w-[80vw] sm:max-w-[789px]")}
