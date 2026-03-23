@@ -13,18 +13,6 @@ export const OModalControlInfo = ({ modalData }: OModalControlInfoProps) => {
   void modalData;
   const { t } = useTranslation("surveillance-control");
 
-  // const rows = [
-  //   { label: t("modal.pointName"), value: modalData.modal_pointName, highlight: true },
-  //   {
-  //     label: t("modal.surveillanceType"),
-  //     value: modalData.modal_surveillanceTypeName,
-  //     highlight: false,
-  //   },
-  //   { label: t("modal.periodBase"), value: modalData.modal_periodBaseLongName, highlight: false },
-  //   { label: t("modal.periodTime"), value: modalData.modal_periodTime, highlight: false },
-  //   { label: t("modal.alertType"), value: modalData.modal_alertType, highlight: true },
-  //   { label: modalData.modal_alertTitle, value: modalData.modal_alertValue, highlight: false },
-  // ];
   const rows = [
     { label: t("modal.pointName"), value: modalData.modal_pointName },
     {
@@ -43,7 +31,7 @@ export const OModalControlInfo = ({ modalData }: OModalControlInfoProps) => {
         <div key={idx}>
           {idx !== 0 && <div className=" border-t" />}
           <div className="flex  last:border-0">
-            <Subtitle1 className="min-w-35">{row.label}</Subtitle1>
+            <Subtitle1 className="min-w-45">{row.label}</Subtitle1>
 
             <Subtitle1 className={`flex-1 text-secondary-foreground  `}>{row.value}</Subtitle1>
           </div>

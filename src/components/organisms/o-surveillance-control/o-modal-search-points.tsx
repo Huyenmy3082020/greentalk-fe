@@ -74,7 +74,7 @@ export const OModalSearchPoints = ({
   return (
     <div className="flex flex-col gap-3">
       {/* ---- Group + Search ---- */}
-      <div className="flex items-end gap-2 mb-4">
+      <div className="flex items-end gap-2">
         <ASelect
           placeholder={t("modal.pointGroupTitle")}
           label={t("modal.pointGroupTitle")}
@@ -97,7 +97,8 @@ export const OModalSearchPoints = ({
         isLoading={isLoading}
         withPagination={false}
         classNames={{
-          wrapper: "**:data-[slot=table-container]:max-h-[300px]",
+          wrapper:
+            "**:data-[slot=table-container]:max-h-[250px] **:data-[slot=table-container]:min-h-[250px] **:data-[slot=table-container]:!pb-0",
           container: "border",
         }}
       />

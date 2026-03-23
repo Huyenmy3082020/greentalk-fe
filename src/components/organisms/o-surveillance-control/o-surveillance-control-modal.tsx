@@ -15,10 +15,11 @@ import type {
   SurveillanceModalData,
 } from "@/types";
 
+import { AButton } from "@/components/atoms/a-button";
 import { ADialog } from "@/components/atoms/a-dialog";
 import { H6 } from "@/components/atoms/a-typography";
-import { Button } from "@/components/ui/button";
 import { notification } from "@/lib/notification";
+import { useSurveillanceControlMutations } from "@/services/hooks/use-surveillance-control";
 
 interface OSurveillanceControlModalProps {
   isOpen: boolean;
@@ -52,6 +53,9 @@ export const OSurveillanceControlModal = ({
   const [selectedLimitTime, setSelectedLimitTime] = useState<string>("");
   const [checkedPointIds, setCheckedPointIds] = useState<string[]>([]);
   const [isAllChecked, setIsAllChecked] = useState<boolean>(false);
+
+  const { isLoadingGetListPoint, getListPointMutation } = useSurveillanceControlMutations();
+
   React.useEffect(() => {
     if (modalData) {
       setCurrentPoints(modalData.currentPoints || []);
@@ -72,7 +76,14 @@ export const OSurveillanceControlModal = ({
   const isRestoreFlg = modalData.restoreFlg === "1";
 
   const handleSearch = async () => {
-    // TODO: gọi API
+    try {
+      const res = await getListPointMutation(selectedGroup);
+      if (res.length) {
+        setSearchPoints(res);
+      }
+    } catch (e) {
+      console.log(e);
+    }
   };
 
   const handleSelectSearchPoint = async (point: SearchPoint) => {
@@ -123,12 +134,11 @@ export const OSurveillanceControlModal = ({
     setCheckedPointIds((prev) =>
       checked ? [...prev, pointId] : prev.filter((id) => id !== pointId),
     );
-
   const handleRegister = () => {
     onRegister?.(
       currentPoints,
-      modalData.modal_parentColNum,
       modalData.modal_parentRowNum,
+      modalData.modal_parentColNum,
       modalData.selectTable,
     );
     onOpenChange(false);
@@ -147,13 +157,13 @@ export const OSurveillanceControlModal = ({
         {/* ---- Row 1: Giám sát + Điều khiển hiện tại ---- */}
         <div className="flex gap-6 max-xl:flex-col">
           {/* Cột trái: 監視対象 */}
-          <div className=" w-full xl:w-[30%] flex flex-col">
+          <div className=" w-full xl:w-[35%] flex flex-col">
             <H6 className=" mb-4">{t("modal.selectionTargetTitle")}</H6>
             <OModalControlInfo modalData={modalData} />
           </div>
 
           {/* Cột phải: 制御一覧 */}
-          <div className=" w-full xl:w-[70%] flex flex-col">
+          <div className=" w-full xl:w-[65%] flex flex-col">
             <H6 className=" mb-4">{t("modal.selectionSurveillanceTitle")}</H6>
             <OModalCurrentPoints
               currentPoints={currentPoints}
@@ -168,12 +178,12 @@ export const OSurveillanceControlModal = ({
         </div>
 
         {/* ---- Row 2: 制御ポイント一覧 ---- */}
-        <div className="p-4 border rounded-2xl max-xl:flex-col ">
+        <div className="">
           <H6 className=" mb-3">{t("modal.selectionPointTitle")}</H6>
-          <div className="flex gap-4">
+          <div className="flex p-4 border items-center gap-4 xl:gap-8 rounded-2xl max-xl:flex-col ">
             <div className="w-full xl:w-[60%] min-w-0">
               <OModalSearchPoints
-                isLoading={false}
+                isLoading={isLoadingGetListPoint}
                 selectedGroup={selectedGroup}
                 searchPoints={searchPoints}
                 selectedSearchPoint={selectedSearchPoint}
@@ -207,12 +217,12 @@ export const OSurveillanceControlModal = ({
       </div>
       {/* ---- Footer ---- */}{" "}
       <div className="pt-4  border-t flex justify-end gap-3">
-        <Button variant="outline" className="w-30" onClick={() => onOpenChange(false)}>
+        <AButton variant="outline" className="w-[154px]" onClick={() => onOpenChange(false)}>
           {t("common:button.cancel")}
-        </Button>
-        <Button className="w-30 bg-green-600 hover:bg-green-700" onClick={handleRegister}>
+        </AButton>
+        <AButton className="w-[154px]" onClick={handleRegister}>
           {t("common:button.register")}
-        </Button>
+        </AButton>
       </div>
     </ADialog>
   );

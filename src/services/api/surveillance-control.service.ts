@@ -4,6 +4,7 @@ import { get, post } from "../axios";
 
 import type {
   ApiResponse,
+  SearchPoint,
   SurveillanceControlListParams,
   SurveillanceControlResponse,
 } from "@/types";
@@ -22,5 +23,13 @@ export const surveillanceControlService = {
   },
   async registerControlSetting(body: SurveillanceControlResponse): Promise<ApiResponse<string>> {
     return await post<string>(`${API_ENDPOINTS.SURVEILLANCE_CONTROL.REGISTER}`, body);
+  },
+
+  async getSurveillanceControlPointList(queryParams: { groupId?: string }): Promise<SearchPoint[]> {
+    const queryStr = queryParams.groupId ? queryString.stringify(queryParams) : "";
+    const response = await get<SearchPoint[]>(
+      `${API_ENDPOINTS.SURVEILLANCE_CONTROL.GET_LIST_POINT}?${queryStr}`,
+    );
+    return response.data;
   },
 };

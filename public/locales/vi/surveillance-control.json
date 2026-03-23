@@ -32,7 +32,7 @@
 
   "actions": {
     "deleteControl": "Xóa điều khiển",
-    "exclusion": "Loại trừ",
+    "exclusion": "Loại trừ điều khiển",
     "addControl": "Thêm mới điều khiển"
   },
   "modal": {
@@ -43,13 +43,13 @@
     "selectionControlTitle": "Nội dung điều khiển",
     "pointGroupTitle": "Nhóm",
     "pointName": "Tên điểm",
-    "surveillanceType": "Loại giám sát",
-    "periodBase": "Loại giai đoạn",
-    "periodTime": "Thời gian",
-    "alertType": "Loại cảnh báo",
+    "surveillanceType": "Phân loại giám sát",
+    "periodBase": "Phân loại thời kỳ",
+    "periodTime": "Thời điểm",
+    "alertType": "Phân loại cảnh báo",
     "alertValue": "Giá trị phát sinh",
     "alertRestorationValue": "Giá trị phục hồi",
-    "keepTimeLabel": "Thời gian duy trì tín hiệu",
+    "keepTimeLabel": "Thời gian duy trì tín hiệu đầu ra",
     "limitTimeLabel": "Thời gian giới hạn điều khiển liên tục",
 
     "alertLevelName100_0": "Phát sinh cảnh báo Chú ý",
@@ -65,9 +65,10 @@
     "upperLimitRestoration": "Phục hồi ngưỡng trên",
     "lowerLimitOccurrence": "Kích hoạt ngưỡng dưới",
     "lowerLimitRestoration": "Phục hồi ngưỡng dưới",
-
-    "demandSurveillance": "Giám sát Demand",
-    "limitSurveillance": "Giám sát giới hạn trên/dưới",
+    "surveillanceTypeName": {
+      "updown": "Giám sát ngưỡng trên/dưới",
+      "demand": "Giám sát nhu cầu"
+    },
     "periodBaseNormal": "Ngày làm việc thông thường",
     "periodBaseSpecial": "Ngày làm việc đặc biệt",
 
@@ -76,8 +77,8 @@
       "pointName": "Tên điểm điều khiển",
       "pointType": "Loại điểm điều khiển",
       "pointValue": "Nội dung điều khiển",
-      "keepTime": "Thời gian duy trì",
-      "limitTime": "Thời gian giới hạn"
+      "keepTime": "Thời gian duy trì tín hiệu đầu ra",
+      "limitTime": "Thời gian giới hạn điều khiển liên tục"
     },
     "table1": {
       "id": "ID",
@@ -90,6 +91,11 @@
     "unworkSchedule": "Ngày nghỉ"
   },
   "message": {
-    "noRowSelected": "Vui lòng chọn điều khiển cần loại trừ."
+    "noRowSelected": "Vui lòng chọn điều khiển cần loại trừ.",
+    "selectControlPoint": "Vui lòng chọn điểm điều khiển cần thêm",
+    "selectValue": "Vui lòng chọn một giá trị",
+    "inputValue": "Vui lòng nhập một giá trị",
+    "maxPoint": "Chỉ có thể chọn tối đa {{max}} điểm",
+    "selectedSearchPoint": "Vui lòng chọn điểm điều khiển cần thêm"
   }
 }

@@ -141,8 +141,8 @@ export const OSurveillanceControl = () => {
       // ---- 監視種別 — map từ surveillanceType ----
       modal_surveillanceTypeName:
         responseData?.surveillanceType === 1
-          ? t("modal.demandSurveillance") // "デマンド監視"
-          : t("modal.limitSurveillance"), // "上下限監視"
+          ? t("modal.surveillanceTypeName.demand") // "デマンド監視"
+          : t("modal.surveillanceTypeName.updown"), // "上下限監視"
 
       // ---- 期間種別 — map từ periodSurveillanceType ----
       modal_periodBaseLongName:
@@ -170,6 +170,8 @@ export const OSurveillanceControl = () => {
     colNum: number, // modal_parentColNum = typeIdx
     tableFlag: PeropdBaseFlagType, // selectTable
   ) => {
+    console.log("rowNum", rowNum);
+    console.log("colNum", colNum);
     const updateList = (list: SurveillanceControlRow[]) =>
       list.map((row, idx) => {
         // Chỉ cập nhật đúng hàng được click

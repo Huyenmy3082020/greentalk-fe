@@ -212,7 +212,7 @@ export const getSearchPointColumns = ({
           value={row.original.id}
           checked={selectedSearchPoint?.pointId === row.original.pointId}
           onChange={() => onSelectPoint(row.original)}
-          className="text-primary cursor-pointer"
+          className="size-4 cursor-pointer accent-primary"
         />
       </div>
     ),
@@ -295,10 +295,12 @@ export const getCurrentPointColumns = ({
 
     // ---- STT ----
     {
-      id: "index",
+      id: "ctlPointId",
       size: 50,
       header: ({ column }) => <ATableColumnHeader column={column} label={t("modal.table0.id")} />,
-      cell: ({ row }) => <Body2 className="text-gray-500">{row.index + 1}</Body2>,
+      cell: ({ cell }) => (
+        <Body2>{cell.getValue<SurveillanceControlPoint["ctlPointId"]>() || EMPTY_DATA}</Body2>
+      ),
     },
 
     // ---- Point name ----

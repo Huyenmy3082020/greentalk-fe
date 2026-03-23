@@ -31,7 +31,7 @@
   },
   "actions": {
     "deleteControl": "Delete Control",
-    "exclusion": "Exclude",
+    "exclusion": "Control Exclusion",
     "addControl": "Add Control"
   },
   "modal": {
@@ -46,9 +46,9 @@
     "periodBase": "Period Type",
     "periodTime": "Time",
     "alertType": "Alert Type",
-    "alertValue": "Occurrence Value",
-    "alertRestorationValue": "Restoration Value",
-    "keepTimeLabel": "Signal Output Hold Duration",
+    "alertValue": "Trigger Value",
+    "alertRestorationValue": "Recovery Value",
+    "keepTimeLabel": "Signal Output Hold Period",
     "limitTimeLabel": "Continuous Control Time Limit",
 
     "alertLevelName100_0": "Notice Trigger",
@@ -65,8 +65,10 @@
     "lowerLimitOccurrence": "Lower Limit Trigger ",
     "lowerLimitRestoration": "Lower Limit Recovery ",
 
-    "demandSurveillance": "Demand Surveillance",
-    "limitSurveillance": "Upper/Lower Limit Surveillance",
+    "surveillanceTypeName": {
+      "updown": "Upper/Lower Limit Surveillance",
+      "demand": "Demand Surveillance"
+    },
     "periodBaseNormal": "Normal Working Day",
     "periodBaseSpecial": "Special Working Day",
 
@@ -75,8 +77,8 @@
       "pointName": "Control Point Name",
       "pointType": "Control Point Type",
       "pointValue": "Control Content",
-      "keepTime": "Hold Duration",
-      "limitTime": "Time Limit"
+      "keepTime": "Signal Output Hold Period",
+      "limitTime": "Continuous Control Limit Time"
     },
     "table1": {
       "id": "ID",
@@ -89,6 +91,11 @@
     "unworkSchedule": "Non-working Day"
   },
   "message": {
-    "noRowSelected": "Please select a control to exclude"
+    "noRowSelected": "Please select a control to exclude",
+    "selectControlPoint": "Please select a control point to add",
+    "selectValue": "Please select a value",
+    "inputValue": "Please enter a value",
+    "maxPoint": "You can select up to {{max}} points",
+    "selectedSearchPoint": "Please select the control points to add"
   }
 }
