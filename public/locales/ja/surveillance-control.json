@@ -31,7 +31,7 @@
   },
   "actions": {
     "deleteControl": "制御削除",
-    "exclusion": "除外",
+    "exclusion": "制御除外",
     "addControl": "せいぎょついか"
   },
   "modal": {
@@ -65,8 +65,10 @@
     "lowerLimitOccurrence": "下限発生",
     "lowerLimitRestoration": "下限復旧",
 
-    "demandSurveillance": "デマンド監視",
-    "limitSurveillance": "上下限監視",
+    "surveillanceTypeName": {
+      "updown": "上下限監視",
+      "demand": "デマンド監視"
+    },
     "periodBaseNormal": "通常稼働",
     "periodBaseSpecial": "特別稼働",
 
@@ -89,6 +91,11 @@
     "unworkSchedule": "非稼働日設定"
   },
   "message": {
-    "noRowSelected": "除外する制御を選択してください"
+    "noRowSelected": "除外する制御を選択してください",
+    "selectControlPoint": "追加する制御ポイントを選択してください",
+    "selectValue": "いずれかを選択してください",
+    "inputValue": "いずれかを入力してください",
+    "maxPoint": "最大{{max}}件まで選択できます",
+    "selectedSearchPoint": "追加する制御ポイントを選択してください"
   }
 }

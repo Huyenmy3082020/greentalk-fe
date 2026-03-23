@@ -5,6 +5,7 @@ import { surveillanceControlService } from "../api";
 import type {
   ApiResponse,
   AppError,
+  SearchPoint,
   SurveillanceControlListParams,
   SurveillanceControlResponse,
 } from "@/types";
@@ -33,6 +34,7 @@ export function useSurveillanceControlQuery(
     refetch: query.refetch,
   };
 }
+
 export const useSurveillanceControlMutations = () => {
   const registerControlSettingMutation = useMutation({
     mutationFn: (body: SurveillanceControlResponse) =>
@@ -44,8 +46,19 @@ export const useSurveillanceControlMutations = () => {
       handleError(error, true);
     },
   });
+  const getListPointMutation = useMutation<SearchPoint[], AppError, string>({
+    mutationFn: (groupId: string) =>
+      surveillanceControlService.getSurveillanceControlPointList({ groupId }),
+
+    onError: (error) => {
+      handleError(error, true);
+    },
+  });
+
   return {
     registerControlSettingMutation: registerControlSettingMutation.mutateAsync,
     isRegisterControlSetting: registerControlSettingMutation.isPending,
+    getListPointMutation: getListPointMutation.mutateAsync,
+    isLoadingGetListPoint: getListPointMutation.isPending,
   };
 };

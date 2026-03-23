@@ -56,22 +56,19 @@ export const OModalCurrentPoints = ({
     shallow: false,
     clearOnDefault: true,
     enableRowSelection: false,
-    // defaultColumn: {
-    //   minSize: 60,
-    //   maxSize: 400,
-    // },
   });
 
   return (
-    <div className="flex flex-col gap-3 p-4 border rounded-2xl">
+    <div className="flex flex-col gap-3 p-4 border flex-1 rounded-2xl">
       {/* ---- Table ---- */}
       <ATable
         table={table}
         isLoading={false}
         withPagination={false}
         classNames={{
-          wrapper: "**:data-[slot=table-container]:max-h-[300px]",
-          container: "shadow-none",
+          wrapper:
+            "**:data-[slot=table-container]:max-h-[300px] **:data-[slot=table-container]:!pb-0",
+          container: "shadow-none p-0",
         }}
       />
 

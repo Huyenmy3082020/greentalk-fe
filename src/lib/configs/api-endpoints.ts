@@ -70,6 +70,7 @@ export const API_ENDPOINTS = {
   },
   SURVEILLANCE_CONTROL: {
     GET_LIST: "/surveillance/surveillance-control/list",
+    GET_LIST_POINT: "/surveillance/surveillance-control/point-list",
     DELETE: (surveillanceId: string) => `/surveillance/delete/${surveillanceId}`,
     REGISTER: "/surveillance/surveillance-control/regist",
   },

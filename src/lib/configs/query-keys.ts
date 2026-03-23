@@ -133,6 +133,7 @@ export const QUERY_KEYS = {
   SURVEILLANCE_CONTROL: {
     GET_LIST: (payload?: SurveillanceControlListParams) =>
       ["surveillance-control", "lists", { ...payload }] as const,
+    GET_LIST_POINT: (groupId?: string) => ["surveillance-control", "lists-point", groupId] as const,
   },
   USER: {
     LIST: (filter?: UserFilter) => ["user", "list", { ...filter }] as const,

@@ -32,6 +32,7 @@ interface ControlInputErrors {
   aoValue?: string;
   doValue?: string;
   maxPoint?: string;
+  selectedSearchPoint?: string;
 }
 
 interface OModalControlInputProps {
@@ -88,28 +89,32 @@ export const OModalControlInput = ({
     setErrors((prev) => ({ ...prev, doValue: undefined }));
     onDoValueChange(v);
   };
-  console.log("selectedSearchPoint", selectedSearchPoint);
   // ---- Validate + Add ----
   const handleAdd = () => {
     const { pointTypeNum } = selectedSearchPoint || {};
     const newErrors: ControlInputErrors = {};
     let ctlPointValue = "";
     let ctlPointRealValue = "";
-
+    if (!selectedSearchPoint?.pointId) {
+      newErrors.selectedSearchPoint = t("message.selectedSearchPoint");
+      setErrors(newErrors);
+      return;
+    }
     if (pointTypeNum === POINT_TYPE.AO_ENUM) {
       if (!aoEnumValue) {
         newErrors.aoEnumValue = t("message.selectValue");
       } else {
         ctlPointRealValue = aoEnumValue;
-        ctlPointValue =
-          aoEnumList.find((e) => e.enumComparisonValue === aoEnumValue)?.enumString ?? "";
+        ctlPointValue = aoEnumValue ?? "";
       }
     } else if (pointTypeNum === POINT_TYPE.AO) {
       if (!aoValue) {
         newErrors.aoValue = t("message.inputValue");
       } else {
         ctlPointRealValue = aoValue;
-        ctlPointValue = aoValue + selectedSearchPoint.unitName;
+        ctlPointValue = selectedSearchPoint.unitName
+          ? aoValue + selectedSearchPoint.unitName
+          : aoValue;
       }
     } else {
       if (!doValue) {
@@ -246,10 +251,10 @@ export const OModalControlInput = ({
       )}
 
       {/* ---- Lỗi max point ---- */}
-      <AFieldError>{errors.maxPoint}</AFieldError>
+      <AFieldError>{errors.selectedSearchPoint || errors.maxPoint}</AFieldError>
 
       {/* ---- Nút thêm ---- */}
-      <AButton className="w-full bg-green-600 hover:bg-green-700 mt-1" onClick={handleAdd}>
+      <AButton className="w-full  mt-1" onClick={handleAdd}>
         {t("actions.addControl")}
       </AButton>
     </div>
