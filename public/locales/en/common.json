@@ -108,7 +108,7 @@
       "deviceEdit": "Device Edit",
       "pointGroupEdit": "Point Group Update",
       "pointGroupConnect": "Point Group Update",
-      "surveillanceInfoList": "Monitoring Settings"
+      "surveillanceInfoList": "Surveillance Settings"
     }
   },
   "breadcrumb": {
@@ -190,7 +190,7 @@
       "userCreate": "User Registration",
       "userUpdate": "User Update",
       "userList": "User List",
-      "surveillanceInfoList": "Surveillance List",
+      "surveillanceInfoList": "Surveillance Info List",
       "surveillanceInfoDetail": "Surveillance Info Details",
       "surveillanceTermInfo": "Surveillance Term Info"
     }
@@ -261,7 +261,7 @@
       "cyclePatternList": "Cycle Pattern List",
       "cyclePatternCreate": "Cycle Pattern Registration",
       "cyclePatternEdit": "Cycle Pattern Update",
-      "surveillanceInfoList": "Surveillance List",
+      "surveillanceInfoList": "Surveillance Info List",
       "surveillanceInfoDetail": "Surveillance Info Details",
       "surveillanceTermInfoUpperLimit": "Upper/Lower Limit Surveillance Basic Info",
       "surveillanceTermInfoDemand": "Demand Surveillance Basic Info",

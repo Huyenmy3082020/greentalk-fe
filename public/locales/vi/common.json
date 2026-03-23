@@ -191,7 +191,7 @@
       "cyclePatternList": "Danh sách mẫu chu kỳ",
       "cyclePatternCreate": "Đăng ký mẫu chu kỳ",
       "cyclePatternEdit": "Chỉnh sửa mẫu chu kỳ",
-      "surveillanceInfoList": "Danh sách giám sát",
+      "surveillanceInfoList": "Danh sách thông tin giám sát",
       "surveillanceInfoDetail": "Chi tiết thông tin giám sát",
       "surveillanceTermInfo": "Thông tin khoảng thời gian giám sát"
     }
@@ -262,7 +262,7 @@
       "cyclePatternList": "Danh sách mẫu chu kỳ",
       "cyclePatternCreate": "Đăng ký mẫu chu kỳ",
       "cyclePatternEdit": "Chỉnh sửa mẫu chu kỳ",
-      "surveillanceInfoList": "Danh sách giám sát",
+      "surveillanceInfoList": "Danh sách thông tin giám sát",
       "surveillanceInfoDetail": "Chi tiết thông tin giám sát",
       "surveillanceTermInfoUpperLimit": "Thông tin cơ bản của giám sát ngưỡng trên/dưới",
       "surveillanceTermInfoDemand": "Thông tin cơ bản của giám sát nhu cầu",

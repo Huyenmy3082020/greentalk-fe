@@ -191,7 +191,7 @@
       "cyclePatternList": "サイクルパターン一覧",
       "cyclePatternCreate": "サイクルパターン登録",
       "cyclePatternEdit": "サイクルパターン更新",
-      "surveillanceInfoList": "監視一覧",
+      "surveillanceInfoList": "監視情報一覧",
       "surveillanceInfoDetail": "監視情報詳細",
       "surveillanceTermInfo": "監視期間情報"
     }
@@ -262,7 +262,7 @@
       "cyclePatternList": "サイクルパターン一覧",
       "cyclePatternCreate": "サイクルパターン登録",
       "cyclePatternEdit": "サイクルパターン更新",
-      "surveillanceInfoList": "監視一覧",
+      "surveillanceInfoList": "監視情報一覧",
       "surveillanceInfoDetail": "監視情報詳細",
       "surveillanceTermInfoUpperLimit": "上下限監視基本情報",
       "surveillanceTermInfoDemand": "デマンド監視基本情報",
