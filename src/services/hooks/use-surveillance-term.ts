@@ -88,6 +88,7 @@ export const useSurveillanceTermDetailMutations = () => {
       surveillanceTermService.updateSurveillanceTermPerioDate(request),
     onSuccess: (data) => {
       invalidateSurveillanceTermDetail();
+      invalidateSurveillanceMonitoringSpecial();
       if (data?.message) {
         notification.success(data?.message);
       }

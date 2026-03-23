@@ -21,7 +21,6 @@ import {
   type SurveillanceTermTypeType,
   type SurveillanceTermUnit,
   type UpdateSurveillanceTermBasicInfoRequest,
-  type UpdateSurveillanceTermPeriodDateRequest,
 } from "@/types";
 
 export const getSurveillanceTermPageTitle = (ctx: RouteTitleContext): string => {
@@ -93,30 +92,18 @@ export const getScheduleCycleTypeName = (t: TFunction, scheduleCycleType?: Sched
 export const getSurveillanceTermBasicInfo = (
   data?: SurveillanceTermDetail,
 ): SurveillanceTermBasicFormData => {
-  if (!data) {
-    return {
-      periodGroupName: "",
-      scheduleCycleType: ScheduleCycle.CYCLE,
-      cycle: "",
-      maskTime: "0",
-      demandUnitId: "",
-      demandAiId: "",
-      averageCalculationId: "",
-    };
-  }
-
   return {
-    periodGroupName: data.periodGroupName ?? "",
-    scheduleCycleType: (data.scheduleCycleType as ScheduleCycleType) ?? ScheduleCycle.CYCLE,
-    dispScheduleCycleType: data.dispScheduleCycleType ?? "",
-    cycle: data.cycle ?? "", // không update, giữ nguyên
-    maskTime: data.maskTime ?? "0", // update
-    demandUnitId: data.demandUnitId ?? "", // update
-    dispDemandUnitName: data.dispDemandUnitName ?? "",
-    demandAiId: data.demandAiId ?? "", // update
-    dispDemandAiName: data.dispDemandAiName ?? "",
-    averageCalculationId: data.averageCalculationId ?? "", // update
-    dispAverageCalculationName: data.dispAverageCalculationName ?? "",
+    periodGroupName: data?.periodGroupName ?? "",
+    scheduleCycleType: (data?.scheduleCycleType as ScheduleCycleType) ?? ScheduleCycle.CYCLE,
+    dispScheduleCycleType: data?.dispScheduleCycleType ?? "",
+    cycle: data?.cycle ?? data?.cycleList?.[0] ?? "", // không update, giữ nguyên
+    maskTime: data?.maskTime ?? "0", // update
+    demandUnitId: Number(data?.demandUnitId) ? data?.demandUnitId : "", // update
+    dispDemandUnitName: data?.dispDemandUnitName ?? "",
+    demandAiId: data?.demandAiId ?? "", // update
+    dispDemandAiName: data?.dispDemandAiName ?? "",
+    averageCalculationId: data?.averageCalculationId ?? "", // update
+    dispAverageCalculationName: data?.dispAverageCalculationName ?? "",
   };
 };
 
@@ -238,11 +225,6 @@ export const getUpdateSurveillanceTermBasicInfoRequest = ({
   };
 };
 
-export const getUpdateSurveillanceTermPeriodDateRequest =
-  (): UpdateSurveillanceTermPeriodDateRequest => {
-    return {} as UpdateSurveillanceTermPeriodDateRequest;
-  };
-
 export const isDateInRange = (
   date: Date,
   startDate: string, // "MMDD"
@@ -319,21 +301,29 @@ const parseTooltipValue = (valueStr: string): { key: string; value: string }[] =
 
   const normalized = valueStr.replace(/\n/g, " ").replace(/\s+/g, " ").trim();
 
-  const regex = /([A-Z0-9_]+)\s*:\s*([^\s]+)/g;
+  const keyRegex = /([A-Z0-9_]+)\s*:/g;
 
-  let match: RegExpExecArray | null;
+  const matches = [...normalized.matchAll(keyRegex)];
 
-  while ((match = regex.exec(normalized)) !== null) {
-    const key = match[1]?.trim();
-    const value = match[2]?.trim() ?? EMPTY_DATA;
+  matches.forEach((match, index) => {
+    const key = match[1];
+    if (!(key in TOOLTIP_KEY_MAP)) return;
 
-    if (!key || !(key in TOOLTIP_KEY_MAP)) continue;
+    const start = match.index! + match[0].length;
+    const end = index + 1 < matches.length ? matches[index + 1].index! : normalized.length;
+
+    let rawValue = normalized.slice(start, end).trim();
+
+    const nextKeyMatch = rawValue.match(/^([A-Z0-9_]+)\b/);
+    if (nextKeyMatch && nextKeyMatch[1] in TOOLTIP_KEY_MAP) {
+      rawValue = "";
+    }
 
     result.push({
       key,
-      value: value || EMPTY_DATA,
+      value: rawValue || EMPTY_DATA,
     });
-  }
+  });
 
   return result;
 };

@@ -44,10 +44,10 @@ interface SurveillanceTermContextValue {
   setPeriodFormValues: React.Dispatch<React.SetStateAction<PeriodFormValues>>;
   // ── Popup state ──
   blocker: Blocker;
-  basicInfo: SurveillanceTermBasicFormData | null;
+  basicInfo?: SurveillanceTermBasicFormData;
+  setBasicInfo: React.Dispatch<React.SetStateAction<SurveillanceTermBasicFormData | undefined>>;
   openBasicPopup: boolean;
   setOpenBasicPopup: (open: boolean) => void;
-  onBasicInfoChange: (info: SurveillanceTermBasicFormData) => void;
   openPeriodDatePopup: boolean;
   setOpenPeriodDatePopup: React.Dispatch<React.SetStateAction<boolean>>;
   onBack: () => void;
@@ -83,7 +83,7 @@ export const OSurveillanceTermProvider = ({ children }: SurveillanceTermProvider
     endDD: String(new Date().getDate()),
   });
 
-  const [basicInfo, setBasicInfo] = React.useState<SurveillanceTermBasicFormData | null>(null);
+  const [basicInfo, setBasicInfo] = React.useState<SurveillanceTermBasicFormData>();
   const [selectedMonitoring, setSelectedMonitoring] = React.useState<MonitoringPeriod | null>(null);
 
   const detailParams: SurveillanceTermDetailQueryParams = React.useMemo(
@@ -116,14 +116,10 @@ export const OSurveillanceTermProvider = ({ children }: SurveillanceTermProvider
     [termDetail?.surveillanceType],
   );
 
-  const onBasicInfoChange = React.useCallback((info: SurveillanceTermBasicFormData) => {
-    setBasicInfo(info);
-  }, []);
-
   /** Blocker When periodGroupId is Falsy */
   const blocker = useBlocker(({ currentLocation, nextLocation }) => {
     const isLeavingTerm = currentLocation.pathname !== nextLocation.pathname;
-    const hasNoPeriodGroup = !params?.pgid;
+    const hasNoPeriodGroup = !termDetail?.periodGroupId && !!basicInfo?.periodGroupName;
 
     return isLeavingTerm && hasNoPeriodGroup;
   });
@@ -177,7 +173,7 @@ export const OSurveillanceTermProvider = ({ children }: SurveillanceTermProvider
       openBasicPopup,
       surveillanceType,
       setOpenBasicPopup,
-      onBasicInfoChange,
+      setBasicInfo,
       onBack,
       blocker,
       selectedMonitoring,
@@ -200,7 +196,7 @@ export const OSurveillanceTermProvider = ({ children }: SurveillanceTermProvider
       basicInfo,
       openBasicPopup,
       surveillanceType,
-      onBasicInfoChange,
+      setBasicInfo,
       onBack,
       blocker,
       selectedMonitoring,

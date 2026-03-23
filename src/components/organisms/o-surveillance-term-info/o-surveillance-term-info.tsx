@@ -13,7 +13,7 @@ import { APageLoading } from "@/components/atoms/a-loading";
 
 export const OSurveillanceTermInfo = () => {
   const { t } = useTranslation("surveillance-term");
-  const { isDetailLoading, blocker, onBack } = useSurveillanceTermContext();
+  const { isDetailLoading, blocker, openBasicPopup, onBack } = useSurveillanceTermContext();
   if (isDetailLoading) return <APageLoading />;
   return (
     <div className="space-y-4">
@@ -31,7 +31,7 @@ export const OSurveillanceTermInfo = () => {
           {t("button.back", { ns: "common" })}
         </AButton>
       </div>
-      <OSurveillanceTermBasicPopup />
+      {openBasicPopup && <OSurveillanceTermBasicPopup />}
       <OSurveillanceTermPeriodDatePopup />
       <AAlertDialog
         open={blocker.state === "blocked"}

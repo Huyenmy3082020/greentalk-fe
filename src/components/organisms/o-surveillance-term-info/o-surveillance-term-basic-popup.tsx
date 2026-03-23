@@ -32,15 +32,8 @@ import { SurveillanceTermType } from "@/types";
 export const OSurveillanceTermBasicPopup = () => {
   const navigate = useNavigate();
   const { t } = useTranslation("surveillance-term");
-  const {
-    basicInfo,
-    termDetail,
-    surveillanceType,
-    openBasicPopup,
-    periodYear,
-    setOpenBasicPopup,
-    onBasicInfoChange,
-  } = useSurveillanceTermContext();
+  const { basicInfo, termDetail, surveillanceType, periodYear, setOpenBasicPopup, setBasicInfo } =
+    useSurveillanceTermContext();
 
   const { updateBasicInfo, isUpdatingBasicInfo } = useSurveillanceTermDetailMutations();
 
@@ -89,7 +82,7 @@ export const OSurveillanceTermBasicPopup = () => {
 
   const handleSubmit = async (data: SurveillanceTermBasicFormData) => {
     if (!termDetail?.periodGroupId) {
-      onBasicInfoChange?.(data);
+      setBasicInfo?.(data);
       setOpenBasicPopup?.(false);
       return;
     }
@@ -101,7 +94,7 @@ export const OSurveillanceTermBasicPopup = () => {
     });
     await updateBasicInfo(request, {
       onSuccess: () => {
-        onBasicInfoChange?.(data);
+        setBasicInfo?.(data);
         setOpenBasicPopup?.(false);
       },
     });
@@ -112,21 +105,19 @@ export const OSurveillanceTermBasicPopup = () => {
     if (!confirmedName) {
       navigate(-1);
     } else {
-      form.reset(getSurveillanceTermBasicInfo(termDetail));
       setOpenBasicPopup?.(false);
     }
   };
 
   React.useEffect(() => {
-    if (basicInfo) {
-      form.reset(basicInfo);
-    }
+    if (!basicInfo) return;
+    form.reset(basicInfo);
   }, [form, basicInfo]);
 
   return (
     <form onSubmit={form.handleSubmit(handleSubmit)} id="surveillance-term-basic-popup">
       <ADialog
-        open={openBasicPopup}
+        open
         disableOutsideClick
         onOpenChange={setOpenBasicPopup}
         title={title}

@@ -69,7 +69,9 @@ export const ADialog = ({
       )}
 
       <DialogContent
-        onInteractOutside={disableOutsideClick ? (e) => e.preventDefault() : onInteractOutside}
+        onInteractOutside={
+          isLoading || disableOutsideClick ? (e) => e.preventDefault() : onInteractOutside
+        }
         aria-describedby={undefined}
         className={cn("max-h-[90vh] rounded-2xl p-6 gap-6 overflow-y-auto", className)}
         showCloseButton={showCloseButton}
