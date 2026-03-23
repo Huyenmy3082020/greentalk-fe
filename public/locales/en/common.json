@@ -416,7 +416,7 @@
   },
   "timeUnitWithValue": {
     "secondWithValue": "{{value}} Seconds",
-    "minuteWithValue": "{{value}} Minutes",
+    "minuteWithValue": "{{value}} Min",
     "hourWithValue": "{{value}} Hours",
     "dayWithValue": "{{value}} Days",
     "weekWithValue": "{{value}} Weeks",
