@@ -26,7 +26,6 @@ import {
  */
 export const OPointControlDetail = () => {
   const { t } = useTranslation("control-detail");
-  const { i18n } = useTranslation();
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
   const pointId = searchParams.get("pid") ?? "";
@@ -46,7 +45,6 @@ export const OPointControlDetail = () => {
     selectPointControlSetting.controlPointIdBase,
     selectPointControlSetting.surveillanceType,
     selectPointControlSetting.periodGroupId,
-    i18n,
   );
 
   const { deleteItemControls, isDeletingItemControls, confirmPriority, isConfirmingPriority } =

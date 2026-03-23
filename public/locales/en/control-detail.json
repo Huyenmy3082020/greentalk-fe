@@ -26,5 +26,41 @@
     "priority": "Priority Level",
     "cannotDeleteSurveillanceType": "Schedule monitoring and cycle monitoring cannot be deleted."
   },
-  "backToList": "Back To List"
+  "backToList": "Back To List",
+  "control": {
+    "surveillance": {
+      "upper": {
+        "lower": {
+          "time": "Time",
+          "occurrence": "Upper limit occurrence",
+          "recovery": "Upper limit recovery"
+        }
+      },
+      "lower": {
+        "limit": {
+          "occurrence": "Lower limit occurrence",
+          "recovery": "Lower limit recovery"
+        }
+      },
+      "demand": {
+        "time": "Time",
+        "light": {
+          "advisory": "Notice",
+          "alarm": "Attention"
+        },
+        "heavy": {
+          "advisory": "Alert",
+          "alarm": "Severe Alarm"
+        },
+        "subDemand": "Trigger/Recovery Value"
+      },
+      "schedule": {
+        "time": "Time",
+        "control": {
+          "within": "In Time Control",
+          "end": "End-time Control"
+        }
+      }
+    }
+  }
 }

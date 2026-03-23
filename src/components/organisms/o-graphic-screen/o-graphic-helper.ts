@@ -211,8 +211,6 @@ export function BuildTextStyle(data: TextGraphicItem, isScroll: boolean = false)
     fontSize: data.fontSize ? `${data.fontSize}px` : "12px",
     zIndex: data.stackingOrder ?? 0,
     boxSizing: "border-box",
-    display: "flex",
-    alignItems: "center",
   };
 
   if (data.backgroundEnable === "1") {

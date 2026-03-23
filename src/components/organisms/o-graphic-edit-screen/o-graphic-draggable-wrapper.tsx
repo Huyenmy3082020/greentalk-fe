@@ -13,73 +13,101 @@ interface DraggableWrapperProps {
 
 export function DraggableWrapper({ x, y, zIndex, onDragEnd, children }: DraggableWrapperProps) {
   const ref = useRef<HTMLDivElement>(null);
-
   const [position, setPosition] = useState({ x, y });
 
   const draggingRef = useRef(false);
   const offsetRef = useRef({ x: 0, y: 0 });
   const movedRef = useRef(false);
+  const positionRef = useRef({ x, y }); // track latest position for touch end
 
+  const clampPosition = (rawX: number, rawY: number) => {
+    const element = ref.current;
+    const maxX = element ? Math.max(0, CANVAS_WIDTH - element.offsetWidth) : CANVAS_WIDTH;
+    const maxY = element ? Math.max(0, CANVAS_HEIGHT - element.offsetHeight) : CANVAS_HEIGHT;
+    return {
+      x: Math.max(0, Math.min(rawX, maxX)),
+      y: Math.max(0, Math.min(rawY, maxY)),
+    };
+  };
+
+  // ─── Mouse events ───────────────────────────────────────────
   const handleMouseDown = (e: React.MouseEvent) => {
     if (e.button !== 0) return;
-
     const target = e.target as HTMLElement;
-    const interactive = target.closest(
-      'button, input, textarea, select, option, [role="dialog"], [data-no-drag="true"]',
-    );
-    if (interactive) return;
+    if (
+      target.closest(
+        'button, input, textarea, select, option, [role="dialog"], [data-no-drag="true"]',
+      )
+    )
+      return;
 
     draggingRef.current = true;
     movedRef.current = false;
-
-    offsetRef.current = {
-      x: e.clientX - position.x,
-      y: e.clientY - position.y,
-    };
+    offsetRef.current = { x: e.clientX - position.x, y: e.clientY - position.y };
   };
 
   const handleMouseMove = useCallback((e: MouseEvent) => {
     if (!draggingRef.current) return;
-
-    const element = ref.current;
-    if (!element) return;
-
     movedRef.current = true;
-
-    let newX = e.clientX - offsetRef.current.x;
-    let newY = e.clientY - offsetRef.current.y;
-
-    const maxX = Math.max(0, CANVAS_WIDTH - element.offsetWidth);
-    const maxY = Math.max(0, CANVAS_HEIGHT - element.offsetHeight);
-
-    newX = Math.max(0, Math.min(newX, maxX));
-    newY = Math.max(0, Math.min(newY, maxY));
-
-    setPosition((prev) => {
-      if (prev.x === newX && prev.y === newY) return prev;
-      return { x: newX, y: newY };
-    });
+    const clamped = clampPosition(e.clientX - offsetRef.current.x, e.clientY - offsetRef.current.y);
+    positionRef.current = clamped;
+    setPosition((prev) => (prev.x === clamped.x && prev.y === clamped.y ? prev : clamped));
   }, []);
 
   const handleMouseUp = useCallback(() => {
     if (!draggingRef.current) return;
-
     draggingRef.current = false;
+    if (movedRef.current) onDragEnd?.(positionRef.current.x, positionRef.current.y);
+  }, [onDragEnd]);
 
-    if (movedRef.current) {
-      onDragEnd?.(position.x, position.y);
-    }
-  }, [onDragEnd, position.x, position.y]);
+  // ─── Touch events ────────────────────────────────────────────
+  const handleTouchStart = (e: React.TouchEvent) => {
+    const target = e.target as HTMLElement;
+    if (
+      target.closest(
+        'button, input, textarea, select, option, [role="dialog"], [data-no-drag="true"]',
+      )
+    )
+      return;
+
+    const touch = e.touches[0];
+    draggingRef.current = true;
+    movedRef.current = false;
+    offsetRef.current = { x: touch.clientX - position.x, y: touch.clientY - position.y };
+  };
+
+  const handleTouchMove = useCallback((e: TouchEvent) => {
+    if (!draggingRef.current) return;
+    e.preventDefault();
+    movedRef.current = true;
+    const touch = e.touches[0];
+    const clamped = clampPosition(
+      touch.clientX - offsetRef.current.x,
+      touch.clientY - offsetRef.current.y,
+    );
+    positionRef.current = clamped;
+    setPosition((prev) => (prev.x === clamped.x && prev.y === clamped.y ? prev : clamped));
+  }, []);
+
+  const handleTouchEnd = useCallback(() => {
+    if (!draggingRef.current) return;
+    draggingRef.current = false;
+    if (movedRef.current) onDragEnd?.(positionRef.current.x, positionRef.current.y);
+  }, [onDragEnd]);
 
   useEffect(() => {
     window.addEventListener("mousemove", handleMouseMove);
     window.addEventListener("mouseup", handleMouseUp);
+    window.addEventListener("touchmove", handleTouchMove, { passive: false });
+    window.addEventListener("touchend", handleTouchEnd);
 
     return () => {
       window.removeEventListener("mousemove", handleMouseMove);
       window.removeEventListener("mouseup", handleMouseUp);
+      window.removeEventListener("touchmove", handleTouchMove);
+      window.removeEventListener("touchend", handleTouchEnd);
     };
-  }, [handleMouseMove, handleMouseUp]);
+  }, [handleMouseMove, handleMouseUp, handleTouchMove, handleTouchEnd]);
 
   const handleClick = (e: React.MouseEvent) => {
     if (movedRef.current) {
@@ -93,6 +121,7 @@ export function DraggableWrapper({ x, y, zIndex, onDragEnd, children }: Draggabl
     <div
       ref={ref}
       onMouseDown={handleMouseDown}
+      onTouchStart={handleTouchStart}
       onClick={handleClick}
       style={{
         position: "absolute",
@@ -101,6 +130,7 @@ export function DraggableWrapper({ x, y, zIndex, onDragEnd, children }: Draggabl
         zIndex,
         cursor: "move",
         userSelect: "none",
+        touchAction: "none",
       }}
     >
       {children}

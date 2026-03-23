@@ -26,5 +26,41 @@
     "priority": "優先度",
     "cannotDeleteSurveillanceType": "スケジュール監視・サイクル監視は削除できません。"
   },
-  "backToList": "一覧へ戻る"
+  "backToList": "一覧へ戻る",
+  "control": {
+    "surveillance": {
+      "upper": {
+        "lower": {
+          "time": "時刻",
+          "occurrence": "上限発生値",
+          "recovery": "上限復旧値"
+        }
+      },
+      "lower": {
+        "limit": {
+          "occurrence": "下限発生値",
+          "recovery": "下限復旧値"
+        }
+      },
+      "demand": {
+        "time": "時刻",
+        "light": {
+          "advisory": "軽注意報",
+          "alarm": "軽警報"
+        },
+        "heavy": {
+          "advisory": "重注意報",
+          "alarm": "軽警報"
+        },
+        "subDemand": "発生値/復旧値"
+      },
+      "schedule": {
+        "time": "時刻",
+        "control": {
+          "within": "時刻内制御",
+          "end": "終了時制御"
+        }
+      }
+    }
+  }
 }

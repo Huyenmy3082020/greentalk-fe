@@ -3,7 +3,6 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { pointControlDetailService } from "../api/point-control-detail.service";
 
 import type { ApiResponse, AppError } from "@/types";
-import type { i18n } from "i18next";
 
 import { QUERY_KEYS } from "@/lib/configs";
 import { handleError } from "@/lib/error-handler";
@@ -38,7 +37,6 @@ export function useControlMonitoringQuery(
   controlPointIdBase: number,
   surveillanceType: number,
   periodGroupId: number,
-  i18n: i18n,
 ) {
   const query = useQuery({
     queryKey: [
@@ -47,7 +45,6 @@ export function useControlMonitoringQuery(
         surveillanceType,
         periodGroupId,
       ),
-      i18n?.language,
     ],
     queryFn: () =>
       pointControlDetailService.getMonitoring(controlPointIdBase, surveillanceType, periodGroupId),

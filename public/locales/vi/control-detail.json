@@ -26,5 +26,41 @@
     "priority": "Độ ưu tiên",
     "cannotDeleteSurveillanceType": "Chức năng theo dõi lịch trình và theo dõi chu kỳ không thể bị xóa."
   },
-  "backToList": "Quay lại danh sách"
+  "backToList": "Quay lại danh sách",
+  "control": {
+    "surveillance": {
+      "upper": {
+        "lower": {
+          "time": "Thời gian",
+          "occurrence": "Giá trị kích hoạt ngưỡng trên",
+          "recovery": "Giá trị phục hồi ngưỡng trên"
+        }
+      },
+      "lower": {
+        "limit": {
+          "occurrence": "Giá trị kích hoạt ngưỡng dưới",
+          "recovery": "Giá trị phục hồi ngưỡng dưới"
+        }
+      },
+      "demand": {
+        "time": "Thời gian",
+        "light": {
+          "advisory": "Chú ý",
+          "alarm": "Cảnh báo nhẹ"
+        },
+        "heavy": {
+          "advisory": "Cần lưu ý",
+          "alarm": "Cảnh báo nghiêm trọng"
+        },
+        "subDemand": "Giá trị phát sinh/phục hồi"
+      },
+      "schedule": {
+        "time": "Thời gian",
+        "control": {
+          "within": "Điều khiển trong khung giờ",
+          "end": "Điều khiển khi kết thúc"
+        }
+      }
+    }
+  }
 }
