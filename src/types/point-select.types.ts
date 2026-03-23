@@ -42,6 +42,7 @@ export type PointSelectState = {
   pointsByScreen: PointsByScreenType;
   hasInitFavoriteByScreen: Record<MenuIdType, boolean>;
   currentScreenId: MenuIdType | null;
+  currentTime: number;
 };
 
 export type PointSelectActions = {
@@ -56,6 +57,7 @@ export type PointSelectActions = {
   setRadioValue: (value: string) => void;
   setGroupId: (groupId?: number) => void;
   removeDeletedPoints: (deletedPointIds: string[]) => void;
+  setCurrentTime: (currentTime: number) => void;
 };
 
 export type PointSelectStore = PointSelectState & PointSelectActions;

@@ -41,13 +41,15 @@ export default function DemandGraph30MinutesPage() {
   const handlePlotAreaChange = useCallback((plotLeft: number, plotWidth: number) => {
     setPlotArea({ plotLeft, plotWidth });
   }, []);
-  const { pointsByScreen, hasInitFavoriteByScreen, addPointsByScreen } = usePointSelectStore(
-    useShallow((state) => ({
-      pointsByScreen: state.pointsByScreen,
-      hasInitFavoriteByScreen: state.hasInitFavoriteByScreen,
-      addPointsByScreen: state.addPointsByScreen,
-    })),
-  );
+  const { pointsByScreen, hasInitFavoriteByScreen, addPointsByScreen, currentTime } =
+    usePointSelectStore(
+      useShallow((state) => ({
+        pointsByScreen: state.pointsByScreen,
+        hasInitFavoriteByScreen: state.hasInitFavoriteByScreen,
+        addPointsByScreen: state.addPointsByScreen,
+        currentTime: state.currentTime,
+      })),
+    );
   const pointSelectedList = React.useMemo(
     () => pointsByScreen[MenuId.DEMAND_30]?.selectedPoints ?? [],
     [pointsByScreen],
@@ -86,6 +88,7 @@ export default function DemandGraph30MinutesPage() {
   const queryDatetime = timeMode === "past" && selectedTime ? selectedTime : "";
 
   const { data: demandTime, refetch } = useDemandTimeQuery(
+    currentTime,
     {
       demandType: MenuId.DEMAND_30,
       pointIds: activePoints.map((point) => point.pointId) ?? [],
@@ -99,6 +102,7 @@ export default function DemandGraph30MinutesPage() {
   );
 
   const { data: oldCycleDemandTime } = useOldCycleDemandQuery(
+    currentTime,
     {
       demandType: MenuId.DEMAND_30,
       pointIds: activePoints.map((point) => point.pointId) || [],

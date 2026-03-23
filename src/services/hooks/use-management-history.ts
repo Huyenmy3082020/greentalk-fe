@@ -6,17 +6,13 @@ import type { MGHistoryRequestBody, MGHistoryResponse } from "@/types";
 
 import { QUERY_KEYS } from "@/lib/configs";
 
-type UseManagementHistoryQueryProps = {
-  requestBody: MGHistoryRequestBody;
-  options?: Omit<UseQueryOptions<MGHistoryResponse>, "queryKey" | "queryFn">;
-};
-
-export const useManagementHistoryQuery = ({
-  requestBody,
-  options,
-}: UseManagementHistoryQueryProps) => {
+export const useManagementHistoryQuery = (
+  currentTime: number,
+  requestBody: MGHistoryRequestBody,
+  options?: Omit<UseQueryOptions<MGHistoryResponse>, "queryKey" | "queryFn">,
+) => {
   const query = useQuery<MGHistoryResponse>({
-    queryKey: QUERY_KEYS.MANAGEMENT_GRAPH.GET_HISTORY(requestBody),
+    queryKey: QUERY_KEYS.MANAGEMENT_GRAPH.GET_HISTORY(requestBody, currentTime),
     queryFn: () => managementGraphService.getManagementHistory(requestBody),
     enabled: requestBody.keys.length > 0,
     staleTime: 5 * 60 * 1000,

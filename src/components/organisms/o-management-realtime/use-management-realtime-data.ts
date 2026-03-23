@@ -27,13 +27,15 @@ import {
 
 interface Props {
   selectedPoints: DemandPointSelect[];
+  currentTime: number;
 }
 
 /**
  * Query realtime payload and convert it into optimized chart input/output structures.
  */
-export const useManagementRealtimeData = ({ selectedPoints }: Props) => {
+export const useManagementRealtimeData = ({ selectedPoints, currentTime }: Props) => {
   const { t } = useTranslation("management-graph");
+
   const { groupId, view, period, scaleMode, tickMode, syncMode, setZoomKey } = useMGRealTimeStore(
     useShallow((state) => ({
       view: state.view,
@@ -46,10 +48,7 @@ export const useManagementRealtimeData = ({ selectedPoints }: Props) => {
     })),
   );
 
-  const [currentTime, setCurrentTime] = React.useState<number>(() => {
-    const today = new Date();
-    return today.getTime();
-  });
+  const [time, setTime] = React.useState<number>(currentTime);
 
   const zoomLabels = React.useMemo(
     () => ({
@@ -92,9 +91,9 @@ export const useManagementRealtimeData = ({ selectedPoints }: Props) => {
     return {
       scaleMode,
       tickMode,
-      time: currentTime,
+      time,
     };
-  }, [scaleMode, tickMode, currentTime]);
+  }, [scaleMode, tickMode, time]);
 
   const { data, isLoading, isFetching } = useManagementRealtimeQuery({
     view,
@@ -102,6 +101,7 @@ export const useManagementRealtimeData = ({ selectedPoints }: Props) => {
     queryKeyMeta,
     options: {
       staleTime: 0,
+      gcTime: 0,
       refetchInterval: REALTIME_UPDATE_INTERVAL_SECONDS * 1000,
       refetchIntervalInBackground: true,
       refetchOnWindowFocus: false,
@@ -181,7 +181,7 @@ export const useManagementRealtimeData = ({ selectedPoints }: Props) => {
 
   const refetchRealTime = () => {
     const today = new Date();
-    setCurrentTime(today.getTime());
+    setTime(today.getTime());
     const zoomFistKey = zoomOptions[0]?.key;
     if (zoomFistKey) {
       setZoomKey(zoomFistKey);
@@ -196,6 +196,11 @@ export const useManagementRealtimeData = ({ selectedPoints }: Props) => {
       hasPi: hasPiChart,
     });
   }, [data, hasAiChart, hasPiChart]);
+
+  // Trigger api
+  React.useEffect(() => {
+    setTime(currentTime);
+  }, [currentTime]);
 
   const shouldShowAiChart =
     hasAiChart || (isChartLoading && (lastVisibleCharts.hasAi || !lastVisibleCharts.hasPi));

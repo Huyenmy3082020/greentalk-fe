@@ -34,6 +34,9 @@ import type {
   ControlListPointQuery,
   GetSurveillanceTermMonitoringSpecialParams,
   SurveillanceControlListParams,
+  TrendQueryParams,
+  DemandQueryParams,
+  OldCycleDemandQueryParams,
 } from "@/types";
 import type { AlarmFilterQuery } from "@/types/alarm.type";
 import type {
@@ -201,19 +204,27 @@ export const QUERY_KEYS = {
     SEARCH_VIEW: (eventId: string) => ["alarm", "popup", "view", eventId] as const,
   },
   DEMAND_30_60: {
-    GET_DEMAND_INFO: ["demand-30-60", "demand-info"] as const,
-    GET_OLD_CYCLE_DEMAND: ["demand-30-60", "old-cycle-demand"] as const,
+    GET_DEMAND_INFO: (filter: DemandQueryParams, currentTime?: number) =>
+      ["demand-30-60", "demand-info", { ...filter }, currentTime] as const,
+    GET_OLD_CYCLE_DEMAND: (filter: OldCycleDemandQueryParams, currentTime?: number) =>
+      ["demand-30-60", "old-cycle-demand", { ...filter }, currentTime] as const,
   },
   TREND_GRAPH: {
-    GET_TREND_DATA: ["trend-graph", "trend-data"] as const,
+    GET_TREND_DATA: (filter: TrendQueryParams, currentTime?: number) =>
+      ["trend-graph", "trend-data", { ...filter }, currentTime] as const,
   },
   OFFICIAL_DEMAND: {
-    GET_BASE: (pathParams: ODPathParams) => ["simple-demand", "base", { ...pathParams }] as const,
-    GET_ANTICIPATION: (pathParams: ODPathParams) =>
-      ["simple-demand", "anticipation", { ...pathParams }] as const,
-    GET_POWER: (pathParams: ODPathParams) => ["simple-demand", "power", { ...pathParams }] as const,
-    GET_ACTUAL: (pathParams: ODPathParams, requestBody: ODActualRequestBody) =>
-      ["simple-demand", "actual", { ...pathParams }, { ...requestBody }] as const,
+    GET_BASE: (pathParams: ODPathParams, currentTime?: number) =>
+      ["simple-demand", "base", { ...pathParams }, currentTime] as const,
+    GET_ANTICIPATION: (pathParams: ODPathParams, currentTime?: number) =>
+      ["simple-demand", "anticipation", { ...pathParams }, currentTime] as const,
+    GET_POWER: (pathParams: ODPathParams, currentTime?: number) =>
+      ["simple-demand", "power", { ...pathParams }, currentTime] as const,
+    GET_ACTUAL: (
+      pathParams: ODPathParams,
+      requestBody: ODActualRequestBody,
+      currentTime?: number,
+    ) => ["simple-demand", "actual", { ...pathParams }, { ...requestBody }, currentTime] as const,
   },
   GRAPHIC: {
     GET_GRAPH: (graphicId: number) => ["graphic", "get", graphicId] as const,
@@ -253,8 +264,8 @@ export const QUERY_KEYS = {
         },
         queryKeyMeta ?? null,
       ] as const,
-    GET_HISTORY: (payload: MGHistoryRequestBody) =>
-      ["management-history", "get-management-history", payload] as const,
+    GET_HISTORY: (payload: MGHistoryRequestBody, currentTime: number) =>
+      ["management-history", "get-management-history", payload, currentTime] as const,
     GET_GROUP_INFO: ["management-graph", "management-real-time", "group"],
   },
   RAW_DATA_REPORT: {

@@ -17,6 +17,7 @@ interface PointSelectorProps {
   pointsSelected: DemandPointSelect[];
   onSelectPoint: (point?: DemandPointSelect) => void;
   isSelectedPoints?: boolean;
+  currentTime?: number;
 }
 
 export const OfficialDemandHeader = ({
@@ -24,10 +25,12 @@ export const OfficialDemandHeader = ({
   pointsSelected,
   onSelectPoint,
   isSelectedPoints,
+  currentTime,
 }: PointSelectorProps) => {
   const { t } = useTranslation("official-demand");
 
   const { data: officialDemandBase } = useODBaseQuery({
+    currentTime,
     pathParams: {
       pointId: currentPointSelected?.pointId,
     },
