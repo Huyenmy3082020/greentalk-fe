@@ -2,6 +2,7 @@ import React from "react";
 import { Controller } from "react-hook-form";
 import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router";
+import { useShallow } from "zustand/shallow";
 
 import {
   surveillanceTermBasicSchema,
@@ -27,12 +28,20 @@ import { ASelect } from "@/components/atoms/a-select";
 import { useI18nForm } from "@/hooks";
 import { cn } from "@/lib/utils";
 import { useSurveillanceTermDetailMutations } from "@/services/hooks";
+import { useSurveillanceTermStore } from "@/stores/surveillance-term.store";
 import { SurveillanceTermType } from "@/types";
 
 export const OSurveillanceTermBasicPopup = () => {
   const navigate = useNavigate();
   const { t } = useTranslation("surveillance-term");
-  const { basicInfo, termDetail, surveillanceType, periodYear, setOpenBasicPopup, setBasicInfo } =
+  const { basicInfo, setBasicInfo } = useSurveillanceTermStore(
+    useShallow((state) => ({
+      basicInfo: state.basicInfo,
+      setBasicInfo: state.setBasicInfo,
+    })),
+  );
+
+  const { termDetail, surveillanceType, periodYear, setOpenBasicPopup } =
     useSurveillanceTermContext();
 
   const { updateBasicInfo, isUpdatingBasicInfo } = useSurveillanceTermDetailMutations();
@@ -95,6 +104,8 @@ export const OSurveillanceTermBasicPopup = () => {
     await updateBasicInfo(request, {
       onSuccess: () => {
         setBasicInfo?.(data);
+      },
+      onSettled: () => {
         setOpenBasicPopup?.(false);
       },
     });
@@ -246,7 +257,6 @@ export const OSurveillanceTermBasicPopup = () => {
                     <AField data-invalid={fieldState.invalid}>
                       <ASelect
                         {...field}
-                        clearable
                         label={t("field.demandUnit")}
                         placeholder={t("field.demandUnit")}
                         id={field.name}

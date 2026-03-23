@@ -1,10 +1,9 @@
 import { useQueryStates, type SetValues, type Values } from "nuqs";
 import React from "react";
 import { useBlocker, useNavigate, type Blocker } from "react-router";
+import { useShallow } from "zustand/shallow";
 
 import { getSurveillanceTermBasicInfo } from "./o-surveillance-term.helper";
-
-import type { SurveillanceTermBasicFormData } from "./o-surveillance-term-basic-schema";
 
 import { H4 } from "@/components/atoms/a-typography";
 import { ROUTES, searchParams, serializeUrl } from "@/lib/configs";
@@ -13,6 +12,7 @@ import {
   useSurveillanceTermDetailQuery,
   useSurveillanceTermMonitoringSpecialQuery,
 } from "@/services/hooks";
+import { useSurveillanceTermStore } from "@/stores/surveillance-term.store";
 import {
   SurveillanceTermPeriod,
   type GetSurveillanceTermMonitoringSpecialParams,
@@ -43,14 +43,13 @@ interface SurveillanceTermContextValue {
   periodFormValues: PeriodFormValues;
   setPeriodFormValues: React.Dispatch<React.SetStateAction<PeriodFormValues>>;
   // ── Popup state ──
-  blocker: Blocker;
-  basicInfo?: SurveillanceTermBasicFormData;
-  setBasicInfo: React.Dispatch<React.SetStateAction<SurveillanceTermBasicFormData | undefined>>;
+  blockerBack: Blocker;
   openBasicPopup: boolean;
   setOpenBasicPopup: (open: boolean) => void;
   openPeriodDatePopup: boolean;
   setOpenPeriodDatePopup: React.Dispatch<React.SetStateAction<boolean>>;
   onBack: () => void;
+  clearBasicInfo: () => void;
 }
 
 const SurveillanceTermContext = React.createContext<SurveillanceTermContextValue | undefined>(
@@ -65,6 +64,13 @@ export const OSurveillanceTermProvider = ({ children }: SurveillanceTermProvider
   const navigate = useNavigate();
   const [params, setParams] = useQueryStates(searchParams);
   const { setRightContent, clearRightContent } = usePageHeader();
+  const { basicInfo, setBasicInfo, clearBasicInfo } = useSurveillanceTermStore(
+    useShallow((state) => ({
+      basicInfo: state.basicInfo,
+      setBasicInfo: state.setBasicInfo,
+      clearBasicInfo: state.clearBasicInfo,
+    })),
+  );
 
   const isFirstMount = React.useRef<boolean>(true);
   // Popup State
@@ -83,7 +89,6 @@ export const OSurveillanceTermProvider = ({ children }: SurveillanceTermProvider
     endDD: String(new Date().getDate()),
   });
 
-  const [basicInfo, setBasicInfo] = React.useState<SurveillanceTermBasicFormData>();
   const [selectedMonitoring, setSelectedMonitoring] = React.useState<MonitoringPeriod | null>(null);
 
   const detailParams: SurveillanceTermDetailQueryParams = React.useMemo(
@@ -117,8 +122,9 @@ export const OSurveillanceTermProvider = ({ children }: SurveillanceTermProvider
   );
 
   /** Blocker When periodGroupId is Falsy */
-  const blocker = useBlocker(({ currentLocation, nextLocation }) => {
-    const isLeavingTerm = currentLocation.pathname !== nextLocation.pathname;
+  const blockerBack = useBlocker(({ nextLocation }) => {
+    const isLeavingTerm =
+      nextLocation.pathname === ROUTES.DASHBOARD.UTILITY.SURVEILLANCE_INFO_DETAIL;
     const hasNoPeriodGroup = !termDetail?.periodGroupId && !!basicInfo?.periodGroupName;
 
     return isLeavingTerm && hasNoPeriodGroup;
@@ -129,27 +135,25 @@ export const OSurveillanceTermProvider = ({ children }: SurveillanceTermProvider
       serializeUrl(ROUTES.DASHBOARD.UTILITY.SURVEILLANCE_INFO_DETAIL, {
         pid: params?.pid,
       }),
-      { replace: true },
     );
   }, [params, navigate]);
 
   React.useEffect(() => {
     if (isDetailLoading) return;
+    if (!isFirstMount.current) return;
+    isFirstMount.current = false;
 
-    if (isFirstMount.current) {
-      isFirstMount.current = false;
-      if (!termDetail?.periodGroupId && !termDetail?.periodGroupName) {
-        setOpenBasicPopup(true);
-      }
-      return;
+    const hasExistingInfo = basicInfo || termDetail?.periodGroupName;
+    if (!hasExistingInfo && !params.pgid) {
+      setOpenBasicPopup(true);
     }
-  }, [termDetail, isDetailLoading]);
+  }, [basicInfo, termDetail, isDetailLoading, params.pgid]);
 
   React.useEffect(() => {
     if (termDetail?.periodGroupId) {
       setBasicInfo(getSurveillanceTermBasicInfo(termDetail));
     }
-  }, [termDetail]);
+  }, [termDetail, setBasicInfo]);
 
   /** Display Point Name In Page Header */
   React.useEffect(() => {
@@ -169,13 +173,11 @@ export const OSurveillanceTermProvider = ({ children }: SurveillanceTermProvider
       setPeriodYear,
       termDetail,
       isDetailLoading,
-      basicInfo,
       openBasicPopup,
       surveillanceType,
       setOpenBasicPopup,
-      setBasicInfo,
       onBack,
-      blocker,
+      blockerBack,
       selectedMonitoring,
       setSelectedMonitoring,
       openPeriodDatePopup,
@@ -183,6 +185,7 @@ export const OSurveillanceTermProvider = ({ children }: SurveillanceTermProvider
       surveillanceList,
       periodFormValues,
       setPeriodFormValues,
+      clearBasicInfo,
     }),
     [
       params,
@@ -193,12 +196,10 @@ export const OSurveillanceTermProvider = ({ children }: SurveillanceTermProvider
       setPeriodYear,
       termDetail,
       isDetailLoading,
-      basicInfo,
       openBasicPopup,
       surveillanceType,
-      setBasicInfo,
       onBack,
-      blocker,
+      blockerBack,
       selectedMonitoring,
       setSelectedMonitoring,
       openPeriodDatePopup,
@@ -206,6 +207,7 @@ export const OSurveillanceTermProvider = ({ children }: SurveillanceTermProvider
       surveillanceList,
       periodFormValues,
       setPeriodFormValues,
+      clearBasicInfo,
     ],
   );
 

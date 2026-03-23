@@ -1,6 +1,7 @@
 import { Separator } from "@radix-ui/react-separator";
 import React from "react";
 import { useTranslation } from "react-i18next";
+import { useShallow } from "zustand/shallow";
 
 import { useSurveillanceTermContext } from "./o-surveillance-term-provider";
 import {
@@ -12,14 +13,21 @@ import { AButton } from "@/components/atoms/a-button";
 import { Content1, H6, Subtitle1 } from "@/components/atoms/a-typography";
 import { Card, CardContent, CardFooter } from "@/components/ui/card";
 import { EMPTY_DATA } from "@/lib/constants";
+import { useSurveillanceTermStore } from "@/stores/surveillance-term.store";
 import { SurveillanceTermType } from "@/types";
 
 export const OSurveillanceTermBasicSettings = () => {
   const { t } = useTranslation("surveillance-term");
-  const { basicInfo, surveillanceType, setOpenBasicPopup } = useSurveillanceTermContext();
+  const { basicInfo } = useSurveillanceTermStore(
+    useShallow((state) => ({
+      basicInfo: state.basicInfo,
+    })),
+  );
+
+  const { surveillanceType, setOpenBasicPopup } = useSurveillanceTermContext();
   const data = React.useMemo(() => {
-    const regCycle = Number(basicInfo?.cycle) / 60;
-    const regMask = Number(basicInfo?.maskTime) / 60;
+    const regCycle = Number(basicInfo?.cycle || 0) / 60;
+    const regMask = Number(basicInfo?.maskTime || 0) / 60;
 
     return [
       { label: t("field.surName"), value: basicInfo?.periodGroupName },
@@ -55,6 +63,7 @@ export const OSurveillanceTermBasicSettings = () => {
       },
     ];
   }, [t, basicInfo]);
+
   return (
     <div className="flex flex-col gap-2">
       <H6>{t("basicTitle")}</H6>
