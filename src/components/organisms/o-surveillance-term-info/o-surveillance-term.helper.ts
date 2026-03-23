@@ -328,11 +328,8 @@ const parseTooltipValue = (valueStr: string): { key: string; value: string }[] =
 
 export const buildTooltipEntries = (
   scheduleMap: Record<string, string>,
-  isWorkDay: boolean,
   t: TFunction,
 ): SurveillanceTermTooltip[] | null => {
-  if (!isWorkDay) return null;
-
   const entries = Object.entries(scheduleMap);
   if (!entries.length) return null;
 
@@ -379,13 +376,12 @@ export const getSurveillanceTermCalendarTooltipContent = (
 
     const dow = date.getDay();
     const isWorkDay = term.workDayOfWeek[dow] === "1";
-    const scheduleMap = term.workSchedule;
+    const scheduleMap =
+      term.type === SurveillanceTermPeriod.NORMAL && !isWorkDay
+        ? term.unworkSchedule
+        : term.workSchedule;
 
-    return buildTooltipEntries(
-      scheduleMap,
-      isWorkDay || term.type === SurveillanceTermPeriod.SPECIAL,
-      t,
-    );
+    return buildTooltipEntries(scheduleMap, t);
   }
 
   return null;
