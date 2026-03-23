@@ -58,8 +58,8 @@
     "alertLevelName400": "Báo động nặng",
     "upperLimit": "Giới hạn trên",
     "lowerLimit": "Giới hạn dưới",
-    "occurrence": "Phát sinh",
-    "restoration": "Phục hồi",
+    "occurrence": "phát sinh",
+    "restoration": "phục hồi",
 
     "demandSurveillance": "Giám sát Demand",
     "limitSurveillance": "Giám sát giới hạn trên/dưới",

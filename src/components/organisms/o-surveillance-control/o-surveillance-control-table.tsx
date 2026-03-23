@@ -107,7 +107,7 @@ export const OSurveillanceControlTable = ({
       const clearRow = (row: SurveillanceControlRow): SurveillanceControlRow => ({
         ...row,
         alertLevelControls: emptyControls,
-        ctlSurveillanceIds: emptyLevel,
+        // ctlSurveillanceIds: emptyLevel,
         ctlPointIds: emptyLevel,
         ctlPointNames: emptyLevel,
         ctlPointTypes: emptyLevel,

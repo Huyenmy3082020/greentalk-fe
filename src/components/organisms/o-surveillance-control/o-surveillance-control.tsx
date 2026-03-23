@@ -86,7 +86,7 @@ export const OSurveillanceControl = () => {
           ? t("modal.occurrence") // 発生
           : t("modal.restoration"); // 復旧
 
-      return `${levelNames[levelIdx]}${typeName}`;
+      return `${levelNames[levelIdx]} ${typeName}`;
       // → "上限発生", "下限復旧" ...
     };
 
