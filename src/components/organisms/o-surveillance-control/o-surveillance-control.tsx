@@ -67,26 +67,17 @@ export const OSurveillanceControl = () => {
           t("modal.alertLevelName300"), // 軽警報
           t("modal.alertLevelName400"), // 重警報
         ];
-        const typeName =
-          typeIdx === 0
-            ? t("modal.occurrence") // 発生
-            : t("modal.restoration"); // 復旧
 
-        return `${levelNames[levelIdx]}${typeName}`;
+        return `${levelNames[levelIdx]}_${typeIdx}`;
         // → "軽注意報発生", "上限復旧" ...
       }
 
       // surveillanceType == 3
       const levelNames = [
-        t("modal.upperLimit"), // 上限
-        t("modal.lowerLimit"), // 下限
+        [t("modal.upperLimitOccurrence"), t("modal.upperLimitRestoration")],
+        [t("modal.lowerLimitOccurrence"), t("modal.lowerLimitRestoration")],
       ];
-      const typeName =
-        typeIdx === 0
-          ? t("modal.occurrence") // 発生
-          : t("modal.restoration"); // 復旧
-
-      return `${levelNames[levelIdx]} ${typeName}`;
+      return levelNames?.[levelIdx]?.[typeIdx];
       // → "上限発生", "下限復旧" ...
     };
 

@@ -33,7 +33,7 @@
   "actions": {
     "deleteControl": "Xóa điều khiển",
     "exclusion": "Loại trừ",
-    "addControl": "Thêm điều khiển"
+    "addControl": "Thêm mới điều khiển"
   },
   "modal": {
     "title": "Cài đặt điều khiển",
@@ -44,7 +44,7 @@
     "pointGroupTitle": "Nhóm",
     "pointName": "Tên điểm",
     "surveillanceType": "Loại giám sát",
-    "periodBase": "Loại kỳ",
+    "periodBase": "Loại giai đoạn",
     "periodTime": "Thời gian",
     "alertType": "Loại cảnh báo",
     "alertValue": "Giá trị phát sinh",
@@ -52,14 +52,19 @@
     "keepTimeLabel": "Thời gian duy trì tín hiệu",
     "limitTimeLabel": "Thời gian giới hạn điều khiển liên tục",
 
-    "alertLevelName100": "Cảnh báo nhẹ",
-    "alertLevelName200": "Cảnh báo nặng",
-    "alertLevelName300": "Báo động nhẹ",
-    "alertLevelName400": "Báo động nặng",
-    "upperLimit": "Giới hạn trên",
-    "lowerLimit": "Giới hạn dưới",
-    "occurrence": "phát sinh",
-    "restoration": "phục hồi",
+    "alertLevelName100_0": "Phát sinh cảnh báo Chú ý",
+    "alertLevelName100_1": "Phục hồi cảnh báo Chú ý",
+    "alertLevelName200_0": "Phát sinh cảnh báo Cần lưu ý",
+    "alertLevelName200_1": "Phục hồi cảnh báo Cần lưu ý",
+    "alertLevelName300_0": "Phát sinh Cảnh báo nhẹ",
+    "alertLevelName300_1": "Phục hồi Cảnh báo nhẹ",
+    "alertLevelName400_0": "Phát sinh Cảnh báo nghiêm trọng",
+    "alertLevelName400_1": "Phục hồi Cảnh báo nghiêm trọng",
+
+    "upperLimitOccurrence": "Phát sinh ngưỡng trên",
+    "upperLimitRestoration": "Phục hồi ngưỡng trên",
+    "lowerLimitOccurrence": "Kích hoạt ngưỡng dưới",
+    "lowerLimitRestoration": "Phục hồi ngưỡng dưới",
 
     "demandSurveillance": "Giám sát Demand",
     "limitSurveillance": "Giám sát giới hạn trên/dưới",

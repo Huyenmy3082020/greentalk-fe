@@ -271,7 +271,12 @@
       "surveillanceTermInfoCycle": "サイクル監視基本情報",
       "surveillanceTermInfoSchedule": "スケジュール監視基本情報",
       "surveillanceTermInfo": "上下限監視期間情報",
-      "surveillanceTermControlSetting": "上下限監視通常期間制御設定"
+      "surveillanceTermControlSetting": {
+        "AiNormalPeriod": "上下限監視通常期間制御設定",
+        "AiSpecialPeriod": "上下限監視特殊期間制御設定",
+        "PiNormalPeriod": "デマンド監視通常期間制御設定",
+        "PiSpecialPeriod": "デマンド監視特殊期間制御設定"
+      }
     }
   },
   "header": {

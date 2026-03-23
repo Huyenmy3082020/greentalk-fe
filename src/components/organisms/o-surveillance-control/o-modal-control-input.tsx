@@ -250,7 +250,7 @@ export const OModalControlInput = ({
 
       {/* ---- Nút thêm ---- */}
       <AButton className="w-full bg-green-600 hover:bg-green-700 mt-1" onClick={handleAdd}>
-        {t("button.add")}
+        {t("actions.addControl")}
       </AButton>
     </div>
   );

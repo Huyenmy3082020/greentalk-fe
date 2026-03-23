@@ -6,3 +6,4 @@ export { OModalControlInfo } from "./o-modal-control-info";
 export { OModalControlInput } from "./o-modal-control-input";
 export { OModalCurrentPoints } from "./o-modal-current-points";
 export { OModalSearchPoints } from "./o-modal-search-points";
+export * from "./o-surveillance-control.helper";

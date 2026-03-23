@@ -5,17 +5,18 @@ import { useTranslation } from "react-i18next";
 
 import { getSearchPointColumns } from "./o-surveillance-control-columns";
 
-import type { PointGroup, SearchPoint } from "@/types";
+import type { AMultiSelectOption } from "@/components/atoms/a-multi-select";
+import type { SearchPoint } from "@/types";
 import type { ColumnDef } from "@tanstack/react-table";
 
 import { AButton } from "@/components/atoms/a-button";
 import { ASelect } from "@/components/atoms/a-select";
 import { ATable } from "@/components/atoms/a-table";
 import { useTable } from "@/hooks";
+import { usePointGroupQuery } from "@/services/hooks";
 
 // ---- Props ----
 interface OModalSearchPointsProps {
-  groups: PointGroup[];
   selectedGroup: string;
   searchPoints: SearchPoint[];
   selectedSearchPoint: SearchPoint | null;
@@ -26,7 +27,6 @@ interface OModalSearchPointsProps {
 }
 
 export const OModalSearchPoints = ({
-  groups,
   selectedGroup,
   searchPoints,
   selectedSearchPoint,
@@ -38,10 +38,17 @@ export const OModalSearchPoints = ({
   const { t } = useTranslation("surveillance-control");
 
   // ---- Group options ----
-  const groupOptions = groups.map((g) => ({
-    label: g.name,
-    value: String(g.id),
-  }));
+
+  const { data: dataGroupOptions } = usePointGroupQuery();
+
+  const groupOptions: AMultiSelectOption[] = React.useMemo(() => {
+    return (
+      dataGroupOptions?.map((item) => ({
+        value: String(item?.id ?? ""),
+        label: String(item?.name ?? ""),
+      })) ?? []
+    );
+  }, [dataGroupOptions]);
 
   // ---- Columns ----
   const columns = React.useMemo<ColumnDef<SearchPoint>[]>(

@@ -271,7 +271,12 @@
       "surveillanceTermInfoCycle": "Thông tin cơ bản của giám sát chu kỳ",
       "surveillanceTermInfoSchedule": "Thông tin cơ bản của giám sát theo lịch",
       "surveillanceTermInfo": "Thời gian giám sát giới hạn trên và dưới",
-      "surveillanceTermControlSetting": "Thiết lập điều khiển giám sát"
+      "surveillanceTermControlSetting": {
+        "AiNormalPeriod": "Cài đặt điều khiển giám sát ngưỡng trên/dưới trong thời kỳ thông thường",
+        "AiSpecialPeriod": "Cài đặt điều khiển giám sát ngưỡng trên/dưới trong thời kỳ đặc biệt",
+        "PiNormalPeriod": "Cài đặt điều khiển giám sát nhu cầu trong thời kỳ thông thường",
+        "PiSpecialPeriod": "Cài đặt điều khiển giám sát nhu cầu trong thời kỳ đặc biệt"
+      }
     }
   },
   "header": {

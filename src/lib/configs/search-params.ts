@@ -31,6 +31,7 @@ export const searchParams = {
   seCeType: parseAsString.withDefault(""),
   /** Period Group Id */
   pgid: parseAsString.withDefault(""),
+  peropdBaseFlag: parseAsString.withDefault(""),
 };
 
 export type SearchParamKey = keyof typeof searchParams;

@@ -32,6 +32,7 @@ import { generateRoutes } from "../helpers/routes-helper";
 import type { RouteConfig } from "@/types";
 import type { RouteObject } from "react-router";
 
+import { getSurveillanceControlPageTitle } from "@/components/organisms/o-surveillance-control";
 import { getSurveillanceTermPageTitle } from "@/components/organisms/o-surveillance-term-info/o-surveillance-term.helper";
 import { getSearchParamValue } from "@/lib/configs/search-params";
 
@@ -744,8 +745,8 @@ export const dashboardRouteConfig: RouteConfig[] = [
                   {
                     id: 99964,
                     menuId: 999,
-                    title: "title.utility.surveillanceTermControlSetting",
-                    breadcrumbTitle: "title.utility.surveillanceTermControlSetting",
+                    getTitle: getSurveillanceControlPageTitle,
+                    breadcrumbTitle: "breadcrumb.utility.surveillanceTermControlSetting",
                     path: ROUTES.DASHBOARD.UTILITY.SURVEILLANCE_CONTROL,
                     showInSidebar: false,
                     component: SurveillanceControlSettingPage,
