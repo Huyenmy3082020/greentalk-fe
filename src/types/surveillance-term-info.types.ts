@@ -1,3 +1,5 @@
+import type { SurveillanceTermBasicFormData } from "@/components/organisms/o-surveillance-term-info/o-surveillance-term-basic-schema";
+
 export const SurveillanceTermType = {
   DEMAND: 1,
   SCHEDULE_CYCLE: 2,
@@ -179,3 +181,14 @@ export type CheckSurveillanceTermRegisterPeriodRequest = {
   endMM: string;
   endDD: string;
 };
+
+export type SurveillanceTermState = {
+  basicInfo?: SurveillanceTermBasicFormData;
+};
+
+export type SurveillanceTermActions = {
+  setBasicInfo: (info?: SurveillanceTermBasicFormData) => void;
+  clearBasicInfo: () => void;
+};
+
+export type SurveillanceTermStore = SurveillanceTermState & SurveillanceTermActions;

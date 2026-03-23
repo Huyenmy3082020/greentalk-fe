@@ -98,7 +98,7 @@ export const getSurveillanceTermBasicInfo = (
     dispScheduleCycleType: data?.dispScheduleCycleType ?? "",
     cycle: data?.cycle ?? data?.cycleList?.[0] ?? "", // không update, giữ nguyên
     maskTime: data?.maskTime ?? "0", // update
-    demandUnitId: Number(data?.demandUnitId) ? data?.demandUnitId : "", // update
+    demandUnitId: String(data?.demandUnitId ?? "0"), // update
     dispDemandUnitName: data?.dispDemandUnitName ?? "",
     demandAiId: data?.demandAiId ?? "", // update
     dispDemandAiName: data?.dispDemandAiName ?? "",
@@ -120,9 +120,7 @@ export const getSurveillanceTermUnitOptions = (
   unitList?: SurveillanceTermUnit[],
 ): ASelectOption[] => {
   if (!unitList) return [];
-  return unitList
-    .filter((u) => u.unitId !== 0)
-    .map((u) => ({ value: String(u.unitId), label: u.unitName ?? EMPTY_DATA }));
+  return unitList.map((u) => ({ value: String(u.unitId), label: u.unitName ?? EMPTY_DATA }));
 };
 
 export const getSurveillanceTermPointOptions = (
