@@ -13,16 +13,12 @@ import { QUERY_KEYS } from "@/lib/configs/query-keys";
  * @param options - Additional React Query options
  */
 export const useTrendGraphQuery = (
+  currentTime: number,
   filter: TrendQueryParams,
   options?: Partial<UseQueryOptions<ApiResponse<TrendResponse>>>,
 ) => {
   const query = useQuery<ApiResponse<TrendResponse>>({
-    queryKey: [
-      ...QUERY_KEYS.TREND_GRAPH.GET_TREND_DATA,
-      filter.pointIdList,
-      filter.groupId,
-      filter.toDate,
-    ],
+    queryKey: QUERY_KEYS.TREND_GRAPH.GET_TREND_DATA(filter, currentTime),
     queryFn: () => trendService.getTrendData(filter),
     staleTime: 60 * 1000,
     gcTime: 0,

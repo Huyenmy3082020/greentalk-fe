@@ -34,6 +34,9 @@ import type {
   ControlListPointQuery,
   GetSurveillanceTermMonitoringSpecialParams,
   SurveillanceControlListParams,
+  TrendQueryParams,
+  DemandQueryParams,
+  OldCycleDemandQueryParams,
 } from "@/types";
 import type { AlarmFilterQuery } from "@/types/alarm.type";
 import type {
@@ -201,11 +204,14 @@ export const QUERY_KEYS = {
     SEARCH_VIEW: (eventId: string) => ["alarm", "popup", "view", eventId] as const,
   },
   DEMAND_30_60: {
-    GET_DEMAND_INFO: ["demand-30-60", "demand-info"] as const,
-    GET_OLD_CYCLE_DEMAND: ["demand-30-60", "old-cycle-demand"] as const,
+    GET_DEMAND_INFO: (filter: DemandQueryParams, currentTime?: number) =>
+      ["demand-30-60", "demand-info", { ...filter }, currentTime] as const,
+    GET_OLD_CYCLE_DEMAND: (filter: OldCycleDemandQueryParams, currentTime?: number) =>
+      ["demand-30-60", "old-cycle-demand", { ...filter }, currentTime] as const,
   },
   TREND_GRAPH: {
-    GET_TREND_DATA: ["trend-graph", "trend-data"] as const,
+    GET_TREND_DATA: (filter: TrendQueryParams, currentTime?: number) =>
+      ["trend-graph", "trend-data", { ...filter }, currentTime] as const,
   },
   OFFICIAL_DEMAND: {
     GET_BASE: (pathParams: ODPathParams, currentTime?: number) =>

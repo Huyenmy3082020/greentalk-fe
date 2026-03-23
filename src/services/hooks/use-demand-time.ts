@@ -14,19 +14,14 @@ import { QUERY_KEYS } from "@/lib/configs/query-keys";
 import { formatDateTime } from "@/lib/helpers";
 
 export const useDemandTimeQuery = (
+  currentTime: number,
   filter: DemandQueryParams,
   options?: Partial<UseQueryOptions<ApiResponse<DemandTimeResponse>>>,
 ) => {
   const delayTime = 60 * 1000; // 60 seconds
 
   const query = useQuery<ApiResponse<DemandTimeResponse>>({
-    queryKey: [
-      ...QUERY_KEYS.DEMAND_30_60.GET_DEMAND_INFO,
-      filter.demandType,
-      filter.pointIds,
-      filter.datetime,
-      // filter.typeGraph,
-    ],
+    queryKey: QUERY_KEYS.DEMAND_30_60.GET_DEMAND_INFO(filter, currentTime),
     queryFn: () => {
       const resolvedFilter = {
         ...filter,
@@ -52,16 +47,12 @@ export const useDemandTimeQuery = (
 };
 
 export const useOldCycleDemandQuery = (
+  currentTime: number,
   filter: OldCycleDemandQueryParams,
   options?: Partial<UseQueryOptions<ApiResponse<OldCycleDemandResponse>>>,
 ) => {
   const query = useQuery<ApiResponse<OldCycleDemandResponse>>({
-    queryKey: [
-      ...QUERY_KEYS.DEMAND_30_60.GET_OLD_CYCLE_DEMAND,
-      filter.demandType,
-      filter.pointIds,
-      filter.typeGraph,
-    ],
+    queryKey: QUERY_KEYS.DEMAND_30_60.GET_OLD_CYCLE_DEMAND(filter, currentTime),
     queryFn: () => demandService.getOldCycleDemand(filter),
     staleTime: 5 * 60 * 1000,
     gcTime: 0,

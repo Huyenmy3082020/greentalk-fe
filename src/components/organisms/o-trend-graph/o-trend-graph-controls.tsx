@@ -1,7 +1,5 @@
 import { useTranslation } from "react-i18next";
 
-import type { DemandPointSelect } from "@/types";
-
 import { AButton } from "@/components/atoms/a-button";
 import { ARadio, ARadioItem } from "@/components/atoms/a-radio";
 import { ASelect } from "@/components/atoms/a-select/a-select";
@@ -19,7 +17,6 @@ interface OTrendGraphControlsProps {
   onDisplayClick: () => void;
   openPointSelectPopup: boolean;
   setOpenPointSelectPopup: (open: boolean) => void;
-  onPointSelected?: (points: DemandPointSelect[]) => void;
   lastUpdatedDate?: string;
   lastUpdatedTime?: string;
   /** "pointSelect" | "pointGroup" display method */
@@ -39,7 +36,6 @@ export const OTrendGraphControls = ({
   onDisplayClick,
   openPointSelectPopup,
   setOpenPointSelectPopup,
-  onPointSelected,
   lastUpdatedDate,
   lastUpdatedTime,
   displayMethod,
@@ -129,7 +125,6 @@ export const OTrendGraphControls = ({
                 isFavorite
                 open={openPointSelectPopup}
                 onOpenChange={setOpenPointSelectPopup}
-                onSelected={onPointSelected}
                 maxPointSelected={MAX_SELECTED_POINTS_TREND}
                 isCheckUnit={false}
               />

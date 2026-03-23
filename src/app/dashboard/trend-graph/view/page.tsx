@@ -44,13 +44,15 @@ export default function TrendGraphPage() {
     })),
   );
 
-  const { pointsByScreen, hasInitFavoriteByScreen, addPointsByScreen } = usePointSelectStore(
-    useShallow((state) => ({
-      pointsByScreen: state.pointsByScreen,
-      hasInitFavoriteByScreen: state.hasInitFavoriteByScreen,
-      addPointsByScreen: state.addPointsByScreen,
-    })),
-  );
+  const { pointsByScreen, hasInitFavoriteByScreen, addPointsByScreen, currentTime } =
+    usePointSelectStore(
+      useShallow((state) => ({
+        pointsByScreen: state.pointsByScreen,
+        hasInitFavoriteByScreen: state.hasInitFavoriteByScreen,
+        addPointsByScreen: state.addPointsByScreen,
+        currentTime: state.currentTime,
+      })),
+    );
   const pointSelectedList = React.useMemo(
     () => pointsByScreen[MenuId.TREND]?.selectedPoints ?? [],
     [pointsByScreen],
@@ -102,6 +104,7 @@ export default function TrendGraphPage() {
   const queryDatetime = timeMode === "past" && selectedTime ? selectedTime : "";
 
   const { data: trendData, refetch } = useTrendGraphQuery(
+    currentTime,
     {
       pointIdList,
       groupId: displayMethod === "pointGroup" ? Number(effectivePointGroup) : null,
@@ -215,7 +218,6 @@ export default function TrendGraphPage() {
         onDisplayClick={handleDisplayClick}
         openPointSelectPopup={openPointSelectPopup}
         setOpenPointSelectPopup={handleOpenPointSelectPopup}
-        onPointSelected={() => refetch()}
         lastUpdatedDate={trendData?.lastDate.split(" ")[0]}
         lastUpdatedTime={trendData?.nowTimeTo.split(" ")[1]}
         displayMethod={displayMethod}
