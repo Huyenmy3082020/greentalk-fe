@@ -293,9 +293,9 @@ function CalendarDayButton({
             "text-secondary-foreground data-[today=true]:text-primary cursor-pointer",
             "rounded-none flex  w-full flex-col gap-1 leading-none font-normal",
             // Text Range
-            "data-[range-middle=true]:text-primary",
-            "data-[range-start=true]:text-primary",
-            "data-[range-end=true]:text-primary",
+            "data-[range-middle=true]:text-primary!",
+            "data-[range-start=true]:text-primary!",
+            "data-[range-end=true]:text-primary!",
             // Surveillance colors
             "data-[sp=true]:bg-red-100 data-[sp=true]:text-red-500",
             "data-[unwork=true]:bg-yellow-100 data-[unwork=true]:text-yellow-500",

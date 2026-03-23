@@ -264,9 +264,7 @@ export const OSurveillanceTermBasicPopup = () => {
                         aria-invalid={fieldState.invalid}
                         onChange={(value: string, options) => {
                           field.onChange(value);
-                          if (options) {
-                            form.setValue("dispDemandUnitName", options.label);
-                          }
+                          form.setValue("dispDemandUnitName", options?.label);
                         }}
                         classNames={{
                           label: "bg-slate-50",
@@ -293,9 +291,7 @@ export const OSurveillanceTermBasicPopup = () => {
                       aria-invalid={fieldState.invalid}
                       onChange={(value: string, options) => {
                         field.onChange(value);
-                        if (options) {
-                          form.setValue("dispDemandAiName", options.label);
-                        }
+                        form.setValue("dispDemandAiName", options?.label);
                       }}
                       classNames={{
                         label: "bg-slate-50",
@@ -321,9 +317,7 @@ export const OSurveillanceTermBasicPopup = () => {
                       aria-invalid={fieldState.invalid}
                       onChange={(value: string, options) => {
                         field.onChange(value);
-                        if (options) {
-                          form.setValue("dispAverageCalculationName", options.label);
-                        }
+                        form.setValue("dispAverageCalculationName", options?.label);
                       }}
                       classNames={{
                         label: "bg-slate-50",
