@@ -70,23 +70,23 @@
   },
   "validation": {
     "regSurName": {
-      "required": "Monitoring Name is required",
-      "maxLength": "Monitoring Name must not exceed {{max}} characters",
-      "prohibitChar": "Monitoring Name contains prohibited"
+      "required": "surveillance Name is required",
+      "maxLength": "surveillance Name must not exceed {{max}} characters",
+      "prohibitChar": "surveillance Name contains prohibited"
     }
   },
   "message": {
-    "notSelectedPeriod": "No monitoring period selected.",
-    "notRegistered": "If no monitoring period is registered, the monitoring information will not be saved.",
+    "notSelectedPeriod": "No surveillance period selected.",
+    "notRegistered": "If no surveillance period is registered, the surveillance information will not be saved.",
     "wrnRegist": "Surveillance name is not entered.",
     "infRegist": "Once surveillance is registered, the cycle cannot be changed. Are you sure?",
     "resetupSuccess": "Surveillance basic information has been updated.",
     "alertPeriodReversal": "It is not possible to set a special period that spans years.",
-    "alertCheckDelete": "Are you sure you want to delete the monitoring period {{value}}?"
+    "alertCheckDelete": "Are you sure you want to delete the surveillance period {{value}}?"
   },
   "legends": {
     "legend": "Legend",
-    "noSchedule": "Days with no set monitoring period",
+    "noSchedule": "Days with no set surveillance period",
     "workSchedule": "Days that are monitored during normal operating periods",
     "unworkSchedule": "Days that are monitored during normal non-operating periods",
     "specialSchedule": "Days that are monitored during special periods"
