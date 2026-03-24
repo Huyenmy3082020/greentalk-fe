@@ -7,15 +7,20 @@ import {
   MAX_SELECT_POINT,
   POINT_TYPE,
 } from "./o-surveillance-control-default";
+import { valueAoCheckValidation } from "./o-surveillance-control.helper";
 
-import type { AoEnumItem, SearchPoint, SurveillanceControlPoint } from "@/types";
+import type {
+  ControlInputErrors,
+  ListAoEnum,
+  SearchPoint,
+  SurveillanceControlPoint,
+} from "@/types";
 
 import { AButton } from "@/components/atoms/a-button";
 import { AFieldError } from "@/components/atoms/a-field";
 import { AInput } from "@/components/atoms/a-input";
 import { ASelect } from "@/components/atoms/a-select";
 
-// ---- Options cố định ----
 const DO_OPTIONS = [
   { label: "OFF", value: "0" },
   { label: "ON", value: "1" },
@@ -26,15 +31,6 @@ const KEEP_LIMIT_OPTIONS = Array.from({ length: KEEP_LIMIT_TIME_MAX }, (_, i) =>
   value: String(i + 1),
 }));
 
-// ---- Error state ----
-interface ControlInputErrors {
-  aoEnumValue?: string;
-  aoValue?: string;
-  doValue?: string;
-  maxPoint?: string;
-  selectedSearchPoint?: string;
-}
-
 interface OModalControlInputProps {
   selectedSearchPoint: SearchPoint;
   isRestoreFlg: boolean;
@@ -42,7 +38,7 @@ interface OModalControlInputProps {
   aoValue: string;
   doValue: string;
   aoEnumValue: string;
-  aoEnumList: AoEnumItem[];
+  aoEnumList: ListAoEnum;
   selectedKeepTime: string;
   selectedLimitTime: string;
   onAoValueChange: (v: string) => void;
@@ -74,7 +70,6 @@ export const OModalControlInput = ({
 
   const [errors, setErrors] = useState<ControlInputErrors>({});
 
-  // ---- Clear lỗi khi user thay đổi giá trị ----
   const handleAoEnumChange = (v: string) => {
     setErrors((prev) => ({ ...prev, aoEnumValue: undefined }));
     onAoEnumValueChange(v);
@@ -89,40 +84,48 @@ export const OModalControlInput = ({
     setErrors((prev) => ({ ...prev, doValue: undefined }));
     onDoValueChange(v);
   };
-  // ---- Validate + Add ----
   const handleAdd = () => {
     const { pointTypeNum } = selectedSearchPoint || {};
     const newErrors: ControlInputErrors = {};
     let ctlPointValue = "";
     let ctlPointRealValue = "";
+
     if (!selectedSearchPoint?.pointId) {
-      newErrors.selectedSearchPoint = t("message.selectedSearchPoint");
-      setErrors(newErrors);
+      setErrors({ selectedSearchPoint: t("message.selectedSearchPoint") });
       return;
     }
-    if (pointTypeNum === POINT_TYPE.AO_ENUM) {
-      if (!aoEnumValue) {
-        newErrors.aoEnumValue = t("message.selectValue");
-      } else {
-        ctlPointRealValue = aoEnumValue;
-        ctlPointValue = aoEnumValue ?? "";
-      }
-    } else if (pointTypeNum === POINT_TYPE.AO) {
-      if (!aoValue) {
-        newErrors.aoValue = t("message.inputValue");
-      } else {
-        ctlPointRealValue = aoValue;
-        ctlPointValue = selectedSearchPoint.unitName
-          ? aoValue + selectedSearchPoint.unitName
-          : aoValue;
-      }
-    } else {
-      if (!doValue) {
-        newErrors.doValue = t("message.selectValue");
-      } else {
-        ctlPointRealValue = doValue;
-        ctlPointValue = doValue === "0" ? "OFF" : "ON";
-      }
+
+    switch (pointTypeNum) {
+      case POINT_TYPE.AO_ENUM:
+        if (!aoEnumValue) {
+          newErrors.aoEnumValue = t("message.selectValue");
+        } else {
+          ctlPointRealValue = aoEnumValue;
+          ctlPointValue = aoEnumValue;
+        }
+        break;
+
+      case POINT_TYPE.AO:
+        if (!aoValue) {
+          newErrors.aoValue = t("message.inputValue");
+        } else if (valueAoCheckValidation(aoValue)) {
+          newErrors.aoValue = t("message.inputAoValueInvalidNumber");
+        } else {
+          ctlPointRealValue = aoValue;
+          ctlPointValue = selectedSearchPoint.unitName
+            ? `${aoValue}${selectedSearchPoint.unitName}`
+            : aoValue;
+        }
+        break;
+
+      default: // DO
+        if (!doValue) {
+          newErrors.doValue = t("message.selectValue");
+        } else {
+          ctlPointRealValue = doValue;
+          ctlPointValue = doValue === "0" ? "OFF" : "ON";
+        }
+        break;
     }
 
     if (currentPointsCount >= MAX_SELECT_POINT) {
@@ -150,20 +153,15 @@ export const OModalControlInput = ({
     });
   };
 
-  // ---- Build aoEnum options ----
-  const aoEnumOptions = aoEnumList.map((item) => ({
-    label: item.enumString,
-    value: item.enumComparisonValue,
-  }));
+  const aoEnumOptions =
+    aoEnumList?.map((item) => ({
+      label: item,
+      value: item,
+    })) || [];
 
   return (
-    <div className="flex flex-col gap-3">
-      {/* ---- 制御内容 ---- */}
+    <div className="flex flex-col gap-4 p-4">
       <div>
-        <p className="text-xs font-semibold text-gray-600 mb-1">
-          {t("modal.selectionControlTitle")}
-        </p>
-
         {/* AO_ENUM */}
         {selectedSearchPoint?.pointTypeNum === POINT_TYPE.AO_ENUM && (
           <div>
@@ -173,9 +171,10 @@ export const OModalControlInput = ({
               value={aoEnumValue}
               onChange={handleAoEnumChange}
               options={aoEnumOptions}
-              size="lg"
+              size="xl"
               clearable
               disabled={!selectedSearchPoint}
+              label={t("modal.selectionControlTitle")}
             />
             <AFieldError>{errors.aoEnumValue}</AFieldError>
           </div>
@@ -190,9 +189,10 @@ export const OModalControlInput = ({
                 value={doValue}
                 onChange={handleDoChange}
                 options={DO_OPTIONS}
-                size="lg"
+                size="xl"
                 clearable
                 disabled={!selectedSearchPoint}
+                label={t("modal.selectionControlTitle")}
               />
               <AFieldError>{errors.doValue}</AFieldError>
             </div>
@@ -202,6 +202,7 @@ export const OModalControlInput = ({
           <div>
             <div className="flex items-center gap-2">
               <AInput
+                label={t("modal.selectionControlTitle")}
                 maxLength={24}
                 className="h-9 text-sm"
                 value={aoValue}
@@ -217,32 +218,32 @@ export const OModalControlInput = ({
         )}
       </div>
 
-      {/* ---- keepTime + limitTime ---- */}
+      {/* keepTime + limitTime  */}
       {!isRestoreFlg && (
         <>
           <div>
-            <p className="text-xs font-semibold text-gray-600 mb-1">{t("modal.keepTimeLabel")}</p>
             <ASelect
+              label={t("modal.keepTimeLabel")}
               id="keepTimeList"
               placeholder=""
               value={selectedKeepTime}
               onChange={onKeepTimeChange}
               options={KEEP_LIMIT_OPTIONS}
-              size="lg"
+              size="xl"
               clearable
               disabled={!selectedSearchPoint}
             />
           </div>
 
           <div>
-            <p className="text-xs font-semibold text-gray-600 mb-1">{t("modal.limitTimeLabel")}</p>
             <ASelect
+              label={t("modal.limitTimeLabel")}
               id="limitTimeList"
               placeholder=""
               value={selectedLimitTime}
               onChange={onLimitTimeChange}
               options={KEEP_LIMIT_OPTIONS}
-              size="lg"
+              size="xl"
               clearable
               disabled={!selectedSearchPoint}
             />
@@ -250,10 +251,8 @@ export const OModalControlInput = ({
         </>
       )}
 
-      {/* ---- Lỗi max point ---- */}
       <AFieldError>{errors.selectedSearchPoint || errors.maxPoint}</AFieldError>
 
-      {/* ---- Nút thêm ---- */}
       <AButton className="w-full  mt-1" onClick={handleAdd}>
         {t("actions.addControl")}
       </AButton>

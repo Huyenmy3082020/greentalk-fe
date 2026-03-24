@@ -21,28 +21,15 @@ export const OSurveillanceControlHeader = ({
   setPeropdBaseFlag: Dispatch<SetStateAction<PeropdBaseFlagType>>;
 }) => {
   const { t } = useTranslation("surveillance-control");
+
   const isShowCheckbox = data?.modeSpecial === "0";
   const items = [
     {
       id: "work",
       value: PERIOPD_BASE_FLAG.WORK,
       renderItem: () => (
-        <div className="flex items-center gap-3 w-full">
-          <Content1 className="text-foreground font-medium  min-w-[200px]">
-            {t("workingDays")}
-          </Content1>
-          <H6
-            className={cn(
-              "flex gap-4 font-medium  ",
-              peropdBaseFlag === PERIOPD_BASE_FLAG.WORK ? "text-primary" : "text-gray-400",
-            )}
-          >
-            <span>{t("days.mon")}</span>
-            <span>{t("days.wed")}</span>
-            <span>{t("days.thu")}</span>
-            <span>{t("days.tue")}</span>
-            <span>{t("days.fri")}</span>
-          </H6>
+        <div className="flex items-center gap-3 ">
+          <Content1 className="text-foreground font-medium  ">{t("workingDays")}</Content1>
         </div>
       ),
     },
@@ -51,42 +38,25 @@ export const OSurveillanceControlHeader = ({
       value: PERIOPD_BASE_FLAG.NOT_WORK,
       renderItem: () => (
         <div className="flex items-center gap-3 ">
-          <Content1 className="text-red-500 font-medium min-w-[200px] ">
-            {t("nonWorkingDays")}
-          </Content1>
-          <H6
-            className={cn(
-              "flex gap-4 font-medium",
-              peropdBaseFlag === PERIOPD_BASE_FLAG.NOT_WORK ? "text-primary" : "text-gray-400",
-            )}
-          >
-            <span>{t("days.sun")}</span>
-            <span>{t("days.sat")}</span>
-          </H6>
+          <Content1 className="text-red-500 font-medium  ">{t("nonWorkingDays")}</Content1>
         </div>
       ),
     },
   ];
-
+  const dayOfWeeks =
+    peropdBaseFlag === PERIOPD_BASE_FLAG.WORK ? data?.workDayOfWeeks : data?.notWorkDayOfWeeks;
   const [searchParams] = useSearchParams();
   return (
     <div className="flex max-xl:flex-col items-stretch gap-4  ">
-      <Card className="p-0 w-full min-h-27.5  xl:w-[50%] 2xl:w-[40%] justify-center">
+      <Card className="p-0 w-full   xl:w-[50%] 2xl:w-[40%] justify-center">
         <CardContent className="p-4 gap-4 flex items-center h-full ">
           <H6 className="flex gap-2 flex-wrap h-full items-center">
             <div>
-              {t("common:timeUnit.month")} {"  "} {searchParams.get("startMM") ?? ""} {"  "}
-              {t("common:timeUnit.day")} {"  "} {searchParams.get("startDD") ?? ""}
+              {searchParams.get("startMM") ?? ""}-{searchParams.get("startDD") ?? ""}
             </div>
             ~
             <div>
-              {t("common:timeUnit.month")}
-              {"  "}
-              {searchParams.get("endMM") ?? ""}
-              {"  "}
-              {t("common:timeUnit.day")}
-              {"  "}
-              {searchParams.get("endDD") ?? ""}
+              {searchParams.get("endMM") ?? ""}-{searchParams.get("endDD") ?? ""}
             </div>
           </H6>
           <div className="border  h-full" />
@@ -96,16 +66,28 @@ export const OSurveillanceControlHeader = ({
 
       {isShowCheckbox && (
         <Card className="p-0 w-full xl:w-[50%] 2xl:w-[60%]">
-          <CardContent className="p-4">
+          <CardContent className="p-4 space-y-2  ">
             <ARadioGroup
               value={peropdBaseFlag}
               onValueChange={(value) => setPeropdBaseFlag(value as PeropdBaseFlagType)}
               name="workingType"
               items={items}
-              classNames={{
-                item: "items-center first:border-b first:pb-3",
-              }}
+              className="flex"
             />
+            <div className="border-t " />
+            <div className="flex gap-2">
+              {dayOfWeeks?.map((week) => (
+                <H6
+                  key={week.name}
+                  className={cn(
+                    "font-bold px-1 py-0.5",
+                    week.value === "1" ? "text-black" : "text-gray-400",
+                  )}
+                >
+                  {t(`days.${week.name}`)}
+                </H6>
+              ))}
+            </div>
           </CardContent>
         </Card>
       )}

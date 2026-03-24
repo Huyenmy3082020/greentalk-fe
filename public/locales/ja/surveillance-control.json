@@ -2,26 +2,50 @@
   "workingDays": "稼動日設定",
   "nonWorkingDays": "非稼動日設定",
   "days": {
-    "mon": "月",
-    "tue": "火",
-    "wed": "水",
-    "thu": "木",
-    "fri": "金",
-    "sat": "土",
-    "sun": "日"
+    "MON": "月",
+    "TUES": "火",
+    "WED": "水",
+    "THU": "木",
+    "FRI": "金",
+    "SAT": "土",
+    "SUN": "日"
   },
   "table": {
     "periodTime": "時刻",
     "demandDesiredValue": "目標値",
     "control": "制御",
-    "alertLevelName100_0": "軽注意報発生値",
-    "alertLevelName100_1": "軽注意報復旧値",
-    "alertLevelName200_0": "重注意報発生値",
-    "alertLevelName200_1": "重注意報復旧値",
-    "alertLevelName300_0": "軽警報発生値",
-    "alertLevelName300_1": "軽警報復旧値",
-    "alertLevelName400_0": "重警報発生値",
-    "alertLevelName400_1": "重警報復旧値",
+    "alertLevelName100_0": {
+      "type": "発生値",
+      "label": "軽注意報"
+    },
+    "alertLevelName100_1": {
+      "type": "復旧値",
+      "label": "軽注意報"
+    },
+    "alertLevelName200_0": {
+      "type": "発生値",
+      "label": "重注意報"
+    },
+    "alertLevelName200_1": {
+      "type": "復旧値",
+      "label": "重注意報"
+    },
+    "alertLevelName300_0": {
+      "type": "発生値",
+      "label": "軽警報"
+    },
+    "alertLevelName300_1": {
+      "type": "復旧値",
+      "label": "軽警報"
+    },
+    "alertLevelName400_0": {
+      "type": "発生値",
+      "label": "重警報"
+    },
+    "alertLevelName400_1": {
+      "type": "復旧値",
+      "label": "重警報"
+    },
 
     "upperLimitOccurrence": "上限発生値",
     "upperLimitRestoration": "上限復旧値",
@@ -69,8 +93,8 @@
       "updown": "上下限監視",
       "demand": "デマンド監視"
     },
-    "periodBaseNormal": "通常稼働",
-    "periodBaseSpecial": "特別稼働",
+    "periodBaseNormal": "通常稼動",
+    "periodBaseSpecial": "特殊稼動",
 
     "table0": {
       "id": "ID",
@@ -84,7 +108,8 @@
       "id": "ID",
       "pointName": "制御ポイント名称",
       "pointType": "制御ポイント種別"
-    }
+    },
+    "min": "分"
   },
   "label": {
     "workSchedule": "稼働日設定",
@@ -96,6 +121,7 @@
     "selectValue": "いずれかを選択してください",
     "inputValue": "いずれかを入力してください",
     "maxPoint": "最大{{max}}件まで選択できます",
-    "selectedSearchPoint": "追加する制御ポイントを選択してください"
+    "selectedSearchPoint": "追加する制御ポイントを選択してください",
+    "inputAoValueInvalidNumber": "整数部９桁以下、小数部４桁以下の数字で入力して下さい。"
   }
 }

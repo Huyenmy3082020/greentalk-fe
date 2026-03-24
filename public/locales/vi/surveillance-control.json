@@ -2,31 +2,56 @@
   "workingDays": "Cài đặt ngày hoạt động",
   "nonWorkingDays": "Cài đặt ngày không hoạt động",
   "days": {
-    "mon": "T2",
-    "tue": "T3",
-    "wed": "T4",
-    "thu": "T5",
-    "fri": "T6",
-    "sat": "T7",
-    "sun": "CN"
+    "MON": "T2",
+    "TUES": "T3",
+    "WED": "T4",
+    "THU": "T5",
+    "FRI": "T6",
+    "SAT": "T7",
+    "SUN": "CN"
   },
   "table": {
     "periodTime": "Thời gian",
     "demandDesiredValue": "Giá trị mục tiêu",
     "control": "Điều khiển",
-    "alertLevelName100_0": "Giá trị phát sinh cảnh báo Chú ý",
-    "alertLevelName100_1": "Giá trị phục hồi cảnh báo Chú ý",
-    "alertLevelName200_0": "Giá trị phát sinh cảnh báo Cần lưu ý",
-    "alertLevelName200_1": "Giá trị phục hồi cảnh báo Cần lưu ý",
-    "alertLevelName300_0": "Giá trị phát sinh Cảnh báo nhẹ",
-    "alertLevelName300_1": "Giá trị phục hồi Cảnh báo nhẹ",
-    "alertLevelName400_0": "Giá trị phát sinh Cảnh báo nghiêm trọng",
-    "alertLevelName400_1": "Giá trị phục hồi Cảnh báo nghiêm trọng",
+    "alertLevelName100_0": {
+      "type": "Giá trị phát sinh",
+      "label": "cảnh báo Chú ý"
+    },
+    "alertLevelName100_1": {
+      "type": "Giá trị phục hồi",
+      "label": "cảnh báo Chú ý"
+    },
+    "alertLevelName200_0": {
+      "type": "Giá trị phát sinh",
+      "label": "cảnh báo Cần lưu ý"
+    },
+    "alertLevelName200_1": {
+      "type": "Giá trị phục hồi",
+      "label": "cảnh báo Cần lưu ý"
+    },
+    "alertLevelName300_0": {
+      "type": "Giá trị phát sinh",
+      "label": "cảnh báo nhẹ"
+    },
+    "alertLevelName300_1": {
+      "type": "Giá trị phục hồi",
+      "label": "cảnh báo nhẹ"
+    },
+    "alertLevelName400_0": {
+      "type": "Giá trị phát sinh",
+      "label": "cảnh báo nghiêm trọng"
+    },
+    "alertLevelName400_1": {
+      "type": "Giá trị phục hồi",
+      "label": "cảnh báo nghiêm trọng"
+    },
 
     "upperLimitOccurrence": "Giá trị phát sinh ngưỡng trên",
     "upperLimitRestoration": "Giá trị phục hồi ngưỡng trên",
-    "lowerLimitOccurrence": "Giá trị kích hoạt ngưỡng dưới",
+    "lowerLimitOccurrence": "Giá trị phát sinh ngưỡng dưới",
     "lowerLimitRestoration": "Giá trị phục hồi ngưỡng dưới",
+
     "controlEmpty": "Không có"
   },
 
@@ -63,7 +88,7 @@
 
     "upperLimitOccurrence": "Phát sinh ngưỡng trên",
     "upperLimitRestoration": "Phục hồi ngưỡng trên",
-    "lowerLimitOccurrence": "Kích hoạt ngưỡng dưới",
+    "lowerLimitOccurrence": "Phát sinh ngưỡng dưới",
     "lowerLimitRestoration": "Phục hồi ngưỡng dưới",
     "surveillanceTypeName": {
       "updown": "Giám sát ngưỡng trên/dưới",
@@ -84,7 +109,8 @@
       "id": "ID",
       "pointName": "Tên điểm điều khiển",
       "pointType": "Loại điểm điều khiển"
-    }
+    },
+    "min": "phút"
   },
   "label": {
     "workSchedule": "Ngày làm việc",
@@ -96,6 +122,7 @@
     "selectValue": "Vui lòng chọn một giá trị",
     "inputValue": "Vui lòng nhập một giá trị",
     "maxPoint": "Chỉ có thể chọn tối đa {{max}} điểm",
-    "selectedSearchPoint": "Vui lòng chọn điểm điều khiển cần thêm"
+    "selectedSearchPoint": "Vui lòng chọn điểm điều khiển cần thêm",
+    "inputAoValueInvalidNumber": "Vui lòng nhập số có phần nguyên tối đa 9 chữ số và phần thập phân tối đa 4 chữ số."
   }
 }

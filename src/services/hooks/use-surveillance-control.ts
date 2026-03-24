@@ -3,6 +3,7 @@ import { useMutation, useQuery } from "@tanstack/react-query";
 import { surveillanceControlService } from "../api";
 
 import type {
+  ListAoEnum,
   ApiResponse,
   AppError,
   SearchPoint,
@@ -54,11 +55,19 @@ export const useSurveillanceControlMutations = () => {
       handleError(error, true);
     },
   });
+  const getListAoEnumPointMutation = useMutation<ListAoEnum, AppError, string>({
+    mutationFn: (groupId: string) => surveillanceControlService.getListAoEnumPoint({ groupId }),
+    onError: (error) => {
+      handleError(error, true);
+    },
+  });
 
   return {
     registerControlSettingMutation: registerControlSettingMutation.mutateAsync,
     isRegisterControlSetting: registerControlSettingMutation.isPending,
     getListPointMutation: getListPointMutation.mutateAsync,
     isLoadingGetListPoint: getListPointMutation.isPending,
+    getListAoEnumPoint: getListAoEnumPointMutation.mutateAsync,
+    isGetListAoEnumPoint: getListAoEnumPointMutation.mutateAsync,
   };
 };

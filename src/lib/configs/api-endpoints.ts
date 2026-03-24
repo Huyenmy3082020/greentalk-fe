@@ -73,6 +73,7 @@ export const API_ENDPOINTS = {
     GET_LIST_POINT: "/surveillance/surveillance-control/point-list",
     DELETE: (surveillanceId: string) => `/surveillance/delete/${surveillanceId}`,
     REGISTER: "/surveillance/surveillance-control/regist",
+    GET_LIST_ENUM_POINT: (pointId: string) => `/control/get-ao-enum-point/${pointId}`,
   },
   USER: {
     GET_LIST: "/user/search",

@@ -53,20 +53,23 @@ export const OSurveillanceControlTable = ({
       return;
     }
     navigate({
-      pathname: ROUTES.DASHBOARD.UTILITY.SURVEILLANCE_TERM_INFO,
+      pathname: ROUTES.DASHBOARD.UTILITY.SURVEILLANCE_INFO_DETAIL,
       search: createSearchParams(urlSurveillanceTermInfo).toString(),
     });
+    return;
+    // navigate({
+    //   pathname: ROUTES.DASHBOARD.UTILITY.SURVEILLANCE_TERM_INFO,
+    //   search: createSearchParams(urlSurveillanceTermInfo).toString(),
+    // });
   };
 
   const handleExclusion = useCallback(
     (selectedRows: SurveillanceControlRow[]) => {
-      // 1. Không có hàng nào được chọn
       if (selectedRows.length === 0) {
         notification.error(t("message.noRowSelected"));
         return;
       }
       setIsDeleteControl(true);
-      // 2. Kiểm tra quyền từng hàng
       for (const row of selectedRows) {
         if (row.isEdit === "0") {
           let noAuthPointName = "";
