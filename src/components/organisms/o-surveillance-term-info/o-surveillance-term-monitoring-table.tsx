@@ -116,7 +116,12 @@ export const OSurveillanceTermMonitoringTable = () => {
   return (
     <div className="space-y-2">
       <H6>{t("surveillancePeriodTitle")}</H6>
-      <ATable table={table} />
+      <ATable
+        table={table}
+        classNames={{
+          container: "**:data-[slot=table-container]:max-h-[268px]",
+        }}
+      />
       <div
         className={cn(
           "flex gap-2 items-center flex-wrap",
