@@ -52,6 +52,7 @@ const buildSingleValueColumn = (
   field: keyof ControlMonitoringRow,
   t: TFunction,
   isRecovery?: boolean,
+  isType?: boolean,
 ): ColumnDef<ControlMonitoringRow> => ({
   id,
   minSize: 100,
@@ -59,7 +60,13 @@ const buildSingleValueColumn = (
     <ATableColumnHeader
       column={column}
       label={t(headerLabel)}
-      subLabel={isRecovery ? t("control.surveillance.recovery") : t("control.surveillance.active")}
+      subLabel={
+        isType
+          ? undefined
+          : isRecovery
+            ? t("control.surveillance.recovery")
+            : t("control.surveillance.active")
+      }
     />
   ),
   cell: ({ row }) => <Body2 className="text-foreground">{row.original[field] || EMPTY_DATA}</Body2>,
@@ -189,9 +196,11 @@ export const OPointControlDetailMonitoring = ({
     } else {
       /** Type 3/4 - Schedule/Cycle: 3 columns */
       if (dataHeader.col2)
-        result.push(buildSingleValueColumn("col2", dataHeader.col2, "alertValue1", t));
+        result.push(buildSingleValueColumn("col2", dataHeader.col2, "alertValue1", t, true, true));
       if (dataHeader.col3)
-        result.push(buildSingleValueColumn("col3", dataHeader.col3, "alertRestorationValue1", t));
+        result.push(
+          buildSingleValueColumn("col3", dataHeader.col3, "alertRestorationValue1", t, true, true),
+        );
     }
 
     return result;

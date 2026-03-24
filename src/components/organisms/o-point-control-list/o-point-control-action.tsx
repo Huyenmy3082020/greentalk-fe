@@ -8,21 +8,24 @@ import type { ControlListPointQuery } from "@/types";
 
 import { AButton } from "@/components/atoms/a-button";
 import { ASelect } from "@/components/atoms/a-select";
+import { QUERY_KEYS } from "@/lib/configs";
+import { queryClient } from "@/providers/query-client";
 import { useControlListMutations, useGroupControlListInfo } from "@/services/hooks";
 
 interface OPointControlListFilterProps {
   filter: ControlListPointQuery;
   setFilter: (values: Partial<ControlListPointQuery>) => void;
+  isLoading: boolean;
 }
 
-export const OPointControlListFilter = ({ filter, setFilter }: OPointControlListFilterProps) => {
+export const OPointControlListFilter = ({
+  filter,
+  setFilter,
+  isLoading,
+}: OPointControlListFilterProps) => {
   const { t } = useTranslation("control-list");
 
   const { initPriority, isInitPriority } = useControlListMutations();
-
-  const handleChangeGroup = (value: string) => {
-    setFilter({ groupId: value });
-  };
 
   const { data: groupOptionss } = useGroupControlListInfo();
 
@@ -35,20 +38,45 @@ export const OPointControlListFilter = ({ filter, setFilter }: OPointControlList
     );
   }, [groupOptionss]);
 
+  const [draftGroupId, setDraftGroupId] = React.useState<string>((filter.groupId as string) ?? "");
+
   const handleClick = () => {
     initPriority();
   };
 
+  const handleSearch = async () => {
+    setFilter({
+      groupId: draftGroupId || "",
+    });
+    if (!draftGroupId.trim() || draftGroupId === filter.groupId) {
+      await queryClient.refetchQueries({
+        queryKey: QUERY_KEYS.POINT_CONTROL.GET_LIST({ groupId: draftGroupId }),
+        exact: false,
+      });
+    }
+  };
+
   return (
     <div className="mb-4 flex w-full min-w-0 flex-col gap-3 sm:flex-row sm:items-center">
-      <div className="w-full min-w-0 sm:w-[320px]">
+      <div className="flex items-center gap-2">
         <ASelect
+          id="groupId"
           options={groupOptions}
-          value={(filter.groupId as string) ?? ""}
-          onChange={handleChangeGroup}
           placeholder={t("select.placeholder")}
+          value={draftGroupId}
+          onChange={(value) => {
+            setDraftGroupId(value);
+          }}
+          classNames={{
+            wrapper: "w-[230px] lg:w-[350px]",
+          }}
+          size="lg"
           clearable
         />
+
+        <AButton type="button" className="shrink-0" onClick={handleSearch} loading={isLoading}>
+          {t("search")}
+        </AButton>
       </div>
 
       <div className="w-full sm:ml-auto sm:w-auto">
