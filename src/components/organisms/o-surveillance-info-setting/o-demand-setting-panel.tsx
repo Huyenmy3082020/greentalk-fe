@@ -1,5 +1,6 @@
 import { zodResolver } from "@hookform/resolvers/zod";
 import { nanoid } from "nanoid";
+import React from "react";
 import { Controller, useForm } from "react-hook-form";
 import { useTranslation } from "react-i18next";
 
@@ -8,24 +9,28 @@ import { demandFormSchema, type DemandFormData } from "./o-surveillance-info-set
 import type { DemandRow } from "@/types";
 
 import { AButton } from "@/components/atoms/a-button";
-import { AFieldError } from "@/components/atoms/a-field";
-import { AInput } from "@/components/atoms/a-input";
+import { AField, AFieldError } from "@/components/atoms/a-field";
 import { ASelect } from "@/components/atoms/a-select";
 import { Body2, Subtitle1 } from "@/components/atoms/a-typography";
+import { MDemandFormFields } from "@/components/molecules/m-surveillance-form-fields";
 import { useSurveillanceInfoSettingStore } from "@/stores/surveillance-info-setting.store";
 
-export const ODemandSettingPanel = () => {
+interface ODemandSettingPanelProps {
+  /** Unit label for numeric values (e.g. "kWh"), from backend wordingValueUnit */
+  valueUnit?: string;
+  /** Options for message select dropdowns */
+  messageOptions?: { label: string; value: string }[];
+}
+
+export const ODemandSettingPanel = ({
+  valueUnit = "",
+  messageOptions = [],
+}: ODemandSettingPanelProps) => {
   const { t } = useTranslation("surveillance-info-setting");
   const addRow = useSurveillanceInfoSettingStore((s) => s.addRow);
 
-  const schema = demandFormSchema(t);
-  const {
-    control,
-    register,
-    handleSubmit,
-    reset,
-    formState: { errors },
-  } = useForm<DemandFormData>({
+  const schema = React.useMemo(() => demandFormSchema(t), [t]);
+  const { control, handleSubmit, reset } = useForm<DemandFormData>({
     resolver: zodResolver(schema),
     defaultValues: {
       startHour: "08",
@@ -73,17 +78,86 @@ export const ODemandSettingPanel = () => {
 
   return (
     <div className="flex-1 flex flex-col gap-y-6 bg-white overflow-y-auto pr-2 pb-2">
-      {/* Target Value */}
-      <div className="flex flex-col gap-y-1">
-        <AInput
-          label={t("panel.demand.targetValue")}
-          {...register("targetValue")}
-          aria-invalid={!!errors.targetValue}
-        />
-        <AFieldError errors={[errors.targetValue]} />
+      {/* Section 1 — Messages (4 Select) */}
+      <div className="flex flex-col gap-y-4">
+        <Subtitle1 className="font-bold text-slate-800">{t("panel.demand.messageTitle")}</Subtitle1>
+        <div className="flex flex-col gap-y-4">
+          <Controller
+            name="noteLightMessage"
+            control={control}
+            render={({ field, fieldState }) => (
+              <AField data-invalid={fieldState.invalid}>
+                <ASelect
+                  id="noteLightMessage"
+                  name="noteLightMessage"
+                  label={t("panel.demand.noteLightMessage")}
+                  value={field.value}
+                  onChange={field.onChange}
+                  options={messageOptions}
+                  classNames={{ wrapper: "w-full" }}
+                />
+                {fieldState.invalid && <AFieldError errors={[fieldState.error]} />}
+              </AField>
+            )}
+          />
+          <Controller
+            name="noteHeavyMessage"
+            control={control}
+            render={({ field, fieldState }) => (
+              <AField data-invalid={fieldState.invalid}>
+                <ASelect
+                  id="noteHeavyMessage"
+                  name="noteHeavyMessage"
+                  label={t("panel.demand.noteHeavyMessage")}
+                  value={field.value}
+                  onChange={field.onChange}
+                  options={messageOptions}
+                  classNames={{ wrapper: "w-full" }}
+                />
+                {fieldState.invalid && <AFieldError errors={[fieldState.error]} />}
+              </AField>
+            )}
+          />
+          <Controller
+            name="alertLightMessage"
+            control={control}
+            render={({ field, fieldState }) => (
+              <AField data-invalid={fieldState.invalid}>
+                <ASelect
+                  id="alertLightMessage"
+                  name="alertLightMessage"
+                  label={t("panel.demand.alertLightMessage")}
+                  value={field.value}
+                  onChange={field.onChange}
+                  options={messageOptions}
+                  classNames={{ wrapper: "w-full" }}
+                />
+                {fieldState.invalid && <AFieldError errors={[fieldState.error]} />}
+              </AField>
+            )}
+          />
+          <Controller
+            name="alertHeavyMessage"
+            control={control}
+            render={({ field, fieldState }) => (
+              <AField data-invalid={fieldState.invalid}>
+                <ASelect
+                  id="alertHeavyMessage"
+                  name="alertHeavyMessage"
+                  label={t("panel.demand.alertHeavyMessage")}
+                  value={field.value}
+                  onChange={field.onChange}
+                  options={messageOptions}
+                  classNames={{ wrapper: "w-full" }}
+                />
+                {fieldState.invalid && <AFieldError errors={[fieldState.error]} />}
+              </AField>
+            )}
+          />
+        </div>
       </div>
 
-      {/* Time */}
+      {/* Section 2 — Time */}
       <div className="flex flex-col gap-y-4">
         <Subtitle1 className="font-bold text-slate-800">{t("panel.applyTime")}</Subtitle1>
         <div className="flex flex-col gap-y-4">
@@ -148,112 +222,16 @@ export const ODemandSettingPanel = () => {
         </div>
       </div>
 
-      {/* Monitoring Levels */}
-      <div className="flex flex-col gap-y-6">
-        {/* Note Light */}
-        <div className="flex flex-col gap-y-4">
-          <Subtitle1 className="font-bold text-slate-800">{t("panel.demand.noteLight")}</Subtitle1>
-          <div className="flex items-center gap-x-4">
-            <AInput
-              label={t("panel.demand.trigger")}
-              {...register("noteLightTrigger")}
-              aria-invalid={!!errors.noteLightTrigger}
-            />
-            <AInput
-              label={t("panel.demand.restore")}
-              {...register("noteLightRestore")}
-              aria-invalid={!!errors.noteLightRestore}
-            />
-          </div>
-          <AFieldError errors={[errors.noteLightTrigger, errors.noteLightRestore]} />
-          <AInput
-            label={t("panel.demand.message")}
-            {...register("noteLightMessage")}
-            aria-invalid={!!errors.noteLightMessage}
-          />
-          <AFieldError errors={[errors.noteLightMessage]} />
-        </div>
+      {/* Section 3 — Values (target + trigger/restore pairs) */}
+      <MDemandFormFields control={control} valueUnit={valueUnit} layout="panel" />
 
-        {/* Note Heavy */}
-        <div className="flex flex-col gap-y-4">
-          <Subtitle1 className="font-bold text-slate-800">{t("panel.demand.noteHeavy")}</Subtitle1>
-          <div className="flex items-center gap-x-4">
-            <AInput
-              label={t("panel.demand.trigger")}
-              {...register("noteHeavyTrigger")}
-              aria-invalid={!!errors.noteHeavyTrigger}
-            />
-            <AInput
-              label={t("panel.demand.restore")}
-              {...register("noteHeavyRestore")}
-              aria-invalid={!!errors.noteHeavyRestore}
-            />
-          </div>
-          <AFieldError errors={[errors.noteHeavyTrigger, errors.noteHeavyRestore]} />
-          <AInput
-            label={t("panel.demand.message")}
-            {...register("noteHeavyMessage")}
-            aria-invalid={!!errors.noteHeavyMessage}
-          />
-          <AFieldError errors={[errors.noteHeavyMessage]} />
-        </div>
-
-        {/* Alert Light */}
-        <div className="flex flex-col gap-y-4">
-          <Subtitle1 className="font-bold text-slate-800">{t("panel.demand.alertLight")}</Subtitle1>
-          <div className="flex items-center gap-x-4">
-            <AInput
-              label={t("panel.demand.trigger")}
-              {...register("alertLightTrigger")}
-              aria-invalid={!!errors.alertLightTrigger}
-            />
-            <AInput
-              label={t("panel.demand.restore")}
-              {...register("alertLightRestore")}
-              aria-invalid={!!errors.alertLightRestore}
-            />
-          </div>
-          <AFieldError errors={[errors.alertLightTrigger, errors.alertLightRestore]} />
-          <AInput
-            label={t("panel.demand.message")}
-            {...register("alertLightMessage")}
-            aria-invalid={!!errors.alertLightMessage}
-          />
-          <AFieldError errors={[errors.alertLightMessage]} />
-        </div>
-
-        {/* Alert Heavy */}
-        <div className="flex flex-col gap-y-4">
-          <Subtitle1 className="font-bold text-slate-800">{t("panel.demand.alertHeavy")}</Subtitle1>
-          <div className="flex items-center gap-x-4">
-            <AInput
-              label={t("panel.demand.trigger")}
-              {...register("alertHeavyTrigger")}
-              aria-invalid={!!errors.alertHeavyTrigger}
-            />
-            <AInput
-              label={t("panel.demand.restore")}
-              {...register("alertHeavyRestore")}
-              aria-invalid={!!errors.alertHeavyRestore}
-            />
-          </div>
-          <AFieldError errors={[errors.alertHeavyTrigger, errors.alertHeavyRestore]} />
-          <AInput
-            label={t("panel.demand.message")}
-            {...register("alertHeavyMessage")}
-            aria-invalid={!!errors.alertHeavyMessage}
-          />
-          <AFieldError errors={[errors.alertHeavyMessage]} />
-        </div>
-
-        <div className="flex justify-end mt-2">
-          <AButton
-            className="bg-green-600 hover:bg-green-700 text-white min-w-[100px]"
-            onClick={handleSubmit(onAdd)}
-          >
-            {t("button.add")}
-          </AButton>
-        </div>
+      <div className="flex justify-end mt-2">
+        <AButton
+          className="bg-green-600 hover:bg-green-700 text-white min-w-[100px]"
+          onClick={handleSubmit(onAdd)}
+        >
+          {t("button.add")}
+        </AButton>
       </div>
     </div>
   );

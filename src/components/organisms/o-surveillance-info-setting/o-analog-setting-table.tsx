@@ -1,9 +1,16 @@
-import { Trash2 } from "lucide-react";
+import React from "react";
 import { useTranslation } from "react-i18next";
 
+import { OAnalogEditModal } from "./modals";
+import { getOAnalogSettingTableColumn } from "./o-analog-setting-column";
+
+import type { AnalogFormData } from "./o-surveillance-info-setting-schema";
+import type { AnalogRow } from "@/types";
+import type { ColumnDef } from "@tanstack/react-table";
+
 import { AButton } from "@/components/atoms/a-button";
-import { ACheckbox } from "@/components/atoms/a-checkbox";
-import { Body2 } from "@/components/atoms/a-typography";
+import { ATable } from "@/components/atoms/a-table";
+import { useTable } from "@/hooks/use-table";
 import {
   isAnalogRow,
   useSurveillanceInfoSettingStore,
@@ -12,100 +19,85 @@ import {
 export const OAnalogSettingTable = () => {
   const { t } = useTranslation("surveillance-info-setting");
   const rows = useSurveillanceInfoSettingStore((s) => s.rows);
-  const selectedRowIds = useSurveillanceInfoSettingStore((s) => s.selectedRowIds);
-  const toggleRowSelection = useSurveillanceInfoSettingStore((s) => s.toggleRowSelection);
-  const toggleSelectAll = useSurveillanceInfoSettingStore((s) => s.toggleSelectAll);
   const removeRows = useSurveillanceInfoSettingStore((s) => s.removeRows);
+  const updateRow = useSurveillanceInfoSettingStore((s) => s.updateRow);
 
   const analogRows = rows.filter(isAnalogRow);
-  const allSelected = analogRows.length > 0 && selectedRowIds.length === analogRows.length;
+
+  const [editModalOpen, setEditModalOpen] = React.useState(false);
+  const [editingRow, setEditingRow] = React.useState<AnalogRow | null>(null);
+
+  const columns = React.useMemo<ColumnDef<AnalogRow>[]>(
+    () => getOAnalogSettingTableColumn({ t, removeRows }),
+    [t, removeRows],
+  );
+
+  const { table } = useTable<AnalogRow>({
+    data: analogRows,
+    columns,
+    pageCount: 1,
+    getRowId: (row) => row.id,
+    shallow: false,
+    clearOnDefault: true,
+  });
+
+  const selectedRows = table.getFilteredSelectedRowModel().rows;
+  const selectedIds = selectedRows.map((r) => r.original.id);
+
+  /**
+   * Description: Opens edit modal with the first selected row's data.
+   */
+  const handleEditClick = () => {
+    if (selectedRows.length === 1) {
+      setEditingRow(selectedRows[0].original);
+      setEditModalOpen(true);
+    }
+  };
+
+  /**
+   * Description: Saves edited data back to the Zustand store.
+   * @param {AnalogFormData} data - The form data from the modal
+   */
+  const handleSave = (data: AnalogFormData) => {
+    if (editingRow) {
+      updateRow(editingRow.id, data as unknown as Partial<AnalogRow>);
+    }
+  };
 
   return (
-    <div className="flex-1 bg-white border border-slate-200 rounded-md overflow-hidden flex flex-col pt-4">
-      {/* Table Header */}
-      <div className="flex bg-slate-100 py-3 px-4 border-b border-slate-200">
-        <div className="w-10">
-          <ACheckbox checked={allSelected} onCheckedChange={toggleSelectAll} />
-        </div>
-        <div className="w-48 text-sm font-bold text-slate-700">{t("table.time")}</div>
-        <div className="flex-1 grid grid-cols-4 gap-2">
-          <div className="text-sm font-bold text-slate-700">
-            {t("table.analog.upperLimitTrigger")}
-          </div>
-          <div className="text-sm font-bold text-slate-700">
-            {t("table.analog.upperLimitRestore")}
-          </div>
-          <div className="text-sm font-bold text-slate-700">
-            {t("table.analog.lowerLimitTrigger")}
-          </div>
-          <div className="text-sm font-bold text-slate-700">
-            {t("table.analog.lowerLimitRestore")}
-          </div>
-        </div>
-        <div className="w-10" />
-      </div>
-
-      {/* Table Body */}
-      <div className="flex-1 overflow-y-auto">
-        {analogRows.map((row) => (
-          <div
-            key={row.id}
-            className="flex items-center py-4 px-4 border-b border-slate-100 hover:bg-slate-50 relative group"
-          >
-            <div className="w-10">
-              <ACheckbox
-                checked={selectedRowIds.includes(row.id)}
-                onCheckedChange={() => toggleRowSelection(row.id)}
-              />
-            </div>
-
-            <div className="w-48">
-              <Body2 className="text-slate-800 font-medium">
-                {row.startHour}
-                {t("time.hour")}
-                {row.startMinute}
-                {t("time.minute")}〜{row.endHour}
-                {t("time.hour")}
-                {row.endMinute}
-                {t("time.minute")}
-              </Body2>
-            </div>
-
-            <div className="flex-1 grid grid-cols-4 gap-2">
-              <Body2 className="text-slate-800">{row.upperLimitTrigger}</Body2>
-              <Body2 className="text-slate-800">{row.upperLimitRestore}</Body2>
-              <Body2 className="text-slate-800">{row.lowerLimitTrigger}</Body2>
-              <Body2 className="text-slate-800">{row.lowerLimitRestore}</Body2>
-            </div>
-
-            <div className="w-10 flex justify-end">
-              <AButton
-                variant="ghost"
-                size="icon"
-                className="text-red-500 hover:text-red-600 hover:bg-red-50 w-8 h-8"
-                onClick={() => removeRows([row.id])}
-              >
-                <Trash2 className="w-4 h-4" />
-              </AButton>
-            </div>
-          </div>
-        ))}
-      </div>
+    <div className="flex-1 flex flex-col">
+      <ATable table={table} withPagination={false} />
 
       {/* Table Footer */}
       <div className="p-4 flex justify-end gap-x-4 border-t border-slate-200 bg-white">
         <AButton
           variant="outline"
           className="text-red-500 border-red-200 hover:bg-red-50 min-w-[100px]"
-          disabled={selectedRowIds.length === 0}
-          onClick={() => removeRows(selectedRowIds)}
+          disabled={selectedIds.length === 0}
+          onClick={() => {
+            removeRows(selectedIds);
+            table.resetRowSelection();
+          }}
         >
-          {t("button.delete", { count: selectedRowIds.length })}
+          {t("button.delete", { count: selectedIds.length })}
         </AButton>
-        <AButton className="bg-green-600 hover:bg-green-700 text-white min-w-[100px]">
+        <AButton
+          className="bg-green-600 hover:bg-green-700 text-white min-w-[100px]"
+          disabled={selectedIds.length !== 1}
+          onClick={handleEditClick}
+        >
           {t("button.edit")}
         </AButton>
       </div>
+
+      {editingRow && (
+        <OAnalogEditModal
+          open={editModalOpen}
+          onOpenChange={setEditModalOpen}
+          defaultValues={editingRow}
+          onSave={handleSave}
+        />
+      )}
     </div>
   );
 };

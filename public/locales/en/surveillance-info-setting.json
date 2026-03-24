@@ -3,7 +3,11 @@
     "schedule": "Schedule Monitoring Settings",
     "analog": "Upper/Lower Limit Monitoring Settings",
     "demand": "Demand Monitoring Settings",
-    "cycle": "Cycle Monitoring Settings"
+    "cycle": "Cycle Monitoring Settings",
+    "demandEdit": "Edit Demand Monitoring Settings",
+    "analogEdit": "Edit Upper/Lower Limit Settings",
+    "scheduleEdit": "Edit Schedule Monitoring Settings",
+    "cycleEdit": "Edit Cycle Monitoring Settings"
   },
   "workDay": "Work Day",
   "unworkDay": "Non-Work Day",
@@ -64,6 +68,13 @@
     "demand": {
       "title": "Demand Monitoring Settings",
       "targetValue": "Target Value",
+      "noteLight": "Note (Light)",
+      "noteHeavy": "Note (Heavy)",
+      "alertLight": "Alert (Light)",
+      "alertHeavy": "Alert (Heavy)",
+      "trigger": "Trigger",
+      "restore": "Restore",
+      "message": "Message",
       "noteLightTrigger": "Note (Light) Trigger",
       "noteLightRestore": "Note (Light) Restore",
       "noteHeavyTrigger": "Note (Heavy) Trigger",
@@ -72,10 +83,11 @@
       "alertLightRestore": "Alert (Light) Restore",
       "alertHeavyTrigger": "Alert (Heavy) Trigger",
       "alertHeavyRestore": "Alert (Heavy) Restore",
-      "noteLightMessage": "Note (Light) Message",
-      "noteHeavyMessage": "Note (Heavy) Message",
-      "alertLightMessage": "Alert (Light) Message",
-      "alertHeavyMessage": "Alert (Heavy) Message"
+      "noteLightMessage": "Light Warning Message",
+      "noteHeavyMessage": "Heavy Warning Message",
+      "alertLightMessage": "Light Alert Message",
+      "alertHeavyMessage": "Heavy Alert Message",
+      "messageTitle": "Alert & Warning Messages (Common)"
     },
     "analog": {
       "title": "Upper/Lower Limit Settings",
@@ -91,14 +103,16 @@
       "title": "Schedule Monitoring Settings",
       "inTimeAction": "In-Time Control",
       "endTimeAction": "End-Time Control",
-      "limitTime": "Continuous Control Limit Time",
+      "continuousLimitTime": "Continuous Control Limit Time",
       "minute": "min",
       "controlCycle": "Control Cycle"
     },
     "cycle": {
       "title": "Cycle Monitoring Settings",
       "cyclePattern": "Cycle Pattern",
-      "selectPattern": "Select a pattern"
+      "selectPattern": "Select a pattern",
+      "monitoringTime": "Monitoring Time",
+      "editNote": "※ Edit here to overwrite the setup row of the corresponding pattern"
     }
   },
   "validation": {

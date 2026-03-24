@@ -10,3 +10,4 @@ export * from "./o-surveillance-info-setting-actions";
 export * from "./o-surveillance-info-setting-clock";
 export * from "./o-surveillance-info-setting-container";
 export * from "./o-surveillance-info-setting-day-selector";
+export * from "./o-surveillance-info-setting";

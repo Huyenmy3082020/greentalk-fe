@@ -34,6 +34,7 @@ i18n
       "management-graph",
       "database-construction",
       "control-settings",
+      "surveillance-info-setting",
     ],
     defaultNS: "common",
     backend: {

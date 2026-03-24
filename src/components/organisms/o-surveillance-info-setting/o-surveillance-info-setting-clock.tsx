@@ -2,109 +2,25 @@ import Highcharts from "highcharts";
 import React from "react";
 import { useTranslation } from "react-i18next";
 
-import { AChartWrapper } from "@/components/atoms/a-chart/a-chart-wrapper";
-import { SurveillancePointType, type SurveillancePointTypeType } from "@/types";
+import type { TFunction } from "i18next";
 
-type SegmentData = {
-  timeRange: string;
-  // Analog fields
-  upperLimit?: string;
-  upperRecovery?: string;
-  lowerLimit?: string;
-  lowerRecovery?: string;
-  // Demand fields
-  targetValue?: string;
-  lightWarning?: string;
-  heavyWarning?: string;
-  // Schedule fields
-  inTimeAction?: string;
-  endTimeAction?: string;
-  continuousLimitTime?: string;
-  // Cycle fields
-  cyclePatternName?: string;
-};
+import { AChartWrapper } from "@/components/atoms/a-chart/a-chart-wrapper";
+import { useSurveillanceInfoSettingStore } from "@/stores/surveillance-info-setting.store";
+import {
+  SurveillancePointType,
+  type SurveillancePointTypeType,
+  type SurveillanceRow,
+  type AnalogRow,
+  type DemandRow,
+  type ScheduleRow,
+  type CycleRow,
+} from "@/types";
 
 type Segment = {
   start: number; // in minutes from 00:00
   end: number; // in minutes from 00:00
-  data: SegmentData;
+  data: SurveillanceRow;
 };
-
-// Mock data matching the table rows
-const MOCK_SEGMENTS: Segment[] = [
-  {
-    start: 0,
-    end: 3 * 60,
-    data: {
-      timeRange: "00時00分～03時00分",
-      upperLimit: "80",
-      upperRecovery: "60",
-      lowerLimit: "30",
-      lowerRecovery: "40",
-      targetValue: "100",
-      lightWarning: "80",
-      heavyWarning: "90",
-      inTimeAction: "ON",
-      endTimeAction: "OFF",
-      continuousLimitTime: "10分",
-      cyclePatternName: "パターンA",
-    },
-  },
-  {
-    start: 6 * 60,
-    end: 9 * 60,
-    data: {
-      timeRange: "06時00分～09時00分",
-      upperLimit: "80",
-      upperRecovery: "60",
-      lowerLimit: "30",
-      lowerRecovery: "40",
-      targetValue: "100",
-      lightWarning: "80",
-      heavyWarning: "90",
-      inTimeAction: "OFF", // mock OFF to test color
-      endTimeAction: "OFF",
-      continuousLimitTime: "10分",
-      cyclePatternName: "パターンB",
-    },
-  },
-  {
-    start: 13 * 60,
-    end: 16 * 60,
-    data: {
-      timeRange: "13時00分～16時00分",
-      upperLimit: "80",
-      upperRecovery: "60",
-      lowerLimit: "30",
-      lowerRecovery: "40",
-      targetValue: "100",
-      lightWarning: "80",
-      heavyWarning: "90",
-      inTimeAction: "ON",
-      endTimeAction: "OFF",
-      continuousLimitTime: "10分",
-      cyclePatternName: "パターンC",
-    },
-  },
-  {
-    start: 16 * 60,
-    end: 20 * 60,
-    data: {
-      timeRange: "16時00分～20時00分",
-      upperLimit: "80",
-      upperRecovery: "60",
-      lowerLimit: "30",
-      lowerRecovery: "40",
-      targetValue: "100",
-      lightWarning: "80",
-      heavyWarning: "90",
-      inTimeAction: "OFF",
-      endTimeAction: "OFF",
-      continuousLimitTime: "10分",
-      cyclePatternName: "パターンD",
-    },
-  },
-];
 
 const ANALOG_COLORS = ["#fbcfe8", "#bbf7d0", "#bae6fd"]; // Pink, Green, Blue
 const EMPTY_COLOR = "rgba(200, 200, 200, 0.5)"; // xám nhạt
@@ -147,7 +63,8 @@ const buildPieData = (
     // Determine color based on type
     let color = "";
     if (isScheduleDO) {
-      color = seg.data.inTimeAction === "ON" ? "#fb923c" : "#60a5fa"; // Orange : Blue
+      const scheduleRow = seg.data as ScheduleRow;
+      color = scheduleRow.inTimeAction === "ON" ? "#fb923c" : "#60a5fa"; // Orange : Blue
     } else {
       color = ANALOG_COLORS[index % 3];
     }
@@ -177,6 +94,7 @@ const buildPieData = (
 const createClockOptions = (
   title: string,
   data: Highcharts.PointOptionsObject[],
+  t: TFunction,
 ): Highcharts.Options => {
   return {
     chart: {
@@ -191,7 +109,7 @@ const createClockOptions = (
       text: title,
       align: "center",
       verticalAlign: "middle",
-      y: 8,
+      y: 5, // Tweak slightly to precisely center 20px font optically
       style: {
         fontSize: "20px",
         color: "#64748b",
@@ -209,7 +127,7 @@ const createClockOptions = (
       formatter: function (this: Highcharts.Point) {
         if (!this.options.custom?.isSegment) return false;
 
-        const d = this.options.custom.data as SegmentData;
+        const row = this.options.custom.data as SurveillanceRow;
         const pt = this.options.custom.pointTypeEnum as SurveillancePointTypeType;
         let contentHtml = "";
 
@@ -219,55 +137,61 @@ const createClockOptions = (
 
         // Depending on the surveillance type, build different tooltip content
         if (pt === SurveillancePointType.DEMAND) {
+          const d = row as DemandRow;
           contentHtml = `
             <div style="display: flex; justify-content: space-between; margin-bottom: 4px;">
-              <span style="${labelStyle}">Mục tiêu (目標値):</span><span style="${valueStyle}">${d.targetValue}</span>
+              <span style="${labelStyle}">${t("table.demand.targetValue")}:</span><span style="${valueStyle}">${d.targetValue}</span>
             </div>
             <div style="display: flex; justify-content: space-between; margin-bottom: 4px;">
-              <span style="${labelStyle}">Chú ý nhẹ (注意):</span><span style="${valueStyle}">${d.lightWarning}</span>
+              <span style="${labelStyle}">${t("table.demand.noteLight")}:</span><span style="${valueStyle}">${d.noteLightTrigger}/${d.noteLightRestore}</span>
             </div>
             <div style="display: flex; justify-content: space-between;">
-              <span style="${labelStyle}">Cảnh báo nặng (警報):</span><span style="${valueStyle}">${d.heavyWarning}</span>
+              <span style="${labelStyle}">${t("table.demand.alertHeavy")}:</span><span style="${valueStyle}">${d.alertHeavyTrigger}/${d.alertHeavyRestore}</span>
             </div>
           `;
         } else if (pt === SurveillancePointType.ANALOG) {
+          const d = row as AnalogRow;
           contentHtml = `
             <div style="display: flex; justify-content: space-between; margin-bottom: 4px;">
-              <span style="${labelStyle}">Giới hạn trên:</span><span style="${valueStyle}">${d.upperLimit}</span>
+              <span style="${labelStyle}">${t("table.analog.upperLimitTrigger")}:</span><span style="${valueStyle}">${d.upperLimitTrigger}</span>
             </div>
             <div style="display: flex; justify-content: space-between; margin-bottom: 4px;">
-              <span style="${labelStyle}">Phục hồi giới hạn trên:</span><span style="${valueStyle}">${d.upperRecovery}</span>
+              <span style="${labelStyle}">${t("table.analog.upperLimitRestore")}:</span><span style="${valueStyle}">${d.upperLimitRestore}</span>
             </div>
             <div style="display: flex; justify-content: space-between; margin-bottom: 4px;">
-              <span style="${labelStyle}">Giới hạn dưới:</span><span style="${valueStyle}">${d.lowerLimit}</span>
+              <span style="${labelStyle}">${t("table.analog.lowerLimitTrigger")}:</span><span style="${valueStyle}">${d.lowerLimitTrigger}</span>
             </div>
             <div style="display: flex; justify-content: space-between;">
-              <span style="${labelStyle}">Phục hồi giới hạn dưới:</span><span style="${valueStyle}">${d.lowerRecovery}</span>
+              <span style="${labelStyle}">${t("table.analog.lowerLimitRestore")}:</span><span style="${valueStyle}">${d.lowerLimitRestore}</span>
             </div>
           `;
         } else if (pt === SurveillancePointType.SCHEDULE) {
+          const d = row as ScheduleRow;
           contentHtml = `
             <div style="display: flex; justify-content: space-between; margin-bottom: 4px;">
-              <span style="${labelStyle}">Điều khiển:</span><span style="${valueStyle}">${d.inTimeAction}</span>
+              <span style="${labelStyle}">${t("table.schedule.inTimeAction")}:</span><span style="${valueStyle}">${d.inTimeAction}</span>
             </div>
             <div style="display: flex; justify-content: space-between; margin-bottom: 4px;">
-              <span style="${labelStyle}">Điều khiển kết thúc:</span><span style="${valueStyle}">${d.endTimeAction}</span>
+              <span style="${labelStyle}">${t("table.schedule.endTimeAction")}:</span><span style="${valueStyle}">${d.endTimeAction}</span>
             </div>
             <div style="display: flex; justify-content: space-between;">
-              <span style="${labelStyle}">Thời gian duy trì:</span><span style="${valueStyle}">${d.continuousLimitTime}</span>
+              <span style="${labelStyle}">${t("table.schedule.limitTime")}:</span><span style="${valueStyle}">${d.continuousLimitTime}</span>
             </div>
           `;
         } else if (pt === SurveillancePointType.CYCLE) {
+          const d = row as CycleRow;
           contentHtml = `
             <div style="display: flex; justify-content: space-between;">
-              <span style="${labelStyle}">Mẫu chu kỳ:</span><span style="${valueStyle}">${d.cyclePatternName}</span>
+              <span style="${labelStyle}">${t("table.cycle.cyclePattern")}:</span><span style="${valueStyle}">${d.cyclePatternName}</span>
             </div>
           `;
         }
 
+        const timeRangeStr = `${row.startHour}${t("time.hour")}${row.startMinute}${t("time.minute")}〜${row.endHour}${t("time.hour")}${row.endMinute}${t("time.minute")}`;
+
         return `
           <div style="font-size: 12px; width: 180px; color: #ffffff;">
-            <div style="margin-bottom: 8px; font-weight: bold;">${d.timeRange}</div>
+            <div style="margin-bottom: 8px; font-weight: bold;">${timeRangeStr}</div>
             ${contentHtml}
           </div>
         `;
@@ -334,26 +258,38 @@ export const OSurveillanceInfoSettingClock = ({
   pointType?: string;
 }) => {
   const { t } = useTranslation("surveillance-info-setting");
+  const storeRows = useSurveillanceInfoSettingStore((s) => s.rows);
 
   // Default to ANALOG if undefined for safety fallback
   const resolvedType = surveillancePointType ?? SurveillancePointType.ANALOG;
   const resolvedPointTypeStr = pointType ?? "Ao";
 
+  // Convert store rows into segments for the pie chart
+  const segments: Segment[] = React.useMemo(() => {
+    return storeRows.map((row) => {
+      const start = parseInt(row.startHour || "0", 10) * 60 + parseInt(row.startMinute || "0", 10);
+      const end = parseInt(row.endHour || "0", 10) * 60 + parseInt(row.endMinute || "0", 10);
+      return { start, end, data: row };
+    });
+  }, [storeRows]);
+
   const amOptions = React.useMemo(
     () =>
       createClockOptions(
         t("clock.am", { defaultValue: "AM" }),
-        buildPieData(false, MOCK_SEGMENTS, resolvedType, resolvedPointTypeStr),
+        buildPieData(false, segments, resolvedType, resolvedPointTypeStr),
+        t,
       ),
-    [t, resolvedType, resolvedPointTypeStr],
+    [t, segments, resolvedType, resolvedPointTypeStr],
   );
   const pmOptions = React.useMemo(
     () =>
       createClockOptions(
         t("clock.pm", { defaultValue: "PM" }),
-        buildPieData(true, MOCK_SEGMENTS, resolvedType, resolvedPointTypeStr),
+        buildPieData(true, segments, resolvedType, resolvedPointTypeStr),
+        t,
       ),
-    [t, resolvedType, resolvedPointTypeStr],
+    [t, segments, resolvedType, resolvedPointTypeStr],
   );
 
   return (

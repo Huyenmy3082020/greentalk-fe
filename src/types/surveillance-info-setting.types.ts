@@ -25,21 +25,205 @@ export type DayOfWeekType = {
   sat: boolean;
 };
 
+/**
+ * Cycle pattern control nested object in schedules
+ */
+export interface CyclePatternControl {
+  cyclePatternTime: string;
+  controlFor: string;
+  controlEnd: string;
+  limitTime: string;
+  limitTimeString: string;
+}
+
+/**
+ * Work/Unwork schedule list item
+ */
+export interface ScheduleItem {
+  periodId: string;
+  hour: string;
+  minute: string;
+  secondHour: string;
+  secondMinute: string;
+  state: string;
+  color: string;
+  desiredValue: string;
+  alertValueOfNoteLevelLight: string;
+  restoreValueOfNoteLevelLight: string;
+  alertValueOfNoteLevelHeavy: string;
+  restoreValueOfNoteLevelHeavy: string;
+  alertValueOfAlertLevelLight: string;
+  restoreValueOfAlertLevelLight: string;
+  alertValueOfAlertLevelHeavy: string;
+  restoreValueOfAlertLevelHeavy: string;
+  alertValueUpper: string;
+  restoreValueUpper: string;
+  alertValueLower: string;
+  restoreValueLower: string;
+  controlStatus: string;
+  controlEndStatus: string;
+  analogValue: string;
+  analogEnumString: string;
+  analogValueEnd: string;
+  controlLimitTime: string;
+  cyclePatternId: string;
+  cycleSurveillanceTime: string;
+  cycleSurveillanceOrder: string;
+  analogEnumEndString: string;
+  messageAtNoteLevelLight: string;
+  messageAtNoteLevelHeavy: string;
+  messageAtAlertLevelLight: string;
+  messageAtAlertLevelHeavy: string;
+  alertValue: string;
+  restoreValue: string;
+  disabled: string;
+  type: string;
+  pointType: string;
+  cyclePatternControlList: CyclePatternControl[];
+}
+
+/**
+ * Wording select list option (AoEnum / CyclePattern)
+ * - AoEnum: selectValue is a single string
+ * - CyclePattern: selectValue is string[] with CSV format "order,time,inTimeAction,endTimeAction,continuousLimitTime,"
+ */
+export interface WordingSelectOption {
+  id: number;
+  selectValue: string | string[];
+  selectName: string;
+  selected: string | null;
+}
+
+/**
+ * Parsed cycle step row from selectValue CSV.
+ * Each string "order,time,inTimeAction,endTimeAction,continuousLimitTime," maps to one CycleStep.
+ */
+export interface CycleStep {
+  id: string;
+  /** Step order (1-based) */
+  order: number;
+  /** Monitoring time in minutes, displayed as "Xm" */
+  time: string;
+  /** Control action during the interval (e.g. "ON", "OFF", numeric, or "-") */
+  inTimeAction: string;
+  /** Control action at end of the interval */
+  endTimeAction: string;
+  /** Continuous control limit time in minutes, or "-" if not set */
+  continuousLimitTime: string;
+}
+
 /** Base response from API */
 export interface SurveillanceInfoSettingResponse {
   pointId: number;
-  periodGroupId: string;
-  pointName: string;
-  startDate: string;
-  endDate: string;
-  surveillancePointType: SurveillancePointTypeType;
   pointType: string;
+  surveillancePointType: SurveillancePointTypeType;
+  startDate: string;
+  startMm: string;
+  startDd: string;
+  endDate: string;
+  endMm: string;
+  endDd: string;
+  year: string;
+  periodGroupId: string;
+  periodGroupName: string;
+  periodId: string;
+  cycle: string;
+  mask: string;
+  demandValueUnitId: string;
+  demandAi: string;
+  periodSurveillanceType: string;
+  type: string;
+  workWeek: string[];
+  unworkWeek: string[];
+  workScheduleCheck: string[];
+  unworkScheduleCheck: string[];
+  demandMessageNoteLevelLight: string;
+  demandMessageNoteLevelHeavy: string;
+  demandMessageAlertLevelLight: string;
+  demandMessageAlertLevelHeavy: string;
+  analogMessageAlertUpper: string;
+  analogMessageAlertLower: string;
+  messageMaxLength: string;
+  averageCalculationId: string;
+  wordingValueUnit: string;
+  wordingSelectAoEnumList: WordingSelectOption[];
+  wordingSelectCyclePatternList: WordingSelectOption[];
+  wordingPageTitlePointName: string;
+  workScheduleList: ScheduleItem[];
+  unworkScheduleList: ScheduleItem[];
 }
 
-/** API query params */
+/** API query params (payload) */
 export interface GetInfoSettingParams {
+  periodGroupId?: number | string;
+  pointId: number | string;
+  periodId?: number | string;
+  year?: number | string;
+  surveillancePointType?: string;
+  periodGroupName?: string;
+  cycle?: string;
+  mask?: string;
+  demandAi?: string;
+  demandAiId?: string;
+  demandValueUnitId?: number | string;
+  periodSurveillanceType?: string;
+  startMM?: string;
+  startDD?: string;
+  endMM?: string;
+  endDD?: string;
+  averageCalculationId?: number | string;
+  schedulePeriod?: string;
+  updateYear?: string;
+  surveillanceType?: number | string;
+  demandUnitId?: string;
+  maskTime?: string;
+  type?: string;
+}
+
+export interface SurveillanceInfoSettingRequestBody {
   pointId: string;
-  periodGroupId?: string;
+  pointType: string;
+  surveillancePointType: string;
+
+  // Thông tin thời gian (Date & Period)
+  startDate: string;
+  startMm: string;
+  startDd: string;
+  endDate: string;
+  endMm: string;
+  endDd: string;
+  year: string;
+
+  // Nhóm chu kỳ và định danh
+  periodGroupId: string;
+  periodGroupName: string;
+  periodId: string;
+  cycle: string;
+  mask: string;
+
+  // Đơn vị và giá trị nhu cầu (Demand)
+  demandValueUnitId: string;
+  demandAi: string;
+  periodSurveillanceType: string;
+  type: string;
+
+  // Lịch trình làm việc (Arrays)
+  workWeek: string[];
+  unworkWeek: string[];
+  workScheduleCheck: string[];
+  unworkScheduleCheck: string[];
+
+  // Thông báo và ngưỡng cảnh báo
+  demandMessageNoteLevelLight: string;
+  demandMessageNoteLevelHeavy: string;
+  demandMessageAlertLevelLight: string;
+  demandMessageAlertLevelHeavy: string;
+
+  // Ngưỡng tín hiệu Analog và giới hạn
+  analogMessageAlertUpper: string;
+  analogMessageAlertLower: string;
+  messageMaxLength: string;
+  averageCalculationId: string;
 }
 
 // ─── Row Types per surveillance type ───────────────────────────
@@ -99,6 +283,9 @@ export interface ScheduleRow extends BaseRow {
 export interface CycleRow extends BaseRow {
   cyclePatternId: string;
   cyclePatternName: string;
+  inTimeAction: string;
+  endTimeAction: string;
+  continuousLimitTime: string;
 }
 
 /** Discriminated union for all row types */

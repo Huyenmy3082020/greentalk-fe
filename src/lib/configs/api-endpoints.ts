@@ -61,8 +61,8 @@ export const API_ENDPOINTS = {
     GET_ALERT_HISTORY: `/surveillance/select-alert-info`,
   },
   SURVEILLANCE_INFO_SETTING: {
-    GET: "/surveillance-info-settings", // Note: This is a placeholder based on user description, backend should implement this
-    SAVE: "/surveillance-info-settings", // Placeholder
+    GET: "/surveillance/info-setting/detail",
+    SAVE: "/surveillance/info-setting/register",
   },
   SURVEILLANCE_TERM: {
     GET_TERM_DETAIL: `/surveillance/term/detail`,

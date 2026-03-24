@@ -1,5 +1,6 @@
 import type {
   GetInfoSettingParams,
+  SurveillanceInfoSettingRequestBody,
   SurveillanceInfoSettingResponse,
 } from "@/types/surveillance-info-setting.types";
 
@@ -17,7 +18,7 @@ export const surveillanceInfoSettingService = {
     return response.data;
   },
 
-  saveInfoSetting: async (payload: any): Promise<void> => {
+  saveInfoSetting: async (payload: SurveillanceInfoSettingRequestBody): Promise<void> => {
     await post(API_ENDPOINTS.SURVEILLANCE_INFO_SETTING.SAVE, payload);
   },
 };

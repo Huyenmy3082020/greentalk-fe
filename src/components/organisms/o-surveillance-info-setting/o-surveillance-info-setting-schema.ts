@@ -223,9 +223,23 @@ export type ScheduleFormData = z.infer<ReturnType<typeof scheduleFormSchema>>;
 // ─── CYCLE Schema ──────────────────────────────────────────────
 
 export const cycleFormSchema = (t: TFunction) =>
-  z.object({
-    ...baseTimeFields,
-    cyclePatternId: z.string().min(1, { message: t("validation.cycle.patternRequired") }),
-  });
+  z
+    .object({
+      ...baseTimeFields,
+      cyclePatternId: z.string().min(1, { message: t("validation.cycle.patternRequired") }),
+      inTimeAction: z.string(),
+      endTimeAction: z.string(),
+      continuousLimitTime: z.string().min(1),
+    })
+    .superRefine((data, ctx) => {
+      // At least one control action must be non-empty
+      if (!data.inTimeAction && !data.endTimeAction) {
+        ctx.addIssue({
+          code: z.ZodIssueCode.custom,
+          message: t("validation.schedule.atLeastOneAction"),
+          path: ["inTimeAction"],
+        });
+      }
+    });
 
 export type CycleFormData = z.infer<ReturnType<typeof cycleFormSchema>>;

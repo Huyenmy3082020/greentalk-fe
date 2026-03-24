@@ -8,9 +8,9 @@ import { scheduleFormSchema, type ScheduleFormData } from "./o-surveillance-info
 import type { ScheduleRow } from "@/types";
 
 import { AButton } from "@/components/atoms/a-button";
-import { AFieldError } from "@/components/atoms/a-field";
 import { ASelect } from "@/components/atoms/a-select";
 import { Body2, Subtitle1 } from "@/components/atoms/a-typography";
+import { MScheduleFormFields } from "@/components/molecules/m-surveillance-form-fields";
 import { useSurveillanceInfoSettingStore } from "@/stores/surveillance-info-setting.store";
 
 /** Mock control actions — will be replaced by API master data */
@@ -19,17 +19,22 @@ const MOCK_ACTIONS = [
   { label: "全点復帰", value: "restore-all" },
 ];
 
-export const OScheduleSettingPanel = () => {
+interface OScheduleSettingPanelProps {
+  /** Device point type: "Do" | "Ao" | "Ao(Enum)" */
+  pointType?: string;
+  /** Unit label for Ao numeric values (e.g. "V", "kWh"), from backend */
+  valueUnit?: string;
+}
+
+export const OScheduleSettingPanel = ({
+  pointType: _pointType,
+  valueUnit: _valueUnit,
+}: OScheduleSettingPanelProps = {}) => {
   const { t } = useTranslation("surveillance-info-setting");
   const addRow = useSurveillanceInfoSettingStore((s) => s.addRow);
 
   const schema = scheduleFormSchema(t);
-  const {
-    control,
-    handleSubmit,
-    reset,
-    formState: { errors },
-  } = useForm<ScheduleFormData>({
+  const { control, handleSubmit, reset } = useForm<ScheduleFormData>({
     resolver: zodResolver(schema),
     defaultValues: {
       startHour: "08",
@@ -129,63 +134,15 @@ export const OScheduleSettingPanel = () => {
       </div>
 
       {/* Control Configuration */}
-      <div className="flex flex-col gap-y-4">
-        <Subtitle1 className="font-bold text-slate-800">{t("panel.schedule.title")}</Subtitle1>
+      <MScheduleFormFields control={control} actionOptions={MOCK_ACTIONS} />
 
-        <div className="flex flex-col gap-y-4">
-          <Controller
-            name="inTimeAction"
-            control={control}
-            render={({ field }) => (
-              <ASelect
-                {...field}
-                label={t("panel.schedule.inTimeAction")}
-                options={MOCK_ACTIONS}
-                clearable
-              />
-            )}
-          />
-          <Controller
-            name="endTimeAction"
-            control={control}
-            render={({ field }) => (
-              <ASelect
-                {...field}
-                label={t("panel.schedule.endTimeAction")}
-                options={MOCK_ACTIONS}
-                clearable
-              />
-            )}
-          />
-          <AFieldError errors={[errors.inTimeAction, errors.endTimeAction]} />
-
-          <Controller
-            name="continuousLimitTime"
-            control={control}
-            render={({ field }) => (
-              <ASelect
-                {...field}
-                label={t("panel.schedule.continuousLimitTime")}
-                options={[
-                  { label: "30分", value: "30" },
-                  { label: "60分", value: "60" },
-                  { label: "90分", value: "90" },
-                  { label: "120分", value: "120" },
-                ]}
-              />
-            )}
-          />
-          <AFieldError errors={[errors.continuousLimitTime]} />
-        </div>
-
-        <div className="flex justify-end mt-2">
-          <AButton
-            className="bg-green-600 hover:bg-green-700 text-white min-w-[100px]"
-            onClick={handleSubmit(onAdd)}
-          >
-            {t("button.add")}
-          </AButton>
-        </div>
+      <div className="flex justify-end mt-2">
+        <AButton
+          className="bg-green-600 hover:bg-green-700 text-white min-w-[100px]"
+          onClick={handleSubmit(onAdd)}
+        >
+          {t("button.add")}
+        </AButton>
       </div>
     </div>
   );

@@ -3,7 +3,11 @@
     "schedule": "スケジュール監視通常期間設定",
     "analog": "上下限監視通常期間設定",
     "demand": "デマンド監視通常期間設定",
-    "cycle": "サイクル監視通常期間設定"
+    "cycle": "サイクル監視通常期間設定",
+    "demandEdit": "デマンド監視設定変更",
+    "analogEdit": "上下限監視設定変更",
+    "scheduleEdit": "スケジュール監視設定変更",
+    "cycleEdit": "サイクル監視設定変更"
   },
   "workDay": "稼動日設定",
   "unworkDay": "非稼動日設定",
@@ -64,6 +68,13 @@
     "demand": {
       "title": "デマンド監視設定",
       "targetValue": "目標値",
+      "noteLight": "注意(軽)",
+      "noteHeavy": "注意(重)",
+      "alertLight": "警報(軽)",
+      "alertHeavy": "警報(重)",
+      "trigger": "発生値",
+      "restore": "復旧値",
+      "message": "メッセージ",
       "noteLightTrigger": "注意(軽)発生値",
       "noteLightRestore": "注意(軽)復旧値",
       "noteHeavyTrigger": "注意(重)発生値",
@@ -72,10 +83,11 @@
       "alertLightRestore": "警報(軽)復旧値",
       "alertHeavyTrigger": "警報(重)発生値",
       "alertHeavyRestore": "警報(重)復旧値",
-      "noteLightMessage": "注意(軽)メッセージ",
-      "noteHeavyMessage": "注意(重)メッセージ",
-      "alertLightMessage": "警報(軽)メッセージ",
-      "alertHeavyMessage": "警報(重)メッセージ"
+      "noteLightMessage": "軽注意報発生時メッセージ",
+      "noteHeavyMessage": "重注意報発生時メッセージ",
+      "alertLightMessage": "軽警報発生時メッセージ",
+      "alertHeavyMessage": "重警報発生時メッセージ",
+      "messageTitle": "注意報・警報発生時メッセージ(共通)"
     },
     "analog": {
       "title": "上下限監視設定",
@@ -91,14 +103,16 @@
       "title": "スケジュール監視設定",
       "inTimeAction": "時間内制御内容",
       "endTimeAction": "終了時制御内容",
-      "limitTime": "連続制御制限時間",
+      "continuousLimitTime": "連続制御制限時間",
       "minute": "分",
       "controlCycle": "制御サイクル"
     },
     "cycle": {
       "title": "サイクル監視設定",
       "cyclePattern": "サイクルパターン",
-      "selectPattern": "パターンを選択してください"
+      "selectPattern": "パターンを選択してください",
+      "monitoringTime": "監視時間",
+      "editNote": "※ ここでは該当パターンの設定行を上書きするように編集します"
     }
   },
   "validation": {

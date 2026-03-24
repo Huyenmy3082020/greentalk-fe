@@ -3,7 +3,11 @@
     "schedule": "Cài đặt giám sát lịch trình",
     "analog": "Cài đặt giám sát giới hạn trên/dưới",
     "demand": "Cài đặt giám sát nhu cầu",
-    "cycle": "Cài đặt giám sát chu kỳ"
+    "cycle": "Cài đặt giám sát chu kỳ",
+    "demandEdit": "Chỉnh sửa Cài đặt giám sát nhu cầu",
+    "analogEdit": "Chỉnh sửa Cài đặt giám sát giới hạn trên/dưới",
+    "scheduleEdit": "Chỉnh sửa Cài đặt giám sát lịch trình",
+    "cycleEdit": "Chỉnh sửa Cài đặt giám sát chu kỳ"
   },
   "workDay": "Ngày làm việc",
   "unworkDay": "Ngày không làm việc",
@@ -64,6 +68,13 @@
     "demand": {
       "title": "Cài đặt giám sát nhu cầu",
       "targetValue": "Giá trị mục tiêu",
+      "noteLight": "Chú ý (nhẹ)",
+      "noteHeavy": "Chú ý (nặng)",
+      "alertLight": "Cảnh báo (nhẹ)",
+      "alertHeavy": "Cảnh báo (nặng)",
+      "trigger": "Phát sinh",
+      "restore": "Phục hồi",
+      "message": "Tin nhắn",
       "noteLightTrigger": "Chú ý (nhẹ) phát sinh",
       "noteLightRestore": "Chú ý (nhẹ) phục hồi",
       "noteHeavyTrigger": "Chú ý (nặng) phát sinh",
@@ -72,10 +83,11 @@
       "alertLightRestore": "Cảnh báo (nhẹ) phục hồi",
       "alertHeavyTrigger": "Cảnh báo (nặng) phát sinh",
       "alertHeavyRestore": "Cảnh báo (nặng) phục hồi",
-      "noteLightMessage": "Tin nhắn chú ý (nhẹ)",
-      "noteHeavyMessage": "Tin nhắn chú ý (nặng)",
-      "alertLightMessage": "Tin nhắn cảnh báo (nhẹ)",
-      "alertHeavyMessage": "Tin nhắn cảnh báo (nặng)"
+      "noteLightMessage": "Tin nhắn chú ý nhẹ",
+      "noteHeavyMessage": "Tin nhắn chú ý nặng",
+      "alertLightMessage": "Tin nhắn cảnh báo nhẹ",
+      "alertHeavyMessage": "Tin nhắn cảnh báo nặng",
+      "messageTitle": "Tin nhắn chú ý & cảnh báo (chung)"
     },
     "analog": {
       "title": "Cài đặt giới hạn trên/dưới",
@@ -91,14 +103,16 @@
       "title": "Cài đặt giám sát lịch trình",
       "inTimeAction": "Nội dung điều khiển trong thời gian",
       "endTimeAction": "Nội dung điều khiển khi kết thúc",
-      "limitTime": "Thời gian giới hạn điều khiển liên tục",
+      "continuousLimitTime": "Thời gian giới hạn điều khiển liên tục",
       "minute": "phút",
       "controlCycle": "Chu kỳ điều khiển"
     },
     "cycle": {
       "title": "Cài đặt giám sát chu kỳ",
       "cyclePattern": "Mẫu chu kỳ",
-      "selectPattern": "Vui lòng chọn mẫu"
+      "selectPattern": "Vui lòng chọn mẫu",
+      "monitoringTime": "Thời gian giám sát",
+      "editNote": "※ Chỉnh sửa tại đây để ghi đè dòng thiết lập của mẫu tương ứng"
     }
   },
   "validation": {
