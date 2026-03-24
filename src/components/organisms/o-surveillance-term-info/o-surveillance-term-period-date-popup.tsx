@@ -111,8 +111,8 @@ export const OSurveillanceTermPeriodDatePopup = () => {
 
   return (
     <ADialog
-      title={t("modal.periodDate.title")}
       open
+      title={t("modal.periodDate.title")}
       onOpenChange={setOpenPeriodDatePopup}
       onCancel={handleCancel}
       className={cn("w-[80vw] sm:max-w-[789px]")}
@@ -124,6 +124,7 @@ export const OSurveillanceTermPeriodDatePopup = () => {
       cancelButtonProps={{
         disabled: isUpdatingPeriodDate,
       }}
+      confirmText={t("button.decide", { ns: "common" })}
     >
       <div
         className="space-y-4 bg-slate-50 p-4 rounded-md"

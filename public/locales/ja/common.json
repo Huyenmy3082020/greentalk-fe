@@ -21,7 +21,8 @@
     "change": "変更",
     "back": "戻る",
     "edit": "編集",
-    "save": "設定"
+    "save": "設定",
+    "decide": "決定"
   },
   "empty": {
     "select": "オプションがまだありません。",
