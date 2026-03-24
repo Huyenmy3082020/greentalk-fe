@@ -74,6 +74,7 @@ export type OnCellClickSurveillanceControlRow = (
   row: SurveillanceControlRow,
   levelIdx: number,
   typeIdx: number,
+  indexData: number,
 ) => void;
 
 export interface SurveillanceControlPoint {
@@ -98,10 +99,7 @@ export interface SearchPoint {
   pointTypeNum: string; // hdnTypeNum   (số loại → xác định ao/do/ao_enum)
   unitName: string; // hdnUnitName
 }
-export interface AoEnumItem {
-  enumComparisonValue: string; // value của option — giá trị so sánh gửi lên server
-  enumString: string; // text hiển thị của option
-}
+export type ListAoEnum = string[];
 
 export interface SurveillanceModalData {
   modal_pointName: string;
@@ -111,7 +109,7 @@ export interface SurveillanceModalData {
   modal_alertType: string; // id="modal_alertType"
   modal_alertTitle: string; // id="modal_alertTitle" → "発生値" | "復旧値"
   modal_alertValue: string; // id="modal_alertValue"
-
+  modal_rowIndex: number;
   // ---- Vị trí ô ----
   modal_parentRowNum: number; // id="modal_parentRowNum"
   modal_parentColNum: number; // id="modal_parentColNum"
@@ -159,4 +157,19 @@ export interface SurveillanceControlListParams {
   year: string;
   peropdBaseFlag: string;
   periodGroupId: string;
+}
+export interface OnRegisterParams {
+  points: SurveillanceControlPoint[];
+  rowNum: number; // modal_parentRowNum = levelIdx
+  colNum: number; // modal_parentColNum = typeIdx
+  rowIndex: number;
+  tableFlag: PeropdBaseFlagType; // selectTable
+}
+
+export interface ControlInputErrors {
+  aoEnumValue?: string;
+  aoValue?: string;
+  doValue?: string;
+  maxPoint?: string;
+  selectedSearchPoint?: string;
 }

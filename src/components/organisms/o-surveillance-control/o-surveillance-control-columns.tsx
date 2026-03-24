@@ -15,9 +15,8 @@ import { ATableColumnHeader } from "@/components/atoms/a-table";
 import { Body2 } from "@/components/atoms/a-typography";
 import { EMPTY_DATA } from "@/lib/constants";
 
-const cssCommon = "flex items-centertext-foreground justify-center cursor-pointer flex-col";
+const cssCommon = "flex items-center text-foreground  cursor-pointer flex-col";
 
-// ----  render cell----
 const renderAlertCell = (
   value: string | null,
   controls: string[],
@@ -25,16 +24,19 @@ const renderAlertCell = (
   t: TFunction,
 ) => (
   <div className={cssCommon} onClick={onClick}>
-    <Body2>{value ?? EMPTY_DATA}</Body2>
-    <Body2>{t("table.control")}</Body2>
+    <Body2 className="mb-2">{value ?? EMPTY_DATA}</Body2>
+
+    <Body2 className="text-center">{t("table.control")}</Body2>
     {controls?.length > 0 ? (
-      <div>
+      <div className="w-full">
         {controls.map((c, i) => (
-          <Body2 key={i}>{c}</Body2>
+          <Body2 className="whitespace-pre-line text-center" key={i}>
+            {c}
+          </Body2>
         ))}
       </div>
     ) : (
-      <Body2>{t("table.controlEmpty")}</Body2>
+      <Body2 className="text-center">{t("table.controlEmpty")}</Body2>
     )}
   </div>
 );
@@ -96,7 +98,7 @@ const getDemandOnlyColumns = (
     ),
     size: 200,
   },
-  // 4 mức × 2 loại = 8 cột
+  // màn 11 cột
   ...[
     { id: "alertLevel_100_0", label: "table.alertLevelName100_0", li: 0, ti: 0 },
     { id: "alertLevel_100_1", label: "table.alertLevelName100_1", li: 0, ti: 1 },
@@ -109,25 +111,33 @@ const getDemandOnlyColumns = (
   ].map(
     ({ id, label, li, ti }): ColumnDef<SurveillanceControlRow> => ({
       id,
-      header: ({ column }) => <ATableColumnHeader column={column} label={t(label)} />,
+      header: ({ column }) => (
+        <ATableColumnHeader
+          className="justify-center"
+          column={column}
+          label={t(`${label}.type`)}
+          subLabel={t(`${label}.label`)}
+        />
+      ),
       cell: ({ row }) =>
         renderAlertCell(
           row.original.alertLevelValue?.[li]?.[ti] ?? null,
           row.original.alertLevelControls?.[li]?.[ti] ?? [],
-          () => onCellClick(row.original, li, ti),
+          () => onCellClick(row.original, li, ti, row.index),
           t,
         ),
+      minSize: 200,
+      maxSize: 200,
       size: 200,
     }),
   ),
 ];
 
-// ---- Cột riêng Type 3 — Giới hạn trên/dưới ----
 const getLimitOnlyColumns = (
   t: TFunction,
   onCellClick: OnCellClickSurveillanceControlRow,
 ): ColumnDef<SurveillanceControlRow>[] => [
-  // 2 mức × 2 loại = 4 cột
+  // màn 6 cột
   ...[
     { id: "alertLevel_100_0", label: "table.upperLimitOccurrence", li: 0, ti: 0 },
     { id: "alertLevel_100_1", label: "table.upperLimitRestoration", li: 0, ti: 1 },
@@ -141,7 +151,7 @@ const getLimitOnlyColumns = (
         renderAlertCell(
           row.original.alertLevelValue?.[li]?.[ti] ?? null,
           row.original.alertLevelControls?.[li]?.[ti] ?? [],
-          () => onCellClick(row.original, li, ti),
+          () => onCellClick(row.original, li, ti, row.index),
           t,
         ),
       size: 200,
@@ -189,7 +199,6 @@ export const getSurveillanceControlColumns = ({
   },
 ];
 
-// columns dialog
 export const getSearchPointColumns = ({
   t,
   selectedSearchPoint,
@@ -199,7 +208,6 @@ export const getSearchPointColumns = ({
   selectedSearchPoint: SearchPoint | null;
   onSelectPoint: (point: SearchPoint) => void;
 }): ColumnDef<SearchPoint>[] => [
-  // Radio
   {
     id: "select",
     size: 40,
@@ -217,19 +225,15 @@ export const getSearchPointColumns = ({
       </div>
     ),
   },
-  // ID
   {
     id: "pointId",
     accessorKey: "pointId",
     size: 80,
     header: ({ column }) => <ATableColumnHeader column={column} label={t("modal.table1.id")} />,
     cell: ({ cell }) => (
-      <Body2 className="text-gray-500">
-        {cell.getValue<SearchPoint["pointId"]>() || EMPTY_DATA}
-      </Body2>
+      <Body2 className="text-center">{cell.getValue<SearchPoint["pointId"]>() || EMPTY_DATA}</Body2>
     ),
   },
-  // Point name
   {
     id: "pointName",
     accessorKey: "pointName",
@@ -239,7 +243,6 @@ export const getSearchPointColumns = ({
     ),
     cell: ({ cell }) => <Body2>{cell.getValue<SearchPoint["pointName"]>() || EMPTY_DATA}</Body2>,
   },
-  // Point type
   {
     id: "pointType",
     accessorKey: "pointType",
@@ -248,13 +251,12 @@ export const getSearchPointColumns = ({
       <ATableColumnHeader column={column} label={t("modal.table1.pointType")} />
     ),
     cell: ({ cell }) => (
-      <Body2 className="text-gray-500">
+      <Body2 className="text-center">
         {cell.getValue<SearchPoint["pointType"]>() || EMPTY_DATA}
       </Body2>
     ),
   },
 ];
-// ---- Columns ----
 export const getCurrentPointColumns = ({
   t,
   isRestoreFlg,
@@ -270,10 +272,9 @@ export const getCurrentPointColumns = ({
   onCheckAll: (checked: boolean) => void;
   onCheckPoint: (pointId: string, checked: boolean) => void;
 }): ColumnDef<SurveillanceControlPoint>[] => {
-  const fmt = (time: string) => (isRestoreFlg || !time ? "—" : `${time}分`);
+  const fmt = (time: string) => (isRestoreFlg || !time ? EMPTY_DATA : `${time}${t("modal.min")}`);
 
   return [
-    // ---- Checkbox ----
     {
       id: "select",
       size: 40,
@@ -292,18 +293,18 @@ export const getCurrentPointColumns = ({
         </div>
       ),
     },
-
-    // ---- STT ----
     {
       id: "ctlPointId",
+      accessorKey: "ctlPointId",
       size: 50,
       header: ({ column }) => <ATableColumnHeader column={column} label={t("modal.table0.id")} />,
       cell: ({ cell }) => (
-        <Body2>{cell.getValue<SurveillanceControlPoint["ctlPointId"]>() || EMPTY_DATA}</Body2>
+        <Body2 className="text-center">
+          {cell.getValue<SurveillanceControlPoint["ctlPointId"]>() || EMPTY_DATA}
+        </Body2>
       ),
     },
 
-    // ---- Point name ----
     {
       id: "ctlPointName",
       accessorKey: "ctlPointName",
@@ -312,11 +313,12 @@ export const getCurrentPointColumns = ({
         <ATableColumnHeader column={column} label={t("modal.table0.pointName")} />
       ),
       cell: ({ cell }) => (
-        <Body2>{cell.getValue<SurveillanceControlPoint["ctlPointName"]>() || EMPTY_DATA}</Body2>
+        <Body2 className="text-center">
+          {cell.getValue<SurveillanceControlPoint["ctlPointName"]>() || EMPTY_DATA}
+        </Body2>
       ),
     },
 
-    // ---- Point type ----
     {
       id: "ctlPointType",
       accessorKey: "ctlPointType",
@@ -325,13 +327,12 @@ export const getCurrentPointColumns = ({
         <ATableColumnHeader column={column} label={t("modal.table0.pointType")} />
       ),
       cell: ({ cell }) => (
-        <Body2 className="text-gray-500">
+        <Body2 className="text-center">
           {cell.getValue<SurveillanceControlPoint["ctlPointType"]>() || EMPTY_DATA}
         </Body2>
       ),
     },
 
-    // ---- Point value ----
     {
       id: "ctlPointValue",
       accessorKey: "ctlPointValue",
@@ -340,11 +341,12 @@ export const getCurrentPointColumns = ({
         <ATableColumnHeader column={column} label={t("modal.table0.pointValue")} />
       ),
       cell: ({ cell }) => (
-        <Body2>{cell.getValue<SurveillanceControlPoint["ctlPointValue"]>() || EMPTY_DATA}</Body2>
+        <Body2 className="text-center">
+          {cell.getValue<SurveillanceControlPoint["ctlPointValue"]>() || EMPTY_DATA}
+        </Body2>
       ),
     },
 
-    // ---- Keep time ----
     {
       id: "ctlKeepTime",
       accessorKey: "ctlKeepTime",
@@ -354,8 +356,6 @@ export const getCurrentPointColumns = ({
       ),
       cell: ({ row }) => <Body2 className="text-center">{fmt(row.original.ctlKeepTime)}</Body2>,
     },
-
-    // ---- Limit time ----
     {
       id: "ctlLimitTime",
       accessorKey: "ctlLimitTime",

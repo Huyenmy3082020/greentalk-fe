@@ -9,6 +9,7 @@ import { OSurveillanceControlTable } from "./o-surveillance-control-table";
 
 import type {
   OnCellClickSurveillanceControlRow,
+  OnRegisterParams,
   SurveillanceControlPoint,
   SurveillanceControlResponse,
   SurveillanceControlRow,
@@ -39,7 +40,6 @@ export const OSurveillanceControl = () => {
   const [responseData, setResponseData] = useState<SurveillanceControlResponse>();
   const [isOpen, setIsOpen] = useState(false);
   const [dataModal, setDataModal] = useState<SurveillanceModalData | null>(null);
-
   const { data: dataSurveillanceControl } = useSurveillanceControlQuery(
     surveillanceControlParams,
     !!surveillanceControlParams,
@@ -50,26 +50,21 @@ export const OSurveillanceControl = () => {
     }
   }, [dataSurveillanceControl]);
 
-  const onCellClick: OnCellClickSurveillanceControlRow = (row, levelIdx, typeIdx) => {
-    // ---- Kiểm tra giá trị null (tương đương check TEXT_DASH trong JS) ----
+  const onCellClick: OnCellClickSurveillanceControlRow = (row, levelIdx, typeIdx, indexData) => {
     const alertValue = row.alertLevelValue?.[levelIdx]?.[typeIdx];
     if (!alertValue) return;
-
-    // ---- setModalAlertType() ----
-    // columnLongTitleC04~C11 trong JSP
 
     const getAlertType = () => {
       if (responseData?.surveillanceType === 1) {
         // 4 mức: 100=軽注意報, 200=重注意報, 300=軽警報, 400=重警報
         const levelNames = [
-          t("modal.alertLevelName100"), // 軽注意報
-          t("modal.alertLevelName200"), // 重注意報
-          t("modal.alertLevelName300"), // 軽警報
-          t("modal.alertLevelName400"), // 重警報
+          "modal.alertLevelName100", // 軽注意報
+          "modal.alertLevelName200", // 重注意報
+          "modal.alertLevelName300", // 軽警報
+          "modal.alertLevelName400", // 重警報
         ];
 
-        return `${levelNames[levelIdx]}_${typeIdx}`;
-        // → "軽注意報発生", "上限復旧" ...
+        return t(`${levelNames[levelIdx]}_${typeIdx}`);
       }
 
       // surveillanceType == 3
@@ -78,22 +73,15 @@ export const OSurveillanceControl = () => {
         [t("modal.lowerLimitOccurrence"), t("modal.lowerLimitRestoration")],
       ];
       return levelNames?.[levelIdx]?.[typeIdx];
-      // → "上限発生", "下限復旧" ...
     };
 
-    // ---- setModalAlertValue() ----
-    // columnValueNameC04~C11 trong JSP
     const modal_alertTitle =
       typeIdx === 0
         ? t("modal.alertValue") // "発生値"
         : t("modal.alertRestorationValue"); // "復旧値"
 
-    // ---- restoreFlg ----
-    // hdn_1_RestoreFlg_100_0 → typeIdx==0 thì "0", typeIdx==1 thì "1"
     const restoreFlg: "0" | "1" = typeIdx === 0 ? "0" : "1";
 
-    // ---- selectSurveillance() — parse comma-separated strings ----
-    // Tên biến giữ nguyên như JS cũ
     const surveillanceIds = row.ctlSurveillanceIds?.[levelIdx]?.[typeIdx] ?? "";
     const pointIds = row.ctlPointIds?.[levelIdx]?.[typeIdx] ?? "";
     const pointNames = row.ctlPointNames?.[levelIdx]?.[typeIdx] ?? "";
@@ -106,7 +94,6 @@ export const OSurveillanceControl = () => {
     const controlKeepTimes = row.ctlKeepTimes?.[levelIdx]?.[typeIdx] ?? "";
     const controlLimitTimes = row.ctlLimitTimes?.[levelIdx]?.[typeIdx] ?? "";
 
-    // ---- Parse comma-separated → array (tương đương split(',') trong JS) ----
     const listSurveillanceId = surveillanceIds.split(",");
     const listPointId = pointIds.split(",");
     const listPointName = pointNames.split(",");
@@ -144,7 +131,6 @@ export const OSurveillanceControl = () => {
           ? t("modal.surveillanceTypeName.demand") // "デマンド監視"
           : t("modal.surveillanceTypeName.updown"), // "上下限監視"
 
-      // ---- 期間種別 — map từ periodSurveillanceType ----
       modal_periodBaseLongName:
         responseData?.periodSurveillanceType === "1"
           ? t("modal.periodBaseNormal") // "通常稼働"
@@ -160,33 +146,21 @@ export const OSurveillanceControl = () => {
       selectTable: peropdBaseFlag,
       restoreFlg,
       currentPoints,
+      modal_rowIndex: indexData,
     });
     setIsOpen(true);
   };
 
-  const handleRegister = (
-    points: SurveillanceControlPoint[],
-    rowNum: number, // modal_parentRowNum = levelIdx
-    colNum: number, // modal_parentColNum = typeIdx
-    tableFlag: PeropdBaseFlagType, // selectTable
-  ) => {
-    console.log("rowNum", rowNum);
-    console.log("colNum", colNum);
+  const handleRegister = ({ colNum, rowIndex, points, rowNum, tableFlag }: OnRegisterParams) => {
     const updateList = (list: SurveillanceControlRow[]) =>
       list.map((row, idx) => {
-        // Chỉ cập nhật đúng hàng được click
-        if (idx !== rowNum) return row;
+        if (idx !== rowIndex) return row; // ← so sánh với rowIndex, không phải rowNum
 
-        // ---- Build display string cho alertLevelControls ----
-        // Tương đương JS: pointNames + "…" + pointValues
         const controlDisplayList =
-          points.length === 0
-            ? ["なし"]
-            : points.map((p) => `${p.ctlPointName}…${p.ctlPointValue}`);
+          points.length === 0 ? [] : points.map((p) => `${p.ctlPointName}…${p.ctlPointValue}`);
 
-        // ---- Cập nhật alertLevelControls[levelIdx][typeIdx] ----
         const newControls = row.alertLevelControls.map((level, li) =>
-          li !== rowNum
+          li !== rowNum // ← rowNum = levelIdx, đúng
             ? level
             : (level.map((type, ti) => (ti !== colNum ? type : controlDisplayList)) as [
                 string[],
@@ -194,122 +168,47 @@ export const OSurveillanceControl = () => {
               ]),
         );
 
-        // ---- Cập nhật hidden fields (comma-separated) ----
         const join = (arr: string[]) => arr.join(",");
 
-        const newCtlSurveillanceIds = row.ctlSurveillanceIds.map((level, li) =>
-          li !== rowNum
-            ? level
-            : (level.map((type, ti) =>
-                ti !== colNum ? type : join(points.map((p) => p.ctlSurveilanceId)),
-              ) as [string, string]),
-        );
-
-        const newCtlPointIds = row.ctlPointIds.map((level, li) =>
-          li !== rowNum
-            ? level
-            : (level.map((type, ti) =>
-                ti !== colNum ? type : join(points.map((p) => p.ctlPointId)),
-              ) as [string, string]),
-        );
-
-        const newCtlPointNames = row.ctlPointNames.map((level, li) =>
-          li !== rowNum
-            ? level
-            : (level.map((type, ti) =>
-                ti !== colNum ? type : join(points.map((p) => p.ctlPointName)),
-              ) as [string, string]),
-        );
-
-        const newCtlPointTypes = row.ctlPointTypes.map((level, li) =>
-          li !== rowNum
-            ? level
-            : (level.map((type, ti) =>
-                ti !== colNum ? type : join(points.map((p) => p.ctlPointType)),
-              ) as [string, string]),
-        );
-
-        const newCtlPointValues = row.ctlPointValues.map((level, li) =>
-          li !== rowNum
-            ? level
-            : (level.map((type, ti) =>
-                ti !== colNum ? type : join(points.map((p) => p.ctlPointValue)),
-              ) as [string, string]),
-        );
-
-        const newCtlPointRealTypes = row.ctlPointRealTypes.map((level, li) =>
-          li !== rowNum
-            ? level
-            : (level.map((type, ti) =>
-                ti !== colNum ? type : join(points.map((p) => p.ctlPointRealType)),
-              ) as [string, string]),
-        );
-
-        const newCtlPointRealValues = row.ctlPointRealValues.map((level, li) =>
-          li !== rowNum
-            ? level
-            : (level.map((type, ti) =>
-                ti !== colNum ? type : join(points.map((p) => p.ctlPointRealValue)),
-              ) as [string, string]),
-        );
-
-        const newCtlPointUnitNames = row.ctlPointUnitNames.map((level, li) =>
-          li !== rowNum
-            ? level
-            : (level.map((type, ti) =>
-                ti !== colNum ? type : join(points.map((p) => p.ctlPointUnitName)),
-              ) as [string, string]),
-        );
-
-        const newCtlPointAuths = row.ctlPointAuths.map((level, li) =>
-          li !== rowNum
-            ? level
-            : (level.map((type, ti) =>
-                ti !== colNum ? type : join(points.map((p) => p.ctlPointAuth)),
-              ) as [string, string]),
-        );
-
-        const newCtlKeepTimes = row.ctlKeepTimes.map((level, li) =>
-          li !== rowNum
-            ? level
-            : (level.map((type, ti) =>
-                ti !== colNum ? type : join(points.map((p) => p.ctlKeepTime)),
-              ) as [string, string]),
-        );
-
-        const newCtlLimitTimes = row.ctlLimitTimes.map((level, li) =>
-          li !== rowNum
-            ? level
-            : (level.map((type, ti) =>
-                ti !== colNum ? type : join(points.map((p) => p.ctlLimitTime)),
-              ) as [string, string]),
-        );
+        const updateField = (
+          field: [string, string][],
+          getter: (p: SurveillanceControlPoint) => string,
+        ): [string, string][] =>
+          field.map((level, li) =>
+            li !== rowNum
+              ? level
+              : (level.map((type, ti) => (ti !== colNum ? type : join(points.map(getter)))) as [
+                  string,
+                  string,
+                ]),
+          );
 
         return {
           ...row,
           alertLevelControls: newControls,
-          ctlSurveillanceIds: newCtlSurveillanceIds,
-          ctlPointIds: newCtlPointIds,
-          ctlPointNames: newCtlPointNames,
-          ctlPointTypes: newCtlPointTypes,
-          ctlPointValues: newCtlPointValues,
-          ctlPointRealTypes: newCtlPointRealTypes,
-          ctlPointRealValues: newCtlPointRealValues,
-          ctlPointUnitNames: newCtlPointUnitNames,
-          ctlPointAuths: newCtlPointAuths,
-          ctlKeepTimes: newCtlKeepTimes,
-          ctlLimitTimes: newCtlLimitTimes,
+          ctlPointIds: updateField(row.ctlPointIds, (p) => p.ctlPointId),
+          ctlPointNames: updateField(row.ctlPointNames, (p) => p.ctlPointName),
+          ctlPointTypes: updateField(row.ctlPointTypes, (p) => p.ctlPointType),
+          ctlPointValues: updateField(row.ctlPointValues, (p) => p.ctlPointValue),
+          ctlPointRealTypes: updateField(row.ctlPointRealTypes, (p) => p.ctlPointRealType),
+          ctlPointRealValues: updateField(row.ctlPointRealValues, (p) => p.ctlPointRealValue),
+          ctlPointUnitNames: updateField(row.ctlPointUnitNames, (p) => p.ctlPointUnitName),
+          ctlPointAuths: updateField(row.ctlPointAuths, (p) => p.ctlPointAuth),
+          ctlKeepTimes: updateField(row.ctlKeepTimes, (p) => p.ctlKeepTime),
+          ctlLimitTimes: updateField(row.ctlLimitTimes, (p) => p.ctlLimitTime),
         };
       });
-
     // ---- Cập nhật đúng list (work hoặc notWork) ----
     setResponseData((prev) => {
       if (!prev) return prev;
 
       return {
         ...prev,
-        workList: tableFlag === "1" ? updateList(prev.workList) : prev.workList,
-        notWorkList: tableFlag === "0" ? updateList(prev.notWorkList) : prev.notWorkList,
+        workList: tableFlag === PERIOPD_BASE_FLAG.WORK ? updateList(prev.workList) : prev.workList,
+        notWorkList:
+          tableFlag === PERIOPD_BASE_FLAG.NOT_WORK
+            ? updateList(prev.notWorkList)
+            : prev.notWorkList,
       };
     });
   };

@@ -3,6 +3,7 @@ import queryString from "query-string";
 import { get, post } from "../axios";
 
 import type {
+  ListAoEnum,
   ApiResponse,
   SearchPoint,
   SurveillanceControlListParams,
@@ -29,6 +30,13 @@ export const surveillanceControlService = {
     const queryStr = queryParams.groupId ? queryString.stringify(queryParams) : "";
     const response = await get<SearchPoint[]>(
       `${API_ENDPOINTS.SURVEILLANCE_CONTROL.GET_LIST_POINT}?${queryStr}`,
+    );
+    return response.data;
+  },
+
+  async getListAoEnumPoint(queryParams: { groupId: string }): Promise<ListAoEnum> {
+    const response = await get<ListAoEnum>(
+      API_ENDPOINTS.SURVEILLANCE_CONTROL.GET_LIST_ENUM_POINT(queryParams.groupId),
     );
     return response.data;
   },

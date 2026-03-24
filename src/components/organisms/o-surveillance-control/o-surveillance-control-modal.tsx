@@ -6,10 +6,11 @@ import { OModalControlInfo } from "./o-modal-control-info";
 import { OModalControlInput } from "./o-modal-control-input";
 import { OModalCurrentPoints } from "./o-modal-current-points";
 import { OModalSearchPoints } from "./o-modal-search-points";
-import { POINT_TYPE, type PeropdBaseFlagType } from "./o-surveillance-control-default";
+import { POINT_TYPE } from "./o-surveillance-control-default";
 
 import type {
-  AoEnumItem,
+  ListAoEnum,
+  OnRegisterParams,
   SearchPoint,
   SurveillanceControlPoint,
   SurveillanceModalData,
@@ -25,12 +26,7 @@ interface OSurveillanceControlModalProps {
   isOpen: boolean;
   modalData: SurveillanceModalData | null;
   onOpenChange: React.Dispatch<React.SetStateAction<boolean>>;
-  onRegister?: (
-    points: SurveillanceControlPoint[],
-    rowNum: number, // modal_parentRowNum = levelIdx
-    colNum: number, // modal_parentColNum = typeIdx
-    tableFlag: PeropdBaseFlagType, // selectTable) => void;
-  ) => void;
+  onRegister?: (params: OnRegisterParams) => void;
 }
 
 export const OSurveillanceControlModal = ({
@@ -48,13 +44,14 @@ export const OSurveillanceControlModal = ({
   const [aoValue, setAoValue] = useState<string>("");
   const [doValue, setDoValue] = useState<string>("");
   const [aoEnumValue, setAoEnumValue] = useState<string>("");
-  const [aoEnumList] = useState<AoEnumItem[]>([]);
+  const [aoEnumList, setAoEnumList] = useState<ListAoEnum>([]);
   const [selectedKeepTime, setSelectedKeepTime] = useState<string>("");
   const [selectedLimitTime, setSelectedLimitTime] = useState<string>("");
   const [checkedPointIds, setCheckedPointIds] = useState<string[]>([]);
   const [isAllChecked, setIsAllChecked] = useState<boolean>(false);
 
-  const { isLoadingGetListPoint, getListPointMutation } = useSurveillanceControlMutations();
+  const { isLoadingGetListPoint, getListPointMutation, getListAoEnumPoint } =
+    useSurveillanceControlMutations();
 
   React.useEffect(() => {
     if (modalData) {
@@ -94,7 +91,10 @@ export const OSurveillanceControlModal = ({
     setSelectedKeepTime("");
     setSelectedLimitTime("");
     if (point.pointTypeNum === POINT_TYPE.AO_ENUM) {
-      // TODO: setAoEnumList(await api.selectAoEnum(point.pointId));
+      const res = await getListAoEnumPoint(point.pointId);
+      if (res.length) {
+        setAoEnumList(res);
+      }
     }
   };
 
@@ -135,12 +135,13 @@ export const OSurveillanceControlModal = ({
       checked ? [...prev, pointId] : prev.filter((id) => id !== pointId),
     );
   const handleRegister = () => {
-    onRegister?.(
-      currentPoints,
-      modalData.modal_parentRowNum,
-      modalData.modal_parentColNum,
-      modalData.selectTable,
-    );
+    onRegister?.({
+      points: currentPoints,
+      rowNum: modalData.modal_parentRowNum,
+      colNum: modalData.modal_parentColNum,
+      tableFlag: modalData.selectTable,
+      rowIndex: modalData.modal_rowIndex,
+    });
     onOpenChange(false);
   };
 
@@ -152,17 +153,13 @@ export const OSurveillanceControlModal = ({
       header={<></>}
       footer={<></>}
     >
-      {/* ---- Body ---- */}
       <div className="flex flex-col gap-6 min-w-0">
-        {/* ---- Row 1: Giám sát + Điều khiển hiện tại ---- */}
         <div className="flex gap-6 max-xl:flex-col">
-          {/* Cột trái: 監視対象 */}
           <div className=" w-full xl:w-[35%] flex flex-col">
             <H6 className=" mb-4">{t("modal.selectionTargetTitle")}</H6>
             <OModalControlInfo modalData={modalData} />
           </div>
 
-          {/* Cột phải: 制御一覧 */}
           <div className=" w-full xl:w-[65%] flex flex-col">
             <H6 className=" mb-4">{t("modal.selectionSurveillanceTitle")}</H6>
             <OModalCurrentPoints
@@ -177,19 +174,20 @@ export const OSurveillanceControlModal = ({
           </div>
         </div>
 
-        {/* ---- Row 2: 制御ポイント一覧 ---- */}
         <div className="">
           <H6 className=" mb-3">{t("modal.selectionPointTitle")}</H6>
-          <div className="flex p-4 border items-center gap-4 xl:gap-8 rounded-2xl max-xl:flex-col ">
+          <div className="flex p-4 border  gap-4 rounded-2xl max-xl:flex-col items-end ">
             <div className="w-full xl:w-[60%] min-w-0">
               <OModalSearchPoints
                 isLoading={isLoadingGetListPoint}
                 selectedGroup={selectedGroup}
-                searchPoints={searchPoints}
                 selectedSearchPoint={selectedSearchPoint}
                 onGroupChange={setSelectedGroup}
                 onSearch={handleSearch}
                 onSelectPoint={handleSelectSearchPoint}
+                searchPoints={searchPoints?.filter(
+                  (p) => !currentPoints.some((cp) => cp.ctlPointId === String(p.pointId)),
+                )}
               />
             </div>
 
@@ -215,7 +213,6 @@ export const OSurveillanceControlModal = ({
           </div>
         </div>
       </div>
-      {/* ---- Footer ---- */}{" "}
       <div className="pt-4  border-t flex justify-end gap-3">
         <AButton variant="outline" className="w-[154px]" onClick={() => onOpenChange(false)}>
           {t("common:button.cancel")}

@@ -2,26 +2,50 @@
   "workingDays": "Working Day Setting",
   "nonWorkingDays": "Non-Working Day Setting",
   "days": {
-    "mon": "Mon",
-    "tue": "Tue",
-    "wed": "Wed",
-    "thu": "Thu",
-    "fri": "Fri",
-    "sat": "Sat",
-    "sun": "Sun"
+    "MON": "Mon",
+    "TUES": "Tue",
+    "WED": "Wed",
+    "THU": "Thu",
+    "FRI": "Fri",
+    "SAT": "Sat",
+    "SUN": "Sun"
   },
   "table": {
     "periodTime": "Time",
     "demandDesiredValue": "Target Value",
     "control": "Control",
-    "alertLevelName100_0": "Notice Trigger Value",
-    "alertLevelName100_1": "Notice Recovery Value",
-    "alertLevelName200_0": "Attention Trigger Value",
-    "alertLevelName200_1": "Attention Recovery Value",
-    "alertLevelName300_0": "Alert Trigger Value",
-    "alertLevelName300_1": "Alert Recovery Value",
-    "alertLevelName400_0": "Severe Alarm Trigger Value",
-    "alertLevelName400_1": "Severe Alarm Recovery Value",
+    "alertLevelName100_0": {
+      "type": "Trigger Value",
+      "label": "Notice"
+    },
+    "alertLevelName100_1": {
+      "type": "Recovery Value",
+      "label": "Notice"
+    },
+    "alertLevelName200_0": {
+      "type": "Trigger Value",
+      "label": "Attention"
+    },
+    "alertLevelName200_1": {
+      "type": "Recovery Value",
+      "label": "Attention"
+    },
+    "alertLevelName300_0": {
+      "type": "Trigger Value",
+      "label": "Alert"
+    },
+    "alertLevelName300_1": {
+      "type": "Recovery Value",
+      "label": "Alert"
+    },
+    "alertLevelName400_0": {
+      "type": "Trigger Value",
+      "label": "Severe Alarm"
+    },
+    "alertLevelName400_1": {
+      "type": "Recovery Value",
+      "label": "Severe Alarm"
+    },
 
     "upperLimitOccurrence": "Upper Limit Trigger Value",
     "upperLimitRestoration": "Upper Limit Recovery Value",
@@ -60,9 +84,9 @@
     "alertLevelName400_0": "Severe Alarm Trigger",
     "alertLevelName400_1": "Severe Alarm Recovery",
 
-    "upperLimitOccurrence": "Upper Limit Trigger ",
+    "upperLimitOccurrence": "Upper Limit Trigger",
     "upperLimitRestoration": "Upper Limit Recovery ",
-    "lowerLimitOccurrence": "Lower Limit Trigger ",
+    "lowerLimitOccurrence": "Lower Limit Trigger",
     "lowerLimitRestoration": "Lower Limit Recovery ",
 
     "surveillanceTypeName": {
@@ -84,7 +108,8 @@
       "id": "ID",
       "pointName": "Control Point Name",
       "pointType": "Control Point Type"
-    }
+    },
+    "min": "min"
   },
   "label": {
     "workSchedule": "Working Day",
@@ -96,6 +121,7 @@
     "selectValue": "Please select a value",
     "inputValue": "Please enter a value",
     "maxPoint": "You can select up to {{max}} points",
-    "selectedSearchPoint": "Please select the control points to add"
+    "selectedSearchPoint": "Please select the control points to add",
+    "inputAoValueInvalidNumber": "Please enter a value with up to 9 digits in the integer part and up to 4 digits in the decimal part"
   }
 }
