@@ -21,7 +21,8 @@
     "change": "Thay đổi",
     "back": "Quay lại",
     "edit": "Chỉnh sửa",
-    "save": "Thiết lập"
+    "save": "Thiết lập",
+    "decide": "Xác nhận"
   },
   "empty": {
     "select": "Chưa có lựa chọn.",

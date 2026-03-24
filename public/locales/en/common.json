@@ -21,7 +21,8 @@
     "change": "Change",
     "back": "Back",
     "edit": "Edit",
-    "save": "Save"
+    "save": "Save",
+    "decide": "Decide"
   },
   "empty": {
     "select": "No Options Yet.",
