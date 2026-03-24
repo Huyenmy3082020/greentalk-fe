@@ -4,7 +4,6 @@ import { Link } from "react-router";
 import { PointRenderCellDisplay } from "./o-point-render-display";
 import { mapPointStatusI18n } from "./o-point-render-display-status";
 
-import type { PointListPage } from "@/types";
 import type { ColumnDef } from "@tanstack/react-table";
 import type { TFunction } from "i18next";
 
@@ -19,6 +18,7 @@ import {
 } from "@/components/organisms/o-point-list/o-point-list-helper";
 import { serializeUrl, ROUTES, TABLE_CONFIG } from "@/lib/configs";
 import { EMPTY_DATA } from "@/lib/constants";
+import { PointType, type PointListPage } from "@/types";
 
 interface Props {
   t: TFunction;
@@ -48,7 +48,7 @@ export function getOPointListTableColumn({
           <div className="flex justify-between gap-2">
             <Body2 className="truncate">{pointName}</Body2>
 
-            {pointType !== "unknown" && (
+            {pointType !== PointType.UNKNOWN && (
               <Link
                 to={serializeUrl(ROUTES.DASHBOARD.LIST.POINT_DETAIL, {
                   pid: String(pointId),
@@ -73,7 +73,7 @@ export function getOPointListTableColumn({
       cell: ({ row }) => {
         const pointType = row?.original?.pointTypeName;
 
-        const isUnknown = !pointType || pointType === "unknown";
+        const isUnknown = !pointType || pointType === PointType.UNKNOWN;
 
         const displayPointType = isUnknown ? t("noType") : pointType;
 

@@ -238,7 +238,7 @@ export const AMultiSelect = React.forwardRef<HTMLButtonElement, AMultiSelectProp
                         <button
                           type="button"
                           onClick={(e) => handleRemove(option.value, e)}
-                          className="ml-1 rounded-full hover:bg-muted shrink-0"
+                          className="ml-1 rounded-full hover:bg-muted shrink-0 cursor-pointer"
                         >
                           <X />
                         </button>

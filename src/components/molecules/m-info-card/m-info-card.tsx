@@ -1,7 +1,6 @@
 import type { MInfoCardProps } from "./m-info-card.type";
 
 import { H6, Subtitle1 } from "@/components/atoms/a-typography";
-import { Card } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
 import { EMPTY_DATA } from "@/lib/constants";
 import { cn } from "@/lib/utils";
@@ -22,7 +21,7 @@ import { cn } from "@/lib/utils";
   return (
     <div className="flex flex-col gap-2">
       <H6 className={titleClassName}>{title}</H6>
-      <Card
+      <div
         className={cn(
           "flex flex-1 flex-col gap-3 rounded-2xl border-0 bg-white p-4 min-h-[320px]",
           cardClassName,
@@ -39,7 +38,7 @@ import { cn } from "@/lib/utils";
             {index < rows.length - 1 && <Separator className="mt-3 bg-gray-200" />}
           </div>
         ))}
-      </Card>
+      </div>
     </div>
   );
 };

@@ -1,8 +1,10 @@
 import React from "react";
 import { useTranslation } from "react-i18next";
 
+import { QUERY_KEYS } from "@/lib/configs";
 import { formatDateTime } from "@/lib/helpers";
 import { notification } from "@/lib/notification";
+import { queryClient } from "@/providers/query-client";
 import { usePointGroupQuery } from "@/services/hooks/use-point-group";
 import {
   useDemandDataDownloadMutation,
@@ -41,9 +43,15 @@ export const useDemandDataReport = () => {
    * Description: Triggers API refetch based on selected group.
    * @returns {void}
    */
-  const handleSearch = React.useCallback(() => {
+  const handleSearch = React.useCallback(async () => {
     setSearchedGroupId(selectedGroupId);
-  }, [selectedGroupId]);
+
+    if (!selectedGroupId || searchedGroupId === selectedGroupId) {
+      await queryClient.refetchQueries({
+        queryKey: QUERY_KEYS.REPORT_DEMAND.SEARCH_DEMAND_DATA(selectedGroupId),
+      });
+    }
+  }, [selectedGroupId, queryClient, searchedGroupId]);
 
   /**
    * Description: Handles group selection change and resets search when cleared.

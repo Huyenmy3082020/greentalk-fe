@@ -42,7 +42,7 @@ export const OUserToorbarAction = ({
     const newFilter = { ...filter, keyword: value };
     setFilter(newFilter);
 
-    if (!value.trim()) {
+    if (!value.trim() || value === filter.keyword) {
       await queryClient.refetchQueries({
         queryKey: QUERY_KEYS.USER.LIST(newFilter),
         exact: true,

@@ -70,7 +70,7 @@ export const DeviceFilter: React.FC<DeviceFilterProps> = ({
             deviceMakerId: selected.map((id) => Number(id)),
           })
         }
-        maxDisplayed={5}
+        maxDisplayed={100}
         className="col-span-2 w-full"
       />
     </MCardFilter>
