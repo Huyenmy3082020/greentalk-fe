@@ -58,11 +58,11 @@
   "actions": {
     "deleteControl": "Xóa điều khiển",
     "exclusion": "Loại trừ điều khiển",
-    "addControl": "Thêm mới điều khiển"
+    "addControl": "Thêm điều khiển"
   },
   "modal": {
     "title": "Cài đặt điều khiển",
-    "selectionTargetTitle": "Thiết lập điều khiển giám sát",
+    "selectionTargetTitle": "Đối tượng giám sát",
     "selectionSurveillanceTitle": "Danh sách điều khiển",
     "selectionPointTitle": "Danh sách điểm điều khiển",
     "selectionControlTitle": "Nội dung điều khiển",

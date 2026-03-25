@@ -60,7 +60,7 @@
   },
   "modal": {
     "title": "制御設定",
-    "selectionTargetTitle": "監視制御設定",
+    "selectionTargetTitle": "監視対象",
     "selectionSurveillanceTitle": "制御一覧",
     "selectionPointTitle": "制御ポイント一覧",
     "selectionControlTitle": "制御内容",

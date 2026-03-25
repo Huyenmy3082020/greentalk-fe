@@ -1,4 +1,5 @@
 // o-modal-control-info.tsx
+import React from "react";
 import { useTranslation } from "react-i18next";
 
 import type { SurveillanceModalData } from "@/types";
@@ -28,14 +29,14 @@ export const OModalControlInfo = ({ modalData }: OModalControlInfoProps) => {
   return (
     <div className="w-full p-4  rounded-2xl space-y-3 bg-slate-50  ">
       {rows.map((row, idx) => (
-        <div key={idx}>
+        <React.Fragment key={idx}>
           {idx !== 0 && <div className=" border-t" />}
           <div className="flex  last:border-0">
             <Subtitle1 className="min-w-45">{row.label}</Subtitle1>
 
             <Subtitle1 className={`flex-1 text-secondary-foreground  `}>{row.value}</Subtitle1>
           </div>
-        </div>
+        </React.Fragment>
       ))}
     </div>
   );

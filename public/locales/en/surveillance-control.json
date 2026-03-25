@@ -60,7 +60,7 @@
   },
   "modal": {
     "title": "Control Settings",
-    "selectionTargetTitle": "Surveillance Control Setting",
+    "selectionTargetTitle": "Surveillance Object",
     "selectionSurveillanceTitle": "Control List",
     "selectionPointTitle": "Control Point List",
     "selectionControlTitle": "Control Content",
