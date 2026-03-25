@@ -28,6 +28,7 @@ export const OSurveillanceTermMonitoringTable = () => {
     setOpenPeriodDatePopup,
     setSelectedMonitoring,
     params,
+    onBack,
   } = useSurveillanceTermContext();
   const [rowAction, setRowAction] = React.useState<ATableRowAction<MonitoringPeriod> | null>(null);
 
@@ -110,7 +111,7 @@ export const OSurveillanceTermMonitoringTable = () => {
     data: surveillanceList,
     columns,
     pageCount: 1,
-    getRowId: (_, index) => `monitoring-${index}`,
+    getRowId: (row) => row.periodId,
     shallow: false,
     clearOnDefault: true,
   });
@@ -125,7 +126,7 @@ export const OSurveillanceTermMonitoringTable = () => {
       />
       <div
         className={cn(
-          "flex gap-2 items-center flex-wrap",
+          "flex gap-2 items-center flex-wrap pb-4",
           termDetail?.periodGroupId ? "visible" : "invisible",
         )}
       >
@@ -134,6 +135,9 @@ export const OSurveillanceTermMonitoringTable = () => {
         )}
         <AButton onClick={handlePeriodChange}>{t("button.periodChange")}</AButton>
         <AButton onClick={handleMonitoringEdit}>{t("button.edit", { ns: "common" })}</AButton>
+        <AButton variant="outline" onClick={() => onBack()}>
+          {t("button.back", { ns: "common" })}
+        </AButton>
       </div>
       {rowAction && (
         <OSurveillanceTermMonitoringDelete

@@ -4,6 +4,7 @@ import type { TFunction } from "i18next";
 
 import { getSearchParamValue } from "@/lib/configs";
 import { EMPTY_DATA } from "@/lib/constants";
+import { formatDateTime } from "@/lib/helpers";
 import {
   ScheduleCycle,
   SurveillanceTermAverage,
@@ -210,19 +211,27 @@ export const getSurveillanceTermMonitoringPeriod = (
 };
 
 export const formatSurveillanceTermMonitoringPeriod = (
-  startDate: string, // "0213"
-  endDate: string, // "0313"
-  t: TFunction,
+  startDate: string, // "MMDD" e.g. "0213"
+  endDate: string, // "MMDD" e.g. "0313"
+  type: string, // "1" = normal, "2" = special
+  year: number,
 ): string => {
   const startMM = startDate.substring(0, 2);
   const startDD = startDate.substring(2, 4);
   const endMM = endDate.substring(0, 2);
   const endDD = endDate.substring(2, 4);
 
-  const fmt = (mm: string, dd: string) =>
-    `${t("table.monthBefore")}${mm}${t("table.monthAfter")}${t("table.dayBefore")}${dd}${t("table.dayAfter")}`;
+  if (type === SurveillanceTermPeriod.SPECIAL) {
+    // yyyy-MM-dd ~ MM-dd
+    const start = formatDateTime(new Date(year, Number(startMM) - 1, Number(startDD)), "DISPLAY");
+    const end = formatDateTime(new Date(year, Number(endMM) - 1, Number(endDD)), "MONTH_DATE");
+    return `${start} ~ ${end}`;
+  }
 
-  return `${fmt(startMM, startDD)} ${t("table.between")} ${fmt(endMM, endDD)}`;
+  // MM-dd ~ MM-dd
+  const start = formatDateTime(new Date(year, Number(startMM) - 1, Number(startDD)), "MONTH_DATE");
+  const end = formatDateTime(new Date(year, Number(endMM) - 1, Number(endDD)), "MONTH_DATE");
+  return `${start} ~ ${end}`;
 };
 
 export const getUpdateSurveillanceTermBasicInfoRequest = ({
@@ -420,4 +429,14 @@ export const getSurveillanceTermSchedulePeriod = (
   type: SurveillanceTermPeriodType,
 ): string => {
   return `${startDate}${endDate}${type}`;
+};
+
+export const findMonitoringPeriodByDate = (
+  date: Date,
+  surveillanceList: MonitoringPeriod[],
+  year: number,
+): MonitoringPeriod | undefined => {
+  const sorted = [...surveillanceList].sort((a, b) => Number(b.type) - Number(a.type));
+
+  return sorted.find((term) => isDateInRange(date, term.startDate, term.endDate, year));
 };

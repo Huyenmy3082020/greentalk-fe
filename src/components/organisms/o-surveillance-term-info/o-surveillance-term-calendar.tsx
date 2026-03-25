@@ -14,6 +14,7 @@ import { useTranslation } from "react-i18next";
 
 import { useSurveillanceTermContext } from "./o-surveillance-term-provider";
 import {
+  findMonitoringPeriodByDate,
   getSurveillanceTermCalendarDayClass,
   getSurveillanceTermCalendarTooltipContent,
 } from "./o-surveillance-term.helper";
@@ -36,6 +37,7 @@ export const OSurveillanceTermCalendar = () => {
     periodFormValues,
     setPeriodFormValues,
     setPeriodYear,
+    setSelectedMonitoring,
   } = useSurveillanceTermContext();
 
   const defaultClassNames = getDefaultClassNames();
@@ -164,6 +166,8 @@ export const OSurveillanceTermCalendar = () => {
       <DayPicker
         onDayClick={(day, modifiers) => {
           if (modifiers.disabled || modifiers.hidden || modifiers.outside) return;
+          const matchedTerm = findMonitoringPeriodByDate(day, surveillanceList ?? [], periodYear);
+          setSelectedMonitoring(matchedTerm ?? null);
           setPeriodFormValues((prev) => ({
             startMM: prev.endMM,
             startDD: prev.endDD,
@@ -335,7 +339,7 @@ function CalendarDayButton({
                   {entry.plainText ? (
                     <Body2 className="pl-2 text-foreground">{entry.plainText}</Body2>
                   ) : (
-                    <div className="grid grid-cols-2 gap-x-4">
+                    <div className="grid grid-cols-1 xl:grid-cols-2 gap-x-4">
                       {entry.values.map(({ key, label, value }) => (
                         <Body2 key={key} className="text-muted-foreground">
                           {label}

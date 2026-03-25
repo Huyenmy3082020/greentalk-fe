@@ -49,10 +49,11 @@ export const OSurveillanceTermMonitoringDelete = ({
     const period = formatSurveillanceTermMonitoringPeriod(
       monitoringPeriod?.startDate,
       monitoringPeriod?.endDate,
-      t,
+      monitoringPeriod?.type,
+      periodYear,
     );
     return t("message.alertCheckDelete", { value: `${type}:${period}` });
-  }, [t, monitoringPeriod]);
+  }, [t, periodYear, monitoringPeriod]);
 
   const handleDelete = async () => {
     if (!monitoringPeriod) return;

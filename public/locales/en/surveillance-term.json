@@ -2,11 +2,11 @@
   "modal": {
     "basicInfo": {
       "title": {
-        "demand": "Basic Info for Demand Surveillance Registration",
-        "scheduleCycle": "Basic Info for Cycle/Schedule Surveillance Registration",
-        "cycle": "Basic Info for Cycle Surveillance Registration",
-        "schedule": "Basic Info for Schedule Surveillance Registration",
-        "limit": "Basic Info for Upper/Lower Limit Surveillance Registration"
+        "demand": "Demand Surveillance Basic Info",
+        "scheduleCycle": "Cycle/Schedule Surveillance Basic Info",
+        "cycle": "Cycle Surveillance Basic Info",
+        "schedule": "Schedule Surveillance Basic Info",
+        "limit": "Upper/Lower Limit Surveillance Basic Info"
       }
     },
     "periodDate": {
