@@ -59,6 +59,14 @@ declare module "@tanstack/react-table" {
      * Optional icon shown next to field labels in filter pickers.
      */
     icon?: React.FC<React.SVGProps<SVGSVGElement>>;
+    /**
+     * Optional classname for header
+     */
+    headerClassName?: string;
+    /**
+     * Optional classname for cell
+     */
+    cellClassName?: string | ((row: TData) => string);
   }
 }
 
