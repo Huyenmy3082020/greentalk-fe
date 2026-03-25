@@ -47,7 +47,7 @@ export function getOPointControlListColumn({
       header: ({ column }) => <ATableColumnHeader column={column} label={t("pointName")} />,
       cell: ({ row }) => {
         return (
-          <div className="flex justify-between items-center">
+          <div className="flex justify-between items-center gap-4">
             <span>{row.original.pointName ?? TABLE_CONFIG.cellEmpty}</span>
             <Link
               to={serializeUrl(ROUTES.DASHBOARD.UTILITY.POINT_CONTROL_DETAIL, {
@@ -73,7 +73,7 @@ export function getOPointControlListColumn({
         const { pointId, authorityFlag } = row.original;
 
         return (
-          <div className="flex justify-between items-center">
+          <div className="flex justify-between items-center gap-4">
             <span>{row.original.surveillance ?? TABLE_CONFIG.cellEmpty}</span>
 
             {authorityFlag === "1" && (

@@ -91,11 +91,12 @@ export const OPointControlDetail = () => {
   return (
     <div className="flex flex-col gap-4 md:gap-6">
       {/* Row 1: Info card + Monitoring table — stacked on mobile, side by side from tablet */}
-      <div className="flex flex-col gap-4 md:flex-row md:gap-6 min-h-[320px]">
-        <div className="w-full md:w-[320px] md:shrink-0 lg:w-[42%]">
+      <div className="flex flex-col gap-4 md:gap-6 xl:flex-row min-h-[320px]">
+        <div className="w-full xl:w-[42%] xl:shrink-0">
           <OPointControlDetailInfo rows={rows} title={t("pointInfo.title")} />
         </div>
-        <div className="min-w-0 flex-1 overflow-hidden">
+
+        <div className="w-full min-w-0 flex-1">
           <OPointControlDetailMonitoring
             data={monitoringQuery.data}
             isLoading={monitoringQuery.isLoading}
@@ -103,7 +104,6 @@ export const OPointControlDetail = () => {
           />
         </div>
       </div>
-
       {/* Row 2: Setting list table */}
       <div className="min-w-0 overflow-x-auto">
         <OPointControlDetailSettingTable
