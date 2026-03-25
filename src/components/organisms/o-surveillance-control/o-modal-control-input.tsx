@@ -20,6 +20,8 @@ import { AButton } from "@/components/atoms/a-button";
 import { AFieldError } from "@/components/atoms/a-field";
 import { AInput } from "@/components/atoms/a-input";
 import { ASelect } from "@/components/atoms/a-select";
+import { Subtitle1 } from "@/components/atoms/a-typography";
+import { notification } from "@/lib/notification";
 
 const DO_OPTIONS = [
   { label: "OFF", value: "0" },
@@ -91,7 +93,7 @@ export const OModalControlInput = ({
     let ctlPointRealValue = "";
 
     if (!selectedSearchPoint?.pointId) {
-      setErrors({ selectedSearchPoint: t("message.selectedSearchPoint") });
+      notification.error(t("message.selectedSearchPoint"));
       return;
     }
 
@@ -160,7 +162,7 @@ export const OModalControlInput = ({
     })) || [];
 
   return (
-    <div className="flex flex-col gap-4 p-4">
+    <div className="flex flex-col gap-4 p-4 ">
       <div>
         {/* AO_ENUM */}
         {selectedSearchPoint?.pointTypeNum === POINT_TYPE.AO_ENUM && (
@@ -200,18 +202,21 @@ export const OModalControlInput = ({
         {/* AO */}
         {selectedSearchPoint?.pointTypeNum === POINT_TYPE.AO && (
           <div>
-            <div className="flex items-center gap-2">
+            <div className="flex items-end gap-2">
               <AInput
                 label={t("modal.selectionControlTitle")}
                 maxLength={24}
-                className="h-9 text-sm"
+                className=" flex-1"
+                variant="xl"
                 value={aoValue}
                 onChange={(e) => handleAoChange(e.target.value)}
                 disabled={!selectedSearchPoint}
               />
-              <span className="text-sm text-gray-600 shrink-0">
-                {selectedSearchPoint?.unitName}
-              </span>
+              {selectedSearchPoint?.unitName && (
+                <Subtitle1 className=" h-11 flex items-center justify-center ">
+                  {selectedSearchPoint?.unitName}
+                </Subtitle1>
+              )}
             </div>
             <AFieldError>{errors.aoValue}</AFieldError>
           </div>
@@ -251,7 +256,7 @@ export const OModalControlInput = ({
         </>
       )}
 
-      <AFieldError>{errors.selectedSearchPoint || errors.maxPoint}</AFieldError>
+      <AFieldError>{errors.maxPoint}</AFieldError>
 
       <AButton className="w-full  mt-1" onClick={handleAdd}>
         {t("actions.addControl")}

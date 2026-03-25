@@ -56,11 +56,11 @@
   "actions": {
     "deleteControl": "制御削除",
     "exclusion": "制御除外",
-    "addControl": "せいぎょついか"
+    "addControl": "制御追加"
   },
   "modal": {
     "title": "制御設定",
-    "selectionTargetTitle": "監視対象",
+    "selectionTargetTitle": "監視制御設定",
     "selectionSurveillanceTitle": "制御一覧",
     "selectionPointTitle": "制御ポイント一覧",
     "selectionControlTitle": "制御内容",
@@ -110,10 +110,6 @@
       "pointType": "制御ポイント種別"
     },
     "min": "分"
-  },
-  "label": {
-    "workSchedule": "稼働日設定",
-    "unworkSchedule": "非稼働日設定"
   },
   "message": {
     "noRowSelected": "除外する制御を選択してください",
