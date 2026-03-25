@@ -9,7 +9,7 @@ import { usePageHeader } from "@/providers/page-header";
 export const MPageHeader = () => {
   const location = useLocation();
   const { t } = useTranslation();
-  const { rightContent } = usePageHeader();
+  const { rightContent, titleAppend } = usePageHeader();
 
   const breadcrumbItems: ABreadcrumbItem[] = getBreadcrumbs(location.pathname, location.search);
   const currentTitle = getRouteTitle(location.pathname, location.search);
@@ -18,7 +18,14 @@ export const MPageHeader = () => {
     <div className="space-y-2">
       <ABreadcrumb items={breadcrumbItems} />
       <div className="flex items-center justify-between">
-        <H4>{t(currentTitle)}</H4>
+        {titleAppend ? (
+          <div className="flex items-center gap-6 xl:gap-14">
+            <H4>{t(currentTitle)}</H4>
+            {titleAppend}
+          </div>
+        ) : (
+          <H4>{t(currentTitle)}</H4>
+        )}
         <div>{rightContent}</div>
       </div>
     </div>

@@ -1,0 +1,165 @@
+import { zodResolver } from "@hookform/resolvers/zod";
+import React from "react";
+import { Controller, useForm } from "react-hook-form";
+import { useTranslation } from "react-i18next";
+
+import { scheduleFormSchema, type ScheduleFormData } from "../o-surveillance-info-setting-schema";
+
+import type { ASelectOption } from "@/components/atoms/a-select/a-select.types";
+
+import { ADialog } from "@/components/atoms/a-dialog";
+import { ASelect } from "@/components/atoms/a-select";
+import { Body2, Subtitle1 } from "@/components/atoms/a-typography";
+import { MScheduleFormFields } from "@/components/molecules/m-surveillance-form-fields";
+
+type Props = {
+  open: boolean;
+  onOpenChange: (open: boolean) => void;
+  defaultValues?: Partial<ScheduleFormData>;
+  onSave: (data: ScheduleFormData) => void;
+  actionOptions?: ASelectOption<Record<string, unknown>>[];
+  /** Value unit for Ao point type (e.g. "V") */
+  valueUnit?: string;
+};
+
+/** Hour options 00-23 */
+const HOUR_OPTIONS = Array.from({ length: 24 }).map((_, i) => {
+  const val = i.toString().padStart(2, "0");
+  return { label: val, value: val };
+});
+
+/** Minute options 00-59 */
+const MINUTE_OPTIONS = Array.from({ length: 60 }).map((_, i) => {
+  const val = i.toString().padStart(2, "0");
+  return { label: val, value: val };
+});
+
+export const OScheduleEditModal = ({
+  open,
+  onOpenChange,
+  defaultValues,
+  onSave,
+  actionOptions = [],
+  valueUnit = "",
+}: Props) => {
+  const { t } = useTranslation(["surveillance-info-setting", "common"]);
+
+  const schema = React.useMemo(() => scheduleFormSchema(t), [t]);
+
+  const baseDefaultValues: ScheduleFormData = React.useMemo(
+    () => ({
+      startHour: "00",
+      startMinute: "00",
+      endHour: "00",
+      endMinute: "00",
+      inTimeAction: "",
+      endTimeAction: "",
+      continuousLimitTime: "-",
+      ...defaultValues,
+    }),
+    [defaultValues],
+  );
+
+  const { control, handleSubmit, reset } = useForm<ScheduleFormData>({
+    resolver: zodResolver(schema),
+    defaultValues: baseDefaultValues,
+  });
+
+  React.useEffect(() => {
+    if (open) {
+      reset(baseDefaultValues);
+    }
+  }, [open, baseDefaultValues, reset]);
+
+  const onSubmit = (data: ScheduleFormData) => {
+    onSave(data);
+    onOpenChange(false);
+  };
+
+  return (
+    <ADialog
+      open={open}
+      onOpenChange={onOpenChange}
+      title={t("title.scheduleEdit")}
+      cancelText={t("button.cancel", { ns: "common" })}
+      confirmText={t("button.save", { ns: "common" })}
+      onConfirm={handleSubmit(onSubmit)}
+      className="max-w-2xl"
+    >
+      <form onSubmit={handleSubmit(onSubmit)} className="flex flex-col gap-6">
+        {/* Time section */}
+        <div className="flex flex-col gap-y-4">
+          <Subtitle1 className="font-bold text-slate-800">{t("panel.applyTime")}</Subtitle1>
+          <div className="grid grid-cols-2 gap-x-8">
+            <div className="flex flex-col gap-y-2">
+              <Body2 className="font-bold text-slate-800">{t("time.start")}</Body2>
+              <div className="flex items-center gap-x-4">
+                <Controller
+                  name="startHour"
+                  control={control}
+                  render={({ field }) => (
+                    <ASelect
+                      {...field}
+                      label={t("time.hour")}
+                      options={HOUR_OPTIONS}
+                      classNames={{ wrapper: "flex-1" }}
+                    />
+                  )}
+                />
+                <Controller
+                  name="startMinute"
+                  control={control}
+                  render={({ field }) => (
+                    <ASelect
+                      {...field}
+                      label={t("time.minute")}
+                      options={MINUTE_OPTIONS}
+                      classNames={{ wrapper: "flex-1" }}
+                    />
+                  )}
+                />
+              </div>
+            </div>
+            <div className="flex flex-col gap-y-2">
+              <Body2 className="font-bold text-slate-800">{t("time.end")}</Body2>
+              <div className="flex items-center gap-x-4">
+                <Controller
+                  name="endHour"
+                  control={control}
+                  render={({ field }) => (
+                    <ASelect
+                      {...field}
+                      label={t("time.hour")}
+                      options={HOUR_OPTIONS}
+                      classNames={{ wrapper: "flex-1" }}
+                    />
+                  )}
+                />
+                <Controller
+                  name="endMinute"
+                  control={control}
+                  render={({ field }) => (
+                    <ASelect
+                      {...field}
+                      label={t("time.minute")}
+                      options={MINUTE_OPTIONS}
+                      classNames={{ wrapper: "flex-1" }}
+                    />
+                  )}
+                />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* Schedule fields */}
+        <MScheduleFormFields
+          control={control}
+          actionOptions={actionOptions}
+          valueUnit={valueUnit}
+          idPrefix="modal-"
+        />
+      </form>
+    </ADialog>
+  );
+};

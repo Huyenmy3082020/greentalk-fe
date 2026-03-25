@@ -7,6 +7,8 @@ export const PROHIBITED_CHARS_REGEX =
 
 export const POSITIVE_INTEGER = /^(?:[1-9]\d{0,2})$/;
 
+export const NUMERIC_PATTERN = /^-?\d{1,6}(\.\d{1,4})?$/;
+
 export const EMPTY_DATA = "ー";
 
 export const EMPTY_SERIES = "N/A";

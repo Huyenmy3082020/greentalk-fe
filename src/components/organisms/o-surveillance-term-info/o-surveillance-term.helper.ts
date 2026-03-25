@@ -48,6 +48,33 @@ export const getSurveillanceTermPageTitle = (ctx: RouteTitleContext): string => 
   return pageTitleMap[surveillanceTermType];
 };
 
+export const getSurveillanceInfoSettingPageTitle = (ctx: RouteTitleContext): string => {
+  const suType = getSearchParamValue(ctx.search, "suType");
+  const scheduleCycleType = getSearchParamValue(ctx.search, "seCeType");
+
+  if (suType === String(SurveillanceTermType.SCHEDULE_CYCLE)) {
+    if (scheduleCycleType === ScheduleCycle.CYCLE) {
+      return "common:title.utility.surveillanceInfoSettingTypeCycle";
+    }
+    if (scheduleCycleType === ScheduleCycle.SCHEDULE) {
+      return "common:title.utility.surveillanceInfoSettingTypeSchedule";
+    }
+    return "common:title.utility.surveillanceInfoSettingTypeSchedule";
+  }
+
+  const pageTitleMap: Record<SurveillanceTermTypeType, string> = {
+    [SurveillanceTermType.DEMAND]: "common:title.utility.surveillanceInfoSettingTypeDemand",
+    [SurveillanceTermType.SCHEDULE_CYCLE]:
+      "common:title.utility.surveillanceInfoSettingTypeSchedule",
+    [SurveillanceTermType.LIMIT]: "common:title.utility.surveillanceInfoSettingAnalog",
+  };
+
+  const surveillanceTermType = Number(
+    suType ?? SurveillanceTermType.DEMAND,
+  ) as SurveillanceTermTypeType;
+  return pageTitleMap[surveillanceTermType];
+};
+
 export const getSurveillanceTermBasicPopupTitle = (
   t: TFunction,
   surveillanceType: SurveillanceTermTypeType,

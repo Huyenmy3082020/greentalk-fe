@@ -195,7 +195,12 @@
       "surveillanceInfoList": "Danh sách thông tin giám sát",
       "surveillanceInfoDetail": "Chi tiết thông tin giám sát",
       "surveillanceTermInfo": "Thông tin khoảng thời gian giám sát",
-      "surveillanceTermControlSetting": "Thiết lập điều khiển giám sát"
+      "surveillanceTermControlSetting": "Thiết lập điều khiển giám sát",
+      "surveillanceInfoSetting": "Cài đặt thời gian giám sát",
+      "surveillanceInfoSettingTypeDemand": "Cài đặt thời gian giám sát nhu cầu",
+      "surveillanceInfoSettingTypeSchedule": "Cài đặt thời gian giám sát theo lịch",
+      "surveillanceInfoSettingTypeCycle": "Cài đặt thời gian giám sát chu kỳ",
+      "surveillanceInfoSettingAnalog": "Cài đặt thời gian giám sát đầu vào tương tự"
     }
   },
   "title": {
@@ -277,7 +282,11 @@
         "AiSpecialPeriod": "Cài đặt điều khiển giám sát ngưỡng trên/dưới trong thời kỳ đặc biệt",
         "PiNormalPeriod": "Cài đặt điều khiển giám sát nhu cầu trong thời kỳ thông thường",
         "PiSpecialPeriod": "Cài đặt điều khiển giám sát nhu cầu trong thời kỳ đặc biệt"
-      }
+      },
+      "surveillanceInfoSettingTypeDemand": "Cài đặt thời gian giám sát nhu cầu",
+      "surveillanceInfoSettingTypeSchedule": "Cài đặt thời gian giám sát theo lịch",
+      "surveillanceInfoSettingTypeCycle": "Cài đặt thời gian giám sát chu kỳ",
+      "surveillanceInfoSettingAnalog": "Cài đặt thời gian giám sát đầu vào tương tự"
     }
   },
   "header": {
@@ -439,7 +448,15 @@
   "checkboxTree": {
     "sub": "Sub"
   },
-  "weekdays": ["CN", "T2", "T3", "T4", "T5", "T6", "T7"],
+  "weekdays": [
+    "CN",
+    "T2",
+    "T3",
+    "T4",
+    "T5",
+    "T6",
+    "T7"
+  ],
   "chart": {
     "loadingData": "Đang tải dữ liệu..."
   },

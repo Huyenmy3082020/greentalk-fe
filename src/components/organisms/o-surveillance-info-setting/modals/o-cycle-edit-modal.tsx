@@ -1,0 +1,359 @@
+import { zodResolver } from "@hookform/resolvers/zod";
+import { type ColumnDef, getCoreRowModel, useReactTable } from "@tanstack/react-table";
+import React from "react";
+import { Controller, useForm, useWatch } from "react-hook-form";
+import { useTranslation } from "react-i18next";
+
+import { buildCyclePatternOptions, getCycleStepsByPatternId } from "../o-cycle-setting-utils";
+import { cycleFormSchema, type CycleFormData } from "../o-surveillance-info-setting-schema";
+
+import type { ASelectOption } from "@/components/atoms/a-select/a-select.types";
+import type { CycleStep, WordingSelectOption } from "@/types";
+
+import { AButton } from "@/components/atoms/a-button";
+import { ADialog } from "@/components/atoms/a-dialog";
+import { AField, AFieldError } from "@/components/atoms/a-field";
+import { ASelect } from "@/components/atoms/a-select";
+import { ATable } from "@/components/atoms/a-table";
+import { Body2, Subtitle1 } from "@/components/atoms/a-typography";
+import { MCycleFormFields } from "@/components/molecules/m-surveillance-form-fields";
+import { Checkbox } from "@/components/ui/checkbox";
+import { cn } from "@/lib/utils";
+
+type Props = {
+  open: boolean;
+  onOpenChange: (open: boolean) => void;
+  defaultValues?: Partial<CycleFormData>;
+  onSave: (data: CycleFormData) => void;
+  /** Whether control fields should render as Select (Do/AoEnum) or Input (Ao) */
+  isSelectControl?: boolean;
+  /** Dynamic action options for Select controls */
+  actionOptions?: ASelectOption<Record<string, unknown>>[];
+  /** Value unit for Ao numeric input */
+  valueUnit?: string;
+  /** Cycle pattern list from API wordingSelectCyclePatternList */
+  cyclePatternList?: WordingSelectOption[];
+};
+
+/** Hour options 00-23 */
+const HOUR_OPTIONS = Array.from({ length: 24 }).map((_, i) => {
+  const val = i.toString().padStart(2, "0");
+  return { label: val, value: val };
+});
+
+/** Minute options 00-59 */
+const MINUTE_OPTIONS = Array.from({ length: 60 }).map((_, i) => {
+  const val = i.toString().padStart(2, "0");
+  return { label: val, value: val };
+});
+
+export const OCycleEditModal = ({
+  open,
+  onOpenChange,
+  defaultValues,
+  onSave,
+  isSelectControl = true,
+  actionOptions = [],
+  valueUnit = "",
+  cyclePatternList = [],
+}: Props) => {
+  const { t } = useTranslation(["surveillance-info-setting", "common"]);
+
+  /** Staging state: cycle steps from the selected pattern */
+  const [steps, setSteps] = React.useState<CycleStep[]>([]);
+
+  const schema = React.useMemo(() => cycleFormSchema(t), [t]);
+
+  const baseDefaultValues: CycleFormData = React.useMemo(
+    () => ({
+      startHour: "00",
+      startMinute: "00",
+      endHour: "00",
+      endMinute: "00",
+      cyclePatternId: "",
+      inTimeAction: "",
+      endTimeAction: "",
+      continuousLimitTime: "10",
+      ...defaultValues,
+    }),
+    [defaultValues],
+  );
+
+  const { control, handleSubmit, getValues, reset } = useForm<CycleFormData>({
+    resolver: zodResolver(schema),
+    defaultValues: baseDefaultValues,
+  });
+
+  React.useEffect(() => {
+    if (open) {
+      reset(baseDefaultValues);
+    }
+  }, [open, baseDefaultValues, reset]);
+
+  /** Build ASelect options from API cycle pattern list */
+  const patternSelectOptions = React.useMemo(
+    () => buildCyclePatternOptions(cyclePatternList),
+    [cyclePatternList],
+  );
+
+  /**
+   * When pattern changes, parse selectValue CSV into sub-table rows.
+   * No API call needed — data is already in cyclePatternList.
+   */
+  const selectedPatternId = useWatch({ control, name: "cyclePatternId" });
+  React.useEffect(() => {
+    if (selectedPatternId) {
+      const parsed = getCycleStepsByPatternId(cyclePatternList, selectedPatternId);
+      setSteps(parsed);
+    } else {
+      setSteps([]);
+    }
+  }, [selectedPatternId, cyclePatternList]);
+
+  /** Sub-table column definitions */
+  const subTableColumns = React.useMemo<ColumnDef<CycleStep>[]>(
+    () => [
+      {
+        id: "select",
+        header: ({ table: subTable }) => (
+          <Checkbox
+            checked={
+              subTable.getIsAllPageRowsSelected() ||
+              (subTable.getIsSomePageRowsSelected() && "indeterminate")
+            }
+            onCheckedChange={(value) => subTable.toggleAllPageRowsSelected(!!value)}
+            className="border-slate-400 data-[state=checked]:bg-green-600 data-[state=checked]:border-green-600"
+          />
+        ),
+        cell: ({ row }) => (
+          <Checkbox
+            checked={row.getIsSelected()}
+            onCheckedChange={(value) => row.toggleSelected(!!value)}
+            className="border-slate-400 data-[state=checked]:bg-green-600 data-[state=checked]:border-green-600"
+          />
+        ),
+        size: 40,
+        enableSorting: false,
+        enableHiding: false,
+      },
+      {
+        accessorKey: "time",
+        header: () => (
+          <Body2 className="font-bold text-slate-700">{t("panel.cycle.monitoringTime")}</Body2>
+        ),
+        cell: ({ getValue }) => <Body2 className="text-slate-800">{getValue<string>()}</Body2>,
+      },
+      {
+        accessorKey: "inTimeAction",
+        header: () => (
+          <Body2 className="font-bold text-slate-700">{t("panel.schedule.inTimeAction")}</Body2>
+        ),
+        cell: ({ getValue }) => (
+          <Body2 className="text-slate-800">{getValue<string>() || "-"}</Body2>
+        ),
+      },
+      {
+        accessorKey: "endTimeAction",
+        header: () => (
+          <Body2 className="font-bold text-slate-700">{t("panel.schedule.endTimeAction")}</Body2>
+        ),
+        cell: ({ getValue }) => (
+          <Body2 className="text-slate-800">{getValue<string>() || "-"}</Body2>
+        ),
+      },
+      {
+        accessorKey: "continuousLimitTime",
+        header: () => (
+          <Body2 className="font-bold text-slate-700">
+            {t("panel.schedule.continuousLimitTime")}
+          </Body2>
+        ),
+        cell: ({ getValue }) => {
+          const val = getValue<string>();
+          return <Body2 className="text-slate-800">{val && val !== "-" ? `${val}分` : "-"}</Body2>;
+        },
+      },
+    ],
+    [t],
+  );
+
+  const subTable = useReactTable<CycleStep>({
+    data: steps,
+    columns: subTableColumns,
+    getCoreRowModel: getCoreRowModel(),
+    getRowId: (row) => row.id,
+    enableRowSelection: true,
+  });
+
+  /**
+   * Description: Apply control values from form inputs to all selected sub-table rows.
+   * This updates columns 3, 4, 5 (inTimeAction, endTimeAction, continuousLimitTime).
+   */
+  const onSet = () => {
+    const selectedIds = subTable.getSelectedRowModel().rows.map((r) => r.original.id);
+    if (selectedIds.length === 0) return;
+
+    const inAction = getValues("inTimeAction");
+    const endAction = getValues("endTimeAction");
+    const limitTime = getValues("continuousLimitTime");
+
+    setSteps((prev) =>
+      prev.map((step) =>
+        selectedIds.includes(step.id)
+          ? {
+              ...step,
+              inTimeAction: inAction,
+              endTimeAction: endAction,
+              continuousLimitTime: limitTime,
+            }
+          : step,
+      ),
+    );
+    subTable.resetRowSelection();
+  };
+
+  const onSubmit = (data: CycleFormData) => {
+    onSave(data);
+    onOpenChange(false);
+  };
+
+  return (
+    <ADialog
+      open={open}
+      onOpenChange={onOpenChange}
+      title={t("title.cycleEdit")}
+      cancelText={t("button.cancel", { ns: "common" })}
+      confirmText={t("button.save", { ns: "common" })}
+      onConfirm={handleSubmit(onSubmit)}
+      className={cn("w-[80vw] sm:max-w-[789px]")}
+    >
+      <form onSubmit={handleSubmit(onSubmit)} className="flex flex-col gap-6 overflow-hidden">
+        {/* Time section */}
+        <div className="flex flex-col gap-y-4">
+          <Subtitle1 className="font-bold text-slate-800">{t("panel.applyTime")}</Subtitle1>
+          <div className="grid grid-cols-2 gap-x-8">
+            <div className="flex flex-col gap-y-2">
+              <Body2 className="font-bold text-slate-800">{t("time.start")}</Body2>
+              <div className="flex items-center gap-x-4">
+                <Controller
+                  name="startHour"
+                  control={control}
+                  render={({ field }) => (
+                    <ASelect
+                      {...field}
+                      label={t("time.hour")}
+                      options={HOUR_OPTIONS}
+                      classNames={{ wrapper: "flex-1" }}
+                    />
+                  )}
+                />
+                <Controller
+                  name="startMinute"
+                  control={control}
+                  render={({ field }) => (
+                    <ASelect
+                      {...field}
+                      label={t("time.minute")}
+                      options={MINUTE_OPTIONS}
+                      classNames={{ wrapper: "flex-1" }}
+                    />
+                  )}
+                />
+              </div>
+            </div>
+            <div className="flex flex-col gap-y-2">
+              <Body2 className="font-bold text-slate-800">{t("time.end")}</Body2>
+              <div className="flex items-center gap-x-4">
+                <Controller
+                  name="endHour"
+                  control={control}
+                  render={({ field }) => (
+                    <ASelect
+                      {...field}
+                      label={t("time.hour")}
+                      options={HOUR_OPTIONS}
+                      classNames={{ wrapper: "flex-1" }}
+                    />
+                  )}
+                />
+                <Controller
+                  name="endMinute"
+                  control={control}
+                  render={({ field }) => (
+                    <ASelect
+                      {...field}
+                      label={t("time.minute")}
+                      options={MINUTE_OPTIONS}
+                      classNames={{ wrapper: "flex-1" }}
+                    />
+                  )}
+                />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* Cycle Pattern Select */}
+        <div className="flex flex-col gap-y-2">
+          <Subtitle1 className="font-bold text-slate-800">
+            {t("panel.cycle.cyclePattern")}
+          </Subtitle1>
+          <Controller
+            name="cyclePatternId"
+            control={control}
+            render={({ field, fieldState }) => (
+              <AField data-invalid={fieldState.invalid}>
+                <ASelect
+                  id="modal-cycle-cyclePatternId"
+                  label={t("panel.cycle.cyclePattern")}
+                  options={patternSelectOptions}
+                  value={field.value}
+                  onChange={field.onChange}
+                  placeholder={t("panel.cycle.selectPattern")}
+                  classNames={{ wrapper: "w-full" }}
+                />
+                {fieldState.invalid && <AFieldError errors={[fieldState.error]} />}
+              </AField>
+            )}
+          />
+        </div>
+
+        {/* Control Cycle — Sub-table */}
+        <div className="flex flex-col gap-y-4">
+          <Subtitle1 className="font-bold text-slate-800">
+            {t("panel.schedule.controlCycle")}
+          </Subtitle1>
+
+          <ATable
+            table={subTable}
+            withPagination={false}
+            classNames={{
+              container: "p-0 rounded-lg shadow-none border border-slate-200",
+            }}
+            noDataText={t("panel.cycle.selectPattern")}
+          />
+
+          {/* Control fields below the sub-table */}
+          <MCycleFormFields
+            control={control}
+            actionOptions={actionOptions}
+            isSelectControl={isSelectControl}
+            valueUnit={valueUnit}
+            idPrefix="modal-cycle-"
+          />
+
+          {/* 設定 button */}
+          <div className="flex justify-end">
+            <AButton
+              className="bg-green-600 hover:bg-green-700 text-white min-w-[80px]"
+              onClick={onSet}
+              type="button"
+            >
+              {t("button.setting")}
+            </AButton>
+          </div>
+        </div>
+      </form>
+    </ADialog>
+  );
+};

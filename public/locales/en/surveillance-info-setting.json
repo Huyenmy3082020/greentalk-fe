@@ -1,0 +1,163 @@
+{
+  "title": {
+    "schedule": "Schedule Monitoring Settings",
+    "analog": "Upper/Lower Limit Monitoring Settings",
+    "demand": "Demand Monitoring Settings",
+    "cycle": "Cycle Monitoring Settings",
+    "demandEdit": "Edit Demand Monitoring Settings",
+    "analogEdit": "Edit Upper/Lower Limit Settings",
+    "scheduleEdit": "Edit Schedule Monitoring Settings",
+    "cycleEdit": "Edit Cycle Monitoring Settings"
+  },
+  "workDay": "Work Day",
+  "unworkDay": "Non-Work Day",
+  "dayOfWeek": {
+    "sun": "Su",
+    "mon": "Mo",
+    "tue": "Tu",
+    "wed": "We",
+    "thu": "Th",
+    "fri": "Fr",
+    "sat": "Sa"
+  },
+  "time": {
+    "start": "Start",
+    "end": "End",
+    "hour": "Hour",
+    "minute": "Minute"
+  },
+  "button": {
+    "add": "Add",
+    "setting": "Setting",
+    "cancel": "Cancel",
+    "register": "Register",
+    "delete": "Delete({{count}})",
+    "edit": "Edit"
+  },
+  "clock": {
+    "am": "AM",
+    "pm": "PM"
+  },
+  "table": {
+    "time": "Time",
+    "checkbox": "Select",
+    "demand": {
+      "targetValue": "Target",
+      "noteLight": "Note (Light)",
+      "noteHeavy": "Note (Heavy)",
+      "alertLight": "Alert (Light)",
+      "alertHeavy": "Alert (Heavy)"
+    },
+    "analog": {
+      "upperLimitTrigger": "Upper Trigger",
+      "upperLimitRestore": "Upper Restore",
+      "lowerLimitTrigger": "Lower Trigger",
+      "lowerLimitRestore": "Lower Restore"
+    },
+    "schedule": {
+      "inTimeAction": "In-Time\nAction",
+      "endTimeAction": "End-Time\nAction",
+      "limitTime": "Limit Time"
+    },
+    "cycle": {
+      "cyclePattern": "Cycle Pattern",
+      "controlFor": "In-time control",
+      "controlEnd": "End-time control",
+      "limitTime": "Limit time",
+      "minutes": "min"
+    }
+  },
+  "panel": {
+    "applyTime": "Apply Time",
+    "demand": {
+      "title": "Demand Monitoring Settings",
+      "targetValue": "Target Value",
+      "noteLight": "Note (Light)",
+      "noteHeavy": "Note (Heavy)",
+      "alertLight": "Alert (Light)",
+      "alertHeavy": "Alert (Heavy)",
+      "trigger": "Trigger",
+      "restore": "Restore",
+      "message": "Message",
+      "noteLightTrigger": "Note (Light) Trigger",
+      "noteLightRestore": "Note (Light) Restore",
+      "noteHeavyTrigger": "Note (Heavy) Trigger",
+      "noteHeavyRestore": "Note (Heavy) Restore",
+      "alertLightTrigger": "Alert (Light) Trigger",
+      "alertLightRestore": "Alert (Light) Restore",
+      "alertHeavyTrigger": "Alert (Heavy) Trigger",
+      "alertHeavyRestore": "Alert (Heavy) Restore",
+      "noteLightMessage": "Light Warning Message",
+      "noteHeavyMessage": "Heavy Warning Message",
+      "alertLightMessage": "Light Alert Message",
+      "alertHeavyMessage": "Heavy Alert Message",
+      "messageTitle": "Alert & Warning Messages (Common)"
+    },
+    "analog": {
+      "title": "Upper/Lower Limit Settings",
+      "upperLimitTrigger": "Upper Limit Trigger",
+      "upperLimitRestore": "Upper Limit Restore",
+      "lowerLimitTrigger": "Lower Limit Trigger",
+      "lowerLimitRestore": "Lower Limit Restore",
+      "upperLimitMessage": "Upper Limit Alert Message",
+      "lowerLimitMessage": "Lower Limit Alert Message",
+      "messageTitle": "Upper/Lower Limit Alert Messages (Common)"
+    },
+    "schedule": {
+      "title": "Schedule Monitoring Settings",
+      "inTimeAction": "In-Time Control",
+      "endTimeAction": "End-Time Control",
+      "continuousLimitTime": "Continuous Control Limit Time",
+      "minute": "min",
+      "controlCycle": "Control Cycle"
+    },
+    "cycle": {
+      "title": "Cycle Monitoring Settings",
+      "cyclePattern": "Cycle Pattern",
+      "selectPattern": "Select a pattern",
+      "monitoringTime": "Monitoring Time",
+      "editNote": "※ Edit here to overwrite the setup row of the corresponding pattern"
+    }
+  },
+  "validation": {
+    "numericFormat": "Max 6 integer digits and 4 decimal digits allowed",
+    "message": {
+      "maxLength": "Must be {{max}} characters or less",
+      "prohibitChar": "Contains prohibited characters"
+    },
+    "demand": {
+      "targetRequired": "Target value is required",
+      "atLeastOnePair": "At least one alert level pair is required",
+      "triggerGeRestore": "Trigger value must be ≥ restore value",
+      "crossLevel": "Higher level must have a greater value than lower level"
+    },
+    "analog": {
+      "atLeastOnePair": "At least one limit pair (upper or lower) is required",
+      "pairRequired": "Both trigger and restore values are required",
+      "upperTriggerGtRestore": "Upper trigger must be > upper restore",
+      "lowerTriggerLtRestore": "Lower trigger must be < lower restore",
+      "upperRestoreGeLowerRestore": "Upper restore must be ≥ lower restore"
+    },
+    "schedule": {
+      "atLeastOneAction": "At least one control action is required"
+    },
+    "cycle": {
+      "patternRequired": "Please select a cycle pattern"
+    },
+    "timeOverlap": "Time range overlaps with an existing entry",
+    "submit": {
+      "demandMessageRequired": "Please enter the Warning/Alert Message",
+      "analogMessageRequired": "Please enter the Upper/Lower Limit Message"
+    }
+  },
+  "save": {
+    "success": "Registered successfully",
+    "error": "Failed to register"
+  },
+  "confirm": {
+    "emptyTable": {
+      "title": "Confirm",
+      "message": "It is unset. Are you sure? (It will be set not to monitor)"
+    }
+  }
+}

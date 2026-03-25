@@ -194,7 +194,12 @@
       "surveillanceInfoList": "Surveillance Info List",
       "surveillanceInfoDetail": "Surveillance Info Details",
       "surveillanceTermInfo": "Surveillance Term Info",
-      "surveillanceTermControlSetting": "Surveillance Control Setting"
+      "surveillanceTermControlSetting": "Surveillance Control Setting",
+      "surveillanceInfoSetting": "Surveillance Setting",
+      "surveillanceInfoSettingTypeDemand": "Demand Surveillance Setting",
+      "surveillanceInfoSettingTypeSchedule": "Schedule Surveillance Setting",
+      "surveillanceInfoSettingTypeCycle": "Cycle Surveillance Setting",
+      "surveillanceInfoSettingAnalog": "Analog Input Surveillance Setting"
     }
   },
   "title": {
@@ -275,7 +280,11 @@
         "AiSpecialPeriod": "Special Period Upper/Lower Limit Surveillance Control Setting",
         "PiNormalPeriod": "Normal Period Demand Surveillance Control Setting",
         "PiSpecialPeriod": "Special Period Demand Surveillance Control Setting"
-      }
+      },
+      "surveillanceInfoSettingTypeDemand": "Demand Surveillance Setting",
+      "surveillanceInfoSettingTypeSchedule": "Schedule Surveillance Setting",
+      "surveillanceInfoSettingTypeCycle": "Cycle Surveillance Setting",
+      "surveillanceInfoSettingAnalog": "Analog Input Surveillance Setting"
     }
   },
   "header": {
@@ -437,7 +446,15 @@
   "checkboxTree": {
     "sub": "Sub"
   },
-  "weekdays": ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"],
+  "weekdays": [
+    "Sun",
+    "Mon",
+    "Tue",
+    "Wed",
+    "Thu",
+    "Fri",
+    "Sat"
+  ],
   "chart": {
     "loadingData": "Loading Data..."
   },

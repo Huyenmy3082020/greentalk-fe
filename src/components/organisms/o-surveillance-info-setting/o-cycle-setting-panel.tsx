@@ -1,0 +1,424 @@
+import { zodResolver } from "@hookform/resolvers/zod";
+import { type ColumnDef, getCoreRowModel, useReactTable } from "@tanstack/react-table";
+import { nanoid } from "nanoid";
+import React from "react";
+import { Controller, useForm } from "react-hook-form";
+import { useTranslation } from "react-i18next";
+
+import { buildCyclePatternOptions, getCycleStepsByPatternId } from "./o-cycle-setting-utils";
+import { cycleFormSchema, type CycleFormData } from "./o-surveillance-info-setting-schema";
+
+import { AButton } from "@/components/atoms/a-button";
+import { AField, AFieldError } from "@/components/atoms/a-field";
+import { ASelect } from "@/components/atoms/a-select";
+import { ATable } from "@/components/atoms/a-table";
+import { Body2, Subtitle1 } from "@/components/atoms/a-typography";
+import { MCycleFormFields } from "@/components/molecules/m-surveillance-form-fields";
+import { Checkbox } from "@/components/ui/checkbox";
+import { EMPTY_DATA } from "@/lib/constants";
+import { useSurveillanceInfoSettingStore } from "@/stores/surveillance-info-setting.store";
+import { type CycleRow, type CycleStep, type WordingSelectOption, PointType } from "@/types";
+
+const DO_ACTION_OPTIONS = [
+  { label: EMPTY_DATA, value: EMPTY_DATA },
+  { label: "ON", value: "ON" },
+  { label: "OFF", value: "OFF" },
+];
+
+interface OCycleSettingPanelProps {
+  pointType?: string;
+  valueUnit?: string;
+  enumOptions?: { label: string; value: string }[];
+  cyclePatternList?: WordingSelectOption[];
+  selectedRow?: CycleRow | null;
+}
+
+export const OCycleSettingPanel = ({
+  pointType = PointType.DO,
+  valueUnit = "",
+  enumOptions = [],
+  cyclePatternList = [],
+  selectedRow,
+}: OCycleSettingPanelProps) => {
+  const { t } = useTranslation("surveillance-info-setting");
+  const addRow = useSurveillanceInfoSettingStore((s) => s.addRow);
+  const updateRow = useSurveillanceInfoSettingStore((s) => s.updateRow);
+  const clearSelection = useSurveillanceInfoSettingStore((s) => s.clearSelection);
+
+  const [steps, setSteps] = React.useState<CycleStep[]>([]);
+
+  const schema = React.useMemo(() => cycleFormSchema(t), [t]);
+
+  const defaultEmptyValues: CycleFormData = {
+    startHour: "08",
+    startMinute: "00",
+    endHour: "10",
+    endMinute: "00",
+    cyclePatternId: "",
+    inTimeAction: "",
+    endTimeAction: "",
+    continuousLimitTime: "10",
+  };
+
+  const { control, handleSubmit, reset, getValues, watch } = useForm<CycleFormData>({
+    mode: "onChange",
+    resolver: zodResolver(schema),
+    defaultValues: defaultEmptyValues,
+  });
+
+  React.useEffect(() => {
+    if (selectedRow) {
+      reset({
+        startHour: selectedRow.startHour,
+        startMinute: selectedRow.startMinute,
+        endHour: selectedRow.endHour,
+        endMinute: selectedRow.endMinute,
+        cyclePatternId: selectedRow.cyclePatternId,
+        inTimeAction: selectedRow.inTimeAction || "",
+        endTimeAction: selectedRow.endTimeAction || "",
+        continuousLimitTime: selectedRow.continuousLimitTime || "10",
+      });
+
+      if (selectedRow.cyclePatternControlList && selectedRow.cyclePatternControlList.length > 0) {
+        setSteps(
+          selectedRow.cyclePatternControlList.map((c, i) => ({
+            id: nanoid(),
+            order: i + 1,
+            time: c.cyclePatternTime,
+            inTimeAction: c.controlFor,
+            endTimeAction: c.controlEnd,
+            continuousLimitTime: c.limitTime === "0" || c.limitTime === "" ? "-" : c.limitTime,
+          })),
+        );
+      } else {
+        setSteps([]);
+      }
+    } else {
+      reset(defaultEmptyValues);
+      setSteps([]);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [selectedRow, reset]);
+
+  const hourOptions = Array.from({ length: 24 }).map((_, i) => {
+    const val = i.toString().padStart(2, "0");
+    return { label: val, value: val };
+  });
+
+  const minuteOptions = Array.from({ length: 60 }).map((_, i) => {
+    const val = i.toString().padStart(2, "0");
+    return { label: val, value: val };
+  });
+
+  const isSelectControl = pointType === PointType.DO || pointType === PointType.AO_ENUM;
+
+  const actionOptions = React.useMemo(() => {
+    if (pointType === PointType.DO) return DO_ACTION_OPTIONS;
+    if (pointType === PointType.AO_ENUM) {
+      return [{ label: "-", value: EMPTY_DATA }, ...enumOptions];
+    }
+    return [];
+  }, [pointType, enumOptions]);
+
+  const patternSelectOptions = React.useMemo(
+    () => buildCyclePatternOptions(cyclePatternList),
+    [cyclePatternList],
+  );
+
+  const selectedPatternId = watch("cyclePatternId");
+  React.useEffect(() => {
+    if (selectedRow && selectedPatternId === selectedRow.cyclePatternId) return;
+
+    if (selectedPatternId) {
+      const parsed = getCycleStepsByPatternId(cyclePatternList, selectedPatternId);
+      setSteps(parsed);
+    } else {
+      setSteps([]);
+    }
+  }, [selectedPatternId, cyclePatternList, selectedRow]);
+
+  const subTableColumns = React.useMemo<ColumnDef<CycleStep>[]>(
+    () => [
+      {
+        id: "select",
+        header: ({ table: subTable }) => (
+          <Checkbox
+            checked={
+              subTable.getIsAllPageRowsSelected() ||
+              (subTable.getIsSomePageRowsSelected() && "indeterminate")
+            }
+            onCheckedChange={(value) => subTable.toggleAllPageRowsSelected(!!value)}
+            className="border-slate-400 data-[state=checked]:bg-green-600 data-[state=checked]:border-green-600"
+          />
+        ),
+        cell: ({ row }) => (
+          <Checkbox
+            checked={row.getIsSelected()}
+            onCheckedChange={(value) => row.toggleSelected(!!value)}
+            className="border-slate-400 data-[state=checked]:bg-green-600 data-[state=checked]:border-green-600"
+          />
+        ),
+        size: 40,
+        enableSorting: false,
+        enableHiding: false,
+      },
+      {
+        accessorKey: "time",
+        header: () => (
+          <Body2 className="font-bold text-slate-700">{t("panel.cycle.monitoringTime")}</Body2>
+        ),
+        cell: ({ getValue }) => <Body2 className="text-slate-800">{getValue<string>()}</Body2>,
+      },
+      {
+        accessorKey: "inTimeAction",
+        header: () => (
+          <Body2 className="font-bold text-slate-700">{t("panel.schedule.inTimeAction")}</Body2>
+        ),
+        cell: ({ getValue }) => (
+          <Body2 className="text-slate-800">{getValue<string>() || "-"}</Body2>
+        ),
+      },
+      {
+        accessorKey: "endTimeAction",
+        header: () => (
+          <Body2 className="font-bold text-slate-700">{t("panel.schedule.endTimeAction")}</Body2>
+        ),
+        cell: ({ getValue }) => (
+          <Body2 className="text-slate-800">{getValue<string>() || "-"}</Body2>
+        ),
+      },
+      {
+        accessorKey: "continuousLimitTime",
+        header: () => (
+          <Body2 className="font-bold text-slate-700">
+            {t("panel.schedule.continuousLimitTime")}
+          </Body2>
+        ),
+        cell: ({ getValue }) => {
+          const val = getValue<string>();
+          return <Body2 className="text-slate-800">{val && val !== "-" ? `${val}分` : "-"}</Body2>;
+        },
+      },
+    ],
+    [t],
+  );
+
+  const subTable = useReactTable<CycleStep>({
+    data: steps,
+    columns: subTableColumns,
+    getCoreRowModel: getCoreRowModel(),
+    getRowId: (row) => row.id,
+    enableRowSelection: true,
+  });
+
+  const onSet = () => {
+    const selectedIds = subTable.getSelectedRowModel().rows.map((r) => r.original.id);
+    if (selectedIds.length === 0) return;
+
+    const inAction = getValues("inTimeAction");
+    const endAction = getValues("endTimeAction");
+    const limitTime = getValues("continuousLimitTime");
+
+    setSteps((prev) =>
+      prev.map((step) =>
+        selectedIds.includes(step.id)
+          ? {
+              ...step,
+              inTimeAction: inAction,
+              endTimeAction: endAction,
+              continuousLimitTime: limitTime,
+            }
+          : step,
+      ),
+    );
+    subTable.resetRowSelection();
+  };
+
+  const onSubmit = (data: CycleFormData) => {
+    const selectedPattern = cyclePatternList.find((p) => p.id.toString() === data.cyclePatternId);
+
+    const mappedControlList = steps.map((s) => ({
+      cyclePatternTime: s.time,
+      controlFor: s.inTimeAction,
+      controlEnd: s.endTimeAction,
+      limitTime:
+        s.continuousLimitTime === EMPTY_DATA || s.continuousLimitTime === ""
+          ? "0"
+          : s.continuousLimitTime,
+      limitTimeString:
+        s.continuousLimitTime === EMPTY_DATA || s.continuousLimitTime === ""
+          ? EMPTY_DATA
+          : `${s.continuousLimitTime} minutes`,
+    }));
+
+    if (selectedRow) {
+      updateRow(selectedRow.id, {
+        ...data,
+        cyclePatternName: selectedPattern?.selectName ?? data.cyclePatternId,
+        cyclePatternControlList: mappedControlList,
+      });
+      clearSelection();
+    } else {
+      const row: CycleRow = {
+        id: nanoid(),
+        startHour: data.startHour,
+        startMinute: data.startMinute,
+        endHour: data.endHour,
+        endMinute: data.endMinute,
+        cyclePatternId: data.cyclePatternId,
+        cyclePatternName: selectedPattern?.selectName ?? data.cyclePatternId,
+        inTimeAction: data.inTimeAction,
+        endTimeAction: data.endTimeAction,
+        continuousLimitTime: data.continuousLimitTime,
+        cyclePatternControlList: mappedControlList,
+      };
+      addRow(row);
+      reset(defaultEmptyValues);
+      setSteps([]);
+    }
+  };
+
+  return (
+    <div className="flex-1 flex flex-col gap-y-6 bg-white overflow-y-auto pr-2 pb-2">
+      {/* Time */}
+      <div className="flex flex-col gap-y-4">
+        <Subtitle1 className="font-bold text-slate-800">{t("panel.applyTime")}</Subtitle1>
+        <div className="flex flex-col gap-y-4">
+          <div className="flex flex-col gap-y-2">
+            <Body2 className="font-bold text-slate-800">{t("time.start")}</Body2>
+            <div className="flex items-center gap-x-4">
+              <Controller
+                name="startHour"
+                control={control}
+                render={({ field }) => (
+                  <ASelect
+                    {...field}
+                    label={t("time.hour")}
+                    options={hourOptions}
+                    classNames={{ wrapper: "flex-1" }}
+                  />
+                )}
+              />
+              <Controller
+                name="startMinute"
+                control={control}
+                render={({ field }) => (
+                  <ASelect
+                    {...field}
+                    label={t("time.minute")}
+                    options={minuteOptions}
+                    classNames={{ wrapper: "flex-1" }}
+                  />
+                )}
+              />
+            </div>
+          </div>
+          <div className="flex flex-col gap-y-2">
+            <Body2 className="font-bold text-slate-800">{t("time.end")}</Body2>
+            <div className="flex items-center gap-x-4">
+              <Controller
+                name="endHour"
+                control={control}
+                render={({ field }) => (
+                  <ASelect
+                    {...field}
+                    label={t("time.hour")}
+                    options={hourOptions}
+                    classNames={{ wrapper: "flex-1" }}
+                  />
+                )}
+              />
+              <Controller
+                name="endMinute"
+                control={control}
+                render={({ field }) => (
+                  <ASelect
+                    {...field}
+                    label={t("time.minute")}
+                    options={minuteOptions}
+                    classNames={{ wrapper: "flex-1" }}
+                  />
+                )}
+              />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* Cycle Pattern */}
+      <div className="flex flex-col gap-y-4">
+        <Subtitle1 className="font-bold text-slate-800">{t("panel.cycle.cyclePattern")}</Subtitle1>
+        <Controller
+          name="cyclePatternId"
+          control={control}
+          render={({ field, fieldState }) => (
+            <AField data-invalid={fieldState.invalid}>
+              <ASelect
+                {...field}
+                label={t("panel.cycle.selectPattern")}
+                options={patternSelectOptions}
+                placeholder={t("panel.cycle.selectPattern")}
+              />
+              {fieldState.invalid && <AFieldError errors={[fieldState.error]} />}
+            </AField>
+          )}
+        />
+      </div>
+
+      {/* Control Cycle — Sub-table (Staging Area) */}
+      <div className="flex flex-col gap-y-4">
+        <Subtitle1 className="font-bold text-slate-800">
+          {t("panel.schedule.controlCycle")}
+        </Subtitle1>
+
+        <ATable
+          table={subTable}
+          withPagination={false}
+          classNames={{
+            container: "p-0 rounded-lg shadow-none border border-slate-200",
+          }}
+          noDataText={t("panel.cycle.selectPattern")}
+        />
+
+        <MCycleFormFields
+          control={control}
+          actionOptions={actionOptions}
+          isSelectControl={isSelectControl}
+          valueUnit={valueUnit}
+        />
+
+        <div className="flex justify-end gap-x-3 mt-2">
+          {selectedRow && (
+            <AButton
+              variant="outline"
+              className="min-w-[100px]"
+              onClick={() => {
+                clearSelection();
+                reset(defaultEmptyValues);
+                setSteps([]);
+              }}
+              type="button"
+            >
+              {t("button.cancel")}
+            </AButton>
+          )}
+          <AButton
+            variant="outline"
+            className="border-green-600 text-green-600 hover:bg-green-50 min-w-[100px]"
+            onClick={onSet}
+            type="button"
+          >
+            {t("button.setting")}
+          </AButton>
+          <AButton
+            className="bg-green-600 hover:bg-green-700 text-white min-w-[100px]"
+            onClick={handleSubmit(onSubmit)}
+            type="button"
+          >
+            {selectedRow ? t("button.update") : t("button.add")}
+          </AButton>
+        </div>
+      </div>
+    </div>
+  );
+};

@@ -195,7 +195,12 @@
       "surveillanceInfoList": "監視情報一覧",
       "surveillanceInfoDetail": "監視情報詳細",
       "surveillanceTermInfo": "監視期間情報",
-      "surveillanceTermControlSetting": "監視制御設定"
+      "surveillanceTermControlSetting": "監視制御設定",
+      "surveillanceInfoSetting": "監視設定",
+      "surveillanceInfoSettingTypeDemand": "上下限監視通常期間設定",
+      "surveillanceInfoSettingTypeSchedule": "スケジュール監視通常期間設定",
+      "surveillanceInfoSettingTypeCycle": "サイクル監視通常期間設定",
+      "surveillanceInfoSettingAnalog": "アナログ入力監視通常期間設定"
     }
   },
   "title": {
@@ -277,7 +282,11 @@
         "AiSpecialPeriod": "上下限監視特殊期間制御設定",
         "PiNormalPeriod": "デマンド監視通常期間制御設定",
         "PiSpecialPeriod": "デマンド監視特殊期間制御設定"
-      }
+      },
+      "surveillanceInfoSettingTypeDemand": "上下限監視通常期間設定",
+      "surveillanceInfoSettingTypeSchedule": "スケジュール監視通常期間設定",
+      "surveillanceInfoSettingTypeCycle": "サイクル監視通常期間設定",
+      "surveillanceInfoSettingAnalog": "アナログ入力監視通常期間設定"
     }
   },
   "header": {
@@ -439,7 +448,15 @@
   "checkboxTree": {
     "sub": "サブ"
   },
-  "weekdays": ["日", "月", "火", "水", "木", "金", "土"],
+  "weekdays": [
+    "日",
+    "月",
+    "火",
+    "水",
+    "木",
+    "金",
+    "土"
+  ],
   "chart": {
     "loadingData": "データをロード中..."
   },

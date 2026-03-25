@@ -1,0 +1,192 @@
+import { zodResolver } from "@hookform/resolvers/zod";
+import { nanoid } from "nanoid";
+import { useEffect } from "react";
+import { Controller, useForm } from "react-hook-form";
+import { useTranslation } from "react-i18next";
+
+import { scheduleFormSchema, type ScheduleFormData } from "./o-surveillance-info-setting-schema";
+
+import type { ScheduleRow } from "@/types";
+
+import { AButton } from "@/components/atoms/a-button";
+import { ASelect } from "@/components/atoms/a-select";
+import { Body2, Subtitle1 } from "@/components/atoms/a-typography";
+import { MScheduleFormFields } from "@/components/molecules/m-surveillance-form-fields";
+import { useSurveillanceInfoSettingStore } from "@/stores/surveillance-info-setting.store";
+
+/** Mock control actions — will be replaced by API master data */
+const MOCK_ACTIONS = [
+  { label: "全点停止", value: "stop-all" },
+  { label: "全点復帰", value: "restore-all" },
+];
+
+interface OScheduleSettingPanelProps {
+  pointType?: string;
+  valueUnit?: string;
+  selectedRow?: ScheduleRow | null;
+}
+
+export const OScheduleSettingPanel = ({
+  pointType: _pointType,
+  valueUnit: _valueUnit,
+  selectedRow,
+}: OScheduleSettingPanelProps = {}) => {
+  const { t } = useTranslation("surveillance-info-setting");
+  const addRow = useSurveillanceInfoSettingStore((s) => s.addRow);
+  const updateRow = useSurveillanceInfoSettingStore((s) => s.updateRow);
+  const clearSelection = useSurveillanceInfoSettingStore((s) => s.clearSelection);
+
+  const schema = scheduleFormSchema(t);
+
+  const defaultEmptyValues: ScheduleFormData = {
+    startHour: "08",
+    startMinute: "00",
+    endHour: "10",
+    endMinute: "00",
+    inTimeAction: "",
+    endTimeAction: "",
+    continuousLimitTime: "60",
+  };
+
+  const { control, handleSubmit, reset } = useForm<ScheduleFormData>({
+    mode: "onChange",
+    resolver: zodResolver(schema),
+    defaultValues: defaultEmptyValues,
+  });
+
+  useEffect(() => {
+    if (selectedRow) {
+      reset({
+        startHour: selectedRow.startHour,
+        startMinute: selectedRow.startMinute,
+        endHour: selectedRow.endHour,
+        endMinute: selectedRow.endMinute,
+        inTimeAction: selectedRow.inTimeAction,
+        endTimeAction: selectedRow.endTimeAction,
+        continuousLimitTime: selectedRow.continuousLimitTime,
+      });
+    } else {
+      reset(defaultEmptyValues);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [selectedRow, reset]);
+
+  const hourOptions = Array.from({ length: 24 }).map((_, i) => {
+    const val = i.toString().padStart(2, "0");
+    return { label: val, value: val };
+  });
+
+  const minuteOptions = Array.from({ length: 60 }).map((_, i) => {
+    const val = i.toString().padStart(2, "0");
+    return { label: val, value: val };
+  });
+
+  const onSubmit = (data: ScheduleFormData) => {
+    if (selectedRow) {
+      updateRow(selectedRow.id, {
+        ...data,
+      });
+      clearSelection();
+    } else {
+      const row: ScheduleRow = {
+        id: nanoid(),
+        ...data,
+      };
+      addRow(row);
+      reset(defaultEmptyValues);
+    }
+  };
+
+  return (
+    <div className="flex-1 flex flex-col gap-y-6 bg-white overflow-y-auto pr-2 pb-2">
+      {/* Time */}
+      <div className="flex flex-col gap-y-4">
+        <Subtitle1 className="font-bold text-slate-800">{t("panel.applyTime")}</Subtitle1>
+        <div className="flex flex-col gap-y-4">
+          <div className="flex flex-col gap-y-2">
+            <Body2 className="font-bold text-slate-800">{t("time.start")}</Body2>
+            <div className="flex items-center gap-x-4">
+              <Controller
+                name="startHour"
+                control={control}
+                render={({ field }) => (
+                  <ASelect
+                    {...field}
+                    label={t("time.hour")}
+                    options={hourOptions}
+                    classNames={{ wrapper: "flex-1" }}
+                  />
+                )}
+              />
+              <Controller
+                name="startMinute"
+                control={control}
+                render={({ field }) => (
+                  <ASelect
+                    {...field}
+                    label={t("time.minute")}
+                    options={minuteOptions}
+                    classNames={{ wrapper: "flex-1" }}
+                  />
+                )}
+              />
+            </div>
+          </div>
+          <div className="flex flex-col gap-y-2">
+            <Body2 className="font-bold text-slate-800">{t("time.end")}</Body2>
+            <div className="flex items-center gap-x-4">
+              <Controller
+                name="endHour"
+                control={control}
+                render={({ field }) => (
+                  <ASelect
+                    {...field}
+                    label={t("time.hour")}
+                    options={hourOptions}
+                    classNames={{ wrapper: "flex-1" }}
+                  />
+                )}
+              />
+              <Controller
+                name="endMinute"
+                control={control}
+                render={({ field }) => (
+                  <ASelect
+                    {...field}
+                    label={t("time.minute")}
+                    options={minuteOptions}
+                    classNames={{ wrapper: "flex-1" }}
+                  />
+                )}
+              />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* Control Configuration */}
+      <MScheduleFormFields control={control} actionOptions={MOCK_ACTIONS} />
+
+      <div className="flex justify-end mt-2 gap-2">
+        {selectedRow && (
+          <AButton
+            variant="outline"
+            className="min-w-[100px]"
+            onClick={() => {
+              clearSelection();
+              reset(defaultEmptyValues);
+            }}
+          >
+            {t("button.cancel")}
+          </AButton>
+        )}
+        <AButton
+          className="bg-green-600 hover:bg-green-700 text-white min-w-[100px]"
+          onClick={handleSubmit(onSubmit)}
+        >
+          {selectedRow ? t("button.update") : t("button.add")}
+        </AButton>
+      </div>
+    </div>
+  );
+};

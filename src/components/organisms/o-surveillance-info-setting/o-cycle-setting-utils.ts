@@ -1,0 +1,57 @@
+import { nanoid } from "nanoid";
+
+import type { CycleStep, WordingSelectOption } from "@/types";
+
+import { EMPTY_DATA } from "@/lib/constants";
+
+/**
+ * Description: Parses selectValue CSV strings from a WordingSelectOption
+ * into CycleStep objects for the sub-table.
+ * Each selectValue string has the format: "order,time,inTimeAction,endTimeAction,continuousLimitTime,"
+ * Example: "1,10,-,-,-," → { order: 1, time: "10", inTimeAction: "-", endTimeAction: "-", continuousLimitTime: "-" }
+ * @param {string[]} selectValues - Array of CSV strings from a cycle pattern option
+ * @returns {CycleStep[]} Parsed cycle steps for the sub-table
+ */
+export const parseCycleSelectValues = (selectValues: string[]): CycleStep[] => {
+  return selectValues.map((csv) => {
+    const parts = csv.replace(/,$/, "").split(",");
+    const [orderStr, time, inTimeAction, endTimeAction, continuousLimitTime] = parts;
+
+    return {
+      id: nanoid(),
+      order: Number(orderStr) || 0,
+      time: time || "0",
+      inTimeAction: inTimeAction || EMPTY_DATA,
+      endTimeAction: endTimeAction || EMPTY_DATA,
+      continuousLimitTime: continuousLimitTime || EMPTY_DATA,
+    };
+  });
+};
+
+/**
+ * Description: Converts wordingSelectCyclePatternList from API response
+ * into ASelect-compatible options.
+ * @param {WordingSelectOption[]} patterns - Cycle pattern list from API
+ * @returns {Array} Options for ASelect with id as value and selectName as label
+ */
+export const buildCyclePatternOptions = (patterns: WordingSelectOption[]) => {
+  return patterns.map((p) => ({
+    label: p.selectName,
+    value: p.id.toString(),
+  }));
+};
+
+/**
+ * Description: Finds a cycle pattern by its id and returns parsed CycleSteps.
+ * @param {WordingSelectOption[]} patterns - Cycle pattern list from API
+ * @param {string} patternId - The selected pattern id
+ * @returns {CycleStep[]} Parsed cycle steps, or empty array if not found
+ */
+export const getCycleStepsByPatternId = (
+  patterns: WordingSelectOption[],
+  patternId: string,
+): CycleStep[] => {
+  const pattern = patterns.find((p) => p.id.toString() === patternId);
+  if (!pattern || !Array.isArray(pattern.selectValue)) return [];
+  return parseCycleSelectValues(pattern.selectValue);
+};

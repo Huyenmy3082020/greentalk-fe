@@ -1,0 +1,307 @@
+import Highcharts from "highcharts";
+import React from "react";
+import { useTranslation } from "react-i18next";
+
+import type { TFunction } from "i18next";
+
+import { AChartWrapper } from "@/components/atoms/a-chart/a-chart-wrapper";
+import { useSurveillanceInfoSettingStore } from "@/stores/surveillance-info-setting.store";
+import {
+  SurveillancePointType,
+  type SurveillancePointTypeType,
+  type SurveillanceRow,
+  type AnalogRow,
+  type DemandRow,
+  type ScheduleRow,
+  type CycleRow,
+} from "@/types";
+
+type Segment = {
+  start: number;
+  end: number;
+  data: SurveillanceRow;
+};
+
+const ANALOG_COLORS = ["#fbcfe8", "#bbf7d0", "#bae6fd"]; // Pink, Green, Blue
+const EMPTY_COLOR = "rgba(200, 200, 200, 0.5)"; // xám nhạt
+
+/**
+ * Builds the data array for the pie chart representing time segments
+ */
+const buildPieData = (
+  isPM: boolean,
+  segments: Segment[],
+  pointTypeEnum: SurveillancePointTypeType,
+  pointTypeStr: string,
+): Highcharts.PointOptionsObject[] => {
+  const periodStart = isPM ? 12 * 60 : 0;
+  const periodEnd = isPM ? 24 * 60 : 12 * 60;
+  const pieData: Highcharts.PointOptionsObject[] = [];
+  let currentTime = periodStart;
+
+  // Filter segments that intersect with this 12-hour period
+  const periodSegments = segments
+    .filter((s) => s.start < periodEnd && s.end > periodStart)
+    .sort((a, b) => a.start - b.start);
+
+  const isScheduleDO =
+    pointTypeEnum === SurveillancePointType.SCHEDULE && pointTypeStr.toLowerCase() === "do";
+
+  periodSegments.forEach((seg, index) => {
+    const segStart = Math.max(seg.start, periodStart);
+    const segEnd = Math.min(seg.end, periodEnd);
+
+    // If there is an empty gap before this segment, add an empty slice
+    if (segStart > currentTime) {
+      pieData.push({
+        y: segStart - currentTime,
+        color: EMPTY_COLOR,
+        custom: { isSegment: false },
+      });
+    }
+
+    // Determine color based on type
+    let color = "";
+    if (isScheduleDO) {
+      const scheduleRow = seg.data as ScheduleRow;
+      color = scheduleRow.inTimeAction === "ON" ? "#fb923c" : "#60a5fa";
+    } else {
+      color = ANALOG_COLORS[index % 3];
+    }
+
+    // Add the active segment
+    pieData.push({
+      y: segEnd - segStart,
+      color: color,
+      custom: { isSegment: true, data: seg.data, pointTypeEnum },
+    });
+
+    currentTime = segEnd;
+  });
+
+  // If there is an empty gap after the last segment until the period ends
+  if (currentTime < periodEnd) {
+    pieData.push({
+      y: periodEnd - currentTime,
+      color: EMPTY_COLOR,
+      custom: { isSegment: false },
+    });
+  }
+
+  return pieData;
+};
+
+const createClockOptions = (
+  title: string,
+  data: Highcharts.PointOptionsObject[],
+  t: TFunction,
+): Highcharts.Options => {
+  return {
+    chart: {
+      type: "pie",
+      backgroundColor: "transparent",
+      height: 300,
+      width: 300,
+      margin: [0, 0, 0, 0],
+      spacing: [0, 0, 0, 0],
+    },
+    title: {
+      text: title,
+      align: "center",
+      verticalAlign: "middle",
+      y: 5, // Tweak slightly to precisely center 20px font optically
+      style: {
+        fontSize: "20px",
+        color: "#64748b",
+        fontWeight: "bold",
+      },
+    },
+    credits: { enabled: false },
+    tooltip: {
+      useHTML: true,
+      backgroundColor: "#333333",
+      borderRadius: 8,
+      borderWidth: 0,
+      shadow: true,
+      padding: 12,
+      formatter: function (this: Highcharts.Point) {
+        if (!this.options.custom?.isSegment) return false;
+
+        const row = this.options.custom.data as SurveillanceRow;
+        const pt = this.options.custom.pointTypeEnum as SurveillancePointTypeType;
+        let contentHtml = "";
+
+        // Text colors are white/gray to match dark background
+        const labelStyle = "color: #94a3b8;";
+        const valueStyle = "color: #ffffff; font-weight: 500;";
+
+        // Depending on the surveillance type, build different tooltip content
+        if (pt === SurveillancePointType.DEMAND) {
+          const d = row as DemandRow;
+          contentHtml = `
+            <div style="display: flex; justify-content: space-between; margin-bottom: 4px;">
+              <span style="${labelStyle}">${t("table.demand.targetValue")}:</span><span style="${valueStyle}">${d.targetValue}</span>
+            </div>
+            <div style="display: flex; justify-content: space-between; margin-bottom: 4px;">
+              <span style="${labelStyle}">${t("table.demand.noteLight")}:</span><span style="${valueStyle}">${d.noteLightTrigger}/${d.noteLightRestore}</span>
+            </div>
+            <div style="display: flex; justify-content: space-between;">
+              <span style="${labelStyle}">${t("table.demand.alertHeavy")}:</span><span style="${valueStyle}">${d.alertHeavyTrigger}/${d.alertHeavyRestore}</span>
+            </div>
+          `;
+        } else if (pt === SurveillancePointType.ANALOG) {
+          const d = row as AnalogRow;
+          contentHtml = `
+            <div style="display: flex; justify-content: space-between; margin-bottom: 4px;">
+              <span style="${labelStyle}">${t("table.analog.upperLimitTrigger")}:</span><span style="${valueStyle}">${d.upperLimitTrigger}</span>
+            </div>
+            <div style="display: flex; justify-content: space-between; margin-bottom: 4px;">
+              <span style="${labelStyle}">${t("table.analog.upperLimitRestore")}:</span><span style="${valueStyle}">${d.upperLimitRestore}</span>
+            </div>
+            <div style="display: flex; justify-content: space-between; margin-bottom: 4px;">
+              <span style="${labelStyle}">${t("table.analog.lowerLimitTrigger")}:</span><span style="${valueStyle}">${d.lowerLimitTrigger}</span>
+            </div>
+            <div style="display: flex; justify-content: space-between;">
+              <span style="${labelStyle}">${t("table.analog.lowerLimitRestore")}:</span><span style="${valueStyle}">${d.lowerLimitRestore}</span>
+            </div>
+          `;
+        } else if (pt === SurveillancePointType.SCHEDULE) {
+          const d = row as ScheduleRow;
+          contentHtml = `
+            <div style="display: flex; justify-content: space-between; margin-bottom: 4px;">
+              <span style="${labelStyle}">${t("table.schedule.inTimeAction")}:</span><span style="${valueStyle}">${d.inTimeAction}</span>
+            </div>
+            <div style="display: flex; justify-content: space-between; margin-bottom: 4px;">
+              <span style="${labelStyle}">${t("table.schedule.endTimeAction")}:</span><span style="${valueStyle}">${d.endTimeAction}</span>
+            </div>
+            <div style="display: flex; justify-content: space-between;">
+              <span style="${labelStyle}">${t("table.schedule.limitTime")}:</span><span style="${valueStyle}">${d.continuousLimitTime}</span>
+            </div>
+          `;
+        } else if (pt === SurveillancePointType.CYCLE) {
+          const d = row as CycleRow;
+          contentHtml = `
+            <div style="display: flex; justify-content: space-between;">
+              <span style="${labelStyle}">${t("table.cycle.cyclePattern")}:</span><span style="${valueStyle}">${d.cyclePatternName}</span>
+            </div>
+          `;
+        }
+
+        const timeRangeStr = `${row.startHour}${t("time.hour")}${row.startMinute}${t("time.minute")}〜${row.endHour}${t("time.hour")}${row.endMinute}${t("time.minute")}`;
+
+        return `
+          <div style="font-size: 12px; width: 180px; color: #ffffff;">
+            <div style="margin-bottom: 8px; font-weight: bold;">${timeRangeStr}</div>
+            ${contentHtml}
+          </div>
+        `;
+      },
+    },
+    plotOptions: {
+      pie: {
+        center: ["50%", "50%"],
+        states: {
+          hover: { enabled: false },
+          inactive: { opacity: 1 },
+        },
+        borderWidth: 0,
+      },
+      series: {
+        animation: false,
+      },
+    },
+    series: [
+      {
+        type: "pie",
+        name: "Labels",
+        size: "100%",
+        innerSize: "85%", // Thickness for the labels ring
+        startAngle: -15, // Shift 15 degrees so the label falls exactly at the hour marks
+        endAngle: 345,
+        dataLabels: {
+          enabled: true,
+          distance: -20, // Negative distance places the label inside the slice
+          format: "{point.name}",
+          style: {
+            fontSize: "12px",
+            color: "#64748b",
+            fontWeight: "normal",
+            textOutline: "none",
+          },
+        },
+        enableMouseTracking: false,
+        data: [12, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11].map((hour) => ({
+          y: 1,
+          name: hour.toString(),
+          color: "transparent",
+        })),
+      },
+      {
+        type: "pie",
+        name: "Segments",
+        size: "68%",
+        innerSize: "56%",
+        startAngle: 0, // Start at exactly 12:00 (Top)
+        endAngle: 360,
+        dataLabels: { enabled: false },
+        data: data,
+      },
+    ],
+  };
+};
+
+export const OSurveillanceInfoSettingClock = ({
+  surveillancePointType,
+  pointType,
+}: {
+  surveillancePointType?: SurveillancePointTypeType;
+  pointType?: string;
+}) => {
+  const { t } = useTranslation("surveillance-info-setting");
+  const rows = useSurveillanceInfoSettingStore((s) =>
+    s.activeTab === "work" ? s.workRows : s.unworkRows,
+  );
+
+  // Default to ANALOG if undefined for safety fallback
+  const resolvedType = surveillancePointType ?? SurveillancePointType.ANALOG;
+  const resolvedPointTypeStr = pointType ?? "Ao";
+
+  // Convert store rows into segments for the pie chart
+  const segments: Segment[] = React.useMemo(() => {
+    return rows.map((row) => {
+      const start = parseInt(row.startHour || "0", 10) * 60 + parseInt(row.startMinute || "0", 10);
+      const end = parseInt(row.endHour || "0", 10) * 60 + parseInt(row.endMinute || "0", 10);
+      return { start, end, data: row };
+    });
+  }, [rows]);
+
+  const amOptions = React.useMemo(
+    () =>
+      createClockOptions(
+        t("clock.am", { defaultValue: "AM" }),
+        buildPieData(false, segments, resolvedType, resolvedPointTypeStr),
+        t,
+      ),
+    [t, segments, resolvedType, resolvedPointTypeStr],
+  );
+  const pmOptions = React.useMemo(
+    () =>
+      createClockOptions(
+        t("clock.pm", { defaultValue: "PM" }),
+        buildPieData(true, segments, resolvedType, resolvedPointTypeStr),
+        t,
+      ),
+    [t, segments, resolvedType, resolvedPointTypeStr],
+  );
+
+  return (
+    <div className="flex items-center justify-around bg-white border-b border-slate-100 py-6">
+      <div className="flex flex-col items-center">
+        <AChartWrapper highcharts={Highcharts} options={amOptions} />
+      </div>
+      <div className="flex flex-col items-center">
+        <AChartWrapper highcharts={Highcharts} options={pmOptions} />
+      </div>
+    </div>
+  );
+};

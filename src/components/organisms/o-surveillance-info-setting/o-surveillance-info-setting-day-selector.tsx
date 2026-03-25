@@ -1,0 +1,92 @@
+import { useTranslation } from "react-i18next";
+
+import type { WorkType } from "@/types";
+
+import { ARadio, ARadioItem } from "@/components/atoms/a-radio";
+import {
+  getUnworkDays,
+  useSurveillanceInfoSettingStore,
+} from "@/stores/surveillance-info-setting.store";
+
+const DAY_KEYS = ["sun", "mon", "tue", "wed", "thu", "fri", "sat"] as const;
+
+interface OSurveillanceInfoSettingDaySelectorProps {
+  periodSurveillanceType?: string;
+}
+
+export const OSurveillanceInfoSettingDaySelector = ({
+  periodSurveillanceType,
+}: OSurveillanceInfoSettingDaySelectorProps) => {
+  const { t } = useTranslation("surveillance-info-setting");
+
+  const activeTab = useSurveillanceInfoSettingStore((s) => s.activeTab);
+  const workDays = useSurveillanceInfoSettingStore((s) => s.workDays);
+  const setActiveTab = useSurveillanceInfoSettingStore((s) => s.setActiveTab);
+  const toggleDay = useSurveillanceInfoSettingStore((s) => s.toggleDay);
+
+  const unworkDays = getUnworkDays(workDays);
+
+  const isSpecialMode = periodSurveillanceType !== "1";
+
+  const isDayActive = (dayIndex: number): boolean => {
+    if (activeTab === "work") {
+      return workDays.includes(dayIndex);
+    }
+    return unworkDays.includes(dayIndex);
+  };
+
+  const getChipClasses = (dayIndex: number): string => {
+    const active = isDayActive(dayIndex);
+
+    if (!active) {
+      return "bg-white text-slate-300 border-slate-200";
+    }
+
+    if (activeTab === "work") {
+      return "bg-green-600 text-white border-green-600";
+    }
+    return "bg-red-500 text-white border-red-500";
+  };
+
+  const handleTabChange = (value: string) => {
+    setActiveTab(value as WorkType);
+  };
+
+  const handleDayToggle = (dayIndex: number) => {
+    toggleDay(dayIndex);
+  };
+
+  if (isSpecialMode) {
+    return null;
+  }
+
+  return (
+    <div className="flex flex-col gap-y-4 pb-4 border-b border-slate-100">
+      <ARadio
+        value={activeTab}
+        className="flex flex-row items-center gap-x-8"
+        onValueChange={handleTabChange}
+      >
+        <ARadioItem value="work" id="radio-work-day">
+          <span className="text-sm font-medium leading-none text-slate-800">{t("workDay")}</span>
+        </ARadioItem>
+        <ARadioItem value="unwork" id="radio-unwork-day">
+          <span className="text-sm font-medium leading-none text-red-500">{t("unworkDay")}</span>
+        </ARadioItem>
+      </ARadio>
+
+      <div className="flex items-center gap-x-2">
+        {DAY_KEYS.map((key, index) => (
+          <button
+            key={key}
+            type="button"
+            onClick={() => handleDayToggle(index)}
+            className={`w-9 h-9 flex items-center justify-center border text-sm font-medium rounded-sm cursor-pointer transition-colors ${getChipClasses(index)}`}
+          >
+            {t(`dayOfWeek.${key}`)}
+          </button>
+        ))}
+      </div>
+    </div>
+  );
+};
