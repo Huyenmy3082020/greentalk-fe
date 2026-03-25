@@ -9,14 +9,26 @@ import { OSurveillanceTermSettings } from "./o-surveillance-term-settings";
 
 import { AAlertDialog } from "@/components/atoms/a-alert-dialog";
 import { APageLoading } from "@/components/atoms/a-loading";
+import { H6 } from "@/components/atoms/a-typography";
 
 export const OSurveillanceTermInfo = () => {
   const { t } = useTranslation("surveillance-term");
-  const { isDetailLoading, blockerBack, openBasicPopup, openPeriodDatePopup, clearBasicInfo } =
-    useSurveillanceTermContext();
+  const {
+    termDetail,
+    isDetailLoading,
+    blockerBack,
+    openBasicPopup,
+    openPeriodDatePopup,
+    clearBasicInfo,
+  } = useSurveillanceTermContext();
   if (isDetailLoading) return <APageLoading />;
   return (
     <div className="space-y-4">
+      <div className="text-right">
+        {termDetail?.pointName && (
+          <H6 className="text-foreground">{`【${termDetail?.pointName}】`}</H6>
+        )}
+      </div>
       <div className="grid grid-cols-1 gap-4 2xl:grid-cols-12 2xl:space-y-6">
         <div className="2xl:col-span-8 space-y-4">
           <OSurveillanceTermCalendar />

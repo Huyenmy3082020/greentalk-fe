@@ -5,9 +5,7 @@ import { useShallow } from "zustand/shallow";
 
 import { getSurveillanceTermBasicInfo } from "./o-surveillance-term.helper";
 
-import { H4 } from "@/components/atoms/a-typography";
 import { ROUTES, searchParams, serializeUrl } from "@/lib/configs";
-import { usePageHeader } from "@/providers/page-header";
 import {
   useSurveillanceTermDetailQuery,
   useSurveillanceTermMonitoringSpecialQuery,
@@ -63,7 +61,6 @@ interface SurveillanceTermProviderProps {
 export const OSurveillanceTermProvider = ({ children }: SurveillanceTermProviderProps) => {
   const navigate = useNavigate();
   const [params, setParams] = useQueryStates(searchParams);
-  const { setRightContent, clearRightContent } = usePageHeader();
   const { basicInfo, setBasicInfo, clearBasicInfo } = useSurveillanceTermStore(
     useShallow((state) => ({
       basicInfo: state.basicInfo,
@@ -156,15 +153,6 @@ export const OSurveillanceTermProvider = ({ children }: SurveillanceTermProvider
       setBasicInfo(getSurveillanceTermBasicInfo(termDetail));
     }
   }, [termDetail, setBasicInfo]);
-
-  /** Display Point Name In Page Header */
-  React.useEffect(() => {
-    if (!termDetail?.pointName) return;
-    setRightContent(<H4 className="text-foreground">{`【${termDetail?.pointName}】`}</H4>);
-    return () => {
-      clearRightContent();
-    };
-  }, [termDetail, setRightContent, clearRightContent]);
 
   const value = React.useMemo<SurveillanceTermContextValue>(
     () => ({

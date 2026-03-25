@@ -24,7 +24,7 @@ import type { LanguageCode } from "@/lib/configs";
 import { AButton } from "@/components/atoms/a-button";
 import { Body2, Caption, Subtitle1 } from "@/components/atoms/a-typography";
 import { Button } from "@/components/ui/button";
-import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
+import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
 import { getDateLocale } from "@/lib/helpers";
 import { cn } from "@/lib/utils";
 
@@ -255,6 +255,7 @@ function CalendarDayButton({
 
   const ref = React.useRef<HTMLButtonElement>(null);
   const isOutside = day.outside;
+  const [isTooltipOpen, setIsTooltipOpen] = React.useState(false);
 
   const tooltipEntries = React.useMemo(() => {
     if (day.outside) return undefined;
@@ -264,97 +265,109 @@ function CalendarDayButton({
     return getSurveillanceTermCalendarTooltipContent(day.date, surveillanceList, periodYear, t);
   }, [day, modifiers, surveillanceList, periodYear, t]);
 
+  const hasTooltip = tooltipEntries !== undefined;
+
   React.useEffect(() => {
     if (modifiers.focused) ref.current?.focus();
   }, [modifiers.focused]);
+
   return (
-    <Tooltip>
-      <TooltipTrigger asChild>
-        <Button
-          ref={ref}
-          variant="ghost"
-          size="icon"
-          disabled={isOutside}
-          data-today={isToday(day.date)}
-          data-day={day.date.toLocaleDateString()}
-          data-outside={isOutside}
-          data-selected-single={
-            !isOutside &&
-            modifiers.selected &&
-            !modifiers.range_start &&
-            !modifiers.range_end &&
-            !modifiers.range_middle
-          }
-          // Default
-          data-range-start={!isOutside && modifiers.range_start}
-          data-range-end={!isOutside && modifiers.range_end}
-          data-range-middle={!isOutside && modifiers.range_middle}
-          // Surveillance Custom
-          data-work={!isOutside && modifiers.work_schedule}
-          data-unwork={!isOutside && modifiers.unwork_schedule}
-          data-sp={!isOutside && modifiers.sp_schedule}
-          className={cn(
-            "text-secondary-foreground data-[today=true]:text-primary cursor-pointer",
-            "rounded-none flex  w-full flex-col gap-1 leading-none font-normal",
-            // Text Range
-            "data-[range-middle=true]:text-primary!",
-            "data-[range-start=true]:text-primary!",
-            "data-[range-end=true]:text-primary!",
-            // Surveillance colors
-            "data-[sp=true]:bg-red-100 data-[sp=true]:text-red-500",
-            "data-[unwork=true]:bg-yellow-100 data-[unwork=true]:text-yellow-500",
-            "data-[work=true]:bg-green-100 data-[work=true]:text-green-500",
-            // Background Range
-            "data-[range-middle=true]:bg-white",
-            "data-[range-start=true]:bg-white",
-            "data-[range-end=true]:bg-white",
-            "group-data-[focused=true]/day:border-ring group-data-[focused=true]/day:ring-ring/50  group-data-[focused=true]/day:relative group-data-[focused=true]/day:z-10 group-data-[focused=true]/day:ring-[3px] [&>span]:text-xs [&>span]:opacity-70",
-            // Outside
-            "data-[outside=true]:bg-white data-[outside=true]:cursor-default",
-            "data-[outside=true]:pointer-events-none data-[outside=true]:opacity-100",
-            defaultClassNames.day,
-            className,
-          )}
-          {...props}
-        >
-          {!day.outside ? children : null}
-        </Button>
-      </TooltipTrigger>
-      {tooltipEntries !== undefined && (
-        <TooltipContent
-          side="bottom"
-          align="start"
-          className="bg-white shadow-sm [&_svg]:fill-white [&_svg]:bg-white"
-        >
-          {tooltipEntries === null ? (
-            <Body2 className="text-foreground">{t("tooltip.noSettings")}</Body2>
-          ) : (
-            <div className="flex flex-col gap-2">
-              {tooltipEntries.map((entry) => (
-                <div key={entry.timeRange} className="flex">
-                  <Body2 className="font-medium text-foreground">
-                    {entry.timeRange}
-                    <span className="px-1">{`=`}</span>
-                  </Body2>
-                  {entry.plainText ? (
-                    <Body2 className="pl-2 text-foreground">{entry.plainText}</Body2>
-                  ) : (
-                    <div className="grid grid-cols-1 xl:grid-cols-2 gap-x-4">
-                      {entry.values.map(({ key, label, value }) => (
-                        <Body2 key={key} className="text-muted-foreground">
-                          {label}
-                          <span className="text-foreground font-medium">{value}</span>
-                        </Body2>
-                      ))}
-                    </div>
-                  )}
-                </div>
-              ))}
-            </div>
-          )}
-        </TooltipContent>
-      )}
-    </Tooltip>
+    <TooltipProvider delayDuration={0}>
+      <Tooltip open={hasTooltip ? isTooltipOpen : false} onOpenChange={setIsTooltipOpen}>
+        <TooltipTrigger asChild>
+          <Button
+            ref={ref}
+            variant="ghost"
+            size="icon"
+            disabled={isOutside}
+            // Touch: toggle tooltip
+            onTouchStart={() => {
+              if (!hasTooltip) return;
+              setIsTooltipOpen((prev) => !prev);
+            }}
+            data-today={isToday(day.date)}
+            data-day={day.date.toLocaleDateString()}
+            data-outside={isOutside}
+            data-selected-single={
+              !isOutside &&
+              modifiers.selected &&
+              !modifiers.range_start &&
+              !modifiers.range_end &&
+              !modifiers.range_middle
+            }
+            data-range-start={!isOutside && modifiers.range_start}
+            data-range-end={!isOutside && modifiers.range_end}
+            data-range-middle={!isOutside && modifiers.range_middle}
+            data-work={!isOutside && modifiers.work_schedule}
+            data-unwork={!isOutside && modifiers.unwork_schedule}
+            data-sp={!isOutside && modifiers.sp_schedule}
+            className={cn(
+              "text-secondary-foreground data-[today=true]:text-primary cursor-pointer",
+              "rounded-none flex w-full flex-col gap-1 leading-none font-normal",
+              "data-[range-middle=true]:text-primary!",
+              "data-[range-start=true]:text-primary!",
+              "data-[range-end=true]:text-primary!",
+              "data-[sp=true]:bg-red-100 data-[sp=true]:text-red-500",
+              "data-[unwork=true]:bg-yellow-100 data-[unwork=true]:text-yellow-500",
+              "data-[work=true]:bg-green-100 data-[work=true]:text-green-500",
+              "data-[range-middle=true]:bg-white",
+              "data-[range-start=true]:bg-white",
+              "data-[range-end=true]:bg-white",
+              "group-data-[focused=true]/day:border-ring group-data-[focused=true]/day:ring-ring/50 group-data-[focused=true]/day:relative group-data-[focused=true]/day:z-10 group-data-[focused=true]/day:ring-[3px] [&>span]:text-xs [&>span]:opacity-70",
+              "data-[outside=true]:bg-white data-[outside=true]:cursor-default",
+              "data-[outside=true]:pointer-events-none data-[outside=true]:opacity-100",
+              defaultClassNames.day,
+              className,
+            )}
+            {...props}
+          >
+            {!day.outside ? children : null}
+          </Button>
+        </TooltipTrigger>
+        {hasTooltip && (
+          <TooltipContent
+            side="bottom"
+            align="start"
+            sideOffset={5}
+            className="bg-white shadow-sm [&_svg]:fill-white [&_svg]:bg-white"
+            // Close khi touch vào tooltip content
+            onTouchStart={(e) => {
+              e.stopPropagation();
+              setIsTooltipOpen(false);
+            }}
+          >
+            {tooltipEntries === null ? (
+              <Body2 className="text-foreground max-xl:text-xs">{t("tooltip.noSettings")}</Body2>
+            ) : (
+              <div className="flex flex-col gap-2">
+                {tooltipEntries.map((entry) => (
+                  <div key={entry.timeRange} className="flex">
+                    <Body2 className="font-medium text-foreground max-xl:text-xs">
+                      {entry.timeRange}
+                      <span className="px-1">=</span>
+                    </Body2>
+                    {entry.plainText ? (
+                      <Body2 className="pl-2 text-foreground max-xl:text-xs">
+                        {entry.plainText}
+                      </Body2>
+                    ) : (
+                      <div className="grid grid-cols-2 gap-x-4">
+                        {entry.values.map(({ key, label, value }) => (
+                          <Body2 key={key} className="text-muted-foreground max-xl:text-xs">
+                            {label}
+                            <span className="text-foreground font-medium">{value}</span>
+                          </Body2>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+                ))}
+              </div>
+            )}
+          </TooltipContent>
+        )}
+      </Tooltip>
+    </TooltipProvider>
   );
 }
 
