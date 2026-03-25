@@ -11,6 +11,7 @@ import type { ColumnDef } from "@tanstack/react-table";
 import { AButton } from "@/components/atoms/a-button";
 import { ATable, type ATableRowAction } from "@/components/atoms/a-table";
 import { H6 } from "@/components/atoms/a-typography";
+import { RadioGroup } from "@/components/ui/radio-group";
 import { useTable } from "@/hooks";
 import { ROUTES } from "@/lib/configs";
 import { notification } from "@/lib/notification";
@@ -118,12 +119,21 @@ export const OSurveillanceTermMonitoringTable = () => {
   return (
     <div className="space-y-2">
       <H6>{t("surveillancePeriodTitle")}</H6>
-      <ATable
-        table={table}
-        classNames={{
-          container: "**:data-[slot=table-container]:max-h-[268px]",
+      <RadioGroup
+        value={selectedMonitoring?.periodId ?? ""}
+        onValueChange={(periodId) => {
+          const found = surveillanceList?.find((m) => m.periodId === periodId);
+          if (found) setSelectedMonitoring(found);
         }}
-      />
+      >
+        <ATable
+          table={table}
+          classNames={{
+            container: "**:data-[slot=table-container]:max-h-[268px]",
+          }}
+        />
+      </RadioGroup>
+
       <div
         className={cn(
           "flex gap-2 items-center flex-wrap pb-4",

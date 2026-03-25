@@ -9,8 +9,11 @@ import type { ColumnDef } from "@tanstack/react-table";
 import type { TFunction } from "i18next";
 
 import { AButton } from "@/components/atoms/a-button";
+import { aRadioItemVariants } from "@/components/atoms/a-radio";
 import { ATableColumnHeader, type ATableRowAction } from "@/components/atoms/a-table";
+import { RadioGroupItem } from "@/components/ui/radio-group";
 import { EMPTY_DATA } from "@/lib/constants";
+import { cn } from "@/lib/utils";
 import { type MonitoringPeriod } from "@/types";
 
 interface Props {
@@ -23,8 +26,6 @@ interface Props {
 export const getOSurveillanceTermMonitoringColumns = ({
   t,
   year,
-  selectRow,
-  onSelectRow,
   setRowAction,
 }: Props): ColumnDef<MonitoringPeriod>[] => {
   return [
@@ -33,21 +34,16 @@ export const getOSurveillanceTermMonitoringColumns = ({
       header: () => null,
       cell: ({ row }) => {
         const periodId = row.original.periodId;
-        const checked = selectRow?.periodId === periodId;
-
         return (
-          <input
-            checked={checked}
-            onChange={() => onSelectRow(row.original)}
-            onClick={(e) => {
-              e.stopPropagation();
-              (e.currentTarget as HTMLInputElement).blur();
-            }}
-            onMouseDown={(e) => {
+          <RadioGroupItem
+            value={periodId}
+            id={`radio-${periodId}`}
+            className={cn(aRadioItemVariants())}
+            onFocus={(e) => {
               e.preventDefault();
+              e.currentTarget.blur();
             }}
-            type="radio"
-            className="size-4 cursor-pointer accent-primary"
+            onClick={(e) => e.stopPropagation()}
           />
         );
       },
