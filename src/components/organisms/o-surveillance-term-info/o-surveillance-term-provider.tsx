@@ -159,7 +159,8 @@ export const OSurveillanceTermProvider = ({ children }: SurveillanceTermProvider
 
   /** Display Point Name In Page Header */
   React.useEffect(() => {
-    setRightContent(<H4 className="text-foreground">{termDetail?.pointName}</H4>);
+    if (!termDetail?.pointName) return;
+    setRightContent(<H4 className="text-foreground">{`【${termDetail?.pointName}】`}</H4>);
     return () => {
       clearRightContent();
     };

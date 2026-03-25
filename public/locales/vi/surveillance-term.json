@@ -2,15 +2,15 @@
   "modal": {
     "basicInfo": {
       "title": {
-        "demand": "Thông tin cơ bản đăng ký giám sát nhu cầu",
-        "scheduleCycle": "Thông tin cơ bản đăng ký giám sát chu kỳ/theo lịch",
-        "cycle": "Thông tin cơ bản đăng ký giám sát chu kỳ",
-        "schedule": "Thông tin cơ bản đăng ký giám sát theo lịch",
-        "limit": "Thông tin cơ bản đăng ký giám sát ngưỡng trên/dưới"
+        "demand": "Thông tin đăng ký giám sát nhu cầu",
+        "scheduleCycle": "Thông tin đăng ký giám sát chu kỳ/theo lịch",
+        "cycle": "Thông tin đăng ký giám sát chu kỳ",
+        "schedule": "Thông tin đăng ký giám sát theo lịch",
+        "limit": "Thông tin đăng ký giám sát ngưỡng trên/dưới"
       }
     },
     "periodDate": {
-      "title": "Thay đổi ngày cho khoảng thời gian"
+      "title": "Thay đổi khoảng ngày"
     }
   },
   "basicTitle": "Thông tin cơ bản của giám sát",
@@ -66,7 +66,7 @@
   },
   "button": {
     "controlSetting": "Thiết lập điều khiển",
-    "periodChange": "Thay đổi khoảng thời gian"
+    "periodChange": "Thay đổi thời gian"
   },
   "validation": {
     "regSurName": {
