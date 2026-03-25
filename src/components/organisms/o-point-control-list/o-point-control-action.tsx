@@ -9,6 +9,7 @@ import type { ControlListPointQuery } from "@/types";
 import { AButton } from "@/components/atoms/a-button";
 import { ASelect } from "@/components/atoms/a-select";
 import { QUERY_KEYS } from "@/lib/configs";
+import { cn } from "@/lib/utils";
 import { queryClient } from "@/providers/query-client";
 import { useControlListMutations, useGroupControlListInfo } from "@/services/hooks";
 
@@ -80,7 +81,15 @@ export const OPointControlListFilter = ({
       </div>
 
       <div className="w-full sm:ml-auto sm:w-auto">
-        <AButton className="w-full sm:w-auto" onClick={handleClick} loading={isInitPriority}>
+        <AButton
+          variant="outline"
+          className={cn(
+            "flex-1 gap-2 text-red-500 border-red-500",
+            "hover:text-white hover:bg-red-500",
+          )}
+          onClick={handleClick}
+          loading={isInitPriority}
+        >
           {t("initialize")}
         </AButton>
       </div>

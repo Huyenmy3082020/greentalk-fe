@@ -34,11 +34,10 @@ export const OCyclePatternToolbarAction = ({
       keyword: value,
     });
 
-    if (value?.trim()?.length === 0) {
+    if (value?.trim()?.length === 0 || value === filter.keyword) {
       await queryClient.refetchQueries({
         queryKey: QUERY_KEYS.CYCLE_PATTERN.GET_LIST({
-          ...filter,
-          keyword: "",
+          keyword: filter.keyword,
         }),
         exact: false,
       });

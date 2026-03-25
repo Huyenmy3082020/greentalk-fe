@@ -9,6 +9,7 @@ import type { PointListQueryParams } from "@/types";
 import { AMultiSelect, type AMultiSelectOption } from "@/components/atoms/a-multi-select";
 import { ASelect } from "@/components/atoms/a-select/a-select";
 import { MCardFilter } from "@/components/molecules/m-card-filter";
+import { EMPTY_DATA } from "@/lib/constants";
 import { usePointGroupQuery, usePointTypeListQuery } from "@/services/hooks";
 
 interface OPointListFilterProps {
@@ -34,7 +35,7 @@ export const OPointListFilter = ({
     return (
       pointTypes?.map((item) => ({
         value: item?.pointTypeId?.toString() || "",
-        label: item?.pointTypeName || "ー",
+        label: item?.pointTypeName || EMPTY_DATA,
       })) ?? []
     );
   }, [pointTypes]);

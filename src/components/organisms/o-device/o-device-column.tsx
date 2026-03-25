@@ -85,33 +85,53 @@ export function getODeviceTableColumn({
     {
       accessorKey: "deviceProductName",
       minSize: 220,
-      header: ({ column }) => <ATableColumnHeader column={column} label={t("deviceProductName")} />,
-      cell: ({ row }) => (
-        <Body2>
-          {row.original.deviceProductName + " " + "(" + row.original.deviceModelNumber + ")" ||
-            TABLE_CONFIG.cellEmpty}
-        </Body2>
+      header: ({ column }) => (
+        <ATableColumnHeader
+          column={column}
+          label={t("deviceProductName")}
+          subLabel={t("subDeviceProductName")}
+        />
       ),
+      cell: ({ row }) => {
+        return (
+          <>
+            {" "}
+            <Body2>{row.original.deviceProductName || TABLE_CONFIG.cellEmpty}</Body2>
+            <Body2>
+              {row.original.deviceModelNumber
+                ? `(${row.original.deviceModelNumber})`
+                : TABLE_CONFIG.cellEmpty}
+            </Body2>
+          </>
+        );
+      },
     },
-
     {
       accessorKey: "deviceSetting",
       minSize: 400,
       enableSorting: false,
       header: ({ column }) => <ATableColumnHeader column={column} label={t("deviceSetting")} />,
-      cell: ({ row }) => (
-        <>
-          <Body2 className="whitespace-pre-line">
-            {row.original.deviceSetting1 || TABLE_CONFIG.cellEmpty}
-          </Body2>
-          <Body2 className="whitespace-pre-line">
-            {row.original.deviceSetting2 || TABLE_CONFIG.cellEmpty}
-          </Body2>
-          <Body2 className="whitespace-pre-line">
-            {row.original.deviceSetting3 || TABLE_CONFIG.cellEmpty}
-          </Body2>
-        </>
-      ),
+      cell: ({ row }) => {
+        const { deviceSetting1, deviceSetting2, deviceSetting3 } = row.original;
+
+        const settings = [deviceSetting1, deviceSetting2, deviceSetting3].filter(
+          (item) => item !== null && item !== "",
+        );
+
+        if (settings.length === 0) {
+          return <Body2>{TABLE_CONFIG.cellEmpty}</Body2>;
+        }
+
+        return (
+          <>
+            {settings.map((item, index) => (
+              <Body2 key={index} className="whitespace-pre-line">
+                {item}
+              </Body2>
+            ))}
+          </>
+        );
+      },
     },
 
     {

@@ -12,8 +12,9 @@ import type { ColumnDef } from "@tanstack/react-table";
 import { ATable, type ATableRowsAction } from "@/components/atoms/a-table";
 import { useTable } from "@/hooks";
 import { usePermission } from "@/hooks/use-permission";
-import { ROUTES } from "@/lib/configs";
+import { QUERY_KEYS, ROUTES } from "@/lib/configs";
 import { PERMISSIONS } from "@/lib/constants";
+import { queryClient } from "@/providers/query-client";
 import {
   usePointGroupMainGroupsQuery,
   usePointGroupSearchQuery,
@@ -71,8 +72,16 @@ export const OPointGroupTable = () => {
    * Handle search by groupId from the main groups dropdown
    * @param groupId - selected main group ID, undefined to show all
    */
-  const handleSearch = (groupId: number | undefined) => {
+  const handleSearch = async (groupId: number | undefined) => {
     setSearchGroupId(groupId);
+    if (!groupId || groupId === searchGroupId) {
+      await queryClient.refetchQueries({
+        queryKey: QUERY_KEYS.POINT_GROUP.SEARCH({
+          groupId: groupId,
+        }),
+        exact: false,
+      });
+    }
   };
 
   /**

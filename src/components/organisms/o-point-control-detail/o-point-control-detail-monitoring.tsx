@@ -219,7 +219,7 @@ export const OPointControlDetailMonitoring = ({
   });
 
   return (
-    <div className="flex flex-1 flex-col gap-2 max-h-[350px] h-full min-h-0">
+    <div className="flex flex-1 flex-col gap-2 max-h-[350px] h-full min-h-0 box-shadow">
       <div className="flex items-center justify-between gap-2 shrink-0">
         <H6 className="text-slate-900">{t("monitoring.title")}</H6>
         <H6 className="text-slate-900">{currentDate}</H6>

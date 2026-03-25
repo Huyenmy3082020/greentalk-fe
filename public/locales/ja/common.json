@@ -171,7 +171,7 @@
     },
     "utility": {
       "root": "ユーティリティ",
-      "deviceSettings": "デバイス設定",
+      "deviceSettings": "デバイス一覧",
       "deviceList": "デバイス一覧",
       "deviceEdit": "デバイス更新",
       "userList": "ユーザ一一覧",
@@ -247,7 +247,7 @@
       "settings": "アカウント設定"
     },
     "utility": {
-      "deviceSettings": "デバイス設定",
+      "deviceSettings": "デバイス一覧",
       "pointInfoList": "ポイント一覧",
       "pointInfoEdit": "ポイント更新",
       "pointInfoEditComplete": "ポイント更新",
