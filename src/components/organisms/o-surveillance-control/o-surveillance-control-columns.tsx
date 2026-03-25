@@ -63,6 +63,9 @@ const getCommonColumns = (t: (key: string) => string): ColumnDef<SurveillanceCon
         className="translate-y-0.5 size-5"
       />
     ),
+    meta: {
+      cellClassName: "align-middle",
+    },
     enableSorting: false,
     enableHiding: false,
     size: 50,
@@ -70,12 +73,22 @@ const getCommonColumns = (t: (key: string) => string): ColumnDef<SurveillanceCon
   {
     id: "periodTime",
     accessorKey: "periodTime",
-    header: ({ column }) => <ATableColumnHeader column={column} label={t("table.periodTime")} />,
+    header: ({ column }) => (
+      <ATableColumnHeader
+        className="justify-center"
+        column={column}
+        label={t("table.periodTime")}
+      />
+    ),
+
     cell: ({ cell }) => (
-      <Body2 className="">
+      <Body2 className="text-center">
         {cell.getValue<SurveillanceControlRow["periodTime"]>() || EMPTY_DATA}
       </Body2>
     ),
+    meta: {
+      cellClassName: "align-middle",
+    },
     size: 50,
   },
 ];
@@ -146,7 +159,9 @@ const getLimitOnlyColumns = (
   ].map(
     ({ id, label, li, ti }): ColumnDef<SurveillanceControlRow> => ({
       id,
-      header: ({ column }) => <ATableColumnHeader column={column} label={t(label)} />,
+      header: ({ column }) => (
+        <ATableColumnHeader className="justify-center" column={column} label={t(label)} />
+      ),
       cell: ({ row }) =>
         renderAlertCell(
           row.original.alertLevelValue?.[li]?.[ti] ?? null,

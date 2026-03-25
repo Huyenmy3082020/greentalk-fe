@@ -152,7 +152,7 @@ export function ATable<TData>({
                           "px-4 py-3 leading-[18px] align-top truncate border-b border-b-slate-200",
                           typeof meta?.cellClassName === "function"
                             ? meta?.cellClassName(cell.row.original)
-                            : meta,
+                            : meta?.cellClassName,
                         )}
                       >
                         {flexRender(cell.column.columnDef.cell, cell.getContext())}

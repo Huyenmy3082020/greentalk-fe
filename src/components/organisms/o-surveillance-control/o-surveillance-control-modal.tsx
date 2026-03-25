@@ -155,7 +155,7 @@ export const OSurveillanceControlModal = ({
     >
       <div className="flex flex-col gap-6 min-w-0">
         <div className="flex gap-6 max-xl:flex-col">
-          <div className=" w-full xl:w-[35%] flex flex-col">
+          <div className=" w-full  xl:w-[35%] flex flex-col">
             <H6 className=" mb-4">{t("modal.selectionTargetTitle")}</H6>
             <OModalControlInfo modalData={modalData} />
           </div>

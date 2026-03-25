@@ -32,6 +32,7 @@ export const searchParams = {
   /** Period Group Id */
   pgid: parseAsString.withDefault(""),
   peropdBaseFlag: parseAsString.withDefault(""),
+  surveillanceType: parseAsString.withDefault(""),
 };
 
 export type SearchParamKey = keyof typeof searchParams;
