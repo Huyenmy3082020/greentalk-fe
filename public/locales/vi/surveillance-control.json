@@ -62,7 +62,7 @@
   },
   "modal": {
     "title": "Cài đặt điều khiển",
-    "selectionTargetTitle": "Đối tượng giám sát",
+    "selectionTargetTitle": "Thiết lập điều khiển giám sát",
     "selectionSurveillanceTitle": "Danh sách điều khiển",
     "selectionPointTitle": "Danh sách điểm điều khiển",
     "selectionControlTitle": "Nội dung điều khiển",
@@ -94,8 +94,8 @@
       "updown": "Giám sát ngưỡng trên/dưới",
       "demand": "Giám sát nhu cầu"
     },
-    "periodBaseNormal": "Ngày làm việc thông thường",
-    "periodBaseSpecial": "Ngày làm việc đặc biệt",
+    "periodBaseNormal": "Vận hành thông thường",
+    "periodBaseSpecial": "Vận hành đặc biệt",
 
     "table0": {
       "id": "ID",
@@ -111,10 +111,6 @@
       "pointType": "Loại điểm điều khiển"
     },
     "min": "phút"
-  },
-  "label": {
-    "workSchedule": "Ngày làm việc",
-    "unworkSchedule": "Ngày nghỉ"
   },
   "message": {
     "noRowSelected": "Vui lòng chọn điều khiển cần loại trừ.",

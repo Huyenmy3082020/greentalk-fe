@@ -194,10 +194,13 @@ export const getSurveillanceControlColumns = ({
     header: () => null,
     enableColumnFilter: false,
     enableHiding: false,
-    maxSize: 40,
+    maxSize: 60,
+    meta: {
+      cellClassName: "align-middle",
+    },
     cell: ({ row }) => {
       return (
-        <div className="flex items-center justify-end">
+        <div className="flex items-center justify-center">
           <AButton
             variant="ghost"
             size="icon-sm"
@@ -243,8 +246,10 @@ export const getSearchPointColumns = ({
   {
     id: "pointId",
     accessorKey: "pointId",
-    size: 80,
-    header: ({ column }) => <ATableColumnHeader column={column} label={t("modal.table1.id")} />,
+    size: 100,
+    header: ({ column }) => (
+      <ATableColumnHeader className="justify-center" column={column} label={t("modal.table1.id")} />
+    ),
     cell: ({ cell }) => (
       <Body2 className="text-center">{cell.getValue<SearchPoint["pointId"]>() || EMPTY_DATA}</Body2>
     ),
@@ -252,18 +257,30 @@ export const getSearchPointColumns = ({
   {
     id: "pointName",
     accessorKey: "pointName",
-    size: 160,
+    size: 300,
     header: ({ column }) => (
-      <ATableColumnHeader column={column} label={t("modal.table1.pointName")} />
+      <ATableColumnHeader
+        className="justify-center"
+        column={column}
+        label={t("modal.table1.pointName")}
+      />
     ),
-    cell: ({ cell }) => <Body2>{cell.getValue<SearchPoint["pointName"]>() || EMPTY_DATA}</Body2>,
+    cell: ({ cell }) => (
+      <Body2 className="text-center">
+        {cell.getValue<SearchPoint["pointName"]>() || EMPTY_DATA}
+      </Body2>
+    ),
   },
   {
     id: "pointType",
     accessorKey: "pointType",
     size: 100,
     header: ({ column }) => (
-      <ATableColumnHeader column={column} label={t("modal.table1.pointType")} />
+      <ATableColumnHeader
+        className="justify-center"
+        column={column}
+        label={t("modal.table1.pointType")}
+      />
     ),
     cell: ({ cell }) => (
       <Body2 className="text-center">
@@ -311,8 +328,14 @@ export const getCurrentPointColumns = ({
     {
       id: "ctlPointId",
       accessorKey: "ctlPointId",
-      size: 50,
-      header: ({ column }) => <ATableColumnHeader column={column} label={t("modal.table0.id")} />,
+      size: 100,
+      header: ({ column }) => (
+        <ATableColumnHeader
+          className="justify-center"
+          column={column}
+          label={t("modal.table0.id")}
+        />
+      ),
       cell: ({ cell }) => (
         <Body2 className="text-center">
           {cell.getValue<SurveillanceControlPoint["ctlPointId"]>() || EMPTY_DATA}
@@ -325,7 +348,11 @@ export const getCurrentPointColumns = ({
       accessorKey: "ctlPointName",
       size: 160,
       header: ({ column }) => (
-        <ATableColumnHeader column={column} label={t("modal.table0.pointName")} />
+        <ATableColumnHeader
+          className="justify-center"
+          column={column}
+          label={t("modal.table0.pointName")}
+        />
       ),
       cell: ({ cell }) => (
         <Body2 className="text-center">
@@ -339,7 +366,11 @@ export const getCurrentPointColumns = ({
       accessorKey: "ctlPointType",
       size: 100,
       header: ({ column }) => (
-        <ATableColumnHeader column={column} label={t("modal.table0.pointType")} />
+        <ATableColumnHeader
+          className="justify-center"
+          column={column}
+          label={t("modal.table0.pointType")}
+        />
       ),
       cell: ({ cell }) => (
         <Body2 className="text-center">
@@ -353,7 +384,11 @@ export const getCurrentPointColumns = ({
       accessorKey: "ctlPointValue",
       size: 100,
       header: ({ column }) => (
-        <ATableColumnHeader column={column} label={t("modal.table0.pointValue")} />
+        <ATableColumnHeader
+          className="justify-center"
+          column={column}
+          label={t("modal.table0.pointValue")}
+        />
       ),
       cell: ({ cell }) => (
         <Body2 className="text-center">
@@ -367,7 +402,11 @@ export const getCurrentPointColumns = ({
       accessorKey: "ctlKeepTime",
       size: 100,
       header: ({ column }) => (
-        <ATableColumnHeader column={column} label={t("modal.table0.keepTime")} />
+        <ATableColumnHeader
+          className="justify-center"
+          column={column}
+          label={t("modal.table0.keepTime")}
+        />
       ),
       cell: ({ row }) => <Body2 className="text-center">{fmt(row.original.ctlKeepTime)}</Body2>,
     },
@@ -376,7 +415,11 @@ export const getCurrentPointColumns = ({
       accessorKey: "ctlLimitTime",
       size: 100,
       header: ({ column }) => (
-        <ATableColumnHeader column={column} label={t("modal.table0.limitTime")} />
+        <ATableColumnHeader
+          className="justify-center"
+          column={column}
+          label={t("modal.table0.limitTime")}
+        />
       ),
       cell: ({ row }) => <Body2 className="text-center">{fmt(row.original.ctlLimitTime)}</Body2>,
     },

@@ -6,6 +6,7 @@ import { OModalControlInfo } from "./o-modal-control-info";
 import { OModalControlInput } from "./o-modal-control-input";
 import { OModalCurrentPoints } from "./o-modal-current-points";
 import { OModalSearchPoints } from "./o-modal-search-points";
+import { OModalSearchPointsTable } from "./o-modal-search-points-table";
 import { POINT_TYPE } from "./o-surveillance-control-default";
 
 import type {
@@ -75,7 +76,7 @@ export const OSurveillanceControlModal = ({
   const handleSearch = async () => {
     try {
       const res = await getListPointMutation(selectedGroup);
-      if (res.length) {
+      if (res) {
         setSearchPoints(res);
       }
     } catch (e) {
@@ -94,13 +95,15 @@ export const OSurveillanceControlModal = ({
       const res = await getListAoEnumPoint(point.pointId);
       if (res.length) {
         setAoEnumList(res);
+        setAoEnumValue(res?.[0]);
       }
     }
   };
 
   const handleAdd = (newPoint: SurveillanceControlPoint) => {
-    setCurrentPoints((prev) => [...prev, newPoint]);
-    setSearchPoints((prev) => prev.filter((p) => p.pointId !== newPoint.ctlPointId));
+    setCurrentPoints((prev) =>
+      [...prev, newPoint].sort((a, b) => Number(a?.ctlPointId) - Number(b?.ctlPointId)),
+    );
     setSelectedSearchPoint(null);
     setAoValue("");
     setDoValue("");
@@ -144,7 +147,6 @@ export const OSurveillanceControlModal = ({
     });
     onOpenChange(false);
   };
-
   return (
     <ADialog
       className=" min-w-[90vw] max-w-[90vw] gap-4 "
@@ -176,39 +178,43 @@ export const OSurveillanceControlModal = ({
 
         <div className="">
           <H6 className=" mb-3">{t("modal.selectionPointTitle")}</H6>
-          <div className="flex p-4 border  gap-4 rounded-2xl max-xl:flex-col items-end ">
-            <div className="w-full xl:w-[60%] min-w-0">
-              <OModalSearchPoints
-                isLoading={isLoadingGetListPoint}
-                selectedGroup={selectedGroup}
-                selectedSearchPoint={selectedSearchPoint}
-                onGroupChange={setSelectedGroup}
-                onSearch={handleSearch}
-                onSelectPoint={handleSelectSearchPoint}
-                searchPoints={searchPoints?.filter(
-                  (p) => !currentPoints.some((cp) => cp.ctlPointId === String(p.pointId)),
-                )}
-              />
-            </div>
+          <div className=" p-4 border  rounded-2xl ">
+            <OModalSearchPoints
+              selectedGroup={selectedGroup}
+              onGroupChange={setSelectedGroup}
+              onSearch={handleSearch}
+            />
+            <div className="flex mt-4 xl:mt-8  gap-4  max-xl:flex-col ">
+              <div className="w-full xl:w-[60%] min-w-0 ">
+                <OModalSearchPointsTable
+                  isLoading={isLoadingGetListPoint}
+                  selectedSearchPoint={selectedSearchPoint}
+                  onSelectPoint={handleSelectSearchPoint}
+                  searchPoints={searchPoints?.filter(
+                    (p) => !currentPoints.some((cp) => String(cp.ctlPointId) === String(p.pointId)),
+                  )}
+                />
+              </div>
 
-            <div className="w-full xl:w-[40%] ">
-              <OModalControlInput
-                selectedSearchPoint={selectedSearchPoint as SearchPoint}
-                isRestoreFlg={isRestoreFlg}
-                currentPointsCount={currentPoints.length}
-                aoValue={aoValue}
-                doValue={doValue}
-                aoEnumValue={aoEnumValue}
-                aoEnumList={aoEnumList}
-                selectedKeepTime={selectedKeepTime}
-                selectedLimitTime={selectedLimitTime}
-                onAoValueChange={setAoValue}
-                onDoValueChange={setDoValue}
-                onAoEnumValueChange={setAoEnumValue}
-                onKeepTimeChange={setSelectedKeepTime}
-                onLimitTimeChange={setSelectedLimitTime}
-                onAdd={handleAdd}
-              />
+              <div className="w-full xl:w-[40%] ">
+                <OModalControlInput
+                  selectedSearchPoint={selectedSearchPoint as SearchPoint}
+                  isRestoreFlg={isRestoreFlg}
+                  currentPointsCount={currentPoints.length}
+                  aoValue={aoValue}
+                  doValue={doValue}
+                  aoEnumValue={aoEnumValue}
+                  aoEnumList={aoEnumList}
+                  selectedKeepTime={selectedKeepTime}
+                  selectedLimitTime={selectedLimitTime}
+                  onAoValueChange={setAoValue}
+                  onDoValueChange={setDoValue}
+                  onAoEnumValueChange={setAoEnumValue}
+                  onKeepTimeChange={setSelectedKeepTime}
+                  onLimitTimeChange={setSelectedLimitTime}
+                  onAdd={handleAdd}
+                />
+              </div>
             </div>
           </div>
         </div>

@@ -171,5 +171,4 @@ export interface ControlInputErrors {
   aoValue?: string;
   doValue?: string;
   maxPoint?: string;
-  selectedSearchPoint?: string;
 }

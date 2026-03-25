@@ -60,7 +60,7 @@
   },
   "modal": {
     "title": "Control Settings",
-    "selectionTargetTitle": "Monitoring Target",
+    "selectionTargetTitle": "Surveillance Control Setting",
     "selectionSurveillanceTitle": "Control List",
     "selectionPointTitle": "Control Point List",
     "selectionControlTitle": "Control Content",
@@ -93,8 +93,8 @@
       "updown": "Upper/Lower Limit Surveillance",
       "demand": "Demand Surveillance"
     },
-    "periodBaseNormal": "Normal Working Day",
-    "periodBaseSpecial": "Special Working Day",
+    "periodBaseNormal": "Normal Operation",
+    "periodBaseSpecial": "Special Operation",
 
     "table0": {
       "id": "ID",
@@ -110,10 +110,6 @@
       "pointType": "Control Point Type"
     },
     "min": "min"
-  },
-  "label": {
-    "workSchedule": "Working Day",
-    "unworkSchedule": "Non-working Day"
   },
   "message": {
     "noRowSelected": "Please select a control to exclude",

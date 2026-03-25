@@ -52,12 +52,12 @@ export const OSurveillanceControlHeader = ({
         <CardContent className="p-4 gap-4 flex items-center  min-h-[90px] ">
           <H6 className="flex gap-2 flex-wrap h-full items-center">
             <div>
-              {searchParams.get("peropdBaseFlag") === "2" && `${searchParams.get("year") ?? ""} -`}
+              {searchParams.get("peropdBaseFlag") === "2" && `${searchParams.get("year") ?? ""}-`}
               {searchParams.get("startMM") ?? ""}-{searchParams.get("startDD") ?? ""}
             </div>
             ~
             <div>
-              {searchParams.get("peropdBaseFlag") === "2" && `${searchParams.get("year") ?? ""} -`}
+              {searchParams.get("peropdBaseFlag") === "2" && `${searchParams.get("year") ?? ""}-`}
               {searchParams.get("endMM") ?? ""}-{searchParams.get("endDD") ?? ""}
             </div>
           </H6>
@@ -82,7 +82,7 @@ export const OSurveillanceControlHeader = ({
                 <H6
                   key={week.name}
                   className={cn(
-                    "font-bold px-1 py-0.5",
+                    "font-medium px-1 py-0.5",
                     week.value === "1" ? "text-black" : "text-gray-400",
                   )}
                 >
