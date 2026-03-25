@@ -49,24 +49,26 @@ export const OSurveillanceControlHeader = ({
   return (
     <div className="flex max-xl:flex-col items-stretch gap-4  ">
       <Card className="p-0 w-full   xl:w-[50%] 2xl:w-[40%] justify-center">
-        <CardContent className="p-4 gap-4 flex items-center h-full ">
+        <CardContent className="p-4 gap-4 flex items-center  min-h-[90px] ">
           <H6 className="flex gap-2 flex-wrap h-full items-center">
             <div>
+              {searchParams.get("peropdBaseFlag") === "2" && `${searchParams.get("year") ?? ""} -`}
               {searchParams.get("startMM") ?? ""}-{searchParams.get("startDD") ?? ""}
             </div>
             ~
             <div>
+              {searchParams.get("peropdBaseFlag") === "2" && `${searchParams.get("year") ?? ""} -`}
               {searchParams.get("endMM") ?? ""}-{searchParams.get("endDD") ?? ""}
             </div>
           </H6>
-          <div className="border  h-full" />
+          <div className="min-h-[58px] border " />
           <H6>{data?.pointName}</H6>
         </CardContent>
       </Card>
 
       {isShowCheckbox && (
-        <Card className="p-0 w-full xl:w-[50%] 2xl:w-[60%]">
-          <CardContent className="p-4 space-y-2  ">
+        <Card className="p-0 w-full xl:w-[50%]  2xl:w-[60%]">
+          <CardContent className="p-4 space-y-2  min-h-[90px] ">
             <ARadioGroup
               value={peropdBaseFlag}
               onValueChange={(value) => setPeropdBaseFlag(value as PeropdBaseFlagType)}

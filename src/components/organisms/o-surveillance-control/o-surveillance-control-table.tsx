@@ -1,4 +1,4 @@
-import React, { useCallback, useState } from "react";
+import React, { useCallback } from "react";
 import { useTranslation } from "react-i18next";
 import { createSearchParams, useNavigate, useSearchParams } from "react-router";
 
@@ -34,7 +34,6 @@ export const OSurveillanceControlTable = ({
 }) => {
   const { t } = useTranslation("surveillance-control");
   const [searchParams] = useSearchParams();
-  const [isDeleteControl, setIsDeleteControl] = useState(false);
   const navigate = useNavigate();
   const { isRegisterControlSetting, registerControlSettingMutation } =
     useSurveillanceControlMutations();
@@ -45,22 +44,11 @@ export const OSurveillanceControlTable = ({
       suType: searchParams.get("suType") ?? "",
       pgid: searchParams.get("pgid") ?? "",
     };
-    if (isDeleteControl) {
-      navigate({
-        pathname: ROUTES.DASHBOARD.UTILITY.SURVEILLANCE_INFO_DETAIL,
-        search: createSearchParams(urlSurveillanceTermInfo).toString(),
-      });
-      return;
-    }
+
     navigate({
-      pathname: ROUTES.DASHBOARD.UTILITY.SURVEILLANCE_INFO_DETAIL,
+      pathname: ROUTES.DASHBOARD.UTILITY.SURVEILLANCE_TERM_INFO,
       search: createSearchParams(urlSurveillanceTermInfo).toString(),
     });
-    return;
-    // navigate({
-    //   pathname: ROUTES.DASHBOARD.UTILITY.SURVEILLANCE_TERM_INFO,
-    //   search: createSearchParams(urlSurveillanceTermInfo).toString(),
-    // });
   };
 
   const handleExclusion = useCallback(
@@ -69,7 +57,6 @@ export const OSurveillanceControlTable = ({
         notification.error(t("message.noRowSelected"));
         return;
       }
-      setIsDeleteControl(true);
       for (const row of selectedRows) {
         if (row.isEdit === "0") {
           let noAuthPointName = "";
@@ -188,19 +175,17 @@ export const OSurveillanceControlTable = ({
       console.log(e);
     }
   };
+  const selectedRows = table.getSelectedRowModel().rows.map((row) => row.original);
   return (
     <div className="mt-6">
       <div className="flex justify-end mb-4">
         <AButton
+          disabled={!selectedRows?.length}
           type="button"
           variant="outline"
           size="sm"
-          className="text-red-500 hover:text-red-500 border-red-500 h-9"
-          onClick={() =>
-            handleExclusion(
-              table.getSelectedRowModel().rows.map((r) => r.original), // ← .map(r => r.original)
-            )
-          }
+          className="text-red-500 hover:text-red-500 border-red-500 h-9 disabled:bg-gray-200 disabled:border-gray-200 disabled:text-white "
+          onClick={() => handleExclusion(selectedRows)}
         >
           {t("actions.deleteControl")}
         </AButton>

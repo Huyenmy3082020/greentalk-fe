@@ -106,7 +106,7 @@ export const OSurveillanceControl = () => {
     const listControlKeepTimes = controlKeepTimes.split(",");
     const listControlLimitTimes = controlLimitTimes.split(",");
 
-    // ---- Build currentPoints cho searchTable0 ----
+    //  Build currentPoints cho searchTable0
     const currentPoints: SurveillanceControlPoint[] = listPointId
       .filter((id: string) => id !== "")
       .map((_: string, i: number) => ({
@@ -125,7 +125,7 @@ export const OSurveillanceControl = () => {
 
     setDataModal({
       modal_pointName: responseData?.pointName || "",
-      // ---- 監視種別 — map từ surveillanceType ----
+      //  surveillanceType
       modal_surveillanceTypeName:
         responseData?.surveillanceType === 1
           ? t("modal.surveillanceTypeName.demand") // "デマンド監視"
@@ -154,13 +154,13 @@ export const OSurveillanceControl = () => {
   const handleRegister = ({ colNum, rowIndex, points, rowNum, tableFlag }: OnRegisterParams) => {
     const updateList = (list: SurveillanceControlRow[]) =>
       list.map((row, idx) => {
-        if (idx !== rowIndex) return row; // ← so sánh với rowIndex, không phải rowNum
+        if (idx !== rowIndex) return row;
 
         const controlDisplayList =
           points.length === 0 ? [] : points.map((p) => `${p.ctlPointName}…${p.ctlPointValue}`);
 
         const newControls = row.alertLevelControls.map((level, li) =>
-          li !== rowNum // ← rowNum = levelIdx, đúng
+          li !== rowNum
             ? level
             : (level.map((type, ti) => (ti !== colNum ? type : controlDisplayList)) as [
                 string[],
@@ -198,7 +198,7 @@ export const OSurveillanceControl = () => {
           ctlLimitTimes: updateField(row.ctlLimitTimes, (p) => p.ctlLimitTime),
         };
       });
-    // ---- Cập nhật đúng list (work hoặc notWork) ----
+    //  Cập nhật đúng list (work hoặc notWork)
     setResponseData((prev) => {
       if (!prev) return prev;
 
