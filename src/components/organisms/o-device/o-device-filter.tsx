@@ -11,7 +11,7 @@ import { useDeviceMakerListQuery } from "@/services/hooks/use-device";
 interface DeviceFilterProps {
   open: boolean;
   onOpenChange: (open: boolean) => void;
-
+  onRest: () => void;
   filter: DeviceFilterQuery;
   onFilter: (filter: DeviceFilterQuery) => void;
 }
@@ -20,6 +20,7 @@ export const DeviceFilter: React.FC<DeviceFilterProps> = ({
   onOpenChange,
   filter,
   onFilter,
+  onRest,
 }) => {
   const { t } = useTranslation("device");
   const { data: makers } = useDeviceMakerListQuery();
@@ -32,16 +33,12 @@ export const DeviceFilter: React.FC<DeviceFilterProps> = ({
       })) ?? [],
     [makers],
   );
-
+  /**
+   * Reset filter selections (UI + URL state).
+   * @param _unused - No params.
+   */
   const handleReset = () => {
-    onFilter({
-      ...filter,
-      deviceMakerId: [],
-    });
-    onFilter({
-      ...filter,
-      deviceMakerId: [],
-    });
+    onRest();
   };
 
   return (
