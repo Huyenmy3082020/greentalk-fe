@@ -54,6 +54,14 @@ export const ODeviceTable = ({ filter, setFilter, data, isLoading }: ODeviceTabl
     }
     navigate(ROUTES.DASHBOARD.UTILITY.DEVICE_EDIT);
   };
+  const handleReset = () => {
+    setFilter({
+      ...filter,
+      deviceMakerId: [],
+    });
+    table.resetRowSelection();
+  };
+
   return (
     <>
       <ATable table={table} withPagination={false} isLoading={isLoading}>
@@ -73,6 +81,7 @@ export const ODeviceTable = ({ filter, setFilter, data, isLoading }: ODeviceTabl
           open={showFilter}
           onOpenChange={setShowFilter}
           filter={filter}
+          onRest={handleReset}
           onFilter={setFilter}
         />
       </ATable>

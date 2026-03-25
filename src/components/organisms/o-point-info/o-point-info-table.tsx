@@ -52,6 +52,15 @@ export const OPointInfoTable = ({
     [t, handlePrefetchDetail],
   );
 
+  const { table } = useTable<PointInfo>({
+    data,
+    columns,
+    pageCount: 1,
+    getRowId: (row, index) => String(row.pointId ?? `${row.pointName}-${index}`),
+    shallow: false,
+    clearOnDefault: true,
+    enableRowSelection: true,
+  });
   /**
    * Reset filter params in URL back to defaults.
    * @param _unused - No params.
@@ -62,17 +71,8 @@ export const OPointInfoTable = ({
       keyword: queryParams.keyword,
     };
     setQueryParams(defaultFilter);
+    table.resetRowSelection();
   };
-
-  const { table } = useTable<PointInfo>({
-    data,
-    columns,
-    pageCount: 1,
-    getRowId: (row, index) => String(row.pointId ?? `${row.pointName}-${index}`),
-    shallow: false,
-    clearOnDefault: true,
-    enableRowSelection: true,
-  });
 
   return (
     <>

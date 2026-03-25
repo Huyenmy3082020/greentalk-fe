@@ -24,7 +24,7 @@ export default function DeviceSettingsPage() {
   const { data, isLoading } = useDeviceListQuery(filter as DeviceFilterQuery);
 
   return (
-    <div className="flex flex-col gap-6">
+    <div className="flex flex-col gap-6 min-h-0">
       <div className="flex justify-end">
         <ABadge
           variant="outline"
