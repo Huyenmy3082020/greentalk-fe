@@ -139,6 +139,9 @@ const getDemandOnlyColumns = (
           () => onCellClick(row.original, li, ti, row.index),
           t,
         ),
+      meta: {
+        cellClassName: "align-top",
+      },
       minSize: 200,
       maxSize: 200,
       size: 200,
@@ -170,6 +173,9 @@ const getLimitOnlyColumns = (
           t,
         ),
       size: 200,
+      meta: {
+        cellClassName: "align-top",
+      },
     }),
   ),
 ];

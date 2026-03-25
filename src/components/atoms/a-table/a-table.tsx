@@ -149,7 +149,7 @@ export function ATable<TData>({
                           maxWidth: cell.column.columnDef.maxSize,
                         }}
                         className={cn(
-                          "px-4 py-3 leading-[18px] align-top truncate border-b border-b-slate-200",
+                          "px-4 py-3 leading-[18px] align-middle truncate border-b border-b-slate-200",
                           typeof meta?.cellClassName === "function"
                             ? meta?.cellClassName(cell.row.original)
                             : meta?.cellClassName,
