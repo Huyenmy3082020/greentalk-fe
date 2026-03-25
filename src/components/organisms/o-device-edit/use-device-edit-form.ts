@@ -7,9 +7,10 @@ import { useLocation, useNavigate } from "react-router";
 import { createDeviceEditSchema, type DeviceEditFormData } from "./o-device-edit-schema";
 
 import type { ASelectOption } from "@/components/atoms/a-select/a-select.types";
-import type { DeviceInfoByType, DeviceSaveRequest } from "@/types";
+import type { DeviceInfoByType, DeviceResultState, DeviceSaveRequest } from "@/types";
 
-import { getSearchParamValue, ROUTES } from "@/lib/configs";
+import { ROUTES, getSearchParamValue } from "@/lib/configs";
+import { formatDateTime } from "@/lib/helpers";
 import {
   useDeviceCtRatingQuery,
   useDeviceInfoByTypeQuery,
@@ -19,6 +20,7 @@ import {
   useDeviceSamplingTimeQuery,
   useDeviceSettingQuery,
   useDeviceTypeListQuery,
+  useDeviceDetailQuery,
 } from "@/services/hooks";
 
 const IP_FLAG_GATEWAY = "1" as const;
@@ -36,7 +38,7 @@ export const useDeviceEditForm = () => {
   const location = useLocation();
 
   const deviceId = getSearchParamValue(location.search, "did");
-  const isEditMode = Boolean(deviceId);
+  const isEditMode = deviceId !== null && deviceId !== undefined && String(deviceId).trim() !== "";
 
   const schema = React.useMemo(() => createDeviceEditSchema(t), [t]);
 
@@ -49,7 +51,7 @@ export const useDeviceEditForm = () => {
       deviceInfoId: "",
       deviceParentId: "",
       serialNumber: "",
-      purchaseDate: null,
+      purchaseDate: isEditMode ? null : new Date(),
       settings: {},
       ctRating: "",
       requestInterval: "",
@@ -101,7 +103,9 @@ export const useDeviceEditForm = () => {
     params: { diid: parsedInfoId },
   });
 
-  const { save, isSaving } = useDeviceMutations();
+  const { data: deviceDetail, isLoading: isLoadingDetail } = useDeviceDetailQuery(deviceId ?? "");
+
+  const { save, isSaving, update, isUpdating } = useDeviceMutations();
 
   /** Auto-select first option only in create mode */
   React.useEffect(() => {
@@ -119,6 +123,40 @@ export const useDeviceEditForm = () => {
       form.setValue("startingSecond", "");
     }
   }, [makerList, watchedMakerId, form, isEditMode]);
+
+  React.useEffect(() => {
+    if (isEditMode && deviceDetail) {
+      form.reset({
+        deviceName: deviceDetail.deviceName || "",
+        deviceMakerId: deviceDetail.deviceMakerId ? String(deviceDetail.deviceMakerId) : "",
+        deviceTypeId: deviceDetail.deviceTypeId ? String(deviceDetail.deviceTypeId) : "",
+        deviceInfoId: deviceDetail.deviceInfoId ? String(deviceDetail.deviceInfoId) : "",
+        deviceParentId: deviceDetail.parentDeviceId ? String(deviceDetail.parentDeviceId) : "",
+        serialNumber: deviceDetail.serialNumber || "",
+        purchaseDate: deviceDetail.acquisitionDate ? new Date(deviceDetail.acquisitionDate) : null,
+        ctRating: deviceDetail.ctRating ? String(deviceDetail.ctRating) : "",
+        requestInterval: deviceDetail.sampling?.requestInterval
+          ? String(deviceDetail.sampling.requestInterval)
+          : "",
+        startingMinute: deviceDetail.sampling?.startingMinute
+          ? String(deviceDetail.sampling.startingMinute)
+          : "",
+        startingSecond: deviceDetail.sampling?.startingSecond
+          ? String(deviceDetail.sampling.startingSecond)
+          : "",
+        settings: Array.isArray(deviceDetail.properties)
+          ? deviceDetail.properties.reduce(
+              (acc: Record<string, string>, item: Record<string, unknown>) => {
+                const key = item.propertyId ?? item.devicePropertyId;
+                if (key) acc[String(key)] = String(item.value ?? item.devicePropertyValue ?? "");
+                return acc;
+              },
+              {} as Record<string, string>,
+            )
+          : {},
+      });
+    }
+  }, [deviceDetail, isEditMode, form]);
 
   React.useEffect(() => {
     if (isEditMode) return;
@@ -279,34 +317,106 @@ export const useDeviceEditForm = () => {
       value: data.settings?.[String(setting.devicePropertyId)] ?? setting.devicePropertyValue,
     }));
 
-    const payload: DeviceSaveRequest = {
-      deviceId: isEditMode && deviceId ? Number(deviceId) : 0,
-      deviceInfoId: Number(data.deviceInfoId),
-      parentDeviceId: data.deviceParentId ? Number(data.deviceParentId) : 0,
+    const basePayload = {
+      deviceId: isEditMode && deviceId ? Number(deviceId) : null,
       deviceName: data.deviceName,
-      serialNumber: data.serialNumber ?? "",
-      acquisitionDate: data.purchaseDate ? data.purchaseDate.toISOString() : undefined,
-      sampling: showSampling
-        ? {
-            enabled: true,
-            requestInterval: Number(data.requestInterval) || 60,
-            startingMinute: Number(data.startingMinute) || 0,
-            startingSecond: Number(data.startingSecond) || 0,
-          }
-        : undefined,
       ctRating: data.ctRating ? Number(data.ctRating) : undefined,
-      properties,
+      serialNumber: data.serialNumber ?? "",
+      acquisitionDate: data.purchaseDate
+        ? formatDateTime(data.purchaseDate, "DISPLAY_WITH_TIME")
+        : undefined,
     };
 
-    await save(payload);
-    navigate(ROUTES.DASHBOARD.UTILITY.DEVICE_LIST);
+    // const payload:
+    //   | DeviceSaveRequest
+    //   | Omit<DeviceSaveRequest, "deviceInfoId" | "parentDeviceId" | "properties" | "sampling"> = {
+    //   ...basePayload,
+    //   ...(!isEditMode && {
+    //     deviceInfoId: Number(data.deviceInfoId),
+    //     parentDeviceId: data.deviceParentId ? Number(data.deviceParentId) : 0,
+    //     properties,
+    //     sampling: showSampling
+    //       ? {
+    //           enabled: true,
+    //           requestInterval: Number(data.requestInterval) || 60,
+    //           startingMinute: Number(data.startingMinute) || 0,
+    //           startingSecond: Number(data.startingSecond) || 0,
+    //         }
+    //       : undefined,
+    //   }),
+    // };
+
+    // const response = await save(payload);
+
+    let response;
+    if (isEditMode && deviceId) {
+      const updatePayload: Omit<
+        DeviceSaveRequest,
+        "deviceInfoId" | "parentDeviceId" | "properties" | "sampling"
+      > = {
+        ...basePayload,
+      };
+      response = await update(updatePayload);
+    } else {
+      const properties = deviceSettings.map((setting) => ({
+        propertyId: setting.devicePropertyId,
+        value: data.settings?.[String(setting.devicePropertyId)] ?? setting.devicePropertyValue,
+      }));
+      const createPayload: DeviceSaveRequest = {
+        ...basePayload,
+        deviceId: null,
+        deviceInfoId: Number(data.deviceInfoId),
+        parentDeviceId: data.deviceParentId ? Number(data.deviceParentId) : 0,
+        properties,
+        sampling: showSampling
+          ? {
+              enabled: true,
+              requestInterval: Number(data.requestInterval) || 60,
+              startingMinute: Number(data.startingMinute) || 0,
+              startingSecond: Number(data.startingSecond) || 0,
+            }
+          : undefined,
+      };
+      response = await save(createPayload);
+    }
+
+    // Build the result state manually from selected options/form data
+    const selectedMaker = makerOptions.find((o) => o.value === data.deviceMakerId);
+    const selectedType = deviceTypeOptions.find((o) => o.value === data.deviceTypeId);
+    const selectedParent = parentDeviceOptions.find((o) => o.value === data.deviceParentId);
+
+    const resultState: DeviceResultState = {
+      isEditMode,
+      deviceId: response.data.deviceId || null,
+      deviceName: data.deviceName,
+      makerName: selectedMaker?.label ?? "",
+      deviceTypeName: selectedType?.label ?? "",
+      productName: selectedProduct
+        ? `${selectedProduct.deviceProductName} (${selectedProduct.deviceModelNumber})`
+        : "",
+      ctSetting: showCtRating && data.ctRating ? String(data.ctRating) : "",
+      settingItems: properties
+        .map((prop) => {
+          const matchingSetting = deviceSettings.find(
+            (s) => s.devicePropertyId === prop.propertyId,
+          );
+          if (!matchingSetting) return "";
+          return `${matchingSetting.devicePropertyName}: ${prop.value}`;
+        })
+        .filter(Boolean),
+      parentDeviceName: showParentDevice && selectedParent ? selectedParent.label : "",
+      serialNumber: data.serialNumber ?? "",
+      purchaseDate: data.purchaseDate ? formatDateTime(data.purchaseDate, "DISPLAY_WITH_TIME") : "",
+    };
+
+    navigate(ROUTES.DASHBOARD.UTILITY.DEVICE_RESULT, { state: resultState });
   });
 
   const handleBackToList = () => {
     navigate(ROUTES.DASHBOARD.UTILITY.DEVICE_LIST);
   };
 
-  const isLoadingInitialData = isLoadingMakers;
+  const isLoadingInitialData = isLoadingMakers || isLoadingDetail;
   const isLoadingDependentData =
     isLoadingDeviceTypes ||
     isLoadingInfoByType ||
@@ -353,5 +463,6 @@ export const useDeviceEditForm = () => {
     isLoadingInitialData,
     isLoadingDependentData,
     isSaving,
+    isUpdating,
   };
 };

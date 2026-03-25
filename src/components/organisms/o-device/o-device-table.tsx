@@ -13,6 +13,7 @@ import type { ColumnDef } from "@tanstack/react-table";
 import { ATable, type ATableRowsAction } from "@/components/atoms/a-table";
 import { useTable } from "@/hooks";
 import { ROUTES } from "@/lib/configs";
+import { notification } from "@/lib/notification";
 
 interface ODeviceTableProps {
   filter: DeviceFilterQuery;
@@ -43,9 +44,12 @@ export const ODeviceTable = ({ filter, setFilter, data, isLoading }: ODeviceTabl
       maxSize: 800,
     },
   });
-  // get selected devices
 
   const handleNavigateCreate = () => {
+    if (data.length >= 20) {
+      notification.error(t("maxDeviceRegistrationError"));
+      return;
+    }
     navigate(ROUTES.DASHBOARD.UTILITY.DEVICE_EDIT);
   };
 

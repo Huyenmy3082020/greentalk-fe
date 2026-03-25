@@ -25,6 +25,8 @@ import type {
   DeviceCtRatingParams,
   DeviceSamplingTime,
   DeviceSamplingTimeParams,
+  DeviceSaveResponse,
+  DeviceDetailResponse,
 } from "@/types";
 
 import { API_ENDPOINTS } from "@/lib/configs";
@@ -97,10 +99,24 @@ export const deviceService = {
   /**
    * Description: Save (create/update) device — upsert via POST
    * @param {DeviceSaveRequest} payload - device data (deviceId=0 for create)
-   * @returns {Promise<ApiResponse<void>>} - save result
+   * @returns {Promise<ApiResponse<DeviceSaveResponse>>} - save result
    */
-  async saveDevice(payload: DeviceSaveRequest): Promise<ApiResponse<void>> {
-    return await post<void, DeviceSaveRequest>(API_ENDPOINTS.DEVICE.SAVE, payload);
+  async saveDevice(payload: DeviceSaveRequest): Promise<ApiResponse<DeviceSaveResponse>> {
+    return await post<DeviceSaveResponse, DeviceSaveRequest>(API_ENDPOINTS.DEVICE.SAVE, payload);
+  },
+
+  /**
+   * Description: Save (create/update) device — upsert via POST
+   * @param {DeviceSaveRequest} payload - device data (deviceId=0 for create)
+   * @returns {Promise<ApiResponse<DeviceSaveResponse>>} - save result
+   */
+  async updateDevice(
+    payload: Omit<DeviceSaveRequest, "deviceInfoId" | "parentDeviceId" | "properties" | "sampling">,
+  ): Promise<ApiResponse<DeviceSaveResponse>> {
+    return await post<
+      DeviceSaveResponse,
+      Omit<DeviceSaveRequest, "deviceInfoId" | "parentDeviceId" | "properties" | "sampling">
+    >(API_ENDPOINTS.DEVICE.UPDATE, payload);
   },
 
   /**
@@ -180,5 +196,14 @@ export const deviceService = {
     return await get<DeviceSamplingTime>(
       `${API_ENDPOINTS.DEVICE.GET_SAMPLING_TIME}?${queryParams}`,
     );
+  },
+
+  /**
+   * Description: Get device detail
+   * @param {string} deviceId
+   * @returns {Promise<ApiResponse<DeviceDetailResponse>>} - device details
+   */
+  async getDetailDevice(deviceId: string): Promise<ApiResponse<DeviceDetailResponse>> {
+    return await get<DeviceDetailResponse>(API_ENDPOINTS.DEVICE.GET_DETAIL_DEVICE(deviceId));
   },
 };

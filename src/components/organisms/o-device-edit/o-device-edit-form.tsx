@@ -21,6 +21,7 @@ export const ODeviceEditForm = () => {
         handleMakerChange={hook.handleMakerChange}
         handleTypeChange={hook.handleTypeChange}
         handleProductChange={hook.handleProductChange}
+        isUpdate={hook.isEditMode}
       />
 
       <ODeviceEditDynamicSections
@@ -37,6 +38,7 @@ export const ODeviceEditForm = () => {
         isLoadingParents={hook.isLoadingParents}
         isLoadingCtRating={hook.isLoadingCtRating}
         isLoadingSampling={hook.isLoadingSampling}
+        isUpdate={hook.isEditMode}
       />
 
       <ODeviceEditDetails form={hook.form} t={hook.t} />

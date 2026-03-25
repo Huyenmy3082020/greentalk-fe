@@ -20,6 +20,7 @@ interface ODeviceEditSelectsProps {
   handleMakerChange: (value: string) => void;
   handleTypeChange: (value: string) => void;
   handleProductChange: (value: string) => void;
+  isUpdate?: boolean;
 }
 
 export const ODeviceEditSelects = ({
@@ -34,6 +35,7 @@ export const ODeviceEditSelects = ({
   handleMakerChange,
   handleTypeChange,
   handleProductChange,
+  isUpdate,
 }: ODeviceEditSelectsProps) => (
   <div className="flex flex-col gap-4 rounded-lg border border-slate-200 bg-white p-4">
     <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -75,6 +77,7 @@ export const ODeviceEditSelects = ({
                 options={makerOptions}
                 value={field.value}
                 onChange={(val) => handleMakerChange(val)}
+                disabled={isUpdate}
               />
               {fieldState.invalid && <AFieldError errors={[fieldState.error]} />}
             </AField>
@@ -103,7 +106,7 @@ export const ODeviceEditSelects = ({
                 options={deviceTypeOptions}
                 value={field.value}
                 onChange={(val) => handleTypeChange(val)}
-                // disabled={!form.watch("deviceMakerId")}
+                disabled={isUpdate}
               />
               {fieldState.invalid && <AFieldError errors={[fieldState.error]} />}
             </AField>
@@ -130,7 +133,7 @@ export const ODeviceEditSelects = ({
                 options={productOptions}
                 value={field.value}
                 onChange={(val) => handleProductChange(val)}
-                // disabled={!form.watch("deviceTypeId")}
+                disabled={isUpdate}
               />
               {fieldState.invalid && <AFieldError errors={[fieldState.error]} />}
             </AField>
