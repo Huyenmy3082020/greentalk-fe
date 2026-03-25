@@ -18,7 +18,9 @@ import {
 
 export const OScheduleSettingTable = () => {
   const { t } = useTranslation("surveillance-info-setting");
-  const rows = useSurveillanceInfoSettingStore((s) => s.rows);
+  const rows = useSurveillanceInfoSettingStore((s) =>
+    s.activeTab === "work" ? s.workRows : s.unworkRows,
+  );
   const removeRows = useSurveillanceInfoSettingStore((s) => s.removeRows);
   const updateRow = useSurveillanceInfoSettingStore((s) => s.updateRow);
 

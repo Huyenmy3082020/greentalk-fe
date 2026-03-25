@@ -13,7 +13,7 @@ export const surveillanceInfoSettingService = {
   ): Promise<SurveillanceInfoSettingResponse> => {
     const response = await get<SurveillanceInfoSettingResponse>(
       API_ENDPOINTS.SURVEILLANCE_INFO_SETTING.GET,
-      { params },
+      params,
     );
     return response.data;
   },

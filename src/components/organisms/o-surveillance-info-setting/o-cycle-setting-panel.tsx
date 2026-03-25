@@ -15,28 +15,22 @@ import { ATable } from "@/components/atoms/a-table";
 import { Body2, Subtitle1 } from "@/components/atoms/a-typography";
 import { MCycleFormFields } from "@/components/molecules/m-surveillance-form-fields";
 import { Checkbox } from "@/components/ui/checkbox";
+import { EMPTY_DATA } from "@/lib/constants";
 import { useSurveillanceInfoSettingStore } from "@/stores/surveillance-info-setting.store";
 import { type CycleRow, type CycleStep, type WordingSelectOption, PointType } from "@/types";
 
-/** Default "no action" option for DO / AoEnum selects */
-const NO_ACTION_VALUE = "-";
-
-/** Digital Output control options */
 const DO_ACTION_OPTIONS = [
-  { label: "-", value: NO_ACTION_VALUE },
+  { label: EMPTY_DATA, value: EMPTY_DATA },
   { label: "ON", value: "ON" },
   { label: "OFF", value: "OFF" },
 ];
 
 interface OCycleSettingPanelProps {
-  /** Device point type: "Do" | "Ao" | "Ao(Enum)" */
   pointType?: string;
-  /** Unit label for Ao numeric values (e.g. "V", "kWh"), from backend */
   valueUnit?: string;
-  /** Dynamic enum options for AoEnum type, fetched from API */
   enumOptions?: { label: string; value: string }[];
-  /** Cycle pattern list from API wordingSelectCyclePatternList */
   cyclePatternList?: WordingSelectOption[];
+  selectedRow?: CycleRow | null;
 }
 
 export const OCycleSettingPanel = ({
@@ -44,27 +38,67 @@ export const OCycleSettingPanel = ({
   valueUnit = "",
   enumOptions = [],
   cyclePatternList = [],
+  selectedRow,
 }: OCycleSettingPanelProps) => {
   const { t } = useTranslation("surveillance-info-setting");
   const addRow = useSurveillanceInfoSettingStore((s) => s.addRow);
+  const updateRow = useSurveillanceInfoSettingStore((s) => s.updateRow);
+  const clearSelection = useSurveillanceInfoSettingStore((s) => s.clearSelection);
 
-  /** Staging state: cycle steps loaded from the selected pattern */
   const [steps, setSteps] = React.useState<CycleStep[]>([]);
 
   const schema = React.useMemo(() => cycleFormSchema(t), [t]);
+
+  const defaultEmptyValues: CycleFormData = {
+    startHour: "08",
+    startMinute: "00",
+    endHour: "10",
+    endMinute: "00",
+    cyclePatternId: "",
+    inTimeAction: "",
+    endTimeAction: "",
+    continuousLimitTime: "10",
+  };
+
   const { control, handleSubmit, reset, getValues, watch } = useForm<CycleFormData>({
+    mode: "onChange",
     resolver: zodResolver(schema),
-    defaultValues: {
-      startHour: "08",
-      startMinute: "00",
-      endHour: "10",
-      endMinute: "00",
-      cyclePatternId: "",
-      inTimeAction: "",
-      endTimeAction: "",
-      continuousLimitTime: "10",
-    },
+    defaultValues: defaultEmptyValues,
   });
+
+  React.useEffect(() => {
+    if (selectedRow) {
+      reset({
+        startHour: selectedRow.startHour,
+        startMinute: selectedRow.startMinute,
+        endHour: selectedRow.endHour,
+        endMinute: selectedRow.endMinute,
+        cyclePatternId: selectedRow.cyclePatternId,
+        inTimeAction: selectedRow.inTimeAction || "",
+        endTimeAction: selectedRow.endTimeAction || "",
+        continuousLimitTime: selectedRow.continuousLimitTime || "10",
+      });
+
+      if (selectedRow.cyclePatternControlList && selectedRow.cyclePatternControlList.length > 0) {
+        setSteps(
+          selectedRow.cyclePatternControlList.map((c, i) => ({
+            id: nanoid(),
+            order: i + 1,
+            time: c.cyclePatternTime,
+            inTimeAction: c.controlFor,
+            endTimeAction: c.controlEnd,
+            continuousLimitTime: c.limitTime === "0" || c.limitTime === "" ? "-" : c.limitTime,
+          })),
+        );
+      } else {
+        setSteps([]);
+      }
+    } else {
+      reset(defaultEmptyValues);
+      setSteps([]);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [selectedRow, reset]);
 
   const hourOptions = Array.from({ length: 24 }).map((_, i) => {
     const val = i.toString().padStart(2, "0");
@@ -76,39 +110,33 @@ export const OCycleSettingPanel = ({
     return { label: val, value: val };
   });
 
-  /** Determine if control fields should render as Select dropdowns */
   const isSelectControl = pointType === PointType.DO || pointType === PointType.AO_ENUM;
 
-  /** Build action options based on pointType */
   const actionOptions = React.useMemo(() => {
     if (pointType === PointType.DO) return DO_ACTION_OPTIONS;
     if (pointType === PointType.AO_ENUM) {
-      return [{ label: "-", value: NO_ACTION_VALUE }, ...enumOptions];
+      return [{ label: "-", value: EMPTY_DATA }, ...enumOptions];
     }
     return [];
   }, [pointType, enumOptions]);
 
-  /** Build ASelect options from API cycle pattern list */
   const patternSelectOptions = React.useMemo(
     () => buildCyclePatternOptions(cyclePatternList),
     [cyclePatternList],
   );
 
-  /**
-   * Step 1: when user selects a cycle pattern,
-   * parse its selectValue into CycleSteps for the staging sub-table.
-   */
   const selectedPatternId = watch("cyclePatternId");
   React.useEffect(() => {
+    if (selectedRow && selectedPatternId === selectedRow.cyclePatternId) return;
+
     if (selectedPatternId) {
       const parsed = getCycleStepsByPatternId(cyclePatternList, selectedPatternId);
       setSteps(parsed);
     } else {
       setSteps([]);
     }
-  }, [selectedPatternId, cyclePatternList]);
+  }, [selectedPatternId, cyclePatternList, selectedRow]);
 
-  /** Sub-table column definitions */
   const subTableColumns = React.useMemo<ColumnDef<CycleStep>[]>(
     () => [
       {
@@ -175,7 +203,6 @@ export const OCycleSettingPanel = ({
     [t],
   );
 
-  /** TanStack sub-table instance (local state, no URL sync) */
   const subTable = useReactTable<CycleStep>({
     data: steps,
     columns: subTableColumns,
@@ -184,10 +211,6 @@ export const OCycleSettingPanel = ({
     enableRowSelection: true,
   });
 
-  /**
-   * Step 2: "設定" button — apply control values
-   * from the form inputs to all checked rows in the sub-table.
-   */
   const onSet = () => {
     const selectedIds = subTable.getSelectedRowModel().rows.map((r) => r.original.id);
     if (selectedIds.length === 0) return;
@@ -211,27 +234,48 @@ export const OCycleSettingPanel = ({
     subTable.resetRowSelection();
   };
 
-  /**
-   * Step 3: "追加" button — finalize: gom time range + all steps
-   * into a CycleRow and push to the main table.
-   */
-  const onAdd = (data: CycleFormData) => {
+  const onSubmit = (data: CycleFormData) => {
     const selectedPattern = cyclePatternList.find((p) => p.id.toString() === data.cyclePatternId);
-    const row: CycleRow = {
-      id: nanoid(),
-      startHour: data.startHour,
-      startMinute: data.startMinute,
-      endHour: data.endHour,
-      endMinute: data.endMinute,
-      cyclePatternId: data.cyclePatternId,
-      cyclePatternName: selectedPattern?.selectName ?? data.cyclePatternId,
-      inTimeAction: data.inTimeAction,
-      endTimeAction: data.endTimeAction,
-      continuousLimitTime: data.continuousLimitTime,
-    };
-    addRow(row);
-    reset();
-    setSteps([]);
+
+    const mappedControlList = steps.map((s) => ({
+      cyclePatternTime: s.time,
+      controlFor: s.inTimeAction,
+      controlEnd: s.endTimeAction,
+      limitTime:
+        s.continuousLimitTime === EMPTY_DATA || s.continuousLimitTime === ""
+          ? "0"
+          : s.continuousLimitTime,
+      limitTimeString:
+        s.continuousLimitTime === EMPTY_DATA || s.continuousLimitTime === ""
+          ? EMPTY_DATA
+          : `${s.continuousLimitTime} minutes`,
+    }));
+
+    if (selectedRow) {
+      updateRow(selectedRow.id, {
+        ...data,
+        cyclePatternName: selectedPattern?.selectName ?? data.cyclePatternId,
+        cyclePatternControlList: mappedControlList,
+      });
+      clearSelection();
+    } else {
+      const row: CycleRow = {
+        id: nanoid(),
+        startHour: data.startHour,
+        startMinute: data.startMinute,
+        endHour: data.endHour,
+        endMinute: data.endMinute,
+        cyclePatternId: data.cyclePatternId,
+        cyclePatternName: selectedPattern?.selectName ?? data.cyclePatternId,
+        inTimeAction: data.inTimeAction,
+        endTimeAction: data.endTimeAction,
+        continuousLimitTime: data.continuousLimitTime,
+        cyclePatternControlList: mappedControlList,
+      };
+      addRow(row);
+      reset(defaultEmptyValues);
+      setSteps([]);
+    }
   };
 
   return (
@@ -327,7 +371,6 @@ export const OCycleSettingPanel = ({
           {t("panel.schedule.controlCycle")}
         </Subtitle1>
 
-        {/* Sub-table rendered via ATable */}
         <ATable
           table={subTable}
           withPagination={false}
@@ -337,7 +380,6 @@ export const OCycleSettingPanel = ({
           noDataText={t("panel.cycle.selectPattern")}
         />
 
-        {/* Control fields below the sub-table */}
         <MCycleFormFields
           control={control}
           actionOptions={actionOptions}
@@ -345,8 +387,21 @@ export const OCycleSettingPanel = ({
           valueUnit={valueUnit}
         />
 
-        {/* Action buttons: 設定 (Set) + 追加 (Add) */}
         <div className="flex justify-end gap-x-3 mt-2">
+          {selectedRow && (
+            <AButton
+              variant="outline"
+              className="min-w-[100px]"
+              onClick={() => {
+                clearSelection();
+                reset(defaultEmptyValues);
+                setSteps([]);
+              }}
+              type="button"
+            >
+              {t("button.cancel")}
+            </AButton>
+          )}
           <AButton
             variant="outline"
             className="border-green-600 text-green-600 hover:bg-green-50 min-w-[100px]"
@@ -357,10 +412,10 @@ export const OCycleSettingPanel = ({
           </AButton>
           <AButton
             className="bg-green-600 hover:bg-green-700 text-white min-w-[100px]"
-            onClick={handleSubmit(onAdd)}
+            onClick={handleSubmit(onSubmit)}
             type="button"
           >
-            {t("button.add")}
+            {selectedRow ? t("button.update") : t("button.add")}
           </AButton>
         </div>
       </div>

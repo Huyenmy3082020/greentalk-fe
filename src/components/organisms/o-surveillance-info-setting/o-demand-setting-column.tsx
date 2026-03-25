@@ -7,11 +7,17 @@ import type { TFunction } from "i18next";
 import { AButton } from "@/components/atoms/a-button";
 import { ACheckbox } from "@/components/atoms/a-checkbox";
 import { Body2 } from "@/components/atoms/a-typography";
+import { EMPTY_DATA } from "@/lib/constants";
 
 interface GetODemandSettingTableColumnProps {
   t: TFunction;
   removeRows: (rowIds: string[]) => void;
 }
+
+const formatPair = (trigger: string, restore: string) => {
+  if (!trigger && !restore) return EMPTY_DATA;
+  return `${trigger}/${restore}`;
+};
 
 export function getODemandSettingTableColumn({
   t,
@@ -71,7 +77,9 @@ export function getODemandSettingTableColumn({
       header: () => (
         <Body2 className="font-bold text-slate-700">{t("table.demand.targetValue")}</Body2>
       ),
-      cell: ({ row }) => <Body2 className="text-slate-800">{row.original.targetValue}</Body2>,
+      cell: ({ row }) => (
+        <Body2 className="text-slate-800">{row.original.targetValue || "-"}</Body2>
+      ),
       enableSorting: false,
       enableHiding: false,
     },
@@ -84,7 +92,7 @@ export function getODemandSettingTableColumn({
       ),
       cell: ({ row }) => (
         <Body2 className="text-slate-800">
-          {row.original.noteLightTrigger}/{row.original.noteLightRestore}
+          {formatPair(row.original.noteLightTrigger, row.original.noteLightRestore)}
         </Body2>
       ),
       enableSorting: false,
@@ -99,7 +107,7 @@ export function getODemandSettingTableColumn({
       ),
       cell: ({ row }) => (
         <Body2 className="text-slate-800">
-          {row.original.noteHeavyTrigger}/{row.original.noteHeavyRestore}
+          {formatPair(row.original.noteHeavyTrigger, row.original.noteHeavyRestore)}
         </Body2>
       ),
       enableSorting: false,
@@ -114,7 +122,7 @@ export function getODemandSettingTableColumn({
       ),
       cell: ({ row }) => (
         <Body2 className="text-slate-800">
-          {row.original.alertLightTrigger}/{row.original.alertLightRestore}
+          {formatPair(row.original.alertLightTrigger, row.original.alertLightRestore)}
         </Body2>
       ),
       enableSorting: false,
@@ -129,7 +137,7 @@ export function getODemandSettingTableColumn({
       ),
       cell: ({ row }) => (
         <Body2 className="text-slate-800">
-          {row.original.alertHeavyTrigger}/{row.original.alertHeavyRestore}
+          {formatPair(row.original.alertHeavyTrigger, row.original.alertHeavyRestore)}
         </Body2>
       ),
       enableSorting: false,

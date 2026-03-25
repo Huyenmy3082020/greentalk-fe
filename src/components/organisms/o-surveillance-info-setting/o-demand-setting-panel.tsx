@@ -1,8 +1,9 @@
 import { zodResolver } from "@hookform/resolvers/zod";
 import { nanoid } from "nanoid";
-import React from "react";
-import { Controller, useForm } from "react-hook-form";
+import React, { useEffect } from "react";
+import { Controller, useForm, useWatch } from "react-hook-form";
 import { useTranslation } from "react-i18next";
+import { useShallow } from "zustand/react/shallow";
 
 import { demandFormSchema, type DemandFormData } from "./o-surveillance-info-setting-schema";
 
@@ -16,42 +17,104 @@ import { MDemandFormFields } from "@/components/molecules/m-surveillance-form-fi
 import { useSurveillanceInfoSettingStore } from "@/stores/surveillance-info-setting.store";
 
 interface ODemandSettingPanelProps {
-  /** Unit label for numeric values (e.g. "kWh"), from backend wordingValueUnit */
   valueUnit?: string;
-  /** Options for message select dropdowns */
   messageOptions?: { label: string; value: string }[];
+  selectedRow?: DemandRow | null;
 }
 
 export const ODemandSettingPanel = ({
   valueUnit = "",
   messageOptions = [],
+  selectedRow,
 }: ODemandSettingPanelProps) => {
   const { t } = useTranslation("surveillance-info-setting");
   const addRow = useSurveillanceInfoSettingStore((s) => s.addRow);
+  const updateRow = useSurveillanceInfoSettingStore((s) => s.updateRow);
+  const clearSelection = useSurveillanceInfoSettingStore((s) => s.clearSelection);
+  const setDemandMessages = useSurveillanceInfoSettingStore((s) => s.setDemandMessages);
+  const globalMessages = useSurveillanceInfoSettingStore(
+    useShallow((s) => ({
+      noteLightMessage: s.demandMessageNoteLevelLight,
+      noteHeavyMessage: s.demandMessageNoteLevelHeavy,
+      alertLightMessage: s.demandMessageAlertLevelLight,
+      alertHeavyMessage: s.demandMessageAlertLevelHeavy,
+    })),
+  );
 
   const schema = React.useMemo(() => demandFormSchema(t), [t]);
+
+  const defaultEmptyValues: DemandFormData = {
+    startHour: "08",
+    startMinute: "00",
+    endHour: "10",
+    endMinute: "00",
+    targetValue: "",
+    noteLightTrigger: "",
+    noteLightRestore: "",
+    noteHeavyTrigger: "",
+    noteHeavyRestore: "",
+    alertLightTrigger: "",
+    alertLightRestore: "",
+    alertHeavyTrigger: "",
+    alertHeavyRestore: "",
+    noteLightMessage: globalMessages.noteLightMessage,
+    noteHeavyMessage: globalMessages.noteHeavyMessage,
+    alertLightMessage: globalMessages.alertLightMessage,
+    alertHeavyMessage: globalMessages.alertHeavyMessage,
+  };
+
   const { control, handleSubmit, reset } = useForm<DemandFormData>({
+    mode: "onChange",
     resolver: zodResolver(schema),
-    defaultValues: {
-      startHour: "08",
-      startMinute: "00",
-      endHour: "10",
-      endMinute: "00",
-      targetValue: "",
-      noteLightTrigger: "",
-      noteLightRestore: "",
-      noteHeavyTrigger: "",
-      noteHeavyRestore: "",
-      alertLightTrigger: "",
-      alertLightRestore: "",
-      alertHeavyTrigger: "",
-      alertHeavyRestore: "",
-      noteLightMessage: "",
-      noteHeavyMessage: "",
-      alertLightMessage: "",
-      alertHeavyMessage: "",
-    },
+    defaultValues: defaultEmptyValues,
   });
+
+  const noteLightMessage = useWatch({ control, name: "noteLightMessage" });
+  const noteHeavyMessage = useWatch({ control, name: "noteHeavyMessage" });
+  const alertLightMessage = useWatch({ control, name: "alertLightMessage" });
+  const alertHeavyMessage = useWatch({ control, name: "alertHeavyMessage" });
+
+  useEffect(() => {
+    setDemandMessages({
+      noteLevelLight: noteLightMessage ?? "",
+      noteLevelHeavy: noteHeavyMessage ?? "",
+      alertLevelLight: alertLightMessage ?? "",
+      alertLevelHeavy: alertHeavyMessage ?? "",
+    });
+  }, [noteLightMessage, noteHeavyMessage, alertLightMessage, alertHeavyMessage, setDemandMessages]);
+
+  useEffect(() => {
+    if (selectedRow) {
+      reset({
+        startHour: selectedRow.startHour,
+        startMinute: selectedRow.startMinute,
+        endHour: selectedRow.endHour,
+        endMinute: selectedRow.endMinute,
+        targetValue: selectedRow.targetValue,
+        noteLightTrigger: selectedRow.noteLightTrigger,
+        noteLightRestore: selectedRow.noteLightRestore,
+        noteHeavyTrigger: selectedRow.noteHeavyTrigger,
+        noteHeavyRestore: selectedRow.noteHeavyRestore,
+        alertLightTrigger: selectedRow.alertLightTrigger,
+        alertLightRestore: selectedRow.alertLightRestore,
+        alertHeavyTrigger: selectedRow.alertHeavyTrigger,
+        alertHeavyRestore: selectedRow.alertHeavyRestore,
+        noteLightMessage: selectedRow.noteLightMessage || globalMessages.noteLightMessage,
+        noteHeavyMessage: selectedRow.noteHeavyMessage || globalMessages.noteHeavyMessage,
+        alertLightMessage: selectedRow.alertLightMessage || globalMessages.alertLightMessage,
+        alertHeavyMessage: selectedRow.alertHeavyMessage || globalMessages.alertHeavyMessage,
+      });
+    } else {
+      reset({
+        ...defaultEmptyValues,
+        noteLightMessage: globalMessages.noteLightMessage,
+        noteHeavyMessage: globalMessages.noteHeavyMessage,
+        alertLightMessage: globalMessages.alertLightMessage,
+        alertHeavyMessage: globalMessages.alertHeavyMessage,
+      });
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [selectedRow, reset]);
 
   const hourOptions = Array.from({ length: 24 }).map((_, i) => {
     const val = i.toString().padStart(2, "0");
@@ -63,17 +126,28 @@ export const ODemandSettingPanel = ({
     return { label: val, value: val };
   });
 
-  const onAdd = (data: DemandFormData) => {
-    const row: DemandRow = {
-      id: nanoid(),
-      ...data,
-      noteLightMessage: data.noteLightMessage ?? "",
-      noteHeavyMessage: data.noteHeavyMessage ?? "",
-      alertLightMessage: data.alertLightMessage ?? "",
-      alertHeavyMessage: data.alertHeavyMessage ?? "",
-    };
-    addRow(row);
-    reset();
+  const onSubmit = (data: DemandFormData) => {
+    if (selectedRow) {
+      updateRow(selectedRow.id, {
+        ...data,
+        noteLightMessage: data.noteLightMessage ?? "",
+        noteHeavyMessage: data.noteHeavyMessage ?? "",
+        alertLightMessage: data.alertLightMessage ?? "",
+        alertHeavyMessage: data.alertHeavyMessage ?? "",
+      });
+      clearSelection();
+    } else {
+      const row: DemandRow = {
+        id: nanoid(),
+        ...data,
+        noteLightMessage: data.noteLightMessage ?? "",
+        noteHeavyMessage: data.noteHeavyMessage ?? "",
+        alertLightMessage: data.alertLightMessage ?? "",
+        alertHeavyMessage: data.alertHeavyMessage ?? "",
+      };
+      addRow(row);
+      reset(defaultEmptyValues);
+    }
   };
 
   return (
@@ -225,12 +299,24 @@ export const ODemandSettingPanel = ({
       {/* Section 3 — Values (target + trigger/restore pairs) */}
       <MDemandFormFields control={control} valueUnit={valueUnit} layout="panel" />
 
-      <div className="flex justify-end mt-2">
+      <div className="flex justify-end mt-2 gap-2">
+        {selectedRow && (
+          <AButton
+            variant="outline"
+            className="min-w-[100px]"
+            onClick={() => {
+              clearSelection();
+              reset(defaultEmptyValues);
+            }}
+          >
+            {t("button.cancel")}
+          </AButton>
+        )}
         <AButton
           className="bg-green-600 hover:bg-green-700 text-white min-w-[100px]"
-          onClick={handleSubmit(onAdd)}
+          onClick={handleSubmit(onSubmit)}
         >
-          {t("button.add")}
+          {selectedRow ? t("button.update") : t("button.add")}
         </AButton>
       </div>
     </div>

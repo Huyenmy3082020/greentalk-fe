@@ -60,7 +60,11 @@
       "limitTime": "Thời gian giới hạn"
     },
     "cycle": {
-      "cyclePattern": "Mẫu chu kỳ"
+      "cyclePattern": "Mẫu chu kỳ",
+      "controlFor": "Thời gian trong điều khiển",
+      "controlEnd": "Điều khiển kết thúc",
+      "limitTime": "Giới hạn thời gian",
+      "minutes": "phút"
     }
   },
   "panel": {
@@ -140,6 +144,20 @@
     "cycle": {
       "patternRequired": "Vui lòng chọn mẫu chu kỳ"
     },
-    "timeOverlap": "Khoảng thời gian trùng lặp với mục đã có"
+    "timeOverlap": "Khoảng thời gian trùng lặp với mục đã có",
+    "submit": {
+      "demandMessageRequired": "Vui lòng nhập tin nhắn chú ý/cảnh báo",
+      "analogMessageRequired": "Vui lòng nhập tin nhắn giới hạn trên/dưới"
+    }
+  },
+  "save": {
+    "success": "Đăng ký thành công",
+    "error": "Đăng ký thất bại"
+  },
+  "confirm": {
+    "emptyTable": {
+      "title": "Xác nhận",
+      "message": "Chưa có cài đặt nào, hệ thống sẽ lưu thành kỳ không giám sát. Chắc chắn không?"
+    }
   }
 }

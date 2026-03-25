@@ -1,7 +1,7 @@
 import { zodResolver } from "@hookform/resolvers/zod";
 import { type ColumnDef, getCoreRowModel, useReactTable } from "@tanstack/react-table";
 import React from "react";
-import { Controller, useForm } from "react-hook-form";
+import { Controller, useForm, useWatch } from "react-hook-form";
 import { useTranslation } from "react-i18next";
 
 import { buildCyclePatternOptions, getCycleStepsByPatternId } from "../o-cycle-setting-utils";
@@ -63,9 +63,9 @@ export const OCycleEditModal = ({
   const [steps, setSteps] = React.useState<CycleStep[]>([]);
 
   const schema = React.useMemo(() => cycleFormSchema(t), [t]);
-  const { control, handleSubmit, getValues, watch } = useForm<CycleFormData>({
-    resolver: zodResolver(schema),
-    defaultValues: {
+
+  const baseDefaultValues: CycleFormData = React.useMemo(
+    () => ({
       startHour: "00",
       startMinute: "00",
       endHour: "00",
@@ -75,8 +75,20 @@ export const OCycleEditModal = ({
       endTimeAction: "",
       continuousLimitTime: "10",
       ...defaultValues,
-    },
+    }),
+    [defaultValues],
+  );
+
+  const { control, handleSubmit, getValues, reset } = useForm<CycleFormData>({
+    resolver: zodResolver(schema),
+    defaultValues: baseDefaultValues,
   });
+
+  React.useEffect(() => {
+    if (open) {
+      reset(baseDefaultValues);
+    }
+  }, [open, baseDefaultValues, reset]);
 
   /** Build ASelect options from API cycle pattern list */
   const patternSelectOptions = React.useMemo(
@@ -88,7 +100,7 @@ export const OCycleEditModal = ({
    * When pattern changes, parse selectValue CSV into sub-table rows.
    * No API call needed — data is already in cyclePatternList.
    */
-  const selectedPatternId = watch("cyclePatternId");
+  const selectedPatternId = useWatch({ control, name: "cyclePatternId" });
   React.useEffect(() => {
     if (selectedPatternId) {
       const parsed = getCycleStepsByPatternId(cyclePatternList, selectedPatternId);

@@ -60,7 +60,11 @@
       "limitTime": "Limit Time"
     },
     "cycle": {
-      "cyclePattern": "Cycle Pattern"
+      "cyclePattern": "Cycle Pattern",
+      "controlFor": "In-time control",
+      "controlEnd": "End-time control",
+      "limitTime": "Limit time",
+      "minutes": "min"
     }
   },
   "panel": {
@@ -140,6 +144,20 @@
     "cycle": {
       "patternRequired": "Please select a cycle pattern"
     },
-    "timeOverlap": "Time range overlaps with an existing entry"
+    "timeOverlap": "Time range overlaps with an existing entry",
+    "submit": {
+      "demandMessageRequired": "Please enter the Warning/Alert Message",
+      "analogMessageRequired": "Please enter the Upper/Lower Limit Message"
+    }
+  },
+  "save": {
+    "success": "Registered successfully",
+    "error": "Failed to register"
+  },
+  "confirm": {
+    "emptyTable": {
+      "title": "Confirm",
+      "message": "It is unset. Are you sure? (It will be set not to monitor)"
+    }
   }
 }

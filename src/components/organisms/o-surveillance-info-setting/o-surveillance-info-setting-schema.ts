@@ -2,22 +2,13 @@ import z from "zod";
 
 import type { TFunction } from "i18next";
 
-import { PROHIBITED_CHARS_REGEX } from "@/lib/constants";
+import { NUMERIC_PATTERN, PROHIBITED_CHARS_REGEX } from "@/lib/constants";
 
-/** Numeric string: max 6 integer digits, max 4 decimal digits, optional negative */
-const numericPattern = /^-?\d{1,6}(\.\d{1,4})?$/;
-
-/**
- * Reusable numeric string validator
- */
 const numericString = (t: TFunction) =>
-  z.string().refine((val) => val === "" || numericPattern.test(val), {
+  z.string().refine((val) => val === "" || NUMERIC_PATTERN.test(val), {
     message: t("validation.numericFormat"),
   });
 
-/**
- * Reusable message field validator (max 30 chars, no prohibited chars)
- */
 const messageField = (t: TFunction) =>
   z
     .string()
@@ -46,7 +37,7 @@ export const demandFormSchema = (t: TFunction) =>
       targetValue: z
         .string()
         .min(1, { message: t("validation.demand.targetRequired") })
-        .refine((val) => numericPattern.test(val), {
+        .refine((val) => NUMERIC_PATTERN.test(val), {
           message: t("validation.numericFormat"),
         }),
       noteLightTrigger: numericString(t),

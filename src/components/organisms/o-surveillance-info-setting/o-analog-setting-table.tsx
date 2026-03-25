@@ -18,7 +18,9 @@ import {
 
 export const OAnalogSettingTable = () => {
   const { t } = useTranslation("surveillance-info-setting");
-  const rows = useSurveillanceInfoSettingStore((s) => s.rows);
+  const rows = useSurveillanceInfoSettingStore((s) =>
+    s.activeTab === "work" ? s.workRows : s.unworkRows,
+  );
   const removeRows = useSurveillanceInfoSettingStore((s) => s.removeRows);
   const updateRow = useSurveillanceInfoSettingStore((s) => s.updateRow);
 
@@ -44,9 +46,6 @@ export const OAnalogSettingTable = () => {
   const selectedRows = table.getFilteredSelectedRowModel().rows;
   const selectedIds = selectedRows.map((r) => r.original.id);
 
-  /**
-   * Description: Opens edit modal with the first selected row's data.
-   */
   const handleEditClick = () => {
     if (selectedRows.length === 1) {
       setEditingRow(selectedRows[0].original);

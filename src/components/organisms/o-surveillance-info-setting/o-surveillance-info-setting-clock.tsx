@@ -17,8 +17,8 @@ import {
 } from "@/types";
 
 type Segment = {
-  start: number; // in minutes from 00:00
-  end: number; // in minutes from 00:00
+  start: number;
+  end: number;
   data: SurveillanceRow;
 };
 
@@ -64,7 +64,7 @@ const buildPieData = (
     let color = "";
     if (isScheduleDO) {
       const scheduleRow = seg.data as ScheduleRow;
-      color = scheduleRow.inTimeAction === "ON" ? "#fb923c" : "#60a5fa"; // Orange : Blue
+      color = scheduleRow.inTimeAction === "ON" ? "#fb923c" : "#60a5fa";
     } else {
       color = ANALOG_COLORS[index % 3];
     }
@@ -119,7 +119,7 @@ const createClockOptions = (
     credits: { enabled: false },
     tooltip: {
       useHTML: true,
-      backgroundColor: "#333333", // Khung đen
+      backgroundColor: "#333333",
       borderRadius: 8,
       borderWidth: 0,
       shadow: true,
@@ -258,7 +258,9 @@ export const OSurveillanceInfoSettingClock = ({
   pointType?: string;
 }) => {
   const { t } = useTranslation("surveillance-info-setting");
-  const storeRows = useSurveillanceInfoSettingStore((s) => s.rows);
+  const rows = useSurveillanceInfoSettingStore((s) =>
+    s.activeTab === "work" ? s.workRows : s.unworkRows,
+  );
 
   // Default to ANALOG if undefined for safety fallback
   const resolvedType = surveillancePointType ?? SurveillancePointType.ANALOG;
@@ -266,12 +268,12 @@ export const OSurveillanceInfoSettingClock = ({
 
   // Convert store rows into segments for the pie chart
   const segments: Segment[] = React.useMemo(() => {
-    return storeRows.map((row) => {
+    return rows.map((row) => {
       const start = parseInt(row.startHour || "0", 10) * 60 + parseInt(row.startMinute || "0", 10);
       const end = parseInt(row.endHour || "0", 10) * 60 + parseInt(row.endMinute || "0", 10);
       return { start, end, data: row };
     });
-  }, [storeRows]);
+  }, [rows]);
 
   const amOptions = React.useMemo(
     () =>

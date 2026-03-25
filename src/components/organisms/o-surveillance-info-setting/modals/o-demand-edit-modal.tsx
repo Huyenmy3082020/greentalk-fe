@@ -40,9 +40,9 @@ export const ODemandEditModal = ({
   const { t } = useTranslation(["surveillance-info-setting", "common"]);
 
   const schema = React.useMemo(() => demandFormSchema(t), [t]);
-  const { control, handleSubmit } = useForm<DemandFormData>({
-    resolver: zodResolver(schema),
-    defaultValues: {
+
+  const baseDefaultValues: DemandFormData = React.useMemo(
+    () => ({
       startHour: "00",
       startMinute: "00",
       endHour: "00",
@@ -61,8 +61,20 @@ export const ODemandEditModal = ({
       alertLightMessage: "",
       alertHeavyMessage: "",
       ...defaultValues,
-    },
+    }),
+    [defaultValues],
+  );
+
+  const { control, handleSubmit, reset } = useForm<DemandFormData>({
+    resolver: zodResolver(schema),
+    defaultValues: baseDefaultValues,
   });
+
+  React.useEffect(() => {
+    if (open) {
+      reset(baseDefaultValues);
+    }
+  }, [open, baseDefaultValues, reset]);
 
   const onSubmit = (data: DemandFormData) => {
     onSave(data);

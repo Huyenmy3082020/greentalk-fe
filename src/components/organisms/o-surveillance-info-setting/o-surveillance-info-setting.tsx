@@ -5,6 +5,8 @@ import { useSearchParams } from "react-router";
 
 import { OSurveillanceInfoSettingContainer } from "./o-surveillance-info-setting-container";
 
+import type { GetInfoSettingParams } from "@/types";
+
 import { H4 } from "@/components/atoms/a-typography";
 import { usePageHeader } from "@/providers/page-header";
 import { useSurveillanceInfoSettingQuery } from "@/services/hooks/use-surveillance-info-setting";
@@ -18,31 +20,33 @@ const formatDateText = (dateStr?: string) => {
   return dateStr;
 };
 
-function SurveillanceInfoSettingHeader({
-  pointId,
-  periodGroupId,
-}: {
-  pointId: string;
-  periodGroupId?: string;
-}) {
-  const { setRightContent, clearRightContent } = usePageHeader();
-  const { data } = useSurveillanceInfoSettingQuery({ pointId, periodGroupId });
+function SurveillanceInfoSettingHeader({ queryParams }: { queryParams: GetInfoSettingParams }) {
+  const { setRightContent, clearRightContent, setTitleAppend, clearTitleAppend } = usePageHeader();
+  const { data } = useSurveillanceInfoSettingQuery(queryParams);
 
   useEffect(() => {
-    if (data) {
-      setRightContent(
-        <div className="flex items-center gap-10">
-          <H4 className="text-foreground">
-            {formatDateText(data.startDate)}~{formatDateText(data.endDate)}
-          </H4>
-          <H4 className="text-foreground">{data.wordingPageTitlePointName}</H4>
-        </div>,
-      );
-    }
+    if (!data) return;
+    const startDateParams =
+      queryParams.startMM && queryParams.startDD
+        ? `${queryParams.startMM}-${queryParams.startDD}`
+        : "";
+    const endDateParams =
+      queryParams.endMM && queryParams.endDD ? `${queryParams.endMM}-${queryParams.endDD}` : "";
+
+    const safeStart = data.startDate ? formatDateText(data.startDate) : startDateParams;
+    const safeEnd = data.endDate ? formatDateText(data.endDate) : endDateParams;
+
+    const dateRangeText = safeStart && safeEnd ? `${safeStart}~${safeEnd}` : safeStart || safeEnd;
+
+    setTitleAppend(<H4 className="text-foreground">{dateRangeText}</H4>);
+
+    setRightContent(<H4 className="text-foreground">{data.wordingPageTitlePointName}</H4>);
+
     return () => {
+      clearTitleAppend();
       clearRightContent();
     };
-  }, [data, setRightContent, clearRightContent]);
+  }, [data, setRightContent, clearRightContent, setTitleAppend, clearTitleAppend, queryParams]);
 
   return null;
 }
@@ -57,13 +61,23 @@ export const OSurveillanceInfoSetting = () => {
     return null;
   }
 
+  const queryParams: GetInfoSettingParams = {
+    pointId: Number(pointId),
+    periodGroupId: periodGroupId ? Number(periodGroupId) : undefined,
+    periodSurveillanceType: searchParams[0].get("periodSurveillanceType") || undefined,
+    year: searchParams[0].get("year") ? Number(searchParams[0].get("year")) : undefined,
+    startMM: searchParams[0].get("startMM") || undefined,
+    startDD: searchParams[0].get("startDD") || undefined,
+    endMM: searchParams[0].get("endMM") || undefined,
+    endDD: searchParams[0].get("endDD") || undefined,
+    demandUnitId: searchParams[0].get("demandUnitId") || undefined,
+    type: searchParams[0].get("type") || undefined,
+  };
+
   return (
     <>
-      <SurveillanceInfoSettingHeader pointId={pointId} periodGroupId={periodGroupId || undefined} />
-      <OSurveillanceInfoSettingContainer
-        pointId={pointId}
-        periodGroupId={periodGroupId || undefined}
-      />
+      <SurveillanceInfoSettingHeader queryParams={queryParams} />
+      <OSurveillanceInfoSettingContainer queryParams={queryParams} />
     </>
   );
 };

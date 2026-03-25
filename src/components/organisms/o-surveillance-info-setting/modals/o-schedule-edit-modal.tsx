@@ -45,19 +45,31 @@ export const OScheduleEditModal = ({
   const { t } = useTranslation(["surveillance-info-setting", "common"]);
 
   const schema = React.useMemo(() => scheduleFormSchema(t), [t]);
-  const { control, handleSubmit } = useForm<ScheduleFormData>({
-    resolver: zodResolver(schema),
-    defaultValues: {
+
+  const baseDefaultValues: ScheduleFormData = React.useMemo(
+    () => ({
       startHour: "00",
       startMinute: "00",
       endHour: "00",
       endMinute: "00",
       inTimeAction: "",
       endTimeAction: "",
-      continuousLimitTime: "",
+      continuousLimitTime: "-",
       ...defaultValues,
-    },
+    }),
+    [defaultValues],
+  );
+
+  const { control, handleSubmit, reset } = useForm<ScheduleFormData>({
+    resolver: zodResolver(schema),
+    defaultValues: baseDefaultValues,
   });
+
+  React.useEffect(() => {
+    if (open) {
+      reset(baseDefaultValues);
+    }
+  }, [open, baseDefaultValues, reset]);
 
   const onSubmit = (data: ScheduleFormData) => {
     onSave(data);

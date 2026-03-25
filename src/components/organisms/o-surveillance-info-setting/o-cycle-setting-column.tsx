@@ -78,23 +78,53 @@ export function getOCycleSettingTableColumn({
         <Body2 className="font-bold text-slate-700">{t("table.cycle.cyclePattern")}</Body2>
       ),
       cell: ({ row }) => {
-        const { cyclePatternId, cyclePatternName } = row.original;
+        const { cyclePatternControlList } = row.original;
+        const list = cyclePatternControlList || [];
 
         return (
-          <ATree
-            items={[
-              {
-                id: cyclePatternId,
-                label: <Body2>{cyclePatternName}</Body2>,
-                children: [
+          <div className="flex flex-col gap-2">
+            {list.map((item, index) => (
+              <ATree
+                key={index}
+                items={[
                   {
-                    id: `${cyclePatternId}-detail`,
-                    label: <Body2 className="text-slate-500">ID: {cyclePatternId}</Body2>,
+                    id: `${row.original.id}-${index}`,
+                    label: (
+                      <Body2>
+                        {item.cyclePatternTime} {t("table.cycle.minutes")}
+                      </Body2>
+                    ),
+                    children: [
+                      {
+                        id: `${row.original.id}-${index}-1`,
+                        label: (
+                          <Body2 className="text-slate-500">
+                            {t("table.cycle.controlFor")}: {item.controlFor}
+                          </Body2>
+                        ),
+                      },
+                      {
+                        id: `${row.original.id}-${index}-2`,
+                        label: (
+                          <Body2 className="text-slate-500">
+                            {t("table.cycle.controlEnd")}: {item.controlEnd}
+                          </Body2>
+                        ),
+                      },
+                      {
+                        id: `${row.original.id}-${index}-3`,
+                        label: (
+                          <Body2 className="text-slate-500">
+                            {t("table.cycle.limitTime")}: {item.limitTimeString || item.limitTime}
+                          </Body2>
+                        ),
+                      },
+                    ],
                   },
-                ],
-              },
-            ]}
-          />
+                ]}
+              />
+            ))}
+          </div>
         );
       },
       enableSorting: false,

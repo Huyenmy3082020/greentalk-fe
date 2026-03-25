@@ -2,6 +2,8 @@ import { nanoid } from "nanoid";
 
 import type { CycleStep, WordingSelectOption } from "@/types";
 
+import { EMPTY_DATA } from "@/lib/constants";
+
 /**
  * Description: Parses selectValue CSV strings from a WordingSelectOption
  * into CycleStep objects for the sub-table.
@@ -19,9 +21,9 @@ export const parseCycleSelectValues = (selectValues: string[]): CycleStep[] => {
       id: nanoid(),
       order: Number(orderStr) || 0,
       time: time || "0",
-      inTimeAction: inTimeAction || "-",
-      endTimeAction: endTimeAction || "-",
-      continuousLimitTime: continuousLimitTime || "-",
+      inTimeAction: inTimeAction || EMPTY_DATA,
+      endTimeAction: endTimeAction || EMPTY_DATA,
+      continuousLimitTime: continuousLimitTime || EMPTY_DATA,
     };
   });
 };

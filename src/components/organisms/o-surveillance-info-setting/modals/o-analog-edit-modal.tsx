@@ -40,9 +40,9 @@ export const OAnalogEditModal = ({
   const { t } = useTranslation(["surveillance-info-setting", "common"]);
 
   const schema = React.useMemo(() => analogFormSchema(t), [t]);
-  const { control, handleSubmit } = useForm<AnalogFormData>({
-    resolver: zodResolver(schema),
-    defaultValues: {
+
+  const baseDefaultValues: AnalogFormData = React.useMemo(
+    () => ({
       startHour: "00",
       startMinute: "00",
       endHour: "00",
@@ -54,8 +54,20 @@ export const OAnalogEditModal = ({
       upperLimitMessage: "",
       lowerLimitMessage: "",
       ...defaultValues,
-    },
+    }),
+    [defaultValues],
+  );
+
+  const { control, handleSubmit, reset } = useForm<AnalogFormData>({
+    resolver: zodResolver(schema),
+    defaultValues: baseDefaultValues,
   });
+
+  React.useEffect(() => {
+    if (open) {
+      reset(baseDefaultValues);
+    }
+  }, [open, baseDefaultValues, reset]);
 
   const onSubmit = (data: AnalogFormData) => {
     onSave(data);

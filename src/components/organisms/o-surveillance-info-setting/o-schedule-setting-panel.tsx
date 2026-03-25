@@ -1,5 +1,6 @@
 import { zodResolver } from "@hookform/resolvers/zod";
 import { nanoid } from "nanoid";
+import { useEffect } from "react";
 import { Controller, useForm } from "react-hook-form";
 import { useTranslation } from "react-i18next";
 
@@ -20,32 +21,55 @@ const MOCK_ACTIONS = [
 ];
 
 interface OScheduleSettingPanelProps {
-  /** Device point type: "Do" | "Ao" | "Ao(Enum)" */
   pointType?: string;
-  /** Unit label for Ao numeric values (e.g. "V", "kWh"), from backend */
   valueUnit?: string;
+  selectedRow?: ScheduleRow | null;
 }
 
 export const OScheduleSettingPanel = ({
   pointType: _pointType,
   valueUnit: _valueUnit,
+  selectedRow,
 }: OScheduleSettingPanelProps = {}) => {
   const { t } = useTranslation("surveillance-info-setting");
   const addRow = useSurveillanceInfoSettingStore((s) => s.addRow);
+  const updateRow = useSurveillanceInfoSettingStore((s) => s.updateRow);
+  const clearSelection = useSurveillanceInfoSettingStore((s) => s.clearSelection);
 
   const schema = scheduleFormSchema(t);
+
+  const defaultEmptyValues: ScheduleFormData = {
+    startHour: "08",
+    startMinute: "00",
+    endHour: "10",
+    endMinute: "00",
+    inTimeAction: "",
+    endTimeAction: "",
+    continuousLimitTime: "60",
+  };
+
   const { control, handleSubmit, reset } = useForm<ScheduleFormData>({
+    mode: "onChange",
     resolver: zodResolver(schema),
-    defaultValues: {
-      startHour: "08",
-      startMinute: "00",
-      endHour: "10",
-      endMinute: "00",
-      inTimeAction: "",
-      endTimeAction: "",
-      continuousLimitTime: "60",
-    },
+    defaultValues: defaultEmptyValues,
   });
+
+  useEffect(() => {
+    if (selectedRow) {
+      reset({
+        startHour: selectedRow.startHour,
+        startMinute: selectedRow.startMinute,
+        endHour: selectedRow.endHour,
+        endMinute: selectedRow.endMinute,
+        inTimeAction: selectedRow.inTimeAction,
+        endTimeAction: selectedRow.endTimeAction,
+        continuousLimitTime: selectedRow.continuousLimitTime,
+      });
+    } else {
+      reset(defaultEmptyValues);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [selectedRow, reset]);
 
   const hourOptions = Array.from({ length: 24 }).map((_, i) => {
     const val = i.toString().padStart(2, "0");
@@ -57,13 +81,20 @@ export const OScheduleSettingPanel = ({
     return { label: val, value: val };
   });
 
-  const onAdd = (data: ScheduleFormData) => {
-    const row: ScheduleRow = {
-      id: nanoid(),
-      ...data,
-    };
-    addRow(row);
-    reset();
+  const onSubmit = (data: ScheduleFormData) => {
+    if (selectedRow) {
+      updateRow(selectedRow.id, {
+        ...data,
+      });
+      clearSelection();
+    } else {
+      const row: ScheduleRow = {
+        id: nanoid(),
+        ...data,
+      };
+      addRow(row);
+      reset(defaultEmptyValues);
+    }
   };
 
   return (
@@ -136,12 +167,24 @@ export const OScheduleSettingPanel = ({
       {/* Control Configuration */}
       <MScheduleFormFields control={control} actionOptions={MOCK_ACTIONS} />
 
-      <div className="flex justify-end mt-2">
+      <div className="flex justify-end mt-2 gap-2">
+        {selectedRow && (
+          <AButton
+            variant="outline"
+            className="min-w-[100px]"
+            onClick={() => {
+              clearSelection();
+              reset(defaultEmptyValues);
+            }}
+          >
+            {t("button.cancel")}
+          </AButton>
+        )}
         <AButton
           className="bg-green-600 hover:bg-green-700 text-white min-w-[100px]"
-          onClick={handleSubmit(onAdd)}
+          onClick={handleSubmit(onSubmit)}
         >
-          {t("button.add")}
+          {selectedRow ? t("button.update") : t("button.add")}
         </AButton>
       </div>
     </div>

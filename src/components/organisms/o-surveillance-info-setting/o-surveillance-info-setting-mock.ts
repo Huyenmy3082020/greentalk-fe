@@ -153,6 +153,7 @@ const createCycleMockRows = (): CycleRow[] => [
     inTimeAction: "ON",
     endTimeAction: "ON",
     continuousLimitTime: "5",
+    cyclePatternControlList: [],
   },
   {
     id: "cycle-2",
@@ -165,6 +166,7 @@ const createCycleMockRows = (): CycleRow[] => [
     inTimeAction: "OFF",
     endTimeAction: "ON",
     continuousLimitTime: "10",
+    cyclePatternControlList: [],
   },
   {
     id: "cycle-3",
@@ -177,6 +179,7 @@ const createCycleMockRows = (): CycleRow[] => [
     inTimeAction: "ON",
     endTimeAction: "OFF",
     continuousLimitTime: "15",
+    cyclePatternControlList: [],
   },
 ];
 

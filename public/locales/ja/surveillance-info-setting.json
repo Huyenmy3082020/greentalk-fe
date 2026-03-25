@@ -60,7 +60,11 @@
       "limitTime": "制限時間"
     },
     "cycle": {
-      "cyclePattern": "サイクルパターン"
+      "cyclePattern": "サイクルパターン",
+      "controlFor": "時間内制御",
+      "controlEnd": "終了時制御",
+      "limitTime": "制限時間",
+      "minutes": "分"
     }
   },
   "panel": {
@@ -140,6 +144,20 @@
     "cycle": {
       "patternRequired": "サイクルパターンを選択してください"
     },
-    "timeOverlap": "時間帯が重複しています"
+    "timeOverlap": "時間帯が重複しています",
+    "submit": {
+      "demandMessageRequired": "メッセージを入力してください",
+      "analogMessageRequired": "メッセージを入力してください"
+    }
+  },
+  "save": {
+    "success": "登録しました",
+    "error": "登録に失敗しました"
+  },
+  "confirm": {
+    "emptyTable": {
+      "title": "確認",
+      "message": "未設定ですがよろしいですか？（監視を行わない設定となります）"
+    }
   }
 }

@@ -1,9 +1,12 @@
-import { useEffect } from "react";
-import { useNavigate } from "react-router";
+import { useEffect, useState } from "react";
+import { useTranslation } from "react-i18next";
+import { createSearchParams, useNavigate } from "react-router";
+import { useShallow } from "zustand/react/shallow";
 
-import { getMockRowsByType } from "./o-surveillance-info-setting-mock";
+import { parseScheduleListToRows } from "./o-surveillance-info-setting-parser";
 
 import {
+  buildSavePayload,
   OAnalogSettingPanel,
   OAnalogSettingTable,
   OCycleSettingPanel,
@@ -17,61 +20,167 @@ import {
   OSurveillanceInfoSettingDaySelector,
 } from ".";
 
+import { AAlertDialog } from "@/components/atoms/a-alert-dialog";
 import { ALoading } from "@/components/atoms/a-loading";
 import { ROUTES } from "@/lib/configs";
 import {
-  // useSaveInfoSettingMutation,
+  useSurveillanceInfoSettingMutations,
   useSurveillanceInfoSettingQuery,
 } from "@/services/hooks/use-surveillance-info-setting";
-import { useSurveillanceInfoSettingStore } from "@/stores/surveillance-info-setting.store";
-import { SurveillancePointType } from "@/types";
+import {
+  useSurveillanceInfoSettingStore,
+  getUnworkDays,
+} from "@/stores/surveillance-info-setting.store";
+import {
+  SurveillancePointType,
+  type SurveillancePointTypeType,
+  type GetInfoSettingParams,
+  type DemandRow,
+  type ScheduleRow,
+  type AnalogRow,
+  type CycleRow,
+} from "@/types";
 
 type Props = {
-  pointId: string;
-  periodGroupId?: string;
+  queryParams: GetInfoSettingParams;
 };
 
-export const OSurveillanceInfoSettingContainer = ({ pointId, periodGroupId }: Props) => {
-  const { data, isLoading } = useSurveillanceInfoSettingQuery({
-    pointId,
-    periodGroupId,
-  });
+export const OSurveillanceInfoSettingContainer = ({ queryParams }: Props) => {
+  const { data, isLoading } = useSurveillanceInfoSettingQuery(queryParams);
   const setRows = useSurveillanceInfoSettingStore((s) => s.setRows);
   const resetStore = useSurveillanceInfoSettingStore((s) => s.resetStore);
 
+  const { t } = useTranslation("surveillance-info-setting");
+  const { saveInfoSettingMutation, isSaveInfoSetting } = useSurveillanceInfoSettingMutations();
+
+  const [showEmptyConfirm, setShowEmptyConfirm] = useState(false);
+
+  const workRows = useSurveillanceInfoSettingStore((s) => s.workRows);
+  const unworkRows = useSurveillanceInfoSettingStore((s) => s.unworkRows);
+  const activeTab = useSurveillanceInfoSettingStore((s) => s.activeTab);
+  const workDays = useSurveillanceInfoSettingStore((s) => s.workDays);
+  const selectedRowIds = useSurveillanceInfoSettingStore((s) => s.selectedRowIds);
+  const globalMessages = useSurveillanceInfoSettingStore(
+    useShallow((s) => ({
+      demandMessageNoteLevelLight: s.demandMessageNoteLevelLight,
+      demandMessageNoteLevelHeavy: s.demandMessageNoteLevelHeavy,
+      demandMessageAlertLevelLight: s.demandMessageAlertLevelLight,
+      demandMessageAlertLevelHeavy: s.demandMessageAlertLevelHeavy,
+      analogMessageAlertUpper: s.analogMessageAlertUpper,
+      analogMessageAlertLower: s.analogMessageAlertLower,
+    })),
+  );
+  const unworkDays = getUnworkDays(workDays);
+
+  const setWorkDays = useSurveillanceInfoSettingStore((s) => s.setWorkDays);
+  const setWorkRows = useSurveillanceInfoSettingStore((s) => s.setWorkRows);
+  const setUnworkRows = useSurveillanceInfoSettingStore((s) => s.setUnworkRows);
+  const setDemandMessages = useSurveillanceInfoSettingStore((s) => s.setDemandMessages);
+  const setAnalogMessages = useSurveillanceInfoSettingStore((s) => s.setAnalogMessages);
+
   const navigate = useNavigate();
-  /** Load mock data when surveillance type changes */
+  /** Load real data when surveillance type changes */
   useEffect(() => {
     if (data?.surveillancePointType !== undefined) {
-      const mockRows = getMockRowsByType(data.surveillancePointType);
-      setRows(mockRows);
+      const typeNum = Number(data.surveillancePointType);
+
+      const parsedWorkRows = parseScheduleListToRows(
+        data.workScheduleList,
+        typeNum,
+        data.wordingSelectCyclePatternList,
+      );
+      const parsedUnworkRows = parseScheduleListToRows(
+        data.unworkScheduleList,
+        typeNum,
+        data.wordingSelectCyclePatternList,
+      );
+
+      setWorkRows(parsedWorkRows);
+      setUnworkRows(parsedUnworkRows);
+
+      // Initialize days from API
+      if (data.workWeek && data.workWeek.length > 0) {
+        setWorkDays(data.workWeek.map(Number));
+      }
+
+      // Initialize global messages
+      setDemandMessages({
+        noteLevelLight: data.demandMessageNoteLevelLight || "",
+        noteLevelHeavy: data.demandMessageNoteLevelHeavy || "",
+        alertLevelLight: data.demandMessageAlertLevelLight || "",
+        alertLevelHeavy: data.demandMessageAlertLevelHeavy || "",
+      });
+      setAnalogMessages({
+        alertUpper: data.analogMessageAlertUpper || "",
+        alertLower: data.analogMessageAlertLower || "",
+      });
     }
     return () => {
       resetStore();
     };
-  }, [data?.surveillancePointType, setRows, resetStore]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [data, setRows, resetStore]);
 
   if (isLoading) {
-    return <ALoading />;
+    return (
+      <div className="w-full flex-1 flex min-h-0">
+        <ALoading />
+      </div>
+    );
   }
 
   if (!data) {
     return null;
   }
 
+  const proceedSave = async () => {
+    if (!data) return;
+
+    try {
+      const payload = buildSavePayload({
+        data,
+        workRows,
+        unworkRows,
+        workDays,
+        unworkDays,
+        globalMessages,
+      });
+
+      await saveInfoSettingMutation(payload);
+      handleCancel();
+    } catch {
+      // Error is handled by global handleError within the hook
+    }
+  };
+
   const handleSave = () => {
-    // useSaveInfoSettingMutation({})
-    console.log("handleSave");
+    if (!data) return;
+    const allRows = [...workRows, ...unworkRows];
+
+    if (allRows.length === 0) {
+      setShowEmptyConfirm(true);
+      return;
+    }
+
+    proceedSave();
   };
 
   const handleCancel = () => {
-    navigate(ROUTES.DASHBOARD.UTILITY.SURVEILLANCE_INFO_DETAIL);
+    navigate({
+      pathname: ROUTES.DASHBOARD.UTILITY.SURVEILLANCE_TERM_INFO,
+      search: createSearchParams({
+        pid: String(queryParams.pointId),
+        suType: String(queryParams.surveillanceType ?? data?.surveillancePointType ?? ""),
+        ...(queryParams.periodGroupId && { pgid: String(queryParams.periodGroupId) }),
+      }).toString(),
+    });
   };
 
   const { surveillancePointType, pointType } = data;
+  const surveillancePointTypeNum = Number(surveillancePointType);
 
   const renderTableByType = () => {
-    switch (surveillancePointType) {
+    switch (surveillancePointTypeNum) {
       case SurveillancePointType.DEMAND:
         return <ODemandSettingTable />;
       case SurveillancePointType.ANALOG:
@@ -86,19 +195,35 @@ export const OSurveillanceInfoSettingContainer = ({ pointId, periodGroupId }: Pr
   };
 
   const renderPanelByType = () => {
-    switch (surveillancePointType) {
+    const activeRows = activeTab === "work" ? workRows : unworkRows;
+    const selectedRowId = selectedRowIds.length === 1 ? selectedRowIds[0] : null;
+    const selectedRow = selectedRowId ? activeRows.find((r) => r.id === selectedRowId) : null;
+
+    switch (surveillancePointTypeNum) {
       case SurveillancePointType.DEMAND:
-        return <ODemandSettingPanel valueUnit={data.wordingValueUnit} />;
+        return (
+          <ODemandSettingPanel
+            valueUnit={data.wordingValueUnit || ""}
+            selectedRow={selectedRow as DemandRow | null}
+          />
+        );
       case SurveillancePointType.ANALOG:
-        return <OAnalogSettingPanel />;
+        return <OAnalogSettingPanel selectedRow={selectedRow as AnalogRow | null} />;
       case SurveillancePointType.SCHEDULE:
-        return <OScheduleSettingPanel pointType={pointType} valueUnit={data.wordingValueUnit} />;
+        return (
+          <OScheduleSettingPanel
+            pointType={pointType}
+            valueUnit={data.wordingValueUnit || ""}
+            selectedRow={selectedRow as ScheduleRow | null}
+          />
+        );
       case SurveillancePointType.CYCLE:
         return (
           <OCycleSettingPanel
             pointType={pointType}
-            valueUnit={data.wordingValueUnit}
+            valueUnit={data.wordingValueUnit || ""}
             cyclePatternList={data.wordingSelectCyclePatternList ?? []}
+            selectedRow={selectedRow as CycleRow | null}
           />
         );
       default:
@@ -107,23 +232,41 @@ export const OSurveillanceInfoSettingContainer = ({ pointId, periodGroupId }: Pr
   };
 
   return (
-    <div className="w-full flex-1 flex flex-col h-full bg-white p-6 gap-y-6 rounded-lg">
+    <div className="w-full flex-1 flex flex-col h-full p-6 gap-y-6 rounded-lg">
       <div className="w-full flex-1 flex min-h-0">
         <>
-          <div className="flex-1 min-w-0 pr-4 border-r border-slate-200 gap-y-4 flex flex-col">
-            <OSurveillanceInfoSettingDaySelector />
+          <div className="flex-1 min-w-0 p-4 bg-white  gap-y-4 flex flex-col">
+            <OSurveillanceInfoSettingDaySelector
+              periodSurveillanceType={
+                data.periodSurveillanceType || queryParams.periodSurveillanceType
+              }
+            />
             <OSurveillanceInfoSettingClock
-              surveillancePointType={surveillancePointType}
+              surveillancePointType={surveillancePointTypeNum as SurveillancePointTypeType}
               pointType={pointType}
             />
             {renderTableByType()}
           </div>
-          <div className="w-[400px] shrink-0 pl-4 flex flex-col justify-between">
+          <div className="w-[400px] shrink-0 bg-white p-4 flex flex-col justify-between">
             {renderPanelByType()}
             <OSurveillanceInfoSettingActions handleSave={handleSave} handleCancel={handleCancel} />
           </div>
         </>
       </div>
+
+      <AAlertDialog
+        open={showEmptyConfirm}
+        onOpenChange={setShowEmptyConfirm}
+        title={t("confirm.emptyTable.title", "確認")}
+        description={t(
+          "confirm.emptyTable.message",
+          "未設定ですがよろしいですか？（監視を行わない設定となります）",
+        )}
+        cancelText={t("button.cancel")}
+        actionText={t("button.register")}
+        onAction={proceedSave}
+        isLoading={isSaveInfoSetting}
+      />
     </div>
   );
 };

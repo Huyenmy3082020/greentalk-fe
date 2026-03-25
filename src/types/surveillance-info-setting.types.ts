@@ -116,45 +116,45 @@ export interface CycleStep {
 export interface SurveillanceInfoSettingResponse {
   pointId: number;
   pointType: string;
-  surveillancePointType: SurveillancePointTypeType;
-  startDate: string;
-  startMm: string;
-  startDd: string;
-  endDate: string;
-  endMm: string;
-  endDd: string;
-  year: string;
-  periodGroupId: string;
-  periodGroupName: string;
-  periodId: string;
-  cycle: string;
-  mask: string;
-  demandValueUnitId: string;
-  demandAi: string;
-  periodSurveillanceType: string;
-  type: string;
-  workWeek: string[];
-  unworkWeek: string[];
-  workScheduleCheck: string[];
-  unworkScheduleCheck: string[];
-  demandMessageNoteLevelLight: string;
-  demandMessageNoteLevelHeavy: string;
-  demandMessageAlertLevelLight: string;
-  demandMessageAlertLevelHeavy: string;
-  analogMessageAlertUpper: string;
-  analogMessageAlertLower: string;
-  messageMaxLength: string;
-  averageCalculationId: string;
-  wordingValueUnit: string;
-  wordingSelectAoEnumList: WordingSelectOption[];
-  wordingSelectCyclePatternList: WordingSelectOption[];
-  wordingPageTitlePointName: string;
-  workScheduleList: ScheduleItem[];
-  unworkScheduleList: ScheduleItem[];
+  surveillancePointType: SurveillancePointTypeType | string | number;
+  startDate: string | null;
+  startMm: string | null;
+  startDd: string | null;
+  endDate: string | null;
+  endMm: string | null;
+  endDd: string | null;
+  year: string | null;
+  periodGroupId: string | null;
+  periodGroupName: string | null;
+  periodId: string | null;
+  cycle: string | null;
+  mask: string | null;
+  demandValueUnitId: string | null;
+  demandAi: string | null;
+  periodSurveillanceType: string | null;
+  type: string | null;
+  workWeek: string[] | null;
+  unworkWeek: string[] | null;
+  workScheduleCheck: string[] | null;
+  unworkScheduleCheck: string[] | null;
+  demandMessageNoteLevelLight: string | null;
+  demandMessageNoteLevelHeavy: string | null;
+  demandMessageAlertLevelLight: string | null;
+  demandMessageAlertLevelHeavy: string | null;
+  analogMessageAlertUpper: string | null;
+  analogMessageAlertLower: string | null;
+  messageMaxLength: string | null;
+  averageCalculationId: string | null;
+  wordingValueUnit: string | null;
+  wordingSelectAoEnumList: WordingSelectOption[] | null;
+  wordingSelectCyclePatternList: WordingSelectOption[] | null;
+  wordingPageTitlePointName: string | null;
+  workScheduleList: ScheduleItem[] | null;
+  unworkScheduleList: ScheduleItem[] | null;
 }
 
 /** API query params (payload) */
-export interface GetInfoSettingParams {
+export type GetInfoSettingParams = {
   periodGroupId?: number | string;
   pointId: number | string;
   periodId?: number | string;
@@ -178,7 +178,7 @@ export interface GetInfoSettingParams {
   demandUnitId?: string;
   maskTime?: string;
   type?: string;
-}
+};
 
 export interface SurveillanceInfoSettingRequestBody {
   pointId: string;
@@ -286,6 +286,7 @@ export interface CycleRow extends BaseRow {
   inTimeAction: string;
   endTimeAction: string;
   continuousLimitTime: string;
+  cyclePatternControlList: CyclePatternControl[];
 }
 
 /** Discriminated union for all row types */

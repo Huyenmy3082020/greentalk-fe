@@ -6,8 +6,12 @@ import type {
   SurveillanceInfoSettingRequestBody,
   SurveillanceInfoSettingResponse,
 } from "@/types";
+import type { ApiResponse } from "@/types/api.types";
+import type { AppError } from "@/types/error.types";
 
 import { QUERY_KEYS } from "@/lib/configs/query-keys";
+import { handleError } from "@/lib/error-handler";
+import { notification } from "@/lib/notification";
 import { surveillanceInfoSettingService } from "@/services/api/surveillance-info-setting.service";
 
 export const useSurveillanceInfoSettingQuery = (params: GetInfoSettingParams) => {
@@ -84,9 +88,22 @@ export const useSurveillanceInfoSettingQuery = (params: GetInfoSettingParams) =>
   });
 };
 
-export const useSaveInfoSettingMutation = () => {
-  return useMutation({
-    mutationFn: (payload: SurveillanceInfoSettingRequestBody) =>
-      surveillanceInfoSettingService.saveInfoSetting(payload),
+export const useSurveillanceInfoSettingMutations = () => {
+  const saveMutation = useMutation({
+    mutationFn: async (payload: SurveillanceInfoSettingRequestBody) => {
+      const res = await surveillanceInfoSettingService.saveInfoSetting(payload);
+      return res as unknown as ApiResponse<string>;
+    },
+    onSuccess: async (data: ApiResponse<string>) => {
+      notification.success(data?.message);
+    },
+    onError: (error: AppError) => {
+      handleError(error, true);
+    },
   });
+
+  return {
+    saveInfoSettingMutation: saveMutation.mutateAsync,
+    isSaveInfoSetting: saveMutation.isPending,
+  };
 };
