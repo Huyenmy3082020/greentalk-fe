@@ -47,7 +47,7 @@ export const OCycleSettingPanel = ({
 
   const [steps, setSteps] = React.useState<CycleStep[]>([]);
 
-  const schema = React.useMemo(() => cycleFormSchema(t), [t]);
+  const schema = React.useMemo(() => cycleFormSchema(t, pointType), [t, pointType]);
 
   const defaultEmptyValues: CycleFormData = {
     startHour: "08",
@@ -355,9 +355,9 @@ export const OCycleSettingPanel = ({
             <AField data-invalid={fieldState.invalid}>
               <ASelect
                 {...field}
-                label={t("panel.cycle.selectPattern")}
+                label={t("panel.cycle.cyclePattern")}
                 options={patternSelectOptions}
-                placeholder={t("panel.cycle.selectPattern")}
+                placeholder={t("panel.cycle.cyclePattern")}
               />
               {fieldState.invalid && <AFieldError errors={[fieldState.error]} />}
             </AField>

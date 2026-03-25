@@ -52,22 +52,31 @@ export const getSurveillanceTermPageTitle = (ctx: RouteTitleContext): string => 
 export const getSurveillanceInfoSettingPageTitle = (ctx: RouteTitleContext): string => {
   const suType = getSearchParamValue(ctx.search, "suType");
   const scheduleCycleType = getSearchParamValue(ctx.search, "seCeType");
+  const periodSurveillanceType = getSearchParamValue(ctx.search, "periodSurveillanceType");
 
   if (suType === String(SurveillanceTermType.SCHEDULE_CYCLE)) {
     if (scheduleCycleType === ScheduleCycle.CYCLE) {
-      return "common:title.utility.surveillanceInfoSettingTypeCycle";
+      if (periodSurveillanceType === "1")
+        return "common:title.utility.surveillanceInfoSettingTypeCycle.normal";
+      return "common:title.utility.surveillanceInfoSettingTypeCycle.special";
     }
     if (scheduleCycleType === ScheduleCycle.SCHEDULE) {
-      return "common:title.utility.surveillanceInfoSettingTypeSchedule";
+      if (periodSurveillanceType === "1")
+        return "common:title.utility.surveillanceInfoSettingTypeSchedule.normal";
+      return "common:title.utility.surveillanceInfoSettingTypeSchedule.special";
     }
-    return "common:title.utility.surveillanceInfoSettingTypeSchedule";
+    return "common:title.utility.surveillanceInfoSettingTypeSchedule.normal";
   }
 
   const pageTitleMap: Record<SurveillanceTermTypeType, string> = {
-    [SurveillanceTermType.DEMAND]: "common:title.utility.surveillanceInfoSettingTypeDemand",
+    [SurveillanceTermType.DEMAND]: periodSurveillanceType
+      ? "common:title.utility.surveillanceInfoSettingTypeDemand.normal"
+      : "common:title.utility.surveillanceInfoSettingTypeDemand.special",
     [SurveillanceTermType.SCHEDULE_CYCLE]:
-      "common:title.utility.surveillanceInfoSettingTypeSchedule",
-    [SurveillanceTermType.LIMIT]: "common:title.utility.surveillanceInfoSettingAnalog",
+      "common:title.utility.surveillanceInfoSettingTypeSchedule.normal",
+    [SurveillanceTermType.LIMIT]: periodSurveillanceType
+      ? "common:title.utility.surveillanceInfoSettingAnalog.normal"
+      : "common:title.utility.surveillanceInfoSettingAnalog.special",
   };
 
   const surveillanceTermType = Number(

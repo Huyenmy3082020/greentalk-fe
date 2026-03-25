@@ -2,6 +2,7 @@ import type {
   AnalogRow,
   CycleRow,
   DemandRow,
+  GetInfoSettingParams,
   ScheduleRow,
   SurveillanceInfoSettingRequestBody,
   SurveillanceInfoSettingResponse,
@@ -98,6 +99,7 @@ interface BuildPayloadParams {
     analogMessageAlertUpper: string;
     analogMessageAlertLower: string;
   };
+  queryParams: GetInfoSettingParams;
 }
 
 export const buildSavePayload = ({
@@ -107,30 +109,37 @@ export const buildSavePayload = ({
   workDays,
   unworkDays,
   globalMessages,
+  queryParams,
 }: BuildPayloadParams): SurveillanceInfoSettingRequestBody => {
+  console.log("queryParams", queryParams);
   return {
     pointId: data.pointId.toString(),
     pointType: data.pointType,
     surveillancePointType: data.surveillancePointType.toString(),
 
-    startDate: data.startDate || "",
-    startMm: data.startMm || "",
-    startDd: data.startDd || "",
-    endDate: data.endDate || "",
-    endMm: data.endMm || "",
-    endDd: data.endDd || "",
-    year: data.year || "",
+    startDate:
+      queryParams.startMM && queryParams.startDD
+        ? queryParams.startMM + queryParams.startDD
+        : data.startDate,
+    startMm: queryParams.startMM || data.startMm,
+    startDd: queryParams.startDD || data.startDd,
+    endDate:
+      queryParams.endMM && queryParams.endDD ? queryParams.endMM + queryParams.endDD : data.endDate,
+    endMm: queryParams.endMM || data.endMm,
+    endDd: queryParams.endDD || data.endDd,
+    year: queryParams.updateYear || data.year,
 
-    periodGroupId: data.periodGroupId || "",
-    periodGroupName: data.periodGroupName || "",
-    periodId: data.periodId || "",
-    cycle: data.cycle || "",
-    mask: data.mask || "",
+    periodGroupId: data.periodGroupId || null,
+    periodGroupName: data.periodGroupName || null,
+    periodId: data.periodId || null,
+    cycle: data.cycle || null,
+    mask: data.mask || null,
 
-    demandValueUnitId: data.demandValueUnitId || "",
-    demandAi: data.demandAi || "",
-    periodSurveillanceType: data.periodSurveillanceType || "",
-    type: data.type || "",
+    demandValueUnitId: data.demandValueUnitId || null,
+    demandAi: data.demandAi || null,
+    periodSurveillanceType:
+      data.periodSurveillanceType || queryParams.periodSurveillanceType || null,
+    type: queryParams.suType || data.type,
 
     workWeek: workDays.map((d) => d.toString()),
     unworkWeek: unworkDays.map((d) => d.toString()),
@@ -145,7 +154,7 @@ export const buildSavePayload = ({
     analogMessageAlertUpper: globalMessages.analogMessageAlertUpper,
     analogMessageAlertLower: globalMessages.analogMessageAlertLower,
 
-    messageMaxLength: data.messageMaxLength || "",
-    averageCalculationId: data.averageCalculationId || "",
+    messageMaxLength: data.messageMaxLength || null,
+    averageCalculationId: data.averageCalculationId || null,
   };
 };

@@ -178,6 +178,7 @@ export type GetInfoSettingParams = {
   demandUnitId?: string;
   maskTime?: string;
   type?: string;
+  suType?: string;
 };
 
 export interface SurveillanceInfoSettingRequestBody {
@@ -186,26 +187,26 @@ export interface SurveillanceInfoSettingRequestBody {
   surveillancePointType: string;
 
   // Thông tin thời gian (Date & Period)
-  startDate: string;
-  startMm: string;
-  startDd: string;
-  endDate: string;
-  endMm: string;
-  endDd: string;
-  year: string;
+  startDate: string | null;
+  startMm: string | null;
+  startDd: string | null;
+  endDate: string | null;
+  endMm: string | null;
+  endDd: string | null;
+  year: string | null;
 
   // Nhóm chu kỳ và định danh
-  periodGroupId: string;
-  periodGroupName: string;
-  periodId: string;
-  cycle: string;
-  mask: string;
+  periodGroupId: string | null;
+  periodGroupName: string | null;
+  periodId: string | null;
+  cycle: string | null;
+  mask: string | null;
 
   // Đơn vị và giá trị nhu cầu (Demand)
-  demandValueUnitId: string;
-  demandAi: string;
-  periodSurveillanceType: string;
-  type: string;
+  demandValueUnitId: string | null;
+  demandAi: string | null;
+  periodSurveillanceType: string | null;
+  type: string | null;
 
   // Lịch trình làm việc (Arrays)
   workWeek: string[];
@@ -222,8 +223,8 @@ export interface SurveillanceInfoSettingRequestBody {
   // Ngưỡng tín hiệu Analog và giới hạn
   analogMessageAlertUpper: string;
   analogMessageAlertLower: string;
-  messageMaxLength: string;
-  averageCalculationId: string;
+  messageMaxLength: string | null;
+  averageCalculationId: string | null;
 }
 
 // ─── Row Types per surveillance type ───────────────────────────

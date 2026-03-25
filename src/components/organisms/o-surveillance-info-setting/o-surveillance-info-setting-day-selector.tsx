@@ -17,7 +17,7 @@ interface OSurveillanceInfoSettingDaySelectorProps {
 export const OSurveillanceInfoSettingDaySelector = ({
   periodSurveillanceType,
 }: OSurveillanceInfoSettingDaySelectorProps) => {
-  const { t } = useTranslation("surveillance-info-setting");
+  const { t } = useTranslation(["surveillance-info-setting", "surveillance-control", "common"]);
 
   const activeTab = useSurveillanceInfoSettingStore((s) => s.activeTab);
   const workDays = useSurveillanceInfoSettingStore((s) => s.workDays);
@@ -68,10 +68,14 @@ export const OSurveillanceInfoSettingDaySelector = ({
         onValueChange={handleTabChange}
       >
         <ARadioItem value="work" id="radio-work-day">
-          <span className="text-sm font-medium leading-none text-slate-800">{t("workDay")}</span>
+          <span className="text-sm font-medium leading-none text-slate-800">
+            {t("surveillance-control:workingDays")}
+          </span>
         </ARadioItem>
         <ARadioItem value="unwork" id="radio-unwork-day">
-          <span className="text-sm font-medium leading-none text-red-500">{t("unworkDay")}</span>
+          <span className="text-sm font-medium leading-none text-red-500">
+            {t("surveillance-control:nonWorkingDays")}
+          </span>
         </ARadioItem>
       </ARadio>
 
@@ -83,7 +87,8 @@ export const OSurveillanceInfoSettingDaySelector = ({
             onClick={() => handleDayToggle(index)}
             className={`w-9 h-9 flex items-center justify-center border text-sm font-medium rounded-sm cursor-pointer transition-colors ${getChipClasses(index)}`}
           >
-            {t(`dayOfWeek.${key}`)}
+            {/* {t(`dayOfWeek.${key}`)} */}
+            {t(`common:weekdays.${index}`)}
           </button>
         ))}
       </div>

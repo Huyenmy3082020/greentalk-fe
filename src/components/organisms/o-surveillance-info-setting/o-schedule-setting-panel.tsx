@@ -1,6 +1,6 @@
 import { zodResolver } from "@hookform/resolvers/zod";
 import { nanoid } from "nanoid";
-import { useEffect } from "react";
+import { useEffect, useMemo } from "react";
 import { Controller, useForm } from "react-hook-form";
 import { useTranslation } from "react-i18next";
 
@@ -14,12 +14,6 @@ import { Body2, Subtitle1 } from "@/components/atoms/a-typography";
 import { MScheduleFormFields } from "@/components/molecules/m-surveillance-form-fields";
 import { useSurveillanceInfoSettingStore } from "@/stores/surveillance-info-setting.store";
 
-/** Mock control actions — will be replaced by API master data */
-const MOCK_ACTIONS = [
-  { label: "全点停止", value: "stop-all" },
-  { label: "全点復帰", value: "restore-all" },
-];
-
 interface OScheduleSettingPanelProps {
   pointType?: string;
   valueUnit?: string;
@@ -31,12 +25,12 @@ export const OScheduleSettingPanel = ({
   valueUnit: _valueUnit,
   selectedRow,
 }: OScheduleSettingPanelProps = {}) => {
-  const { t } = useTranslation("surveillance-info-setting");
+  const { t } = useTranslation(["surveillance-info-setting", "control-settings-popup"]);
   const addRow = useSurveillanceInfoSettingStore((s) => s.addRow);
   const updateRow = useSurveillanceInfoSettingStore((s) => s.updateRow);
   const clearSelection = useSurveillanceInfoSettingStore((s) => s.clearSelection);
 
-  const schema = scheduleFormSchema(t);
+  const schema = useMemo(() => scheduleFormSchema(t, _pointType), [t, _pointType]);
 
   const defaultEmptyValues: ScheduleFormData = {
     startHour: "08",
@@ -47,6 +41,11 @@ export const OScheduleSettingPanel = ({
     endTimeAction: "",
     continuousLimitTime: "60",
   };
+
+  const actionOptions = [
+    { label: t("control-settings-popup:statusValue.on"), value: "restore-all" },
+    { label: t("control-settings-popup:statusValue.off"), value: "stop-all" },
+  ];
 
   const { control, handleSubmit, reset } = useForm<ScheduleFormData>({
     mode: "onChange",
@@ -114,7 +113,7 @@ export const OScheduleSettingPanel = ({
                     {...field}
                     label={t("time.hour")}
                     options={hourOptions}
-                    classNames={{ wrapper: "flex-1" }}
+                    classNames={{ wrapper: "flex-1", label: "bg-white" }}
                   />
                 )}
               />
@@ -126,7 +125,7 @@ export const OScheduleSettingPanel = ({
                     {...field}
                     label={t("time.minute")}
                     options={minuteOptions}
-                    classNames={{ wrapper: "flex-1" }}
+                    classNames={{ wrapper: "flex-1", label: "bg-white" }}
                   />
                 )}
               />
@@ -143,7 +142,7 @@ export const OScheduleSettingPanel = ({
                     {...field}
                     label={t("time.hour")}
                     options={hourOptions}
-                    classNames={{ wrapper: "flex-1" }}
+                    classNames={{ wrapper: "flex-1", label: "bg-white" }}
                   />
                 )}
               />
@@ -155,7 +154,7 @@ export const OScheduleSettingPanel = ({
                     {...field}
                     label={t("time.minute")}
                     options={minuteOptions}
-                    classNames={{ wrapper: "flex-1" }}
+                    classNames={{ wrapper: "flex-1", label: "bg-white" }}
                   />
                 )}
               />
@@ -165,7 +164,7 @@ export const OScheduleSettingPanel = ({
       </div>
 
       {/* Control Configuration */}
-      <MScheduleFormFields control={control} actionOptions={MOCK_ACTIONS} />
+      <MScheduleFormFields control={control} actionOptions={actionOptions} pointType={_pointType} />
 
       <div className="flex justify-end mt-2 gap-2">
         {selectedRow && (

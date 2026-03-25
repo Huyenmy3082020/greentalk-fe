@@ -42,17 +42,17 @@
     "time": "Time",
     "checkbox": "Select",
     "demand": {
-      "targetValue": "Target",
-      "noteLight": "Note (Light)",
-      "noteHeavy": "Note (Heavy)",
-      "alertLight": "Alert (Light)",
-      "alertHeavy": "Alert (Heavy)"
+      "targetValue": "Target Value",
+      "noteLight": "Notice Trigger/Recovery Value",
+      "noteHeavy": "Attention Trigger/Recovery Value",
+      "alertLight": "Alert Trigger/Recovery Value",
+      "alertHeavy": "Severe Alarm Trigger/Recovery Value"
     },
     "analog": {
-      "upperLimitTrigger": "Upper Trigger",
-      "upperLimitRestore": "Upper Restore",
-      "lowerLimitTrigger": "Lower Trigger",
-      "lowerLimitRestore": "Lower Restore"
+      "upperLimitTrigger": "Upper Limit Trigger Value",
+      "upperLimitRestore": "Upper Limit Recovery Value",
+      "lowerLimitTrigger": "Lower Limit Trigger Value",
+      "lowerLimitRestore": "Lower Limit Recovery Value"
     },
     "schedule": {
       "inTimeAction": "In-Time\nAction",
@@ -68,7 +68,8 @@
     }
   },
   "panel": {
-    "applyTime": "Apply Time",
+    "applyTime": "Application Time",
+    "titleTime": "Time",
     "demand": {
       "title": "Demand Monitoring Settings",
       "targetValue": "Target Value",
@@ -79,34 +80,35 @@
       "trigger": "Trigger",
       "restore": "Restore",
       "message": "Message",
-      "noteLightTrigger": "Note (Light) Trigger",
-      "noteLightRestore": "Note (Light) Restore",
-      "noteHeavyTrigger": "Note (Heavy) Trigger",
-      "noteHeavyRestore": "Note (Heavy) Restore",
-      "alertLightTrigger": "Alert (Light) Trigger",
-      "alertLightRestore": "Alert (Light) Restore",
-      "alertHeavyTrigger": "Alert (Heavy) Trigger",
-      "alertHeavyRestore": "Alert (Heavy) Restore",
-      "noteLightMessage": "Light Warning Message",
+      "noteLightTrigger": "Notice Trigger Value",
+      "noteLightRestore": "Notice Recovery Value",
+      "noteHeavyTrigger": "Attention Trigger Value",
+      "noteHeavyRestore": "Attention Recovery Value",
+      "alertLightTrigger": "Alert Trigger Value",
+      "alertLightRestore": "Alert Recovery Value",
+      "alertHeavyTrigger": "Severe Alarm Trigger Value",
+      "alertHeavyRestore": "Severe Alarm Recovery Value",
+      "noteLightMessage": "Attention Alert Message",
       "noteHeavyMessage": "Heavy Warning Message",
-      "alertLightMessage": "Light Alert Message",
-      "alertHeavyMessage": "Heavy Alert Message",
-      "messageTitle": "Alert & Warning Messages (Common)"
+      "alertLightMessage": "Alert Message",
+      "alertHeavyMessage": "Severe Alarm Message",
+      "messageTitle": "Alert/Alarm Occurrence Message (common)"
     },
     "analog": {
       "title": "Upper/Lower Limit Settings",
-      "upperLimitTrigger": "Upper Limit Trigger",
-      "upperLimitRestore": "Upper Limit Restore",
-      "lowerLimitTrigger": "Lower Limit Trigger",
-      "lowerLimitRestore": "Lower Limit Restore",
+      "title2": "Upper/Lower Limit Surveillance",
+      "upperLimitTrigger": "Upper Limit Trigger Value",
+      "upperLimitRestore": "Upper Limit Recovery Value",
+      "lowerLimitTrigger": "Lower Limit Trigger Value",
+      "lowerLimitRestore": "Lower Limit Recovery Value",
       "upperLimitMessage": "Upper Limit Alert Message",
       "lowerLimitMessage": "Lower Limit Alert Message",
-      "messageTitle": "Upper/Lower Limit Alert Messages (Common)"
+      "messageTitle": "Upper/Lower Limit Alert Message (Common)"
     },
     "schedule": {
       "title": "Schedule Monitoring Settings",
-      "inTimeAction": "In-Time Control",
-      "endTimeAction": "End-Time Control",
+      "inTimeAction": "In-Time Control Detail",
+      "endTimeAction": "End-Time Control Detail",
       "continuousLimitTime": "Continuous Control Limit Time",
       "minute": "min",
       "controlCycle": "Control Cycle"
@@ -115,12 +117,12 @@
       "title": "Cycle Monitoring Settings",
       "cyclePattern": "Cycle Pattern",
       "selectPattern": "Select a pattern",
-      "monitoringTime": "Monitoring Time",
+      "monitoringTime": "Surveillance Time",
       "editNote": "※ Edit here to overwrite the setup row of the corresponding pattern"
     }
   },
   "validation": {
-    "numericFormat": "Max 6 integer digits and 4 decimal digits allowed",
+    "numericFormat": "Please enter a value with up to 9 digits in the integer part and up to 4 digits in the decimal part",
     "message": {
       "maxLength": "Must be {{max}} characters or less",
       "prohibitChar": "Contains prohibited characters"
@@ -134,9 +136,9 @@
     "analog": {
       "atLeastOnePair": "At least one limit pair (upper or lower) is required",
       "pairRequired": "Both trigger and restore values are required",
-      "upperTriggerGtRestore": "Upper trigger must be > upper restore",
-      "lowerTriggerLtRestore": "Lower trigger must be < lower restore",
-      "upperRestoreGeLowerRestore": "Upper restore must be ≥ lower restore"
+      "upperTriggerGtRestore": "Upper trigger must be greater than upper restore",
+      "lowerTriggerLtRestore": "Lower trigger must be less than lower restore",
+      "upperRestoreGeLowerRestore": "Upper restore must be greater than or equal to lower restore"
     },
     "schedule": {
       "atLeastOneAction": "At least one control action is required"

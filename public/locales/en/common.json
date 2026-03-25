@@ -196,10 +196,22 @@
       "surveillanceTermInfo": "Surveillance Term Info",
       "surveillanceTermControlSetting": "Surveillance Control Setting",
       "surveillanceInfoSetting": "Surveillance Setting",
-      "surveillanceInfoSettingTypeDemand": "Demand Surveillance Setting",
-      "surveillanceInfoSettingTypeSchedule": "Schedule Surveillance Setting",
-      "surveillanceInfoSettingTypeCycle": "Cycle Surveillance Setting",
-      "surveillanceInfoSettingAnalog": "Analog Input Surveillance Setting"
+      "surveillanceInfoSettingAnalog": {
+        "normal": "Normal Period Setting for Upper/Lower Limit Surveillance",
+        "special": "Special Period Setting for Upper/Lower Limit Surveillance"
+      },
+      "surveillanceInfoSettingTypeDemand": {
+        "normal": "Normal Period Setting for Demand Surveillance",
+        "special": "Special Period Setting for Demand Surveillance"
+      },
+      "surveillanceInfoSettingTypeCycle": {
+        "normal": "Normal Period Setting for Cycle Surveillance",
+        "special": "Special Period Setting for Cycle Surveillance"
+      },
+      "surveillanceInfoSettingTypeSchedule": {
+        "normal": "Normal Period Setting for Schedule Surveillance",
+        "special": "Special Period Setting for Schedule Surveillance"
+      }
     }
   },
   "title": {
@@ -281,10 +293,22 @@
         "PiNormalPeriod": "Normal Period Demand Surveillance Control Setting",
         "PiSpecialPeriod": "Special Period Demand Surveillance Control Setting"
       },
-      "surveillanceInfoSettingTypeDemand": "Demand Surveillance Setting",
-      "surveillanceInfoSettingTypeSchedule": "Schedule Surveillance Setting",
-      "surveillanceInfoSettingTypeCycle": "Cycle Surveillance Setting",
-      "surveillanceInfoSettingAnalog": "Analog Input Surveillance Setting"
+      "surveillanceInfoSettingTypeDemand": {
+        "normal": "Normal Period Setting for Demand Surveillance",
+        "special": "Special Period Setting for Demand Surveillance"
+      },
+      "surveillanceInfoSettingTypeSchedule": {
+        "normal": "Normal Period Setting for Schedule Surveillance",
+        "special": "Special Period Setting for Schedule Surveillance"
+      },
+      "surveillanceInfoSettingTypeCycle": {
+        "normal": "Normal Period Setting for Cycle Surveillance",
+        "special": "Special Period Setting for Cycle Surveillance"
+      },
+      "surveillanceInfoSettingAnalog": {
+        "normal": "Normal Period Setting for Upper/Lower Limit Surveillance",
+        "special": "Special Period Setting for Upper/Lower Limit Surveillance"
+      }
     }
   },
   "header": {
@@ -446,15 +470,7 @@
   "checkboxTree": {
     "sub": "Sub"
   },
-  "weekdays": [
-    "Sun",
-    "Mon",
-    "Tue",
-    "Wed",
-    "Thu",
-    "Fri",
-    "Sat"
-  ],
+  "weekdays": ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"],
   "chart": {
     "loadingData": "Loading Data..."
   },

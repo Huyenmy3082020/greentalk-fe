@@ -165,7 +165,7 @@ export const OAnalogSettingPanel = ({ selectedRow }: OAnalogSettingPanelProps) =
 
       {/* Time */}
       <div className="flex flex-col gap-y-4">
-        <Subtitle1 className="font-bold text-slate-800">{t("panel.applyTime")}</Subtitle1>
+        <Subtitle1 className="font-bold text-slate-800">{t("panel.titleTime")}</Subtitle1>
         <div className="flex flex-col gap-y-4">
           <div className="flex flex-col gap-y-2">
             <Body2 className="font-bold text-slate-800">{t("time.start")}</Body2>
@@ -229,7 +229,7 @@ export const OAnalogSettingPanel = ({ selectedRow }: OAnalogSettingPanelProps) =
       </div>
 
       {/* Limits */}
-      <MAnalogFormFields control={control} layout="panel" />
+      <MAnalogFormFields control={control} layout="panel" title={t("panel.analog.title2")} />
 
       <div className="flex justify-end mt-2 gap-2">
         {selectedRow && (

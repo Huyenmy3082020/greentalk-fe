@@ -42,17 +42,17 @@
     "time": "Thời gian",
     "checkbox": "Chọn",
     "demand": {
-      "targetValue": "Mục tiêu",
-      "noteLight": "Chú ý (nhẹ)",
-      "noteHeavy": "Chú ý (nặng)",
-      "alertLight": "Cảnh báo (nhẹ)",
-      "alertHeavy": "Cảnh báo (nặng)"
+      "targetValue": "Giá trị mục tiêu",
+      "noteLight": "Chú ý Giá trị phát sinh/phục hồi",
+      "noteHeavy": "Cần lưu ý Giá trị phát sinh/phục hồi",
+      "alertLight": "Cảnh báo nhẹ Giá trị phát sinh/phục hồi",
+      "alertHeavy": "Cảnh báo nghiêm trọng Giá trị phát sinh/phục hồi"
     },
     "analog": {
-      "upperLimitTrigger": "Ngưỡng trên phát sinh",
-      "upperLimitRestore": "Ngưỡng trên phục hồi",
-      "lowerLimitTrigger": "Ngưỡng dưới phát sinh",
-      "lowerLimitRestore": "Ngưỡng dưới phục hồi"
+      "upperLimitTrigger": "Giá trị phát sinh ngưỡng trên",
+      "upperLimitRestore": "Giá trị phục hồi ngưỡng trên",
+      "lowerLimitTrigger": "Giá trị phát sinh ngưỡng dưới",
+      "lowerLimitRestore": "Giá trị phục hồi ngưỡng dưới"
     },
     "schedule": {
       "inTimeAction": "Nội dung điều khiển\ntrong thời gian",
@@ -68,7 +68,8 @@
     }
   },
   "panel": {
-    "applyTime": "Thời gian áp dụng",
+    "applyTime": "Thời điểm áp dụng",
+    "titleTime": "Thời điểm",
     "demand": {
       "title": "Cài đặt giám sát nhu cầu",
       "targetValue": "Giá trị mục tiêu",
@@ -79,29 +80,30 @@
       "trigger": "Phát sinh",
       "restore": "Phục hồi",
       "message": "Tin nhắn",
-      "noteLightTrigger": "Chú ý (nhẹ) phát sinh",
-      "noteLightRestore": "Chú ý (nhẹ) phục hồi",
-      "noteHeavyTrigger": "Chú ý (nặng) phát sinh",
-      "noteHeavyRestore": "Chú ý (nặng) phục hồi",
-      "alertLightTrigger": "Cảnh báo (nhẹ) phát sinh",
-      "alertLightRestore": "Cảnh báo (nhẹ) phục hồi",
-      "alertHeavyTrigger": "Cảnh báo (nặng) phát sinh",
-      "alertHeavyRestore": "Cảnh báo (nặng) phục hồi",
-      "noteLightMessage": "Tin nhắn chú ý nhẹ",
-      "noteHeavyMessage": "Tin nhắn chú ý nặng",
-      "alertLightMessage": "Tin nhắn cảnh báo nhẹ",
-      "alertHeavyMessage": "Tin nhắn cảnh báo nặng",
-      "messageTitle": "Tin nhắn chú ý & cảnh báo (chung)"
+      "noteLightTrigger": "Giá trị phát sinh cảnh báo Chú ý",
+      "noteLightRestore": "Giá trị phục hồi cảnh báo Chú ý",
+      "noteHeavyTrigger": "Giá trị phát sinh cảnh báo Cần lưu ý",
+      "noteHeavyRestore": "Giá trị phục hồi cảnh báo Cần lưu ý",
+      "alertLightTrigger": "Giá trị phát sinh Cảnh báo nhẹ",
+      "alertLightRestore": "Giá trị phục hồi Cảnh báo nhẹ",
+      "alertHeavyTrigger": "Giá trị phát sinh Cảnh báo nghiêm trọng",
+      "alertHeavyRestore": "Giá trị phục hồi Cảnh báo nghiêm trọng",
+      "noteLightMessage": "Thông báo khi xảy ra cảnh báo Chú ý",
+      "noteHeavyMessage": "Thông báo khi xảy ra cảnh báo cần lưu ý",
+      "alertLightMessage": "Thông báo khi xảy ra cảnh báo nhẹ",
+      "alertHeavyMessage": "Thông báo khi xảy ra cảnh báo nghiêm trọng",
+      "messageTitle": "Thông báo khi xảy ra cảnh báo (dùng chung)"
     },
     "analog": {
       "title": "Cài đặt giới hạn trên/dưới",
-      "upperLimitTrigger": "Giá trị phát sinh giới hạn trên",
-      "upperLimitRestore": "Giá trị phục hồi giới hạn trên",
-      "lowerLimitTrigger": "Giá trị phát sinh giới hạn dưới",
-      "lowerLimitRestore": "Giá trị phục hồi giới hạn dưới",
-      "upperLimitMessage": "Tin nhắn phát sinh giới hạn trên",
-      "lowerLimitMessage": "Tin nhắn phát sinh giới hạn dưới",
-      "messageTitle": "Tin nhắn phát sinh giới hạn trên/dưới (chung)"
+      "title2": "Giám sát ngưỡng trên/dưới",
+      "upperLimitTrigger": "Giá trị phát sinh ngưỡng trên",
+      "upperLimitRestore": "Giá trị phục hồi ngưỡng trên",
+      "lowerLimitTrigger": "Giá trị phát sinh ngưỡng dưới",
+      "lowerLimitRestore": "Giá trị phục hồi ngưỡng dưới",
+      "upperLimitMessage": "Thông báo khi vượt ngưỡng trên",
+      "lowerLimitMessage": "Thông báo khi vượt ngưỡng dưới",
+      "messageTitle": "Thông báo khi vượt ngưỡng trên/dưới (dùng chung)"
     },
     "schedule": {
       "title": "Cài đặt giám sát lịch trình",
@@ -120,7 +122,7 @@
     }
   },
   "validation": {
-    "numericFormat": "Tối đa 6 chữ số nguyên và 4 chữ số thập phân",
+    "numericFormat": "Vui lòng nhập giá trị với phần nguyên tối đa 9 chữ số và phần thập phân tối đa 4 chữ số",
     "message": {
       "maxLength": "Không được vượt quá {{max}} ký tự",
       "prohibitChar": "Chứa ký tự không được phép"
@@ -134,9 +136,9 @@
     "analog": {
       "atLeastOnePair": "Phải nhập ít nhất một cặp giới hạn (trên hoặc dưới)",
       "pairRequired": "Cần nhập cả giá trị phát sinh và phục hồi",
-      "upperTriggerGtRestore": "Ngưỡng trên phát sinh phải > ngưỡng trên phục hồi",
-      "lowerTriggerLtRestore": "Ngưỡng dưới phát sinh phải < ngưỡng dưới phục hồi",
-      "upperRestoreGeLowerRestore": "Phục hồi giới hạn trên phải ≥ phục hồi giới hạn dưới"
+      "upperTriggerGtRestore": "Ngưỡng trên phát sinh phải lớn hơn ngưỡng trên phục hồi",
+      "lowerTriggerLtRestore": "Ngưỡng dưới phát sinh phải nhỏ hơn ngưỡng dưới phục hồi",
+      "upperRestoreGeLowerRestore": "Phục hồi giới hạn trên phải lớn hơn hoặc bằng phục hồi giới hạn dưới"
     },
     "schedule": {
       "atLeastOneAction": "Phải có ít nhất một hành động điều khiển"

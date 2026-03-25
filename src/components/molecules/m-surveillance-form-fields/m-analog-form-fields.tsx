@@ -13,6 +13,7 @@ interface MAnalogFormFieldsProps {
   control: Control<AnalogFormData>;
   valueUnit?: string;
   layout?: FormLayout;
+  title?: string;
 }
 
 /**
@@ -25,6 +26,7 @@ export const MAnalogFormFields = ({
   control,
   valueUnit = "",
   layout = "panel",
+  title,
 }: MAnalogFormFieldsProps) => {
   const { t } = useTranslation("surveillance-info-setting");
 
@@ -38,7 +40,7 @@ export const MAnalogFormFields = ({
      */
     return (
       <div className="flex flex-col gap-y-4">
-        <Subtitle1 className="font-bold text-slate-800">{t("panel.analog.title")}</Subtitle1>
+        <Subtitle1 className="font-bold text-slate-800">{title}</Subtitle1>
 
         <div className="grid grid-cols-2 gap-4">
           {/* Row 1: Triggers */}
@@ -140,7 +142,7 @@ export const MAnalogFormFields = ({
   /* Panel layout: vertical single-column */
   return (
     <div className="flex flex-col gap-y-4">
-      <Subtitle1 className="font-bold text-slate-800">{t("panel.analog.title")}</Subtitle1>
+      <Subtitle1 className="font-bold text-slate-800">{title}</Subtitle1>
       <div className="flex flex-col gap-y-4">
         <Controller
           name="upperLimitTrigger"

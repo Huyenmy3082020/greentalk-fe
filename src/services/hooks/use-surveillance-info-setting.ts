@@ -15,14 +15,15 @@ import { notification } from "@/lib/notification";
 import { surveillanceInfoSettingService } from "@/services/api/surveillance-info-setting.service";
 
 export const useSurveillanceInfoSettingQuery = (params: GetInfoSettingParams) => {
+  const apiParams = { ...params, type: params.suType ?? params.type };
   return useQuery<SurveillanceInfoSettingResponse, AxiosError>({
-    queryKey: QUERY_KEYS.SURVEILLANCE_INFO_SETTING.get(params),
+    queryKey: QUERY_KEYS.SURVEILLANCE_INFO_SETTING.get(apiParams),
     queryFn: async () => {
       try {
-        return await surveillanceInfoSettingService.getInfoSetting(params);
+        // throw new Error("Test Mock Data");
+        return await surveillanceInfoSettingService.getInfoSetting(apiParams);
       } catch (error) {
         console.warn("API Error, falling back to mock data", error);
-        // Cycle through point types based on pointId to allow testing all UIs
         // 0: Cycle, 1: Demand, 2: Analog, 3: Schedule
         const numericId = Number(params.pointId) || 0;
         const mockType = (numericId %

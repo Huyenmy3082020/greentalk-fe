@@ -2,12 +2,12 @@
   "status": 200,
   "error": null,
   "invalidField": null,
-  "timestamp": "2026-03-24 16:39:26.882",
+  "timestamp": "2026-03-25 17:04:32.449",
   "message": "Thành công",
   "data": {
-    "pointId": 18,
-    "pointType": "Pi",
-    "surveillancePointType": "1",
+    "pointId": 14,
+    "pointType": "Do",
+    "surveillancePointType": "0",
     "startDate": null,
     "startMm": null,
     "startDd": null,
@@ -24,14 +24,14 @@
     "demandAi": null,
     "periodSurveillanceType": null,
     "type": null,
-    "workWeek": ["1", "2", "3", "4", "5"],
-    "unworkWeek": ["0", "6"],
+    "workWeek": ["0", "1", "2", "3", "4", "5", "6"],
+    "unworkWeek": [],
     "workScheduleCheck": null,
     "unworkScheduleCheck": null,
-    "demandMessageNoteLevelLight": "軽注意報発生",
-    "demandMessageNoteLevelHeavy": "重注意報発生",
-    "demandMessageAlertLevelLight": "軽警報発生",
-    "demandMessageAlertLevelHeavy": "重警報発生",
+    "demandMessageNoteLevelLight": null,
+    "demandMessageNoteLevelHeavy": null,
+    "demandMessageAlertLevelLight": null,
+    "demandMessageAlertLevelHeavy": null,
     "analogMessageAlertUpper": null,
     "analogMessageAlertLower": null,
     "messageMaxLength": null,
@@ -108,46 +108,46 @@
       },
       {
         "id": 9,
-        "selectValue": ["1,30,-,-,-,"],
-        "selectName": "sss",
+        "selectValue": ["1,60,-,-,-,"],
+        "selectName": "Hang Test 60p",
         "selected": null
       },
       {
         "id": 10,
         "selectValue": ["1,30,-,-,-,"],
-        "selectName": "ádas",
+        "selectName": "Hang Test 30p",
         "selected": null
       }
     ],
-    "wordingPageTitlePointName": "SP4",
+    "wordingPageTitlePointName": "テストDo2",
     "workScheduleList": [
       {
-        "periodId": "33,",
+        "periodId": "214,",
         "hour": "00",
         "minute": "00",
-        "secondHour": "24",
+        "secondHour": "06",
         "secondMinute": "00",
-        "state": "1000,800/790,850/820,900/870,950/920,",
+        "state": ",2,サイクルパターン2,1,2,ON,ON,5,2,サイクルパターン2,2,2,ON,ON,5,2,サイクルパターン2,3,2,ON,ON,5,2,サイクルパターン2,4,2,ON,ON,5,2,サイクルパターン2,5,2,ON,ON,5,2,サイクルパターン2,6,2,ON,ON,5,2,サイクルパターン2,7,2,ON,ON,5,2,サイクルパターン2,8,2,ON,ON,5,2,サイクルパターン2,9,2,ON,ON,5,2,サイクルパターン2,10,2,ON,ON,5,2,サイクルパターン2,11,2,ON,ON,5,2,サイクルパターン2,12,2,ON,ON,5,2,サイクルパターン2,13,2,ON,ON,5,2,サイクルパターン2,14,2,ON,ON,5,2,サイクルパターン2,15,2,ON,ON,5,2,サイクルパターン2,16,2,ON,ON,5,2,サイクルパターン2,17,2,ON,ON,5,2,サイクルパターン2,18,2,ON,ON,5,2,サイクルパターン2,19,2,ON,ON,5,2,サイクルパターン2,20,2,ON,ON,5,2,サイクルパターン2,21,2,ON,ON,5,2,サイクルパターン2,22,2,ON,ON,5,2,サイクルパターン2,23,2,ON,ON,5,2,サイクルパターン2,24,2,ON,ON,5,2,サイクルパターン2,25,2,ON,ON,5,2,サイクルパターン2,26,2,ON,ON,5,2,サイクルパターン2,27,2,ON,ON,5,2,サイクルパターン2,28,2,ON,ON,5,2,サイクルパターン2,29,2,ON,ON,5,2,サイクルパターン2,30,2,ON,ON,5,",
         "color": "",
-        "desiredValue": "1000",
-        "alertValueOfNoteLevelLight": "800",
-        "restoreValueOfNoteLevelLight": "790",
-        "alertValueOfNoteLevelHeavy": "850",
-        "restoreValueOfNoteLevelHeavy": "820",
-        "alertValueOfAlertLevelLight": "900",
-        "restoreValueOfAlertLevelLight": "870",
-        "alertValueOfAlertLevelHeavy": "950",
-        "restoreValueOfAlertLevelHeavy": "920",
+        "desiredValue": "-",
+        "alertValueOfNoteLevelLight": "",
+        "restoreValueOfNoteLevelLight": "",
+        "alertValueOfNoteLevelHeavy": "",
+        "restoreValueOfNoteLevelHeavy": "",
+        "alertValueOfAlertLevelLight": "",
+        "restoreValueOfAlertLevelLight": "",
+        "alertValueOfAlertLevelHeavy": "",
+        "restoreValueOfAlertLevelHeavy": "",
         "alertValueUpper": "-",
         "restoreValueUpper": "-",
         "alertValueLower": "-",
         "restoreValueLower": "-",
-        "controlStatus": "",
-        "controlEndStatus": "",
+        "controlStatus": "ON",
+        "controlEndStatus": "ON",
         "analogValue": "",
         "analogEnumString": "",
         "analogValueEnd": "",
-        "controlLimitTime": "",
+        "controlLimitTime": "5",
         "cyclePatternId": "",
         "cycleSurveillanceTime": "",
         "cycleSurveillanceOrder": "",
@@ -161,7 +161,275 @@
         "disabled": "",
         "type": "",
         "pointType": "",
-        "cyclePatternControlList": null
+        "cyclePatternControlList": [
+          {
+            "cyclePatternTime": "2",
+            "controlFor": "ON",
+            "controlEnd": "ON",
+            "limitTime": "5",
+            "limitTimeString": "5分"
+          },
+          {
+            "cyclePatternTime": "2",
+            "controlFor": "ON",
+            "controlEnd": "ON",
+            "limitTime": "5",
+            "limitTimeString": "5分"
+          },
+          {
+            "cyclePatternTime": "2",
+            "controlFor": "ON",
+            "controlEnd": "ON",
+            "limitTime": "5",
+            "limitTimeString": "5分"
+          },
+          {
+            "cyclePatternTime": "2",
+            "controlFor": "ON",
+            "controlEnd": "ON",
+            "limitTime": "5",
+            "limitTimeString": "5分"
+          },
+          {
+            "cyclePatternTime": "2",
+            "controlFor": "ON",
+            "controlEnd": "ON",
+            "limitTime": "5",
+            "limitTimeString": "5分"
+          },
+          {
+            "cyclePatternTime": "2",
+            "controlFor": "ON",
+            "controlEnd": "ON",
+            "limitTime": "5",
+            "limitTimeString": "5分"
+          },
+          {
+            "cyclePatternTime": "2",
+            "controlFor": "ON",
+            "controlEnd": "ON",
+            "limitTime": "5",
+            "limitTimeString": "5分"
+          },
+          {
+            "cyclePatternTime": "2",
+            "controlFor": "ON",
+            "controlEnd": "ON",
+            "limitTime": "5",
+            "limitTimeString": "5分"
+          },
+          {
+            "cyclePatternTime": "2",
+            "controlFor": "ON",
+            "controlEnd": "ON",
+            "limitTime": "5",
+            "limitTimeString": "5分"
+          },
+          {
+            "cyclePatternTime": "2",
+            "controlFor": "ON",
+            "controlEnd": "ON",
+            "limitTime": "5",
+            "limitTimeString": "5分"
+          },
+          {
+            "cyclePatternTime": "2",
+            "controlFor": "ON",
+            "controlEnd": "ON",
+            "limitTime": "5",
+            "limitTimeString": "5分"
+          },
+          {
+            "cyclePatternTime": "2",
+            "controlFor": "ON",
+            "controlEnd": "ON",
+            "limitTime": "5",
+            "limitTimeString": "5分"
+          },
+          {
+            "cyclePatternTime": "2",
+            "controlFor": "ON",
+            "controlEnd": "ON",
+            "limitTime": "5",
+            "limitTimeString": "5分"
+          },
+          {
+            "cyclePatternTime": "2",
+            "controlFor": "ON",
+            "controlEnd": "ON",
+            "limitTime": "5",
+            "limitTimeString": "5分"
+          },
+          {
+            "cyclePatternTime": "2",
+            "controlFor": "ON",
+            "controlEnd": "ON",
+            "limitTime": "5",
+            "limitTimeString": "5分"
+          },
+          {
+            "cyclePatternTime": "2",
+            "controlFor": "ON",
+            "controlEnd": "ON",
+            "limitTime": "5",
+            "limitTimeString": "5分"
+          },
+          {
+            "cyclePatternTime": "2",
+            "controlFor": "ON",
+            "controlEnd": "ON",
+            "limitTime": "5",
+            "limitTimeString": "5分"
+          },
+          {
+            "cyclePatternTime": "2",
+            "controlFor": "ON",
+            "controlEnd": "ON",
+            "limitTime": "5",
+            "limitTimeString": "5分"
+          },
+          {
+            "cyclePatternTime": "2",
+            "controlFor": "ON",
+            "controlEnd": "ON",
+            "limitTime": "5",
+            "limitTimeString": "5分"
+          },
+          {
+            "cyclePatternTime": "2",
+            "controlFor": "ON",
+            "controlEnd": "ON",
+            "limitTime": "5",
+            "limitTimeString": "5分"
+          },
+          {
+            "cyclePatternTime": "2",
+            "controlFor": "ON",
+            "controlEnd": "ON",
+            "limitTime": "5",
+            "limitTimeString": "5分"
+          },
+          {
+            "cyclePatternTime": "2",
+            "controlFor": "ON",
+            "controlEnd": "ON",
+            "limitTime": "5",
+            "limitTimeString": "5分"
+          },
+          {
+            "cyclePatternTime": "2",
+            "controlFor": "ON",
+            "controlEnd": "ON",
+            "limitTime": "5",
+            "limitTimeString": "5分"
+          },
+          {
+            "cyclePatternTime": "2",
+            "controlFor": "ON",
+            "controlEnd": "ON",
+            "limitTime": "5",
+            "limitTimeString": "5分"
+          },
+          {
+            "cyclePatternTime": "2",
+            "controlFor": "ON",
+            "controlEnd": "ON",
+            "limitTime": "5",
+            "limitTimeString": "5分"
+          },
+          {
+            "cyclePatternTime": "2",
+            "controlFor": "ON",
+            "controlEnd": "ON",
+            "limitTime": "5",
+            "limitTimeString": "5分"
+          },
+          {
+            "cyclePatternTime": "2",
+            "controlFor": "ON",
+            "controlEnd": "ON",
+            "limitTime": "5",
+            "limitTimeString": "5分"
+          },
+          {
+            "cyclePatternTime": "2",
+            "controlFor": "ON",
+            "controlEnd": "ON",
+            "limitTime": "5",
+            "limitTimeString": "5分"
+          },
+          {
+            "cyclePatternTime": "2",
+            "controlFor": "ON",
+            "controlEnd": "ON",
+            "limitTime": "5",
+            "limitTimeString": "5分"
+          },
+          {
+            "cyclePatternTime": "2",
+            "controlFor": "ON",
+            "controlEnd": "ON",
+            "limitTime": "5",
+            "limitTimeString": "5分"
+          }
+        ]
+      },
+      {
+        "periodId": "234,",
+        "hour": "06",
+        "minute": "00",
+        "secondHour": "23",
+        "secondMinute": "00",
+        "state": ",1,サイクルパターン1,1,10,ON,ON,4,1,サイクルパターン1,2,20,ON,ON,4,",
+        "color": "",
+        "desiredValue": "-",
+        "alertValueOfNoteLevelLight": "",
+        "restoreValueOfNoteLevelLight": "",
+        "alertValueOfNoteLevelHeavy": "",
+        "restoreValueOfNoteLevelHeavy": "",
+        "alertValueOfAlertLevelLight": "",
+        "restoreValueOfAlertLevelLight": "",
+        "alertValueOfAlertLevelHeavy": "",
+        "restoreValueOfAlertLevelHeavy": "",
+        "alertValueUpper": "-",
+        "restoreValueUpper": "-",
+        "alertValueLower": "-",
+        "restoreValueLower": "-",
+        "controlStatus": "ON",
+        "controlEndStatus": "ON",
+        "analogValue": "",
+        "analogEnumString": "",
+        "analogValueEnd": "",
+        "controlLimitTime": "4",
+        "cyclePatternId": "",
+        "cycleSurveillanceTime": "",
+        "cycleSurveillanceOrder": "",
+        "analogEnumEndString": "",
+        "messageAtNoteLevelLight": "",
+        "messageAtNoteLevelHeavy": "",
+        "messageAtAlertLevelLight": "",
+        "messageAtAlertLevelHeavy": "",
+        "alertValue": "",
+        "restoreValue": "",
+        "disabled": "",
+        "type": "",
+        "pointType": "",
+        "cyclePatternControlList": [
+          {
+            "cyclePatternTime": "10",
+            "controlFor": "ON",
+            "controlEnd": "ON",
+            "limitTime": "4",
+            "limitTimeString": "4分"
+          },
+          {
+            "cyclePatternTime": "20",
+            "controlFor": "ON",
+            "controlEnd": "ON",
+            "limitTime": "4",
+            "limitTimeString": "4分"
+          }
+        ]
       }
     ],
     "unworkScheduleList": []

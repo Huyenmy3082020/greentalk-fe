@@ -71,7 +71,8 @@ export const OSurveillanceInfoSetting = () => {
     endMM: searchParams[0].get("endMM") || undefined,
     endDD: searchParams[0].get("endDD") || undefined,
     demandUnitId: searchParams[0].get("demandUnitId") || undefined,
-    type: searchParams[0].get("type") || undefined,
+    type: searchParams[0].get("suType") || undefined,
+    // suType: searchParams[0].get("suType") || undefined,
   };
 
   return (

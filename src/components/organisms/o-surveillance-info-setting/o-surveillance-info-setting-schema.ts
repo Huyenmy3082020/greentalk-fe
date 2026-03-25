@@ -190,12 +190,14 @@ export type AnalogFormData = z.infer<ReturnType<typeof analogFormSchema>>;
 
 // ─── SCHEDULE Schema ───────────────────────────────────────────
 
-export const scheduleFormSchema = (t: TFunction) =>
-  z
+export const scheduleFormSchema = (t: TFunction, pointType?: string) => {
+  const actionSchema = pointType === "Do" ? z.string() : numericString(t);
+
+  return z
     .object({
       ...baseTimeFields,
-      inTimeAction: z.string(),
-      endTimeAction: z.string(),
+      inTimeAction: actionSchema,
+      endTimeAction: actionSchema,
       continuousLimitTime: z.string().min(1),
     })
     .superRefine((data, ctx) => {
@@ -208,18 +210,21 @@ export const scheduleFormSchema = (t: TFunction) =>
         });
       }
     });
+};
 
 export type ScheduleFormData = z.infer<ReturnType<typeof scheduleFormSchema>>;
 
 // ─── CYCLE Schema ──────────────────────────────────────────────
 
-export const cycleFormSchema = (t: TFunction) =>
-  z
+export const cycleFormSchema = (t: TFunction, pointType?: string) => {
+  const actionSchema = pointType === "Do" ? z.string() : numericString(t);
+
+  return z
     .object({
       ...baseTimeFields,
       cyclePatternId: z.string().min(1, { message: t("validation.cycle.patternRequired") }),
-      inTimeAction: z.string(),
-      endTimeAction: z.string(),
+      inTimeAction: actionSchema,
+      endTimeAction: actionSchema,
       continuousLimitTime: z.string().min(1),
     })
     .superRefine((data, ctx) => {
@@ -232,5 +237,6 @@ export const cycleFormSchema = (t: TFunction) =>
         });
       }
     });
+};
 
 export type CycleFormData = z.infer<ReturnType<typeof cycleFormSchema>>;
