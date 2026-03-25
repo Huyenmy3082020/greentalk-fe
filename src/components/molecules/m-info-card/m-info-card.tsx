@@ -23,7 +23,7 @@ import { cn } from "@/lib/utils";
       <H6 className={titleClassName}>{title}</H6>
       <div
         className={cn(
-          "flex flex-1 flex-col gap-3 rounded-2xl border-0 bg-white p-4 min-h-[320px]",
+          "flex flex-1 flex-col gap-3 rounded-2xl border-0 bg-white p-4 min-h-[200px]",
           cardClassName,
         )}
       >

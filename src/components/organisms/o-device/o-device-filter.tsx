@@ -24,14 +24,6 @@ export const DeviceFilter: React.FC<DeviceFilterProps> = ({
   const { t } = useTranslation("device");
   const { data: makers } = useDeviceMakerListQuery();
 
-  const [draftFilter, setDraftFilter] = React.useState<DeviceFilterQuery>(filter);
-
-  React.useEffect(() => {
-    if (open) {
-      setDraftFilter(filter);
-    }
-  }, [open, filter]);
-
   const makerOptions: ASelectOption[] = React.useMemo(
     () =>
       makers?.map((item) => ({
@@ -42,12 +34,12 @@ export const DeviceFilter: React.FC<DeviceFilterProps> = ({
   );
 
   const handleReset = () => {
-    setDraftFilter({
-      ...draftFilter,
+    onFilter({
+      ...filter,
       deviceMakerId: [],
     });
     onFilter({
-      ...draftFilter,
+      ...filter,
       deviceMakerId: [],
     });
   };
@@ -62,14 +54,16 @@ export const DeviceFilter: React.FC<DeviceFilterProps> = ({
       <AMultiSelect
         id="deviceMakerName"
         label={t("makerName")}
-        options={makerOptions}
-        selected={(draftFilter.deviceMakerId ?? []).map(String)}
-        onChange={(selected: string[]) =>
+        placeholder={t("makerName")}
+        selected={filter.deviceMakerId.map(String)}
+        onChange={(selected) => {
+          const deviceMakerId = selected.map(Number);
           onFilter({
-            ...draftFilter,
-            deviceMakerId: selected.map((id) => Number(id)),
-          })
-        }
+            ...filter,
+            deviceMakerId,
+          });
+        }}
+        options={makerOptions}
         maxDisplayed={100}
         className="col-span-2 w-full"
       />
