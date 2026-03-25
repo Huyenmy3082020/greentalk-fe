@@ -20,6 +20,7 @@ interface ODeviceToolbarActionsProps {
   onClickDelete?: () => void;
   setRowsAction: (rowsAction: ATableRowsAction<Device>) => void;
   isLoading?: boolean;
+  canViewDeviceView: boolean;
 }
 
 export const ODeviceToolbarActions = ({
@@ -30,6 +31,7 @@ export const ODeviceToolbarActions = ({
   setFilter,
   onClickCreate,
   setRowsAction,
+  canViewDeviceView,
 }: ODeviceToolbarActionsProps) => {
   const queryClient = useQueryClient();
   const { t } = useTranslation("device");
@@ -84,7 +86,7 @@ export const ODeviceToolbarActions = ({
         />
 
         <AButtonFilter open={openFilter} onClick={() => onOpenFilter(!openFilter)} />
-        <AButtonCreate onClick={onClickCreate} />
+        <AButtonCreate onClick={onClickCreate} disabled={!canViewDeviceView} />
       </div>
     </div>
   );

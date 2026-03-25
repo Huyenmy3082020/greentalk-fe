@@ -14,28 +14,31 @@ import { ROUTES, serializeUrl, TABLE_CONFIG } from "@/lib/configs";
 interface GetODeviceTableColumnProps {
   t: TFunction;
   setRowsAction: (rowsAction: ATableRowsAction<Device>) => void;
+  canViewDeviceView: boolean;
 }
-
 export function getODeviceTableColumn({
   t,
   setRowsAction,
+  canViewDeviceView,
 }: GetODeviceTableColumnProps): ColumnDef<Device>[] {
   return [
     {
       id: "select",
       header: ({ table }) => (
         <ACheckbox
+          disabled={!canViewDeviceView}
           checked={
             table.getIsAllPageRowsSelected() ||
             (table.getIsSomePageRowsSelected() && "indeterminate")
           }
           onCheckedChange={(value) => table.toggleAllPageRowsSelected(!!value)}
           aria-label="Select all"
-          className="translate-y-0.5 size-5 border-[1.5px]"
+          className="translate-y-0.5 size-5 border-[1.5px] "
         />
       ),
       cell: ({ row }) => (
         <ACheckbox
+          disabled={!canViewDeviceView}
           checked={row.getIsSelected()}
           onCheckedChange={(value) => row.toggleSelected(!!value)}
           aria-label="Select row"
@@ -60,16 +63,20 @@ export function getODeviceTableColumn({
       header: ({ column }) => <ATableColumnHeader column={column} label={t("deviceName")} />,
       cell: ({ row }) => {
         const { deviceId, deviceName } = row.original;
+
         return (
-          <div className="flex justify-between items-center gap-2">
-            <Body2 className="truncate">{deviceName}</Body2>
-            <Link
-              to={serializeUrl(ROUTES.DASHBOARD.UTILITY.DEVICE_EDIT, {
-                did: String(deviceId),
-              })}
-            >
-              <SquarePenIcon className="size-5 text-primary" />
-            </Link>
+          <div className="flex items-center gap-4">
+            <Body2 className="truncate flex-1">{deviceName}</Body2>
+
+            {canViewDeviceView && (
+              <Link
+                to={serializeUrl(ROUTES.DASHBOARD.UTILITY.DEVICE_EDIT, {
+                  did: String(deviceId),
+                })}
+              >
+                <SquarePenIcon className="size-5 text-primary shrink-0" />
+              </Link>
+            )}
           </div>
         );
       },
@@ -95,17 +102,17 @@ export function getODeviceTableColumn({
       cell: ({ row }) => {
         return (
           <>
-            {" "}
             <Body2>{row.original.deviceProductName || TABLE_CONFIG.cellEmpty}</Body2>
             <Body2>
               {row.original.deviceModelNumber
                 ? `(${row.original.deviceModelNumber})`
-                : TABLE_CONFIG.cellEmpty}
+                : `(${TABLE_CONFIG.cellEmpty})`}
             </Body2>
           </>
         );
       },
     },
+
     {
       accessorKey: "deviceSetting",
       minSize: 400,
@@ -154,29 +161,34 @@ export function getODeviceTableColumn({
       header: ({ column }) => <ATableColumnHeader column={column} label={t("pointSettingSize")} />,
       cell: ({ row }) => <Body2>{row.original.pointSettingSize}</Body2>,
     },
-    {
-      id: "actions",
-      accessorKey: "actions",
-      header: () => null,
-      enableColumnFilter: false,
-      enableHiding: false,
-      maxSize: 64,
-      cell: ({ row }) => {
-        return (
-          <div className="flex items-center justify-end">
-            <AButton
-              variant="ghost"
-              size="icon-sm"
-              onClick={(e) => {
-                e.stopPropagation();
-                setRowsAction({ rows: [row], variant: "delete" });
-              }}
-            >
-              <Trash2Icon className="size-5 text-red-500" />
-            </AButton>
-          </div>
-        );
-      },
-    },
+
+    ...(canViewDeviceView
+      ? [
+          {
+            id: "actions",
+            accessorKey: "actions",
+            header: () => null,
+            enableColumnFilter: false,
+            enableHiding: false,
+            maxSize: 64,
+            cell: ({ row }) => {
+              return (
+                <div className="flex items-center justify-end">
+                  <AButton
+                    variant="ghost"
+                    size="icon-sm"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      setRowsAction({ rows: [row], variant: "delete" });
+                    }}
+                  >
+                    <Trash2Icon className="size-5 text-red-500" />
+                  </AButton>
+                </div>
+              );
+            },
+          } as ColumnDef<Device>,
+        ]
+      : []),
   ];
 }

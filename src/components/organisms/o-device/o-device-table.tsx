@@ -12,7 +12,9 @@ import type { ColumnDef } from "@tanstack/react-table";
 
 import { ATable, type ATableRowsAction } from "@/components/atoms/a-table";
 import { useTable } from "@/hooks";
+import { usePermission } from "@/hooks/use-permission";
 import { ROUTES } from "@/lib/configs";
+import { PERMISSIONS } from "@/lib/constants";
 import { notification } from "@/lib/notification";
 
 interface ODeviceTableProps {
@@ -25,11 +27,11 @@ export const ODeviceTable = ({ filter, setFilter, data, isLoading }: ODeviceTabl
   const { t } = useTranslation("device");
   const navigate = useNavigate();
   const [showFilter, setShowFilter] = React.useState(false);
-
+  const canViewDeviceView = usePermission(PERMISSIONS.DEVICE.VIEW);
   const [rowsAction, setRowsAction] = React.useState<ATableRowsAction<Device> | null>(null);
   const columns = React.useMemo<ColumnDef<Device>[]>(
-    () => getODeviceTableColumn({ t, setRowsAction }),
-    [t],
+    () => getODeviceTableColumn({ t, setRowsAction, canViewDeviceView }),
+    [t, setRowsAction, canViewDeviceView],
   );
 
   const { table } = useTable<Device>({
@@ -52,7 +54,6 @@ export const ODeviceTable = ({ filter, setFilter, data, isLoading }: ODeviceTabl
     }
     navigate(ROUTES.DASHBOARD.UTILITY.DEVICE_EDIT);
   };
-
   return (
     <>
       <ATable table={table} withPagination={false} isLoading={isLoading}>
@@ -65,6 +66,7 @@ export const ODeviceTable = ({ filter, setFilter, data, isLoading }: ODeviceTabl
           onClickCreate={handleNavigateCreate}
           isLoading={isLoading}
           setRowsAction={setRowsAction}
+          canViewDeviceView={canViewDeviceView}
         />
 
         <DeviceFilter
