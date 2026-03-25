@@ -101,24 +101,31 @@ export function ATable<TData>({
           <TableHeader className="[&_tr]:border-none sticky top-0 left-0 z-10">
             {table.getHeaderGroups().map((headerGroup) => (
               <TableRow key={headerGroup.id}>
-                {headerGroup.headers.map((header) => (
-                  <TableHead
-                    key={header.id}
-                    colSpan={header.colSpan}
-                    style={{
-                      ...getCommonPinningStyles({ column: header.column }),
-                      maxWidth: header.column.columnDef.maxSize,
-                    }}
-                    className={cn("bg-gray-100 px-4 border-b border-b-gray-100", {
-                      "bg-green-50 text-primary border-b border-b-primary/50 hover:bg-green-50 hover:text-primary [&_svg]:text-primary":
-                        !!header.column.getIsSorted(),
-                    })}
-                  >
-                    {header.isPlaceholder
-                      ? null
-                      : flexRender(header.column.columnDef.header, header.getContext())}
-                  </TableHead>
-                ))}
+                {headerGroup.headers.map((header) => {
+                  const headerClassName = header.column.columnDef.meta?.headerClassName;
+                  return (
+                    <TableHead
+                      key={header.id}
+                      colSpan={header.colSpan}
+                      style={{
+                        ...getCommonPinningStyles({ column: header.column }),
+                        maxWidth: header.column.columnDef.maxSize,
+                      }}
+                      className={cn(
+                        "bg-gray-100 px-4 border-b border-b-gray-100",
+                        headerClassName,
+                        {
+                          "bg-green-50 text-primary border-b border-b-primary/50 hover:bg-green-50 hover:text-primary [&_svg]:text-primary":
+                            !!header.column.getIsSorted(),
+                        },
+                      )}
+                    >
+                      {header.isPlaceholder
+                        ? null
+                        : flexRender(header.column.columnDef.header, header.getContext())}
+                    </TableHead>
+                  );
+                })}
               </TableRow>
             ))}
           </TableHeader>
@@ -132,18 +139,26 @@ export function ATable<TData>({
                   className={cn("border-none", getRowClassName?.(row))}
                   style={getRowStyle?.(row)}
                 >
-                  {row.getVisibleCells().map((cell) => (
-                    <TableCell
-                      key={cell.id}
-                      style={{
-                        ...getCommonPinningStyles({ column: cell.column }),
-                        maxWidth: cell.column.columnDef.maxSize,
-                      }}
-                      className="px-4 py-3 leading-[18px] align-top truncate border-b border-b-slate-200"
-                    >
-                      {flexRender(cell.column.columnDef.cell, cell.getContext())}
-                    </TableCell>
-                  ))}
+                  {row.getVisibleCells().map((cell) => {
+                    const meta = cell.column.columnDef.meta;
+                    return (
+                      <TableCell
+                        key={cell.id}
+                        style={{
+                          ...getCommonPinningStyles({ column: cell.column }),
+                          maxWidth: cell.column.columnDef.maxSize,
+                        }}
+                        className={cn(
+                          "px-4 py-3 leading-[18px] align-top truncate border-b border-b-slate-200",
+                          typeof meta?.cellClassName === "function"
+                            ? meta?.cellClassName(cell.row.original)
+                            : meta,
+                        )}
+                      >
+                        {flexRender(cell.column.columnDef.cell, cell.getContext())}
+                      </TableCell>
+                    );
+                  })}
                 </TableRow>
               ))
             ) : (
