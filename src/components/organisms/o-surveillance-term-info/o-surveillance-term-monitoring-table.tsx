@@ -11,7 +11,6 @@ import type { ColumnDef } from "@tanstack/react-table";
 import { AButton } from "@/components/atoms/a-button";
 import { ATable, type ATableRowAction } from "@/components/atoms/a-table";
 import { H6 } from "@/components/atoms/a-typography";
-import { RadioGroup } from "@/components/ui/radio-group";
 import { useTable } from "@/hooks";
 import { ROUTES } from "@/lib/configs";
 import { notification } from "@/lib/notification";
@@ -38,11 +37,9 @@ export const OSurveillanceTermMonitoringTable = () => {
       getOSurveillanceTermMonitoringColumns({
         t,
         year: periodYear,
-        selectRow: selectedMonitoring,
-        onSelectRow: setSelectedMonitoring,
         setRowAction,
       }),
-    [t, periodYear, selectedMonitoring, setSelectedMonitoring],
+    [t, periodYear],
   );
 
   const isEditControlVisible =
@@ -115,26 +112,20 @@ export const OSurveillanceTermMonitoringTable = () => {
     getRowId: (row) => String(row.periodId),
     shallow: false,
     clearOnDefault: true,
+    meta: {
+      selectRow: selectedMonitoring,
+      onSelectRow: setSelectedMonitoring,
+    },
   });
   return (
     <div className="space-y-2">
       <H6>{t("surveillancePeriodTitle")}</H6>
-      <RadioGroup
-        value={selectedMonitoring?.periodId ?? ""}
-        onValueChange={(periodId) => {
-          const found = surveillanceList?.find((m) => m.periodId === periodId);
-          if (found) setSelectedMonitoring(found);
+      <ATable
+        table={table}
+        classNames={{
+          container: "**:data-[slot=table-container]:max-h-[268px] overscroll-contain",
         }}
-        className="relative"
-      >
-        <ATable
-          table={table}
-          classNames={{
-            container: "**:data-[slot=table-container]:max-h-[268px] overscroll-contain",
-          }}
-        />
-      </RadioGroup>
-
+      />
       <div className={cn("flex gap-2 items-center flex-wrap pb-4")}>
         {termDetail?.periodGroupId && (
           <Fragment>

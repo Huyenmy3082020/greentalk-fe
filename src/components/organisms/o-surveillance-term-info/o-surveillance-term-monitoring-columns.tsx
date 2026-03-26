@@ -11,7 +11,7 @@ import type { TFunction } from "i18next";
 import { AButton } from "@/components/atoms/a-button";
 import { aRadioItemVariants } from "@/components/atoms/a-radio";
 import { ATableColumnHeader, type ATableRowAction } from "@/components/atoms/a-table";
-import { RadioGroupItem } from "@/components/ui/radio-group";
+import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { EMPTY_DATA } from "@/lib/constants";
 import { cn } from "@/lib/utils";
 import { type MonitoringPeriod } from "@/types";
@@ -19,8 +19,6 @@ import { type MonitoringPeriod } from "@/types";
 interface Props {
   t: TFunction;
   year: number;
-  selectRow: MonitoringPeriod | null;
-  onSelectRow: (selectRow: MonitoringPeriod | null) => void;
   setRowAction: (rowsAction: ATableRowAction<MonitoringPeriod>) => void;
 }
 export const getOSurveillanceTermMonitoringColumns = ({
@@ -32,18 +30,22 @@ export const getOSurveillanceTermMonitoringColumns = ({
     {
       id: "select",
       header: () => null,
-      cell: ({ row }) => {
+      cell: ({ row, table }) => {
+        const meta = table.options.meta;
         const periodId = row.original.periodId;
+        const isChecked = meta?.selectRow?.periodId === periodId;
+
         return (
-          <RadioGroupItem
-            value={periodId}
-            id={`radio-${periodId}`}
-            className={cn(aRadioItemVariants())}
-            onMouseDown={(e) => {
-              e.preventDefault();
-            }}
-            onClick={(e) => e.stopPropagation()}
-          />
+          <RadioGroup
+            value={isChecked ? periodId : ""}
+            onValueChange={() => meta?.onSelectRow?.(row.original)}
+          >
+            <RadioGroupItem
+              value={periodId}
+              id={`radio-${periodId}`}
+              className={cn(aRadioItemVariants())}
+            />
+          </RadioGroup>
         );
       },
       enableSorting: false,
