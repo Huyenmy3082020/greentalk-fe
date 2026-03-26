@@ -1,4 +1,4 @@
-import React from "react";
+import React, { Fragment } from "react";
 import { useTranslation } from "react-i18next";
 import { createSearchParams, useNavigate } from "react-router";
 
@@ -112,7 +112,7 @@ export const OSurveillanceTermMonitoringTable = () => {
     data: surveillanceList,
     columns,
     pageCount: 1,
-    getRowId: (row) => row.periodId,
+    getRowId: (row) => String(row.periodId),
     shallow: false,
     clearOnDefault: true,
   });
@@ -125,30 +125,31 @@ export const OSurveillanceTermMonitoringTable = () => {
           const found = surveillanceList?.find((m) => m.periodId === periodId);
           if (found) setSelectedMonitoring(found);
         }}
+        className="relative"
       >
         <ATable
           table={table}
           classNames={{
-            container: "**:data-[slot=table-container]:max-h-[268px]",
+            container: "**:data-[slot=table-container]:max-h-[268px] overscroll-contain",
           }}
         />
       </RadioGroup>
 
-      <div
-        className={cn(
-          "flex gap-2 items-center flex-wrap pb-4",
-          termDetail?.periodGroupId ? "visible" : "invisible",
+      <div className={cn("flex gap-2 items-center flex-wrap pb-4")}>
+        {termDetail?.periodGroupId && (
+          <Fragment>
+            {isEditControlVisible && (
+              <AButton onClick={handleNavigateControlSetting}>{t("button.controlSetting")}</AButton>
+            )}
+            <AButton onClick={handlePeriodChange}>{t("button.periodChange")}</AButton>
+            <AButton onClick={handleMonitoringEdit}>{t("button.edit", { ns: "common" })}</AButton>
+          </Fragment>
         )}
-      >
-        {isEditControlVisible && (
-          <AButton onClick={handleNavigateControlSetting}>{t("button.controlSetting")}</AButton>
-        )}
-        <AButton onClick={handlePeriodChange}>{t("button.periodChange")}</AButton>
-        <AButton onClick={handleMonitoringEdit}>{t("button.edit", { ns: "common" })}</AButton>
         <AButton variant="outline" onClick={() => onBack()}>
           {t("button.back", { ns: "common" })}
         </AButton>
       </div>
+
       {rowAction && (
         <OSurveillanceTermMonitoringDelete
           open={rowAction?.variant === "delete"}

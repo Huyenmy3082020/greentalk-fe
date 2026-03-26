@@ -69,6 +69,7 @@ export const ADialog = ({
       )}
 
       <DialogContent
+        onOpenAutoFocus={(e) => e.preventDefault()}
         onInteractOutside={
           isLoading || disableOutsideClick ? (e) => e.preventDefault() : onInteractOutside
         }
