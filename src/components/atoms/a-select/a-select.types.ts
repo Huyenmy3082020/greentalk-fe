@@ -62,6 +62,7 @@ export type ASelectProps<T extends object> = {
   };
   autoFillValue?: boolean;
   clearable?: boolean;
+  onClear?: () => void;
 } & React.RefAttributes<HTMLButtonElement>;
 
 /**

@@ -48,6 +48,7 @@ export const ODailyReportFilter = ({ filter, setFilter, isLoading }: ODailyRepor
         onChange={setValueSelect}
         options={pointGroupOptions}
         clearable
+        onClear={() => setFilter({ ...filter, groupId: "" })}
         classNames={{
           label: "bg-card",
           wrapper: "w-[348px]",
