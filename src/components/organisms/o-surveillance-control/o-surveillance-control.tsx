@@ -134,9 +134,8 @@ export const OSurveillanceControl = () => {
       modal_periodBaseLongName:
         responseData?.periodSurveillanceType === "1"
           ? t("modal.periodBaseNormal") // "通常稼働"
-          : responseData?.periodSurveillanceType === "2"
-            ? t("modal.periodBaseSpecial") // "特別稼働"
-            : t("modal.periodBaseTerm"), // "期間指定"
+          : t("modal.periodBaseSpecial"), // "特別稼働"
+
       modal_periodTime: row.periodTime,
       modal_alertType: getAlertType(),
       modal_alertTitle: modal_alertTitle,
