@@ -2,7 +2,13 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 
 import { pointControlDetailService } from "../api/point-control-detail.service";
 
-import type { ApiResponse, AppError } from "@/types";
+import type {
+  ApiResponse,
+  AppError,
+  ControlDetailPoint,
+  DeleteItemControlsMutationVariables,
+  DeleteItemControlsResponse,
+} from "@/types";
 
 import { QUERY_KEYS } from "@/lib/configs";
 import { handleError } from "@/lib/error-handler";
@@ -101,19 +107,42 @@ export const useControlDetailMutations = (pointId: string) => {
   /**
    * Description: Delete item controls (single or bulk).
    */
-  const deleteMutation = useMutation({
-    mutationFn: (dto: { controlPointId: number; periodGroupIds: number[] }) =>
-      pointControlDetailService.deleteItemControls(dto),
-    onSuccess: async (data: ApiResponse<void>) => {
-      await invalidateSettings();
+  const deleteMutation = useMutation<
+    ApiResponse<DeleteItemControlsResponse>,
+    AppError,
+    DeleteItemControlsMutationVariables
+  >({
+    mutationFn: (variables) =>
+      pointControlDetailService.deleteItemControls({
+        controlPointId: variables.controlPointId,
+        periodGroupIds: variables.periodGroupIds,
+      }),
+
+    onSuccess: async (data, variables) => {
+      const isDeletedAll = data.data?.deleteAll;
+
+      if (!isDeletedAll) {
+        await invalidateSettings();
+      } else {
+        queryClient.setQueryData<ControlDetailPoint>(
+          QUERY_KEYS.POINT_CONTROL.GET_DETAIL(String(variables.controlPointId)),
+          (oldData) => {
+            if (!oldData) return oldData;
+            return {
+              ...oldData,
+              controlDetailResponseList: [],
+            };
+          },
+        );
+      }
+
       notification.success(data.message);
     },
-    onError: (error: AppError) => {
+
+    onError: (error) => {
       handleError(error);
     },
-  });
-
-  /**
+  }); /**
    * Description: Confirm priority order of control settings.
    */
   const confirmPriorityMutation = useMutation({

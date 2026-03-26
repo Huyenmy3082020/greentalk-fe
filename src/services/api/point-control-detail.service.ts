@@ -5,6 +5,7 @@ import type {
   ControlDetailPoint,
   ControlMonitoringSetting,
   ControlSettingRow,
+  DeleteItemControlsResponse,
 } from "@/types";
 
 import { API_ENDPOINTS } from "@/lib/configs";
@@ -67,8 +68,15 @@ export const pointControlDetailService = {
    * @param {DeleteItemControlsRequest} dto - The control point ID and period group IDs.
    * @returns {Promise<ApiResponse<void>>} - The API response.
    */
-  async deleteItemControls(dto: DeleteItemControlsRequest): Promise<ApiResponse<void>> {
-    return await del<void>(API_ENDPOINTS.POINT_CONTROL.DELETE_ITEM_CONTROLS, { data: dto });
+  /**
+   * Description: Delete item controls (single or bulk).
+   */
+  async deleteItemControls(
+    dto: DeleteItemControlsRequest,
+  ): Promise<ApiResponse<DeleteItemControlsResponse>> {
+    return await del<DeleteItemControlsResponse>(API_ENDPOINTS.POINT_CONTROL.DELETE_ITEM_CONTROLS, {
+      data: dto,
+    });
   },
 
   /**
