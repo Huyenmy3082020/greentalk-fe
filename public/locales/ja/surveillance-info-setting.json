@@ -43,10 +43,10 @@
     "checkbox": "選択",
     "demand": {
       "targetValue": "目標値",
-      "noteLight": "注意(軽)",
-      "noteHeavy": "注意(重)",
-      "alertLight": "警報(軽)",
-      "alertHeavy": "警報(重)"
+      "noteLight": "軽注意報 発生値/復旧値",
+      "noteHeavy": "重注意報 発生値/復旧値",
+      "alertLight": "軽警報 発生値/復旧値",
+      "alertHeavy": "重警報 発生値/復旧値"
     },
     "analog": {
       "upperLimitTrigger": "上限発生値",
@@ -69,6 +69,7 @@
   },
   "panel": {
     "applyTime": "適用時刻",
+    "titleTime": "時刻",
     "demand": {
       "title": "デマンド監視設定",
       "targetValue": "目標値",
@@ -79,14 +80,14 @@
       "trigger": "発生値",
       "restore": "復旧値",
       "message": "メッセージ",
-      "noteLightTrigger": "注意(軽)発生値",
-      "noteLightRestore": "注意(軽)復旧値",
-      "noteHeavyTrigger": "注意(重)発生値",
-      "noteHeavyRestore": "注意(重)復旧値",
-      "alertLightTrigger": "警報(軽)発生値",
-      "alertLightRestore": "警報(軽)復旧値",
-      "alertHeavyTrigger": "警報(重)発生値",
-      "alertHeavyRestore": "警報(重)復旧値",
+      "noteLightTrigger": "軽注意報発生値",
+      "noteLightRestore": "軽注意報復旧値",
+      "noteHeavyTrigger": "重注意報発生値",
+      "noteHeavyRestore": "重注意報復旧値",
+      "alertLightTrigger": "軽警報発生値",
+      "alertLightRestore": "軽警報復旧値",
+      "alertHeavyTrigger": "重警報発生値",
+      "alertHeavyRestore": "重警報復旧値",
       "noteLightMessage": "軽注意報発生時メッセージ",
       "noteHeavyMessage": "重注意報発生時メッセージ",
       "alertLightMessage": "軽警報発生時メッセージ",
@@ -95,13 +96,14 @@
     },
     "analog": {
       "title": "上下限監視設定",
+      "title2": "上下限監視",
       "upperLimitTrigger": "上限発生値",
       "upperLimitRestore": "上限復旧値",
       "lowerLimitTrigger": "下限発生値",
       "lowerLimitRestore": "下限復旧値",
       "upperLimitMessage": "上限発生時メッセージ",
       "lowerLimitMessage": "下限発生時メッセージ",
-      "messageTitle": "上限・下限発生時メッセージ(共通)"
+      "messageTitle": "上限・下限発生時メッセージ (共通)"
     },
     "schedule": {
       "title": "スケジュール監視設定",
@@ -120,7 +122,7 @@
     }
   },
   "validation": {
-    "numericFormat": "整数6桁以下、小数4桁以下で入力してください",
+    "numericFormat": "値は整数部9桁以下、小数部4桁以下の数字で入力して下さい。",
     "message": {
       "maxLength": "{{max}}文字以下で入力してください",
       "prohibitChar": "使用できない文字が含まれています"

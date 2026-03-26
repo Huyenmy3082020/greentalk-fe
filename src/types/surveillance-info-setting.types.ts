@@ -29,6 +29,7 @@ export type DayOfWeekType = {
  * Cycle pattern control nested object in schedules
  */
 export interface CyclePatternControl {
+  orderId: string;
   cyclePatternTime: string;
   controlFor: string;
   controlEnd: string;
@@ -66,7 +67,8 @@ export interface ScheduleItem {
   analogEnumString: string;
   analogValueEnd: string;
   controlLimitTime: string;
-  cyclePatternId: string;
+  cyclePatternId: string | number;
+  cyclePatternName: string;
   cycleSurveillanceTime: string;
   cycleSurveillanceOrder: string;
   analogEnumEndString: string;
@@ -178,6 +180,7 @@ export type GetInfoSettingParams = {
   demandUnitId?: string;
   maskTime?: string;
   type?: string;
+  suType?: string;
 };
 
 export interface SurveillanceInfoSettingRequestBody {
@@ -186,32 +189,32 @@ export interface SurveillanceInfoSettingRequestBody {
   surveillancePointType: string;
 
   // Thông tin thời gian (Date & Period)
-  startDate: string;
-  startMm: string;
-  startDd: string;
-  endDate: string;
-  endMm: string;
-  endDd: string;
-  year: string;
+  startDate: string | null;
+  startMm: string | null;
+  startDd: string | null;
+  endDate: string | null;
+  endMm: string | null;
+  endDd: string | null;
+  year: string | null;
 
   // Nhóm chu kỳ và định danh
-  periodGroupId: string;
-  periodGroupName: string;
-  periodId: string;
-  cycle: string;
-  mask: string;
+  periodGroupId: string | null;
+  periodGroupName: string | null;
+  periodId: string | null;
+  cycle: string | null;
+  mask: string | null;
 
   // Đơn vị và giá trị nhu cầu (Demand)
-  demandValueUnitId: string;
-  demandAi: string;
-  periodSurveillanceType: string;
-  type: string;
+  demandValueUnitId: string | null;
+  demandAi: string | null;
+  periodSurveillanceType: string | null;
+  type: string | null;
 
   // Lịch trình làm việc (Arrays)
   workWeek: string[];
   unworkWeek: string[];
-  workScheduleCheck: string[];
-  unworkScheduleCheck: string[];
+  workScheduleCheck: ScheduleItem[];
+  unworkScheduleCheck: ScheduleItem[];
 
   // Thông báo và ngưỡng cảnh báo
   demandMessageNoteLevelLight: string;
@@ -222,8 +225,8 @@ export interface SurveillanceInfoSettingRequestBody {
   // Ngưỡng tín hiệu Analog và giới hạn
   analogMessageAlertUpper: string;
   analogMessageAlertLower: string;
-  messageMaxLength: string;
-  averageCalculationId: string;
+  messageMaxLength: string | null;
+  averageCalculationId: string | null;
 }
 
 // ─── Row Types per surveillance type ───────────────────────────
@@ -231,6 +234,8 @@ export interface SurveillanceInfoSettingRequestBody {
 /** Common time range fields shared by all row types */
 interface BaseRow {
   id: string;
+  /** Preserved periodId from original API data (e.g. "214,") */
+  periodId: string;
   startHour: string;
   startMinute: string;
   endHour: string;

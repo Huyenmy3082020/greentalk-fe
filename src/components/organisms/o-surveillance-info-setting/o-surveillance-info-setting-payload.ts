@@ -1,86 +1,220 @@
-import type {
-  AnalogRow,
-  CycleRow,
-  DemandRow,
-  ScheduleRow,
-  SurveillanceInfoSettingRequestBody,
-  SurveillanceInfoSettingResponse,
-  SurveillanceRow,
-} from "@/types";
-
+import { EMPTY_DATA } from "@/lib/constants";
 import {
   isAnalogRow,
   isCycleRow,
   isDemandRow,
   isScheduleRow,
 } from "@/stores/surveillance-info-setting.store";
+import {
+  type AnalogRow,
+  type CycleRow,
+  type DemandRow,
+  type GetInfoSettingParams,
+  type ScheduleRow,
+  type SurveillanceInfoSettingResponse,
+  type SurveillanceRow,
+  type ScheduleItem,
+  PointType,
+  type SurveillanceInfoSettingRequestBody,
+} from "@/types";
+
+const createBaseScheduleItem = (
+  row: SurveillanceRow,
+  data: SurveillanceInfoSettingResponse,
+  queryParams: GetInfoSettingParams,
+): ScheduleItem => ({
+  periodId: row.periodId || "",
+  hour: row.startHour,
+  minute: row.startMinute,
+  secondHour: row.endHour,
+  secondMinute: row.endMinute,
+  state: "",
+  color: "",
+  desiredValue: EMPTY_DATA,
+  alertValueOfNoteLevelLight: "",
+  restoreValueOfNoteLevelLight: "",
+  alertValueOfNoteLevelHeavy: "",
+  restoreValueOfNoteLevelHeavy: "",
+  alertValueOfAlertLevelLight: "",
+  restoreValueOfAlertLevelLight: "",
+  alertValueOfAlertLevelHeavy: "",
+  restoreValueOfAlertLevelHeavy: "",
+  alertValueUpper: EMPTY_DATA,
+  restoreValueUpper: EMPTY_DATA,
+  alertValueLower: EMPTY_DATA,
+  restoreValueLower: EMPTY_DATA,
+  controlStatus: "",
+  controlEndStatus: "",
+  analogValue: "",
+  analogEnumString: "",
+  analogValueEnd: "",
+  controlLimitTime: "",
+  cyclePatternId: "",
+  cyclePatternName: "",
+  cycleSurveillanceTime: "",
+  cycleSurveillanceOrder: "",
+  analogEnumEndString: "",
+  messageAtNoteLevelLight: "",
+  messageAtNoteLevelHeavy: "",
+  messageAtAlertLevelLight: "",
+  messageAtAlertLevelHeavy: "",
+  alertValue: "",
+  restoreValue: "",
+  disabled: "",
+  type: queryParams.suType || data.type || "",
+  pointType: data.pointType || "",
+  cyclePatternControlList: [],
+});
 
 /**
- * Serialize a Demand row into old CSV string format
- * Format: HHMMHHMM,targetValue,noteLightT/R,noteHeavyT/R,alertLightT/R,alertHeavyT/R
+ * Format trigger/restore pair for state CSV.
+ * Returns "trigger/restore" if both exist, or "-" if empty.
  */
-const serializeDemandRow = (row: DemandRow): string => {
-  const time = `${row.startHour}${row.startMinute}${row.endHour}${row.endMinute}`;
+const formatPair = (trigger: string, restore: string): string => {
+  if (!trigger && !restore) return EMPTY_DATA;
+  return `${trigger || EMPTY_DATA}/${restore || EMPTY_DATA}`;
+};
 
-  const formatPair = (trigger: string, restore: string) => {
-    if (!trigger && !restore) return "";
-    return `${trigger}/${restore}`;
-  };
+/**
+ * Build concatenated time string: HHMM + HHMM (no separator)
+ */
+const buildTimeString = (row: {
+  startHour: string;
+  startMinute: string;
+  endHour: string;
+  endMinute: string;
+}): string => `${row.startHour}${row.startMinute}${row.endHour}${row.endMinute}`;
 
+/**
+ * TYPE 1 - Demand state: ,{time},{target},{noteLight T/R},{noteHeavy T/R},{alertLight T/R},{alertHeavy T/R},{disabled},
+ */
+const serializeDemandRow = (row: DemandRow, base: ScheduleItem): ScheduleItem => {
+  const time = buildTimeString(row);
   const noteLight = formatPair(row.noteLightTrigger, row.noteLightRestore);
   const noteHeavy = formatPair(row.noteHeavyTrigger, row.noteHeavyRestore);
   const alertLight = formatPair(row.alertLightTrigger, row.alertLightRestore);
   const alertHeavy = formatPair(row.alertHeavyTrigger, row.alertHeavyRestore);
+  const target = row.targetValue || EMPTY_DATA;
+  const disabled = base.disabled || "";
 
-  return `${time},${row.targetValue},${noteLight},${noteHeavy},${alertLight},${alertHeavy}`;
-};
+  const state = `,${time},${target},${noteLight},${noteHeavy},${alertLight},${alertHeavy},${disabled}`;
 
-/**
- * Serialize an Analog row into old CSV string format
- * Format: HHMMHHMM,upperLimitT/R,lowerLimitT/R
- */
-const serializeAnalogRow = (row: AnalogRow): string => {
-  const time = `${row.startHour}${row.startMinute}${row.endHour}${row.endMinute}`;
-
-  const formatPair = (trigger: string, restore: string) => {
-    if (!trigger && !restore) return "";
-    return `${trigger}/${restore}`;
+  return {
+    ...base,
+    state,
+    desiredValue: target,
+    alertValueOfNoteLevelLight: row.noteLightTrigger,
+    restoreValueOfNoteLevelLight: row.noteLightRestore,
+    alertValueOfNoteLevelHeavy: row.noteHeavyTrigger,
+    restoreValueOfNoteLevelHeavy: row.noteHeavyRestore,
+    alertValueOfAlertLevelLight: row.alertLightTrigger,
+    restoreValueOfAlertLevelLight: row.alertLightRestore,
+    alertValueOfAlertLevelHeavy: row.alertHeavyTrigger,
+    restoreValueOfAlertLevelHeavy: row.alertHeavyRestore,
+    messageAtNoteLevelLight: row.noteLightMessage || "",
+    messageAtNoteLevelHeavy: row.noteHeavyMessage || "",
+    messageAtAlertLevelLight: row.alertLightMessage || "",
+    messageAtAlertLevelHeavy: row.alertHeavyMessage || "",
   };
-
-  const upper = formatPair(row.upperLimitTrigger, row.upperLimitRestore);
-  const lower = formatPair(row.lowerLimitTrigger, row.lowerLimitRestore);
-
-  return `${time},${upper},${lower}`;
 };
 
 /**
- * Serialize a Schedule row into old CSV string format
- * Format: HHMMHHMM,inTimeAction,endTimeAction,limitTime
+ * TYPE 2 - Analog state: ,{time},{upperTrigger},{upperRestore},{lowerTrigger},{lowerRestore},{disabled},
  */
-const serializeScheduleRow = (row: ScheduleRow): string => {
-  const time = `${row.startHour}${row.startMinute}${row.endHour}${row.endMinute}`;
-  return `${time},${row.inTimeAction},${row.endTimeAction},${row.continuousLimitTime}`;
+const serializeAnalogRow = (row: AnalogRow, base: ScheduleItem): ScheduleItem => {
+  const time = buildTimeString(row);
+  const upperT = row.upperLimitTrigger || EMPTY_DATA;
+  const upperR = row.upperLimitRestore || EMPTY_DATA;
+  const lowerT = row.lowerLimitTrigger || EMPTY_DATA;
+  const lowerR = row.lowerLimitRestore || EMPTY_DATA;
+  const disabled = base.disabled || "";
+
+  const state = `,${time},${upperT},${upperR},${lowerT},${lowerR},${disabled}`;
+
+  return {
+    ...base,
+    state,
+    alertValueUpper: upperT,
+    restoreValueUpper: upperR,
+    alertValueLower: lowerT,
+    restoreValueLower: lowerR,
+  };
 };
 
 /**
- * Serialize a Cycle row into old CSV string format
- * Format: HHMMHHMM,cyclePatternId
+ * TYPE 3 - Schedule state: ,{time},{inTimeAction},{endTimeAction},{limitTime},{disabled},
  */
-const serializeCycleRow = (row: CycleRow): string => {
-  const time = `${row.startHour}${row.startMinute}${row.endHour}${row.endMinute}`;
-  return `${time},${row.cyclePatternId}`;
+const serializeScheduleRow = (row: ScheduleRow, base: ScheduleItem, pt: string): ScheduleItem => {
+  const item = { ...base };
+  const time = buildTimeString(row);
+  const disabled = base.disabled || "";
+
+  item.state = `,${time},${row.inTimeAction},${row.endTimeAction},${row.continuousLimitTime},${disabled}`;
+
+  if (pt === PointType.DO) {
+    item.controlStatus = row.inTimeAction;
+    item.controlEndStatus = row.endTimeAction;
+    item.controlLimitTime = row.continuousLimitTime;
+  } else if (pt === PointType.AO) {
+    item.analogValue = row.inTimeAction;
+    item.analogValueEnd = row.endTimeAction;
+    item.controlLimitTime = row.continuousLimitTime;
+  } else if (pt === PointType.AO_ENUM) {
+    item.analogEnumString = row.inTimeAction;
+    item.analogEnumEndString = row.endTimeAction;
+    item.controlLimitTime = row.continuousLimitTime;
+  } else {
+    item.controlStatus = row.inTimeAction;
+    item.controlEndStatus = row.endTimeAction;
+    item.controlLimitTime = row.continuousLimitTime;
+  }
+
+  return item;
 };
 
 /**
- * Convert a row array to the final string[] for the API
+ * TYPE 4 - Cycle state: ,{patternId},{patternName},{orderId},{cycleTime},{controlFor},{controlEnd},{limitTime},... (repeating per step)
  */
-const serializeRows = (rows: SurveillanceRow[]): string[] => {
+const serializeCycleRow = (row: CycleRow, base: ScheduleItem): ScheduleItem => {
+  const controlList = row.cyclePatternControlList.map((c, idx) => ({
+    orderId: c.orderId || (idx + 1).toString(),
+    cyclePatternTime: c.cyclePatternTime,
+    controlFor: c.controlFor,
+    controlEnd: c.controlEnd,
+    limitTime: c.limitTime,
+    limitTimeString: c.limitTimeString,
+  }));
+
+  const stateSegments = controlList.map(
+    (c) =>
+      `${row.cyclePatternId},${row.cyclePatternName},${c.orderId},${c.cyclePatternTime},${c.controlFor},${c.controlEnd},${c.limitTime}`,
+  );
+  const state = `,${stateSegments.join(",")},`;
+
+  return {
+    ...base,
+    state,
+    cyclePatternId: Number(row.cyclePatternId),
+    cyclePatternName: row.cyclePatternName,
+    controlStatus: row.inTimeAction,
+    controlEndStatus: row.endTimeAction,
+    controlLimitTime: row.continuousLimitTime,
+    cyclePatternControlList: controlList,
+  };
+};
+
+const serializeRows = (
+  rows: SurveillanceRow[],
+  data: SurveillanceInfoSettingResponse,
+  queryParams: GetInfoSettingParams,
+): ScheduleItem[] => {
   return rows.map((row) => {
-    if (isDemandRow(row)) return serializeDemandRow(row);
-    if (isAnalogRow(row)) return serializeAnalogRow(row);
-    if (isScheduleRow(row)) return serializeScheduleRow(row);
-    if (isCycleRow(row)) return serializeCycleRow(row);
-    return "";
+    const base = createBaseScheduleItem(row, data, queryParams);
+    if (isDemandRow(row)) return serializeDemandRow(row, base);
+    if (isAnalogRow(row)) return serializeAnalogRow(row, base);
+    if (isScheduleRow(row)) return serializeScheduleRow(row, base, data.pointType);
+    if (isCycleRow(row)) return serializeCycleRow(row, base);
+    return base;
   });
 };
 
@@ -98,6 +232,7 @@ interface BuildPayloadParams {
     analogMessageAlertUpper: string;
     analogMessageAlertLower: string;
   };
+  queryParams: GetInfoSettingParams;
 }
 
 export const buildSavePayload = ({
@@ -107,36 +242,43 @@ export const buildSavePayload = ({
   workDays,
   unworkDays,
   globalMessages,
+  queryParams,
 }: BuildPayloadParams): SurveillanceInfoSettingRequestBody => {
+  console.log("queryParams", queryParams);
   return {
     pointId: data.pointId.toString(),
     pointType: data.pointType,
     surveillancePointType: data.surveillancePointType.toString(),
 
-    startDate: data.startDate || "",
-    startMm: data.startMm || "",
-    startDd: data.startDd || "",
-    endDate: data.endDate || "",
-    endMm: data.endMm || "",
-    endDd: data.endDd || "",
-    year: data.year || "",
+    startDate:
+      queryParams.startMM && queryParams.startDD
+        ? queryParams.startMM + queryParams.startDD
+        : data.startDate,
+    startMm: queryParams.startMM || data.startMm,
+    startDd: queryParams.startDD || data.startDd,
+    endDate:
+      queryParams.endMM && queryParams.endDD ? queryParams.endMM + queryParams.endDD : data.endDate,
+    endMm: queryParams.endMM || data.endMm,
+    endDd: queryParams.endDD || data.endDd,
+    year: queryParams.updateYear || data.year,
 
-    periodGroupId: data.periodGroupId || "",
-    periodGroupName: data.periodGroupName || "",
-    periodId: data.periodId || "",
-    cycle: data.cycle || "",
-    mask: data.mask || "",
+    periodGroupId: data.periodGroupId || null,
+    periodGroupName: queryParams.periodGroupName || data.periodGroupName || null,
+    periodId: data.periodId || null,
+    cycle: data.cycle || null,
+    mask: data.mask || null,
 
-    demandValueUnitId: data.demandValueUnitId || "",
-    demandAi: data.demandAi || "",
-    periodSurveillanceType: data.periodSurveillanceType || "",
-    type: data.type || "",
+    demandValueUnitId: queryParams.demandUnitId || data.demandValueUnitId || null,
+    demandAi: data.demandAi || null,
+    periodSurveillanceType:
+      data.periodSurveillanceType || queryParams.periodSurveillanceType || null,
+    type: queryParams.suType || data.type,
 
     workWeek: workDays.map((d) => d.toString()),
     unworkWeek: unworkDays.map((d) => d.toString()),
 
-    workScheduleCheck: serializeRows(workRows),
-    unworkScheduleCheck: serializeRows(unworkRows),
+    workScheduleCheck: serializeRows(workRows, data, queryParams),
+    unworkScheduleCheck: serializeRows(unworkRows, data, queryParams),
 
     demandMessageNoteLevelLight: globalMessages.demandMessageNoteLevelLight,
     demandMessageNoteLevelHeavy: globalMessages.demandMessageNoteLevelHeavy,
@@ -145,7 +287,7 @@ export const buildSavePayload = ({
     analogMessageAlertUpper: globalMessages.analogMessageAlertUpper,
     analogMessageAlertLower: globalMessages.analogMessageAlertLower,
 
-    messageMaxLength: data.messageMaxLength || "",
-    averageCalculationId: data.averageCalculationId || "",
+    messageMaxLength: data.messageMaxLength || null,
+    averageCalculationId: data.averageCalculationId || null,
   };
 };

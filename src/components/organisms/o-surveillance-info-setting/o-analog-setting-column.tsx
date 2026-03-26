@@ -51,7 +51,7 @@ export function getOAnalogSettingTableColumn({
       id: "time",
       size: 200,
       minSize: 200,
-      header: () => <Body2 className="font-bold text-slate-700">{t("table.time")}</Body2>,
+      header: () => <Body2 className="font-bold text-slate-700">{t("panel.titleTime")}</Body2>,
       cell: ({ row }) => {
         const r = row.original;
         return (

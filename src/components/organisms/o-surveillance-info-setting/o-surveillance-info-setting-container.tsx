@@ -79,7 +79,6 @@ export const OSurveillanceInfoSettingContainer = ({ queryParams }: Props) => {
   const setAnalogMessages = useSurveillanceInfoSettingStore((s) => s.setAnalogMessages);
 
   const navigate = useNavigate();
-  /** Load real data when surveillance type changes */
   useEffect(() => {
     if (data?.surveillancePointType !== undefined) {
       const typeNum = Number(data.surveillancePointType);
@@ -98,12 +97,9 @@ export const OSurveillanceInfoSettingContainer = ({ queryParams }: Props) => {
       setWorkRows(parsedWorkRows);
       setUnworkRows(parsedUnworkRows);
 
-      // Initialize days from API
       if (data.workWeek && data.workWeek.length > 0) {
         setWorkDays(data.workWeek.map(Number));
       }
-
-      // Initialize global messages
       setDemandMessages({
         noteLevelLight: data.demandMessageNoteLevelLight || "",
         noteLevelHeavy: data.demandMessageNoteLevelHeavy || "",
@@ -144,6 +140,7 @@ export const OSurveillanceInfoSettingContainer = ({ queryParams }: Props) => {
         workDays,
         unworkDays,
         globalMessages,
+        queryParams,
       });
 
       await saveInfoSettingMutation(payload);
@@ -233,22 +230,27 @@ export const OSurveillanceInfoSettingContainer = ({ queryParams }: Props) => {
 
   return (
     <div className="w-full flex-1 flex flex-col h-full p-6 gap-y-6 rounded-lg">
-      <div className="w-full flex-1 flex min-h-0">
+      <div className="w-full flex-1 flex flex-col 2xl:flex-row min-h-0 gap-y-4 2xl:gap-y-0 gap-x-6">
         <>
-          <div className="flex-1 min-w-0 p-4 bg-white  gap-y-4 flex flex-col">
+          <div className="flex-1 min-w-0 p-4 bg-white gap-y-4 flex flex-col">
+            {/* radio and date */}
             <OSurveillanceInfoSettingDaySelector
               periodSurveillanceType={
                 data.periodSurveillanceType || queryParams.periodSurveillanceType
               }
             />
+            {/* Pie chart */}
             <OSurveillanceInfoSettingClock
               surveillancePointType={surveillancePointTypeNum as SurveillancePointTypeType}
               pointType={pointType}
             />
+            {/* Table */}
             {renderTableByType()}
           </div>
-          <div className="w-[400px] shrink-0 bg-white p-4 flex flex-col justify-between">
+          <div className="w-full 2xl:w-[500px] shrink-0 bg-white p-4 flex flex-col justify-between">
+            {/* Panel */}
             {renderPanelByType()}
+            {/* Button */}
             <OSurveillanceInfoSettingActions handleSave={handleSave} handleCancel={handleCancel} />
           </div>
         </>

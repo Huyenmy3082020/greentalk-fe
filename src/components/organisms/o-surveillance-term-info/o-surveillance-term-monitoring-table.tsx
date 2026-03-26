@@ -104,6 +104,7 @@ export const OSurveillanceTermMonitoringTable = () => {
         demandUnitId: termDetail?.demandUnitId ?? "",
         demandAiId: termDetail?.demandAiId ?? "",
         averageCalculationId: termDetail?.averageCalculationId ?? "",
+        suType: String(termDetail?.surveillanceType),
       }).toString(),
     });
   };

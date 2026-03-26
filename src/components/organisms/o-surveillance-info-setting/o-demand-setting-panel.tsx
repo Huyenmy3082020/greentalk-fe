@@ -139,6 +139,7 @@ export const ODemandSettingPanel = ({
     } else {
       const row: DemandRow = {
         id: nanoid(),
+        periodId: "",
         ...data,
         noteLightMessage: data.noteLightMessage ?? "",
         noteHeavyMessage: data.noteHeavyMessage ?? "",
@@ -168,7 +169,7 @@ export const ODemandSettingPanel = ({
                   value={field.value}
                   onChange={field.onChange}
                   options={messageOptions}
-                  classNames={{ wrapper: "w-full" }}
+                  classNames={{ wrapper: "w-full", label: "bg-white" }}
                 />
                 {fieldState.invalid && <AFieldError errors={[fieldState.error]} />}
               </AField>
@@ -186,7 +187,7 @@ export const ODemandSettingPanel = ({
                   value={field.value}
                   onChange={field.onChange}
                   options={messageOptions}
-                  classNames={{ wrapper: "w-full" }}
+                  classNames={{ wrapper: "w-full", label: "bg-white" }}
                 />
                 {fieldState.invalid && <AFieldError errors={[fieldState.error]} />}
               </AField>
@@ -204,7 +205,7 @@ export const ODemandSettingPanel = ({
                   value={field.value}
                   onChange={field.onChange}
                   options={messageOptions}
-                  classNames={{ wrapper: "w-full" }}
+                  classNames={{ wrapper: "w-full", label: "bg-white" }}
                 />
                 {fieldState.invalid && <AFieldError errors={[fieldState.error]} />}
               </AField>
@@ -222,7 +223,7 @@ export const ODemandSettingPanel = ({
                   value={field.value}
                   onChange={field.onChange}
                   options={messageOptions}
-                  classNames={{ wrapper: "w-full" }}
+                  classNames={{ wrapper: "w-full", label: "bg-white" }}
                 />
                 {fieldState.invalid && <AFieldError errors={[fieldState.error]} />}
               </AField>
@@ -233,7 +234,7 @@ export const ODemandSettingPanel = ({
 
       {/* Section 2 — Time */}
       <div className="flex flex-col gap-y-4">
-        <Subtitle1 className="font-bold text-slate-800">{t("panel.applyTime")}</Subtitle1>
+        <Subtitle1 className="font-bold text-slate-800">{t("panel.titleTime")}</Subtitle1>
         <div className="flex flex-col gap-y-4">
           <div className="flex flex-col gap-y-2">
             <Body2 className="font-bold text-slate-800">{t("time.start")}</Body2>
@@ -246,7 +247,7 @@ export const ODemandSettingPanel = ({
                     {...field}
                     label={t("time.hour")}
                     options={hourOptions}
-                    classNames={{ wrapper: "flex-1" }}
+                    classNames={{ wrapper: "flex-1", label: "bg-white" }}
                   />
                 )}
               />
@@ -258,7 +259,7 @@ export const ODemandSettingPanel = ({
                     {...field}
                     label={t("time.minute")}
                     options={minuteOptions}
-                    classNames={{ wrapper: "flex-1" }}
+                    classNames={{ wrapper: "flex-1", label: "bg-white" }}
                   />
                 )}
               />
@@ -275,7 +276,7 @@ export const ODemandSettingPanel = ({
                     {...field}
                     label={t("time.hour")}
                     options={hourOptions}
-                    classNames={{ wrapper: "flex-1" }}
+                    classNames={{ wrapper: "flex-1", label: "bg-white" }}
                   />
                 )}
               />
@@ -287,7 +288,7 @@ export const ODemandSettingPanel = ({
                     {...field}
                     label={t("time.minute")}
                     options={minuteOptions}
-                    classNames={{ wrapper: "flex-1" }}
+                    classNames={{ wrapper: "flex-1", label: "bg-white" }}
                   />
                 )}
               />

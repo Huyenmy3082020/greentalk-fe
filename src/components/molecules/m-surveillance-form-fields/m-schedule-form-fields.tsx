@@ -16,6 +16,7 @@ interface MScheduleFormFieldsProps {
   valueUnit?: string;
   /** Optional ID prefix for modal context */
   idPrefix?: string;
+  pointType?: string;
 }
 
 /**
@@ -29,6 +30,7 @@ export const MScheduleFormFields = ({
   actionOptions = [],
   valueUnit = "",
   idPrefix = "",
+  pointType,
 }: MScheduleFormFieldsProps) => {
   const { t } = useTranslation("surveillance-info-setting");
 
@@ -39,14 +41,14 @@ export const MScheduleFormFields = ({
         control={control}
         render={({ field, fieldState }) => (
           <AField data-invalid={fieldState.invalid}>
-            {actionOptions.length > 0 ? (
+            {pointType === "Do" ? (
               <ASelect
                 id={`${idPrefix}schedule-inTimeAction`}
                 label={t("panel.schedule.inTimeAction")}
                 options={actionOptions}
                 value={field.value}
                 onChange={field.onChange}
-                classNames={{ wrapper: "w-full" }}
+                classNames={{ wrapper: "w-full", label: "bg-white" }}
               />
             ) : (
               <div className="flex items-end gap-x-2">
@@ -56,7 +58,7 @@ export const MScheduleFormFields = ({
                   value={field.value}
                   onChange={field.onChange}
                   aria-invalid={fieldState.invalid}
-                  classNames={{ wrapper: "flex-1" }}
+                  classNames={{ wrapper: "flex-1", label: "bg-white" }}
                 />
                 {valueUnit && <Body2 className="text-slate-600 pb-2.5 shrink-0">{valueUnit}</Body2>}
               </div>
@@ -71,14 +73,14 @@ export const MScheduleFormFields = ({
         control={control}
         render={({ field, fieldState }) => (
           <AField data-invalid={fieldState.invalid}>
-            {actionOptions.length > 0 ? (
+            {pointType === "Do" ? (
               <ASelect
                 id={`${idPrefix}schedule-endTimeAction`}
                 label={t("panel.schedule.endTimeAction")}
                 options={actionOptions}
                 value={field.value}
                 onChange={field.onChange}
-                classNames={{ wrapper: "w-full" }}
+                classNames={{ wrapper: "w-full", label: "bg-white" }}
               />
             ) : (
               <div className="flex items-end gap-x-2">
@@ -88,7 +90,7 @@ export const MScheduleFormFields = ({
                   value={field.value}
                   onChange={field.onChange}
                   aria-invalid={fieldState.invalid}
-                  classNames={{ wrapper: "flex-1" }}
+                  classNames={{ wrapper: "flex-1", label: "bg-white" }}
                 />
                 {valueUnit && <Body2 className="text-slate-600 pb-2.5 shrink-0">{valueUnit}</Body2>}
               </div>
@@ -110,7 +112,7 @@ export const MScheduleFormFields = ({
                 value={field.value}
                 onChange={field.onChange}
                 aria-invalid={fieldState.invalid}
-                classNames={{ wrapper: "flex-1" }}
+                classNames={{ wrapper: "flex-1", label: "bg-white" }}
               />
               <Body2 className="text-slate-600 pb-2.5 shrink-0">{t("panel.schedule.minute")}</Body2>
             </div>

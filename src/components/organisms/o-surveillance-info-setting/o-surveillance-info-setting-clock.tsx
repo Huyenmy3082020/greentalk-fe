@@ -22,7 +22,20 @@ type Segment = {
   data: SurveillanceRow;
 };
 
-const ANALOG_COLORS = ["#fbcfe8", "#bbf7d0", "#bae6fd"]; // Pink, Green, Blue
+const ANALOG_COLORS = [
+  "#00c951", // Màu 1: green500
+  "#00a6f4", // Màu 2: sky500
+  "#00bc7d", // Màu 3: emerald500
+  "#7ccf00", // Màu 4: lime500
+  "#ff2056", // Màu 5: rose500
+  "#2b7fff", // Màu 6: blue500
+  "#00bba7", // Màu 7: teal500
+  "#ff6900", // Màu 8: orange500
+  "#00b8db", // Màu 9: cyan500
+  "#efb100", // Màu 10: yellow500
+  "#615fff", // Màu 11: indigo500
+  "#ff6467", // Màu 12: red400
+];
 const EMPTY_COLOR = "rgba(200, 200, 200, 0.5)"; // xám nhạt
 
 /**
@@ -66,7 +79,7 @@ const buildPieData = (
       const scheduleRow = seg.data as ScheduleRow;
       color = scheduleRow.inTimeAction === "ON" ? "#fb923c" : "#60a5fa";
     } else {
-      color = ANALOG_COLORS[index % 3];
+      color = ANALOG_COLORS[index % ANALOG_COLORS.length];
     }
 
     // Add the active segment
@@ -109,7 +122,7 @@ const createClockOptions = (
       text: title,
       align: "center",
       verticalAlign: "middle",
-      y: 5, // Tweak slightly to precisely center 20px font optically
+      y: 20, // Tweak slightly to precisely center 20px font optically
       style: {
         fontSize: "20px",
         color: "#64748b",
@@ -240,7 +253,7 @@ const createClockOptions = (
         type: "pie",
         name: "Segments",
         size: "68%",
-        innerSize: "56%",
+        innerSize: "75%",
         startAngle: 0, // Start at exactly 12:00 (Top)
         endAngle: 360,
         dataLabels: { enabled: false },
@@ -295,7 +308,7 @@ export const OSurveillanceInfoSettingClock = ({
   );
 
   return (
-    <div className="flex items-center justify-around bg-white border-b border-slate-100 py-6">
+    <div className="flex flex-wrap gap-6 items-center justify-around bg-white border-b border-slate-100 py-6">
       <div className="flex flex-col items-center">
         <AChartWrapper highcharts={Highcharts} options={amOptions} />
       </div>
