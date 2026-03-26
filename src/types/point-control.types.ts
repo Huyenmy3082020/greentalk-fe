@@ -87,3 +87,15 @@ export interface ISelectPointControlSetting {
   surveillanceType: number;
   periodGroupId: number;
 }
+export type DeleteItemControlsRequest = {
+  controlPointId: number;
+  periodGroupIds: number[];
+};
+
+export type DeleteItemControlsMutationVariables = DeleteItemControlsRequest & {
+  deleteAll?: boolean;
+};
+
+export interface DeleteItemControlsResponse {
+  deleteAll: boolean;
+}
