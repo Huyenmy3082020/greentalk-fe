@@ -59,7 +59,7 @@ export const OModalCurrentPoints = ({
   });
 
   return (
-    <div className="flex flex-col gap-3 p-4 border flex-1 rounded-2xl">
+    <div className="flex flex-col gap-3  flex-1">
       {/* ---- Table ---- */}
       <ATable
         table={table}
@@ -67,8 +67,8 @@ export const OModalCurrentPoints = ({
         withPagination={false}
         classNames={{
           wrapper:
-            "**:data-[slot=table-container]:max-h-[300px] **:data-[slot=table-container]:!pb-0",
-          container: "shadow-none p-0",
+            "**:data-[slot=table-container]:max-h-[220px]  rounded-2xl  border **:data-[slot=table-container]:!pb-0",
+          container: "shadow-none p-4",
         }}
       />
 
