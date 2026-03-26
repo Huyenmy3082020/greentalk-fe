@@ -26,7 +26,7 @@ export const OSurveillanceTermInfo = () => {
     <div className="space-y-4">
       <div className="text-right">
         {termDetail?.pointName && (
-          <H6 className="text-foreground">{`【${termDetail?.pointName}】`}</H6>
+          <H6 className="text-foreground">{`【 ${termDetail?.pointName} 】`}</H6>
         )}
       </div>
       <div className="grid grid-cols-1 gap-4 2xl:grid-cols-12 2xl:space-y-6">
