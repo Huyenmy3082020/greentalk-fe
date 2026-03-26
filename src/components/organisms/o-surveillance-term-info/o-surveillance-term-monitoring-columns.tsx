@@ -39,10 +39,8 @@ export const getOSurveillanceTermMonitoringColumns = ({
             value={periodId}
             id={`radio-${periodId}`}
             className={cn(aRadioItemVariants())}
-            onPointerDown={(e) => {
-              if (e.target instanceof HTMLElement) {
-                e.preventDefault();
-              }
+            onMouseDown={(e) => {
+              e.preventDefault();
             }}
             onClick={(e) => e.stopPropagation()}
           />
