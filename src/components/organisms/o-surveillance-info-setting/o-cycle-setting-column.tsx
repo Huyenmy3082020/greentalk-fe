@@ -82,7 +82,7 @@ export function getOCycleSettingTableColumn({
         const list = cyclePatternControlList || [];
 
         return (
-          <div className="flex flex-col gap-2">
+          <div className="flex flex-col gap-2 max-h-30 overflow-y-auto [ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
             {list.map((item, index) => (
               <ATree
                 key={index}

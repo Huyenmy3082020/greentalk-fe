@@ -244,7 +244,6 @@ export const buildSavePayload = ({
   globalMessages,
   queryParams,
 }: BuildPayloadParams): SurveillanceInfoSettingRequestBody => {
-  console.log("queryParams", queryParams);
   return {
     pointId: data.pointId.toString(),
     pointType: data.pointType,
@@ -272,7 +271,7 @@ export const buildSavePayload = ({
     demandAi: data.demandAi || null,
     periodSurveillanceType:
       data.periodSurveillanceType || queryParams.periodSurveillanceType || null,
-    type: queryParams.suType || data.type,
+    type: queryParams.type || data.type,
 
     workWeek: workDays.map((d) => d.toString()),
     unworkWeek: unworkDays.map((d) => d.toString()),

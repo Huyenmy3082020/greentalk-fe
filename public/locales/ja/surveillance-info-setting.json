@@ -144,7 +144,8 @@
       "atLeastOneAction": "時間内制御または終了時制御のいずれかを入力してください"
     },
     "cycle": {
-      "patternRequired": "サイクルパターンを選択してください"
+      "patternRequired": "サイクルパターンを選択してください",
+      "noStepSelected": "制御サイクルパターンが選択されていません。"
     },
     "timeOverlap": "時間帯が重複しています",
     "submit": {

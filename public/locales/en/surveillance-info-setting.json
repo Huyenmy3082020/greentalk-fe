@@ -144,7 +144,8 @@
       "atLeastOneAction": "At least one control action is required"
     },
     "cycle": {
-      "patternRequired": "Please select a cycle pattern"
+      "patternRequired": "Please select a cycle pattern",
+      "noStepSelected": "No control cycle pattern row is selected."
     },
     "timeOverlap": "Time range overlaps with an existing entry",
     "submit": {
