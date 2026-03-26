@@ -16,6 +16,7 @@ import { Body2, Subtitle1 } from "@/components/atoms/a-typography";
 import { MCycleFormFields } from "@/components/molecules/m-surveillance-form-fields";
 import { Checkbox } from "@/components/ui/checkbox";
 import { EMPTY_DATA } from "@/lib/constants";
+import { notification } from "@/lib/notification";
 import { useSurveillanceInfoSettingStore } from "@/stores/surveillance-info-setting.store";
 import { type CycleRow, type CycleStep, type WordingSelectOption, PointType } from "@/types";
 
@@ -44,6 +45,9 @@ export const OCycleSettingPanel = ({
   const addRow = useSurveillanceInfoSettingStore((s) => s.addRow);
   const updateRow = useSurveillanceInfoSettingStore((s) => s.updateRow);
   const clearSelection = useSurveillanceInfoSettingStore((s) => s.clearSelection);
+  const activeTab = useSurveillanceInfoSettingStore((s) => s.activeTab);
+  const workRows = useSurveillanceInfoSettingStore((s) => s.workRows);
+  const unworkRows = useSurveillanceInfoSettingStore((s) => s.unworkRows);
 
   const [steps, setSteps] = React.useState<CycleStep[]>([]);
 
@@ -60,7 +64,7 @@ export const OCycleSettingPanel = ({
     continuousLimitTime: "10",
   };
 
-  const { control, handleSubmit, reset, getValues, watch } = useForm<CycleFormData>({
+  const { control, handleSubmit, reset, getValues, watch, setValue } = useForm<CycleFormData>({
     mode: "onChange",
     resolver: zodResolver(schema),
     defaultValues: defaultEmptyValues,
@@ -124,6 +128,15 @@ export const OCycleSettingPanel = ({
     () => buildCyclePatternOptions(cyclePatternList),
     [cyclePatternList],
   );
+
+  React.useEffect(() => {
+    if (!selectedRow && patternSelectOptions.length > 0) {
+      const currentVal = getValues("cyclePatternId");
+      if (!currentVal || !patternSelectOptions.some((o) => o.value === currentVal)) {
+        setValue("cyclePatternId", patternSelectOptions[0].value, { shouldValidate: true });
+      }
+    }
+  }, [patternSelectOptions, selectedRow, getValues, setValue]);
 
   const selectedPatternId = watch("cyclePatternId");
   React.useEffect(() => {
@@ -213,7 +226,10 @@ export const OCycleSettingPanel = ({
 
   const onSet = () => {
     const selectedIds = subTable.getSelectedRowModel().rows.map((r) => r.original.id);
-    if (selectedIds.length === 0) return;
+    if (selectedIds.length === 0) {
+      notification.warning(t("validation.cycle.noStepSelected"));
+      return;
+    }
 
     const inAction = getValues("inTimeAction");
     const endAction = getValues("endTimeAction");
@@ -231,11 +247,30 @@ export const OCycleSettingPanel = ({
           : step,
       ),
     );
-    subTable.resetRowSelection();
   };
 
   const onSubmit = (data: CycleFormData) => {
     const selectedPattern = cyclePatternList.find((p) => p.id.toString() === data.cyclePatternId);
+
+    /**
+     * Check if the new time range overlaps with existing rows in the active tab.
+     * Two ranges [s1,e1] and [s2,e2] overlap when s1 < e2 AND s2 < e1.
+     */
+    const activeRows = activeTab === "work" ? workRows : unworkRows;
+    const newStart = Number(data.startHour) * 60 + Number(data.startMinute);
+    const newEnd = Number(data.endHour) * 60 + Number(data.endMinute);
+
+    const hasOverlap = activeRows.some((existingRow) => {
+      if (selectedRow && existingRow.id === selectedRow.id) return false;
+      const rowStart = Number(existingRow.startHour) * 60 + Number(existingRow.startMinute);
+      const rowEnd = Number(existingRow.endHour) * 60 + Number(existingRow.endMinute);
+      return newStart < rowEnd && rowStart < newEnd;
+    });
+
+    if (hasOverlap) {
+      notification.warning(t("validation.timeOverlap"));
+      return;
+    }
 
     const mappedControlList = steps.map((s) => ({
       orderId: nanoid(),
@@ -281,7 +316,7 @@ export const OCycleSettingPanel = ({
   };
 
   return (
-    <div className="flex-1 flex flex-col gap-y-6 bg-white overflow-y-auto pr-2 pb-2">
+    <div className="flex-1 flex flex-col gap-y-6 bg-white pr-2 pb-2">
       {/* Time */}
       <div className="flex flex-col gap-y-4">
         <Subtitle1 className="font-bold text-slate-800">{t("panel.applyTime")}</Subtitle1>

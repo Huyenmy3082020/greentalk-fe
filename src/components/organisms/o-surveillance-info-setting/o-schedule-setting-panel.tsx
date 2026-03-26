@@ -165,7 +165,12 @@ export const OScheduleSettingPanel = ({
       </div>
 
       {/* Control Configuration */}
-      <MScheduleFormFields control={control} actionOptions={actionOptions} pointType={_pointType} />
+      <MScheduleFormFields
+        control={control}
+        actionOptions={actionOptions}
+        pointType={_pointType}
+        valueUnit={_valueUnit}
+      />
 
       <div className="flex justify-end mt-2 gap-2">
         {selectedRow && (

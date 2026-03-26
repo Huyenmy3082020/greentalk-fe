@@ -132,9 +132,11 @@ const createClockOptions = (
     credits: { enabled: false },
     tooltip: {
       useHTML: true,
-      backgroundColor: "#333333",
+      outside: true,
+      backgroundColor: "#ffffff",
       borderRadius: 8,
-      borderWidth: 0,
+      borderWidth: 1,
+      borderColor: "#e2e8f0",
       shadow: true,
       padding: 12,
       formatter: function (this: Highcharts.Point) {
@@ -145,8 +147,8 @@ const createClockOptions = (
         let contentHtml = "";
 
         // Text colors are white/gray to match dark background
-        const labelStyle = "color: #94a3b8;";
-        const valueStyle = "color: #ffffff; font-weight: 500;";
+        const labelStyle = "color: #64748b;";
+        const valueStyle = "color: #0f172a; font-weight: 500;";
 
         // Depending on the surveillance type, build different tooltip content
         if (pt === SurveillancePointType.DEMAND) {
@@ -203,7 +205,7 @@ const createClockOptions = (
         const timeRangeStr = `${row.startHour}${t("time.hour")}${row.startMinute}${t("time.minute")}〜${row.endHour}${t("time.hour")}${row.endMinute}${t("time.minute")}`;
 
         return `
-          <div style="font-size: 12px; width: 180px; color: #ffffff;">
+          <div style="font-size: 12px; min-width: 220px; color: #0f172a;">
             <div style="margin-bottom: 8px; font-weight: bold;">${timeRangeStr}</div>
             ${contentHtml}
           </div>

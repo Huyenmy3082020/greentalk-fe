@@ -232,7 +232,7 @@ export const OSurveillanceInfoSettingContainer = ({ queryParams }: Props) => {
     <div className="w-full flex-1 flex flex-col h-full p-6 gap-y-6 rounded-lg">
       <div className="w-full flex-1 flex flex-col 2xl:flex-row min-h-0 gap-y-4 2xl:gap-y-0 gap-x-6">
         <>
-          <div className="flex-1 min-w-0 p-4 bg-white gap-y-4 flex flex-col">
+          <div className="flex-1 min-w-0 p-4 gap-y-4 flex flex-col">
             {/* radio and date */}
             <OSurveillanceInfoSettingDaySelector
               periodSurveillanceType={

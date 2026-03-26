@@ -144,7 +144,8 @@
       "atLeastOneAction": "Phải có ít nhất một hành động điều khiển"
     },
     "cycle": {
-      "patternRequired": "Vui lòng chọn mẫu chu kỳ"
+      "patternRequired": "Vui lòng chọn mẫu chu kỳ",
+      "noStepSelected": "Chưa chọn dòng mẫu chu kỳ điều khiển."
     },
     "timeOverlap": "Khoảng thời gian trùng lặp với mục đã có",
     "submit": {
