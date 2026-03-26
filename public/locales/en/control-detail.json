@@ -32,18 +32,18 @@
       "upper": {
         "lower": {
           "time": "Time",
-          "occurrence": "Upper Limit",
-          "recovery": "Upper Limit"
+          "occurrence": "Trigger Value",
+          "recovery": "Recovery Value"
         }
       },
       "lower": {
         "limit": {
-          "occurrence": "Lower Limit",
-          "recovery": "Lower Limit"
+          "occurrence": "Trigger Value",
+          "recovery": "Recovery Value"
         }
       },
-      "recovery": "Recovery Value",
-      "active": "Trigger Value",
+      "recovery": "Lower Limit",
+      "active": "Upper Limit",
       "demand": {
         "time": "Time",
         "light": {
@@ -70,5 +70,11 @@
     "demand": "Demand Surveillance",
     "cycle": "Cycle Surveillance",
     "schedule": "Schedule Surveillance"
+  },
+  "button": {
+    "title": "Do you want to confirm the priority of the control settings list?",
+    "description": "This action will confirm the priority for the selected control settings. Are you sure?",
+    "cancelText": "Cancel",
+    "actionText": "Confirm"
   }
 }

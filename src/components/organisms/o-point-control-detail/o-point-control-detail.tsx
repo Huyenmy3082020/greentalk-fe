@@ -26,6 +26,7 @@ import {
  */
 export const OPointControlDetail = () => {
   const { t } = useTranslation("control-detail");
+
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
   const pointId = searchParams.get("pid") ?? "";

@@ -87,14 +87,15 @@ const buildConcatenatedColumn = (
   valueField: keyof ControlMonitoringRow,
   restorationField: keyof ControlMonitoringRow,
   t: TFunction,
+  isJapanese?: boolean,
 ): ColumnDef<ControlMonitoringRow> => ({
   id,
   minSize: 100,
   header: ({ column }) => (
     <ATableColumnHeader
       column={column}
-      label={t(headerLabel)}
-      subLabel={t("control.surveillance.demand.subDemand")}
+      subLabel={isJapanese ? t("control.surveillance.demand.subDemand") : t(headerLabel)}
+      label={isJapanese ? t(headerLabel) : t("control.surveillance.demand.subDemand")}
     />
   ),
   cell: ({ row }) => {
@@ -120,7 +121,8 @@ export const OPointControlDetailMonitoring = ({
   surveillanceType,
   isLoading,
 }: OPointControlDetailMonitoringProps) => {
-  const { t } = useTranslation("control-detail");
+  const { t, i18n } = useTranslation("control-detail");
+  const isJapanese = i18n.resolvedLanguage?.startsWith("ja");
 
   const currentDate = React.useMemo(() => {
     const today = new Date();
@@ -130,7 +132,6 @@ export const OPointControlDetailMonitoring = ({
   const hasData = data.length > 0;
   const dataHeader = hasData ? data[0].header : null;
   const dataRows = hasData ? data[0].surveillanceList : [];
-
   const columns = React.useMemo<ColumnDef<ControlMonitoringRow>[]>(() => {
     const result: ColumnDef<ControlMonitoringRow>[] = [];
 
@@ -143,10 +144,10 @@ export const OPointControlDetailMonitoring = ({
         result.push(buildSingleValueColumn("col2", dataHeader.col2, "alertValue1", t, false));
       if (dataHeader.col3)
         result.push(
-          buildSingleValueColumn("col3", dataHeader.col3, "alertRestorationValue1", t, true),
+          buildSingleValueColumn("col3", dataHeader.col3, "alertRestorationValue1", t, false),
         );
       if (dataHeader.col4)
-        result.push(buildSingleValueColumn("col4", dataHeader.col4, "alertValue2", t, false));
+        result.push(buildSingleValueColumn("col4", dataHeader.col4, "alertValue2", t, true));
       if (dataHeader.col5)
         result.push(
           buildSingleValueColumn("col5", dataHeader.col5, "alertRestorationValue2", t, true),
@@ -161,6 +162,7 @@ export const OPointControlDetailMonitoring = ({
             "alertValue1",
             "alertRestorationValue1",
             t,
+            isJapanese,
           ),
         );
       if (dataHeader.col3)
@@ -171,6 +173,7 @@ export const OPointControlDetailMonitoring = ({
             "alertValue2",
             "alertRestorationValue2",
             t,
+            isJapanese,
           ),
         );
       if (dataHeader.col4)
@@ -181,6 +184,7 @@ export const OPointControlDetailMonitoring = ({
             "alertValue3",
             "alertRestorationValue3",
             t,
+            isJapanese,
           ),
         );
       if (dataHeader.col5)
@@ -191,6 +195,7 @@ export const OPointControlDetailMonitoring = ({
             "alertValue4",
             "alertRestorationValue4",
             t,
+            isJapanese,
           ),
         );
     } else {
@@ -204,7 +209,7 @@ export const OPointControlDetailMonitoring = ({
     }
 
     return result;
-  }, [dataHeader, surveillanceType, t]);
+  }, [dataHeader, surveillanceType, t, isJapanese]);
 
   const { table } = useTable<ControlMonitoringRow>({
     data: dataRows,
@@ -219,7 +224,7 @@ export const OPointControlDetailMonitoring = ({
   });
 
   return (
-    <div className="flex flex-1 flex-col gap-2 max-h-[350px] h-full min-h-0 box-shadow">
+    <div className="flex flex-1 flex-col gap-2 max-h-[260px] h-full min-h-0">
       <div className="flex items-center justify-between gap-2 shrink-0">
         <H6 className="text-slate-900">{t("monitoring.title")}</H6>
         <H6 className="text-slate-900">{currentDate}</H6>

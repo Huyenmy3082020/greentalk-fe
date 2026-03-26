@@ -32,18 +32,18 @@
       "upper": {
         "lower": {
           "time": "Thời gian",
-          "recovery": "Ngưỡng trên",
-          "occurrence": "Ngưỡng trên"
+          "recovery": "Giá trị phục hồi",
+          "occurrence": "Giá trị kích hoạt"
         }
       },
       "lower": {
         "limit": {
-          "occurrence": "Ngưỡng dưới",
-          "recovery": "Ngưỡng dưới"
+          "occurrence": "Giá trị kích hoạt",
+          "recovery": "Giá trị phục hồi"
         }
       },
-      "recovery": "Giá trị phục hồi",
-      "active": "Giá trị kích hoạt",
+      "recovery": "Ngưỡng dưới",
+      "active": "Ngưỡng trên",
       "demand": {
         "time": "Thời gian",
         "light": {
@@ -70,5 +70,11 @@
     "demand": "Giám sát nhu cầu",
     "cycle": "Giám sát chu kỳ",
     "schedule": "Giám sát theo lịch"
+  },
+  "button": {
+    "title": "Bạn có muốn xác nhận độ ưu tiên của danh sách cài đặt điều khiển không?",
+    "description": "Thao tác này sẽ xác nhận độ ưu tiên cho các cài đặt điều khiển đã chọn. Bạn có chắc chắn không?",
+    "cancelText": "Thoát",
+    "actionText": "Xác nhận"
   }
 }
