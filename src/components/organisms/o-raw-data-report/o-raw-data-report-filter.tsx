@@ -48,6 +48,7 @@ export const ORawDataReportFilter = ({ filter, setFilter, isLoading }: Props) =>
         value={valueSelect}
         onChange={setValueSelect}
         options={pointGroupOptions}
+        onClear={() => setFilter({ ...filter, groupId: "" })}
         clearable
         classNames={{
           label: "bg-card",

@@ -184,7 +184,7 @@ export const OSurveillanceControlTable = ({
           type="button"
           variant="outline"
           size="sm"
-          className="text-red-500 hover:text-red-500 border-red-500 h-9 disabled:bg-gray-200 disabled:border-gray-200 disabled:text-white "
+          className="text-red-500 hover:text-red-500 border-red-500 h-9 "
           onClick={() => handleExclusion(selectedRows)}
         >
           {t("actions.deleteControl")}

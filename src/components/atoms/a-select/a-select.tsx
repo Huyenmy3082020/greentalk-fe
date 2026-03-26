@@ -74,6 +74,7 @@ export const ASelect = React.forwardRef(
       onChange,
       autoFillValue,
       clearable = false,
+      onClear,
       ...props
     }: ASelectProps<T extends object ? T : never>,
     ref: React.Ref<HTMLButtonElement>,
@@ -84,6 +85,7 @@ export const ASelect = React.forwardRef(
       e.stopPropagation();
       e.preventDefault();
       onChange?.("");
+      onClear?.();
     };
 
     React.useEffect(() => {
