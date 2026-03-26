@@ -66,6 +66,7 @@ export const OSurveillanceControlModal = ({
       setAoEnumValue("");
       setSelectedKeepTime("");
       setSelectedLimitTime("");
+      setSelectedGroup("");
     }
   }, [modalData]);
 
@@ -123,6 +124,7 @@ export const OSurveillanceControlModal = ({
     }
     setCurrentPoints((prev) => prev.filter((p) => !checkedPointIds.includes(p.ctlPointId)));
     setCheckedPointIds([]);
+    setSelectedSearchPoint(null);
     setIsAllChecked(false);
   };
 

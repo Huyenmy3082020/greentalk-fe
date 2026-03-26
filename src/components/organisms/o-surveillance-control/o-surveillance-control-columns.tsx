@@ -122,7 +122,7 @@ const getDemandOnlyColumns = (
     { id: "alertLevel_400_0", label: "table.alertLevelName400_0", li: 3, ti: 0 },
     { id: "alertLevel_400_1", label: "table.alertLevelName400_1", li: 3, ti: 1 },
   ].map(
-    ({ id, label, li, ti }): ColumnDef<SurveillanceControlRow> => ({
+    ({ id, label, li, ti }, index): ColumnDef<SurveillanceControlRow> => ({
       id,
       header: ({ column }) => (
         <ATableColumnHeader
@@ -140,7 +140,7 @@ const getDemandOnlyColumns = (
           t,
         ),
       meta: {
-        cellClassName: "align-top",
+        cellClassName: index === 0 ? "align-middle" : "align-top",
       },
       minSize: 200,
       maxSize: 200,

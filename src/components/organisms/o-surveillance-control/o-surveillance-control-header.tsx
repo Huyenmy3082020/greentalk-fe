@@ -48,7 +48,7 @@ export const OSurveillanceControlHeader = ({
   const [searchParams] = useSearchParams();
   return (
     <div className="flex max-xl:flex-col items-stretch gap-4  ">
-      <Card className="p-0 w-full   xl:w-[50%] 2xl:w-[40%] justify-center">
+      <Card className="p-0 w-full   xl:w-[50%]  justify-center">
         <CardContent className="p-4 gap-4 flex items-center  min-h-[90px] ">
           <H6 className="flex gap-2 flex-wrap h-full items-center">
             <div>
@@ -67,14 +67,14 @@ export const OSurveillanceControlHeader = ({
       </Card>
 
       {isShowCheckbox && (
-        <Card className="p-0 w-full xl:w-[50%]  2xl:w-[60%]">
+        <Card className="p-0 w-full xl:w-[50%]  ">
           <CardContent className="p-4 space-y-2  min-h-[90px] ">
             <ARadioGroup
               value={peropdBaseFlag}
               onValueChange={(value) => setPeropdBaseFlag(value as PeropdBaseFlagType)}
               name="workingType"
               items={items}
-              className="flex"
+              className="flex gap-[78px]"
             />
             <div className="border-t " />
             <div className="flex gap-2">

@@ -228,14 +228,12 @@ export const OSurveillanceControl = () => {
         setResponseData={setResponseData}
       />
 
-      {isOpen && (
-        <OSurveillanceControlModal
-          isOpen={isOpen}
-          onOpenChange={setIsOpen}
-          modalData={dataModal as SurveillanceModalData}
-          onRegister={handleRegister}
-        />
-      )}
+      <OSurveillanceControlModal
+        isOpen={isOpen}
+        onOpenChange={setIsOpen}
+        modalData={dataModal as SurveillanceModalData}
+        onRegister={handleRegister}
+      />
     </div>
   );
 };
