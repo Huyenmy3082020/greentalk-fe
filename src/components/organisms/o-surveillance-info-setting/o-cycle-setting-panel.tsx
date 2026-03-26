@@ -238,6 +238,7 @@ export const OCycleSettingPanel = ({
     const selectedPattern = cyclePatternList.find((p) => p.id.toString() === data.cyclePatternId);
 
     const mappedControlList = steps.map((s) => ({
+      orderId: nanoid(),
       cyclePatternTime: s.time,
       controlFor: s.inTimeAction,
       controlEnd: s.endTimeAction,
@@ -261,6 +262,7 @@ export const OCycleSettingPanel = ({
     } else {
       const row: CycleRow = {
         id: nanoid(),
+        periodId: "",
         startHour: data.startHour,
         startMinute: data.startMinute,
         endHour: data.endHour,

@@ -29,6 +29,7 @@ export type DayOfWeekType = {
  * Cycle pattern control nested object in schedules
  */
 export interface CyclePatternControl {
+  orderId: string;
   cyclePatternTime: string;
   controlFor: string;
   controlEnd: string;
@@ -66,7 +67,8 @@ export interface ScheduleItem {
   analogEnumString: string;
   analogValueEnd: string;
   controlLimitTime: string;
-  cyclePatternId: string;
+  cyclePatternId: string | number;
+  cyclePatternName: string;
   cycleSurveillanceTime: string;
   cycleSurveillanceOrder: string;
   analogEnumEndString: string;
@@ -211,8 +213,8 @@ export interface SurveillanceInfoSettingRequestBody {
   // Lịch trình làm việc (Arrays)
   workWeek: string[];
   unworkWeek: string[];
-  workScheduleCheck: string[];
-  unworkScheduleCheck: string[];
+  workScheduleCheck: ScheduleItem[];
+  unworkScheduleCheck: ScheduleItem[];
 
   // Thông báo và ngưỡng cảnh báo
   demandMessageNoteLevelLight: string;
@@ -232,6 +234,8 @@ export interface SurveillanceInfoSettingRequestBody {
 /** Common time range fields shared by all row types */
 interface BaseRow {
   id: string;
+  /** Preserved periodId from original API data (e.g. "214,") */
+  periodId: string;
   startHour: string;
   startMinute: string;
   endHour: string;

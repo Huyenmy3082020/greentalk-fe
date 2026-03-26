@@ -139,6 +139,7 @@ export const ODemandSettingPanel = ({
     } else {
       const row: DemandRow = {
         id: nanoid(),
+        periodId: "",
         ...data,
         noteLightMessage: data.noteLightMessage ?? "",
         noteHeavyMessage: data.noteHeavyMessage ?? "",

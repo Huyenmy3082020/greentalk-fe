@@ -89,6 +89,7 @@ export const OScheduleSettingPanel = ({
     } else {
       const row: ScheduleRow = {
         id: nanoid(),
+        periodId: "",
         ...data,
       };
       addRow(row);

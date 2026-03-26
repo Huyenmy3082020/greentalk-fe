@@ -15,6 +15,7 @@ import {
 
 const parseDemandRow = (item: ScheduleItem): DemandRow => ({
   id: nanoid(),
+  periodId: item.periodId || "",
   startHour: item.hour,
   startMinute: item.minute,
   endHour: item.secondHour,
@@ -36,6 +37,7 @@ const parseDemandRow = (item: ScheduleItem): DemandRow => ({
 
 const parseAnalogRow = (item: ScheduleItem): AnalogRow => ({
   id: nanoid(),
+  periodId: item.periodId || "",
   startHour: item.hour,
   startMinute: item.minute,
   endHour: item.secondHour,
@@ -116,6 +118,7 @@ const parseScheduleRow = (item: ScheduleItem): ScheduleRow => {
 
   return {
     id: nanoid(),
+    periodId: item.periodId || "",
     startHour: item.hour,
     startMinute: item.minute,
     endHour: item.secondHour,
@@ -127,12 +130,15 @@ const parseScheduleRow = (item: ScheduleItem): ScheduleRow => {
 };
 
 const parseCycleRow = (item: ScheduleItem, cyclePatterns: WordingSelectOption[]): CycleRow => {
-  const patternId = item.cyclePatternId;
+  const patternId = item.cyclePatternId?.toString() || "";
   const patternName =
-    cyclePatterns.find((p) => p.id.toString() === patternId)?.selectName || patternId;
+    item.cyclePatternName ||
+    cyclePatterns.find((p) => p.id.toString() === patternId)?.selectName ||
+    patternId;
 
   return {
     id: nanoid(),
+    periodId: item.periodId || "",
     startHour: item.hour,
     startMinute: item.minute,
     endHour: item.secondHour,

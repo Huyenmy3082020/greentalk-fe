@@ -110,6 +110,7 @@ export const OAnalogSettingPanel = ({ selectedRow }: OAnalogSettingPanelProps) =
     } else {
       const row: AnalogRow = {
         id: nanoid(),
+        periodId: "",
         ...data,
         upperLimitMessage: data.upperLimitMessage ?? "",
         lowerLimitMessage: data.lowerLimitMessage ?? "",
