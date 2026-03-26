@@ -120,8 +120,7 @@ export const OSurveillanceTermProvider = ({ children }: SurveillanceTermProvider
 
   /** Blocker When periodGroupId is Falsy */
   const blockerBack = useBlocker(({ nextLocation }) => {
-    const isLeavingTerm =
-      nextLocation.pathname === ROUTES.DASHBOARD.UTILITY.SURVEILLANCE_INFO_DETAIL;
+    const isLeavingTerm = !nextLocation.pathname?.includes("surveillanceTermInfo");
     const hasNoPeriodGroup = !termDetail?.periodGroupId && !!basicInfo?.periodGroupName;
     if (isLeavingTerm) {
       clearBasicInfo();

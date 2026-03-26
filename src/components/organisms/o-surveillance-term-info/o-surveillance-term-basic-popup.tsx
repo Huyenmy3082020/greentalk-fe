@@ -72,9 +72,15 @@ export const OSurveillanceTermBasicPopup = () => {
     [termDetail?.cycleList, t],
   );
 
+  const defaultValues = React.useMemo(
+    () => getSurveillanceTermBasicInfo(termDetail),
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [],
+  );
   const form = useI18nForm<SurveillanceTermBasicFormData>({
     schema: surveillanceTermBasicSchema(t),
-    defaultValues: getSurveillanceTermBasicInfo(termDetail),
+    defaultValues,
+    shouldFocusError: false,
     mode: "onChange",
   });
 
@@ -120,11 +126,17 @@ export const OSurveillanceTermBasicPopup = () => {
     }
   };
 
+  const periodGroupNameRef = React.useRef<HTMLInputElement>(null);
   React.useEffect(() => {
     if (!basicInfo) return;
     form.reset(basicInfo);
   }, [form, basicInfo]);
 
+  React.useEffect(() => {
+    if (periodGroupNameRef.current) {
+      periodGroupNameRef.current.blur();
+    }
+  }, []);
   return (
     <form onSubmit={form.handleSubmit(handleSubmit)} id="surveillance-term-basic-popup">
       <ADialog
@@ -151,9 +163,10 @@ export const OSurveillanceTermBasicPopup = () => {
             name="periodGroupName"
             control={form.control}
             render={({ field, fieldState }) => (
-              <AField data-invalid={fieldState.invalid}>
+              <AField data-invalid={fieldState.invalid} autoFocus={false}>
                 <AInput
                   {...field}
+                  ref={periodGroupNameRef}
                   label={t("field.surName")}
                   placeholder={t("field.surName")}
                   id={field.name}
@@ -161,6 +174,7 @@ export const OSurveillanceTermBasicPopup = () => {
                   classNames={{
                     label: "bg-slate-50",
                   }}
+                  autoFocus={false}
                 />
                 {fieldState.invalid && <AFieldError errors={[fieldState.error]} />}
               </AField>

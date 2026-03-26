@@ -3,6 +3,7 @@
 import React from "react";
 import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router";
+import { useShallow } from "zustand/shallow";
 
 import { ODeleteSurveillanceDetailDialog } from "./o-delete-surveillance-detail-dialog";
 import { getOSurveillanceDetailSettingsColumns } from "./o-surveillance-detail-settings-columns";
@@ -17,6 +18,7 @@ import { ROUTES, serializeUrl } from "@/lib/configs";
 import { handleError } from "@/lib/error-handler";
 import { notification } from "@/lib/notification";
 import { prefetchSurveillanceTermDetail } from "@/services/hooks";
+import { useSurveillanceTermStore } from "@/stores/surveillance-term.store";
 import {
   ScheduleCycle,
   SurveillanceTermType,
@@ -40,6 +42,13 @@ export const OSurveillanceSettingsTable = ({
 }: Props) => {
   const navigate = useNavigate();
   const { t } = useTranslation("surveillance-info");
+
+  const { clearBasicInfo } = useSurveillanceTermStore(
+    useShallow((state) => ({
+      clearBasicInfo: state.clearBasicInfo,
+    })),
+  );
+
   const [rowAction, setRowAction] =
     React.useState<ATableRowAction<SurveillanceDetailSettings> | null>(null);
 
@@ -85,6 +94,7 @@ export const OSurveillanceSettingsTable = ({
   );
 
   const handleSurveillanceRegister = React.useCallback(async () => {
+    clearBasicInfo();
     const pointId = String(detail?.pointId ?? "");
     try {
       await prefetchSurveillanceTermDetail({
@@ -117,7 +127,7 @@ export const OSurveillanceSettingsTable = ({
     } catch (error) {
       handleError(error);
     }
-  }, [t, detail, surveillanceType, scheduleCycleType, navigate]);
+  }, [t, detail, surveillanceType, scheduleCycleType, navigate, clearBasicInfo]);
 
   const { table } = useTable<SurveillanceDetailSettings>({
     data: detail?.surveillanceInfoDetailBeanList ?? [],
