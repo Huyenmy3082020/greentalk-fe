@@ -21,6 +21,10 @@ declare module "@tanstack/react-table" {
      * if your route already uses those query params for something else.
      */
     queryKeys?: QueryKeys;
+
+    selectRow?: TData | null;
+
+    onSelectRow?: (row: TData) => void;
   }
 
   interface ColumnMeta<TData extends RowData, TValue> {
