@@ -1,6 +1,7 @@
-import React from "react";
+import React, { useState } from "react";
 import { useTranslation } from "react-i18next";
 
+import { OPointControlDetailConfirm } from "./o-point-control-detail-confirm-priority";
 import { getControlSettingColumn } from "./o-point-control-detail-setting-column";
 
 import type { ControlSettingRow, ISelectPointControlSetting } from "@/types";
@@ -12,6 +13,7 @@ import { H6 } from "@/components/atoms/a-typography";
 import { MConfirmDeleteDialog } from "@/components/molecules/m-dialog/m-confirm-delete-dialog";
 import { useTable } from "@/hooks/use-table";
 import { notification } from "@/lib/notification";
+import { cn } from "@/lib/utils";
 
 /** Surveillance types that cannot be deleted (Schedule=3, Cycle=4) */
 const NON_DELETABLE_SURVEILLANCE_TYPES = [3, 4] as const;
@@ -47,13 +49,13 @@ export const OPointControlDetailSettingTable = ({
   onBulkDelete,
   onConfirmPriority,
   isDeleting = false,
-  isConfirmingPriority = false,
   selectPointControlSetting,
   setSelectPointControlSetting,
   pointId,
   isLoading,
 }: OPointControlDetailSettingTableProps) => {
   const { t } = useTranslation("control-detail");
+
   const [orderedData, setOrderedData] = React.useState<ControlSettingRow[]>(data);
 
   const [deleteDialogProps, setDeleteDialogProps] = React.useState<{
@@ -161,15 +163,7 @@ export const OPointControlDetailSettingTable = ({
 
   const handleBulkDeleteClick = () => {
     if (!orderedData.length) return;
-    const hasBlockedType = orderedData.some((row) =>
-      NON_DELETABLE_SURVEILLANCE_TYPES.includes(
-        row.surveillanceType as (typeof NON_DELETABLE_SURVEILLANCE_TYPES)[number],
-      ),
-    );
-    if (hasBlockedType) {
-      notification.warning(t("settingList.cannotDeleteSurveillanceType"));
-      return;
-    }
+
     setDeleteDialogProps({ open: true, rowId: undefined });
   };
 
@@ -185,7 +179,7 @@ export const OPointControlDetailSettingTable = ({
       setDeleteDialogProps({ open: false, rowId: undefined });
     }
   };
-
+  const [openConfirm, setOpenConfirm] = useState(false);
   /**
    * Description: Builds the priority payload from current row order and submits it via the mutation callback.
    * @returns {void}
@@ -196,6 +190,11 @@ export const OPointControlDetailSettingTable = ({
       controlPointId: pointId,
       periodGroupIds,
     });
+    setOpenConfirm(false);
+  };
+
+  const handleConfirmPriorityDialog = () => {
+    setOpenConfirm(true);
   };
 
   return (
@@ -206,13 +205,20 @@ export const OPointControlDetailSettingTable = ({
           <AButton
             variant="outline"
             size="sm"
-            className="border-red-500 text-red-500 hover:bg-red-50 hover:text-red-600 hover:cursor-pointer"
+            className={cn(
+              "flex-1 gap-2 text-red-500 border-red-500",
+              "hover:text-white hover:bg-red-500",
+            )}
             onClick={handleBulkDeleteClick}
             disabled={orderedData.length === 0 || isDeleting}
           >
             {t("settingList.bulkDelete")}
           </AButton>
-          <AButton size="sm" onClick={handleConfirmPriority} disabled={isConfirmingPriority}>
+          <AButton
+            size="sm"
+            onClick={handleConfirmPriorityDialog}
+            disabled={orderedData.length === 0 || isDeleting}
+          >
             {t("settingList.confirmPriority")}
           </AButton>
         </div>
@@ -224,6 +230,13 @@ export const OPointControlDetailSettingTable = ({
         onOpenChange={(open) => !isDeleting && setDeleteDialogProps((prev) => ({ ...prev, open }))}
         onDelete={handleConfirmDelete}
         isLoading={isDeleting}
+      />
+
+      <OPointControlDetailConfirm
+        open={openConfirm}
+        onOpenChange={setOpenConfirm}
+        onConfirm={handleConfirmPriority}
+        t={t}
       />
     </div>
   );

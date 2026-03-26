@@ -23,13 +23,13 @@ import { cn } from "@/lib/utils";
       <H6 className={titleClassName}>{title}</H6>
       <div
         className={cn(
-          "flex flex-1 flex-col gap-3 rounded-2xl border-0 bg-white p-4 min-h-[200px]",
+          "flex flex-1 flex-col gap-3 rounded-2xl border-0 bg-white p-4 min-h-[230px]",
           cardClassName,
         )}
       >
         {rows.map((row, index) => (
           <div key={row.label}>
-            <div className="grid grid-cols-[140px_1fr] gap-4 items-start">
+            <div className="grid grid-cols-[150px_1fr] gap-4 items-start">
               <Subtitle1 className={cn("font-medium", labelClassName)}>{row.label}</Subtitle1>
               <Subtitle1 className={cn("font-medium", valueClassName)}>
                 {row.value ?? EMPTY_DATA}

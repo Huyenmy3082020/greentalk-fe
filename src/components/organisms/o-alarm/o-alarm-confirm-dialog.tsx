@@ -51,7 +51,7 @@ export const OAlarmConfirmDialog = ({
       cancelText={tCommon("button.cancel")}
       onAction={handleSubmit}
       isLoading={isLoading}
-      variant={"destructive"}
+      variant="default"
     />
   );
 };
