@@ -310,7 +310,7 @@ export const OSurveillanceInfoSettingClock = ({
   );
 
   return (
-    <div className="flex flex-wrap gap-6 items-center justify-around bg-white border-b border-slate-100 py-6">
+    <div className="flex flex-wrap gap-6 items-center justify-around  border-b border-slate-100 py-6">
       <div className="flex flex-col items-center">
         <AChartWrapper highcharts={Highcharts} options={amOptions} />
       </div>

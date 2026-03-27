@@ -75,6 +75,7 @@ export const OSurveillanceTermPeriodSettings = () => {
               pid: String(termDetail?.pointId),
               pgid: termDetail?.periodGroupId ?? "",
               periodId: termDetail?.periodId ?? "",
+              periodGroupName: termDetail?.periodGroupName ?? "",
               year: String(periodYear),
               startMM: periodFormValues.startMM,
               startDD: periodFormValues.startDD,

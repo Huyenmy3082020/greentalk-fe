@@ -2,6 +2,7 @@ import { useTranslation } from "react-i18next";
 
 import type { WorkType } from "@/types";
 
+import { AButton } from "@/components/atoms/a-button";
 import { ARadio, ARadioItem } from "@/components/atoms/a-radio";
 import {
   getUnworkDays,
@@ -39,11 +40,11 @@ export const OSurveillanceInfoSettingDaySelector = ({
     const active = isDayActive(dayIndex);
 
     if (!active) {
-      return "bg-white text-slate-300 border-slate-200";
+      return "bg-gray-50 text-gray-400 border-gray-200";
     }
 
     if (activeTab === "work") {
-      return "bg-green-600 text-white border-green-600";
+      return "bg-primary text-white border-primary";
     }
     return "bg-red-500 text-white border-red-500";
   };
@@ -81,15 +82,14 @@ export const OSurveillanceInfoSettingDaySelector = ({
 
       <div className="flex items-center gap-x-2">
         {DAY_KEYS.map((key, index) => (
-          <button
+          <AButton
             key={key}
             type="button"
             onClick={() => handleDayToggle(index)}
-            className={`w-9 h-9 flex items-center justify-center border text-sm font-medium rounded-sm cursor-pointer transition-colors ${getChipClasses(index)}`}
+            className={`w-9 h-9 flex items-center justify-center border text-sm font-medium rounded-sm cursor-pointer transition-colors hover:text-white ${getChipClasses(index)}`}
           >
-            {/* {t(`dayOfWeek.${key}`)} */}
             {t(`common:weekdays.${index}`)}
-          </button>
+          </AButton>
         ))}
       </div>
     </div>

@@ -141,7 +141,7 @@ export const MAnalogFormFields = ({
 
   /* Panel layout: vertical single-column */
   return (
-    <div className="flex flex-col gap-y-4">
+    <div className="flex flex-col gap-y-4 bg-white p-4 rounded-xl">
       <Subtitle1 className="font-bold text-slate-800">{title}</Subtitle1>
       <div className="flex flex-col gap-y-4">
         <Controller

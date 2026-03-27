@@ -86,7 +86,7 @@ export const ODemandSettingTable = () => {
           {t("button.delete", { count: selectedIds.length })}
         </AButton>
         <AButton
-          className="bg-green-600 hover:bg-green-700 text-white min-w-[100px]"
+          className="bg-primary hover:bg-primary/80 text-white min-w-[100px]"
           disabled={selectedIds.length !== 1}
           onClick={handleEditClick}
         >
