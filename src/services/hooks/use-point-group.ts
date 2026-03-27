@@ -27,6 +27,7 @@ export const usePointGroupQuery = (queryParamsPointGroup?: { isGetAi: boolean })
   const listQuery = useQuery<PointGroup[]>({
     queryKey: QUERY_KEYS.POINT_GROUP.GET_LIST,
     queryFn: () => pointGroupService.getPointGroupList(queryParamsPointGroup?.isGetAi),
+    staleTime: 0,
   });
 
   return {

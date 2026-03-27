@@ -213,4 +213,10 @@ export const API_ENDPOINTS = {
     UPLOAD_FILE: "/gt-editor/upload",
     UPDATE: "/gt-editor/update",
   },
+  CONTROL_SETTING: {
+    GET_POINT_TYPE: "/control-setting/get-point-type-list",
+    GET_UNIT: "/control-setting/get-unit-list",
+    SEARCH: "/control-setting/search",
+    BATCH_CONTROL: "/control-setting/batch-control",
+  },
 } as const;

@@ -1,34 +1,56 @@
 {
-  "breadcrumb": {
-    "control": "Control",
-    "settings": "Control Settings"
-  },
-  "title": "Control Settings",
-  "section1": {
+  "filter": {
     "title": "1. Select Control Point Information",
     "group": "Group",
     "pointType": "Point Type",
     "unit": "Unit",
     "search": "Search"
   },
-  "section2": {
+  "toolbar": {
     "title": "2. Register Setting Information",
     "batchMode": "Batch Setting Mode",
     "individualMode": "Individual Setting Mode",
     "executeControl": "Execute Control",
     "batchSettingValue": "Batch Setting Mode Value",
+    "batchSettingValueAo": "Batch Setting Value (Ao)",
+    "batchSettingValueDo": "Batch Setting Value (Do)",
     "individualSettingValue": "Individual Setting Mode Value",
     "overallResult": "Overall Control Result:",
-    "allFailed": "All Failed",
-    "allSuccess": "All Succeeded",
-    "partialSuccess": "Partial Success"
+    "allSuccess": "Tất cả thành công({{count}}/{{total}})",
+    "allFailed": "Tất cả thất bại({{count}}/{{total}})",
+    "partialSuccess": "Có lỗi({{count}}/{{total}})"
   },
   "table": {
     "pointType": "Point Type",
     "pointId": "ID",
     "pointName": "Point Name",
     "currentValue": "Current Value",
+    "individualValue": "Individual Setting Value",
+    "individualResult": "Individual Control Result",
+    "note": "Note",
     "controlResult": "Individual Control Result",
-    "remarks": "Remarks"
+    "remarks": "Remarks",
+    "status": {
+      "normal": "Normal",
+      "unusual": "Communication Error",
+      "starting": "Starting up",
+      "on": "ON",
+      "off": "OFF",
+      "abnormality": "Abnormal",
+      "unavailable": "Cannot be set",
+      "inspection": "Inspection",
+      "lock": "Operation lock",
+      "illegal": "Illegal state"
+    },
+    "fail": "Fail",
+    "success": "Success"
+  },
+  "msg": {
+    "executing": "Executing control...",
+    "noPointSelected": "No control point selected.",
+    "typeNotConsistent": "All selected points must be the same type in batch mode.",
+    "prohibitedChar": "Setting value contains a prohibited character.",
+    "invalidAoValue": "Setting value exceeds the allowed number of digits.",
+    "noInputSettingValue": "An invalid value has been entered"
   }
 }

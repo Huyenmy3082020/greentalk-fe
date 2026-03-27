@@ -38,6 +38,10 @@ import type {
   DemandQueryParams,
   OldCycleDemandQueryParams,
   GetInfoSettingParams,
+  ControlSettingSearchParams,
+  GetControlSettingsPointTypeParams,
+  GetControlSettingsUnitParams,
+  ControlSettingsMode,
 } from "@/types";
 import type { AlarmFilterQuery } from "@/types/alarm.type";
 import type {
@@ -290,5 +294,13 @@ export const QUERY_KEYS = {
   },
   DATABASE_CONSTRUCTION: {
     GET_HISTORY: ["database-construction", "history"] as const,
+  },
+  CONTROL_SETTING: {
+    SEARCH: (params: ControlSettingSearchParams) =>
+      ["control-setting", "search", { ...params }] as const,
+    GET_POINT_TYPE: (params: GetControlSettingsPointTypeParams) =>
+      ["control-setting", "point-type", { ...params }] as const,
+    GET_UNIT: (mode: ControlSettingsMode, params: GetControlSettingsUnitParams) =>
+      ["control-setting", "unit", mode, { ...params }] as const,
   },
 } as const;

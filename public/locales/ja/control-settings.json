@@ -1,34 +1,56 @@
 {
-  "breadcrumb": {
-    "control": "制御",
-    "settings": "制御設定"
-  },
-  "title": "制御設定",
-  "section1": {
+  "filter": {
     "title": "1.制御ポイント情報の選択",
     "group": "グループ",
     "pointType": "ポイント種別",
     "unit": "単位",
     "search": "検索"
   },
-  "section2": {
+  "toolbar": {
     "title": "2.設定情報の登録",
     "batchMode": "一括設定モード",
     "individualMode": "個別設定モード",
     "executeControl": "制御実行",
     "batchSettingValue": "一括設定モード設定値",
+    "batchSettingValueAo": "一括設定値（Ao）",
+    "batchSettingValueDo": "一括設定値（Do）",
     "individualSettingValue": "個別設定モード設定値",
     "overallResult": "全体制御結果:",
-    "allFailed": "全部失敗",
-    "allSuccess": "全部成功",
-    "partialSuccess": "一部成功"
+    "allSuccess": "全部成功({{count}}/{{total}})",
+    "allFailed": "全部失敗({{count}}/{{total}})",
+    "partialSuccess": "失敗あり({{count}}/{{total}})"
   },
   "table": {
     "pointType": "ポイント種別",
     "pointId": "ID",
     "pointName": "ポイント名称",
     "currentValue": "現在の設定値",
+    "individualValue": "個別設定値",
+    "individualResult": "個別制御結果",
+    "note": "備考",
     "controlResult": "個別制御結果",
-    "remarks": "備考"
+    "remarks": "備考",
+    "status": {
+      "normal": "正常",
+      "unusual": "通信異常",
+      "starting": "起動中",
+      "on": "ON",
+      "off": "OFF",
+      "abnormality": "異常",
+      "unavailable": "設定出来ません",
+      "inspection": "点検・離脱中",
+      "lock": "操作ロック中",
+      "illegal": "状態異常"
+    },
+    "fail": "失敗",
+    "success": "成功"
+  },
+  "msg": {
+    "executing": "制御実行中",
+    "noPointSelected": "制御ポイントが選択されていません。",
+    "typeNotConsistent": "一括モードでは、選択したポイントのポイント種別を統一してください。",
+    "prohibitedChar": "設定値に禁止文字が含まれています。",
+    "invalidAoValue": "設定値の桁数が許容範囲を超えています。",
+    "noInputSettingValue": "設定できない値が入力されています"
   }
 }

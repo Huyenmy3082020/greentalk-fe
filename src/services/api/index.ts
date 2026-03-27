@@ -24,3 +24,4 @@ export * from "./database-construction.service.ts";
 export * from "./surveillance-info.service";
 export * from "./surveillance-term.service";
 export * from "./surveillance-control.service.ts";
+export * from "./control-setting.service";
