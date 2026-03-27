@@ -1,8 +1,9 @@
 {
   "deviceName": "デバイス名称",
   "deviceId": "デバイスID",
-  "makerName": "メーカ名称",
+  "makerName": "メーカー名称",
   "deviceProductName": "製品名",
+  "deviceProductNameResult": "製品名（型番）",
   "subDeviceProductName": "（型番）",
   "deviceSetting": "設定項目",
   "deviceParentName": "親デバイス名称",

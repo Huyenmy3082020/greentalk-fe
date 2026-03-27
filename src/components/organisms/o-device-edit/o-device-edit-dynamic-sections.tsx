@@ -2,17 +2,15 @@ import { Controller, type UseFormReturn } from "react-hook-form";
 
 import type { DeviceEditFormData } from "./o-device-edit-schema";
 import type { ASelectOption } from "@/components/atoms/a-select/a-select.types";
-import type { DeviceSettingItem } from "@/types";
 
 import { AField, AFieldError } from "@/components/atoms/a-field";
 import { AInput } from "@/components/atoms/a-input";
 import { ASelect } from "@/components/atoms/a-select";
 import { Subtitle1 } from "@/components/atoms/a-typography";
 import { Skeleton } from "@/components/ui/skeleton";
+import { SETTING_TYPE_DEVICE, type DeviceSettingItem } from "@/types";
 
-const SETTING_TYPE_TEXT = "text" as const;
-
-const parseSettingOptions = (valueString: string[] | string): ASelectOption[] => {
+export const parseSettingOptions = (valueString: string[] | string): ASelectOption[] => {
   if (!valueString) return [];
   return Array.isArray(valueString)
     ? valueString.map((val: string) => ({
@@ -104,7 +102,7 @@ export const ODeviceEditDynamicSections = ({
         ) : (
           <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4">
             {deviceSettings.map((setting) => {
-              const isTextInput = setting.type === SETTING_TYPE_TEXT;
+              const isTextInput = setting.type === SETTING_TYPE_DEVICE.INPUT;
 
               if (isTextInput) {
                 return (
