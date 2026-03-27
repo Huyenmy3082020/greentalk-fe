@@ -120,7 +120,7 @@ export const ASelect = React.forwardRef(
               // --- NHÓM 2: TRẠNG THÁI BÌNH THƯỜNG (Primary) ---
               // Chỉ hiện màu xanh nếu KHÔNG có lỗi (aria-invalid=false/undefined)
               "group-hover:text-primary",
-              "group-focus-within:text-primary",
+              // "group-focus-within:text-primary",
               "group-has-[[data-state=open]]:text-primary",
 
               // --- NHÓM 3: TRẠNG THÁI LỖI (Destructive) ---

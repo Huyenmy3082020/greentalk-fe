@@ -119,5 +119,9 @@
     "maxPoint": "最大{{max}}件まで選択できます",
     "selectedSearchPoint": "追加する制御ポイントを選択してください",
     "inputAoValueInvalidNumber": "整数部９桁以下、小数部４桁以下の数字で入力して下さい。"
+  },
+  "modal-confirm": {
+    "title": "画面の情報を破棄してもよろしいですか？",
+    "message": "画面の情報は破棄されますが、宜しいですか？"
   }
 }

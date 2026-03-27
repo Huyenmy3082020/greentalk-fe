@@ -119,5 +119,9 @@
     "maxPoint": "You can select up to {{max}} points",
     "selectedSearchPoint": "Please select the control points to add",
     "inputAoValueInvalidNumber": "Please enter a value with up to 9 digits in the integer part and up to 4 digits in the decimal part"
+  },
+  "modal-confirm": {
+    "title": "Discard the information on this screen?",
+    "message": "The information on this screen will be discarded. Is that okay?"
   }
 }

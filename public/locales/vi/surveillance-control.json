@@ -120,5 +120,9 @@
     "maxPoint": "Chỉ có thể chọn tối đa {{max}} điểm",
     "selectedSearchPoint": "Vui lòng chọn điểm điều khiển cần thêm",
     "inputAoValueInvalidNumber": "Vui lòng nhập số có phần nguyên tối đa 9 chữ số và phần thập phân tối đa 4 chữ số."
+  },
+  "modal-confirm": {
+    "title": "Bạn có muốn hủy thông tin trên màn hình không?",
+    "message": "Thông tin trên màn hình sẽ bị hủy. Bạn có chắc không?"
   }
 }
