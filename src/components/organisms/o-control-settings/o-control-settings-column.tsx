@@ -49,7 +49,7 @@ export function getControlSettingsColumn({
             onCheckedChange={(value) => {
               selectableRows.forEach((row) => row.toggleSelected(!!value));
             }}
-            disabled={isExecuting || selectableRows.length === 0}
+            disabled={isExecuting}
             aria-label="Select all"
             className="translate-y-0.5 size-5 border-[1.5px]"
           />
@@ -268,8 +268,8 @@ const IndividualValueCell = ({ row }: { row: Row<PointControlSettings> }) => {
 
   // ── Do ──────────────────────────────────────────────────
   const doOptions = [
-    { label: t("toolbar.doOn"), value: "ON" },
-    { label: t("toolbar.doOff"), value: "OFF" },
+    { label: t("table.status.on"), value: "ON" },
+    { label: t("table.status.of"), value: "OFF" },
   ];
 
   return (
