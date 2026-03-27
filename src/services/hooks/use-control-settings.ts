@@ -53,7 +53,6 @@ export const useControlSettingsUnitQuery = (
     queryKey: QUERY_KEYS.CONTROL_SETTING.GET_UNIT(mode, params),
     queryFn: () => controlSettingService.getControlSettingsUnit(params),
     staleTime: 0,
-    placeholderData: keepPreviousData,
     ...options,
   });
   return {
