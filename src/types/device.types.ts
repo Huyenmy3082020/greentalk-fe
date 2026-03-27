@@ -150,6 +150,12 @@ export interface DeviceInfoByType {
   scaleValue: number;
   notes: string;
 }
+export const SETTING_TYPE_DEVICE = {
+  SELECT: "select",
+  INPUT: "text",
+} as const;
+
+export type SettingTypeDevice = (typeof SETTING_TYPE_DEVICE)[keyof typeof SETTING_TYPE_DEVICE];
 
 /** GET /devices/get-device-setting (by diid) — Response item */
 export interface DeviceSettingItem {
@@ -160,7 +166,7 @@ export interface DeviceSettingItem {
   devicePropertyValueReg: string;
   devicePropertyValueBase: number;
   registTime: string;
-  type: string;
+  type: SettingTypeDevice;
   updateTime: string;
   valueReg: string | null;
   valueSel: string | null;

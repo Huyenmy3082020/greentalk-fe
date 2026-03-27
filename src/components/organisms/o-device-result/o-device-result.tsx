@@ -4,9 +4,10 @@ import { Navigate, useLocation, useNavigate } from "react-router";
 import type { DeviceResultState } from "@/types";
 
 import { AButton } from "@/components/atoms/a-button";
-import { Content1, Subtitle1 } from "@/components/atoms/a-typography";
+import { Subtitle1 } from "@/components/atoms/a-typography";
 import { Separator } from "@/components/ui/separator";
 import { ROUTES } from "@/lib/configs";
+import { formatDateTime } from "@/lib/helpers";
 
 export const ODeviceResult = () => {
   const { t } = useTranslation("device");
@@ -30,39 +31,39 @@ export const ODeviceResult = () => {
           <div className="flex flex-col gap-2 w-full">
             <div className="flex items-center gap-2">
               <Subtitle1 className="w-[180px]">{t("deviceId")}</Subtitle1>
-              <Content1 className="text-secondary-foreground">
+              <Subtitle1 className="text-secondary-foreground">
                 {state.deviceId && state.deviceId > 0 ? state.deviceId : ""}
-              </Content1>
+              </Subtitle1>
             </div>
             <Separator className="bg-gray-200" />
 
             <div className="flex items-center gap-2">
               <Subtitle1 className="w-[180px]">{t("deviceName")}</Subtitle1>
-              <Content1 className="text-secondary-foreground">{state.deviceName}</Content1>
+              <Subtitle1 className="text-secondary-foreground">{state.deviceName}</Subtitle1>
             </div>
             <Separator className="bg-gray-200" />
 
             <div className="flex items-center gap-2">
               <Subtitle1 className="w-[180px]">{t("makerName")}</Subtitle1>
-              <Content1 className="text-secondary-foreground">{state.makerName}</Content1>
+              <Subtitle1 className="text-secondary-foreground">{state.makerName}</Subtitle1>
             </div>
             <Separator className="bg-gray-200" />
 
             <div className="flex items-center gap-2">
               <Subtitle1 className="w-[180px]">{t("form.deviceType")}</Subtitle1>
-              <Content1 className="text-secondary-foreground">{state.deviceTypeName}</Content1>
+              <Subtitle1 className="text-secondary-foreground">{state.deviceTypeName}</Subtitle1>
             </div>
             <Separator className="bg-gray-200" />
 
             <div className="flex items-center gap-2">
-              <Subtitle1 className="w-[180px]">{t("deviceProductName")}</Subtitle1>
-              <Content1 className="text-secondary-foreground">{state.productName}</Content1>
+              <Subtitle1 className="w-[180px]">{t("deviceProductNameResult")}</Subtitle1>
+              <Subtitle1 className="text-secondary-foreground">{state.productName}</Subtitle1>
             </div>
             <Separator className="bg-gray-200" />
 
             <div className="flex items-center gap-2">
               <Subtitle1 className="w-[180px]">{t("form.ctSetting")}</Subtitle1>
-              <Content1 className="text-secondary-foreground">{state.ctSetting}</Content1>
+              <Subtitle1 className="text-secondary-foreground">{state.ctSetting}</Subtitle1>
             </div>
             <Separator className="bg-gray-200" />
 
@@ -70,9 +71,9 @@ export const ODeviceResult = () => {
               <Subtitle1 className="w-[180px]">{t("deviceSetting")}</Subtitle1>
               <div className="flex flex-col justify-center">
                 {state.settingItems.map((item, index) => (
-                  <Content1 key={index} className="text-secondary-foreground">
+                  <Subtitle1 key={index} className="text-secondary-foreground pt-2 ">
                     {item}
-                  </Content1>
+                  </Subtitle1>
                 ))}
               </div>
             </div>
@@ -80,19 +81,22 @@ export const ODeviceResult = () => {
 
             <div className="flex items-center gap-2">
               <Subtitle1 className="w-[180px]">{t("form.parentDevice")}</Subtitle1>
-              <Content1 className="text-secondary-foreground">{state.parentDeviceName}</Content1>
+              <Subtitle1 className="text-secondary-foreground">{state.parentDeviceName}</Subtitle1>
             </div>
             <Separator className="bg-gray-200" />
 
             <div className="flex items-center gap-2">
               <Subtitle1 className="w-[180px]">{t("form.serialNumber")}</Subtitle1>
-              <Content1 className="text-secondary-foreground">{state.serialNumber}</Content1>
+              <Subtitle1 className="text-secondary-foreground">{state.serialNumber}</Subtitle1>
             </div>
             <Separator className="bg-gray-200" />
 
             <div className="flex items-center gap-2">
               <Subtitle1 className="w-[180px]">{t("form.purchaseDate")}</Subtitle1>
-              <Content1 className="text-secondary-foreground">{state.purchaseDate}</Content1>
+              <Subtitle1 className="text-secondary-foreground">
+                {" "}
+                {formatDateTime(state.purchaseDate, "API")}
+              </Subtitle1>
             </div>
           </div>
         </div>

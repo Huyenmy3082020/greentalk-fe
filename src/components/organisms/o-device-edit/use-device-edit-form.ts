@@ -4,10 +4,10 @@ import { useForm, useWatch } from "react-hook-form";
 import { useTranslation } from "react-i18next";
 import { useLocation, useNavigate } from "react-router";
 
+import { parseSettingOptions } from "./o-device-edit-dynamic-sections";
 import { createDeviceEditSchema, type DeviceEditFormData } from "./o-device-edit-schema";
 
 import type { ASelectOption } from "@/components/atoms/a-select/a-select.types";
-import type { DeviceInfoByType, DeviceResultState, DeviceSaveRequest } from "@/types";
 
 import { ROUTES, getSearchParamValue } from "@/lib/configs";
 import { formatDateTime } from "@/lib/helpers";
@@ -22,9 +22,14 @@ import {
   useDeviceTypeListQuery,
   useDeviceDetailQuery,
 } from "@/services/hooks";
+import {
+  SETTING_TYPE_DEVICE,
+  type DeviceInfoByType,
+  type DeviceResultState,
+  type DeviceSaveRequest,
+} from "@/types";
 
 const IP_FLAG_GATEWAY = "1" as const;
-const SETTING_TYPE_TEXT = "text" as const;
 
 /**
  * Description: Shared logic hook for Device Edit form.
@@ -106,6 +111,17 @@ export const useDeviceEditForm = () => {
   const { data: deviceDetail, isLoading: isLoadingDetail } = useDeviceDetailQuery(deviceId ?? "");
 
   const { save, isSaving, update, isUpdating } = useDeviceMutations();
+  const selectOptionsMap = React.useMemo<Record<string, ASelectOption[]>>(() => {
+    return deviceSettings.reduce(
+      (acc, setting) => {
+        acc[String(setting.devicePropertyId)] = parseSettingOptions(
+          setting.valueSel || setting.devicePropertyValue || "",
+        );
+        return acc;
+      },
+      {} as Record<string, ASelectOption[]>,
+    );
+  }, [deviceSettings]);
 
   /** Auto-select first option only in create mode */
   React.useEffect(() => {
@@ -282,7 +298,7 @@ export const useDeviceEditForm = () => {
     let isValid = true;
 
     for (const setting of deviceSettings) {
-      if (setting.type !== SETTING_TYPE_TEXT) continue;
+      if (setting.type !== SETTING_TYPE_DEVICE.INPUT) continue;
 
       const key = String(setting.devicePropertyId);
       const fieldName = `settings.${key}` as const;
@@ -309,11 +325,24 @@ export const useDeviceEditForm = () => {
     return isValid;
   }, [deviceSettings, form, t]);
 
+  const getSettingDisplayValue = (
+    type: string,
+    value: string,
+    selectOptions: ASelectOption[] = [],
+  ): string => {
+    if (type === SETTING_TYPE_DEVICE.SELECT) {
+      const matched = selectOptions.find((opt) => String(opt.value) === String(value));
+      return matched?.label ?? value;
+    }
+
+    return value;
+  };
   const handleSubmit = form.handleSubmit(async (data) => {
     if (!validateDynamicSettings()) return;
 
     const properties = deviceSettings.map((setting) => ({
       propertyId: setting.devicePropertyId,
+      type: setting.type,
       value: data.settings?.[String(setting.devicePropertyId)] ?? setting.devicePropertyValue,
     }));
 
@@ -401,7 +430,16 @@ export const useDeviceEditForm = () => {
             (s) => s.devicePropertyId === prop.propertyId,
           );
           if (!matchingSetting) return "";
-          return `${matchingSetting.devicePropertyName}: ${prop.value}`;
+
+          const selectOptions = selectOptionsMap[String(matchingSetting.devicePropertyId)] || [];
+
+          const displayValue = getSettingDisplayValue(
+            matchingSetting.type,
+            String(prop.value),
+            selectOptions,
+          );
+
+          return `${matchingSetting.devicePropertyId} . ${matchingSetting.devicePropertyName}: ${displayValue}`;
         })
         .filter(Boolean),
       parentDeviceName: showParentDevice && selectedParent ? selectedParent.label : "",
