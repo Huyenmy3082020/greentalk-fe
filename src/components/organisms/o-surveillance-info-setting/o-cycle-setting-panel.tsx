@@ -54,9 +54,9 @@ export const OCycleSettingPanel = ({
   const schema = React.useMemo(() => cycleFormSchema(t, pointType), [t, pointType]);
 
   const defaultEmptyValues: CycleFormData = {
-    startHour: "08",
+    startHour: "00",
     startMinute: "00",
-    endHour: "10",
+    endHour: "00",
     endMinute: "00",
     cyclePatternId: "",
     inTimeAction: "",
@@ -91,7 +91,8 @@ export const OCycleSettingPanel = ({
             time: c.cyclePatternTime,
             inTimeAction: c.controlFor,
             endTimeAction: c.controlEnd,
-            continuousLimitTime: c.limitTime === "0" || c.limitTime === "" ? "-" : c.limitTime,
+            continuousLimitTime:
+              c.limitTime === "0" || c.limitTime === "" ? EMPTY_DATA : c.limitTime,
           })),
         );
       } else {
@@ -119,7 +120,7 @@ export const OCycleSettingPanel = ({
   const actionOptions = React.useMemo(() => {
     if (pointType === PointType.DO) return DO_ACTION_OPTIONS;
     if (pointType === PointType.AO_ENUM) {
-      return [{ label: "-", value: EMPTY_DATA }, ...enumOptions];
+      return [{ label: EMPTY_DATA, value: EMPTY_DATA }, ...enumOptions];
     }
     return [];
   }, [pointType, enumOptions]);
@@ -316,11 +317,11 @@ export const OCycleSettingPanel = ({
   };
 
   return (
-    <div className="flex-1 flex flex-col gap-y-6 bg-white pr-2 pb-2">
+    <div className="flex-1 flex flex-col gap-y-6 pr-2 pb-2">
       {/* Time */}
       <div className="flex flex-col gap-y-4">
         <Subtitle1 className="font-bold text-slate-800">{t("panel.applyTime")}</Subtitle1>
-        <div className="flex flex-col gap-y-4">
+        <div className="flex flex-col gap-y-4 bg-white p-4 rounded-xl">
           <div className="flex flex-col gap-y-2">
             <Body2 className="font-bold text-slate-800">{t("time.start")}</Body2>
             <div className="flex items-center gap-x-4">
@@ -352,7 +353,7 @@ export const OCycleSettingPanel = ({
           </div>
           <div className="flex flex-col gap-y-2">
             <Body2 className="font-bold text-slate-800">{t("time.end")}</Body2>
-            <div className="flex items-center gap-x-4">
+            <div className="flex items-center gap-x-4 bg-white p-4 rounded-xl">
               <Controller
                 name="endHour"
                 control={control}
@@ -385,21 +386,23 @@ export const OCycleSettingPanel = ({
       {/* Cycle Pattern */}
       <div className="flex flex-col gap-y-4">
         <Subtitle1 className="font-bold text-slate-800">{t("panel.cycle.cyclePattern")}</Subtitle1>
-        <Controller
-          name="cyclePatternId"
-          control={control}
-          render={({ field, fieldState }) => (
-            <AField data-invalid={fieldState.invalid}>
-              <ASelect
-                {...field}
-                label={t("panel.cycle.cyclePattern")}
-                options={patternSelectOptions}
-                placeholder={t("panel.cycle.cyclePattern")}
-              />
-              {fieldState.invalid && <AFieldError errors={[fieldState.error]} />}
-            </AField>
-          )}
-        />
+        <div className="bg-white p-4 rounded-xl">
+          <Controller
+            name="cyclePatternId"
+            control={control}
+            render={({ field, fieldState }) => (
+              <AField data-invalid={fieldState.invalid}>
+                <ASelect
+                  {...field}
+                  label={t("panel.cycle.cyclePattern")}
+                  options={patternSelectOptions}
+                  placeholder={t("panel.cycle.cyclePattern")}
+                />
+                {fieldState.invalid && <AFieldError errors={[fieldState.error]} />}
+              </AField>
+            )}
+          />
+        </div>
       </div>
 
       {/* Control Cycle — Sub-table (Staging Area) */}
@@ -408,14 +411,16 @@ export const OCycleSettingPanel = ({
           {t("panel.schedule.controlCycle")}
         </Subtitle1>
 
-        <ATable
-          table={subTable}
-          withPagination={false}
-          classNames={{
-            container: "p-0 rounded-lg shadow-none border border-slate-200",
-          }}
-          noDataText={t("panel.cycle.selectPattern")}
-        />
+        <div className="bg-white p-4 rounded-xl">
+          <ATable
+            table={subTable}
+            withPagination={false}
+            classNames={{
+              container: "p-0 rounded-lg shadow-none border border-slate-200",
+            }}
+            noDataText={t("panel.cycle.selectPattern")}
+          />
+        </div>
 
         <MCycleFormFields
           control={control}
@@ -441,14 +446,14 @@ export const OCycleSettingPanel = ({
           )}
           <AButton
             variant="outline"
-            className="border-green-600 text-green-600 hover:bg-green-50 min-w-[100px]"
+            className="border-primary text-primary hover:bg-primary/5 min-w-[100px]"
             onClick={onSet}
             type="button"
           >
             {t("button.setting")}
           </AButton>
           <AButton
-            className="bg-green-600 hover:bg-green-700 text-white min-w-[100px]"
+            className="bg-primary hover:bg-primary/80 text-white min-w-[100px]"
             onClick={handleSubmit(onSubmit)}
             type="button"
           >

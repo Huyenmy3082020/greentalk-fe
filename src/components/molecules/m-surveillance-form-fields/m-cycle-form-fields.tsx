@@ -36,7 +36,7 @@ export const MCycleFormFields = ({
   const { t } = useTranslation("surveillance-info-setting");
 
   return (
-    <div className="flex flex-col gap-y-4">
+    <div className="flex flex-col gap-y-4 bg-white p-4 rounded-xl">
       {/* In-Time Action */}
       <Controller
         name="inTimeAction"

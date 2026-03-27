@@ -33,9 +33,9 @@ export const OScheduleSettingPanel = ({
   const schema = useMemo(() => scheduleFormSchema(t, _pointType), [t, _pointType]);
 
   const defaultEmptyValues: ScheduleFormData = {
-    startHour: "08",
+    startHour: "00",
     startMinute: "00",
-    endHour: "10",
+    endHour: "00",
     endMinute: "00",
     inTimeAction: "",
     endTimeAction: "",
@@ -98,11 +98,11 @@ export const OScheduleSettingPanel = ({
   };
 
   return (
-    <div className="flex-1 flex flex-col gap-y-6 bg-white overflow-y-auto pr-2 pb-2">
+    <div className="flex-1 flex flex-col gap-y-6 pr-2 pb-2">
       {/* Time */}
       <div className="flex flex-col gap-y-4">
         <Subtitle1 className="font-bold text-slate-800">{t("panel.applyTime")}</Subtitle1>
-        <div className="flex flex-col gap-y-4">
+        <div className="flex flex-col gap-y-4 bg-white p-4 rounded-xl">
           <div className="flex flex-col gap-y-2">
             <Body2 className="font-bold text-slate-800">{t("time.start")}</Body2>
             <div className="flex items-center gap-x-4">
@@ -165,13 +165,14 @@ export const OScheduleSettingPanel = ({
       </div>
 
       {/* Control Configuration */}
-      <MScheduleFormFields
-        control={control}
-        actionOptions={actionOptions}
-        pointType={_pointType}
-        valueUnit={_valueUnit}
-      />
-
+      <div className="bg-white p-4 rounded-xl">
+        <MScheduleFormFields
+          control={control}
+          actionOptions={actionOptions}
+          pointType={_pointType}
+          valueUnit={_valueUnit}
+        />
+      </div>
       <div className="flex justify-end mt-2 gap-2">
         {selectedRow && (
           <AButton
@@ -186,7 +187,7 @@ export const OScheduleSettingPanel = ({
           </AButton>
         )}
         <AButton
-          className="bg-green-600 hover:bg-green-700 text-white min-w-[100px]"
+          className="bg-primary hover:bg-primary/80 text-white min-w-[100px]"
           onClick={handleSubmit(onSubmit)}
         >
           {selectedRow ? t("button.update") : t("button.add")}
