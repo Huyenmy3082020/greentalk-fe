@@ -19,6 +19,7 @@ export const OManagementGraphHistory = ({ selectedPoints, currentTime }: Props) 
   const { t } = useTranslation("management-graph");
   const {
     chartData,
+    historyData,
     isChartLoading,
     period,
     syncMode,
@@ -45,7 +46,10 @@ export const OManagementGraphHistory = ({ selectedPoints, currentTime }: Props) 
         onChangePeriod={handleChangePeriod}
         onChangeSyncMode={handleChangeSyncMode}
       />
-      <OManagementGraphHistoryStats selectedPoints={selectedPoints} />
+      <OManagementGraphHistoryStats
+        selectedPoints={selectedPoints}
+        pointProperty={historyData?.pointProperty}
+      />
 
       {shouldShowAiChart && (
         <Card className="p-0 border-0">

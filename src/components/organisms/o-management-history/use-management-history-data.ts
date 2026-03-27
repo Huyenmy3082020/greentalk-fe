@@ -282,6 +282,7 @@ export const useManagementHistory = ({ selectedPoints, currentTime }: Props) => 
     // Chart data
     chartData,
     isChartLoading,
+    historyData,
 
     // Period & sync controls
     period,

@@ -1,6 +1,6 @@
 import React from "react";
 
-import type { DemandPointSelect } from "@/types";
+import type { DemandPointSelect, MGHistoryPointProperty } from "@/types";
 
 import { Body2, Subtitle1 } from "@/components/atoms/a-typography";
 import { Card, CardContent } from "@/components/ui/card";
@@ -11,13 +11,33 @@ import { formatDateTime } from "@/lib/helpers";
 const TOTAL_CARDS = 5;
 
 interface Props {
-  selectedPoints: DemandPointSelect[];
+  selectedPoints?: DemandPointSelect[];
+  pointProperty?: MGHistoryPointProperty[];
 }
-export const OManagementGraphHistoryStats = ({ selectedPoints }: Props) => {
+export const OManagementGraphHistoryStats = ({ selectedPoints, pointProperty }: Props) => {
+  const mergedPoints = React.useMemo(() => {
+    const points = new Map<number, DemandPointSelect>();
+    selectedPoints?.forEach((selectedPoint) => {
+      points.set(selectedPoint.pointId, selectedPoint);
+    });
+
+    const result: DemandPointSelect[] = (pointProperty ?? [])?.map((point) => {
+      const pointCopy = points.get(point.pointId);
+      return {
+        ...point,
+        date: pointCopy?.date,
+        isFavorite: pointCopy?.isFavorite ?? false,
+        unitName: pointCopy?.unitName ?? "",
+        menuItemId: pointCopy?.menuItemId ?? "",
+      };
+    });
+
+    return result;
+  }, [selectedPoints, pointProperty]);
   const summaryCards = React.useMemo(() => {
-    const items = selectedPoints?.slice(0, TOTAL_CARDS) ?? [];
+    const items = mergedPoints?.slice(0, TOTAL_CARDS) ?? [];
     return Array.from({ length: TOTAL_CARDS }, (_, i) => items[i] ?? null);
-  }, [selectedPoints]);
+  }, [mergedPoints]);
 
   return (
     <Card className="p-4 border-0">
@@ -27,7 +47,7 @@ export const OManagementGraphHistoryStats = ({ selectedPoints }: Props) => {
 
           return (
             <Card key={index} className="shadow-sm overflow-hidden py-0 gap-0 bg-slate-50">
-              <CardContent className="flex items-stretch p-3 min-h-[60px]">
+              <CardContent className="flex items-stretch p-3 min-h-[60px] h-full">
                 <div
                   className="w-1 min-h-[36px] self-stretch rounded-full mr-3 shrink-0"
                   style={{ backgroundColor: color }}

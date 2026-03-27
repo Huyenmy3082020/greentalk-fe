@@ -61,7 +61,7 @@ export const OManagementRealtimeStats = ({ data }: Props) => {
 
           return (
             <Card key={index} className="shadow-sm overflow-hidden py-0 gap-0 bg-slate-50">
-              <CardContent className="flex items-stretch p-3 min-h-[60px]">
+              <CardContent className="flex items-stretch p-3 min-h-[60px] h-full">
                 <div
                   className="w-1 min-h-[36px] self-stretch rounded-full mr-3 shrink-0"
                   style={{ backgroundColor: color }}

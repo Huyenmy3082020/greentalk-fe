@@ -144,7 +144,7 @@ export const ensureHighchartsBootstrap = (
     },
     chart: {
       style: {
-        fontFamily: '"Noto Sans JP", sans-serif',
+        fontFamily: '"Noto Sans JP"',
         fontSize: "12px",
       },
     },
