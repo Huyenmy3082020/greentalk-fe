@@ -1,115 +1,154 @@
+import React from "react";
 import { useTranslation } from "react-i18next";
 
+import { useControlSettingsContext } from "./o-control-settings-provider";
+
 import { AButton } from "@/components/atoms/a-button";
-import { ASelect } from "@/components/atoms/a-select";
+import { ASelect, type ASelectOption } from "@/components/atoms/a-select";
 import { Subtitle1 } from "@/components/atoms/a-typography";
+import { Card, CardContent, CardTitle } from "@/components/ui/card";
+import { EMPTY_DATA } from "@/lib/constants";
+import {
+  useControlSettingsPointTypeQuery,
+  useControlSettingsUnitQuery,
+  usePointGroupQuery,
+} from "@/services/hooks";
+import { PointType } from "@/types";
 
-interface OControlSettingsFilterProps {
-  group: string;
-  pointType: string;
-  unit: string;
-  onGroupChange: (value: string) => void;
-  onPointTypeChange: (value: string) => void;
-  onUnitChange: (value: string) => void;
-  onSearch: () => void;
-}
-
-const GROUP_OPTIONS = [
-  { label: "サブグループテスト用2", value: "sub-group-test-2" },
-  { label: "サブグループテスト用1", value: "sub-group-test-1" },
-];
-
-const POINT_TYPE_OPTIONS = [
-  { label: "Do", value: "Do" },
-  { label: "Pi", value: "Pi" },
-  { label: "Ai", value: "Ai" },
-  { label: "Ai Enum", value: "Ai Enum" },
-];
-
-const UNIT_OPTIONS = [
-  { label: "kW", value: "kW" },
-  { label: "V", value: "V" },
-  { label: "A", value: "A" },
-];
-
-/**
- * Description: Section 1 — Filter form for selecting control point info.
- * Contains 3 ASelect inputs (group, pointType, unit) + AButton search.
- * @param {OControlSettingsFilterProps} props - Filter state and handlers.
- * @returns {JSX.Element} - The rendered filter section.
- */
-export const OControlSettingsFilter = ({
-  group,
-  pointType,
-  unit,
-  onGroupChange,
-  onPointTypeChange,
-  onUnitChange,
-  onSearch,
-}: OControlSettingsFilterProps) => {
+export const OControlSettingsFilter = () => {
   const { t } = useTranslation("control-settings");
+  const { mode, searchState, isSearching, isExecuting, handleSearchStateChange, handleSearch } =
+    useControlSettingsContext();
+
+  const { data: groups } = usePointGroupQuery();
+  const { data: pointTypeList } = useControlSettingsPointTypeQuery({ mode });
+  const { data: units } = useControlSettingsUnitQuery(
+    mode,
+    {
+      groupId: searchState?.groupId,
+      pointType: searchState.pointType !== EMPTY_DATA ? searchState.pointType : "",
+    },
+    {
+      enabled: !!searchState?.pointType,
+    },
+  );
+
+  const groupOptions = React.useMemo<ASelectOption[]>(
+    () => groups.map((g) => ({ value: String(g.id), label: g.name })),
+    [groups],
+  );
+
+  const unitOptions = React.useMemo<ASelectOption[]>(
+    () => (units ?? []).map((u) => ({ value: String(u.unitId), label: u.unitName ?? EMPTY_DATA })),
+    [units],
+  );
+
+  const pointTypeOptions = React.useMemo<ASelectOption[]>(
+    () =>
+      (pointTypeList ?? []).map((p) => ({
+        value: String(p.pointTypeId ?? EMPTY_DATA),
+        label: p?.pointTypeName || EMPTY_DATA,
+      })),
+    [pointTypeList],
+  );
+
+  const handleGroupChange = (value: string) => {
+    handleSearchStateChange({ ...searchState, groupId: value });
+  };
+
+  const handlePointTypeChange = (value: string, options?: ASelectOption) => {
+    const pointTypeName = options?.label;
+    const pointType = value;
+    // Reset unit when pointType is not Ao
+    const unitId = pointTypeName === PointType.AO ? searchState.unitId : "";
+    const unitName = pointTypeName === PointType.AO ? searchState.unitName : "";
+    handleSearchStateChange({ ...searchState, pointType, pointTypeName, unitId, unitName });
+  };
+
+  const handleUnitChange = (value: string, options?: ASelectOption) => {
+    const unitId = value;
+    const unitName = options?.label;
+    handleSearchStateChange({ ...searchState, unitId, unitName });
+  };
+
+  React.useEffect(() => {
+    if (pointTypeOptions.length === 0) return;
+
+    const validValues = pointTypeOptions.map((o) => o.value);
+
+    if (searchState?.pointType && !validValues.includes(searchState?.pointType)) {
+      const first = pointTypeOptions[0];
+
+      const newSearchState = {
+        ...searchState,
+        pointType: first?.value ?? "",
+        pointTypeName: first?.label ?? "",
+        unitId: "",
+      };
+      handleSearchStateChange(newSearchState);
+    }
+  }, [searchState, pointTypeOptions, handleSearchStateChange]);
 
   return (
-    <div className="rounded-2xl bg-white p-6">
-      <Subtitle1 className="mb-4 text-foreground">{t("section1.title")}</Subtitle1>
+    <Card className="py-4 border-none gap-2">
+      <CardTitle className="px-4">
+        <Subtitle1 className="text-foreground">{t("filter.title")}</Subtitle1>
+      </CardTitle>
 
-      <div className="flex flex-wrap items-end gap-4">
-        {/* Group select */}
-        <div className="min-w-[100px] w-[20%] flex-1">
+      <CardContent className="px-4 flex gap-6 items-end">
+        <div className="flex-1 grid grid-cols-3 gap-4">
+          {/* Group select */}
           <ASelect
-            id="control-settings-group"
-            name="group"
-            label={t("section1.group")}
-            placeholder={t("section1.group")}
-            options={GROUP_OPTIONS}
-            value={group}
-            onChange={onGroupChange}
-            classNames={{
-              label: "bg-white",
-            }}
             clearable
+            name="group"
+            id="control-settings-group"
+            label={t("filter.group")}
+            placeholder={t("filter.group")}
+            options={groupOptions}
+            value={searchState.groupId}
+            onChange={handleGroupChange}
+            classNames={{ label: "bg-white" }}
+            disabled={isExecuting}
           />
-        </div>
 
-        {/* Point Type select */}
-        <div className="min-w-[100px] w-[20%] min-h-[54px] flex-1">
+          {/* Point Type select */}
           <ASelect
+            autoFillValue
             id="control-settings-point-type"
             name="pointType"
-            label={t("section1.pointType")}
-            placeholder={t("section1.pointType")}
-            options={POINT_TYPE_OPTIONS}
-            value={pointType}
-            onChange={onPointTypeChange}
-            classNames={{
-              label: "bg-white",
-            }}
-            clearable
+            label={t("filter.pointType")}
+            placeholder={t("filter.pointType")}
+            options={pointTypeOptions}
+            value={searchState.pointType}
+            onChange={handlePointTypeChange}
+            classNames={{ label: "bg-white" }}
+            disabled={isExecuting}
           />
-        </div>
 
-        {/* Unit select */}
-        <div className="min-w-[100px] w-[20%] min-h-[54px] flex-1">
+          {/* Unit select */}
           <ASelect
             id="control-settings-unit"
             name="unit"
-            label={t("section1.unit")}
-            placeholder={t("section1.unit")}
-            options={UNIT_OPTIONS}
-            value={unit}
-            onChange={onUnitChange}
-            classNames={{
-              label: "bg-white",
-            }}
-            clearable
+            label={t("filter.unit")}
+            placeholder={t("filter.unit")}
+            options={unitOptions}
+            value={searchState.unitId}
+            onChange={handleUnitChange}
+            classNames={{ label: "bg-white" }}
+            autoFillValue
+            disabled={isExecuting}
           />
         </div>
-
         {/* Search button */}
-        <AButton className="h-[36px] min-w-[100px] w-[6%]" onClick={onSearch}>
-          {t("section1.search")}
+        <AButton
+          className="min-w-[100px]"
+          onClick={handleSearch}
+          loading={isSearching}
+          disabled={isExecuting}
+        >
+          {t("filter.search")}
         </AButton>
-      </div>
-    </div>
+      </CardContent>
+    </Card>
   );
 };

@@ -1,34 +1,60 @@
 {
-  "breadcrumb": {
-    "control": "Điều khiển",
-    "settings": "Cài đặt điều khiển"
-  },
-  "title": "Cài đặt điều khiển",
-  "section1": {
+  "filter": {
     "title": "1. Chọn thông tin điểm điều khiển",
     "group": "Nhóm",
     "pointType": "Loại điểm",
     "unit": "Đơn vị",
     "search": "Tìm kiếm"
   },
-  "section2": {
+  "toolbar": {
     "title": "2. Đăng ký thông tin cài đặt",
     "batchMode": "Chế độ cài đặt hàng loạt",
     "individualMode": "Chế độ cài đặt riêng lẻ",
     "executeControl": "Thực thi điều khiển",
     "batchSettingValue": "Giá trị cài đặt hàng loạt",
+    "batchSettingValueAo": "Giá trị cài đặt hàng loạt (Ao)",
+    "batchSettingValueDo": "Giá trị cài đặt hàng loạt (Do)",
     "individualSettingValue": "Giá trị cài đặt riêng lẻ",
     "overallResult": "Kết quả điều khiển tổng thể:",
-    "allFailed": "Tất cả thất bại",
-    "allSuccess": "Tất cả thành công",
-    "partialSuccess": "Thành công một phần"
+    "allSuccess": "All Succeeded({{count}}/{{total}})",
+    "allFailed": "All Failed({{count}}/{{total}})",
+    "partialSuccess": "Failed({{count}}/{{total}})"
   },
   "table": {
     "pointType": "Loại điểm",
     "pointId": "ID",
     "pointName": "Tên điểm",
     "currentValue": "Giá trị hiện tại",
+    "individualValue": "Giá trị cài đặt riêng lẻ",
+    "individualResult": "Kết quả điều khiển riêng lẻ",
+    "note": "Ghi chú",
     "controlResult": "Kết quả điều khiển riêng lẻ",
-    "remarks": "Ghi chú"
+    "remarks": "Ghi chú",
+    "status": {
+      "normal": "Bình thường",
+      "unusual": "Lỗi giao tiếp",
+      "starting": "Đang khởi động",
+      "on": "ON",
+      "off": "OFF",
+      "abnormality": "Bất thường",
+      "unavailable": "Không thể thiết lập",
+      "inspection": "Đang kiểm tra ",
+      "lock": "Đang khóa thao tác",
+      "illegal": "Trạng thái bất hợp lệ"
+    },
+    "fail": "Thất bại",
+    "success": "Thành công"
+  },
+  "msg": {
+    "executing": "Đang thực thi điều khiển...",
+    "noPointSelected": "Chưa chọn điểm điều khiển",
+    "typeNotConsistent": "Tất cả điểm phải cùng loại trong chế độ hàng loạt",
+    "prohibitedChar": "Giá trị chứa ký tự không hợp lệ",
+    "invalidAoValue": "Giá trị phải là số, tối đa {{sigL}} chữ số nguyên và {{sigR}} chữ số thập phân",
+    "hasValidationErrors": "Có lỗi nhập liệu, vui lòng kiểm tra lại",
+    "invalidValue": "Giá trị không hợp lệ",
+    "writeFailed": "Ghi giá trị thất bại",
+    "executionError": "Lỗi khi thực thi điều khiển",
+    "noInputSettingValue": "Giá trị đã nhập không thể cài đặt"
   }
 }
