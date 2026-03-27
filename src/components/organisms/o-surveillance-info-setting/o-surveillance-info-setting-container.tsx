@@ -211,6 +211,7 @@ export const OSurveillanceInfoSettingContainer = ({ queryParams }: Props) => {
           <OScheduleSettingPanel
             pointType={pointType}
             valueUnit={data.wordingValueUnit || ""}
+            cyclePatternList={data.wordingSelectAoEnumList ?? []}
             selectedRow={selectedRow as ScheduleRow | null}
           />
         );

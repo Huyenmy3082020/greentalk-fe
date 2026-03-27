@@ -1,4 +1,9 @@
-import { type Control, Controller } from "react-hook-form";
+import {
+  type Control,
+  Controller,
+  type ControllerFieldState,
+  type ControllerRenderProps,
+} from "react-hook-form";
 import { useTranslation } from "react-i18next";
 
 import type { ASelectOption } from "@/components/atoms/a-select/a-select.types";
@@ -8,13 +13,12 @@ import { AField, AFieldError } from "@/components/atoms/a-field";
 import { AInput } from "@/components/atoms/a-input";
 import { ASelect } from "@/components/atoms/a-select";
 import { Body2 } from "@/components/atoms/a-typography";
+import { PointType } from "@/types";
 
 interface MScheduleFormFieldsProps {
   control: Control<ScheduleFormData>;
   actionOptions?: ASelectOption<Record<string, unknown>>[];
-  /** Value unit for actions (e.g. "V") */
   valueUnit?: string;
-  /** Optional ID prefix for modal context */
   idPrefix?: string;
   pointType?: string;
 }
@@ -33,6 +37,67 @@ export const MScheduleFormFields = ({
   pointType,
 }: MScheduleFormFieldsProps) => {
   const { t } = useTranslation("surveillance-info-setting");
+  const renderInTimeActionInput = (
+    field: ControllerRenderProps<ScheduleFormData, "inTimeAction">,
+    fieldState: ControllerFieldState,
+  ) => {
+    if (pointType === PointType.DO || pointType === PointType.AO_ENUM) {
+      return (
+        <ASelect
+          id={`${idPrefix}schedule-inTimeAction`}
+          label={t("panel.schedule.inTimeAction")}
+          options={actionOptions}
+          value={field.value}
+          onChange={field.onChange}
+          classNames={{ wrapper: "w-full", label: "bg-white" }}
+        />
+      );
+    }
+    return (
+      <div className="flex items-end gap-x-2">
+        <AInput
+          id={`${idPrefix}schedule-inTimeAction`}
+          label={t("panel.schedule.inTimeAction")}
+          value={field.value}
+          onChange={field.onChange}
+          aria-invalid={fieldState.invalid}
+          classNames={{ wrapper: "flex-1", label: "bg-white" }}
+        />
+        {valueUnit && <Body2 className="text-slate-600 pb-2.5 shrink-0">{valueUnit}</Body2>}
+      </div>
+    );
+  };
+
+  const renderEndTimeActionInput = (
+    field: ControllerRenderProps<ScheduleFormData, "endTimeAction">,
+    fieldState: ControllerFieldState,
+  ) => {
+    if (pointType === PointType.DO || pointType === PointType.AO_ENUM) {
+      return (
+        <ASelect
+          id={`${idPrefix}schedule-endTimeAction`}
+          label={t("panel.schedule.endTimeAction")}
+          options={actionOptions}
+          value={field.value}
+          onChange={field.onChange}
+          classNames={{ wrapper: "w-full", label: "bg-white" }}
+        />
+      );
+    }
+    return (
+      <div className="flex items-end gap-x-2">
+        <AInput
+          id={`${idPrefix}schedule-endTimeAction`}
+          label={t("panel.schedule.endTimeAction")}
+          value={field.value}
+          onChange={field.onChange}
+          aria-invalid={fieldState.invalid}
+          classNames={{ wrapper: "flex-1", label: "bg-white" }}
+        />
+        {valueUnit && <Body2 className="text-slate-600 pb-2.5 shrink-0">{valueUnit}</Body2>}
+      </div>
+    );
+  };
 
   return (
     <div className="flex flex-col gap-y-4">
@@ -41,28 +106,7 @@ export const MScheduleFormFields = ({
         control={control}
         render={({ field, fieldState }) => (
           <AField data-invalid={fieldState.invalid}>
-            {pointType === "Do" ? (
-              <ASelect
-                id={`${idPrefix}schedule-inTimeAction`}
-                label={t("panel.schedule.inTimeAction")}
-                options={actionOptions}
-                value={field.value}
-                onChange={field.onChange}
-                classNames={{ wrapper: "w-full", label: "bg-white" }}
-              />
-            ) : (
-              <div className="flex items-end gap-x-2">
-                <AInput
-                  id={`${idPrefix}schedule-inTimeAction`}
-                  label={t("panel.schedule.inTimeAction")}
-                  value={field.value}
-                  onChange={field.onChange}
-                  aria-invalid={fieldState.invalid}
-                  classNames={{ wrapper: "flex-1", label: "bg-white" }}
-                />
-                {valueUnit && <Body2 className="text-slate-600 pb-2.5 shrink-0">{valueUnit}</Body2>}
-              </div>
-            )}
+            {renderInTimeActionInput(field, fieldState)}
             {fieldState.invalid && <AFieldError errors={[fieldState.error]} />}
           </AField>
         )}
@@ -73,28 +117,7 @@ export const MScheduleFormFields = ({
         control={control}
         render={({ field, fieldState }) => (
           <AField data-invalid={fieldState.invalid}>
-            {pointType === "Do" ? (
-              <ASelect
-                id={`${idPrefix}schedule-endTimeAction`}
-                label={t("panel.schedule.endTimeAction")}
-                options={actionOptions}
-                value={field.value}
-                onChange={field.onChange}
-                classNames={{ wrapper: "w-full", label: "bg-white" }}
-              />
-            ) : (
-              <div className="flex items-end gap-x-2">
-                <AInput
-                  id={`${idPrefix}schedule-endTimeAction`}
-                  label={t("panel.schedule.endTimeAction")}
-                  value={field.value}
-                  onChange={field.onChange}
-                  aria-invalid={fieldState.invalid}
-                  classNames={{ wrapper: "flex-1", label: "bg-white" }}
-                />
-                {valueUnit && <Body2 className="text-slate-600 pb-2.5 shrink-0">{valueUnit}</Body2>}
-              </div>
-            )}
+            {renderEndTimeActionInput(field, fieldState)}
             {fieldState.invalid && <AFieldError errors={[fieldState.error]} />}
           </AField>
         )}

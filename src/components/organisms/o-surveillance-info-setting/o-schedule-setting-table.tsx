@@ -8,7 +8,7 @@ import type { ScheduleFormData } from "./o-surveillance-info-setting-schema";
 import type { ScheduleRow } from "@/types";
 import type { ColumnDef } from "@tanstack/react-table";
 
-import { AButton } from "@/components/atoms/a-button";
+import { AButton, AButtonDeleteRows } from "@/components/atoms/a-button";
 import { ATable } from "@/components/atoms/a-table";
 import { useTable } from "@/hooks/use-table";
 import {
@@ -72,17 +72,15 @@ export const OScheduleSettingTable = () => {
 
       {/* Table Footer */}
       <div className="p-4 flex justify-end gap-x-4 border-t border-slate-200 bg-white">
-        <AButton
-          variant="outline"
-          className="text-red-500 border-red-200 hover:bg-red-50 min-w-[100px]"
+        <AButtonDeleteRows
+          selectedRows={selectedIds.length}
           disabled={selectedIds.length === 0}
-          onClick={() => {
+          onDelete={() => {
             removeRows(selectedIds);
             table.resetRowSelection();
           }}
-        >
-          {t("button.delete", { count: selectedIds.length })}
-        </AButton>
+          onClearSelectedRows={() => table.resetRowSelection()}
+        />
         <AButton
           className="bg-primary hover:bg-primary/80 text-white min-w-[100px]"
           disabled={selectedIds.length !== 1}

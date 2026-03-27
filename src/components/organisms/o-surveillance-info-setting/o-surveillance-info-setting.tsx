@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
+import { useTranslation } from "react-i18next";
 import { useSearchParams } from "react-router";
 
 import { OSurveillanceInfoSettingContainer } from "./o-surveillance-info-setting-container";
@@ -8,6 +9,7 @@ import { OSurveillanceInfoSettingContainer } from "./o-surveillance-info-setting
 import type { GetInfoSettingParams } from "@/types";
 
 import { H4 } from "@/components/atoms/a-typography";
+import { cn } from "@/lib/utils";
 import { usePageHeader } from "@/providers/page-header";
 import { useSurveillanceInfoSettingQuery } from "@/services/hooks/use-surveillance-info-setting";
 
@@ -24,6 +26,9 @@ function SurveillanceInfoSettingHeader({ queryParams }: { queryParams: GetInfoSe
   const { setRightContent, clearRightContent, setTitleAppend, clearTitleAppend } = usePageHeader();
   const { data } = useSurveillanceInfoSettingQuery(queryParams);
 
+  const { i18n } = useTranslation();
+  const { language } = i18n;
+
   useEffect(() => {
     if (!data) return;
     const startDateParams =
@@ -38,15 +43,29 @@ function SurveillanceInfoSettingHeader({ queryParams }: { queryParams: GetInfoSe
 
     const dateRangeText = safeStart && safeEnd ? `${safeStart}~${safeEnd}` : safeStart || safeEnd;
 
-    setTitleAppend(<H4 className="text-foreground">{dateRangeText}</H4>);
+    setTitleAppend(
+      <H4 className={cn("text-foreground", language === "vi" ? "w-[60%]" : "w-full")}>
+        {dateRangeText}
+      </H4>,
+    );
 
-    setRightContent(<H4 className="text-foreground">{data.wordingPageTitlePointName}</H4>);
+    setRightContent(
+      <H4 className={cn("text-foreground w-full")}>【 {data.wordingPageTitlePointName} 】</H4>,
+    );
 
     return () => {
       clearTitleAppend();
       clearRightContent();
     };
-  }, [data, setRightContent, clearRightContent, setTitleAppend, clearTitleAppend, queryParams]);
+  }, [
+    data,
+    setRightContent,
+    clearRightContent,
+    setTitleAppend,
+    clearTitleAppend,
+    queryParams,
+    language,
+  ]);
 
   return null;
 }

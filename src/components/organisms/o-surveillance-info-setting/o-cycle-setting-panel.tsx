@@ -20,7 +20,7 @@ import { notification } from "@/lib/notification";
 import { useSurveillanceInfoSettingStore } from "@/stores/surveillance-info-setting.store";
 import { type CycleRow, type CycleStep, type WordingSelectOption, PointType } from "@/types";
 
-const DO_ACTION_OPTIONS = [
+export const DO_ACTION_OPTIONS = [
   { label: EMPTY_DATA, value: EMPTY_DATA },
   { label: "ON", value: "ON" },
   { label: "OFF", value: "OFF" },
@@ -118,7 +118,7 @@ export const OCycleSettingPanel = ({
   const isSelectControl = pointType === PointType.DO || pointType === PointType.AO_ENUM;
 
   const actionOptions = React.useMemo(() => {
-    if (pointType === PointType.DO) return DO_ACTION_OPTIONS;
+    if (pointType === PointType.DO || pointType === PointType.AO_ENUM) return DO_ACTION_OPTIONS;
     if (pointType === PointType.AO_ENUM) {
       return [{ label: EMPTY_DATA, value: EMPTY_DATA }, ...enumOptions];
     }

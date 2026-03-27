@@ -8,7 +8,7 @@ import { usePageHeader } from "@/providers/page-header";
 
 export const MPageHeader = () => {
   const location = useLocation();
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const { rightContent, titleAppend } = usePageHeader();
 
   const breadcrumbItems: ABreadcrumbItem[] = getBreadcrumbs(location.pathname, location.search);
@@ -26,7 +26,7 @@ export const MPageHeader = () => {
         ) : (
           <H4>{t(currentTitle)}</H4>
         )}
-        <div>{rightContent}</div>
+        <div className={i18n.language === "vi" ? "w-[30%]" : ""}>{rightContent}</div>
       </div>
     </div>
   );

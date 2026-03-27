@@ -69,14 +69,16 @@ export const getSurveillanceInfoSettingPageTitle = (ctx: RouteTitleContext): str
   }
 
   const pageTitleMap: Record<SurveillanceTermTypeType, string> = {
-    [SurveillanceTermType.DEMAND]: periodSurveillanceType
-      ? "common:title.utility.surveillanceInfoSettingTypeDemand.normal"
-      : "common:title.utility.surveillanceInfoSettingTypeDemand.special",
+    [SurveillanceTermType.DEMAND]:
+      periodSurveillanceType === "1"
+        ? "common:title.utility.surveillanceInfoSettingTypeDemand.normal"
+        : "common:title.utility.surveillanceInfoSettingTypeDemand.special",
     [SurveillanceTermType.SCHEDULE_CYCLE]:
       "common:title.utility.surveillanceInfoSettingTypeSchedule.normal",
-    [SurveillanceTermType.LIMIT]: periodSurveillanceType
-      ? "common:title.utility.surveillanceInfoSettingAnalog.normal"
-      : "common:title.utility.surveillanceInfoSettingAnalog.special",
+    [SurveillanceTermType.LIMIT]:
+      periodSurveillanceType === "1"
+        ? "common:title.utility.surveillanceInfoSettingAnalog.normal"
+        : "common:title.utility.surveillanceInfoSettingAnalog.special",
   };
 
   const surveillanceTermType = Number(

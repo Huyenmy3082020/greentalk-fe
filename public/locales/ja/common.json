@@ -196,11 +196,23 @@
       "surveillanceInfoDetail": "監視情報詳細",
       "surveillanceTermInfo": "監視期間情報",
       "surveillanceTermControlSetting": "監視制御設定",
-      "surveillanceInfoSetting": "監視設定",
-      "surveillanceInfoSettingTypeDemand": "上下限監視通常期間設定",
-      "surveillanceInfoSettingTypeSchedule": "スケジュール監視通常期間設定",
-      "surveillanceInfoSettingTypeCycle": "サイクル監視通常期間設定",
-      "surveillanceInfoSettingAnalog": "アナログ入力監視通常期間設定"
+      "surveillanceInfoSetting": "監視情報設定",
+      "surveillanceInfoSettingAnalog": {
+        "normal": "上下限監視通常期間設定",
+        "special": "上下限監視特殊期間設定"
+      },
+      "surveillanceInfoSettingTypeDemand": {
+        "normal": "デマンド監視通常期間設定",
+        "special": "デマンド監視特殊期間設定"
+      },
+      "surveillanceInfoSettingTypeCycle": {
+        "normal": "サイクル監視通常期間設定",
+        "special": "サイクル監視特殊期間設定"
+      },
+      "surveillanceInfoSettingTypeSchedule": {
+        "normal": "スケジュール監視通常期間設定",
+        "special": "スケジュール監視特殊期間設定"
+      }
     }
   },
   "title": {

@@ -1,29 +1,34 @@
 import { zodResolver } from "@hookform/resolvers/zod";
 import { nanoid } from "nanoid";
-import { useEffect, useMemo } from "react";
+import React, { useEffect, useMemo } from "react";
 import { Controller, useForm } from "react-hook-form";
 import { useTranslation } from "react-i18next";
 
+import { DO_ACTION_OPTIONS } from "./o-cycle-setting-panel";
+import { buildSchedulePatternOptions } from "./o-cycle-setting-utils";
 import { scheduleFormSchema, type ScheduleFormData } from "./o-surveillance-info-setting-schema";
-
-import type { ScheduleRow } from "@/types";
 
 import { AButton } from "@/components/atoms/a-button";
 import { ASelect } from "@/components/atoms/a-select";
 import { Body2, Subtitle1 } from "@/components/atoms/a-typography";
 import { MScheduleFormFields } from "@/components/molecules/m-surveillance-form-fields";
+import { EMPTY_DATA } from "@/lib/constants";
 import { useSurveillanceInfoSettingStore } from "@/stores/surveillance-info-setting.store";
+import { PointType, type ScheduleRow, type WordingSelectOption } from "@/types";
 
 interface OScheduleSettingPanelProps {
   pointType?: string;
   valueUnit?: string;
+  enumOptions?: { label: string; value: string }[];
   selectedRow?: ScheduleRow | null;
+  cyclePatternList?: WordingSelectOption[];
 }
 
 export const OScheduleSettingPanel = ({
   pointType: _pointType,
   valueUnit: _valueUnit,
   selectedRow,
+  cyclePatternList = [],
 }: OScheduleSettingPanelProps = {}) => {
   const { t } = useTranslation(["surveillance-info-setting", "control-settings-popup"]);
   const addRow = useSurveillanceInfoSettingStore((s) => s.addRow);
@@ -41,11 +46,6 @@ export const OScheduleSettingPanel = ({
     endTimeAction: "",
     continuousLimitTime: "60",
   };
-
-  const actionOptions = [
-    { label: t("control-settings-popup:statusValue.on"), value: "restore-all" },
-    { label: t("control-settings-popup:statusValue.off"), value: "stop-all" },
-  ];
 
   const { control, handleSubmit, reset } = useForm<ScheduleFormData>({
     mode: "onChange",
@@ -96,6 +96,19 @@ export const OScheduleSettingPanel = ({
       reset(defaultEmptyValues);
     }
   };
+
+  const patternSelectOptions = React.useMemo(
+    () => buildSchedulePatternOptions(cyclePatternList),
+    [cyclePatternList],
+  );
+
+  const actionOptions = React.useMemo(() => {
+    if (_pointType === PointType.DO) return DO_ACTION_OPTIONS;
+    if (_pointType === PointType.AO_ENUM) {
+      return [{ label: EMPTY_DATA, value: EMPTY_DATA }, ...patternSelectOptions];
+    }
+    return [];
+  }, [_pointType, patternSelectOptions]);
 
   return (
     <div className="flex-1 flex flex-col gap-y-6 pr-2 pb-2">

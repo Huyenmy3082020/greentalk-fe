@@ -195,7 +195,7 @@
       "surveillanceInfoDetail": "Surveillance Info Details",
       "surveillanceTermInfo": "Surveillance Term Info",
       "surveillanceTermControlSetting": "Surveillance Control Setting",
-      "surveillanceInfoSetting": "Surveillance Setting",
+      "surveillanceInfoSetting": "Surveillance Info Setting",
       "surveillanceInfoSettingAnalog": {
         "normal": "Normal Period Setting for Upper/Lower Limit Surveillance",
         "special": "Special Period Setting for Upper/Lower Limit Surveillance"
