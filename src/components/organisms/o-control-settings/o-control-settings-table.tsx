@@ -31,8 +31,6 @@ export const OControlSettingsTable = () => {
     handleModeChange,
     dataTable,
     isExecuting,
-    settingValues,
-    handleSettingValueChange,
     batchAoValue,
     setBatchAoValue,
     batchDoValue,
@@ -62,13 +60,9 @@ export const OControlSettingsTable = () => {
     () =>
       getControlSettingsColumn({
         t,
-        mode,
-        settingValues,
-
         isExecuting,
-        onSettingValueChange: handleSettingValueChange,
       }),
-    [t, mode, settingValues, isExecuting, handleSettingValueChange],
+    [t, isExecuting],
   );
 
   // ── Table instance ─────────────────────────────────────────
