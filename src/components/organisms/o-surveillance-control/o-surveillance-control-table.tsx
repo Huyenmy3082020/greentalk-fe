@@ -1,4 +1,4 @@
-import React, { useCallback } from "react";
+import React, { useCallback, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { createSearchParams, useNavigate, useSearchParams } from "react-router";
 
@@ -12,6 +12,7 @@ import type {
 } from "@/types";
 import type { ColumnDef } from "@tanstack/react-table";
 
+import { AAlertDialog } from "@/components/atoms/a-alert-dialog";
 import { AButton } from "@/components/atoms/a-button";
 import { ATable } from "@/components/atoms/a-table";
 import { useTable } from "@/hooks";
@@ -175,48 +176,64 @@ export const OSurveillanceControlTable = ({
       console.log(e);
     }
   };
+  const [isOpenModalConfirmExit, setIsOpenModalConfirmExit] = useState(false);
   const selectedRows = table.getSelectedRowModel().rows.map((row) => row.original);
   return (
-    <div className="mt-6">
-      <div className="flex justify-end mb-4">
-        <AButton
-          disabled={!selectedRows?.length}
-          type="button"
-          variant="outline"
-          size="sm"
-          className="text-red-500 hover:text-red-500 border-red-500 h-9 "
-          onClick={() => handleExclusion(selectedRows)}
-        >
-          {t("actions.deleteControl")}
-        </AButton>
+    <>
+      <div className="mt-6">
+        <div className="flex justify-end mb-4">
+          <AButton
+            disabled={!selectedRows?.length}
+            type="button"
+            variant="outline"
+            size="sm"
+            className="text-red-500 hover:text-red-500 border-red-500 h-9 "
+            onClick={() => handleExclusion(selectedRows)}
+          >
+            {t("actions.deleteControl")}
+          </AButton>
+        </div>
+        <ATable
+          classNames={{
+            wrapper: "**:data-[slot=table-container]:max-h-[500px]",
+          }}
+          table={table}
+          isLoading={isLoading}
+        />
+        <div className="flex gap-4 mt-8 justify-end">
+          <AButton
+            onClick={() => setIsOpenModalConfirmExit(true)}
+            type="button"
+            className="w-[154px]"
+            variant="outline"
+            size="lg"
+          >
+            {t("common:button.cancel")}
+          </AButton>
+          <AButton
+            onClick={handleRegisterControl}
+            loading={isRegisterControlSetting}
+            type="button"
+            size="lg"
+            className="w-[154px]"
+          >
+            {t("common:button.register")}
+          </AButton>
+        </div>
       </div>
-      <ATable
-        classNames={{
-          wrapper: "**:data-[slot=table-container]:max-h-[500px]",
+      <AAlertDialog
+        open={isOpenModalConfirmExit}
+        onOpenChange={setIsOpenModalConfirmExit}
+        title={t("modal-confirm.title")}
+        cancelText={t("common:button.cancel")}
+        actionText={t("common:button.confirm")}
+        description={t("modal-confirm.message")}
+        cancelButtonProps={{
+          disabled: isLoading,
         }}
-        table={table}
-        isLoading={isLoading}
+        onAction={handleDirectRoute}
+        variant="destructive"
       />
-      <div className="flex gap-4 mt-8 justify-end">
-        <AButton
-          onClick={handleDirectRoute}
-          type="button"
-          className="w-[154px]"
-          variant="outline"
-          size="lg"
-        >
-          {t("common:button.cancel")}
-        </AButton>
-        <AButton
-          onClick={handleRegisterControl}
-          loading={isRegisterControlSetting}
-          type="button"
-          size="lg"
-          className="w-[154px]"
-        >
-          {t("common:button.register")}
-        </AButton>
-      </div>
-    </div>
+    </>
   );
 };

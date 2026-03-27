@@ -50,13 +50,15 @@ export const OSurveillanceControlModal = ({
   const [selectedLimitTime, setSelectedLimitTime] = useState<string>("");
   const [checkedPointIds, setCheckedPointIds] = useState<string[]>([]);
   const [isAllChecked, setIsAllChecked] = useState<boolean>(false);
-
   const { isLoadingGetListPoint, getListPointMutation, getListAoEnumPoint } =
     useSurveillanceControlMutations();
 
   React.useEffect(() => {
     if (modalData) {
-      setCurrentPoints(modalData.currentPoints || []);
+      setCurrentPoints(
+        modalData.currentPoints?.sort((a, b) => Number(a?.ctlPointId) - Number(b?.ctlPointId)) ||
+          [],
+      );
       setSearchPoints([]);
       setSelectedSearchPoint(null);
       setCheckedPointIds([]);
@@ -149,6 +151,7 @@ export const OSurveillanceControlModal = ({
     });
     onOpenChange(false);
   };
+
   return (
     <ADialog
       className=" min-w-[90vw] max-w-[90vw] gap-4 "

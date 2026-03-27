@@ -22,6 +22,7 @@ import { AInput } from "@/components/atoms/a-input";
 import { ASelect } from "@/components/atoms/a-select";
 import { Subtitle1 } from "@/components/atoms/a-typography";
 import { notification } from "@/lib/notification";
+import { cn } from "@/lib/utils";
 
 const DO_OPTIONS = [
   { label: "OFF", value: "0" },
@@ -177,6 +178,10 @@ export const OModalControlInput = ({
               clearable
               disabled={!selectedSearchPoint}
               label={t("modal.selectionControlTitle")}
+              className={errors.doValue && "border-red-500"}
+              classNames={{
+                label: errors.doValue && "text-red-500",
+              }}
             />
             <AFieldError>{errors.aoEnumValue}</AFieldError>
           </div>
@@ -195,6 +200,11 @@ export const OModalControlInput = ({
                 clearable
                 disabled={!selectedSearchPoint}
                 label={t("modal.selectionControlTitle")}
+                aria-invalid={errors.doValue}
+                className={errors.doValue && "border-red-500"}
+                classNames={{
+                  label: errors.doValue && "text-red-500",
+                }}
               />
               <AFieldError>{errors.doValue}</AFieldError>
             </div>
@@ -206,11 +216,14 @@ export const OModalControlInput = ({
               <AInput
                 label={t("modal.selectionControlTitle")}
                 maxLength={24}
-                className=" flex-1"
                 variant="xl"
                 value={aoValue}
                 onChange={(e) => handleAoChange(e.target.value)}
                 disabled={!selectedSearchPoint}
+                className={cn(errors.doValue && "border-red-500", " flex-1")}
+                classNames={{
+                  label: errors.doValue && "text-red-500",
+                }}
               />
               {selectedSearchPoint?.unitName && (
                 <Subtitle1 className=" h-11 flex items-center justify-center ">
