@@ -1,0 +1,17 @@
+{
+  "filter": {
+    "device": "デバイス"
+  },
+  "banner": {
+    "default": "警報"
+  },
+  "CE": "通信異常",
+  "ST": "起動中",
+  "error": {
+    "loadPcsData": "PCSデータの取得に失敗しました。",
+    "loadPointStatus": "ポイント状態の取得に失敗しました。"
+  },
+  "tab_label": "パワコン{{index}}",
+  "tab_label_main": "本体",
+  "pcs_status": "パワコン{{pcs}} ステータス{{status}}"
+}

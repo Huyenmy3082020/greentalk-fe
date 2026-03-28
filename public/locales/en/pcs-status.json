@@ -1,0 +1,17 @@
+{
+  "filter": {
+    "device": "Device"
+  },
+  "banner": {
+    "default": "Alarm"
+  },
+  "error": {
+    "loadPcsData": "Failed to load PCS data.",
+    "loadPointStatus": "Failed to load point status."
+  },
+  "CE": "Communication Error",
+  "ST": "Starting up",
+  "tab_label": "Power Conditioner {{index}}",
+  "tab_label_main": "Main Unit",
+  "pcs_status": "Power Conditioner {{pcs}} Status {{status}}"
+}

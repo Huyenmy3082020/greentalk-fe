@@ -79,6 +79,11 @@ export const API_ENDPOINTS = {
     REGISTER: "/surveillance/surveillance-control/regist",
     GET_LIST_ENUM_POINT: (pointId: string) => `/control/get-ao-enum-point/${pointId}`,
   },
+  PCS_STATUS: {
+    GET_PCS_DEVICE: "/pcs/device-list",
+    GET_PCS_STATUS: "/pcs/get-status",
+    GET_PCS_SEARCH: "/pcs/search",
+  },
   USER: {
     GET_LIST: "/user/search",
     GET_DETAIL: (id: string) => `/user/detail/${id}`,
