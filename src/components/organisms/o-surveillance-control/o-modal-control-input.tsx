@@ -1,12 +1,8 @@
 // o-modal-control-input.tsx
-import { useState } from "react";
+import React, { useState } from "react";
 import { useTranslation } from "react-i18next";
 
-import {
-  KEEP_LIMIT_TIME_MAX,
-  MAX_SELECT_POINT,
-  POINT_TYPE,
-} from "./o-surveillance-control-default";
+import { KEEP_LIMIT_TIME_MAX, POINT_TYPE } from "./o-surveillance-control-default";
 import { valueAoCheckValidation } from "./o-surveillance-control.helper";
 
 import type {
@@ -37,7 +33,6 @@ const KEEP_LIMIT_OPTIONS = Array.from({ length: KEEP_LIMIT_TIME_MAX }, (_, i) =>
 interface OModalControlInputProps {
   selectedSearchPoint: SearchPoint;
   isRestoreFlg: boolean;
-  currentPointsCount: number;
   aoValue: string;
   doValue: string;
   aoEnumValue: string;
@@ -55,7 +50,6 @@ interface OModalControlInputProps {
 export const OModalControlInput = ({
   selectedSearchPoint,
   isRestoreFlg,
-  currentPointsCount,
   aoValue,
   doValue,
   aoEnumValue,
@@ -87,6 +81,12 @@ export const OModalControlInput = ({
     setErrors((prev) => ({ ...prev, doValue: undefined }));
     onDoValueChange(v);
   };
+
+  React.useEffect(() => {
+    if (selectedSearchPoint) {
+      setErrors({});
+    }
+  }, [selectedSearchPoint]);
   const handleAdd = () => {
     const { pointTypeNum } = selectedSearchPoint || {};
     const newErrors: ControlInputErrors = {};
@@ -129,10 +129,6 @@ export const OModalControlInput = ({
           ctlPointValue = doValue === "0" ? "OFF" : "ON";
         }
         break;
-    }
-
-    if (currentPointsCount >= MAX_SELECT_POINT) {
-      newErrors.maxPoint = t("message.maxPoint", { max: MAX_SELECT_POINT });
     }
 
     if (Object.keys(newErrors).length > 0) {
@@ -220,9 +216,9 @@ export const OModalControlInput = ({
                 value={aoValue}
                 onChange={(e) => handleAoChange(e.target.value)}
                 disabled={!selectedSearchPoint}
-                className={cn(errors.doValue && "border-red-500", " flex-1")}
+                className={cn(errors.aoValue && "border-red-500", " flex-1")}
                 classNames={{
-                  label: errors.doValue && "text-red-500",
+                  label: errors.aoValue && "text-red-500",
                 }}
               />
               {selectedSearchPoint?.unitName && (
@@ -268,8 +264,6 @@ export const OModalControlInput = ({
           </div>
         </>
       )}
-
-      <AFieldError>{errors.maxPoint}</AFieldError>
 
       <AButton className="w-full  mt-1" onClick={handleAdd}>
         {t("actions.addControl")}

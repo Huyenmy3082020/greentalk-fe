@@ -1,5 +1,5 @@
 // o-modal-search-points.tsx
-import React from "react";
+import React, { useEffect } from "react";
 import { useTranslation } from "react-i18next";
 
 import { getSearchPointColumns } from "./o-surveillance-control-columns";
@@ -47,8 +47,14 @@ export const OModalSearchPointsTable = ({
       minSize: 60,
       maxSize: 400,
     },
+    throttleMs: Infinity,
+    queryKeys: {
+      sort: `surveillance-control-point-search`,
+    },
   });
-
+  useEffect(() => {
+    table.resetSorting();
+  }, []);
   return (
     <div className="flex flex-col gap-3">
       {/* ---- Group + Search ---- */}

@@ -48,8 +48,6 @@ export const OSurveillanceControlModal = ({
   const [aoEnumList, setAoEnumList] = useState<ListAoEnum>([]);
   const [selectedKeepTime, setSelectedKeepTime] = useState<string>("");
   const [selectedLimitTime, setSelectedLimitTime] = useState<string>("");
-  const [checkedPointIds, setCheckedPointIds] = useState<string[]>([]);
-  const [isAllChecked, setIsAllChecked] = useState<boolean>(false);
   const { isLoadingGetListPoint, getListPointMutation, getListAoEnumPoint } =
     useSurveillanceControlMutations();
 
@@ -61,8 +59,6 @@ export const OSurveillanceControlModal = ({
       );
       setSearchPoints([]);
       setSelectedSearchPoint(null);
-      setCheckedPointIds([]);
-      setIsAllChecked(false);
       setAoValue("");
       setDoValue("");
       setAoEnumValue("");
@@ -115,32 +111,17 @@ export const OSurveillanceControlModal = ({
     setSelectedLimitTime("");
   };
 
-  const handleDelete = () => {
-    if (currentPoints.length === 0) {
+  const handleDelete = (points: SurveillanceControlPoint[]) => {
+    if (currentPoints.length === 0 || points.length === 0) {
       notification.error(t("message.noControl"));
       return;
     }
-    if (checkedPointIds.length === 0) {
-      notification.error(t("message.noRowSelected"));
-      return;
-    }
-    setCurrentPoints((prev) => prev.filter((p) => !checkedPointIds.includes(p.ctlPointId)));
-    setCheckedPointIds([]);
-    setSelectedSearchPoint(null);
-    setIsAllChecked(false);
-  };
 
-  const handleCheckAll = (checked: boolean) => {
-    setIsAllChecked(checked);
-    setCheckedPointIds(
-      checked ? currentPoints.filter((p) => p.ctlPointAuth !== "0").map((p) => p.ctlPointId) : [],
+    setCurrentPoints((prev) =>
+      prev.filter((p) => !points.some((item) => item.ctlPointId === p.ctlPointId)),
     );
   };
 
-  const handleCheckPoint = (pointId: string, checked: boolean) =>
-    setCheckedPointIds((prev) =>
-      checked ? [...prev, pointId] : prev.filter((id) => id !== pointId),
-    );
   const handleRegister = () => {
     onRegister?.({
       points: currentPoints,
@@ -151,7 +132,6 @@ export const OSurveillanceControlModal = ({
     });
     onOpenChange(false);
   };
-
   return (
     <ADialog
       className=" min-w-[90vw] max-w-[90vw] gap-4 "
@@ -172,10 +152,6 @@ export const OSurveillanceControlModal = ({
             <OModalCurrentPoints
               currentPoints={currentPoints}
               isRestoreFlg={isRestoreFlg}
-              checkedPointIds={checkedPointIds}
-              isAllChecked={isAllChecked}
-              onCheckAll={handleCheckAll}
-              onCheckPoint={handleCheckPoint}
               onDelete={handleDelete}
             />
           </div>
@@ -205,7 +181,6 @@ export const OSurveillanceControlModal = ({
                 <OModalControlInput
                   selectedSearchPoint={selectedSearchPoint as SearchPoint}
                   isRestoreFlg={isRestoreFlg}
-                  currentPointsCount={currentPoints.length}
                   aoValue={aoValue}
                   doValue={doValue}
                   aoEnumValue={aoEnumValue}

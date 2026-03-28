@@ -62,7 +62,7 @@ export const OSurveillanceControlHeader = ({
             </div>
           </H6>
           <div className="min-h-[58px] border " />
-          <H6>{`【 ${data?.pointName} 】`}</H6>
+          <H6>{`【 ${data?.pointName || ""} 】`}</H6>
         </CardContent>
       </Card>
 
