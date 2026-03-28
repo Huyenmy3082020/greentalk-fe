@@ -33,10 +33,8 @@ import type { RouteConfig } from "@/types";
 import type { RouteObject } from "react-router";
 
 import { getSurveillanceControlPageTitle } from "@/components/organisms/o-surveillance-control";
-import {
-  getSurveillanceInfoSettingPageTitle,
-  getSurveillanceTermPageTitle,
-} from "@/components/organisms/o-surveillance-term-info/o-surveillance-term.helper";
+import { getSurveillanceInfoSettingPageTitle } from "@/components/organisms/o-surveillance-info-setting/o-cycle-setting-utils";
+import { getSurveillanceTermPageTitle } from "@/components/organisms/o-surveillance-term-info/o-surveillance-term.helper";
 import { getSearchParamValue } from "@/lib/configs/search-params";
 
 // Placeholder component for routes without implementation

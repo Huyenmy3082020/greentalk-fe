@@ -5,7 +5,11 @@ import React from "react";
 import { Controller, useForm } from "react-hook-form";
 import { useTranslation } from "react-i18next";
 
-import { buildCyclePatternOptions, getCycleStepsByPatternId } from "./o-cycle-setting-utils";
+import {
+  buildCyclePatternOptions,
+  getCycleStepsByPatternId,
+  DO_ACTION_OPTIONS,
+} from "./o-cycle-setting-utils";
 import { cycleFormSchema, type CycleFormData } from "./o-surveillance-info-setting-schema";
 
 import { AButton } from "@/components/atoms/a-button";
@@ -19,12 +23,6 @@ import { EMPTY_DATA } from "@/lib/constants";
 import { notification } from "@/lib/notification";
 import { useSurveillanceInfoSettingStore } from "@/stores/surveillance-info-setting.store";
 import { type CycleRow, type CycleStep, type WordingSelectOption, PointType } from "@/types";
-
-export const DO_ACTION_OPTIONS = [
-  { label: EMPTY_DATA, value: EMPTY_DATA },
-  { label: "ON", value: "ON" },
-  { label: "OFF", value: "OFF" },
-];
 
 interface OCycleSettingPanelProps {
   pointType?: string;
@@ -62,7 +60,7 @@ export const OCycleSettingPanel = ({
     continuousLimitTime: "10",
   };
 
-  const { control, handleSubmit, reset, trigger, getValues, watch, setValue } =
+  const { control, handleSubmit, reset, trigger, getValues, watch, setValue, formState } =
     useForm<CycleFormData>({
       mode: "onChange",
       resolver: (...args) => zodResolver(cycleFormSchema(t, pointType))(...args),
@@ -70,12 +68,14 @@ export const OCycleSettingPanel = ({
     });
 
   const prevLangRef = React.useRef(i18n.language);
-  /** Re-validate existing errors in the current language when user switches language */
   React.useEffect(() => {
     if (prevLangRef.current === i18n.language) return;
     prevLangRef.current = i18n.language;
-    void trigger();
-  }, [i18n.language, trigger]);
+    const errorFields = Object.keys(formState.errors) as (keyof CycleFormData)[];
+    if (errorFields.length > 0) {
+      void trigger(errorFields);
+    }
+  }, [i18n.language, trigger, formState.errors]);
 
   React.useEffect(() => {
     if (selectedRow) {

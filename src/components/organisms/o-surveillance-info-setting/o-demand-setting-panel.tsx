@@ -61,19 +61,22 @@ export const ODemandSettingPanel = ({
     alertHeavyMessage: globalMessages.alertHeavyMessage,
   };
 
-  const { control, handleSubmit, reset, trigger } = useForm<DemandFormData>({
+  const { control, handleSubmit, reset, trigger, formState } = useForm<DemandFormData>({
     mode: "onChange",
     resolver: (...args) => zodResolver(demandFormSchema(t))(...args),
     defaultValues: defaultEmptyValues,
   });
 
   const prevLangRef = React.useRef(i18n.language);
-  /** Re-validate existing errors in the current language when user switches language */
+  /** Re-validate only fields that already have errors when user switches language */
   useEffect(() => {
     if (prevLangRef.current === i18n.language) return;
     prevLangRef.current = i18n.language;
-    void trigger();
-  }, [i18n.language, trigger]);
+    const errorFields = Object.keys(formState.errors) as (keyof DemandFormData)[];
+    if (errorFields.length > 0) {
+      void trigger(errorFields);
+    }
+  }, [i18n.language, trigger, formState.errors]);
 
   const noteLightMessage = useWatch({ control, name: "noteLightMessage" });
   const noteHeavyMessage = useWatch({ control, name: "noteHeavyMessage" });
