@@ -16,7 +16,7 @@ interface GetODemandSettingTableColumnProps {
 
 const formatPair = (trigger: string, restore: string) => {
   if (!trigger && !restore) return EMPTY_DATA;
-  return `${trigger}/${restore}`;
+  return `${trigger || EMPTY_DATA}/${restore || EMPTY_DATA}`;
 };
 
 export function getODemandSettingTableColumn({
@@ -78,7 +78,7 @@ export function getODemandSettingTableColumn({
         <Body2 className="font-bold text-slate-700">{t("table.demand.targetValue")}</Body2>
       ),
       cell: ({ row }) => (
-        <Body2 className="text-slate-800">{row.original.targetValue || "-"}</Body2>
+        <Body2 className="text-slate-800">{row.original.targetValue || EMPTY_DATA}</Body2>
       ),
       enableSorting: false,
       enableHiding: false,

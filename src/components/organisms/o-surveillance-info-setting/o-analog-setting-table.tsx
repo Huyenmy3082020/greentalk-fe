@@ -24,7 +24,11 @@ export const OAnalogSettingTable = () => {
   const removeRows = useSurveillanceInfoSettingStore((s) => s.removeRows);
   const updateRow = useSurveillanceInfoSettingStore((s) => s.updateRow);
 
-  const analogRows = rows.filter(isAnalogRow);
+  const analogRows = rows.filter(isAnalogRow).sort((a, b) => {
+    const timeA = Number(a.startHour) * 60 + Number(a.startMinute);
+    const timeB = Number(b.startHour) * 60 + Number(b.startMinute);
+    return timeA - timeB;
+  });
 
   const [editModalOpen, setEditModalOpen] = React.useState(false);
   const [editingRow, setEditingRow] = React.useState<AnalogRow | null>(null);

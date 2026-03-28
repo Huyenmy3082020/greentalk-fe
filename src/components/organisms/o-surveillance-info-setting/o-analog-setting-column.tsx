@@ -7,6 +7,7 @@ import type { TFunction } from "i18next";
 import { AButton } from "@/components/atoms/a-button";
 import { ACheckbox } from "@/components/atoms/a-checkbox";
 import { Body2 } from "@/components/atoms/a-typography";
+import { EMPTY_DATA } from "@/lib/constants";
 
 interface GetOAnalogSettingTableColumnProps {
   t: TFunction;
@@ -76,7 +77,9 @@ export function getOAnalogSettingTableColumn({
       header: () => (
         <Body2 className="font-bold text-slate-700">{t("table.analog.upperLimitTrigger")}</Body2>
       ),
-      cell: ({ row }) => <Body2 className="text-slate-800">{row.original.upperLimitTrigger}</Body2>,
+      cell: ({ row }) => (
+        <Body2 className="text-slate-800">{row.original.upperLimitTrigger || EMPTY_DATA}</Body2>
+      ),
       enableSorting: false,
       enableHiding: false,
     },
@@ -87,7 +90,9 @@ export function getOAnalogSettingTableColumn({
       header: () => (
         <Body2 className="font-bold text-slate-700">{t("table.analog.upperLimitRestore")}</Body2>
       ),
-      cell: ({ row }) => <Body2 className="text-slate-800">{row.original.upperLimitRestore}</Body2>,
+      cell: ({ row }) => (
+        <Body2 className="text-slate-800">{row.original.upperLimitRestore || EMPTY_DATA}</Body2>
+      ),
       enableSorting: false,
       enableHiding: false,
     },
@@ -98,7 +103,9 @@ export function getOAnalogSettingTableColumn({
       header: () => (
         <Body2 className="font-bold text-slate-700">{t("table.analog.lowerLimitTrigger")}</Body2>
       ),
-      cell: ({ row }) => <Body2 className="text-slate-800">{row.original.lowerLimitTrigger}</Body2>,
+      cell: ({ row }) => (
+        <Body2 className="text-slate-800">{row.original.lowerLimitTrigger || EMPTY_DATA}</Body2>
+      ),
       enableSorting: false,
       enableHiding: false,
     },
@@ -109,7 +116,9 @@ export function getOAnalogSettingTableColumn({
       header: () => (
         <Body2 className="font-bold text-slate-700">{t("table.analog.lowerLimitRestore")}</Body2>
       ),
-      cell: ({ row }) => <Body2 className="text-slate-800">{row.original.lowerLimitRestore}</Body2>,
+      cell: ({ row }) => (
+        <Body2 className="text-slate-800">{row.original.lowerLimitRestore || EMPTY_DATA}</Body2>
+      ),
       enableSorting: false,
       enableHiding: false,
     },

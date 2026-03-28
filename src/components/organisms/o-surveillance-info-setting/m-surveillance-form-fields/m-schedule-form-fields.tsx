@@ -23,6 +23,14 @@ interface MScheduleFormFieldsProps {
   pointType?: string;
 }
 
+const CONTINUOUS_LIMIT_TIME_OPTIONS: ASelectOption<Record<string, unknown>>[] = [
+  { label: "-", value: "-" },
+  ...Array.from({ length: 60 }).map((_, i) => {
+    const val = (i + 1).toString();
+    return { label: val, value: val };
+  }),
+];
+
 /**
  * Description: Shared form fields for Schedule surveillance (inTimeAction, endTimeAction, continuousLimitTime).
  * Matches Figma: single column layout, each field on its own row.
@@ -126,21 +134,18 @@ export const MScheduleFormFields = ({
       <Controller
         name="continuousLimitTime"
         control={control}
-        render={({ field, fieldState }) => (
-          <AField data-invalid={fieldState.invalid}>
-            <div className="flex items-end gap-x-2">
-              <AInput
-                id={`${idPrefix}schedule-continuousLimitTime`}
-                label={t("panel.schedule.continuousLimitTime")}
-                value={field.value}
-                onChange={field.onChange}
-                aria-invalid={fieldState.invalid}
-                classNames={{ wrapper: "flex-1", label: "bg-white" }}
-              />
-              <Body2 className="text-slate-600 pb-2.5 shrink-0">{t("panel.schedule.minute")}</Body2>
-            </div>
-            {fieldState.invalid && <AFieldError errors={[fieldState.error]} />}
-          </AField>
+        render={({ field }) => (
+          <div className="flex items-end gap-x-2">
+            <ASelect
+              id={`${idPrefix}schedule-continuousLimitTime`}
+              label={t("panel.schedule.continuousLimitTime")}
+              options={CONTINUOUS_LIMIT_TIME_OPTIONS}
+              value={field.value}
+              onChange={field.onChange}
+              classNames={{ wrapper: "flex-1", label: "bg-white" }}
+            />
+            <Body2 className="text-slate-600 pb-2.5 shrink-0">{t("panel.schedule.minute")}</Body2>
+          </div>
         )}
       />
     </div>

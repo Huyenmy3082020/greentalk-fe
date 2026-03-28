@@ -9,6 +9,8 @@ import {
   buildCyclePatternOptions,
   getCycleStepsByPatternId,
   DO_ACTION_OPTIONS,
+  isTimeOverlapping,
+  normalizeEndTime,
 } from "./o-cycle-setting-utils";
 import { cycleFormSchema, type CycleFormData } from "./o-surveillance-info-setting-schema";
 
@@ -259,23 +261,17 @@ export const OCycleSettingPanel = ({
 
   const onSubmit = (data: CycleFormData) => {
     const selectedPattern = cyclePatternList.find((p) => p.id.toString() === data.cyclePatternId);
+    const normalized = normalizeEndTime(
+      data.startHour,
+      data.startMinute,
+      data.endHour,
+      data.endMinute,
+    );
+    const finalData = { ...data, ...normalized };
 
-    /**
-     * Check if the new time range overlaps with existing rows in the active tab.
-     * Two ranges [s1,e1] and [s2,e2] overlap when s1 < e2 AND s2 < e1.
-     */
+    /** Check time range overlap */
     const activeRows = activeTab === "work" ? workRows : unworkRows;
-    const newStart = Number(data.startHour) * 60 + Number(data.startMinute);
-    const newEnd = Number(data.endHour) * 60 + Number(data.endMinute);
-
-    const hasOverlap = activeRows.some((existingRow) => {
-      if (selectedRow && existingRow.id === selectedRow.id) return false;
-      const rowStart = Number(existingRow.startHour) * 60 + Number(existingRow.startMinute);
-      const rowEnd = Number(existingRow.endHour) * 60 + Number(existingRow.endMinute);
-      return newStart < rowEnd && rowStart < newEnd;
-    });
-
-    if (hasOverlap) {
+    if (isTimeOverlapping(finalData, activeRows, selectedRow?.id ?? null)) {
       notification.warning(t("validation.timeOverlap"));
       return;
     }
@@ -297,8 +293,8 @@ export const OCycleSettingPanel = ({
 
     if (selectedRow) {
       updateRow(selectedRow.id, {
-        ...data,
-        cyclePatternName: selectedPattern?.selectName ?? data.cyclePatternId,
+        ...finalData,
+        cyclePatternName: selectedPattern?.selectName ?? finalData.cyclePatternId,
         cyclePatternControlList: mappedControlList,
       });
       clearSelection();
@@ -306,15 +302,12 @@ export const OCycleSettingPanel = ({
       const row: CycleRow = {
         id: nanoid(),
         periodId: "",
-        startHour: data.startHour,
-        startMinute: data.startMinute,
-        endHour: data.endHour,
-        endMinute: data.endMinute,
-        cyclePatternId: data.cyclePatternId,
-        cyclePatternName: selectedPattern?.selectName ?? data.cyclePatternId,
-        inTimeAction: data.inTimeAction,
-        endTimeAction: data.endTimeAction,
-        continuousLimitTime: data.continuousLimitTime,
+        ...finalData,
+        cyclePatternId: finalData.cyclePatternId,
+        cyclePatternName: selectedPattern?.selectName ?? finalData.cyclePatternId,
+        inTimeAction: finalData.inTimeAction,
+        endTimeAction: finalData.endTimeAction,
+        continuousLimitTime: finalData.continuousLimitTime,
         cyclePatternControlList: mappedControlList,
       };
       addRow(row);
@@ -360,7 +353,7 @@ export const OCycleSettingPanel = ({
           </div>
           <div className="flex flex-col gap-y-2">
             <Body2 className="font-bold text-slate-800">{t("time.end")}</Body2>
-            <div className="flex items-center gap-x-4 bg-white p-4 rounded-xl">
+            <div className="flex items-center gap-x-4 rounded-xl">
               <Controller
                 name="endHour"
                 control={control}

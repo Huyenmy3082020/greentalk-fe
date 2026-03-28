@@ -136,8 +136,12 @@
     "analog": {
       "atLeastOnePair": "上限または下限のいずれかを入力してください",
       "pairRequired": "発生値と復旧値は両方入力してください",
-      "upperTriggerGtRestore": "上限発生値は上限復旧値より大きい必要があります",
-      "lowerTriggerLtRestore": "下限発生値は下限復旧値より小さい必要があります",
+      "reqUpperTrigger": "上限発生値 を入力してください",
+      "reqUpperRestore": "上限復旧値 を入力してください",
+      "reqLowerTrigger": "下限発生値 を入力してください",
+      "reqLowerRestore": "下限復旧値 を入力してください",
+      "upperTriggerGtRestore": "発生値は復旧値より大きい値を入力して下さい。 (上限発生値, 上限復旧値)",
+      "lowerTriggerLtRestore": "発生値は復旧値より小さい値を入力して下さい。(下限発生値, 下限復旧値)",
       "upperRestoreGeLowerRestore": "上限復旧値は下限復旧値以上である必要があります"
     },
     "schedule": {

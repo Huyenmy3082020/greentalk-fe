@@ -28,7 +28,11 @@ export const OCycleSettingTable = ({ cyclePatternList = [] }: OCycleSettingTable
   const removeRows = useSurveillanceInfoSettingStore((s) => s.removeRows);
   const updateRow = useSurveillanceInfoSettingStore((s) => s.updateRow);
 
-  const cycleRows = rows.filter(isCycleRow);
+  const cycleRows = rows.filter(isCycleRow).sort((a, b) => {
+    const timeA = Number(a.startHour) * 60 + Number(a.startMinute);
+    const timeB = Number(b.startHour) * 60 + Number(b.startMinute);
+    return timeA - timeB;
+  });
 
   const [editModalOpen, setEditModalOpen] = React.useState(false);
   const [editingRow, setEditingRow] = React.useState<CycleRow | null>(null);
