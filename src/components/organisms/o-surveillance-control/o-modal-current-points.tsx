@@ -1,5 +1,5 @@
 // o-modal-current-points.tsx
-import React from "react";
+import React, { useEffect } from "react";
 import { useTranslation } from "react-i18next";
 
 import { getCurrentPointColumns } from "./o-surveillance-control-columns";
@@ -15,20 +15,12 @@ import { useTable } from "@/hooks";
 interface OModalCurrentPointsProps {
   currentPoints: SurveillanceControlPoint[];
   isRestoreFlg: boolean;
-  checkedPointIds: string[];
-  isAllChecked: boolean;
-  onCheckAll: (checked: boolean) => void;
-  onCheckPoint: (pointId: string, checked: boolean) => void;
-  onDelete: () => void;
+  onDelete: (points: SurveillanceControlPoint[]) => void;
 }
 
 export const OModalCurrentPoints = ({
   currentPoints,
   isRestoreFlg,
-  checkedPointIds,
-  isAllChecked,
-  onCheckAll,
-  onCheckPoint,
   onDelete,
 }: OModalCurrentPointsProps) => {
   const { t } = useTranslation("surveillance-control");
@@ -39,12 +31,8 @@ export const OModalCurrentPoints = ({
       getCurrentPointColumns({
         t,
         isRestoreFlg,
-        checkedPointIds,
-        isAllChecked,
-        onCheckAll,
-        onCheckPoint,
       }),
-    [t, isRestoreFlg, checkedPointIds, isAllChecked, onCheckAll, onCheckPoint],
+    [t, isRestoreFlg],
   );
 
   // ---- Table ----
@@ -55,9 +43,16 @@ export const OModalCurrentPoints = ({
     getRowId: (row, index) => `${row.ctlPointId}-${index}`,
     shallow: false,
     clearOnDefault: true,
-    enableRowSelection: false,
+    // enableRowSelection: false,
+    throttleMs: Infinity,
+    queryKeys: {
+      sort: `surveillance-control-point-current`,
+    },
   });
-
+  useEffect(() => {
+    table.resetSorting();
+  }, []);
+  const selectedRows = table.getSelectedRowModel().rows.map((row) => row.original);
   return (
     <div className="flex flex-col gap-3  flex-1">
       {/* ---- Table ---- */}
@@ -78,7 +73,7 @@ export const OModalCurrentPoints = ({
           variant="outline"
           size="sm"
           className="text-red-500 h-9 border-red-500  hover:text-red-500"
-          onClick={onDelete}
+          onClick={() => onDelete(selectedRows)}
         >
           {t("actions.exclusion")}
         </AButton>

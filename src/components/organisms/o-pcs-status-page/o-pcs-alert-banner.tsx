@@ -1,5 +1,3 @@
-import { useTranslation } from "react-i18next";
-
 import type { HoveredBit } from "@/types";
 
 import { Content1 } from "@/components/atoms/a-typography";
@@ -10,7 +8,6 @@ interface AlertBannerProps {
 }
 
 export function AlertBanner({ hoveredBit }: AlertBannerProps) {
-  const { t } = useTranslation("pcs-status");
   return (
     <div
       className={cn(
@@ -18,7 +15,7 @@ export function AlertBanner({ hoveredBit }: AlertBannerProps) {
         hoveredBit?.colorBg,
       )}
     >
-      <Content1> {hoveredBit?.name ?? t("banner.default")}</Content1>
+      <Content1> {hoveredBit?.name}</Content1>
     </div>
   );
 }

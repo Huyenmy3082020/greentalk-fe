@@ -45,16 +45,19 @@ const renderAlertCell = (
 const getCommonColumns = (t: (key: string) => string): ColumnDef<SurveillanceControlRow>[] => [
   {
     id: "select",
-    header: ({ table }) => (
-      <ACheckbox
-        checked={
-          table.getIsAllPageRowsSelected() || (table.getIsSomePageRowsSelected() && "indeterminate")
-        }
-        onCheckedChange={(value) => table.toggleAllPageRowsSelected(!!value)}
-        aria-label="Select all"
-        className="translate-y-0.5 size-5"
-      />
-    ),
+    header: ({ table }) => {
+      return (
+        <ACheckbox
+          checked={
+            table.getIsAllPageRowsSelected() ||
+            (table.getIsSomePageRowsSelected() && "indeterminate")
+          }
+          onCheckedChange={(value) => table.toggleAllPageRowsSelected(!!value)}
+          aria-label="Select all"
+          className="translate-y-0.5 size-5"
+        />
+      );
+    },
     cell: ({ row }) => (
       <ACheckbox
         checked={row.getIsSelected()}
@@ -128,8 +131,8 @@ const getDemandOnlyColumns = (
         <ATableColumnHeader
           className="justify-center"
           column={column}
-          label={t(`${label}.type`)}
-          subLabel={t(`${label}.label`)}
+          label={t(`${label}.label`)}
+          subLabel={t(`${label}.type`)}
         />
       ),
       cell: ({ row }) =>
@@ -298,38 +301,39 @@ export const getSearchPointColumns = ({
 export const getCurrentPointColumns = ({
   t,
   isRestoreFlg,
-  checkedPointIds,
-  isAllChecked,
-  onCheckAll,
-  onCheckPoint,
 }: {
   t: (key: string) => string;
   isRestoreFlg: boolean;
-  checkedPointIds: string[];
-  isAllChecked: boolean;
-  onCheckAll: (checked: boolean) => void;
-  onCheckPoint: (pointId: string, checked: boolean) => void;
 }): ColumnDef<SurveillanceControlPoint>[] => {
   const fmt = (time: string) => (isRestoreFlg || !time ? EMPTY_DATA : `${time}${t("modal.min")}`);
 
   return [
     {
       id: "select",
-      size: 40,
-      header: () => (
-        <div className="flex items-center justify-center">
-          <ACheckbox checked={isAllChecked} onCheckedChange={(v) => onCheckAll(!!v)} />
-        </div>
+      header: ({ table }) => (
+        <ACheckbox
+          checked={
+            table.getIsAllPageRowsSelected() ||
+            (table.getIsSomePageRowsSelected() && "indeterminate")
+          }
+          onCheckedChange={(value) => table.toggleAllPageRowsSelected(!!value)}
+          aria-label="Select all"
+          className="translate-y-0.5 size-5"
+        />
       ),
       cell: ({ row }) => (
-        <div className="flex items-center justify-center">
-          <ACheckbox
-            disabled={row.original.ctlPointAuth === "0"}
-            checked={checkedPointIds.includes(row.original.ctlPointId)}
-            onCheckedChange={(v) => onCheckPoint(row.original.ctlPointId, !!v)}
-          />
-        </div>
+        <ACheckbox
+          checked={row.getIsSelected()}
+          onCheckedChange={(value) => row.toggleSelected(!!value)}
+          aria-label="Select row"
+          className="translate-y-0.5 size-5"
+        />
       ),
+      meta: {
+        cellClassName: "align-middle",
+      },
+
+      size: 50,
     },
     {
       id: "ctlPointId",

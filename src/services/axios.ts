@@ -113,7 +113,7 @@ axios.defaults.xsrfHeaderName = "X-XSRF-TOKEN";
 
 const axiosInstance = axios.create({
   baseURL: ENV.VITE_API_URL,
-  timeout: 30000,
+  // timeout: 30000,
   headers: {
     // Content-Type is intentionally NOT set globally.
     // axios sets it automatically per request type (JSON, FormData, etc.)

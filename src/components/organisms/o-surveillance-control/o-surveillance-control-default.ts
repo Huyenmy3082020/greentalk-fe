@@ -9,5 +9,4 @@ export const POINT_TYPE = {
   AO_ENUM: "00000000010",
   DO: "00000100000",
 } as const;
-export const MAX_SELECT_POINT = 8;
 export const KEEP_LIMIT_TIME_MAX = 60;
