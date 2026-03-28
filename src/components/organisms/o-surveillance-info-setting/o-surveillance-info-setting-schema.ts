@@ -88,9 +88,11 @@ export const analogFormSchema = (t: TFunction) =>
       lowerLimitMessage: messageField(t),
     })
     .superRefine((data, ctx) => {
+      const isFilled = (val?: string) => val !== undefined && val !== "" && val !== EMPTY_DATA;
+
       // Pair completeness: if one filled, the other must be too
-      const upperFilled = data.upperLimitTrigger !== "" || data.upperLimitRestore !== "";
-      const lowerFilled = data.lowerLimitTrigger !== "" || data.lowerLimitRestore !== "";
+      const upperFilled = isFilled(data.upperLimitTrigger) || isFilled(data.upperLimitRestore);
+      const lowerFilled = isFilled(data.lowerLimitTrigger) || isFilled(data.lowerLimitRestore);
 
       if (!upperFilled && !lowerFilled) {
         ctx.addIssue({
@@ -100,25 +102,23 @@ export const analogFormSchema = (t: TFunction) =>
         });
       }
 
-      if (upperFilled && (data.upperLimitTrigger === "" || data.upperLimitRestore === "")) {
+      if (upperFilled && (!isFilled(data.upperLimitTrigger) || !isFilled(data.upperLimitRestore))) {
         ctx.addIssue({
           code: z.ZodIssueCode.custom,
-          message:
-            data.upperLimitTrigger === ""
-              ? t("validation.analog.reqUpperTrigger")
-              : t("validation.analog.reqUpperRestore"),
-          path: [data.upperLimitTrigger === "" ? "upperLimitTrigger" : "upperLimitRestore"],
+          message: !isFilled(data.upperLimitTrigger)
+            ? t("validation.analog.reqUpperTrigger")
+            : t("validation.analog.reqUpperRestore"),
+          path: [!isFilled(data.upperLimitTrigger) ? "upperLimitTrigger" : "upperLimitRestore"],
         });
       }
 
-      if (lowerFilled && (data.lowerLimitTrigger === "" || data.lowerLimitRestore === "")) {
+      if (lowerFilled && (!isFilled(data.lowerLimitTrigger) || !isFilled(data.lowerLimitRestore))) {
         ctx.addIssue({
           code: z.ZodIssueCode.custom,
-          message:
-            data.lowerLimitTrigger === ""
-              ? t("validation.analog.reqLowerTrigger")
-              : t("validation.analog.reqLowerRestore"),
-          path: [data.lowerLimitTrigger === "" ? "lowerLimitTrigger" : "lowerLimitRestore"],
+          message: !isFilled(data.lowerLimitTrigger)
+            ? t("validation.analog.reqLowerTrigger")
+            : t("validation.analog.reqLowerRestore"),
+          path: [!isFilled(data.lowerLimitTrigger) ? "lowerLimitTrigger" : "lowerLimitRestore"],
         });
       }
     });

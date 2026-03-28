@@ -53,15 +53,32 @@ const buildPieData = (isPM: boolean, segments: Segment[]): Highcharts.PointOptio
     .filter((s) => s.start < periodEnd && s.end > periodStart)
     .sort((a, b) => a.start - b.start);
 
+  const formatTime = (minutes: number) => {
+    const h = Math.floor(minutes / 60);
+    const m = minutes % 60;
+    return {
+      hour: String(h).padStart(2, "0"),
+      minute: String(m).padStart(2, "0"),
+    };
+  };
+
   periodSegments.forEach((seg) => {
     const segStart = Math.max(seg.start, periodStart);
     const segEnd = Math.min(seg.end, periodEnd);
 
     if (segStart > currentTime) {
+      const sT = formatTime(currentTime);
+      const eT = formatTime(segStart);
       pieData.push({
         y: segStart - currentTime,
         color: EMPTY_COLOR,
-        custom: { isSegment: false },
+        custom: {
+          isSegment: false,
+          startHour: sT.hour,
+          startMinute: sT.minute,
+          endHour: eT.hour,
+          endMinute: eT.minute,
+        },
       });
     }
 
@@ -77,10 +94,18 @@ const buildPieData = (isPM: boolean, segments: Segment[]): Highcharts.PointOptio
   });
 
   if (currentTime < periodEnd) {
+    const sT = formatTime(currentTime);
+    const eT = formatTime(periodEnd);
     pieData.push({
       y: periodEnd - currentTime,
       color: EMPTY_COLOR,
-      custom: { isSegment: false },
+      custom: {
+        isSegment: false,
+        startHour: sT.hour,
+        startMinute: sT.minute,
+        endHour: eT.hour,
+        endMinute: eT.minute,
+      },
     });
   }
 
@@ -124,21 +149,43 @@ const createClockOptions = (
       shadow: true,
       padding: 12,
       formatter: function (this: Highcharts.Point) {
-        if (!this.options.custom?.isSegment) return false;
+        if (!this.options.custom) return false;
 
-        const row = this.options.custom.data as SurveillanceRow;
         const pt = pointTypeEnum;
         let contentHtml = "";
+        let contentHtml2 = "";
 
         // Text colors are white/gray to match dark background
         const labelStyle = "color: #64748b;";
         const valueStyle = "color: #0f172a; font-weight: 500;";
 
-        // Depending on the surveillance type, build different tooltip content
-        if (pt === SurveillancePointType.DEMAND) {
-          const d = row as DemandRow;
-          contentHtml = `
-            <div style="display: flex; justify-content: space-between; margin-bottom: 4px;">
+        let startH = "";
+        let startM = "";
+        let endH = "";
+        let endM = "";
+
+        if (!this.options.custom.isSegment) {
+          contentHtml2 = `
+            <div style="font-size: 14px; font-weight: bold; color: #94a3b8; padding: 4px 0;">
+              NONE
+            </div>
+          `;
+          startH = this.options.custom.startHour ?? "00";
+          startM = this.options.custom.startMinute ?? "00";
+          endH = this.options.custom.endHour ?? "00";
+          endM = this.options.custom.endMinute ?? "00";
+        } else {
+          const row = this.options.custom.data as SurveillanceRow;
+          startH = row.startHour ?? "00";
+          startM = row.startMinute ?? "00";
+          endH = row.endHour ?? "00";
+          endM = row.endMinute ?? "00";
+
+          // Depending on the surveillance type, build different tooltip content
+          if (pt === SurveillancePointType.DEMAND) {
+            const d = row as DemandRow;
+            contentHtml = `
+              <div style="display: flex; justify-content: space-between; margin-bottom: 4px;">
               <span style="${labelStyle}">${t("table.demand.targetValue")}:</span><span style="${valueStyle}">${d.targetValue}</span>
             </div>
             <div style="display: flex; justify-content: space-between; margin-bottom: 4px;">
@@ -148,9 +195,9 @@ const createClockOptions = (
               <span style="${labelStyle}">${t("table.demand.alertHeavy")}:</span><span style="${valueStyle}">${d.alertHeavyTrigger}/${d.alertHeavyRestore}</span>
             </div>
           `;
-        } else if (pt === SurveillancePointType.ANALOG) {
-          const d = row as AnalogRow;
-          contentHtml = `
+          } else if (pt === SurveillancePointType.ANALOG) {
+            const d = row as AnalogRow;
+            contentHtml = `
             <div style="display: flex; justify-content: space-between; margin-bottom: 4px;">
               <span style="${labelStyle}">${t("table.analog.upperLimitTrigger")}:</span><span style="${valueStyle}">${d.upperLimitTrigger}</span>
             </div>
@@ -164,9 +211,9 @@ const createClockOptions = (
               <span style="${labelStyle}">${t("table.analog.lowerLimitRestore")}:</span><span style="${valueStyle}">${d.lowerLimitRestore}</span>
             </div>
           `;
-        } else if (pt === SurveillancePointType.SCHEDULE) {
-          const d = row as ScheduleRow;
-          contentHtml = `
+          } else if (pt === SurveillancePointType.SCHEDULE) {
+            const d = row as ScheduleRow;
+            contentHtml = `
             <div style="display: flex; justify-content: space-between; margin-bottom: 4px;">
               <span style="${labelStyle}">${t("table.schedule.inTimeAction")}:</span><span style="${valueStyle}">${d.inTimeAction}</span>
             </div>
@@ -177,20 +224,24 @@ const createClockOptions = (
               <span style="${labelStyle}">${t("table.schedule.limitTime")}:</span><span style="${valueStyle}">${d.continuousLimitTime}</span>
             </div>
           `;
-        } else if (pt === SurveillancePointType.CYCLE) {
-          const d = row as CycleRow;
-          contentHtml = `
+          } else if (pt === SurveillancePointType.CYCLE) {
+            const d = row as CycleRow;
+            contentHtml = `
             <div style="display: flex; justify-content: space-between;">
               <span style="${labelStyle}">${t("table.cycle.cyclePattern")}:</span><span style="${valueStyle}">${d.cyclePatternName}</span>
             </div>
           `;
-        }
+          }
+        } // close 'else'
 
-        const timeRangeStr = `${row.startHour}${t("time.hour")}${row.startMinute}${t("time.minute")}〜${row.endHour}${t("time.hour")}${row.endMinute}${t("time.minute")}`;
+        const timeRangeStr = `${t("table.time")} ${startH}${t("time.hour")}${startM}${t("time.minute")}〜${endH}${t("time.hour")}${endM}${t("time.minute")}`;
 
         return `
           <div style="font-size: 12px; min-width: 220px; color: #0f172a;">
-            <div style="margin-bottom: 8px; font-weight: bold;">${timeRangeStr}</div>
+            <div style="text-align: left;">
+              ${contentHtml2}
+            </div>
+            <div style="margin-bottom: 8px; font-weight: bold; ${contentHtml ? "border-bottom: 1px solid #e2e8f0; padding-bottom: 8px;" : ""}">${timeRangeStr}</div>
             ${contentHtml}
           </div>
         `;
@@ -323,7 +374,7 @@ export const OSurveillanceInfoSettingClock = ({
   );
 
   return (
-    <div className="flex flex-wrap gap-6 items-center justify-around  border-b border-slate-100 py-6">
+    <div className="flex flex-wrap gap-6 items-center justify-around py-6">
       <div className="flex flex-col items-center">
         <AChartWrapper highcharts={Highcharts} options={amOptions} />
       </div>

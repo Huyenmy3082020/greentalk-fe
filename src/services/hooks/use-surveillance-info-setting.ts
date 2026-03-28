@@ -24,17 +24,28 @@ export const useSurveillanceInfoSettingQuery = (params: GetInfoSettingParams) =>
   });
 };
 
-export const useSurveillanceInfoSettingMutations = () => {
+interface UseSurveillanceInfoSettingMutationsProps {
+  successMessage?: string;
+  errorMessage?: string;
+}
+
+export const useSurveillanceInfoSettingMutations = (
+  props?: UseSurveillanceInfoSettingMutationsProps,
+) => {
   const saveMutation = useMutation({
     mutationFn: async (payload: SurveillanceInfoSettingRequestBody) => {
       const res = await surveillanceInfoSettingService.saveInfoSetting(payload);
       return res as unknown as ApiResponse<string>;
     },
     onSuccess: async (data: ApiResponse<string>) => {
-      notification.success(data?.message);
+      notification.success(data?.message || props?.successMessage || "");
     },
     onError: (error: AppError) => {
-      handleError(error, true);
+      const appErr = handleError(error, false);
+      const backendMessage =
+        (error as unknown as AxiosError<{ message?: string }>)?.response?.data?.message ||
+        (appErr?.details as { message?: string })?.message;
+      notification.error(backendMessage || props?.errorMessage || "");
     },
   });
 

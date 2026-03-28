@@ -2,8 +2,9 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { type ColumnDef, getCoreRowModel, useReactTable } from "@tanstack/react-table";
 import { nanoid } from "nanoid";
 import React from "react";
-import { Controller, useForm } from "react-hook-form";
+import { Controller, useForm, type FieldErrors } from "react-hook-form";
 import { useTranslation } from "react-i18next";
+import { toast } from "sonner";
 
 import {
   buildCyclePatternOptions,
@@ -119,7 +120,7 @@ export const OCycleSettingPanel = ({
     return { label: val, value: val };
   });
 
-  const minuteOptions = Array.from({ length: 60 }).map((_, i) => {
+  const minuteOptions = Array.from({ length: 61 }).map((_, i) => {
     const val = i.toString().padStart(2, "0");
     return { label: val, value: val };
   });
@@ -259,12 +260,34 @@ export const OCycleSettingPanel = ({
     );
   };
 
+  const onError = (errors: FieldErrors<CycleFormData>) => {
+    if (errors.cyclePatternId) {
+      toast.warning(errors.cyclePatternId.message as string);
+    }
+  };
+
   const onSubmit = (data: CycleFormData) => {
-    if (
-      (!data.inTimeAction || data.inTimeAction === EMPTY_DATA) &&
-      (!data.endTimeAction || data.endTimeAction === EMPTY_DATA)
-    ) {
-      notification.warning(t("validation.schedule.atLeastOneAction"));
+    if (steps.length === 0) {
+      toast.warning(t("validation.cycle.noStepSelected"));
+      return;
+    }
+
+    /** Check if an action value is empty (covers EMPTY_DATA "ー", hyphen "-", or empty string) */
+    const isEmptyAction = (val?: string) => !val || val === EMPTY_DATA || val === "-";
+
+    // Validate that every step in the cycle pattern has at least one action
+    const invalidSteps = steps.filter(
+      (s) => isEmptyAction(s.inTimeAction) && isEmptyAction(s.endTimeAction),
+    );
+
+    if (invalidSteps.length > 0) {
+      const details = invalidSteps.map((s) =>
+        t("validation.cycle.atLeastOneActionSubtableDetail", { order: s.order, time: s.time }),
+      );
+
+      toast.warning(t("validation.cycle.atLeastOneActionSubtable"), {
+        description: <div className="whitespace-pre-wrap">{details.join("\n")}</div>,
+      });
       return;
     }
 
@@ -342,6 +365,7 @@ export const OCycleSettingPanel = ({
                     label={t("time.hour")}
                     options={hourOptions}
                     classNames={{ wrapper: "flex-1" }}
+                    placeholder="-"
                   />
                 )}
               />
@@ -354,6 +378,7 @@ export const OCycleSettingPanel = ({
                     label={t("time.minute")}
                     options={minuteOptions}
                     classNames={{ wrapper: "flex-1" }}
+                    placeholder="-"
                   />
                 )}
               />
@@ -371,6 +396,7 @@ export const OCycleSettingPanel = ({
                     label={t("time.hour")}
                     options={hourOptions}
                     classNames={{ wrapper: "flex-1" }}
+                    placeholder="-"
                   />
                 )}
               />
@@ -383,6 +409,7 @@ export const OCycleSettingPanel = ({
                     label={t("time.minute")}
                     options={minuteOptions}
                     classNames={{ wrapper: "flex-1" }}
+                    placeholder="-"
                   />
                 )}
               />
@@ -462,7 +489,7 @@ export const OCycleSettingPanel = ({
           </AButton>
           <AButton
             className="bg-primary hover:bg-primary/80 text-white min-w-[100px]"
-            onClick={handleSubmit(onSubmit)}
+            onClick={handleSubmit(onSubmit, onError)}
             type="button"
           >
             {selectedRow ? t("button.update") : t("button.add")}

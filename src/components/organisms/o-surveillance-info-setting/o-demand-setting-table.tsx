@@ -11,6 +11,7 @@ import type { ColumnDef } from "@tanstack/react-table";
 import { AButton, AButtonDeleteRows } from "@/components/atoms/a-button";
 import { ATable } from "@/components/atoms/a-table";
 import { useTable } from "@/hooks/use-table";
+import { notification } from "@/lib/notification";
 import {
   isDemandRow,
   useSurveillanceInfoSettingStore,
@@ -59,6 +60,8 @@ export const ODemandSettingTable = () => {
     if (selectedRows.length === 1) {
       setEditingRow(selectedRows[0].original);
       setEditModalOpen(true);
+    } else {
+      notification.warning(t("validation.noMonitoringSettingsSelected"));
     }
   };
 
@@ -73,11 +76,11 @@ export const ODemandSettingTable = () => {
   };
 
   return (
-    <div className="flex-1 flex flex-col">
+    <div className="flex flex-col">
       <ATable table={table} withPagination={false} />
 
       {/* Table Footer */}
-      <div className="p-4 flex justify-end gap-x-4 border-t border-slate-200 bg-white">
+      <div className="p-4 flex justify-end gap-x-4 bg-white">
         <AButtonDeleteRows
           selectedRows={selectedIds.length}
           disabled={selectedIds.length === 0}
@@ -89,7 +92,7 @@ export const ODemandSettingTable = () => {
         />
         <AButton
           className="bg-primary hover:bg-primary/80 text-white min-w-[100px]"
-          disabled={selectedIds.length !== 1}
+          // disabled={selectedIds.length !== 1}
           onClick={handleEditClick}
         >
           {t("button.edit")}
