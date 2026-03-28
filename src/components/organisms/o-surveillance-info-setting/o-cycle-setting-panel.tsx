@@ -41,7 +41,7 @@ export const OCycleSettingPanel = ({
   cyclePatternList = [],
   selectedRow,
 }: OCycleSettingPanelProps) => {
-  const { t } = useTranslation("surveillance-info-setting");
+  const { t, i18n } = useTranslation("surveillance-info-setting");
   const addRow = useSurveillanceInfoSettingStore((s) => s.addRow);
   const updateRow = useSurveillanceInfoSettingStore((s) => s.updateRow);
   const clearSelection = useSurveillanceInfoSettingStore((s) => s.clearSelection);
@@ -50,8 +50,6 @@ export const OCycleSettingPanel = ({
   const unworkRows = useSurveillanceInfoSettingStore((s) => s.unworkRows);
 
   const [steps, setSteps] = React.useState<CycleStep[]>([]);
-
-  const schema = React.useMemo(() => cycleFormSchema(t, pointType), [t, pointType]);
 
   const defaultEmptyValues: CycleFormData = {
     startHour: "00",
@@ -64,11 +62,20 @@ export const OCycleSettingPanel = ({
     continuousLimitTime: "10",
   };
 
-  const { control, handleSubmit, reset, getValues, watch, setValue } = useForm<CycleFormData>({
-    mode: "onChange",
-    resolver: zodResolver(schema),
-    defaultValues: defaultEmptyValues,
-  });
+  const { control, handleSubmit, reset, trigger, getValues, watch, setValue } =
+    useForm<CycleFormData>({
+      mode: "onChange",
+      resolver: (...args) => zodResolver(cycleFormSchema(t, pointType))(...args),
+      defaultValues: defaultEmptyValues,
+    });
+
+  const prevLangRef = React.useRef(i18n.language);
+  /** Re-validate existing errors in the current language when user switches language */
+  React.useEffect(() => {
+    if (prevLangRef.current === i18n.language) return;
+    prevLangRef.current = i18n.language;
+    void trigger();
+  }, [i18n.language, trigger]);
 
   React.useEffect(() => {
     if (selectedRow) {

@@ -55,8 +55,8 @@
       "lowerLimitRestore": "下限復旧値"
     },
     "schedule": {
-      "inTimeAction": "時間内\n制御内容",
-      "endTimeAction": "終了時\n制御内容",
+      "inTimeAction": "時間内制御",
+      "endTimeAction": "終了時制御",
       "limitTime": "制限時間"
     },
     "cycle": {
@@ -107,8 +107,8 @@
     },
     "schedule": {
       "title": "スケジュール監視設定",
-      "inTimeAction": "時間内制御内容",
-      "endTimeAction": "終了時制御内容",
+      "inTimeAction": "時間内制御",
+      "endTimeAction": "終了時制御",
       "continuousLimitTime": "連続制御制限時間",
       "minute": "分",
       "controlCycle": "制御サイクル"

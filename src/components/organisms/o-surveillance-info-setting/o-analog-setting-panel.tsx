@@ -1,6 +1,6 @@
 import { zodResolver } from "@hookform/resolvers/zod";
 import { nanoid } from "nanoid";
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 import { Controller, useForm, useWatch } from "react-hook-form";
 import { useTranslation } from "react-i18next";
 import { useShallow } from "zustand/react/shallow";
@@ -22,7 +22,7 @@ interface OAnalogSettingPanelProps {
 }
 
 export const OAnalogSettingPanel = ({ selectedRow }: OAnalogSettingPanelProps) => {
-  const { t } = useTranslation("surveillance-info-setting");
+  const { t, i18n } = useTranslation("surveillance-info-setting");
   const addRow = useSurveillanceInfoSettingStore((s) => s.addRow);
   const updateRow = useSurveillanceInfoSettingStore((s) => s.updateRow);
   const clearSelection = useSurveillanceInfoSettingStore((s) => s.clearSelection);
@@ -33,8 +33,6 @@ export const OAnalogSettingPanel = ({ selectedRow }: OAnalogSettingPanelProps) =
       lowerLimitMessage: s.analogMessageAlertLower,
     })),
   );
-
-  const schema = analogFormSchema(t);
 
   const defaultEmptyValues: AnalogFormData = {
     startHour: "08",
@@ -49,11 +47,19 @@ export const OAnalogSettingPanel = ({ selectedRow }: OAnalogSettingPanelProps) =
     lowerLimitMessage: globalMessages.lowerLimitMessage,
   };
 
-  const { control, handleSubmit, reset } = useForm<AnalogFormData>({
+  const { control, handleSubmit, reset, trigger } = useForm<AnalogFormData>({
     mode: "onChange",
-    resolver: zodResolver(schema),
+    resolver: (...args) => zodResolver(analogFormSchema(t))(...args),
     defaultValues: defaultEmptyValues,
   });
+
+  const prevLangRef = useRef(i18n.language);
+  /** Re-validate existing errors in the current language when user switches language */
+  useEffect(() => {
+    if (prevLangRef.current === i18n.language) return;
+    prevLangRef.current = i18n.language;
+    void trigger();
+  }, [i18n.language, trigger]);
 
   const upperLimitMessage = useWatch({ control, name: "upperLimitMessage" });
   const lowerLimitMessage = useWatch({ control, name: "lowerLimitMessage" });

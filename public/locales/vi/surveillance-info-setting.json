@@ -55,8 +55,8 @@
       "lowerLimitRestore": "Giá trị phục hồi ngưỡng dưới"
     },
     "schedule": {
-      "inTimeAction": "Nội dung điều khiển\ntrong thời gian",
-      "endTimeAction": "Nội dung điều khiển\nkhi kết thúc",
+      "inTimeAction": "Điều khiển trong thời gian",
+      "endTimeAction": "Điều khiển khi kết thúc",
       "limitTime": "Thời gian giới hạn"
     },
     "cycle": {
@@ -107,8 +107,8 @@
     },
     "schedule": {
       "title": "Cài đặt giám sát lịch trình",
-      "inTimeAction": "Nội dung điều khiển trong thời gian",
-      "endTimeAction": "Nội dung điều khiển khi kết thúc",
+      "inTimeAction": "Điều khiển trong thời gian",
+      "endTimeAction": "Điều khiển khi kết thúc",
       "continuousLimitTime": "Thời gian giới hạn điều khiển liên tục",
       "minute": "phút",
       "controlCycle": "Chu kỳ điều khiển"

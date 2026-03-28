@@ -27,7 +27,7 @@ export const ODemandSettingPanel = ({
   messageOptions = [],
   selectedRow,
 }: ODemandSettingPanelProps) => {
-  const { t } = useTranslation("surveillance-info-setting");
+  const { t, i18n } = useTranslation("surveillance-info-setting");
   const addRow = useSurveillanceInfoSettingStore((s) => s.addRow);
   const updateRow = useSurveillanceInfoSettingStore((s) => s.updateRow);
   const clearSelection = useSurveillanceInfoSettingStore((s) => s.clearSelection);
@@ -40,8 +40,6 @@ export const ODemandSettingPanel = ({
       alertHeavyMessage: s.demandMessageAlertLevelHeavy,
     })),
   );
-
-  const schema = React.useMemo(() => demandFormSchema(t), [t]);
 
   const defaultEmptyValues: DemandFormData = {
     startHour: "00",
@@ -63,11 +61,19 @@ export const ODemandSettingPanel = ({
     alertHeavyMessage: globalMessages.alertHeavyMessage,
   };
 
-  const { control, handleSubmit, reset } = useForm<DemandFormData>({
+  const { control, handleSubmit, reset, trigger } = useForm<DemandFormData>({
     mode: "onChange",
-    resolver: zodResolver(schema),
+    resolver: (...args) => zodResolver(demandFormSchema(t))(...args),
     defaultValues: defaultEmptyValues,
   });
+
+  const prevLangRef = React.useRef(i18n.language);
+  /** Re-validate existing errors in the current language when user switches language */
+  useEffect(() => {
+    if (prevLangRef.current === i18n.language) return;
+    prevLangRef.current = i18n.language;
+    void trigger();
+  }, [i18n.language, trigger]);
 
   const noteLightMessage = useWatch({ control, name: "noteLightMessage" });
   const noteHeavyMessage = useWatch({ control, name: "noteHeavyMessage" });

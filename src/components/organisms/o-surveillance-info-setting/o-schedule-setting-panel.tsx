@@ -1,6 +1,6 @@
 import { zodResolver } from "@hookform/resolvers/zod";
 import { nanoid } from "nanoid";
-import React, { useEffect, useMemo } from "react";
+import React, { useEffect } from "react";
 import { Controller, useForm } from "react-hook-form";
 import { useTranslation } from "react-i18next";
 
@@ -30,12 +30,10 @@ export const OScheduleSettingPanel = ({
   selectedRow,
   cyclePatternList = [],
 }: OScheduleSettingPanelProps = {}) => {
-  const { t } = useTranslation(["surveillance-info-setting", "control-settings-popup"]);
+  const { t, i18n } = useTranslation(["surveillance-info-setting", "control-settings-popup"]);
   const addRow = useSurveillanceInfoSettingStore((s) => s.addRow);
   const updateRow = useSurveillanceInfoSettingStore((s) => s.updateRow);
   const clearSelection = useSurveillanceInfoSettingStore((s) => s.clearSelection);
-
-  const schema = useMemo(() => scheduleFormSchema(t, _pointType), [t, _pointType]);
 
   const defaultEmptyValues: ScheduleFormData = {
     startHour: "00",
@@ -47,11 +45,19 @@ export const OScheduleSettingPanel = ({
     continuousLimitTime: "60",
   };
 
-  const { control, handleSubmit, reset } = useForm<ScheduleFormData>({
+  const { control, handleSubmit, reset, trigger } = useForm<ScheduleFormData>({
     mode: "onChange",
-    resolver: zodResolver(schema),
+    resolver: (...args) => zodResolver(scheduleFormSchema(t, _pointType))(...args),
     defaultValues: defaultEmptyValues,
   });
+
+  const prevLangRef = React.useRef(i18n.language);
+  /** Re-validate existing errors in the current language when user switches language */
+  useEffect(() => {
+    if (prevLangRef.current === i18n.language) return;
+    prevLangRef.current = i18n.language;
+    void trigger();
+  }, [i18n.language, trigger]);
 
   useEffect(() => {
     if (selectedRow) {

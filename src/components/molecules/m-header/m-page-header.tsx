@@ -26,7 +26,7 @@ export const MPageHeader = () => {
         ) : (
           <H4>{t(currentTitle)}</H4>
         )}
-        <div className={i18n.language === "vi" ? "w-[30%]" : ""}>{rightContent}</div>
+        <div className={i18n.language === "vi" ? "w-[25%]" : ""}>{rightContent}</div>
       </div>
     </div>
   );

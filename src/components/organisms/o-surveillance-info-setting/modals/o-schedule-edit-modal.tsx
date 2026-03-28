@@ -42,9 +42,7 @@ export const OScheduleEditModal = ({
   actionOptions = [],
   valueUnit = "",
 }: Props) => {
-  const { t } = useTranslation(["surveillance-info-setting", "common"]);
-
-  const schema = React.useMemo(() => scheduleFormSchema(t), [t]);
+  const { t, i18n } = useTranslation(["surveillance-info-setting", "common"]);
 
   const baseDefaultValues: ScheduleFormData = React.useMemo(
     () => ({
@@ -60,8 +58,8 @@ export const OScheduleEditModal = ({
     [defaultValues],
   );
 
-  const { control, handleSubmit, reset } = useForm<ScheduleFormData>({
-    resolver: zodResolver(schema),
+  const { control, handleSubmit, reset, trigger } = useForm<ScheduleFormData>({
+    resolver: (...args) => zodResolver(scheduleFormSchema(t))(...args),
     defaultValues: baseDefaultValues,
   });
 
@@ -70,6 +68,14 @@ export const OScheduleEditModal = ({
       reset(baseDefaultValues);
     }
   }, [open, baseDefaultValues, reset]);
+
+  const prevLangRef = React.useRef(i18n.language);
+  /** Re-validate existing errors in the current language when modal is open */
+  React.useEffect(() => {
+    if (prevLangRef.current === i18n.language) return;
+    prevLangRef.current = i18n.language;
+    if (open) void trigger();
+  }, [i18n.language, open, trigger]);
 
   const onSubmit = (data: ScheduleFormData) => {
     onSave(data);
