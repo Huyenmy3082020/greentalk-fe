@@ -40,17 +40,22 @@ export const ODeleteDeviceDialog = ({
   // };
 
   const handleDeleteDevice = async () => {
+    if (!devices.length) return;
+
     const dto = devices.map((device) => ({
       deviceId: Number(device.deviceId),
       updateTime: String(device.updateDate),
     }));
 
-    await remove(dto);
-
-    onSuccess?.();
-    onOpenChange?.(false);
+    await remove(dto, {
+      onSuccess: () => {
+        onSuccess?.();
+      },
+      onSettled: () => {
+        onOpenChange?.(false);
+      },
+    });
   };
-
   return (
     <>
       <MConfirmDeleteDialog
