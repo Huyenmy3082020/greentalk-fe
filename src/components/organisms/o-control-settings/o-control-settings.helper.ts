@@ -150,10 +150,7 @@ export function buildExecutionPayload({
 /**
  * Computes the overall result after write phase.
  */
-export function computeOverallResult(
-  rows: PointControlSettings[],
-  t: TFunction,
-): OverallResultType {
+export function computeOverallResult(rows: PointControlSettings[]): OverallResultType {
   const total = rows.length;
   if (total === 0) return { text: "", status: null, total: 0, successCount: 0 };
 
@@ -162,7 +159,7 @@ export function computeOverallResult(
 
   if (failCount === 0)
     return {
-      text: t("toolbar.allSuccess", { count: successCount, total }),
+      text: "toolbar.allSuccess",
       status: "success",
       successCount,
       total,
@@ -170,14 +167,14 @@ export function computeOverallResult(
 
   if (successCount === 0)
     return {
-      text: t("toolbar.allFailed", { count: 0, total }),
+      text: "toolbar.allFailed",
       status: "failure",
       successCount: 0,
       total,
     };
 
   return {
-    text: t("toolbar.partialSuccess", { count: successCount, total }),
+    text: "toolbar.partialSuccess",
     status: "partial",
     successCount,
     total,
