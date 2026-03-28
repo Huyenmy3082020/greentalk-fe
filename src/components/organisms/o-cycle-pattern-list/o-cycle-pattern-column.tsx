@@ -35,7 +35,7 @@ export function getCyclePatternTableColumn({
     {
       id: "cyclePatternName",
       accessorKey: "cyclePatternName",
-      maxSize: 140,
+      maxSize: 300,
       header: ({ column }) => <ATableColumnHeader column={column} label={t("cyclePatternName")} />,
       cell: ({ row }) => {
         const { cyclePatternId, cyclePatternName } = row.original;

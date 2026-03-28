@@ -91,7 +91,7 @@ export function getODeviceTableColumn({
 
     {
       accessorKey: "deviceProductName",
-      minSize: 220,
+      minSize: 400,
       header: ({ column }) => (
         <ATableColumnHeader
           column={column}

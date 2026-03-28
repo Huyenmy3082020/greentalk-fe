@@ -23,6 +23,9 @@ export const notification = {
       description: options?.description,
       duration: options?.duration,
       action: options?.action,
+      style: {
+        whiteSpace: "pre-line",
+      },
     });
   },
 

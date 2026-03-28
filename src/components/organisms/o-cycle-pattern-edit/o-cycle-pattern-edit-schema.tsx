@@ -19,7 +19,8 @@ export const cyclePatternEditSchema = (t: TFunction) =>
       .max(20, t("validation.nameMaxLength"))
       .refine((val) => !PROHIBITED_CHARS_REGEX.test(val), {
         message: t("validation.nameInvalidChars"),
-      }),
+      })
+      .trim(),
     note: z
       .string()
       .max(50, t("validation.noteMaxLength"))
