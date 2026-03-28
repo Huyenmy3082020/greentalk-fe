@@ -54,6 +54,7 @@ export const useSurveillanceTermMonitoringSpecialQuery = (
     queryKey: QUERY_KEYS.SURVEILLANCE_TERM.GET_MONITORING_SPECIAL(params),
     queryFn: () => surveillanceTermService.getSurveillanceTermMonitoringSpecial(params),
     enabled: !!params.pointId,
+    refetchOnMount: "always",
   });
   return {
     data: query.data,

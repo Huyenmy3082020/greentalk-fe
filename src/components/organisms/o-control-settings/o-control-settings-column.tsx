@@ -1,25 +1,15 @@
-import { useTranslation } from "react-i18next";
-
-import { useControlSettingsContext } from "./o-control-settings-provider";
+import { IndividualValueCell } from "./o-control-settings-individual-cell";
 import { CONTROL_SETTING_STATUS } from "./o-control-settings.constant";
 import { getPointControlSettingResult } from "./o-control-settings.helper";
 
-import type { ColumnDef, Row } from "@tanstack/react-table";
+import type { ColumnDef } from "@tanstack/react-table";
 import type { TFunction } from "i18next";
 
 import { ACheckbox } from "@/components/atoms/a-checkbox";
-import { AInput } from "@/components/atoms/a-input";
-import { ASelect } from "@/components/atoms/a-select";
 import { ATableColumnHeader } from "@/components/atoms/a-table";
 import { Body2 } from "@/components/atoms/a-typography";
 import { EMPTY_DATA } from "@/lib/constants";
-import { cn } from "@/lib/utils";
-import {
-  ControlSettingsModeValue,
-  ControlSettingsPointResult,
-  PointType,
-  type PointControlSettings,
-} from "@/types";
+import { ControlSettingsPointResult, PointType, type PointControlSettings } from "@/types";
 
 interface GetControlSettingsColumnProps {
   t: TFunction;
@@ -110,21 +100,22 @@ export function getControlSettingsColumn({
 
         if (!currentValueName && currentValueId === undefined) return EMPTY_DATA;
 
-        // canControl = false → map status qua i18n
         if (!canControl) {
-          const statusKey = CONTROL_SETTING_STATUS[currentValueId] ?? "UNAVAILABLE";
+          const statusKey = CONTROL_SETTING_STATUS[currentValueId] ?? "unavailable";
           return <Body2>{t(`table.status.${statusKey}`)}</Body2>;
         }
 
-        // Ao: giá trị số + đơn vị
-        if (pointTypeName === PointType.AO && unitName) {
-          return `${currentValueName} [${unitName}]`;
+        if (currentValueId !== 0) {
+          const statusKey = CONTROL_SETTING_STATUS[currentValueId] ?? "unavailable";
+          return <Body2>{t(`table.status.${statusKey}`)}</Body2>;
         }
 
-        // Ao(Enum), Do: giá trị text → cũng cần i18n qua statusKey
-        const statusKey = CONTROL_SETTING_STATUS[currentValueId];
-        if (statusKey) {
-          return t(`table.status.${statusKey}`);
+        if (!currentValueName) {
+          return <Body2>{t("table.status.normal")}</Body2>;
+        }
+
+        if (pointTypeName === PointType.AO && unitName) {
+          return `${currentValueName} [${unitName}]`;
         }
 
         return currentValueName;
@@ -142,8 +133,6 @@ export function getControlSettingsColumn({
       enableSorting: false,
       enableHiding: false,
     },
-
-    // ── Col 7: Individual Result ───────────────────────────────
     {
       accessorKey: "result",
       size: 140,
@@ -164,8 +153,6 @@ export function getControlSettingsColumn({
       enableColumnFilter: false,
       enableHiding: false,
     },
-
-    // ── Col 8: Note ────────────────────────────────────────────
     {
       accessorKey: "detail",
       size: 200,
@@ -184,103 +171,3 @@ export function getControlSettingsColumn({
     },
   ];
 }
-
-const IndividualValueCell = ({ row }: { row: Row<PointControlSettings> }) => {
-  const { t } = useTranslation("control-settings");
-  const {
-    settingValues,
-    handleSettingValueChange,
-    fieldErrors,
-    clearFieldError,
-    mode,
-    isExecuting,
-  } = useControlSettingsContext();
-
-  const {
-    pointTypeName,
-    pointId,
-    aoEnumItems,
-    significantL,
-    significantR,
-    unitName,
-    canControl,
-    settingValueId,
-  } = row.original;
-
-  // ── canControl = false ──────────────────────────────────
-  if (!canControl) {
-    const statusKey = CONTROL_SETTING_STATUS[settingValueId] ?? "UNAVAILABLE";
-    return <Body2 className="text-foreground">{t(`table.status.${statusKey}`)}</Body2>;
-  }
-
-  const isIndividual = mode === ControlSettingsModeValue.INDIVIDUAL;
-  const isDisabled = !isIndividual || isExecuting;
-  const currentVal = settingValues[pointId] ?? "";
-
-  // ── Ao ─────────────────────────────────────────────────
-  if (pointTypeName === PointType.AO) {
-    const errorMsg = fieldErrors[pointId];
-    const hasError = !!errorMsg && isIndividual;
-    const maxLength = parseInt(significantL, 10) + parseInt(significantR, 10) + 2;
-
-    return (
-      <div className="flex flex-col gap-0.5 w-[268px]">
-        <div className="flex items-center gap-1">
-          <AInput
-            className={cn(
-              "bg-white",
-              hasError ? "border-destructive focus:ring-destructive" : "border-input",
-            )}
-            value={currentVal}
-            onChange={(e) => {
-              handleSettingValueChange(pointId, e.target.value);
-              if (hasError) clearFieldError(pointId);
-            }}
-            disabled={isDisabled}
-            maxLength={maxLength}
-          />
-          {unitName && <Body2>{`[${unitName}]`}</Body2>}
-        </div>
-        {hasError && <span className="text-xs text-destructive pl-1">{errorMsg}</span>}
-      </div>
-    );
-  }
-
-  // ── Ao(Enum) ────────────────────────────────────────────
-  if (pointTypeName === PointType.AO_ENUM) {
-    const enumOptions = (aoEnumItems ?? []).map((item) => ({
-      value: item.selectValue,
-      label: item.selectName,
-    }));
-
-    return (
-      <ASelect
-        id={`setting-${pointId}`}
-        name={`setting-${pointId}`}
-        options={enumOptions}
-        value={currentVal}
-        onChange={(val) => handleSettingValueChange(pointId, val)}
-        disabled={isDisabled}
-        autoFillValue
-      />
-    );
-  }
-
-  // ── Do ──────────────────────────────────────────────────
-  const doOptions = [
-    { label: t("table.status.on"), value: "ON" },
-    { label: t("table.status.of"), value: "OFF" },
-  ];
-
-  return (
-    <ASelect
-      id={`setting-${pointId}`}
-      name={`setting-${pointId}`}
-      options={doOptions}
-      value={currentVal}
-      onChange={(val) => handleSettingValueChange(pointId, val)}
-      disabled={isDisabled}
-      autoFillValue
-    />
-  );
-};

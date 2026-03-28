@@ -25,7 +25,7 @@
     "pointId": "ID",
     "pointName": "ポイント名称",
     "currentValue": "現在の設定値",
-    "individualValue": "個別設定値",
+    "individualValue": "個別設定モード設定値",
     "individualResult": "個別制御結果",
     "note": "備考",
     "controlResult": "個別制御結果",
@@ -46,11 +46,9 @@
     "success": "成功"
   },
   "msg": {
-    "executing": "制御実行中",
     "noPointSelected": "制御ポイントが選択されていません。",
     "typeNotConsistent": "一括モードでは、選択したポイントのポイント種別を統一してください。",
-    "prohibitedChar": "設定値に禁止文字が含まれています。",
-    "invalidAoValue": "設定値の桁数が許容範囲を超えています。",
-    "noInputSettingValue": "設定できない値が入力されています"
+    "prohibitedChar": "設定値に禁則文字を含んでいます。",
+    "invalidAoValue": "入力できる数値は整数{{sigL}}桁、小数{{sigR}}桁です。"
   }
 }

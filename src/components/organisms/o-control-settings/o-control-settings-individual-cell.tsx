@@ -1,0 +1,101 @@
+import { Controller } from "react-hook-form";
+import { useTranslation } from "react-i18next";
+
+import { useControlSettingsContext } from "./o-control-settings-provider";
+import { CONTROL_SETTING_STATUS } from "./o-control-settings.constant";
+
+import type { Row } from "@tanstack/react-table";
+
+import { AFieldError } from "@/components/atoms/a-field";
+import { AInput } from "@/components/atoms/a-input";
+import { ASelect } from "@/components/atoms/a-select";
+import { Body2 } from "@/components/atoms/a-typography";
+import { cn } from "@/lib/utils";
+import { ControlSettingsModeValue, PointType, type PointControlSettings } from "@/types";
+
+export const IndividualValueCell = ({ row }: { row: Row<PointControlSettings> }) => {
+  const { t } = useTranslation("control-settings");
+  const { mode, isExecuting } = useControlSettingsContext();
+
+  const { pointTypeName, pointId, aoEnumItems, unitName, canControl, settingValueId } =
+    row.original;
+
+  // ── canControl = false ──────────────────────────────────────
+  if (!canControl) {
+    const statusKey = CONTROL_SETTING_STATUS[settingValueId] ?? "unavailable";
+    return <Body2 className="text-foreground">{t(`table.status.${statusKey}`)}</Body2>;
+  }
+
+  const isIndividual = mode === ControlSettingsModeValue.INDIVIDUAL;
+  const isDisabled = !isIndividual || isExecuting;
+
+  if (pointTypeName === PointType.AO) {
+    return (
+      <Controller
+        name={`settingValues.${pointId}` as any}
+        render={({ field, fieldState }) => (
+          <div className="flex flex-col gap-0.5 w-[268px]">
+            <div className="flex items-center gap-1">
+              <AInput
+                {...field}
+                className={cn("bg-white")}
+                disabled={isDisabled}
+                aria-invalid={fieldState.invalid}
+              />
+              {unitName && <Body2>{`[${unitName}]`}</Body2>}
+            </div>
+            {fieldState.invalid && <AFieldError errors={[fieldState.error]} />}
+          </div>
+        )}
+      />
+    );
+  }
+
+  // ── Ao(Enum) ────────────────────────────────────────────────
+  if (pointTypeName === PointType.AO_ENUM) {
+    const enumOptions = (aoEnumItems ?? []).map((item) => ({
+      value: item.selectValue,
+      label: item.selectName,
+    }));
+
+    return (
+      <Controller
+        name={`settingValues.${pointId}` as any}
+        render={({ field }) => (
+          <ASelect
+            id={`setting-${pointId}`}
+            name={field.name}
+            options={enumOptions}
+            value={field.value as string}
+            onChange={field.onChange}
+            disabled={isDisabled}
+            autoFillValue
+          />
+        )}
+      />
+    );
+  }
+
+  // ── Do ───────────────────────────────────────────────────────
+  const doOptions = [
+    { label: t("table.status.on"), value: "ON" },
+    { label: t("table.status.off"), value: "OFF" },
+  ];
+
+  return (
+    <Controller
+      name={`settingValues.${pointId}` as any}
+      render={({ field }) => (
+        <ASelect
+          id={`setting-${pointId}`}
+          name={field.name}
+          options={doOptions}
+          value={field.value as string}
+          onChange={field.onChange}
+          disabled={isDisabled}
+          autoFillValue
+        />
+      )}
+    />
+  );
+};

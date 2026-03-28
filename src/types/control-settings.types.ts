@@ -91,14 +91,20 @@ export type ControlSettingsUnit = {
   unitName: string;
 };
 
-export type OverallResultStatus = "success" | "failure" | "partial" | "";
+export const OverallResultStatus = {
+  SUCCESS: "success",
+  FAILURE: "failure",
+  PARTIAL: "partial",
+} as const;
+export type OverallResultStatusType =
+  (typeof OverallResultStatus)[keyof typeof OverallResultStatus];
 
-export interface OverallResult {
+export type OverallResultType = {
+  status: OverallResultStatusType | null;
   successCount: number;
+  text: string;
   total: number;
-  status: OverallResultStatus;
-}
-
+};
 export interface BatchData {
   pointTypeName: string;
   batchAoValue: string;
@@ -112,19 +118,4 @@ export interface BuildPayloadParams {
   checkedRows: PointControlSettings[];
   settingValues: Record<string, string>;
   batchData: BatchData;
-}
-
-export interface ValidateCheckedRowsParams {
-  mode: ControlSettingsMode;
-  checkedRows: PointControlSettings[];
-  settingValues: Record<string, string>;
-  batchAoValue: string;
-}
-
-export interface ValidationResult {
-  isValid: boolean;
-  /** Global error message (shown as notification) */
-  globalError?: string;
-  /** Per-field errors: pointId → error message */
-  fieldErrors: Record<string, string>;
 }

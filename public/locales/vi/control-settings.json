@@ -16,16 +16,16 @@
     "batchSettingValueDo": "Giá trị cài đặt hàng loạt (Do)",
     "individualSettingValue": "Giá trị cài đặt riêng lẻ",
     "overallResult": "Kết quả điều khiển tổng thể:",
-    "allSuccess": "All Succeeded({{count}}/{{total}})",
-    "allFailed": "All Failed({{count}}/{{total}})",
-    "partialSuccess": "Failed({{count}}/{{total}})"
+    "allSuccess": "Tất cả thành công({{count}}/{{total}})",
+    "allFailed": "Tất cả thất bại({{count}}/{{total}})",
+    "partialSuccess": "Có lỗi({{count}}/{{total}})"
   },
   "table": {
     "pointType": "Loại điểm",
     "pointId": "ID",
     "pointName": "Tên điểm",
     "currentValue": "Giá trị hiện tại",
-    "individualValue": "Giá trị cài đặt riêng lẻ",
+    "individualValue": "Giá trị cài đặt chế độ cài đặt riêng lẻ",
     "individualResult": "Kết quả điều khiển riêng lẻ",
     "note": "Ghi chú",
     "controlResult": "Kết quả điều khiển riêng lẻ",
@@ -46,15 +46,9 @@
     "success": "Thành công"
   },
   "msg": {
-    "executing": "Đang thực thi điều khiển...",
     "noPointSelected": "Chưa chọn điểm điều khiển",
     "typeNotConsistent": "Tất cả điểm phải cùng loại trong chế độ hàng loạt",
-    "prohibitedChar": "Giá trị chứa ký tự không hợp lệ",
-    "invalidAoValue": "Giá trị phải là số, tối đa {{sigL}} chữ số nguyên và {{sigR}} chữ số thập phân",
-    "hasValidationErrors": "Có lỗi nhập liệu, vui lòng kiểm tra lại",
-    "invalidValue": "Giá trị không hợp lệ",
-    "writeFailed": "Ghi giá trị thất bại",
-    "executionError": "Lỗi khi thực thi điều khiển",
-    "noInputSettingValue": "Giá trị đã nhập không thể cài đặt"
+    "prohibitedChar": "Giá trị cài đặt chứa ký tự cấm",
+    "invalidAoValue": "Giá trị có thể nhập là {{sigL}} chữ số nguyên và {{sigR}} chữ số thập phân"
   }
 }
