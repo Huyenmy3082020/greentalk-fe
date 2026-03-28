@@ -11,7 +11,7 @@ import { scheduleFormSchema, type ScheduleFormData } from "./o-surveillance-info
 import { AButton } from "@/components/atoms/a-button";
 import { ASelect } from "@/components/atoms/a-select";
 import { Body2, Subtitle1 } from "@/components/atoms/a-typography";
-import { MScheduleFormFields } from "@/components/molecules/m-surveillance-form-fields";
+import { MScheduleFormFields } from "@/components/organisms/o-surveillance-info-setting/m-surveillance-form-fields";
 import { EMPTY_DATA } from "@/lib/constants";
 import { useSurveillanceInfoSettingStore } from "@/stores/surveillance-info-setting.store";
 import { PointType, type ScheduleRow, type WordingSelectOption } from "@/types";

@@ -13,7 +13,7 @@ import { AButton } from "@/components/atoms/a-button";
 import { AField, AFieldError } from "@/components/atoms/a-field";
 import { ASelect } from "@/components/atoms/a-select";
 import { Body2, Subtitle1 } from "@/components/atoms/a-typography";
-import { MDemandFormFields } from "@/components/molecules/m-surveillance-form-fields";
+import { MDemandFormFields } from "@/components/organisms/o-surveillance-info-setting/m-surveillance-form-fields";
 import { useSurveillanceInfoSettingStore } from "@/stores/surveillance-info-setting.store";
 
 interface ODemandSettingPanelProps {

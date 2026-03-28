@@ -10,7 +10,7 @@ import type { ASelectOption } from "@/components/atoms/a-select/a-select.types";
 import { ADialog } from "@/components/atoms/a-dialog";
 import { ASelect } from "@/components/atoms/a-select";
 import { Body2, Subtitle1 } from "@/components/atoms/a-typography";
-import { MScheduleFormFields } from "@/components/molecules/m-surveillance-form-fields";
+import { MScheduleFormFields } from "@/components/organisms/o-surveillance-info-setting/m-surveillance-form-fields";
 
 type Props = {
   open: boolean;

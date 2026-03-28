@@ -8,7 +8,7 @@ import { analogFormSchema, type AnalogFormData } from "../o-surveillance-info-se
 import { ADialog } from "@/components/atoms/a-dialog";
 import { ASelect } from "@/components/atoms/a-select";
 import { Body2, Subtitle1 } from "@/components/atoms/a-typography";
-import { MAnalogFormFields } from "@/components/molecules/m-surveillance-form-fields";
+import { MAnalogFormFields } from "@/components/organisms/o-surveillance-info-setting/m-surveillance-form-fields";
 
 type Props = {
   open: boolean;

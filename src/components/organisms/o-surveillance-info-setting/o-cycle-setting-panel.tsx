@@ -13,7 +13,7 @@ import { AField, AFieldError } from "@/components/atoms/a-field";
 import { ASelect } from "@/components/atoms/a-select";
 import { ATable } from "@/components/atoms/a-table";
 import { Body2, Subtitle1 } from "@/components/atoms/a-typography";
-import { MCycleFormFields } from "@/components/molecules/m-surveillance-form-fields";
+import { MCycleFormFields } from "@/components/organisms/o-surveillance-info-setting/m-surveillance-form-fields";
 import { Checkbox } from "@/components/ui/checkbox";
 import { EMPTY_DATA } from "@/lib/constants";
 import { notification } from "@/lib/notification";

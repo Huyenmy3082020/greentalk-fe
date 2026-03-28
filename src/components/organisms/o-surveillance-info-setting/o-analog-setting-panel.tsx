@@ -14,7 +14,7 @@ import { AField, AFieldError } from "@/components/atoms/a-field";
 import { AInput } from "@/components/atoms/a-input";
 import { ASelect } from "@/components/atoms/a-select";
 import { Body2, Subtitle1 } from "@/components/atoms/a-typography";
-import { MAnalogFormFields } from "@/components/molecules/m-surveillance-form-fields";
+import { MAnalogFormFields } from "@/components/organisms/o-surveillance-info-setting/m-surveillance-form-fields";
 import { useSurveillanceInfoSettingStore } from "@/stores/surveillance-info-setting.store";
 
 interface OAnalogSettingPanelProps {

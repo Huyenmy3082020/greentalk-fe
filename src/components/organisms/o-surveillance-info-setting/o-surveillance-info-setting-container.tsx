@@ -85,8 +85,6 @@ export const OSurveillanceInfoSettingContainer = ({ queryParams }: Props) => {
     })),
   );
 
-  console.log("basicInfo", basicInfo);
-
   const navigate = useNavigate();
   useEffect(() => {
     if (data?.surveillancePointType !== undefined) {
