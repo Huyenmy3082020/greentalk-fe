@@ -1,13 +1,16 @@
 import React from "react";
+import { FormProvider } from "react-hook-form";
 import { useTranslation } from "react-i18next";
 
 import {
-  buildExecutionPayload,
-  computeOverallResult,
-  validateBeforeExecute,
-} from "./o-control-settings.helper";
+  createControlSettingsSchema,
+  type ControlSettingsFormValues,
+} from "./o-control-settings-schema";
+import { buildExecutionPayload, computeOverallResult } from "./o-control-settings.helper";
 
+import { useI18nForm } from "@/hooks";
 import { EMPTY_DATA } from "@/lib/constants";
+import { handleError } from "@/lib/error-handler";
 import { notification } from "@/lib/notification";
 import {
   useControlSettingExecutionMutation,
@@ -17,63 +20,46 @@ import {
   ControlSettingsModeValue,
   type ControlSettingSearchParams,
   type ControlSettingsMode,
-  type OverallResultStatus,
+  type OverallResultType,
   type PointControlSettings,
 } from "@/types";
 
-// ─────────────────────────────────────────────────────────────
-// Context value type
-// ─────────────────────────────────────────────────────────────
-
 interface ControlSettingsContextValue {
-  // Mode
   mode: ControlSettingsMode;
   handleModeChange: (mode: ControlSettingsMode) => void;
 
-  // Search State
   isSearching: boolean;
   searchState: ControlSettingSearchParams;
   handleSearchStateChange: (state: ControlSettingSearchParams) => void;
   handleSearch: () => Promise<void>;
   appliedSearch: ControlSettingSearchParams;
 
-  // Batch inputs
-  batchAoValue: string;
-  setBatchAoValue: React.Dispatch<React.SetStateAction<string>>;
-  batchDoValue: string;
-  setBatchDoValue: React.Dispatch<React.SetStateAction<string>>;
-
-  // Table
   dataTable: PointControlSettings[];
-  settingValues: Record<string, string>;
-  handleSettingValueChange: (pointId: string, value: string) => void;
 
-  // Validation errors
-  fieldErrors: Record<string, string>;
   clearFieldError: (pointId: string) => void;
 
-  // Execution
   isExecuting: boolean;
-  overallResult: string;
-  overallResultStatus: OverallResultStatus;
-  handleExecuteControl: (checkedRows: PointControlSettings[]) => Promise<void>;
+  overallResult?: OverallResultType;
+  handleExecuteControl: () => void;
 }
 
-// ─────────────────────────────────────────────────────────────
-// Context
-// ─────────────────────────────────────────────────────────────
-
 const ControlSettingsContext = React.createContext<ControlSettingsContextValue | null>(null);
-
-// ─────────────────────────────────────────────────────────────
-// Provider
-// ─────────────────────────────────────────────────────────────
 
 export const ControlSettingsProvider = ({ children }: { children: React.ReactNode }) => {
   const { t } = useTranslation("control-settings");
 
-  // ── Mode ───────────────────────────────────────────────────
-  const [mode, setMode] = React.useState<ControlSettingsMode>(ControlSettingsModeValue.BATCH);
+  const form = useI18nForm<ControlSettingsFormValues>({
+    schema: createControlSettingsSchema(t),
+    defaultValues: {
+      mode: ControlSettingsModeValue.BATCH,
+      batchAoValue: "",
+      batchDoValue: "",
+      selectedPoints: [],
+    },
+    mode: "onChange",
+  });
+
+  const mode = form.watch("mode");
 
   // ── Search state ───────────────────────────────────────────
   const [appliedSearch, setAppliedSearch] = React.useState<ControlSettingSearchParams>({
@@ -91,36 +77,36 @@ export const ControlSettingsProvider = ({ children }: { children: React.ReactNod
     unitName: "",
   });
 
-  // ── Batch input values ─────────────────────────────────────
-  const [batchAoValue, setBatchAoValue] = React.useState("");
-  const [batchDoValue, setBatchDoValue] = React.useState("");
-
-  // ── Table state ────────────────────────────────────────────
   const [dataTable, setDataTable] = React.useState<PointControlSettings[]>([]);
-  const [settingValues, setSettingValues] = React.useState<Record<string, string>>({});
-
-  // ── Validation errors ──────────────────────────────────────
-  const [fieldErrors, setFieldErrors] = React.useState<Record<string, string>>({});
-
-  // ── Execution result ───────────────────────────────────────
-  const [overallResult, setOverallResult] = React.useState("");
-  const [overallResultStatus, setOverallResultStatus] = React.useState<OverallResultStatus>("");
-
+  const [overallResult, setOverallResult] = React.useState<OverallResultType | undefined>();
   // ── Queries ────────────────────────────────────────────────
   const { mutateAsync: searchMutate, isPending: isSearching } = usePointControlSettingsMutation();
-
   const { mutateAsync: controlExecution, isPending: isExecuting } =
     useControlSettingExecutionMutation();
+  const hasManuallySearched = React.useRef(false);
 
-  // ── Handlers: mode & filter ────────────────────────────────
+  // ── Handlers ───────────────────────────────────────────────
 
   const handleModeChange = React.useCallback(
     (newMode: ControlSettingsMode) => {
       if (isExecuting) return;
-      setMode(newMode);
-      setFieldErrors({});
+      const currentSelected = form.getValues("selectedPoints");
+      if (newMode === ControlSettingsModeValue.BATCH) {
+        form.reset({
+          mode: ControlSettingsModeValue.BATCH,
+          batchAoValue: "",
+          batchDoValue: "",
+          selectedPoints: currentSelected,
+        });
+      } else {
+        form.reset({
+          mode: ControlSettingsModeValue.INDIVIDUAL,
+          settingValues: {},
+          selectedPoints: currentSelected, // ← giữ lại
+        });
+      }
     },
-    [isExecuting],
+    [isExecuting, form],
   );
 
   const handleSearchStateChange = React.useCallback(
@@ -131,32 +117,28 @@ export const ControlSettingsProvider = ({ children }: { children: React.ReactNod
     [isExecuting],
   );
 
-  const handleSettingValueChange = React.useCallback((pointId: string, value: string) => {
-    setSettingValues((prev) => ({ ...prev, [pointId]: value }));
-  }, []);
-
-  const clearFieldError = React.useCallback((pointId: string) => {
-    setFieldErrors((prev) => {
-      if (!prev[pointId]) return prev;
-      const next = { ...prev };
-      delete next[pointId];
-      return next;
-    });
-  }, []);
-
-  const hasManuallySearched = React.useRef(false);
-
-  // ── Search ─────────────────────────────────────────────────
+  const clearFieldError = React.useCallback(
+    (pointId: string) => {
+      form.clearErrors(`settingValues.${pointId}` as any);
+    },
+    [form],
+  );
 
   const handleSearch = React.useCallback(async () => {
     hasManuallySearched.current = true;
-    // Reset all table state on new search
-    setSettingValues({});
-    setFieldErrors({});
-    setOverallResult("");
-    setOverallResultStatus("");
-    setBatchAoValue("");
-    setBatchDoValue("");
+    const currentMode = form.getValues("mode");
+    form.reset(
+      currentMode === ControlSettingsModeValue.BATCH
+        ? {
+            mode: ControlSettingsModeValue.BATCH,
+            batchAoValue: "",
+            batchDoValue: "",
+            selectedPoints: [],
+          }
+        : { mode: ControlSettingsModeValue.INDIVIDUAL, settingValues: {}, selectedPoints: [] },
+    );
+
+    setOverallResult(undefined);
     setAppliedSearch(searchState);
 
     const pointType =
@@ -165,125 +147,92 @@ export const ControlSettingsProvider = ({ children }: { children: React.ReactNod
         : searchState?.pointType;
 
     await searchMutate(
-      {
-        pointType,
-        groupId: searchState?.groupId,
-        unitId: searchState?.unitId,
-      },
-      {
-        onSuccess: (data) => {
-          setDataTable(data);
-        },
-      },
+      { pointType, groupId: searchState?.groupId, unitId: searchState?.unitId },
+      { onSuccess: (data) => setDataTable(data) },
     );
-  }, [searchState, searchMutate]);
+  }, [searchState, searchMutate, form]);
+
+  const onSubmit = React.useCallback(
+    async (formData: ControlSettingsFormValues) => {
+      const { selectedPoints } = formData;
+
+      const batchAoVal = "batchAoValue" in formData ? formData.batchAoValue : "";
+      const batchDoVal = "batchDoValue" in formData ? formData.batchDoValue : "";
+      const settingVals = "settingValues" in formData ? formData.settingValues : {};
+
+      const batchData = {
+        pointTypeName: appliedSearch.pointTypeName ?? "",
+        batchAoValue: batchAoVal,
+        batchDoValue: batchDoVal,
+        batchUnitName: appliedSearch.unitName ?? "",
+      };
+
+      const writePayload = buildExecutionPayload({
+        execMode: "write",
+        mode: formData.mode,
+        checkedRows: selectedPoints,
+        settingValues: settingVals,
+        batchData,
+      });
+
+      await controlExecution(writePayload, {
+        onSuccess: (writeResult) => {
+          const resultMap = new Map(writeResult.map((r) => [String(r.pointId), r]));
+
+          const updatedRows = dataTable.map((row) => {
+            const res = resultMap.get(row.pointId);
+            if (!res) return row;
+            return {
+              ...row,
+              result: res.controlResult,
+              detail: res.pointDetail,
+            };
+          });
+
+          setDataTable(updatedRows);
+
+          // ── Tính overall result ──────────────────────────────
+          const checkedUpdated = updatedRows.filter((r) =>
+            selectedPoints.some((c) => c.pointId === r.pointId),
+          );
+          const overall = computeOverallResult(checkedUpdated, t);
+          setOverallResult(overall);
+        },
+        onError: (error) => {
+          setOverallResult(undefined);
+          handleError(error);
+        },
+      });
+    },
+    [appliedSearch, dataTable, controlExecution, t],
+  );
+
+  const handleExecuteControl = React.useCallback(async () => {
+    const mode = form.getValues("mode");
+    const selectedPoints = form.getValues("selectedPoints");
+
+    if (selectedPoints?.length === 0) {
+      notification.error(t("msg.noPointSelected"));
+      return;
+    }
+
+    if (mode === ControlSettingsModeValue.BATCH) {
+      const firstPoint = selectedPoints[0];
+      if (!selectedPoints?.every((r) => r.pointTypeName === firstPoint.pointTypeName)) {
+        notification.error(t("msg.typeNotConsistent"));
+        return;
+      }
+    }
+
+    form.handleSubmit(onSubmit)();
+  }, [t, form, onSubmit]);
 
   React.useEffect(() => {
     if (!hasManuallySearched.current && searchState.unitName) {
-      setAppliedSearch((prev) => {
-        return { ...prev, unitName: searchState.unitName };
-      });
-
+      setAppliedSearch((prev) => ({ ...prev, unitName: searchState.unitName }));
       hasManuallySearched.current = true;
     }
   }, [searchState]);
-
-  // ── Execute Control (2-phase) ──────────────────────────────
-
-  const handleExecuteControl = React.useCallback(
-    async (checkedRows: PointControlSettings[]) => {
-      // ── Step 1: Client validation ──────────────────────────
-      const validation = validateBeforeExecute(
-        { mode, checkedRows, settingValues, batchAoValue },
-        t,
-      );
-
-      if (!validation.isValid) {
-        if (Object.keys(validation.fieldErrors).length > 0) {
-          setFieldErrors(validation.fieldErrors);
-        }
-        if (validation.globalError) {
-          notification.error(validation.globalError);
-        }
-        return;
-      }
-
-      // ── Prepare batch data ─────────────────────────────────
-      const batchData = {
-        pointTypeName: searchState.pointTypeName ?? "",
-        batchAoValue,
-        batchDoValue,
-        batchUnitName: searchState.unitName ?? "",
-      };
-
-      // ── Lock UI ────────────────────────────────────────────
-      setFieldErrors({});
-      setOverallResult(t("msg.executing"));
-      setOverallResultStatus("");
-
-      try {
-        // ── Step 3: Phase 2 — write to PLC ─────────────────
-        const writePayload = buildExecutionPayload({
-          execMode: "write",
-          mode,
-          checkedRows,
-          settingValues,
-          batchData,
-        });
-        const writeResult = await controlExecution(writePayload);
-
-        // ── Step 4: Update table với kết quả ───────────────
-        const resultMap = new Map(writeResult.map((r) => [String(r.pointId), r]));
-
-        const updatedRows = dataTable.map((row) => {
-          const res = resultMap.get(row.pointId);
-          if (!res) return row;
-          return {
-            ...row,
-            result: res.controlResult, // "0" | "1"
-            detail: res.pointDetail,
-          };
-        });
-
-        setDataTable(updatedRows);
-
-        // ── Step 5: Tính overall result ────────────────────
-        const checkedUpdated = updatedRows.filter((r) =>
-          checkedRows.some((c) => c.pointId === r.pointId),
-        );
-        const overall = computeOverallResult(checkedUpdated);
-        const text =
-          overall.status === ""
-            ? ""
-            : overall.status === "success"
-              ? t("toolbar.allSuccess", { count: overall.successCount, total: overall.total })
-              : overall.status === "failure"
-                ? t("toolbar.allFailed", { count: 0, total: overall.total })
-                : t("toolbar.partialSuccess", {
-                    count: overall.successCount,
-                    total: overall.total,
-                  });
-
-        setOverallResult(text);
-        setOverallResultStatus(overall.status);
-
-        // Highlight input lỗi từ write response
-        const failedWrites = writeResult.filter((r) => r.controlResult === "0");
-        if (failedWrites.length > 0) {
-          const writeErrors: Record<string, string> = {};
-          for (const r of failedWrites) {
-            writeErrors[String(r.pointId)] = t("msg.writeFailed");
-          }
-          setFieldErrors(writeErrors);
-        }
-      } catch {
-        setOverallResult("");
-        setOverallResultStatus("");
-      }
-    },
-    [mode, batchAoValue, batchDoValue, searchState, settingValues, dataTable, controlExecution, t],
-  );
-  // ── Context value ──────────────────────────────────────────
 
   const value = React.useMemo<ControlSettingsContextValue>(
     () => ({
@@ -294,18 +243,10 @@ export const ControlSettingsProvider = ({ children }: { children: React.ReactNod
       isSearching,
       handleSearchStateChange,
       handleSearch,
-      batchAoValue,
-      setBatchAoValue,
-      batchDoValue,
-      setBatchDoValue,
       dataTable,
-      settingValues,
-      handleSettingValueChange,
-      fieldErrors,
       clearFieldError,
       isExecuting,
       overallResult,
-      overallResultStatus,
       handleExecuteControl,
     }),
     [
@@ -316,28 +257,22 @@ export const ControlSettingsProvider = ({ children }: { children: React.ReactNod
       isSearching,
       handleSearchStateChange,
       handleSearch,
-      batchAoValue,
-      batchDoValue,
       dataTable,
-      settingValues,
-      handleSettingValueChange,
-      fieldErrors,
       clearFieldError,
       isExecuting,
       overallResult,
-      overallResultStatus,
       handleExecuteControl,
     ],
   );
 
   return (
-    <ControlSettingsContext.Provider value={value}>{children}</ControlSettingsContext.Provider>
+    <ControlSettingsContext.Provider value={value}>
+      <FormProvider {...form}>
+        <form>{children}</form>
+      </FormProvider>
+    </ControlSettingsContext.Provider>
   );
 };
-
-// ─────────────────────────────────────────────────────────────
-// Hook
-// ─────────────────────────────────────────────────────────────
 
 export const useControlSettingsContext = () => {
   const context = React.useContext(ControlSettingsContext);

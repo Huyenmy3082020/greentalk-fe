@@ -9,17 +9,11 @@ import {
   type ControlSettingsMode,
   type PointControlSettings,
   type BuildPayloadParams,
-  type ValidateCheckedRowsParams,
-  type ValidationResult,
   type BatchData,
-  type OverallResult,
   type ControlSettingsPointResultType,
   ControlSettingsPointResult,
+  type OverallResultType,
 } from "@/types";
-
-// ─────────────────────────────────────────────────────────────
-// Validation
-// ─────────────────────────────────────────────────────────────
 
 /**
  * Returns true if the value contains a prohibited character.
@@ -61,74 +55,6 @@ export function validateAoValue(
   const decPart = parts[1] ?? "";
 
   return intPart.length <= sigL && decPart.length <= sigR;
-}
-
-/**
- * Runs all client-side validation before sending to server.
- * Returns field-level errors for inline display + global error for notification.
- */
-export function validateBeforeExecute(
-  params: ValidateCheckedRowsParams,
-  t: (key: string, opts?: Record<string, unknown>) => string,
-): ValidationResult {
-  const { mode, checkedRows, settingValues, batchAoValue } = params;
-  const fieldErrors: Record<string, string> = {};
-
-  // 1. Must have at least 1 checked row
-  if (checkedRows.length === 0) {
-    return { isValid: false, globalError: t("msg.noPointSelected"), fieldErrors };
-  }
-
-  // 2. Bulk mode: all checked points must be same type
-  if (mode === ControlSettingsModeValue.BATCH) {
-    const firstType = checkedRows[0].pointTypeName;
-    const allSameType = checkedRows.every((r) => r.pointTypeName === firstType);
-    if (!allSameType) {
-      return { isValid: false, globalError: t("msg.typeNotConsistent"), fieldErrors };
-    }
-  }
-
-  const aoRows = checkedRows.filter((r) => r.pointTypeName === PointType.AO);
-
-  // 3. Validate Ao values
-  if (mode === ControlSettingsModeValue.BATCH) {
-    // Batch: validate the single bulk Ao value
-    if (aoRows.length > 0 && batchAoValue) {
-      if (hasProhibitedCharacter(batchAoValue)) {
-        return { isValid: false, globalError: t("msg.prohibitedChar"), fieldErrors };
-      }
-      const minSigL = Math.min(...aoRows.map((r) => parseInt(r.significantL, 10)));
-      const minSigR = Math.min(...aoRows.map((r) => parseInt(r.significantR, 10)));
-      if (!validateAoValue(batchAoValue, String(minSigL), String(minSigR))) {
-        return {
-          isValid: false,
-          globalError: t("msg.invalidAoValue", { sigL: minSigL, sigR: minSigR }),
-          fieldErrors,
-        };
-      }
-    }
-  } else {
-    // Individual: validate each Ao row separately
-    for (const row of aoRows) {
-      const val = settingValues[row.pointId] ?? "";
-      if (!val) {
-        fieldErrors[row.pointId] = t("msg.noInputSettingValue");
-      } else if (hasProhibitedCharacter(val)) {
-        fieldErrors[row.pointId] = t("msg.prohibitedChar");
-      } else if (!validateAoValue(val, row.significantL, row.significantR)) {
-        fieldErrors[row.pointId] = t("msg.invalidAoValue", {
-          sigL: row.significantL,
-          sigR: row.significantR,
-        });
-      }
-    }
-
-    if (Object.keys(fieldErrors).length > 0) {
-      return { isValid: false, globalError: t("msg.hasValidationErrors"), fieldErrors };
-    }
-  }
-
-  return { isValid: true, fieldErrors };
 }
 
 /**
@@ -223,22 +149,39 @@ export function buildExecutionPayload({
 
 /**
  * Computes the overall result after write phase.
- *
- * Hệ thống cũ logic:
- *   全部成功(N/N) — all success
- *   失敗あり(N/N) — some failure (partial)
- *   全部失敗(0/N) — all failure
  */
-export function computeOverallResult(rows: PointControlSettings[]): OverallResult {
+export function computeOverallResult(
+  rows: PointControlSettings[],
+  t: TFunction,
+): OverallResultType {
   const total = rows.length;
-  if (total === 0) return { successCount: 0, total: 0, status: "" };
+  if (total === 0) return { text: "", status: null, total: 0, successCount: 0 };
 
-  const successCount = rows.filter((r) => r.result === "1").length; // đổi từ !== "失敗"
+  const successCount = rows.filter((r) => r.result === "1").length;
   const failCount = total - successCount;
 
-  if (failCount === 0) return { successCount, total, status: "success" };
-  if (successCount === 0) return { successCount: 0, total, status: "failure" };
-  return { successCount, total, status: "partial" };
+  if (failCount === 0)
+    return {
+      text: t("toolbar.allSuccess", { count: successCount, total }),
+      status: "success",
+      successCount,
+      total,
+    };
+
+  if (successCount === 0)
+    return {
+      text: t("toolbar.allFailed", { count: 0, total }),
+      status: "failure",
+      successCount: 0,
+      total,
+    };
+
+  return {
+    text: t("toolbar.partialSuccess", { count: successCount, total }),
+    status: "partial",
+    successCount,
+    total,
+  };
 }
 
 export const getPointControlSettingResult = (
