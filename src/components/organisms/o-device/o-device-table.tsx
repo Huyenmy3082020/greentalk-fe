@@ -23,6 +23,7 @@ interface ODeviceTableProps {
   data: Device[];
   isLoading?: boolean;
 }
+
 export const ODeviceTable = ({ filter, setFilter, data, isLoading }: ODeviceTableProps) => {
   const { t } = useTranslation("device");
   const navigate = useNavigate();

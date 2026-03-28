@@ -35,6 +35,7 @@ import type {
   DeviceSamplingTimeParams,
   DeviceSaveResponse,
   DeviceDetailResponse,
+  AppError,
 } from "@/types";
 // import type {  } from "@tanstack/react-query";
 
@@ -410,8 +411,8 @@ export const useDeviceMutations = () => {
       await invalidateDeviceList();
       notification.success(data.message);
     },
-    onError: (error) => {
-      handleError(error);
+    onError: (error: AppError) => {
+      handleError(error, true);
     },
   });
 
