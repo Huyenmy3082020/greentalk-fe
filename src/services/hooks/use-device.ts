@@ -1,4 +1,10 @@
-import { useMutation, useQuery, useQueryClient, type UseQueryOptions } from "@tanstack/react-query";
+import {
+  keepPreviousData,
+  useMutation,
+  useQuery,
+  useQueryClient,
+  type UseQueryOptions,
+} from "@tanstack/react-query";
 
 import { deviceService } from "../api";
 
@@ -67,10 +73,12 @@ export const useDeviceListQuery = (filter?: DeviceFilterQuery) => {
     queryFn: () => deviceService.getListDevice(filter),
     staleTime: 5 * 60 * 1000,
     retry: false,
+    placeholderData: keepPreviousData,
   });
 
   return {
     data: query.data?.content ?? [],
+    total: query.data?.total,
     isLoading: query.isLoading || query.isFetching,
     isError: query.isError,
     error: query.error,

@@ -4,7 +4,7 @@ import { useTranslation } from "react-i18next";
 import type { ASelectOption } from "@/components/atoms/a-select/a-select.types";
 import type { DeviceFilterQuery } from "@/types";
 
-import { AMultiSelect } from "@/components/atoms/a-multi-select";
+import { ASelect } from "@/components/atoms/a-select";
 import { MCardFilter } from "@/components/molecules/m-card-filter";
 import { useDeviceMakerListQuery } from "@/services/hooks/use-device";
 
@@ -48,20 +48,21 @@ export const DeviceFilter: React.FC<DeviceFilterProps> = ({
       onReset={handleReset}
       classNames={{ content: "grid-cols-1" }}
     >
-      <AMultiSelect
+      <ASelect
         id="deviceMakerName"
         label={t("makerName")}
         placeholder={t("makerName")}
-        selected={filter.deviceMakerId.map(String)}
-        onChange={(selected) => {
-          const deviceMakerId = selected.map(Number);
+        value={filter.deviceMakerId?.length ? String(filter.deviceMakerId[0]) : undefined}
+        onChange={(value) => {
+          const deviceMakerId = value ? [Number(value)] : [];
+
           onFilter({
             ...filter,
             deviceMakerId,
           });
         }}
         options={makerOptions}
-        maxDisplayed={100}
+        clearable
         className="col-span-2 w-full"
       />
     </MCardFilter>
