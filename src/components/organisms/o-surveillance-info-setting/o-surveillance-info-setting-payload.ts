@@ -149,24 +149,28 @@ const serializeScheduleRow = (row: ScheduleRow, base: ScheduleItem, pt: string):
   const time = buildTimeString(row);
   const disabled = base.disabled || "";
 
-  item.state = `,${time},${row.inTimeAction},${row.endTimeAction},${row.continuousLimitTime},${disabled}`;
+  const inAction = row.inTimeAction === EMPTY_DATA ? null : row.inTimeAction;
+  const endAction = row.endTimeAction === EMPTY_DATA ? null : row.endTimeAction;
+  const limitTime = row.continuousLimitTime === EMPTY_DATA ? null : row.continuousLimitTime;
+
+  item.state = `,${time},${inAction ?? ""},${endAction ?? ""},${limitTime ?? ""},${disabled}`;
 
   if (pt === PointType.DO) {
-    item.controlStatus = row.inTimeAction;
-    item.controlEndStatus = row.endTimeAction;
-    item.controlLimitTime = row.continuousLimitTime;
+    item.controlStatus = inAction as any;
+    item.controlEndStatus = endAction as any;
+    item.controlLimitTime = limitTime as any;
   } else if (pt === PointType.AO) {
-    item.analogValue = row.inTimeAction;
-    item.analogValueEnd = row.endTimeAction;
-    item.controlLimitTime = row.continuousLimitTime;
+    item.analogValue = inAction as any;
+    item.analogValueEnd = endAction as any;
+    item.controlLimitTime = limitTime as any;
   } else if (pt === PointType.AO_ENUM) {
-    item.analogEnumString = row.inTimeAction;
-    item.analogEnumEndString = row.endTimeAction;
-    item.controlLimitTime = row.continuousLimitTime;
+    item.analogEnumString = inAction as any;
+    item.analogEnumEndString = endAction as any;
+    item.controlLimitTime = limitTime as any;
   } else {
-    item.controlStatus = row.inTimeAction;
-    item.controlEndStatus = row.endTimeAction;
-    item.controlLimitTime = row.continuousLimitTime;
+    item.controlStatus = inAction as any;
+    item.controlEndStatus = endAction as any;
+    item.controlLimitTime = limitTime as any;
   }
 
   return item;
@@ -179,9 +183,9 @@ const serializeCycleRow = (row: CycleRow, base: ScheduleItem): ScheduleItem => {
   const controlList = row.cyclePatternControlList.map((c, idx) => ({
     orderId: c.orderId || (idx + 1).toString(),
     cyclePatternTime: c.cyclePatternTime,
-    controlFor: c.controlFor,
-    controlEnd: c.controlEnd,
-    limitTime: c.limitTime,
+    controlFor: (c.controlFor === EMPTY_DATA ? null : c.controlFor) as any,
+    controlEnd: (c.controlEnd === EMPTY_DATA ? null : c.controlEnd) as any,
+    limitTime: (c.limitTime === EMPTY_DATA ? null : c.limitTime) as any,
     limitTimeString: c.limitTimeString,
   }));
 
@@ -196,9 +200,11 @@ const serializeCycleRow = (row: CycleRow, base: ScheduleItem): ScheduleItem => {
     state,
     cyclePatternId: Number(row.cyclePatternId),
     cyclePatternName: row.cyclePatternName,
-    controlStatus: row.inTimeAction,
-    controlEndStatus: row.endTimeAction,
-    controlLimitTime: row.continuousLimitTime,
+    controlStatus: (row.inTimeAction === EMPTY_DATA ? null : row.inTimeAction) as any,
+    controlEndStatus: (row.endTimeAction === EMPTY_DATA ? null : row.endTimeAction) as any,
+    controlLimitTime: (row.continuousLimitTime === EMPTY_DATA
+      ? null
+      : row.continuousLimitTime) as any,
     cyclePatternControlList: controlList,
   };
 };

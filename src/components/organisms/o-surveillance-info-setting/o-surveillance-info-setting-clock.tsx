@@ -38,35 +38,25 @@ const ANALOG_COLORS = [
   "#615fff", // Màu 11: indigo500
   "#ff6467", // Màu 12: red400
 ];
-const EMPTY_COLOR = "rgba(200, 200, 200, 0.5)"; // xám nhạt
+const EMPTY_COLOR = "rgba(200, 200, 200, 0.5)";
 
 /**
  * Builds the data array for the pie chart representing time segments
  */
-const buildPieData = (
-  isPM: boolean,
-  segments: Segment[],
-  pointTypeEnum: SurveillancePointTypeType,
-  pointTypeStr: string,
-): Highcharts.PointOptionsObject[] => {
+const buildPieData = (isPM: boolean, segments: Segment[]): Highcharts.PointOptionsObject[] => {
   const periodStart = isPM ? 12 * 60 : 0;
   const periodEnd = isPM ? 24 * 60 : 12 * 60;
   const pieData: Highcharts.PointOptionsObject[] = [];
   let currentTime = periodStart;
 
-  // Filter segments that intersect with this 12-hour period
   const periodSegments = segments
     .filter((s) => s.start < periodEnd && s.end > periodStart)
     .sort((a, b) => a.start - b.start);
-
-  const isScheduleDO =
-    pointTypeEnum === SurveillancePointType.SCHEDULE && pointTypeStr.toLowerCase() === "do";
 
   periodSegments.forEach((seg) => {
     const segStart = Math.max(seg.start, periodStart);
     const segEnd = Math.min(seg.end, periodEnd);
 
-    // If there is an empty gap before this segment, add an empty slice
     if (segStart > currentTime) {
       pieData.push({
         y: segStart - currentTime,
@@ -75,24 +65,17 @@ const buildPieData = (
       });
     }
 
-    // Determine color based on type
-    let color = seg.color || "";
-    if (isScheduleDO) {
-      const scheduleRow = seg.data as ScheduleRow;
-      color = scheduleRow.inTimeAction === "ON" ? "#fb923c" : "#60a5fa";
-    }
+    const color = seg.color || "";
 
-    // Add the active segment
     pieData.push({
       y: segEnd - segStart,
       color: color,
-      custom: { isSegment: true, data: seg.data, pointTypeEnum },
+      custom: { isSegment: true, data: seg.data },
     });
 
     currentTime = segEnd;
   });
 
-  // If there is an empty gap after the last segment until the period ends
   if (currentTime < periodEnd) {
     pieData.push({
       y: periodEnd - currentTime,
@@ -108,6 +91,7 @@ const createClockOptions = (
   title: string,
   data: Highcharts.PointOptionsObject[],
   t: TFunction,
+  pointTypeEnum: SurveillancePointTypeType,
 ): Highcharts.Options => {
   return {
     chart: {
@@ -143,7 +127,7 @@ const createClockOptions = (
         if (!this.options.custom?.isSegment) return false;
 
         const row = this.options.custom.data as SurveillanceRow;
-        const pt = this.options.custom.pointTypeEnum as SurveillancePointTypeType;
+        const pt = pointTypeEnum;
         let contentHtml = "";
 
         // Text colors are white/gray to match dark background
@@ -277,14 +261,13 @@ export const OSurveillanceInfoSettingClock = ({
     s.activeTab === "work" ? s.workRows : s.unworkRows,
   );
 
-  // Default to ANALOG if undefined for safety fallback
   const resolvedType = surveillancePointType ?? SurveillancePointType.ANALOG;
   const resolvedPointTypeStr = pointType ?? PointType.AO;
 
-  // Convert store rows into segments for the pie chart
+  const isScheduleDO =
+    resolvedType === SurveillancePointType.SCHEDULE && resolvedPointTypeStr.toLowerCase() === "do";
+
   const segments: Segment[] = React.useMemo(() => {
-    // 1. Sort rows by start time to maintain consistent color assignment
-    // (We sort the original rows before transforming to handle cross-midnight logically)
     const sortedRows = [...rows].sort((a, b) => {
       const aStart = parseInt(a.startHour || "0", 10) * 60 + parseInt(a.startMinute || "0", 10);
       const bStart = parseInt(b.startHour || "0", 10) * 60 + parseInt(b.startMinute || "0", 10);
@@ -293,46 +276,50 @@ export const OSurveillanceInfoSettingClock = ({
 
     const allSegments: Segment[] = [];
 
-    // 2. Map rows to segments, handling cross-midnight time
     sortedRows.forEach((row, idx) => {
       const start = parseInt(row.startHour || "0", 10) * 60 + parseInt(row.startMinute || "0", 10);
       let end = parseInt(row.endHour || "0", 10) * 60 + parseInt(row.endMinute || "0", 10);
 
-      // Ensure end time of 00:00 becomes 24:00 (1440 minutes) to visualize properly
       if (end === 0) end = 1440;
 
-      const color = ANALOG_COLORS[idx % ANALOG_COLORS.length];
+      let color: string;
+      if (isScheduleDO) {
+        const scheduleRow = row as ScheduleRow;
+        color = scheduleRow.inTimeAction === "ON" ? ANALOG_COLORS[7] : ANALOG_COLORS[5];
+      } else {
+        color = ANALOG_COLORS[idx % ANALOG_COLORS.length];
+      }
 
       if (start > end) {
-        // Cross midnight case (e.g., 20:00 to 01:00)
         allSegments.push({ start, end: 1440, data: row, color });
         allSegments.push({ start: 0, end, data: row, color });
       } else {
-        // Normal case
         allSegments.push({ start, end, data: row, color });
       }
     });
 
     return allSegments;
-  }, [rows]);
+  }, [rows, isScheduleDO]);
 
   const amOptions = React.useMemo(
     () =>
       createClockOptions(
         t("clock.am", { defaultValue: "AM" }),
-        buildPieData(false, segments, resolvedType, resolvedPointTypeStr),
+        buildPieData(false, segments),
         t,
+        resolvedType,
       ),
-    [t, segments, resolvedType, resolvedPointTypeStr],
+    [t, segments, resolvedType],
   );
   const pmOptions = React.useMemo(
     () =>
       createClockOptions(
         t("clock.pm", { defaultValue: "PM" }),
-        buildPieData(true, segments, resolvedType, resolvedPointTypeStr),
+        buildPieData(true, segments),
         t,
+        resolvedType,
       ),
-    [t, segments, resolvedType, resolvedPointTypeStr],
+    [t, segments, resolvedType],
   );
 
   return (

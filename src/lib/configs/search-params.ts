@@ -35,6 +35,7 @@ export const searchParams = {
   surveillanceType: parseAsString.withDefault(""),
   /** Type period */
   periodSurveillanceType: parseAsString.withDefault(""),
+  scheduleCycleType: parseAsString.withDefault(""),
 };
 
 export type SearchParamKey = keyof typeof searchParams;

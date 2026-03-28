@@ -2,10 +2,11 @@ import z from "zod";
 
 import type { TFunction } from "i18next";
 
-import { NUMERIC_PATTERN, PROHIBITED_CHARS_REGEX } from "@/lib/constants";
+import { EMPTY_DATA, NUMERIC_PATTERN, PROHIBITED_CHARS_REGEX } from "@/lib/constants";
+import { PointType } from "@/types";
 
 const numericString = (t: TFunction) =>
-  z.string().refine((val) => val === "" || NUMERIC_PATTERN.test(val), {
+  z.string().refine((val) => val === "" || val === EMPTY_DATA || NUMERIC_PATTERN.test(val), {
     message: t("validation.numericFormat"),
   });
 
@@ -127,25 +128,14 @@ export type AnalogFormData = z.infer<ReturnType<typeof analogFormSchema>>;
 // ─── SCHEDULE Schema ───────────────────────────────────────────
 
 export const scheduleFormSchema = (t: TFunction, pointType?: string) => {
-  const actionSchema = pointType === "Do" ? z.string() : numericString(t);
+  const actionSchema = pointType === PointType.DO ? z.string() : numericString(t);
 
-  return z
-    .object({
-      ...baseTimeFields,
-      inTimeAction: actionSchema,
-      endTimeAction: actionSchema,
-      continuousLimitTime: z.string(),
-    })
-    .superRefine((data, ctx) => {
-      // At least one control action must be non-empty
-      if (!data.inTimeAction && !data.endTimeAction) {
-        ctx.addIssue({
-          code: z.ZodIssueCode.custom,
-          message: t("validation.schedule.atLeastOneAction"),
-          path: ["endTimeAction"],
-        });
-      }
-    });
+  return z.object({
+    ...baseTimeFields,
+    inTimeAction: actionSchema,
+    endTimeAction: actionSchema,
+    continuousLimitTime: z.string(),
+  });
 };
 
 export type ScheduleFormData = z.infer<ReturnType<typeof scheduleFormSchema>>;
@@ -153,26 +143,15 @@ export type ScheduleFormData = z.infer<ReturnType<typeof scheduleFormSchema>>;
 // ─── CYCLE Schema ──────────────────────────────────────────────
 
 export const cycleFormSchema = (t: TFunction, pointType?: string) => {
-  const actionSchema = pointType === "Do" ? z.string() : numericString(t);
+  const actionSchema = pointType === PointType.DO ? z.string() : numericString(t);
 
-  return z
-    .object({
-      ...baseTimeFields,
-      cyclePatternId: z.string().min(1, { message: t("validation.cycle.patternRequired") }),
-      inTimeAction: actionSchema,
-      endTimeAction: actionSchema,
-      continuousLimitTime: z.string(),
-    })
-    .superRefine((data, ctx) => {
-      // At least one control action must be non-empty
-      if (!data.inTimeAction && !data.endTimeAction) {
-        ctx.addIssue({
-          code: z.ZodIssueCode.custom,
-          message: t("validation.schedule.atLeastOneAction"),
-          path: ["inTimeAction"],
-        });
-      }
-    });
+  return z.object({
+    ...baseTimeFields,
+    cyclePatternId: z.string().min(1, { message: t("validation.cycle.patternRequired") }),
+    inTimeAction: actionSchema,
+    endTimeAction: actionSchema,
+    continuousLimitTime: z.string(),
+  });
 };
 
 export type CycleFormData = z.infer<ReturnType<typeof cycleFormSchema>>;

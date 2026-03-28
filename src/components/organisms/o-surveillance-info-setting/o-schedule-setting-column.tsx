@@ -57,13 +57,14 @@ export function getOScheduleSettingTableColumn({
         const r = row.original;
         return (
           <Body2 className="text-slate-800">
-            {r.startHour}
+            {/* {r.startHour}
             {t("time.hour")}
             {r.startMinute}
             {t("time.minute")}〜{r.endHour}
             {t("time.hour")}
             {r.endMinute}
-            {t("time.minute")}
+            {t("time.minute")} */}
+            {r.startHour}:{r.startMinute}〜{r.endHour}:{r.endMinute}
           </Body2>
         );
       },
@@ -111,7 +112,7 @@ export function getOScheduleSettingTableColumn({
         const value = row.original.continuousLimitTime;
         return (
           <Body2 className="text-slate-800">
-            {value ? `${value}${t("panel.schedule.minute")}` : EMPTY_DATA}
+            {value && value !== EMPTY_DATA ? `${value}${t("panel.schedule.minute")}` : EMPTY_DATA}
           </Body2>
         );
       },
