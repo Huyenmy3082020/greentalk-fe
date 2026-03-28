@@ -158,7 +158,7 @@ export const getCycleStepsByPatternId = (
 
 export const getSurveillanceInfoSettingPageTitle = (ctx: RouteTitleContext): string => {
   const suType = getSearchParamValue(ctx.search, "suType");
-  const scheduleCycleType = getSearchParamValue(ctx.search, "seCeType");
+  const scheduleCycleType = getSearchParamValue(ctx.search, "scheduleCycleType");
   const periodSurveillanceType = getSearchParamValue(ctx.search, "periodSurveillanceType");
 
   if (suType === String(SurveillanceTermType.SCHEDULE_CYCLE)) {

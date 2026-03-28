@@ -57,8 +57,8 @@ export const OCycleSettingPanel = ({
     endHour: "00",
     endMinute: "00",
     cyclePatternId: "",
-    inTimeAction: "",
-    endTimeAction: "",
+    inTimeAction: EMPTY_DATA,
+    endTimeAction: EMPTY_DATA,
     continuousLimitTime: "10",
   };
 
@@ -87,8 +87,8 @@ export const OCycleSettingPanel = ({
         endHour: selectedRow.endHour,
         endMinute: selectedRow.endMinute,
         cyclePatternId: selectedRow.cyclePatternId,
-        inTimeAction: selectedRow.inTimeAction || "",
-        endTimeAction: selectedRow.endTimeAction || "",
+        inTimeAction: selectedRow.inTimeAction || EMPTY_DATA,
+        endTimeAction: selectedRow.endTimeAction || EMPTY_DATA,
         continuousLimitTime: selectedRow.continuousLimitTime || "10",
       });
 
@@ -127,7 +127,7 @@ export const OCycleSettingPanel = ({
   const isSelectControl = pointType === PointType.DO || pointType === PointType.AO_ENUM;
 
   const actionOptions = React.useMemo(() => {
-    if (pointType === PointType.DO || pointType === PointType.AO_ENUM) return DO_ACTION_OPTIONS;
+    if (pointType === PointType.DO) return DO_ACTION_OPTIONS;
     if (pointType === PointType.AO_ENUM) {
       return [{ label: EMPTY_DATA, value: EMPTY_DATA }, ...enumOptions];
     }
@@ -260,6 +260,14 @@ export const OCycleSettingPanel = ({
   };
 
   const onSubmit = (data: CycleFormData) => {
+    if (
+      (!data.inTimeAction || data.inTimeAction === EMPTY_DATA) &&
+      (!data.endTimeAction || data.endTimeAction === EMPTY_DATA)
+    ) {
+      notification.warning(t("validation.schedule.atLeastOneAction"));
+      return;
+    }
+
     const selectedPattern = cyclePatternList.find((p) => p.id.toString() === data.cyclePatternId);
     const normalized = normalizeEndTime(
       data.startHour,

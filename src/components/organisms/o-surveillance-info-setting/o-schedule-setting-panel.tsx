@@ -45,8 +45,8 @@ export const OScheduleSettingPanel = ({
     startMinute: "00",
     endHour: "00",
     endMinute: "00",
-    inTimeAction: "",
-    endTimeAction: "",
+    inTimeAction: EMPTY_DATA,
+    endTimeAction: EMPTY_DATA,
     continuousLimitTime: "60",
   };
 
@@ -74,8 +74,8 @@ export const OScheduleSettingPanel = ({
         startMinute: selectedRow.startMinute,
         endHour: selectedRow.endHour,
         endMinute: selectedRow.endMinute,
-        inTimeAction: selectedRow.inTimeAction,
-        endTimeAction: selectedRow.endTimeAction,
+        inTimeAction: selectedRow.inTimeAction || EMPTY_DATA,
+        endTimeAction: selectedRow.endTimeAction || EMPTY_DATA,
         continuousLimitTime: selectedRow.continuousLimitTime,
       });
     } else {
@@ -99,6 +99,14 @@ export const OScheduleSettingPanel = ({
   );
 
   const onSubmit = (data: ScheduleFormData) => {
+    if (
+      (!data.inTimeAction || data.inTimeAction === EMPTY_DATA) &&
+      (!data.endTimeAction || data.endTimeAction === EMPTY_DATA)
+    ) {
+      notification.warning(t("validation.schedule.atLeastOneAction"));
+      return;
+    }
+
     const normalized = normalizeEndTime(
       data.startHour,
       data.startMinute,
