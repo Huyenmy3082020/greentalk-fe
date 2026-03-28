@@ -248,7 +248,9 @@ export type DeviceRequestDelete = {
 export type DeviceSaveResponse = {
   deviceId: number;
 };
-export type DeviceListResponse = ApiListData<Device>;
+export type DeviceListResponse = ApiListData<Device> & {
+  total: number;
+};
 export type DeviceMakerListResponse = ApiListData<DeviceMaker>;
 
 /** State passed to Device Result Screen via location.state */

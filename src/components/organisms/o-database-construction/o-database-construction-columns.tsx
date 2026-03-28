@@ -10,36 +10,40 @@ import { Body2 } from "@/components/atoms/a-typography";
  * @param t - i18n translation function scoped to "database-construction"
  * @returns Array of column definitions
  */
+
+const renderHtml = (html: string) => {
+  return { __html: html };
+};
 export const getDatabaseConstructionColumns = (
   t: TFunction,
 ): ColumnDef<DatabaseConstructionHistory>[] => [
   {
-    id: "uploadedAt",
-    accessorKey: "uploadedAt",
+    id: "uploadTime",
+    accessorKey: "uploadTime",
     header: ({ column }) => (
       <ATableColumnHeader column={column} label={t("historySection.uploadedAt")} />
     ),
-    cell: ({ row }) => <Body2>{row.original.uploadedAt}</Body2>,
+    cell: ({ row }) => <Body2>{row.original.uploadTime}</Body2>,
     enableSorting: true,
     enableHiding: false,
   },
   {
-    id: "processedAt",
-    accessorKey: "processedAt",
+    id: "processTime",
+    accessorKey: "processTime",
     header: ({ column }) => (
       <ATableColumnHeader column={column} label={t("historySection.processedAt")} />
     ),
-    cell: ({ row }) => <Body2>{row.original.processedAt}</Body2>,
+    cell: ({ row }) => <Body2>{row.original.processTime}</Body2>,
     enableSorting: true,
     enableHiding: false,
   },
   {
-    id: "result",
-    accessorKey: "result",
+    id: "processResult",
+    accessorKey: "processResult",
     header: ({ column }) => (
       <ATableColumnHeader column={column} label={t("historySection.result")} />
     ),
-    cell: ({ row }) => <Body2>{row.original.result}</Body2>,
+    cell: ({ row }) => <Body2 dangerouslySetInnerHTML={renderHtml(row.original.processResult)} />,
     enableSorting: true,
     enableHiding: false,
   },

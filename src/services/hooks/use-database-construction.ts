@@ -8,27 +8,6 @@ import { databaseConstructionService } from "@/services/api";
 
 const USE_MOCK = true;
 
-const MOCK_HISTORY: DatabaseConstructionHistory[] = [
-  {
-    id: "1",
-    uploadedAt: "2026/03/01 10:30:00",
-    processedAt: "2026/03/01 10:31:15",
-    result: "成功",
-  },
-  {
-    id: "2",
-    uploadedAt: "2026/02/28 14:20:00",
-    processedAt: "2026/02/28 14:22:45",
-    result: "成功",
-  },
-  {
-    id: "3",
-    uploadedAt: "2026/02/25 09:00:00",
-    processedAt: "2026/02/25 09:03:10",
-    result: "失敗",
-  },
-];
-
 /**
  * Description: Hook to fetch database construction file reflection history.
  * Uses mock data when USE_MOCK is true, otherwise calls real API.
@@ -37,8 +16,7 @@ const MOCK_HISTORY: DatabaseConstructionHistory[] = [
 export const useDatabaseConstructionHistoryQuery = () => {
   const query = useQuery<DatabaseConstructionHistory[]>({
     queryKey: QUERY_KEYS.DATABASE_CONSTRUCTION.GET_HISTORY,
-    queryFn: () =>
-      USE_MOCK ? Promise.resolve(MOCK_HISTORY) : databaseConstructionService.getHistory(),
+    queryFn: () => databaseConstructionService.getHistory(),
   });
 
   return {

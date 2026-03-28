@@ -21,7 +21,7 @@ export default function DeviceSettingsPage() {
     deviceMakerId: parseAsArrayOf(parseAsInteger, ";").withDefault([]),
   });
 
-  const { data, isLoading } = useDeviceListQuery(filter as DeviceFilterQuery);
+  const { data, isLoading, total } = useDeviceListQuery(filter as DeviceFilterQuery);
 
   return (
     <div className="flex flex-col gap-6 min-h-0">
@@ -30,7 +30,7 @@ export default function DeviceSettingsPage() {
           variant="outline"
           className="px-2 py-1 border-primary text-primary bg-transparent rounded-[4px]"
         >
-          <Body1>{t("deviceRegistrationCount") + ": " + `${data.length}/20`}</Body1>
+          <Body1>{t("deviceRegistrationCount") + ": " + `${total}/20`}</Body1>
         </ABadge>
       </div>
       <ODeviceTable

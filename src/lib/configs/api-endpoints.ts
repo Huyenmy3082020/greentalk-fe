@@ -213,7 +213,7 @@ export const API_ENDPOINTS = {
     DOWNLOAD_DEMAND_DATA: "/demand-data-report/export",
   },
   DATABASE_CONSTRUCTION: {
-    GET_HISTORY: "/gt-editor/history",
+    GET_HISTORY: "/database-construction/db-construction-history",
     CREATE_FILE: "/gt-editor/create",
     UPLOAD_FILE: "/gt-editor/upload",
     UPDATE: "/gt-editor/update",

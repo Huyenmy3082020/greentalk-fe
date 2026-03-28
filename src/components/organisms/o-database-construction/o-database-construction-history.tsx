@@ -35,7 +35,7 @@ export const ODatabaseConstructionHistory = ({
     data,
     columns,
     pageCount: 1,
-    getRowId: (row) => row.id,
+    getRowId: (row) => row.uploadTime,
     shallow: false,
     clearOnDefault: true,
     defaultColumn: {

@@ -1,6 +1,5 @@
 export interface DatabaseConstructionHistory {
-  id: string;
-  uploadedAt: string;
-  processedAt: string;
-  result: string;
+  uploadTime: string;
+  processTime: string;
+  processResult: string;
 }
