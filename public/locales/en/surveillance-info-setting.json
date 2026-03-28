@@ -148,10 +148,14 @@
       "atLeastOneAction": "At least one control action is required"
     },
     "cycle": {
-      "patternRequired": "Please select a cycle pattern",
-      "noStepSelected": "No control cycle pattern row is selected."
+      "patternRequired": "Please select cycle pattern",
+      "noStepSelected": "Control cycle pattern is not selected.",
+      "atLeastOneActionSubtable": "Please enter either in-time control or end-time control.",
+      "atLeastOneActionSubtableDetail": "{{order}} Time={{time}}min",
+      "minuteRequired": "Please select minutes"
     },
     "timeOverlap": "Time range overlaps with an existing entry",
+    "noMonitoringSettingsSelected": "No monitoring settings have been selected.",
     "submit": {
       "demandMessageRequired": "Please enter the Warning/Alert Message",
       "analogMessageRequired": "Please enter the Upper/Lower Limit Message"

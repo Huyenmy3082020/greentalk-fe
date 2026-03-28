@@ -134,10 +134,10 @@ const serializeAnalogRow = (row: AnalogRow, base: ScheduleItem): ScheduleItem =>
   return {
     ...base,
     state,
-    alertValueUpper: upperT,
-    restoreValueUpper: upperR,
-    alertValueLower: lowerT,
-    restoreValueLower: lowerR,
+    alertValueUpper: (upperT === EMPTY_DATA ? null : upperT) as any,
+    restoreValueUpper: (upperR === EMPTY_DATA ? null : upperR) as any,
+    alertValueLower: (lowerT === EMPTY_DATA ? null : lowerT) as any,
+    restoreValueLower: (lowerR === EMPTY_DATA ? null : lowerR) as any,
   };
 };
 
@@ -292,8 +292,14 @@ export const buildSavePayload = ({
     demandMessageNoteLevelHeavy: globalMessages.demandMessageNoteLevelHeavy,
     demandMessageAlertLevelLight: globalMessages.demandMessageAlertLevelLight,
     demandMessageAlertLevelHeavy: globalMessages.demandMessageAlertLevelHeavy,
-    analogMessageAlertUpper: globalMessages.analogMessageAlertUpper,
-    analogMessageAlertLower: globalMessages.analogMessageAlertLower,
+    analogMessageAlertUpper:
+      globalMessages.analogMessageAlertUpper === EMPTY_DATA
+        ? ""
+        : globalMessages.analogMessageAlertUpper,
+    analogMessageAlertLower:
+      globalMessages.analogMessageAlertLower === EMPTY_DATA
+        ? ""
+        : globalMessages.analogMessageAlertLower,
 
     messageMaxLength: data.messageMaxLength || null,
     averageCalculationId: data.averageCalculationId || null,

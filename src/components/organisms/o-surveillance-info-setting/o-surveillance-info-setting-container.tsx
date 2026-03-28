@@ -21,7 +21,7 @@ import {
 } from ".";
 
 import { AAlertDialog } from "@/components/atoms/a-alert-dialog";
-import { ALoading } from "@/components/atoms/a-loading";
+import { APageLoading } from "@/components/atoms/a-loading";
 import { ROUTES } from "@/lib/configs";
 import {
   useSurveillanceInfoSettingMutations,
@@ -52,8 +52,10 @@ export const OSurveillanceInfoSettingContainer = ({ queryParams }: Props) => {
   const resetStore = useSurveillanceInfoSettingStore((s) => s.resetStore);
 
   const { t } = useTranslation("surveillance-info-setting");
-  const { saveInfoSettingMutation, isSaveInfoSetting } = useSurveillanceInfoSettingMutations();
-
+  const { saveInfoSettingMutation, isSaveInfoSetting } = useSurveillanceInfoSettingMutations({
+    successMessage: t("save.success"),
+    errorMessage: t("save.error"),
+  });
   const [showEmptyConfirm, setShowEmptyConfirm] = useState(false);
 
   const workRows = useSurveillanceInfoSettingStore((s) => s.workRows);
@@ -127,7 +129,7 @@ export const OSurveillanceInfoSettingContainer = ({ queryParams }: Props) => {
   if (isLoading) {
     return (
       <div className="w-full flex-1 flex min-h-0">
-        <ALoading />
+        <APageLoading />
       </div>
     );
   }

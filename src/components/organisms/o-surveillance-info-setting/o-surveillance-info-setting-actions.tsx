@@ -12,7 +12,7 @@ export const OSurveillanceInfoSettingActions = ({
   const { t } = useTranslation(["surveillance-info-setting", "common"]);
 
   return (
-    <div className="flex items-center justify-between mt-4 pb-10">
+    <div className="flex items-center justify-end gap-x-4 mt-4 pb-10">
       <AButton onClick={handleCancel} variant="outline" className="w-[160px]">
         {t("button.cancel", { ns: "common" })}
       </AButton>

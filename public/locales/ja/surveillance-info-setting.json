@@ -149,9 +149,13 @@
     },
     "cycle": {
       "patternRequired": "サイクルパターンを選択してください",
-      "noStepSelected": "制御サイクルパターンが選択されていません。"
+      "noStepSelected": "制御サイクルパターンが選択されていません。",
+      "atLeastOneActionSubtable": "時刻内制御か終了制御のどちらかを入力してください。",
+      "atLeastOneActionSubtableDetail": "{{order}} 時間={{time}}分",
+      "minuteRequired": "分を選択してください"
     },
     "timeOverlap": "時間帯が重複しています",
+    "noMonitoringSettingsSelected": "監視設定が選択されていません。",
     "submit": {
       "demandMessageRequired": "メッセージを入力してください",
       "analogMessageRequired": "メッセージを入力してください"

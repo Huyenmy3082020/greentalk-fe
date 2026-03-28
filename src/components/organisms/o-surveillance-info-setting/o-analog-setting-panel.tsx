@@ -16,6 +16,7 @@ import { AInput } from "@/components/atoms/a-input";
 import { ASelect } from "@/components/atoms/a-select";
 import { Body2, Subtitle1 } from "@/components/atoms/a-typography";
 import { MAnalogFormFields } from "@/components/organisms/o-surveillance-info-setting/m-surveillance-form-fields";
+import { EMPTY_DATA } from "@/lib/constants";
 import { notification } from "@/lib/notification";
 import { useSurveillanceInfoSettingStore } from "@/stores/surveillance-info-setting.store";
 
@@ -41,12 +42,12 @@ export const OAnalogSettingPanel = ({ selectedRow }: OAnalogSettingPanelProps) =
     startMinute: "00",
     endHour: "00",
     endMinute: "00",
-    upperLimitTrigger: "",
-    upperLimitRestore: "",
-    lowerLimitTrigger: "",
-    lowerLimitRestore: "",
-    upperLimitMessage: globalMessages.upperLimitMessage,
-    lowerLimitMessage: globalMessages.lowerLimitMessage,
+    upperLimitTrigger: EMPTY_DATA,
+    upperLimitRestore: EMPTY_DATA,
+    lowerLimitTrigger: EMPTY_DATA,
+    lowerLimitRestore: EMPTY_DATA,
+    upperLimitMessage: globalMessages.upperLimitMessage || EMPTY_DATA,
+    lowerLimitMessage: globalMessages.lowerLimitMessage || EMPTY_DATA,
   };
 
   const { control, handleSubmit, reset, trigger, formState } = useForm<AnalogFormData>({
@@ -83,18 +84,20 @@ export const OAnalogSettingPanel = ({ selectedRow }: OAnalogSettingPanelProps) =
         startMinute: selectedRow.startMinute,
         endHour: selectedRow.endHour,
         endMinute: selectedRow.endMinute,
-        upperLimitTrigger: selectedRow.upperLimitTrigger,
-        upperLimitRestore: selectedRow.upperLimitRestore,
-        lowerLimitTrigger: selectedRow.lowerLimitTrigger,
-        lowerLimitRestore: selectedRow.lowerLimitRestore,
-        upperLimitMessage: selectedRow.upperLimitMessage || globalMessages.upperLimitMessage,
-        lowerLimitMessage: selectedRow.lowerLimitMessage || globalMessages.lowerLimitMessage,
+        upperLimitTrigger: selectedRow.upperLimitTrigger || EMPTY_DATA,
+        upperLimitRestore: selectedRow.upperLimitRestore || EMPTY_DATA,
+        lowerLimitTrigger: selectedRow.lowerLimitTrigger || EMPTY_DATA,
+        lowerLimitRestore: selectedRow.lowerLimitRestore || EMPTY_DATA,
+        upperLimitMessage:
+          selectedRow.upperLimitMessage || globalMessages.upperLimitMessage || EMPTY_DATA,
+        lowerLimitMessage:
+          selectedRow.lowerLimitMessage || globalMessages.lowerLimitMessage || EMPTY_DATA,
       });
     } else {
       reset({
         ...defaultEmptyValues,
-        upperLimitMessage: globalMessages.upperLimitMessage,
-        lowerLimitMessage: globalMessages.lowerLimitMessage,
+        upperLimitMessage: globalMessages.upperLimitMessage || EMPTY_DATA,
+        lowerLimitMessage: globalMessages.lowerLimitMessage || EMPTY_DATA,
       });
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps

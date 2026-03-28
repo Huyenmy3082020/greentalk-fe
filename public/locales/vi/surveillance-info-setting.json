@@ -149,9 +149,13 @@
     },
     "cycle": {
       "patternRequired": "Vui lòng chọn mẫu chu kỳ",
-      "noStepSelected": "Chưa chọn dòng mẫu chu kỳ điều khiển."
+      "noStepSelected": "Chưa chọn dòng mẫu chu kỳ điều khiển.",
+      "atLeastOneActionSubtable": "Vui lòng nhập điều khiển trong thời gian hoặc điều khiển kết thúc.",
+      "atLeastOneActionSubtableDetail": "{{order}} Thời gian={{time}}phút",
+      "minuteRequired": "Vui lòng chọn phút"
     },
     "timeOverlap": "Khoảng thời gian trùng lặp với mục đã có",
+    "noMonitoringSettingsSelected": "Không có cài đặt giám sát nào được chọn.",
     "submit": {
       "demandMessageRequired": "Vui lòng nhập tin nhắn chú ý/cảnh báo",
       "analogMessageRequired": "Vui lòng nhập tin nhắn giới hạn trên/dưới"
