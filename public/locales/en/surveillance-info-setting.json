@@ -55,8 +55,8 @@
       "lowerLimitRestore": "Lower Limit Recovery Value"
     },
     "schedule": {
-      "inTimeAction": "In-Time\nAction",
-      "endTimeAction": "End-Time\nAction",
+      "inTimeAction": "In-Time Control",
+      "endTimeAction": "End-Time Control",
       "limitTime": "Limit Time"
     },
     "cycle": {
@@ -107,8 +107,8 @@
     },
     "schedule": {
       "title": "Schedule Monitoring Settings",
-      "inTimeAction": "In-Time Control Detail",
-      "endTimeAction": "End-Time Control Detail",
+      "inTimeAction": "In-Time Control",
+      "endTimeAction": "End-Time Control",
       "continuousLimitTime": "Continuous Control Limit Time",
       "minute": "min",
       "controlCycle": "Control Cycle"

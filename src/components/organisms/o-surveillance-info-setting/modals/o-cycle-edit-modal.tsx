@@ -16,7 +16,7 @@ import { AField, AFieldError } from "@/components/atoms/a-field";
 import { ASelect } from "@/components/atoms/a-select";
 import { ATable } from "@/components/atoms/a-table";
 import { Body2, Subtitle1 } from "@/components/atoms/a-typography";
-import { MCycleFormFields } from "@/components/molecules/m-surveillance-form-fields";
+import { MCycleFormFields } from "@/components/organisms/o-surveillance-info-setting/m-surveillance-form-fields";
 import { Checkbox } from "@/components/ui/checkbox";
 import { cn } from "@/lib/utils";
 
@@ -57,12 +57,10 @@ export const OCycleEditModal = ({
   valueUnit = "",
   cyclePatternList = [],
 }: Props) => {
-  const { t } = useTranslation(["surveillance-info-setting", "common"]);
+  const { t, i18n } = useTranslation(["surveillance-info-setting", "common"]);
 
   /** Staging state: cycle steps from the selected pattern */
   const [steps, setSteps] = React.useState<CycleStep[]>([]);
-
-  const schema = React.useMemo(() => cycleFormSchema(t), [t]);
 
   const baseDefaultValues: CycleFormData = React.useMemo(
     () => ({
@@ -79,8 +77,8 @@ export const OCycleEditModal = ({
     [defaultValues],
   );
 
-  const { control, handleSubmit, getValues, reset } = useForm<CycleFormData>({
-    resolver: zodResolver(schema),
+  const { control, handleSubmit, getValues, reset, trigger } = useForm<CycleFormData>({
+    resolver: (...args) => zodResolver(cycleFormSchema(t))(...args),
     defaultValues: baseDefaultValues,
   });
 
@@ -89,6 +87,14 @@ export const OCycleEditModal = ({
       reset(baseDefaultValues);
     }
   }, [open, baseDefaultValues, reset]);
+
+  const prevLangRef = React.useRef(i18n.language);
+  /** Re-validate existing errors in the current language when modal is open */
+  React.useEffect(() => {
+    if (prevLangRef.current === i18n.language) return;
+    prevLangRef.current = i18n.language;
+    if (open) void trigger();
+  }, [i18n.language, open, trigger]);
 
   /** Build ASelect options from API cycle pattern list */
   const patternSelectOptions = React.useMemo(

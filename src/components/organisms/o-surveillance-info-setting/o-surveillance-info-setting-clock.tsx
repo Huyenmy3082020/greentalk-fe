@@ -14,6 +14,7 @@ import {
   type DemandRow,
   type ScheduleRow,
   type CycleRow,
+  PointType,
 } from "@/types";
 
 type Segment = {
@@ -279,7 +280,7 @@ export const OSurveillanceInfoSettingClock = ({
 
   // Default to ANALOG if undefined for safety fallback
   const resolvedType = surveillancePointType ?? SurveillancePointType.ANALOG;
-  const resolvedPointTypeStr = pointType ?? "Ao";
+  const resolvedPointTypeStr = pointType ?? PointType.AO;
 
   // Convert store rows into segments for the pie chart
   const segments: Segment[] = React.useMemo(() => {

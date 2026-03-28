@@ -42,6 +42,19 @@ export const buildCyclePatternOptions = (patterns: WordingSelectOption[]) => {
 };
 
 /**
+ * Description: Converts wordingSelectCyclePatternList from API response
+ * into ASelect-compatible options.
+ * @param {WordingSelectOption[]} patterns - Schedule pattern list from API
+ * @returns {Array} Options for ASelect with id as value and selectName as label
+ */
+export const buildSchedulePatternOptions = (patterns: WordingSelectOption[]) => {
+  return patterns.map((p) => ({
+    label: p.selectName,
+    value: p.selectValue?.toString().split(",")[1],
+  }));
+};
+
+/**
  * Description: Finds a cycle pattern by its id and returns parsed CycleSteps.
  * @param {WordingSelectOption[]} patterns - Cycle pattern list from API
  * @param {string} patternId - The selected pattern id

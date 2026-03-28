@@ -8,7 +8,7 @@ import { analogFormSchema, type AnalogFormData } from "../o-surveillance-info-se
 import { ADialog } from "@/components/atoms/a-dialog";
 import { ASelect } from "@/components/atoms/a-select";
 import { Body2, Subtitle1 } from "@/components/atoms/a-typography";
-import { MAnalogFormFields } from "@/components/molecules/m-surveillance-form-fields";
+import { MAnalogFormFields } from "@/components/organisms/o-surveillance-info-setting/m-surveillance-form-fields";
 
 type Props = {
   open: boolean;
@@ -37,9 +37,7 @@ export const OAnalogEditModal = ({
   onSave,
   valueUnit = "",
 }: Props) => {
-  const { t } = useTranslation(["surveillance-info-setting", "common"]);
-
-  const schema = React.useMemo(() => analogFormSchema(t), [t]);
+  const { t, i18n } = useTranslation(["surveillance-info-setting", "common"]);
 
   const baseDefaultValues: AnalogFormData = React.useMemo(
     () => ({
@@ -58,8 +56,8 @@ export const OAnalogEditModal = ({
     [defaultValues],
   );
 
-  const { control, handleSubmit, reset } = useForm<AnalogFormData>({
-    resolver: zodResolver(schema),
+  const { control, handleSubmit, reset, trigger } = useForm<AnalogFormData>({
+    resolver: (...args) => zodResolver(analogFormSchema(t))(...args),
     defaultValues: baseDefaultValues,
   });
 
@@ -68,6 +66,14 @@ export const OAnalogEditModal = ({
       reset(baseDefaultValues);
     }
   }, [open, baseDefaultValues, reset]);
+
+  const prevLangRef = React.useRef(i18n.language);
+  /** Re-validate existing errors in the current language when modal is open */
+  React.useEffect(() => {
+    if (prevLangRef.current === i18n.language) return;
+    prevLangRef.current = i18n.language;
+    if (open) void trigger();
+  }, [i18n.language, open, trigger]);
 
   const onSubmit = (data: AnalogFormData) => {
     onSave(data);

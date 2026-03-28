@@ -233,6 +233,7 @@ interface BuildPayloadParams {
     analogMessageAlertLower: string;
   };
   queryParams: GetInfoSettingParams;
+  basicInfo: any;
 }
 
 export const buildSavePayload = ({
@@ -243,6 +244,7 @@ export const buildSavePayload = ({
   unworkDays,
   globalMessages,
   queryParams,
+  basicInfo,
 }: BuildPayloadParams): SurveillanceInfoSettingRequestBody => {
   return {
     pointId: data.pointId.toString(),
@@ -262,10 +264,11 @@ export const buildSavePayload = ({
     year: queryParams.updateYear || data.year,
 
     periodGroupId: data.periodGroupId || null,
-    periodGroupName: queryParams.periodGroupName || data.periodGroupName || null,
+    periodGroupName:
+      queryParams.periodGroupName || data.periodGroupName || basicInfo.periodGroupName || null,
     periodId: data.periodId || null,
-    cycle: data.cycle || null,
-    mask: data.mask || null,
+    cycle: data.cycle || basicInfo.cycle || null,
+    mask: data.mask || basicInfo.mask || null,
 
     demandValueUnitId: queryParams.demandUnitId || data.demandValueUnitId || null,
     demandAi: data.demandAi || null,

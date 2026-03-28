@@ -31,6 +31,7 @@ import {
   useSurveillanceInfoSettingStore,
   getUnworkDays,
 } from "@/stores/surveillance-info-setting.store";
+import { useSurveillanceTermStore } from "@/stores/surveillance-term.store";
 import {
   SurveillancePointType,
   type SurveillancePointTypeType,
@@ -77,6 +78,12 @@ export const OSurveillanceInfoSettingContainer = ({ queryParams }: Props) => {
   const setUnworkRows = useSurveillanceInfoSettingStore((s) => s.setUnworkRows);
   const setDemandMessages = useSurveillanceInfoSettingStore((s) => s.setDemandMessages);
   const setAnalogMessages = useSurveillanceInfoSettingStore((s) => s.setAnalogMessages);
+
+  const { basicInfo } = useSurveillanceTermStore(
+    useShallow((state) => ({
+      basicInfo: state.basicInfo,
+    })),
+  );
 
   const navigate = useNavigate();
   useEffect(() => {
@@ -141,12 +148,13 @@ export const OSurveillanceInfoSettingContainer = ({ queryParams }: Props) => {
         unworkDays,
         globalMessages,
         queryParams,
+        basicInfo,
       });
 
       await saveInfoSettingMutation(payload);
       handleCancel();
     } catch {
-      // Error is handled by global handleError within the hook
+      console.error("Error saving surveillance info setting");
     }
   };
 
@@ -211,6 +219,7 @@ export const OSurveillanceInfoSettingContainer = ({ queryParams }: Props) => {
           <OScheduleSettingPanel
             pointType={pointType}
             valueUnit={data.wordingValueUnit || ""}
+            cyclePatternList={data.wordingSelectAoEnumList ?? []}
             selectedRow={selectedRow as ScheduleRow | null}
           />
         );

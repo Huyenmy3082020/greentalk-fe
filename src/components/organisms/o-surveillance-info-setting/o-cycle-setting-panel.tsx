@@ -13,14 +13,14 @@ import { AField, AFieldError } from "@/components/atoms/a-field";
 import { ASelect } from "@/components/atoms/a-select";
 import { ATable } from "@/components/atoms/a-table";
 import { Body2, Subtitle1 } from "@/components/atoms/a-typography";
-import { MCycleFormFields } from "@/components/molecules/m-surveillance-form-fields";
+import { MCycleFormFields } from "@/components/organisms/o-surveillance-info-setting/m-surveillance-form-fields";
 import { Checkbox } from "@/components/ui/checkbox";
 import { EMPTY_DATA } from "@/lib/constants";
 import { notification } from "@/lib/notification";
 import { useSurveillanceInfoSettingStore } from "@/stores/surveillance-info-setting.store";
 import { type CycleRow, type CycleStep, type WordingSelectOption, PointType } from "@/types";
 
-const DO_ACTION_OPTIONS = [
+export const DO_ACTION_OPTIONS = [
   { label: EMPTY_DATA, value: EMPTY_DATA },
   { label: "ON", value: "ON" },
   { label: "OFF", value: "OFF" },
@@ -41,7 +41,7 @@ export const OCycleSettingPanel = ({
   cyclePatternList = [],
   selectedRow,
 }: OCycleSettingPanelProps) => {
-  const { t } = useTranslation("surveillance-info-setting");
+  const { t, i18n } = useTranslation("surveillance-info-setting");
   const addRow = useSurveillanceInfoSettingStore((s) => s.addRow);
   const updateRow = useSurveillanceInfoSettingStore((s) => s.updateRow);
   const clearSelection = useSurveillanceInfoSettingStore((s) => s.clearSelection);
@@ -50,8 +50,6 @@ export const OCycleSettingPanel = ({
   const unworkRows = useSurveillanceInfoSettingStore((s) => s.unworkRows);
 
   const [steps, setSteps] = React.useState<CycleStep[]>([]);
-
-  const schema = React.useMemo(() => cycleFormSchema(t, pointType), [t, pointType]);
 
   const defaultEmptyValues: CycleFormData = {
     startHour: "00",
@@ -64,11 +62,20 @@ export const OCycleSettingPanel = ({
     continuousLimitTime: "10",
   };
 
-  const { control, handleSubmit, reset, getValues, watch, setValue } = useForm<CycleFormData>({
-    mode: "onChange",
-    resolver: zodResolver(schema),
-    defaultValues: defaultEmptyValues,
-  });
+  const { control, handleSubmit, reset, trigger, getValues, watch, setValue } =
+    useForm<CycleFormData>({
+      mode: "onChange",
+      resolver: (...args) => zodResolver(cycleFormSchema(t, pointType))(...args),
+      defaultValues: defaultEmptyValues,
+    });
+
+  const prevLangRef = React.useRef(i18n.language);
+  /** Re-validate existing errors in the current language when user switches language */
+  React.useEffect(() => {
+    if (prevLangRef.current === i18n.language) return;
+    prevLangRef.current = i18n.language;
+    void trigger();
+  }, [i18n.language, trigger]);
 
   React.useEffect(() => {
     if (selectedRow) {
@@ -118,7 +125,7 @@ export const OCycleSettingPanel = ({
   const isSelectControl = pointType === PointType.DO || pointType === PointType.AO_ENUM;
 
   const actionOptions = React.useMemo(() => {
-    if (pointType === PointType.DO) return DO_ACTION_OPTIONS;
+    if (pointType === PointType.DO || pointType === PointType.AO_ENUM) return DO_ACTION_OPTIONS;
     if (pointType === PointType.AO_ENUM) {
       return [{ label: EMPTY_DATA, value: EMPTY_DATA }, ...enumOptions];
     }
