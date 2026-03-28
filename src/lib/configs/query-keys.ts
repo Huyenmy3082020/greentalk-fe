@@ -42,6 +42,8 @@ import type {
   GetControlSettingsPointTypeParams,
   GetControlSettingsUnitParams,
   ControlSettingsMode,
+  pcsStatusParams,
+  pcStatusSearchParams,
 } from "@/types";
 import type { AlarmFilterQuery } from "@/types/alarm.type";
 import type {
@@ -146,6 +148,12 @@ export const QUERY_KEYS = {
     GET_LIST: (payload?: SurveillanceControlListParams) =>
       ["surveillance-control", "lists", { ...payload }] as const,
     GET_LIST_POINT: (groupId?: string) => ["surveillance-control", "lists-point", groupId] as const,
+  },
+  PCS_STATUS: {
+    GET_LIST_DEVICE: () => ["pcs-status", "list-device"] as const,
+    GET_STATUS: (params: pcsStatusParams) => ["pcs-status", "list-status", { ...params }] as const,
+    GET_STATUS_SEARCH: (params: pcStatusSearchParams) =>
+      ["pcs-status", "list-status-search", { ...params }] as const,
   },
   USER: {
     LIST: (filter?: UserFilter) => ["user", "list", { ...filter }] as const,

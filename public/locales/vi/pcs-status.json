@@ -1,0 +1,17 @@
+{
+  "filter": {
+    "device": "Thiết bị"
+  },
+  "banner": {
+    "default": "Cảnh báo"
+  },
+  "error": {
+    "loadPcsData": "Không thể tải dữ liệu PCS.",
+    "loadPointStatus": "Không thể tải trạng thái điểm đo."
+  },
+  "CE": "Lỗi giao tiếp",
+  "ST": "Đang khởi động",
+  "tab_label": "Bộ biến tần {{index}}",
+  "tab_label_main": "Phần chính",
+  "pcs_status": "Trạng thái {{status}} của bộ biến tần {{pcs}}"
+}

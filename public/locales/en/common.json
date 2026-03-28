@@ -86,7 +86,7 @@
     },
     "solarViewR": {
       "root": "SolarView®",
-      "pcsStatus": "PCS Status Information"
+      "pcsStatus": "PCS Status Info"
     },
     "account": {
       "root": "Account",
@@ -163,7 +163,7 @@
     },
     "solarViewR": {
       "root": "SolarView®",
-      "pcsStatus": "PCS Status Information"
+      "pcsStatus": "PCS Status Info"
     },
     "account": {
       "root": "Account",
@@ -257,7 +257,7 @@
       "settingsPopup": "Individual Control Settings"
     },
     "solarViewR": {
-      "pcsStatus": "PCS Status Information"
+      "pcsStatus": "PCS Status Info"
     },
     "account": {
       "settings": "Account Settings"

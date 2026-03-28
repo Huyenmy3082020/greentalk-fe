@@ -217,6 +217,22 @@ export const Content1 = React.forwardRef<
 });
 
 /**
+ * Content2
+ *
+ * Regular content text with compact line height (16px).
+ */
+export const Content2 = React.forwardRef<
+  HTMLParagraphElement,
+  TypographyProps & React.ComponentProps<"p">
+>(({ children, className, ...props }, ref) => {
+  return (
+    <p ref={ref} className={cn("text-[14px] font-medium  leading-4.5 ", className)} {...props}>
+      {children}
+    </p>
+  );
+});
+
+/**
  * Body1
  *
  * Regular body text with comfortable line height (16px).

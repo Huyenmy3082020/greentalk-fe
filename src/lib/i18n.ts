@@ -35,6 +35,7 @@ i18n
       "database-construction",
       "control-settings",
       "surveillance-info-setting",
+      "pcs-status",
     ],
     defaultNS: "common",
     backend: {
