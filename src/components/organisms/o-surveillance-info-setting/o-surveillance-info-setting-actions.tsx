@@ -9,15 +9,15 @@ export const OSurveillanceInfoSettingActions = ({
   handleSave: () => void;
   handleCancel: () => void;
 }) => {
-  const { t } = useTranslation("surveillance-info-setting");
+  const { t } = useTranslation(["surveillance-info-setting", "common"]);
 
   return (
     <div className="flex items-center justify-between mt-4 pb-10">
       <AButton onClick={handleCancel} variant="outline" className="w-[160px]">
-        {t("button.cancel")}
+        {t("button.cancel", { ns: "common" })}
       </AButton>
       <AButton className="w-[160px] bg-primary hover:bg-primary/80 text-white" onClick={handleSave}>
-        {t("button.register")}
+        {t("button.register", { ns: "common" })}
       </AButton>
     </div>
   );

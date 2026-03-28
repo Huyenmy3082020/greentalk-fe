@@ -24,7 +24,11 @@ export const ODemandSettingTable = () => {
   const removeRows = useSurveillanceInfoSettingStore((s) => s.removeRows);
   const updateRow = useSurveillanceInfoSettingStore((s) => s.updateRow);
 
-  const demandRows = rows.filter(isDemandRow);
+  const demandRows = rows.filter(isDemandRow).sort((a, b) => {
+    const timeA = Number(a.startHour) * 60 + Number(a.startMinute);
+    const timeB = Number(b.startHour) * 60 + Number(b.startMinute);
+    return timeA - timeB;
+  });
 
   const [editModalOpen, setEditModalOpen] = React.useState(false);
   const [editingRow, setEditingRow] = React.useState<DemandRow | null>(null);

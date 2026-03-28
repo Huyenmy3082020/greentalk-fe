@@ -136,8 +136,12 @@
     "analog": {
       "atLeastOnePair": "Phải nhập ít nhất một cặp giới hạn (trên hoặc dưới)",
       "pairRequired": "Cần nhập cả giá trị phát sinh và phục hồi",
-      "upperTriggerGtRestore": "Ngưỡng trên phát sinh phải lớn hơn ngưỡng trên phục hồi",
-      "lowerTriggerLtRestore": "Ngưỡng dưới phát sinh phải nhỏ hơn ngưỡng dưới phục hồi",
+      "reqUpperTrigger": "Vui lòng nhập giá trị phát sinh ngưỡng trên",
+      "reqUpperRestore": "Vui lòng nhập giá trị phục hồi ngưỡng trên",
+      "reqLowerTrigger": "Vui lòng nhập giá trị phát sinh ngưỡng dưới",
+      "reqLowerRestore": "Vui lòng nhập giá trị phục hồi ngưỡng dưới",
+      "upperTriggerGtRestore": "Vui lòng nhập giá trị phát sinh lớn hơn giá trị phục hồi. (Giá trị phát sinh ngưỡng trên, Giá trị phục hồi ngưỡng trên)",
+      "lowerTriggerLtRestore": "Vui lòng nhập giá trị phát sinh nhỏ hơn giá trị phục hồi. (Giá trị phát sinh giới hạn dưới, Giá trị phục hồi giới hạn dưới)",
       "upperRestoreGeLowerRestore": "Phục hồi giới hạn trên phải lớn hơn hoặc bằng phục hồi giới hạn dưới"
     },
     "schedule": {

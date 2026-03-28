@@ -21,6 +21,7 @@ type Segment = {
   start: number;
   end: number;
   data: SurveillanceRow;
+  color?: string;
 };
 
 const ANALOG_COLORS = [
@@ -61,7 +62,7 @@ const buildPieData = (
   const isScheduleDO =
     pointTypeEnum === SurveillancePointType.SCHEDULE && pointTypeStr.toLowerCase() === "do";
 
-  periodSegments.forEach((seg, index) => {
+  periodSegments.forEach((seg) => {
     const segStart = Math.max(seg.start, periodStart);
     const segEnd = Math.min(seg.end, periodEnd);
 
@@ -75,12 +76,10 @@ const buildPieData = (
     }
 
     // Determine color based on type
-    let color = "";
+    let color = seg.color || "";
     if (isScheduleDO) {
       const scheduleRow = seg.data as ScheduleRow;
       color = scheduleRow.inTimeAction === "ON" ? "#fb923c" : "#60a5fa";
-    } else {
-      color = ANALOG_COLORS[index % ANALOG_COLORS.length];
     }
 
     // Add the active segment
@@ -284,11 +283,37 @@ export const OSurveillanceInfoSettingClock = ({
 
   // Convert store rows into segments for the pie chart
   const segments: Segment[] = React.useMemo(() => {
-    return rows.map((row) => {
-      const start = parseInt(row.startHour || "0", 10) * 60 + parseInt(row.startMinute || "0", 10);
-      const end = parseInt(row.endHour || "0", 10) * 60 + parseInt(row.endMinute || "0", 10);
-      return { start, end, data: row };
+    // 1. Sort rows by start time to maintain consistent color assignment
+    // (We sort the original rows before transforming to handle cross-midnight logically)
+    const sortedRows = [...rows].sort((a, b) => {
+      const aStart = parseInt(a.startHour || "0", 10) * 60 + parseInt(a.startMinute || "0", 10);
+      const bStart = parseInt(b.startHour || "0", 10) * 60 + parseInt(b.startMinute || "0", 10);
+      return aStart - bStart;
     });
+
+    const allSegments: Segment[] = [];
+
+    // 2. Map rows to segments, handling cross-midnight time
+    sortedRows.forEach((row, idx) => {
+      const start = parseInt(row.startHour || "0", 10) * 60 + parseInt(row.startMinute || "0", 10);
+      let end = parseInt(row.endHour || "0", 10) * 60 + parseInt(row.endMinute || "0", 10);
+
+      // Ensure end time of 00:00 becomes 24:00 (1440 minutes) to visualize properly
+      if (end === 0) end = 1440;
+
+      const color = ANALOG_COLORS[idx % ANALOG_COLORS.length];
+
+      if (start > end) {
+        // Cross midnight case (e.g., 20:00 to 01:00)
+        allSegments.push({ start, end: 1440, data: row, color });
+        allSegments.push({ start: 0, end, data: row, color });
+      } else {
+        // Normal case
+        allSegments.push({ start, end, data: row, color });
+      }
+    });
+
+    return allSegments;
   }, [rows]);
 
   const amOptions = React.useMemo(

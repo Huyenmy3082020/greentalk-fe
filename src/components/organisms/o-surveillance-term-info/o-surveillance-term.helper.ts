@@ -49,44 +49,6 @@ export const getSurveillanceTermPageTitle = (ctx: RouteTitleContext): string => 
   return pageTitleMap[surveillanceTermType];
 };
 
-export const getSurveillanceInfoSettingPageTitle = (ctx: RouteTitleContext): string => {
-  const suType = getSearchParamValue(ctx.search, "suType");
-  const scheduleCycleType = getSearchParamValue(ctx.search, "seCeType");
-  const periodSurveillanceType = getSearchParamValue(ctx.search, "periodSurveillanceType");
-
-  if (suType === String(SurveillanceTermType.SCHEDULE_CYCLE)) {
-    if (scheduleCycleType === ScheduleCycle.CYCLE) {
-      if (periodSurveillanceType === "1")
-        return "common:title.utility.surveillanceInfoSettingTypeCycle.normal";
-      return "common:title.utility.surveillanceInfoSettingTypeCycle.special";
-    }
-    if (scheduleCycleType === ScheduleCycle.SCHEDULE) {
-      if (periodSurveillanceType === "1")
-        return "common:title.utility.surveillanceInfoSettingTypeSchedule.normal";
-      return "common:title.utility.surveillanceInfoSettingTypeSchedule.special";
-    }
-    return "common:title.utility.surveillanceInfoSettingTypeSchedule.normal";
-  }
-
-  const pageTitleMap: Record<SurveillanceTermTypeType, string> = {
-    [SurveillanceTermType.DEMAND]:
-      periodSurveillanceType === "1"
-        ? "common:title.utility.surveillanceInfoSettingTypeDemand.normal"
-        : "common:title.utility.surveillanceInfoSettingTypeDemand.special",
-    [SurveillanceTermType.SCHEDULE_CYCLE]:
-      "common:title.utility.surveillanceInfoSettingTypeSchedule.normal",
-    [SurveillanceTermType.LIMIT]:
-      periodSurveillanceType === "1"
-        ? "common:title.utility.surveillanceInfoSettingAnalog.normal"
-        : "common:title.utility.surveillanceInfoSettingAnalog.special",
-  };
-
-  const surveillanceTermType = Number(
-    suType ?? SurveillanceTermType.DEMAND,
-  ) as SurveillanceTermTypeType;
-  return pageTitleMap[surveillanceTermType];
-};
-
 export const getSurveillanceTermBasicPopupTitle = (
   t: TFunction,
   surveillanceType: SurveillanceTermTypeType,

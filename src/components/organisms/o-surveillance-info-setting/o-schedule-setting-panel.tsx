@@ -4,7 +4,12 @@ import React, { useEffect } from "react";
 import { Controller, useForm } from "react-hook-form";
 import { useTranslation } from "react-i18next";
 
-import { DO_ACTION_OPTIONS, buildSchedulePatternOptions } from "./o-cycle-setting-utils";
+import {
+  DO_ACTION_OPTIONS,
+  buildSchedulePatternOptions,
+  isTimeOverlapping,
+  normalizeEndTime,
+} from "./o-cycle-setting-utils";
 import { scheduleFormSchema, type ScheduleFormData } from "./o-surveillance-info-setting-schema";
 
 import { AButton } from "@/components/atoms/a-button";
@@ -12,6 +17,7 @@ import { ASelect } from "@/components/atoms/a-select";
 import { Body2, Subtitle1 } from "@/components/atoms/a-typography";
 import { MScheduleFormFields } from "@/components/organisms/o-surveillance-info-setting/m-surveillance-form-fields";
 import { EMPTY_DATA } from "@/lib/constants";
+import { notification } from "@/lib/notification";
 import { useSurveillanceInfoSettingStore } from "@/stores/surveillance-info-setting.store";
 import { PointType, type ScheduleRow, type WordingSelectOption } from "@/types";
 
@@ -88,17 +94,35 @@ export const OScheduleSettingPanel = ({
     return { label: val, value: val };
   });
 
+  const activeRows = useSurveillanceInfoSettingStore((s) =>
+    s.activeTab === "work" ? s.workRows : s.unworkRows,
+  );
+
   const onSubmit = (data: ScheduleFormData) => {
+    const normalized = normalizeEndTime(
+      data.startHour,
+      data.startMinute,
+      data.endHour,
+      data.endMinute,
+    );
+    const finalData = { ...data, ...normalized };
+
+    /** Check time range overlap */
+    if (isTimeOverlapping(finalData, activeRows, selectedRow?.id ?? null)) {
+      notification.warning(t("validation.timeOverlap"));
+      return;
+    }
+
     if (selectedRow) {
       updateRow(selectedRow.id, {
-        ...data,
+        ...finalData,
       });
       clearSelection();
     } else {
       const row: ScheduleRow = {
         id: nanoid(),
         periodId: "",
-        ...data,
+        ...finalData,
       };
       addRow(row);
       reset(defaultEmptyValues);

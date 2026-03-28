@@ -44,7 +44,7 @@ function SurveillanceInfoSettingHeader({ queryParams }: { queryParams: GetInfoSe
     const dateRangeText = safeStart && safeEnd ? `${safeStart}~${safeEnd}` : safeStart || safeEnd;
 
     setTitleAppend(
-      <H4 className={cn("text-foreground", language === "vi" ? "w-[60%]" : "")}>
+      <H4 className={cn("text-foreground", language === "vi" ? "w-[70%]" : "")}>
         {dateRangeText}
       </H4>,
     );

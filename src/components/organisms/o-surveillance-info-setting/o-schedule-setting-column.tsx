@@ -7,6 +7,7 @@ import type { TFunction } from "i18next";
 import { AButton } from "@/components/atoms/a-button";
 import { ACheckbox } from "@/components/atoms/a-checkbox";
 import { Body2 } from "@/components/atoms/a-typography";
+import { EMPTY_DATA } from "@/lib/constants";
 
 interface GetOScheduleSettingTableColumnProps {
   t: TFunction;
@@ -78,7 +79,9 @@ export function getOScheduleSettingTableColumn({
           {t("table.schedule.inTimeAction")}
         </Body2>
       ),
-      cell: ({ row }) => <Body2 className="text-slate-800">{row.original.inTimeAction}</Body2>,
+      cell: ({ row }) => (
+        <Body2 className="text-slate-800">{row.original.inTimeAction || EMPTY_DATA}</Body2>
+      ),
       enableSorting: false,
       enableHiding: false,
     },
@@ -91,7 +94,9 @@ export function getOScheduleSettingTableColumn({
           {t("table.schedule.endTimeAction")}
         </Body2>
       ),
-      cell: ({ row }) => <Body2 className="text-slate-800">{row.original.endTimeAction}</Body2>,
+      cell: ({ row }) => (
+        <Body2 className="text-slate-800">{row.original.endTimeAction || EMPTY_DATA}</Body2>
+      ),
       enableSorting: false,
       enableHiding: false,
     },
@@ -102,12 +107,14 @@ export function getOScheduleSettingTableColumn({
       header: () => (
         <Body2 className="font-bold text-slate-700">{t("table.schedule.limitTime")}</Body2>
       ),
-      cell: ({ row }) => (
-        <Body2 className="text-slate-800">
-          {row.original.continuousLimitTime}
-          {t("panel.schedule.minute")}
-        </Body2>
-      ),
+      cell: ({ row }) => {
+        const value = row.original.continuousLimitTime;
+        return (
+          <Body2 className="text-slate-800">
+            {value ? `${value}${t("panel.schedule.minute")}` : EMPTY_DATA}
+          </Body2>
+        );
+      },
       enableSorting: false,
       enableHiding: false,
     },

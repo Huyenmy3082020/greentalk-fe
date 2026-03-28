@@ -5,6 +5,7 @@ import { Controller, useForm, useWatch } from "react-hook-form";
 import { useTranslation } from "react-i18next";
 import { useShallow } from "zustand/react/shallow";
 
+import { isTimeOverlapping, normalizeEndTime } from "./o-cycle-setting-utils";
 import { analogFormSchema, type AnalogFormData } from "./o-surveillance-info-setting-schema";
 
 import type { AnalogRow } from "@/types";
@@ -15,6 +16,7 @@ import { AInput } from "@/components/atoms/a-input";
 import { ASelect } from "@/components/atoms/a-select";
 import { Body2, Subtitle1 } from "@/components/atoms/a-typography";
 import { MAnalogFormFields } from "@/components/organisms/o-surveillance-info-setting/m-surveillance-form-fields";
+import { notification } from "@/lib/notification";
 import { useSurveillanceInfoSettingStore } from "@/stores/surveillance-info-setting.store";
 
 interface OAnalogSettingPanelProps {
@@ -108,21 +110,60 @@ export const OAnalogSettingPanel = ({ selectedRow }: OAnalogSettingPanelProps) =
     return { label: val, value: val };
   });
 
+  const activeRows = useSurveillanceInfoSettingStore((s) =>
+    s.activeTab === "work" ? s.workRows : s.unworkRows,
+  );
+
   const onSubmit = (data: AnalogFormData) => {
+    // ─── Cross-field comparison validations (shown as notifications) ───
+    const ut = parseFloat(data.upperLimitTrigger);
+    const ur = parseFloat(data.upperLimitRestore);
+    if (!isNaN(ut) && !isNaN(ur) && ut <= ur) {
+      notification.warning(t("validation.analog.upperTriggerGtRestore"));
+      return;
+    }
+
+    const lt = parseFloat(data.lowerLimitTrigger);
+    const lr = parseFloat(data.lowerLimitRestore);
+    if (!isNaN(lt) && !isNaN(lr) && lt >= lr) {
+      notification.warning(t("validation.analog.lowerTriggerLtRestore"));
+      return;
+    }
+
+    if (!isNaN(ur) && !isNaN(lr) && ur < lr) {
+      notification.warning(t("validation.analog.upperRestoreGeLowerRestore"));
+      return;
+    }
+    // ─────────────────────────────────────────────────────────────
+
+    const normalized = normalizeEndTime(
+      data.startHour,
+      data.startMinute,
+      data.endHour,
+      data.endMinute,
+    );
+    const finalData = { ...data, ...normalized };
+
+    /** Check time range overlap */
+    if (isTimeOverlapping(finalData, activeRows, selectedRow?.id ?? null)) {
+      notification.warning(t("validation.timeOverlap"));
+      return;
+    }
+
     if (selectedRow) {
       updateRow(selectedRow.id, {
-        ...data,
-        upperLimitMessage: data.upperLimitMessage ?? "",
-        lowerLimitMessage: data.lowerLimitMessage ?? "",
+        ...finalData,
+        upperLimitMessage: finalData.upperLimitMessage ?? "",
+        lowerLimitMessage: finalData.lowerLimitMessage ?? "",
       });
       clearSelection();
     } else {
       const row: AnalogRow = {
         id: nanoid(),
         periodId: "",
-        ...data,
-        upperLimitMessage: data.upperLimitMessage ?? "",
-        lowerLimitMessage: data.lowerLimitMessage ?? "",
+        ...finalData,
+        upperLimitMessage: finalData.upperLimitMessage ?? "",
+        lowerLimitMessage: finalData.lowerLimitMessage ?? "",
       };
       addRow(row);
       reset(defaultEmptyValues);

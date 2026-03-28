@@ -5,6 +5,7 @@ import { Controller, useForm, useWatch } from "react-hook-form";
 import { useTranslation } from "react-i18next";
 import { useShallow } from "zustand/react/shallow";
 
+import { isTimeOverlapping, normalizeEndTime } from "./o-cycle-setting-utils";
 import { demandFormSchema, type DemandFormData } from "./o-surveillance-info-setting-schema";
 
 import type { DemandRow } from "@/types";
@@ -14,6 +15,7 @@ import { AField, AFieldError } from "@/components/atoms/a-field";
 import { ASelect } from "@/components/atoms/a-select";
 import { Body2, Subtitle1 } from "@/components/atoms/a-typography";
 import { MDemandFormFields } from "@/components/organisms/o-surveillance-info-setting/m-surveillance-form-fields";
+import { notification } from "@/lib/notification";
 import { useSurveillanceInfoSettingStore } from "@/stores/surveillance-info-setting.store";
 
 interface ODemandSettingPanelProps {
@@ -27,7 +29,7 @@ export const ODemandSettingPanel = ({
   messageOptions = [],
   selectedRow,
 }: ODemandSettingPanelProps) => {
-  const { t, i18n } = useTranslation("surveillance-info-setting");
+  const { t, i18n } = useTranslation(["surveillance-info-setting", "common", "point-group"]);
   const addRow = useSurveillanceInfoSettingStore((s) => s.addRow);
   const updateRow = useSurveillanceInfoSettingStore((s) => s.updateRow);
   const clearSelection = useSurveillanceInfoSettingStore((s) => s.clearSelection);
@@ -135,25 +137,77 @@ export const ODemandSettingPanel = ({
     return { label: val, value: val };
   });
 
+  const activeRows = useSurveillanceInfoSettingStore((s) =>
+    s.activeTab === "work" ? s.workRows : s.unworkRows,
+  );
+
   const onSubmit = (data: DemandFormData) => {
+    // ─── Cross-field comparison validations (shown as notifications) ───
+    const pairs = [
+      { trigger: data.noteLightTrigger, restore: data.noteLightRestore },
+      { trigger: data.noteHeavyTrigger, restore: data.noteHeavyRestore },
+      { trigger: data.alertLightTrigger, restore: data.alertLightRestore },
+      { trigger: data.alertHeavyTrigger, restore: data.alertHeavyRestore },
+    ];
+
+    for (const pair of pairs) {
+      if (pair.trigger && pair.restore) {
+        const triggerVal = parseFloat(pair.trigger);
+        const restoreVal = parseFloat(pair.restore);
+        if (!isNaN(triggerVal) && !isNaN(restoreVal) && triggerVal < restoreVal) {
+          notification.warning(t("validation.demand.triggerGeRestore"));
+          return;
+        }
+      }
+    }
+
+    const values = [
+      { key: "noteLightTrigger", val: parseFloat(data.noteLightTrigger) },
+      { key: "noteHeavyTrigger", val: parseFloat(data.noteHeavyTrigger) },
+      { key: "alertLightTrigger", val: parseFloat(data.alertLightTrigger) },
+      { key: "alertHeavyTrigger", val: parseFloat(data.alertHeavyTrigger) },
+    ].filter((v) => !isNaN(v.val));
+
+    for (let i = 1; i < values.length; i++) {
+      if (values[i].val <= values[i - 1].val) {
+        notification.warning(t("validation.demand.crossLevel"));
+        return;
+      }
+    }
+    // ─────────────────────────────────────────────────────────────
+
+    const normalized = normalizeEndTime(
+      data.startHour,
+      data.startMinute,
+      data.endHour,
+      data.endMinute,
+    );
+    const finalData = { ...data, ...normalized };
+
+    /** Check time range overlap */
+    if (isTimeOverlapping(finalData, activeRows, selectedRow?.id ?? null)) {
+      notification.warning(t("validation.timeOverlap"));
+      return;
+    }
+
     if (selectedRow) {
       updateRow(selectedRow.id, {
-        ...data,
-        noteLightMessage: data.noteLightMessage ?? "",
-        noteHeavyMessage: data.noteHeavyMessage ?? "",
-        alertLightMessage: data.alertLightMessage ?? "",
-        alertHeavyMessage: data.alertHeavyMessage ?? "",
+        ...finalData,
+        noteLightMessage: finalData.noteLightMessage ?? "",
+        noteHeavyMessage: finalData.noteHeavyMessage ?? "",
+        alertLightMessage: finalData.alertLightMessage ?? "",
+        alertHeavyMessage: finalData.alertHeavyMessage ?? "",
       });
       clearSelection();
     } else {
       const row: DemandRow = {
         id: nanoid(),
         periodId: "",
-        ...data,
-        noteLightMessage: data.noteLightMessage ?? "",
-        noteHeavyMessage: data.noteHeavyMessage ?? "",
-        alertLightMessage: data.alertLightMessage ?? "",
-        alertHeavyMessage: data.alertHeavyMessage ?? "",
+        ...finalData,
+        noteLightMessage: finalData.noteLightMessage ?? "",
+        noteHeavyMessage: finalData.noteHeavyMessage ?? "",
+        alertLightMessage: finalData.alertLightMessage ?? "",
+        alertHeavyMessage: finalData.alertHeavyMessage ?? "",
       };
       addRow(row);
       reset(defaultEmptyValues);
@@ -328,7 +382,9 @@ export const ODemandSettingPanel = ({
           className="bg-primary hover:bg-primary/80 text-white min-w-[100px]"
           onClick={handleSubmit(onSubmit)}
         >
-          {selectedRow ? t("button.update") : t("button.add")}
+          {selectedRow
+            ? t("button.update", { ns: "common" })
+            : t("groupConnect.add", { ns: "point-group" })}
         </AButton>
       </div>
     </div>

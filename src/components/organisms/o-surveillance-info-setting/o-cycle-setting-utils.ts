@@ -7,9 +7,83 @@ import {
   SurveillanceTermType,
   type CycleStep,
   type RouteTitleContext,
+  type SurveillanceRow,
   type SurveillanceTermTypeType,
   type WordingSelectOption,
 } from "@/types";
+
+/**
+ * Description: Converts time (hour, minute) to total minutes for comparison.
+ * Treats 00:00 end time as 24:00 (1440 minutes) to represent full day.
+ * @param {string} hour - Hour string (00-24)
+ * @param {string} minute - Minute string (00-59)
+ * @param {boolean} isEnd - Whether this is the end time of a range
+ * @returns {number} Total minutes
+ */
+const toMinutes = (hour: string, minute: string, isEnd = false): number => {
+  const total = Number(hour) * 60 + Number(minute);
+  if (isEnd && total === 0) return 1440;
+  return total;
+};
+
+/**
+ * Description: Normalizes a time range where both start and end are 00:00
+ * into 00:00~24:00 (full day). Returns the corrected endHour and endMinute.
+ * @param {string} startHour
+ * @param {string} startMinute
+ * @param {string} endHour
+ * @param {string} endMinute
+ * @returns {{ endHour: string; endMinute: string }} Normalized end time
+ */
+export const normalizeEndTime = (
+  startHour: string,
+  startMinute: string,
+  endHour: string,
+  endMinute: string,
+): { endHour: string; endMinute: string } => {
+  if (startHour === "00" && startMinute === "00" && endHour === "00" && endMinute === "00") {
+    return { endHour: "24", endMinute: "00" };
+  }
+  return { endHour, endMinute };
+};
+
+/**
+ * Description: Checks if a new time range overlaps with any existing rows.
+ * Handles cross-midnight ranges (e.g. 20:00 - 01:00) by splitting them
+ * into two intervals: [start, 24:00] and [00:00, end].
+ */
+export const isTimeOverlapping = (
+  newRange: { startHour: string; startMinute: string; endHour: string; endMinute: string },
+  existingRows: SurveillanceRow[],
+  excludeId: string | null = null,
+): boolean => {
+  const getIntervals = (startMin: number, endMin: number) => {
+    if (startMin > endMin) {
+      return [
+        { start: startMin, end: 1440 },
+        { start: 0, end: endMin },
+      ];
+    }
+    return [{ start: startMin, end: endMin }];
+  };
+
+  const newStart = toMinutes(newRange.startHour, newRange.startMinute);
+  const newEnd = toMinutes(newRange.endHour, newRange.endMinute, true);
+  const newIntervals = getIntervals(newStart, newEnd);
+
+  return existingRows.some((row) => {
+    if (excludeId && row.id === excludeId) return false;
+    const rowStart = toMinutes(row.startHour, row.startMinute);
+    const rowEnd = toMinutes(row.endHour, row.endMinute, true);
+
+    const rowIntervals = getIntervals(rowStart, rowEnd);
+
+    // Overlap exists if any sub-interval overlaps
+    return newIntervals.some((nInt) =>
+      rowIntervals.some((rInt) => nInt.start < rInt.end && rInt.start < nInt.end),
+    );
+  });
+};
 
 export const DO_ACTION_OPTIONS = [
   { label: EMPTY_DATA, value: EMPTY_DATA },

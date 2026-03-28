@@ -136,8 +136,12 @@
     "analog": {
       "atLeastOnePair": "At least one limit pair (upper or lower) is required",
       "pairRequired": "Both trigger and restore values are required",
-      "upperTriggerGtRestore": "Upper trigger must be greater than upper restore",
-      "lowerTriggerLtRestore": "Lower trigger must be less than lower restore",
+      "reqUpperTrigger": "Please enter the upper-limit trigger value",
+      "reqUpperRestore": "Please enter the upper-limit recovery value",
+      "reqLowerTrigger": "Please enter the lower-limit trigger value",
+      "reqLowerRestore": "Please enter the lower-limit recovery value",
+      "upperTriggerGtRestore": "Please enter an occurrence value greater than the recovery value. (Upper-limit trigger value, Upper-limit recovery value)",
+      "lowerTriggerLtRestore": "Please enter an occurrence value smaller than the recovery value. (Lower-limit occurrence value, Lower-limit recovery value)",
       "upperRestoreGeLowerRestore": "Upper restore must be greater than or equal to lower restore"
     },
     "schedule": {

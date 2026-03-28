@@ -8,6 +8,7 @@ import { AButton } from "@/components/atoms/a-button";
 import { ACheckbox } from "@/components/atoms/a-checkbox";
 import { ATree } from "@/components/atoms/a-tree";
 import { Body2 } from "@/components/atoms/a-typography";
+import { EMPTY_DATA } from "@/lib/constants";
 
 interface GetOCycleSettingTableColumnProps {
   t: TFunction;
@@ -99,7 +100,7 @@ export function getOCycleSettingTableColumn({
                         id: `${row.original.id}-${index}-1`,
                         label: (
                           <Body2 className="text-slate-500">
-                            {t("table.cycle.controlFor")}: {item.controlFor}
+                            {t("table.cycle.controlFor")}: {item.controlFor || EMPTY_DATA}
                           </Body2>
                         ),
                       },
@@ -107,7 +108,7 @@ export function getOCycleSettingTableColumn({
                         id: `${row.original.id}-${index}-2`,
                         label: (
                           <Body2 className="text-slate-500">
-                            {t("table.cycle.controlEnd")}: {item.controlEnd}
+                            {t("table.cycle.controlEnd")}: {item.controlEnd || EMPTY_DATA}
                           </Body2>
                         ),
                       },
@@ -115,7 +116,8 @@ export function getOCycleSettingTableColumn({
                         id: `${row.original.id}-${index}-3`,
                         label: (
                           <Body2 className="text-slate-500">
-                            {t("table.cycle.limitTime")}: {item.limitTimeString || item.limitTime}
+                            {t("table.cycle.limitTime")}:{" "}
+                            {item.limitTimeString || item.limitTime || EMPTY_DATA}
                           </Body2>
                         ),
                       },

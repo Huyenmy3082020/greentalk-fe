@@ -69,45 +69,6 @@ export const demandFormSchema = (t: TFunction) =>
           path: ["noteLightTrigger"],
         });
       }
-
-      // Each pair: trigger >= restore
-      pairs.forEach((pair, index) => {
-        if (pair.trigger && pair.restore) {
-          const triggerVal = parseFloat(pair.trigger);
-          const restoreVal = parseFloat(pair.restore);
-          if (!isNaN(triggerVal) && !isNaN(restoreVal) && triggerVal < restoreVal) {
-            const fields = [
-              "noteLightTrigger",
-              "noteHeavyTrigger",
-              "alertLightTrigger",
-              "alertHeavyTrigger",
-            ];
-            ctx.addIssue({
-              code: z.ZodIssueCode.custom,
-              message: t("validation.demand.triggerGeRestore"),
-              path: [fields[index]],
-            });
-          }
-        }
-      });
-
-      // Cross-validation: alertHeavy > alertLight > noteHeavy > noteLight
-      const values = [
-        { key: "noteLightTrigger", val: parseFloat(data.noteLightTrigger) },
-        { key: "noteHeavyTrigger", val: parseFloat(data.noteHeavyTrigger) },
-        { key: "alertLightTrigger", val: parseFloat(data.alertLightTrigger) },
-        { key: "alertHeavyTrigger", val: parseFloat(data.alertHeavyTrigger) },
-      ].filter((v) => !isNaN(v.val));
-
-      for (let i = 1; i < values.length; i++) {
-        if (values[i].val <= values[i - 1].val) {
-          ctx.addIssue({
-            code: z.ZodIssueCode.custom,
-            message: t("validation.demand.crossLevel"),
-            path: [values[i].key],
-          });
-        }
-      }
     });
 
 export type DemandFormData = z.infer<ReturnType<typeof demandFormSchema>>;
@@ -141,7 +102,10 @@ export const analogFormSchema = (t: TFunction) =>
       if (upperFilled && (data.upperLimitTrigger === "" || data.upperLimitRestore === "")) {
         ctx.addIssue({
           code: z.ZodIssueCode.custom,
-          message: t("validation.analog.pairRequired"),
+          message:
+            data.upperLimitTrigger === ""
+              ? t("validation.analog.reqUpperTrigger")
+              : t("validation.analog.reqUpperRestore"),
           path: [data.upperLimitTrigger === "" ? "upperLimitTrigger" : "upperLimitRestore"],
         });
       }
@@ -149,39 +113,11 @@ export const analogFormSchema = (t: TFunction) =>
       if (lowerFilled && (data.lowerLimitTrigger === "" || data.lowerLimitRestore === "")) {
         ctx.addIssue({
           code: z.ZodIssueCode.custom,
-          message: t("validation.analog.pairRequired"),
+          message:
+            data.lowerLimitTrigger === ""
+              ? t("validation.analog.reqLowerTrigger")
+              : t("validation.analog.reqLowerRestore"),
           path: [data.lowerLimitTrigger === "" ? "lowerLimitTrigger" : "lowerLimitRestore"],
-        });
-      }
-
-      // Upper: trigger > restore
-      const ut = parseFloat(data.upperLimitTrigger);
-      const ur = parseFloat(data.upperLimitRestore);
-      if (!isNaN(ut) && !isNaN(ur) && ut <= ur) {
-        ctx.addIssue({
-          code: z.ZodIssueCode.custom,
-          message: t("validation.analog.upperTriggerGtRestore"),
-          path: ["upperLimitTrigger"],
-        });
-      }
-
-      // Lower: trigger < restore
-      const lt = parseFloat(data.lowerLimitTrigger);
-      const lr = parseFloat(data.lowerLimitRestore);
-      if (!isNaN(lt) && !isNaN(lr) && lt >= lr) {
-        ctx.addIssue({
-          code: z.ZodIssueCode.custom,
-          message: t("validation.analog.lowerTriggerLtRestore"),
-          path: ["lowerLimitTrigger"],
-        });
-      }
-
-      // Cross: upperRestore >= lowerRestore
-      if (!isNaN(ur) && !isNaN(lr) && ur < lr) {
-        ctx.addIssue({
-          code: z.ZodIssueCode.custom,
-          message: t("validation.analog.upperRestoreGeLowerRestore"),
-          path: ["upperLimitRestore"],
         });
       }
     });
@@ -198,7 +134,7 @@ export const scheduleFormSchema = (t: TFunction, pointType?: string) => {
       ...baseTimeFields,
       inTimeAction: actionSchema,
       endTimeAction: actionSchema,
-      continuousLimitTime: z.string().min(1),
+      continuousLimitTime: z.string(),
     })
     .superRefine((data, ctx) => {
       // At least one control action must be non-empty
@@ -206,7 +142,7 @@ export const scheduleFormSchema = (t: TFunction, pointType?: string) => {
         ctx.addIssue({
           code: z.ZodIssueCode.custom,
           message: t("validation.schedule.atLeastOneAction"),
-          path: ["inTimeAction"],
+          path: ["endTimeAction"],
         });
       }
     });
@@ -225,7 +161,7 @@ export const cycleFormSchema = (t: TFunction, pointType?: string) => {
       cyclePatternId: z.string().min(1, { message: t("validation.cycle.patternRequired") }),
       inTimeAction: actionSchema,
       endTimeAction: actionSchema,
-      continuousLimitTime: z.string().min(1),
+      continuousLimitTime: z.string(),
     })
     .superRefine((data, ctx) => {
       // At least one control action must be non-empty
