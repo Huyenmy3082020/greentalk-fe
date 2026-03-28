@@ -93,7 +93,7 @@ export const OSurveillanceTermMonitoringTable = () => {
         startDD: selectedMonitoring.startDate.substring(2, 4),
         endMM: selectedMonitoring.endDate.substring(0, 2),
         endDD: selectedMonitoring.endDate.substring(2, 4),
-        periodSurveillanceType: selectedMonitoring.type,
+        periodSurveillanceType: termDetail?.periodSurveillanceType ?? selectedMonitoring.type,
         periodGroupName: termDetail?.periodGroupName ?? "",
         scheduleCycleType: termDetail?.scheduleCycleType ?? "",
         cycle: termDetail?.cycle ?? "",

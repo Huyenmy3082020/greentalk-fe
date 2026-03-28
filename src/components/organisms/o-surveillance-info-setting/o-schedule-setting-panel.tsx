@@ -4,8 +4,7 @@ import React, { useEffect } from "react";
 import { Controller, useForm } from "react-hook-form";
 import { useTranslation } from "react-i18next";
 
-import { DO_ACTION_OPTIONS } from "./o-cycle-setting-panel";
-import { buildSchedulePatternOptions } from "./o-cycle-setting-utils";
+import { DO_ACTION_OPTIONS, buildSchedulePatternOptions } from "./o-cycle-setting-utils";
 import { scheduleFormSchema, type ScheduleFormData } from "./o-surveillance-info-setting-schema";
 
 import { AButton } from "@/components/atoms/a-button";
@@ -45,19 +44,22 @@ export const OScheduleSettingPanel = ({
     continuousLimitTime: "60",
   };
 
-  const { control, handleSubmit, reset, trigger } = useForm<ScheduleFormData>({
+  const { control, handleSubmit, reset, trigger, formState } = useForm<ScheduleFormData>({
     mode: "onChange",
     resolver: (...args) => zodResolver(scheduleFormSchema(t, _pointType))(...args),
     defaultValues: defaultEmptyValues,
   });
 
   const prevLangRef = React.useRef(i18n.language);
-  /** Re-validate existing errors in the current language when user switches language */
+  /** Re-validate only fields that already have errors when user switches language */
   useEffect(() => {
     if (prevLangRef.current === i18n.language) return;
     prevLangRef.current = i18n.language;
-    void trigger();
-  }, [i18n.language, trigger]);
+    const errorFields = Object.keys(formState.errors) as (keyof ScheduleFormData)[];
+    if (errorFields.length > 0) {
+      void trigger(errorFields);
+    }
+  }, [i18n.language, trigger, formState.errors]);
 
   useEffect(() => {
     if (selectedRow) {

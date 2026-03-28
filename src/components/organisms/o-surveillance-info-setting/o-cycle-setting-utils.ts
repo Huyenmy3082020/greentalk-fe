@@ -1,8 +1,21 @@
 import { nanoid } from "nanoid";
 
-import type { CycleStep, WordingSelectOption } from "@/types";
-
+import { getSearchParamValue } from "@/lib/configs";
 import { EMPTY_DATA } from "@/lib/constants";
+import {
+  ScheduleCycle,
+  SurveillanceTermType,
+  type CycleStep,
+  type RouteTitleContext,
+  type SurveillanceTermTypeType,
+  type WordingSelectOption,
+} from "@/types";
+
+export const DO_ACTION_OPTIONS = [
+  { label: EMPTY_DATA, value: EMPTY_DATA },
+  { label: "ON", value: "ON" },
+  { label: "OFF", value: "OFF" },
+];
 
 /**
  * Description: Parses selectValue CSV strings from a WordingSelectOption
@@ -67,4 +80,42 @@ export const getCycleStepsByPatternId = (
   const pattern = patterns.find((p) => p.id.toString() === patternId);
   if (!pattern || !Array.isArray(pattern.selectValue)) return [];
   return parseCycleSelectValues(pattern.selectValue);
+};
+
+export const getSurveillanceInfoSettingPageTitle = (ctx: RouteTitleContext): string => {
+  const suType = getSearchParamValue(ctx.search, "suType");
+  const scheduleCycleType = getSearchParamValue(ctx.search, "seCeType");
+  const periodSurveillanceType = getSearchParamValue(ctx.search, "periodSurveillanceType");
+
+  if (suType === String(SurveillanceTermType.SCHEDULE_CYCLE)) {
+    if (scheduleCycleType === ScheduleCycle.CYCLE) {
+      if (periodSurveillanceType === "1")
+        return "common:title.utility.surveillanceInfoSettingTypeCycle.normal";
+      return "common:title.utility.surveillanceInfoSettingTypeCycle.special";
+    }
+    if (scheduleCycleType === ScheduleCycle.SCHEDULE) {
+      if (periodSurveillanceType === "1")
+        return "common:title.utility.surveillanceInfoSettingTypeSchedule.normal";
+      return "common:title.utility.surveillanceInfoSettingTypeSchedule.special";
+    }
+    return "common:title.utility.surveillanceInfoSettingTypeSchedule.normal";
+  }
+
+  const pageTitleMap: Record<SurveillanceTermTypeType, string> = {
+    [SurveillanceTermType.DEMAND]:
+      periodSurveillanceType === "1"
+        ? "common:title.utility.surveillanceInfoSettingTypeDemand.normal"
+        : "common:title.utility.surveillanceInfoSettingTypeDemand.special",
+    [SurveillanceTermType.SCHEDULE_CYCLE]:
+      "common:title.utility.surveillanceInfoSettingTypeSchedule.normal",
+    [SurveillanceTermType.LIMIT]:
+      periodSurveillanceType === "1"
+        ? "common:title.utility.surveillanceInfoSettingAnalog.normal"
+        : "common:title.utility.surveillanceInfoSettingAnalog.special",
+  };
+
+  const surveillanceTermType = Number(
+    suType ?? SurveillanceTermType.DEMAND,
+  ) as SurveillanceTermTypeType;
+  return pageTitleMap[surveillanceTermType];
 };

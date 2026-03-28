@@ -77,7 +77,7 @@ export const OCycleEditModal = ({
     [defaultValues],
   );
 
-  const { control, handleSubmit, getValues, reset, trigger } = useForm<CycleFormData>({
+  const { control, handleSubmit, getValues, reset, trigger, formState } = useForm<CycleFormData>({
     resolver: (...args) => zodResolver(cycleFormSchema(t))(...args),
     defaultValues: baseDefaultValues,
   });
@@ -89,12 +89,17 @@ export const OCycleEditModal = ({
   }, [open, baseDefaultValues, reset]);
 
   const prevLangRef = React.useRef(i18n.language);
-  /** Re-validate existing errors in the current language when modal is open */
+  /** Re-validate only fields that already have errors when modal is open */
   React.useEffect(() => {
     if (prevLangRef.current === i18n.language) return;
     prevLangRef.current = i18n.language;
-    if (open) void trigger();
-  }, [i18n.language, open, trigger]);
+    if (open) {
+      const errorFields = Object.keys(formState.errors) as (keyof CycleFormData)[];
+      if (errorFields.length > 0) {
+        void trigger(errorFields);
+      }
+    }
+  }, [i18n.language, open, trigger, formState.errors]);
 
   /** Build ASelect options from API cycle pattern list */
   const patternSelectOptions = React.useMemo(

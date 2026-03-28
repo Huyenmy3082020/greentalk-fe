@@ -35,9 +35,9 @@ export const OAnalogSettingPanel = ({ selectedRow }: OAnalogSettingPanelProps) =
   );
 
   const defaultEmptyValues: AnalogFormData = {
-    startHour: "08",
+    startHour: "00",
     startMinute: "00",
-    endHour: "10",
+    endHour: "00",
     endMinute: "00",
     upperLimitTrigger: "",
     upperLimitRestore: "",
@@ -47,19 +47,22 @@ export const OAnalogSettingPanel = ({ selectedRow }: OAnalogSettingPanelProps) =
     lowerLimitMessage: globalMessages.lowerLimitMessage,
   };
 
-  const { control, handleSubmit, reset, trigger } = useForm<AnalogFormData>({
+  const { control, handleSubmit, reset, trigger, formState } = useForm<AnalogFormData>({
     mode: "onChange",
     resolver: (...args) => zodResolver(analogFormSchema(t))(...args),
     defaultValues: defaultEmptyValues,
   });
 
   const prevLangRef = useRef(i18n.language);
-  /** Re-validate existing errors in the current language when user switches language */
+  /** Re-validate only fields that already have errors when user switches language */
   useEffect(() => {
     if (prevLangRef.current === i18n.language) return;
     prevLangRef.current = i18n.language;
-    void trigger();
-  }, [i18n.language, trigger]);
+    const errorFields = Object.keys(formState.errors) as (keyof AnalogFormData)[];
+    if (errorFields.length > 0) {
+      void trigger(errorFields);
+    }
+  }, [i18n.language, trigger, formState.errors]);
 
   const upperLimitMessage = useWatch({ control, name: "upperLimitMessage" });
   const lowerLimitMessage = useWatch({ control, name: "lowerLimitMessage" });
