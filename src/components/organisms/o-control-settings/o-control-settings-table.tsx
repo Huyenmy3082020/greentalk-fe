@@ -121,7 +121,10 @@ export const OControlSettingsTable = () => {
               <Controller
                 name="batchAoValue"
                 render={({ field, fieldState }) => (
-                  <AField data-invalid={fieldState.invalid} className="max-w-[320px]">
+                  <AField
+                    data-invalid={fieldState.invalid}
+                    className="max-w-[200px] xl:max-w-[320px]"
+                  >
                     <AInput
                       {...field}
                       id={field.name}
@@ -143,7 +146,7 @@ export const OControlSettingsTable = () => {
               <Controller
                 name="batchDoValue"
                 render={({ field }) => (
-                  <AField className="max-w-[320px]">
+                  <AField className="max-w-[200px] xl:max-w-[320px]">
                     <ASelect
                       id={field.name}
                       name={field.name}
@@ -165,7 +168,7 @@ export const OControlSettingsTable = () => {
             {!showAoBatchInput && !showDoBatchInput && (
               <AInput
                 classNames={{
-                  wrapper: "max-w-[320px]",
+                  wrapper: "max-w-[200px] xl:max-w-[320px]",
                 }}
                 label={t("toolbar.batchSettingValue")}
                 disabled
@@ -193,7 +196,12 @@ export const OControlSettingsTable = () => {
                       overallResult?.status === OverallResultStatus?.PARTIAL,
                   })}
                 >
-                  {overallResult?.text ?? ""}
+                  {overallResult?.text
+                    ? t(overallResult?.text, {
+                        count: overallResult?.successCount ?? 0,
+                        total: overallResult?.total ?? 0,
+                      })
+                    : ""}
                 </Subtitle2>
               )}
             </div>

@@ -195,7 +195,7 @@ export const ControlSettingsProvider = ({ children }: { children: React.ReactNod
           const checkedUpdated = updatedRows.filter((r) =>
             selectedPoints.some((c) => c.pointId === r.pointId),
           );
-          const overall = computeOverallResult(checkedUpdated, t);
+          const overall = computeOverallResult(checkedUpdated);
           setOverallResult(overall);
         },
         onError: (error) => {
@@ -204,7 +204,7 @@ export const ControlSettingsProvider = ({ children }: { children: React.ReactNod
         },
       });
     },
-    [appliedSearch, dataTable, controlExecution, t],
+    [appliedSearch, dataTable, controlExecution],
   );
 
   const handleExecuteControl = React.useCallback(async () => {
