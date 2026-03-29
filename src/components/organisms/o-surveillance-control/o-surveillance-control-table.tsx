@@ -153,12 +153,13 @@ export const OSurveillanceControlTable = ({
     data: tableData,
     columns: columns,
     pageCount: 1,
-    getRowId: (row, index) =>
-      String(row?.periodId ? `${row?.periodId}-${index}` : `${row?.periodId}-${index}`),
-    shallow: false,
+    getRowId: (row) => String(row.periodId),
+    shallow: true,
     clearOnDefault: true,
     enableRowSelection: true,
     throttleMs: Infinity,
+    autoResetPageIndex: false,
+
     queryKeys: {
       sort:
         peropdBaseFlag === PERIOPD_BASE_FLAG.WORK
