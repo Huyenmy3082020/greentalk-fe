@@ -173,12 +173,9 @@ export const OModalControlInput = ({
               size="xl"
               clearable
               required
+              aria-invalid={!!errors.aoEnumValue}
               disabled={!selectedSearchPoint}
               label={t("modal.selectionControlTitle")}
-              className={errors.doValue && "border-red-500"}
-              classNames={{
-                label: errors.doValue && "text-red-500",
-              }}
             />
             <AFieldError>{errors.aoEnumValue}</AFieldError>
           </div>
@@ -198,11 +195,7 @@ export const OModalControlInput = ({
                 required
                 disabled={!selectedSearchPoint}
                 label={t("modal.selectionControlTitle")}
-                aria-invalid={errors.doValue}
-                className={errors.doValue && "border-red-500"}
-                classNames={{
-                  label: errors.doValue && "text-red-500",
-                }}
+                aria-invalid={!!errors.doValue}
               />
               <AFieldError>{errors.doValue}</AFieldError>
             </div>
@@ -218,10 +211,8 @@ export const OModalControlInput = ({
                 value={aoValue}
                 onChange={(e) => handleAoChange(e.target.value)}
                 disabled={!selectedSearchPoint}
-                className={cn(errors.aoValue && "border-red-500", " flex-1")}
-                classNames={{
-                  label: errors.aoValue && "text-red-500",
-                }}
+                aria-invalid={!!errors.aoValue}
+                className={cn(" flex-1")}
                 required
               />
               {selectedSearchPoint?.unitName && (

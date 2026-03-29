@@ -15,7 +15,7 @@ import { ATableColumnHeader } from "@/components/atoms/a-table";
 import { Body2 } from "@/components/atoms/a-typography";
 import { EMPTY_DATA } from "@/lib/constants";
 
-const cssCommon = "flex items-center text-foreground  cursor-pointer flex-col";
+const cssCommon = "flex items-center text-foreground  cursor-pointer flex-col h-full";
 
 const renderAlertCell = (
   value: string | null,
