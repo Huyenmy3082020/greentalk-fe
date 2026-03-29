@@ -62,7 +62,6 @@ export const OScheduleSettingPanel = ({
   );
 
   const prevLangRef = React.useRef(i18n.language);
-  /** Re-validate only fields that already have errors when user switches language */
   useEffect(() => {
     if (prevLangRef.current === i18n.language) return;
     prevLangRef.current = i18n.language;
@@ -134,7 +133,7 @@ export const OScheduleSettingPanel = ({
         ...finalData,
       };
       addRow(row);
-      reset(defaultEmptyValues);
+      // reset(defaultEmptyValues);
     }
   };
 

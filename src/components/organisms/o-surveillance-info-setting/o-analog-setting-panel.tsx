@@ -116,7 +116,6 @@ export const OAnalogSettingPanel = ({ selectedRow }: OAnalogSettingPanelProps) =
   );
 
   const onSubmit = (data: AnalogFormData) => {
-    // ─── Cross-field comparison validations (shown as notifications) ───
     if (
       !data.upperLimitTrigger &&
       !data.upperLimitRestore &&
@@ -145,7 +144,6 @@ export const OAnalogSettingPanel = ({ selectedRow }: OAnalogSettingPanelProps) =
       notification.warning(t("validation.analog.upperRestoreGtLowerRestore"));
       return;
     }
-    // ─────────────────────────────────────────────────────────────
 
     const normalized = normalizeEndTime(
       data.startHour,
@@ -171,7 +169,7 @@ export const OAnalogSettingPanel = ({ selectedRow }: OAnalogSettingPanelProps) =
         lowerLimitMessage: finalData.lowerLimitMessage ?? "",
       };
       addRow(row);
-      reset(defaultEmptyValues);
+      // reset(defaultEmptyValues);
     }
   };
 

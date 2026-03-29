@@ -282,10 +282,8 @@ export const OCycleSettingPanel = ({
       return;
     }
 
-    /** Check if an action value is empty (covers EMPTY_DATA "ー", hyphen "-", or empty string) */
     const isEmptyAction = (val?: string) => !val || val === EMPTY_DATA || val === "-";
 
-    // Validate that every step in the cycle pattern has at least one action
     const invalidSteps = steps.filter(
       (s) => isEmptyAction(s.inTimeAction) && isEmptyAction(s.endTimeAction),
     );
@@ -345,7 +343,7 @@ export const OCycleSettingPanel = ({
         cyclePatternControlList: mappedControlList,
       };
       addRow(row);
-      reset(defaultEmptyValues);
+      // reset(defaultEmptyValues);
       setSteps([]);
     }
   };
