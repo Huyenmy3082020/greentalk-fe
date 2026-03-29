@@ -16,7 +16,7 @@ const demandNumericString = (t: TFunction) =>
     message: t("validation.demand.numericFormat"),
   });
 
-const messageField = (t: TFunction) =>
+export const messageField = (t: TFunction) =>
   z
     .string()
     .max(30, { message: t("validation.message.maxLength", { max: 30 }) })

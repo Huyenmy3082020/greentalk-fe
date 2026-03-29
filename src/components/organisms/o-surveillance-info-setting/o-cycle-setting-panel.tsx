@@ -52,15 +52,18 @@ export const OCycleSettingPanel = ({
 
   const [steps, setSteps] = React.useState<CycleStep[]>([]);
 
+  const isSelectControl = pointType === PointType.DO || pointType === PointType.AO_ENUM;
+  const actionDefault = isSelectControl ? EMPTY_DATA : "";
+
   const defaultEmptyValues: CycleFormData = {
     startHour: "00",
     startMinute: "00",
     endHour: "00",
     endMinute: "00",
     cyclePatternId: "",
-    inTimeAction: EMPTY_DATA,
-    endTimeAction: EMPTY_DATA,
-    continuousLimitTime: "10",
+    inTimeAction: actionDefault,
+    endTimeAction: actionDefault,
+    continuousLimitTime: "",
   };
 
   const { control, handleSubmit, reset, trigger, getValues, watch, setValue, formState } =
@@ -88,8 +91,8 @@ export const OCycleSettingPanel = ({
         endHour: selectedRow.endHour,
         endMinute: selectedRow.endMinute,
         cyclePatternId: selectedRow.cyclePatternId,
-        inTimeAction: selectedRow.inTimeAction || EMPTY_DATA,
-        endTimeAction: selectedRow.endTimeAction || EMPTY_DATA,
+        inTimeAction: selectedRow.inTimeAction || actionDefault,
+        endTimeAction: selectedRow.endTimeAction || actionDefault,
         continuousLimitTime: selectedRow.continuousLimitTime || "10",
       });
 
@@ -124,8 +127,6 @@ export const OCycleSettingPanel = ({
     const val = i.toString().padStart(2, "0");
     return { label: val, value: val };
   });
-
-  const isSelectControl = pointType === PointType.DO || pointType === PointType.AO_ENUM;
 
   const actionOptions = React.useMemo(() => {
     if (pointType === PointType.DO) return DO_ACTION_OPTIONS;
@@ -191,24 +192,29 @@ export const OCycleSettingPanel = ({
         header: () => (
           <Body2 className="font-bold text-slate-700">{t("panel.cycle.monitoringTime")}</Body2>
         ),
-        cell: ({ getValue }) => <Body2 className="text-slate-800">{getValue<string>()}</Body2>,
+        cell: ({ getValue }) => (
+          <Body2 className="text-slate-800">
+            {getValue<string>()}
+            {t("time.minute")}
+          </Body2>
+        ),
       },
       {
         accessorKey: "inTimeAction",
         header: () => (
-          <Body2 className="font-bold text-slate-700">{t("panel.schedule.inTimeAction")}</Body2>
+          <Body2 className="font-bold text-slate-700">{t("table.cycle.inTimeAction")}</Body2>
         ),
         cell: ({ getValue }) => (
-          <Body2 className="text-slate-800">{getValue<string>() || "-"}</Body2>
+          <Body2 className="text-slate-800">{getValue<string>() || EMPTY_DATA}</Body2>
         ),
       },
       {
         accessorKey: "endTimeAction",
         header: () => (
-          <Body2 className="font-bold text-slate-700">{t("panel.schedule.endTimeAction")}</Body2>
+          <Body2 className="font-bold text-slate-700">{t("table.cycle.endTimeAction")}</Body2>
         ),
         cell: ({ getValue }) => (
-          <Body2 className="text-slate-800">{getValue<string>() || "-"}</Body2>
+          <Body2 className="text-slate-800">{getValue<string>() || EMPTY_DATA}</Body2>
         ),
       },
       {
@@ -220,7 +226,11 @@ export const OCycleSettingPanel = ({
         ),
         cell: ({ getValue }) => {
           const val = getValue<string>();
-          return <Body2 className="text-slate-800">{val && val !== "-" ? `${val}分` : "-"}</Body2>;
+          return (
+            <Body2 className="text-slate-800">
+              {val && val !== EMPTY_DATA ? `${val}${t("time.minute")}` : EMPTY_DATA}
+            </Body2>
+          );
         },
       },
     ],
@@ -272,10 +282,8 @@ export const OCycleSettingPanel = ({
       return;
     }
 
-    /** Check if an action value is empty (covers EMPTY_DATA "ー", hyphen "-", or empty string) */
     const isEmptyAction = (val?: string) => !val || val === EMPTY_DATA || val === "-";
 
-    // Validate that every step in the cycle pattern has at least one action
     const invalidSteps = steps.filter(
       (s) => isEmptyAction(s.inTimeAction) && isEmptyAction(s.endTimeAction),
     );
@@ -335,7 +343,7 @@ export const OCycleSettingPanel = ({
         cyclePatternControlList: mappedControlList,
       };
       addRow(row);
-      reset(defaultEmptyValues);
+      // reset(defaultEmptyValues);
       setSteps([]);
     }
   };
@@ -471,6 +479,7 @@ export const OCycleSettingPanel = ({
           actionOptions={actionOptions}
           isSelectControl={isSelectControl}
           valueUnit={valueUnit}
+          idPrefix="modal-cycle-"
         />
 
         <div className="flex justify-end gap-x-3 mt-2">

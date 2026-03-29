@@ -57,7 +57,7 @@ export const MDemandFormFields = ({
                 value={field.value}
                 onChange={field.onChange}
                 aria-invalid={fieldState.invalid}
-                classNames={{ wrapper: "flex-1" }}
+                classNames={{ wrapper: "flex-1", label: "bg-white" }}
               />
               {valueUnit && <Body2 className="text-slate-600 pb-2.5 shrink-0">{valueUnit}</Body2>}
             </div>
@@ -122,12 +122,13 @@ const DemandPairRow = ({
                   value={field.value}
                   onChange={field.onChange}
                   aria-invalid={fieldState.invalid}
+                  classNames={{ label: "bg-white" }}
                 />
                 {fieldState.invalid && <AFieldError errors={[fieldState.error]} />}
               </AField>
             )}
           />
-          {valueUnit && <Body2 className="text-slate-600 pb-2.5 shrink-0">{valueUnit}</Body2>}
+          {valueUnit && <Body2 className="text-slate-600 shrink-0">{valueUnit}</Body2>}
         </div>
         <div className="flex items-center gap-x-2 flex-1">
           <Controller
@@ -141,12 +142,13 @@ const DemandPairRow = ({
                   value={field.value}
                   onChange={field.onChange}
                   aria-invalid={fieldState.invalid}
+                  classNames={{ label: "bg-white" }}
                 />
                 {fieldState.invalid && <AFieldError errors={[fieldState.error]} />}
               </AField>
             )}
           />
-          {valueUnit && <Body2 className="text-slate-600 pb-2.5 shrink-0">{valueUnit}</Body2>}
+          {valueUnit && <Body2 className="text-slate-600 shrink-0">{valueUnit}</Body2>}
         </div>
       </div>
     );
@@ -177,7 +179,7 @@ const DemandPairRow = ({
             </AField>
           )}
         />
-        {valueUnit && <Body2 className="text-slate-600 pb-2.5 shrink-0">{valueUnit}</Body2>}
+        {valueUnit && <Body2 className="text-slate-600 shrink-0">{valueUnit}</Body2>}
       </div>
       <div className="flex items-center gap-x-2 flex-1">
         <Controller
@@ -201,7 +203,7 @@ const DemandPairRow = ({
             </AField>
           )}
         />
-        {valueUnit && <Body2 className="text-slate-600 pb-2.5 shrink-0">{valueUnit}</Body2>}
+        {valueUnit && <Body2 className="text-slate-600 shrink-0">{valueUnit}</Body2>}
       </div>
     </div>
   );

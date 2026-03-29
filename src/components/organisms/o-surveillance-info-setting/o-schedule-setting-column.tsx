@@ -57,13 +57,6 @@ export function getOScheduleSettingTableColumn({
         const r = row.original;
         return (
           <Body2 className="text-slate-800">
-            {/* {r.startHour}
-            {t("time.hour")}
-            {r.startMinute}
-            {t("time.minute")}〜{r.endHour}
-            {t("time.hour")}
-            {r.endMinute}
-            {t("time.minute")} */}
             {r.startHour}:{r.startMinute}〜{r.endHour}:{r.endMinute}
           </Body2>
         );
@@ -81,7 +74,9 @@ export function getOScheduleSettingTableColumn({
         </Body2>
       ),
       cell: ({ row }) => (
-        <Body2 className="text-slate-800">{row.original.inTimeAction || EMPTY_DATA}</Body2>
+        <Body2 className="text-slate-800">
+          {row.original.analogValue || row.original.inTimeAction || EMPTY_DATA}
+        </Body2>
       ),
       enableSorting: false,
       enableHiding: false,
@@ -96,7 +91,9 @@ export function getOScheduleSettingTableColumn({
         </Body2>
       ),
       cell: ({ row }) => (
-        <Body2 className="text-slate-800">{row.original.endTimeAction || EMPTY_DATA}</Body2>
+        <Body2 className="text-slate-800">
+          {row.original.analogValueEnd || row.original.endTimeAction || EMPTY_DATA}
+        </Body2>
       ),
       enableSorting: false,
       enableHiding: false,

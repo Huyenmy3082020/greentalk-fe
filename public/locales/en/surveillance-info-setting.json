@@ -61,11 +61,13 @@
       "limitTime": "Limit Time"
     },
     "cycle": {
-      "cyclePattern": "Cycle Pattern",
+      "cyclePattern": "Cycle Control",
       "controlFor": "In-time control",
       "controlEnd": "End-time control",
       "limitTime": "Limit time",
-      "minutes": "min"
+      "minutes": "min",
+      "inTimeAction": "In-Time Control Detail",
+      "endTimeAction": "End-Time Control Detail"
     }
   },
   "panel": {
@@ -130,7 +132,7 @@
     },
     "demand": {
       "targetRequired": "Please enter the target value.",
-      "numericFormat": "Please enter a positive number with up to 6 integer digits and 4 decimal digits.",
+      "numericFormat": "Please enter a positive number with up to 9 integer digits and 4 decimal digits.",
       "atLeastOnePair": "At least one alert level pair is required",
       "atLeastOneTriggerOrRestore": "Please enter at least one occurrence/recovery value.",
       "pairRequired": "Please enter {{field}}.",
@@ -163,6 +165,7 @@
     },
     "timeOverlap": "Time range overlaps with an existing entry",
     "noMonitoringSettingsSelected": "No monitoring settings have been selected.",
+    "multipleMonitoringSettingsSelected": "Multiple monitoring settings cannot be edited at the same time.",
     "submit": {
       "demandMessageRequired": "Please enter the Warning/Alert Message",
       "analogMessageRequired": "Please enter the Upper/Lower Limit Message"
@@ -175,7 +178,7 @@
   "confirm": {
     "emptyTable": {
       "title": "Confirm",
-      "message": "It is unset. Are you sure? (It will be set not to monitor)"
+      "message": "Since there is no monitoring period setting, it will not be registered as a normal period. Are you sure?"
     }
   }
 }

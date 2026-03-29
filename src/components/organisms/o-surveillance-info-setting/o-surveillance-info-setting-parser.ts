@@ -56,36 +56,6 @@ const parseScheduleRow = (item: ScheduleItem): ScheduleRow => {
   let endTimeAction = "";
   let limitTime = "";
 
-  // const pt = item.pointType?.toLowerCase();
-
-  // // Parse from state string if available (Format: inTimeAction,endTimeAction,limitTime)
-  // const stateParts = item.state ? item.state.split(",") : [];
-
-  // if (pt === "do") {
-  //   inTimeAction = item.controlStatus || stateParts[0] || "";
-  //   endTimeAction = item.controlEndStatus || stateParts[1] || "";
-  //   limitTime = item.controlLimitTime || stateParts[2] || "";
-  // } else if (pt === "ao") {
-  //   inTimeAction = item.analogValue || stateParts[0] || "";
-  //   endTimeAction = item.analogValueEnd || stateParts[1] || "";
-  //   limitTime = item.controlLimitTime || stateParts[2] || "";
-  // } else if (pt === "aoenum") {
-  //   inTimeAction = item.analogEnumString || stateParts[0] || "";
-  //   endTimeAction = item.analogEnumEndString || stateParts[1] || "";
-  //   limitTime = item.controlLimitTime || stateParts[2] || "";
-  // } else {
-  //   // Fallback if pointType is empty but state has values
-  //   inTimeAction =
-  //     item.controlStatus || stateParts[0] || item.analogValue || item.analogEnumString || "";
-  //   endTimeAction =
-  //     item.controlEndStatus ||
-  //     stateParts[1] ||
-  //     item.analogValueEnd ||
-  //     item.analogEnumEndString ||
-  //     "";
-  //   limitTime = item.controlLimitTime || stateParts[2] || "";
-  // }
-
   const pt = item.pointType;
 
   // Parse from state string if available (Format: inTimeAction,endTimeAction,limitTime)
@@ -126,6 +96,8 @@ const parseScheduleRow = (item: ScheduleItem): ScheduleRow => {
     inTimeAction,
     endTimeAction,
     continuousLimitTime: limitTime,
+    analogValue: item.analogValue || "",
+    analogValueEnd: item.analogValueEnd || "",
   };
 };
 

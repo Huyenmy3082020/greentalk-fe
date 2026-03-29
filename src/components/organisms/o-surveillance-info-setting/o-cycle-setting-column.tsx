@@ -59,13 +59,6 @@ export function getOCycleSettingTableColumn({
         const r = row.original;
         return (
           <Body2 className="text-slate-800">
-            {/* {r.startHour}
-            {t("time.hour")}
-            {r.startMinute}
-            {t("time.minute")}〜{r.endHour}
-            {t("time.hour")}
-            {r.endMinute}
-            {t("time.minute")} */}
             {r.startHour}:{r.startMinute}〜{r.endHour}:{r.endMinute}
           </Body2>
         );
@@ -93,7 +86,7 @@ export function getOCycleSettingTableColumn({
                     id: `${row.original.id}-${index}`,
                     label: (
                       <Body2>
-                        {item.cyclePatternTime} {t("table.cycle.minutes")}
+                        {item.cyclePatternTime} {t("panel.cycle.monitoringTime")}
                       </Body2>
                     ),
                     children: [
@@ -101,7 +94,7 @@ export function getOCycleSettingTableColumn({
                         id: `${row.original.id}-${index}-1`,
                         label: (
                           <Body2 className="text-slate-500">
-                            {t("table.cycle.controlFor")}: {item.controlFor || EMPTY_DATA}
+                            {t("table.cycle.inTimeAction")}: {item.controlFor || EMPTY_DATA}
                           </Body2>
                         ),
                       },
@@ -109,7 +102,7 @@ export function getOCycleSettingTableColumn({
                         id: `${row.original.id}-${index}-2`,
                         label: (
                           <Body2 className="text-slate-500">
-                            {t("table.cycle.controlEnd")}: {item.controlEnd || EMPTY_DATA}
+                            {t("table.cycle.endTimeAction")}: {item.controlEnd || EMPTY_DATA}
                           </Body2>
                         ),
                       },
@@ -117,7 +110,7 @@ export function getOCycleSettingTableColumn({
                         id: `${row.original.id}-${index}-3`,
                         label: (
                           <Body2 className="text-slate-500">
-                            {t("table.cycle.limitTime")}:{" "}
+                            {t("table.schedule.continuousLimitTime")}:{" "}
                             {item.limitTimeString || item.limitTime || EMPTY_DATA}
                           </Body2>
                         ),

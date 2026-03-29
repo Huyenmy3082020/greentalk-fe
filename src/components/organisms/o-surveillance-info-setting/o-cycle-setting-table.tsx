@@ -3,25 +3,31 @@ import { useTranslation } from "react-i18next";
 
 import { OCycleEditModal } from "./modals";
 import { getOCycleSettingTableColumn } from "./o-cycle-setting-column";
+import { DO_ACTION_OPTIONS } from "./o-cycle-setting-utils";
 
 import type { CycleFormData } from "./o-surveillance-info-setting-schema";
-import type { CycleRow, WordingSelectOption } from "@/types";
 import type { ColumnDef } from "@tanstack/react-table";
 
 import { AButton, AButtonDeleteRows } from "@/components/atoms/a-button";
 import { ATable } from "@/components/atoms/a-table";
 import { useTable } from "@/hooks/use-table";
+import { EMPTY_DATA } from "@/lib/constants";
 import { notification } from "@/lib/notification";
 import {
   isCycleRow,
   useSurveillanceInfoSettingStore,
 } from "@/stores/surveillance-info-setting.store";
+import { PointType, type CycleRow, type WordingSelectOption } from "@/types";
 
 interface OCycleSettingTableProps {
+  pointType?: string;
   cyclePatternList?: WordingSelectOption[];
 }
 
-export const OCycleSettingTable = ({ cyclePatternList = [] }: OCycleSettingTableProps) => {
+export const OCycleSettingTable = ({
+  pointType = PointType.DO,
+  cyclePatternList = [],
+}: OCycleSettingTableProps) => {
   const { t } = useTranslation("surveillance-info-setting");
   const rows = useSurveillanceInfoSettingStore((s) =>
     s.activeTab === "work" ? s.workRows : s.unworkRows,
@@ -55,6 +61,14 @@ export const OCycleSettingTable = ({ cyclePatternList = [] }: OCycleSettingTable
   const selectedRows = table.getFilteredSelectedRowModel().rows;
   const selectedIds = selectedRows.map((r) => r.original.id);
 
+  const actionOptions = React.useMemo(() => {
+    if (pointType === PointType.DO) return DO_ACTION_OPTIONS;
+    if (pointType === PointType.AO_ENUM) {
+      return [{ label: EMPTY_DATA, value: EMPTY_DATA }];
+    }
+    return [];
+  }, [pointType]);
+
   /**
    * Description: Opens edit modal with the first selected row's data.
    */
@@ -62,6 +76,8 @@ export const OCycleSettingTable = ({ cyclePatternList = [] }: OCycleSettingTable
     if (selectedRows.length === 1) {
       setEditingRow(selectedRows[0].original);
       setEditModalOpen(true);
+    } else if (selectedRows.length > 1) {
+      notification.warning(t("validation.multipleMonitoringSettingsSelected"));
     } else {
       notification.warning(t("validation.noMonitoringSettingsSelected"));
     }
@@ -108,6 +124,7 @@ export const OCycleSettingTable = ({ cyclePatternList = [] }: OCycleSettingTable
           defaultValues={editingRow}
           onSave={handleSave}
           cyclePatternList={cyclePatternList}
+          actionOptions={actionOptions}
         />
       )}
     </div>

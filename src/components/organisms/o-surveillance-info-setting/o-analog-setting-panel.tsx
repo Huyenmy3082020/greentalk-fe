@@ -50,7 +50,7 @@ export const OAnalogSettingPanel = ({ selectedRow }: OAnalogSettingPanelProps) =
     lowerLimitMessage: globalMessages.lowerLimitMessage || "",
   };
 
-  const { control, handleSubmit, reset, trigger, formState, getValues } = useForm<AnalogFormData>({
+  const { control, reset, trigger, formState, getValues } = useForm<AnalogFormData>({
     mode: "onChange",
     resolver: (...args) => zodResolver(analogFormSchema(t))(...args),
     defaultValues: defaultEmptyValues,
@@ -116,7 +116,6 @@ export const OAnalogSettingPanel = ({ selectedRow }: OAnalogSettingPanelProps) =
   );
 
   const onSubmit = (data: AnalogFormData) => {
-    // ─── Cross-field comparison validations (shown as notifications) ───
     if (
       !data.upperLimitTrigger &&
       !data.upperLimitRestore &&
@@ -145,7 +144,6 @@ export const OAnalogSettingPanel = ({ selectedRow }: OAnalogSettingPanelProps) =
       notification.warning(t("validation.analog.upperRestoreGtLowerRestore"));
       return;
     }
-    // ─────────────────────────────────────────────────────────────
 
     const normalized = normalizeEndTime(
       data.startHour,
@@ -171,11 +169,27 @@ export const OAnalogSettingPanel = ({ selectedRow }: OAnalogSettingPanelProps) =
         lowerLimitMessage: finalData.lowerLimitMessage ?? "",
       };
       addRow(row);
-      reset(defaultEmptyValues);
+      // reset(defaultEmptyValues);
     }
   };
 
-  const handlePreSubmit = () => {
+  const handlePreSubmit = async () => {
+    const valid = await trigger(
+      [
+        "startHour",
+        "startMinute",
+        "endHour",
+        "endMinute",
+        "upperLimitTrigger",
+        "upperLimitRestore",
+        "lowerLimitTrigger",
+        "lowerLimitRestore",
+      ],
+      { shouldFocus: true },
+    );
+
+    if (!valid) return;
+
     const values = getValues();
     const normalized = normalizeEndTime(
       values.startHour,
@@ -187,7 +201,7 @@ export const OAnalogSettingPanel = ({ selectedRow }: OAnalogSettingPanelProps) =
       notification.warning(t("validation.timeOverlap"));
       return;
     }
-    void handleSubmit(onSubmit)();
+    onSubmit(values);
   };
 
   return (

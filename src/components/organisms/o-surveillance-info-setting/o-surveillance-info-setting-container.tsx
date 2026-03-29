@@ -4,6 +4,7 @@ import { createSearchParams, useNavigate } from "react-router";
 import { useShallow } from "zustand/react/shallow";
 
 import { parseScheduleListToRows } from "./o-surveillance-info-setting-parser";
+import { messageField } from "./o-surveillance-info-setting-schema";
 
 import {
   buildSavePayload,
@@ -23,6 +24,7 @@ import {
 import { AAlertDialog } from "@/components/atoms/a-alert-dialog";
 import { APageLoading } from "@/components/atoms/a-loading";
 import { ROUTES } from "@/lib/configs";
+import { notification } from "@/lib/notification";
 import {
   useSurveillanceInfoSettingMutations,
   useSurveillanceInfoSettingQuery,
@@ -169,6 +171,41 @@ export const OSurveillanceInfoSettingContainer = ({ queryParams }: Props) => {
       return;
     }
 
+    const msgSchema = messageField(t);
+    const store = useSurveillanceInfoSettingStore.getState();
+
+    let invalidMessageError = "";
+
+    if (surveillancePointTypeNum === SurveillancePointType.DEMAND) {
+      const msgs = [
+        store.demandMessageNoteLevelLight,
+        store.demandMessageNoteLevelHeavy,
+        store.demandMessageAlertLevelLight,
+        store.demandMessageAlertLevelHeavy,
+      ];
+      for (const msg of msgs) {
+        const res = msgSchema.safeParse(msg);
+        if (!res.success) {
+          invalidMessageError = res.error.issues[0]?.message || t("validation.generalInformation");
+          break;
+        }
+      }
+    } else if (surveillancePointTypeNum === SurveillancePointType.ANALOG) {
+      const msgs = [store.analogMessageAlertUpper, store.analogMessageAlertLower];
+      for (const msg of msgs) {
+        const res = msgSchema.safeParse(msg);
+        if (!res.success) {
+          invalidMessageError = res.error.issues[0]?.message || t("validation.generalInformation");
+          break;
+        }
+      }
+    }
+
+    if (invalidMessageError) {
+      notification.warning(invalidMessageError);
+      return;
+    }
+
     proceedSave();
   };
 
@@ -195,7 +232,12 @@ export const OSurveillanceInfoSettingContainer = ({ queryParams }: Props) => {
       case SurveillancePointType.SCHEDULE:
         return <OScheduleSettingTable />;
       case SurveillancePointType.CYCLE:
-        return <OCycleSettingTable cyclePatternList={data.wordingSelectCyclePatternList ?? []} />;
+        return (
+          <OCycleSettingTable
+            pointType={pointType}
+            cyclePatternList={data.wordingSelectCyclePatternList ?? []}
+          />
+        );
       default:
         return null;
     }
@@ -279,7 +321,7 @@ export const OSurveillanceInfoSettingContainer = ({ queryParams }: Props) => {
         title={t("confirm.emptyTable.title", "確認")}
         description={t(
           "confirm.emptyTable.message",
-          "未設定ですがよろしいですか？（監視を行わない設定となります）",
+          "監視期間の設定がないため、通常期間として登録されません。　宜しいですか？",
         )}
         cancelText={t("button.cancel")}
         actionText={t("button.register")}

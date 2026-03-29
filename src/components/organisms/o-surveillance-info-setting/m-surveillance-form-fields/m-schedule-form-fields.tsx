@@ -13,6 +13,7 @@ import { AField, AFieldError } from "@/components/atoms/a-field";
 import { AInput } from "@/components/atoms/a-input";
 import { ASelect } from "@/components/atoms/a-select";
 import { Body2 } from "@/components/atoms/a-typography";
+import { EMPTY_DATA } from "@/lib/constants";
 import { PointType } from "@/types";
 
 interface MScheduleFormFieldsProps {
@@ -24,7 +25,7 @@ interface MScheduleFormFieldsProps {
 }
 
 const CONTINUOUS_LIMIT_TIME_OPTIONS: ASelectOption<Record<string, unknown>>[] = [
-  { label: "-", value: "-" },
+  { label: " ", value: EMPTY_DATA },
   ...Array.from({ length: 60 }).map((_, i) => {
     const val = (i + 1).toString();
     return { label: val, value: val };
