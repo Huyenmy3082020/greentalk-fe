@@ -66,8 +66,8 @@ export const MDemandFormFields = ({
         )}
       />
 
-      {/* Trigger/Restore pairs — flat rows, 2 columns in modal */}
-      <div className={isModal ? "grid grid-cols-2 gap-4" : "flex flex-col gap-y-4"}>
+      {/* Trigger/Restore pairs — each pair is one row with 2 inputs side by side */}
+      <div className="flex flex-col gap-y-4">
         {DEMAND_PAIRS.map((pair) => (
           <DemandPairRow
             key={pair.trigger}
@@ -107,51 +107,47 @@ const DemandPairRow = ({
   const { t } = useTranslation("surveillance-info-setting");
 
   if (isModal) {
-    /* Modal: each input occupies its own grid cell — results in flat 2-col rows */
+    /* Modal: trigger and restore side by side in one row */
     return (
-      <div className="flex flex-start">
-        <Controller
-          name={triggerName}
-          control={control}
-          render={({ field, fieldState }) => (
-            <AField data-invalid={fieldState.invalid}>
-              <div className="flex items-start gap-x-2">
+      <div className="flex items-start gap-x-4">
+        <div className="flex items-center gap-x-2 flex-1">
+          <Controller
+            name={triggerName}
+            control={control}
+            render={({ field, fieldState }) => (
+              <AField data-invalid={fieldState.invalid} className="flex-1">
                 <AInput
                   id={`${idPrefix}${triggerName}`}
                   label={t(`panel.demand.${triggerName}`)}
                   value={field.value}
                   onChange={field.onChange}
                   aria-invalid={fieldState.invalid}
-                  className="h-16 pt-3"
-                  classNames={{ wrapper: "flex-1" }}
                 />
-                {valueUnit && <Body2 className="text-slate-600 pb-2.5 shrink-0">{valueUnit}</Body2>}
-              </div>
-              {fieldState.invalid && <AFieldError errors={[fieldState.error]} />}
-            </AField>
-          )}
-        />
-        <Controller
-          name={restoreName}
-          control={control}
-          render={({ field, fieldState }) => (
-            <AField data-invalid={fieldState.invalid}>
-              <div className="flex items-start gap-x-2">
+                {fieldState.invalid && <AFieldError errors={[fieldState.error]} />}
+              </AField>
+            )}
+          />
+          {valueUnit && <Body2 className="text-slate-600 pb-2.5 shrink-0">{valueUnit}</Body2>}
+        </div>
+        <div className="flex items-center gap-x-2 flex-1">
+          <Controller
+            name={restoreName}
+            control={control}
+            render={({ field, fieldState }) => (
+              <AField data-invalid={fieldState.invalid} className="flex-1">
                 <AInput
                   id={`${idPrefix}${restoreName}`}
                   label={t(`panel.demand.${restoreName}`)}
                   value={field.value}
                   onChange={field.onChange}
                   aria-invalid={fieldState.invalid}
-                  className="h-16 pt-3"
-                  classNames={{ wrapper: "flex-1" }}
                 />
-                {valueUnit && <Body2 className="text-slate-600 pb-2.5 shrink-0">{valueUnit}</Body2>}
-              </div>
-              {fieldState.invalid && <AFieldError errors={[fieldState.error]} />}
-            </AField>
-          )}
-        />
+                {fieldState.invalid && <AFieldError errors={[fieldState.error]} />}
+              </AField>
+            )}
+          />
+          {valueUnit && <Body2 className="text-slate-600 pb-2.5 shrink-0">{valueUnit}</Body2>}
+        </div>
       </div>
     );
   }

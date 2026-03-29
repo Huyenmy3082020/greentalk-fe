@@ -43,10 +43,11 @@
     "checkbox": "Select",
     "demand": {
       "targetValue": "Target Value",
-      "noteLight": "Notice Trigger/Recovery Value",
-      "noteHeavy": "Attention Trigger/Recovery Value",
-      "alertLight": "Alert Trigger/Recovery Value",
-      "alertHeavy": "Severe Alarm Trigger/Recovery Value"
+      "noteLight": "Notice",
+      "noteHeavy": "Attention",
+      "alertLight": "Alert",
+      "alertHeavy": "Severe Alarm",
+      "triggerRestoreValue": "Trigger/Recovery Value"
     },
     "analog": {
       "upperLimitTrigger": "Upper Limit Trigger Value",
@@ -128,13 +129,19 @@
       "prohibitChar": "Contains prohibited characters"
     },
     "demand": {
-      "targetRequired": "Target value is required",
+      "targetRequired": "Please enter the target value.",
+      "numericFormat": "Please enter a positive number with up to 6 integer digits and 4 decimal digits.",
       "atLeastOnePair": "At least one alert level pair is required",
-      "triggerGeRestore": "Trigger value must be ≥ restore value",
+      "atLeastOneTriggerOrRestore": "Please enter at least one occurrence/recovery value.",
+      "pairRequired": "Please enter {{field}}.",
+      "triggerGeRestore": "{{trigger}} must be greater than or equal to {{restore}}.",
+      "crossLevelRestoreGtTrigger": "{{restore}} must be greater than {{trigger}}.",
+      "targetGreaterThanTrigger": "Target value must be greater than {{field}}.",
       "crossLevel": "Higher level must have a greater value than lower level"
     },
     "analog": {
       "atLeastOnePair": "At least one limit pair (upper or lower) is required",
+      "atLeastOneTriggerOrRestore": "Please enter at least one occurrence/recovery value.",
       "pairRequired": "Both trigger and restore values are required",
       "reqUpperTrigger": "Please enter the upper-limit trigger value",
       "reqUpperRestore": "Please enter the upper-limit recovery value",
@@ -142,7 +149,7 @@
       "reqLowerRestore": "Please enter the lower-limit recovery value",
       "upperTriggerGtRestore": "Please enter an occurrence value greater than the recovery value. (Upper-limit trigger value, Upper-limit recovery value)",
       "lowerTriggerLtRestore": "Please enter an occurrence value smaller than the recovery value. (Lower-limit occurrence value, Lower-limit recovery value)",
-      "upperRestoreGeLowerRestore": "Upper restore must be greater than or equal to lower restore"
+      "upperRestoreGtLowerRestore": "Upper recovery value must be greater than lower recovery value."
     },
     "schedule": {
       "atLeastOneAction": "At least one control action is required"

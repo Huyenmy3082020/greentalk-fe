@@ -11,11 +11,17 @@ import { ADialog } from "@/components/atoms/a-dialog";
 import { ASelect } from "@/components/atoms/a-select";
 import { Body2, Subtitle1 } from "@/components/atoms/a-typography";
 import { MScheduleFormFields } from "@/components/organisms/o-surveillance-info-setting/m-surveillance-form-fields";
+import {
+  isTimeOverlapping,
+  normalizeEndTime,
+} from "@/components/organisms/o-surveillance-info-setting/o-cycle-setting-utils";
+import { notification } from "@/lib/notification";
+import { useSurveillanceInfoSettingStore } from "@/stores/surveillance-info-setting.store";
 
 type Props = {
   open: boolean;
   onOpenChange: (open: boolean) => void;
-  defaultValues?: Partial<ScheduleFormData>;
+  defaultValues?: Partial<ScheduleFormData> & { id?: string };
   onSave: (data: ScheduleFormData) => void;
   actionOptions?: ASelectOption<Record<string, unknown>>[];
   /** Value unit for Ao point type (e.g. "V") */
@@ -58,10 +64,12 @@ export const OScheduleEditModal = ({
     [defaultValues],
   );
 
-  const { control, handleSubmit, reset, trigger, formState } = useForm<ScheduleFormData>({
-    resolver: (...args) => zodResolver(scheduleFormSchema(t))(...args),
-    defaultValues: baseDefaultValues,
-  });
+  const { control, handleSubmit, reset, trigger, formState, getValues } = useForm<ScheduleFormData>(
+    {
+      resolver: (...args) => zodResolver(scheduleFormSchema(t))(...args),
+      defaultValues: baseDefaultValues,
+    },
+  );
 
   React.useEffect(() => {
     if (open) {
@@ -82,9 +90,29 @@ export const OScheduleEditModal = ({
     }
   }, [i18n.language, open, trigger, formState.errors]);
 
+  const activeRows = useSurveillanceInfoSettingStore((s) =>
+    s.activeTab === "work" ? s.workRows : s.unworkRows,
+  );
+
   const onSubmit = (data: ScheduleFormData) => {
     onSave(data);
     onOpenChange(false);
+  };
+
+  const handlePreSubmit = (e?: React.FormEvent) => {
+    e?.preventDefault();
+    const values = getValues();
+    const normalized = normalizeEndTime(
+      values.startHour,
+      values.startMinute,
+      values.endHour,
+      values.endMinute,
+    );
+    if (isTimeOverlapping({ ...values, ...normalized }, activeRows, defaultValues?.id)) {
+      notification.warning(t("validation.timeOverlap"));
+      return;
+    }
+    void handleSubmit(onSubmit)(e);
   };
 
   return (
@@ -94,10 +122,10 @@ export const OScheduleEditModal = ({
       title={t("title.scheduleEdit")}
       cancelText={t("button.cancel", { ns: "common" })}
       confirmText={t("button.save", { ns: "common" })}
-      onConfirm={handleSubmit(onSubmit)}
+      onConfirm={handlePreSubmit}
       className="max-w-2xl"
     >
-      <form onSubmit={handleSubmit(onSubmit)} className="flex flex-col gap-6">
+      <form onSubmit={handlePreSubmit} className="flex flex-col gap-6">
         {/* Time section */}
         <div className="flex flex-col gap-y-4">
           <Subtitle1 className="font-bold text-slate-800">{t("panel.applyTime")}</Subtitle1>

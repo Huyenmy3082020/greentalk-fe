@@ -189,7 +189,7 @@ export const OSurveillanceInfoSettingContainer = ({ queryParams }: Props) => {
   const renderTableByType = () => {
     switch (surveillancePointTypeNum) {
       case SurveillancePointType.DEMAND:
-        return <ODemandSettingTable />;
+        return <ODemandSettingTable valueUnit={data.wordingValueUnit || ""} />;
       case SurveillancePointType.ANALOG:
         return <OAnalogSettingTable />;
       case SurveillancePointType.SCHEDULE:
@@ -212,6 +212,12 @@ export const OSurveillanceInfoSettingContainer = ({ queryParams }: Props) => {
           <ODemandSettingPanel
             valueUnit={data.wordingValueUnit || ""}
             selectedRow={selectedRow as DemandRow | null}
+            initialMessages={{
+              noteLightMessage: data.demandMessageNoteLevelLight || "",
+              noteHeavyMessage: data.demandMessageNoteLevelHeavy || "",
+              alertLightMessage: data.demandMessageAlertLevelLight || "",
+              alertHeavyMessage: data.demandMessageAlertLevelHeavy || "",
+            }}
           />
         );
       case SurveillancePointType.ANALOG:

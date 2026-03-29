@@ -4,7 +4,12 @@ import React from "react";
 import { Controller, useForm, useWatch } from "react-hook-form";
 import { useTranslation } from "react-i18next";
 
-import { buildCyclePatternOptions, getCycleStepsByPatternId } from "../o-cycle-setting-utils";
+import {
+  buildCyclePatternOptions,
+  getCycleStepsByPatternId,
+  isTimeOverlapping,
+  normalizeEndTime,
+} from "../o-cycle-setting-utils";
 import { cycleFormSchema, type CycleFormData } from "../o-surveillance-info-setting-schema";
 
 import type { ASelectOption } from "@/components/atoms/a-select/a-select.types";
@@ -18,12 +23,14 @@ import { ATable } from "@/components/atoms/a-table";
 import { Body2, Subtitle1 } from "@/components/atoms/a-typography";
 import { MCycleFormFields } from "@/components/organisms/o-surveillance-info-setting/m-surveillance-form-fields";
 import { Checkbox } from "@/components/ui/checkbox";
+import { notification } from "@/lib/notification";
 import { cn } from "@/lib/utils";
+import { useSurveillanceInfoSettingStore } from "@/stores/surveillance-info-setting.store";
 
 type Props = {
   open: boolean;
   onOpenChange: (open: boolean) => void;
-  defaultValues?: Partial<CycleFormData>;
+  defaultValues?: Partial<CycleFormData> & { id?: string };
   onSave: (data: CycleFormData) => void;
   /** Whether control fields should render as Select (Do/AoEnum) or Input (Ao) */
   isSelectControl?: boolean;
@@ -223,9 +230,29 @@ export const OCycleEditModal = ({
     subTable.resetRowSelection();
   };
 
+  const activeRows = useSurveillanceInfoSettingStore((s) =>
+    s.activeTab === "work" ? s.workRows : s.unworkRows,
+  );
+
   const onSubmit = (data: CycleFormData) => {
     onSave(data);
     onOpenChange(false);
+  };
+
+  const handlePreSubmit = (e?: React.FormEvent) => {
+    e?.preventDefault();
+    const values = getValues();
+    const normalized = normalizeEndTime(
+      values.startHour,
+      values.startMinute,
+      values.endHour,
+      values.endMinute,
+    );
+    if (isTimeOverlapping({ ...values, ...normalized }, activeRows, defaultValues?.id)) {
+      notification.warning(t("validation.timeOverlap"));
+      return;
+    }
+    void handleSubmit(onSubmit)(e);
   };
 
   return (
@@ -235,10 +262,10 @@ export const OCycleEditModal = ({
       title={t("title.cycleEdit")}
       cancelText={t("button.cancel", { ns: "common" })}
       confirmText={t("button.save", { ns: "common" })}
-      onConfirm={handleSubmit(onSubmit)}
+      onConfirm={handlePreSubmit}
       className={cn("w-[80vw] sm:max-w-[789px]")}
     >
-      <form onSubmit={handleSubmit(onSubmit)} className="flex flex-col gap-6 overflow-hidden">
+      <form onSubmit={handlePreSubmit} className="flex flex-col gap-6 overflow-hidden">
         {/* Time section */}
         <div className="flex flex-col gap-y-4">
           <Subtitle1 className="font-bold text-slate-800">{t("panel.applyTime")}</Subtitle1>

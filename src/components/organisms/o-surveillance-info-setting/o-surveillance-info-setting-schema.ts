@@ -10,6 +10,12 @@ const numericString = (t: TFunction) =>
     message: t("validation.numericFormat"),
   });
 
+/** Demand-specific: only positive, max 6 integer + 4 decimal */
+const demandNumericString = (t: TFunction) =>
+  z.string().refine((val) => val === "" || val === EMPTY_DATA || NUMERIC_PATTERN.test(val), {
+    message: t("validation.demand.numericFormat"),
+  });
+
 const messageField = (t: TFunction) =>
   z
     .string()
@@ -31,48 +37,130 @@ const baseTimeFields = {
 
 // ─── DEMAND Schema ─────────────────────────────────────────────
 
+/**
+ * Hierarchy (low → high): noteLight → noteHeavy → alertLight → alertHeavy → target
+ * Ordered pairs for cross-level validation
+ */
+const DEMAND_LEVEL_ORDER = [
+  { trigger: "noteLightTrigger", restore: "noteLightRestore", labelKey: "noteLight" },
+  { trigger: "noteHeavyTrigger", restore: "noteHeavyRestore", labelKey: "noteHeavy" },
+  { trigger: "alertLightTrigger", restore: "alertLightRestore", labelKey: "alertLight" },
+  { trigger: "alertHeavyTrigger", restore: "alertHeavyRestore", labelKey: "alertHeavy" },
+] as const;
+
 export const demandFormSchema = (t: TFunction) =>
-  z
-    .object({
-      ...baseTimeFields,
-      targetValue: z
-        .string()
-        .min(1, { message: t("validation.demand.targetRequired") })
-        .refine((val) => NUMERIC_PATTERN.test(val), {
-          message: t("validation.numericFormat"),
-        }),
-      noteLightTrigger: numericString(t),
-      noteLightRestore: numericString(t),
-      noteHeavyTrigger: numericString(t),
-      noteHeavyRestore: numericString(t),
-      alertLightTrigger: numericString(t),
-      alertLightRestore: numericString(t),
-      alertHeavyTrigger: numericString(t),
-      alertHeavyRestore: numericString(t),
-      noteLightMessage: messageField(t),
-      noteHeavyMessage: messageField(t),
-      alertLightMessage: messageField(t),
-      alertHeavyMessage: messageField(t),
-    })
-    .superRefine((data, ctx) => {
-      // At least 1 alert pair must be filled
-      const pairs = [
-        { trigger: data.noteLightTrigger, restore: data.noteLightRestore },
-        { trigger: data.noteHeavyTrigger, restore: data.noteHeavyRestore },
-        { trigger: data.alertLightTrigger, restore: data.alertLightRestore },
-        { trigger: data.alertHeavyTrigger, restore: data.alertHeavyRestore },
-      ];
-      const hasAtLeastOnePair = pairs.some((p) => p.trigger !== "" && p.restore !== "");
-      if (!hasAtLeastOnePair) {
-        ctx.addIssue({
-          code: z.ZodIssueCode.custom,
-          message: t("validation.demand.atLeastOnePair"),
-          path: ["noteLightTrigger"],
-        });
-      }
-    });
+  z.object({
+    ...baseTimeFields,
+    targetValue: z
+      .string()
+      .min(1, { message: t("validation.demand.targetRequired") })
+      .refine((val) => NUMERIC_PATTERN.test(val), {
+        message: t("validation.demand.numericFormat"),
+      }),
+    noteLightTrigger: demandNumericString(t),
+    noteLightRestore: demandNumericString(t),
+    noteHeavyTrigger: demandNumericString(t),
+    noteHeavyRestore: demandNumericString(t),
+    alertLightTrigger: demandNumericString(t),
+    alertLightRestore: demandNumericString(t),
+    alertHeavyTrigger: demandNumericString(t),
+    alertHeavyRestore: demandNumericString(t),
+    noteLightMessage: messageField(t),
+    noteHeavyMessage: messageField(t),
+    alertLightMessage: messageField(t),
+    alertHeavyMessage: messageField(t),
+  });
 
 export type DemandFormData = z.infer<ReturnType<typeof demandFormSchema>>;
+
+/**
+ * Description: Validates cross-field relationships for Demand form data.
+ * Checks: at least 1 pair, pair completeness, trigger >= restore,
+ * cross-level hierarchy, target > highest trigger.
+ * @param {DemandFormData} data - The form data to validate
+ * @param {TFunction} t - Translation function
+ * @returns {string | null} First validation error message, or null if all pass
+ */
+export const validateDemandCrossFields = (data: DemandFormData, t: TFunction): string | null => {
+  const isFilled = (val?: string) => val !== undefined && val !== "" && val !== EMPTY_DATA;
+  const toNum = (val: string) => Number(val);
+
+  // ── 1. At least 1 complete pair (trigger + restore) ──
+  const hasAtLeastOnePair = DEMAND_LEVEL_ORDER.some(
+    (level) => isFilled(data[level.trigger] as string) && isFilled(data[level.restore] as string),
+  );
+  if (!hasAtLeastOnePair) {
+    return t("validation.demand.atLeastOneTriggerOrRestore");
+  }
+
+  // ── 2. Pair completeness: if one filled, the other must be too ──
+  for (const level of DEMAND_LEVEL_ORDER) {
+    const triggerFilled = isFilled(data[level.trigger] as string);
+    const restoreFilled = isFilled(data[level.restore] as string);
+    if (triggerFilled && !restoreFilled) {
+      return t("validation.demand.pairRequired", {
+        field: t(`panel.demand.${level.restore}`),
+      });
+    }
+    if (!triggerFilled && restoreFilled) {
+      return t("validation.demand.pairRequired", {
+        field: t(`panel.demand.${level.trigger}`),
+      });
+    }
+  }
+
+  // ── 3. Trigger >= Restore within the same level ──
+  for (const level of DEMAND_LEVEL_ORDER) {
+    if (isFilled(data[level.trigger] as string) && isFilled(data[level.restore] as string)) {
+      const tNum = toNum(data[level.trigger] as string);
+      const rNum = toNum(data[level.restore] as string);
+      if (!isNaN(tNum) && !isNaN(rNum) && tNum < rNum) {
+        return t("validation.demand.triggerGeRestore", {
+          trigger: t(`panel.demand.${level.trigger}`),
+          restore: t(`panel.demand.${level.restore}`),
+        });
+      }
+    }
+  }
+
+  // ── 4. Cross-level hierarchy ──
+  const filledLevels = DEMAND_LEVEL_ORDER.filter(
+    (level) => isFilled(data[level.trigger] as string) && isFilled(data[level.restore] as string),
+  ).map((level) => ({
+    ...level,
+    triggerNum: toNum(data[level.trigger] as string),
+    restoreNum: toNum(data[level.restore] as string),
+  }));
+
+  // 4a. Restore of level N must be > Trigger of level N-1
+  for (let i = 1; i < filledLevels.length; i++) {
+    const current = filledLevels[i];
+    const lower = filledLevels[i - 1];
+    if (
+      !isNaN(current.restoreNum) &&
+      !isNaN(lower.triggerNum) &&
+      current.restoreNum <= lower.triggerNum
+    ) {
+      return t("validation.demand.crossLevelRestoreGtTrigger", {
+        restore: t(`panel.demand.${current.restore}`),
+        trigger: t(`panel.demand.${lower.trigger}`),
+      });
+    }
+  }
+
+  // 4b. Target must be > highest filled trigger value
+  const targetNum = toNum(data.targetValue);
+  if (!isNaN(targetNum) && filledLevels.length > 0) {
+    const highest = filledLevels[filledLevels.length - 1];
+    if (!isNaN(highest.triggerNum) && targetNum <= highest.triggerNum) {
+      return t("validation.demand.targetGreaterThanTrigger", {
+        field: t(`panel.demand.${highest.trigger}`),
+      });
+    }
+  }
+
+  return null;
+};
 
 // ─── ANALOG Schema ─────────────────────────────────────────────
 
@@ -94,13 +182,13 @@ export const analogFormSchema = (t: TFunction) =>
       const upperFilled = isFilled(data.upperLimitTrigger) || isFilled(data.upperLimitRestore);
       const lowerFilled = isFilled(data.lowerLimitTrigger) || isFilled(data.lowerLimitRestore);
 
-      if (!upperFilled && !lowerFilled) {
-        ctx.addIssue({
-          code: z.ZodIssueCode.custom,
-          message: t("validation.analog.atLeastOnePair"),
-          path: ["upperLimitTrigger"],
-        });
-      }
+      // if (!upperFilled && !lowerFilled) {
+      //   ctx.addIssue({
+      //     code: z.ZodIssueCode.custom,
+      //     message: t("validation.analog.atLeastOnePair"),
+      //     path: ["upperLimitTrigger"],
+      //   });
+      // }
 
       if (upperFilled && (!isFilled(data.upperLimitTrigger) || !isFilled(data.upperLimitRestore))) {
         ctx.addIssue({

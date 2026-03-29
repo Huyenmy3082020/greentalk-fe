@@ -16,7 +16,7 @@ import { AInput } from "@/components/atoms/a-input";
 import { ASelect } from "@/components/atoms/a-select";
 import { Body2, Subtitle1 } from "@/components/atoms/a-typography";
 import { MAnalogFormFields } from "@/components/organisms/o-surveillance-info-setting/m-surveillance-form-fields";
-import { EMPTY_DATA } from "@/lib/constants";
+// import { EMPTY_DATA } from "@/lib/constants";
 import { notification } from "@/lib/notification";
 import { useSurveillanceInfoSettingStore } from "@/stores/surveillance-info-setting.store";
 
@@ -42,15 +42,15 @@ export const OAnalogSettingPanel = ({ selectedRow }: OAnalogSettingPanelProps) =
     startMinute: "00",
     endHour: "00",
     endMinute: "00",
-    upperLimitTrigger: EMPTY_DATA,
-    upperLimitRestore: EMPTY_DATA,
-    lowerLimitTrigger: EMPTY_DATA,
-    lowerLimitRestore: EMPTY_DATA,
-    upperLimitMessage: globalMessages.upperLimitMessage || EMPTY_DATA,
-    lowerLimitMessage: globalMessages.lowerLimitMessage || EMPTY_DATA,
+    upperLimitTrigger: "",
+    upperLimitRestore: "",
+    lowerLimitTrigger: "",
+    lowerLimitRestore: "",
+    upperLimitMessage: globalMessages.upperLimitMessage || "",
+    lowerLimitMessage: globalMessages.lowerLimitMessage || "",
   };
 
-  const { control, handleSubmit, reset, trigger, formState } = useForm<AnalogFormData>({
+  const { control, handleSubmit, reset, trigger, formState, getValues } = useForm<AnalogFormData>({
     mode: "onChange",
     resolver: (...args) => zodResolver(analogFormSchema(t))(...args),
     defaultValues: defaultEmptyValues,
@@ -84,20 +84,18 @@ export const OAnalogSettingPanel = ({ selectedRow }: OAnalogSettingPanelProps) =
         startMinute: selectedRow.startMinute,
         endHour: selectedRow.endHour,
         endMinute: selectedRow.endMinute,
-        upperLimitTrigger: selectedRow.upperLimitTrigger || EMPTY_DATA,
-        upperLimitRestore: selectedRow.upperLimitRestore || EMPTY_DATA,
-        lowerLimitTrigger: selectedRow.lowerLimitTrigger || EMPTY_DATA,
-        lowerLimitRestore: selectedRow.lowerLimitRestore || EMPTY_DATA,
-        upperLimitMessage:
-          selectedRow.upperLimitMessage || globalMessages.upperLimitMessage || EMPTY_DATA,
-        lowerLimitMessage:
-          selectedRow.lowerLimitMessage || globalMessages.lowerLimitMessage || EMPTY_DATA,
+        upperLimitTrigger: selectedRow.upperLimitTrigger || "",
+        upperLimitRestore: selectedRow.upperLimitRestore || "",
+        lowerLimitTrigger: selectedRow.lowerLimitTrigger || "",
+        lowerLimitRestore: selectedRow.lowerLimitRestore || "",
+        upperLimitMessage: selectedRow.upperLimitMessage || globalMessages.upperLimitMessage || "",
+        lowerLimitMessage: selectedRow.lowerLimitMessage || globalMessages.lowerLimitMessage || "",
       });
     } else {
       reset({
         ...defaultEmptyValues,
-        upperLimitMessage: globalMessages.upperLimitMessage || EMPTY_DATA,
-        lowerLimitMessage: globalMessages.lowerLimitMessage || EMPTY_DATA,
+        upperLimitMessage: globalMessages.upperLimitMessage || "",
+        lowerLimitMessage: globalMessages.lowerLimitMessage || "",
       });
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -119,6 +117,16 @@ export const OAnalogSettingPanel = ({ selectedRow }: OAnalogSettingPanelProps) =
 
   const onSubmit = (data: AnalogFormData) => {
     // ─── Cross-field comparison validations (shown as notifications) ───
+    if (
+      !data.upperLimitTrigger &&
+      !data.upperLimitRestore &&
+      !data.lowerLimitTrigger &&
+      !data.lowerLimitRestore
+    ) {
+      notification.warning(t("validation.analog.atLeastOneTriggerOrRestore"));
+      return;
+    }
+
     const ut = parseFloat(data.upperLimitTrigger);
     const ur = parseFloat(data.upperLimitRestore);
     if (!isNaN(ut) && !isNaN(ur) && ut <= ur) {
@@ -133,8 +141,8 @@ export const OAnalogSettingPanel = ({ selectedRow }: OAnalogSettingPanelProps) =
       return;
     }
 
-    if (!isNaN(ur) && !isNaN(lr) && ur < lr) {
-      notification.warning(t("validation.analog.upperRestoreGeLowerRestore"));
+    if (!isNaN(ur) && !isNaN(lr) && ur <= lr) {
+      notification.warning(t("validation.analog.upperRestoreGtLowerRestore"));
       return;
     }
     // ─────────────────────────────────────────────────────────────
@@ -146,12 +154,6 @@ export const OAnalogSettingPanel = ({ selectedRow }: OAnalogSettingPanelProps) =
       data.endMinute,
     );
     const finalData = { ...data, ...normalized };
-
-    /** Check time range overlap */
-    if (isTimeOverlapping(finalData, activeRows, selectedRow?.id ?? null)) {
-      notification.warning(t("validation.timeOverlap"));
-      return;
-    }
 
     if (selectedRow) {
       updateRow(selectedRow.id, {
@@ -171,6 +173,21 @@ export const OAnalogSettingPanel = ({ selectedRow }: OAnalogSettingPanelProps) =
       addRow(row);
       reset(defaultEmptyValues);
     }
+  };
+
+  const handlePreSubmit = () => {
+    const values = getValues();
+    const normalized = normalizeEndTime(
+      values.startHour,
+      values.startMinute,
+      values.endHour,
+      values.endMinute,
+    );
+    if (isTimeOverlapping({ ...values, ...normalized }, activeRows, selectedRow?.id ?? null)) {
+      notification.warning(t("validation.timeOverlap"));
+      return;
+    }
+    void handleSubmit(onSubmit)();
   };
 
   return (
@@ -300,7 +317,7 @@ export const OAnalogSettingPanel = ({ selectedRow }: OAnalogSettingPanelProps) =
         )}
         <AButton
           className="bg-primary hover:bg-primary/80 text-white min-w-[100px]"
-          onClick={handleSubmit(onSubmit)}
+          onClick={handlePreSubmit}
         >
           {selectedRow ? t("button.update") : t("button.add")}
         </AButton>

@@ -50,11 +50,13 @@ export const OScheduleSettingPanel = ({
     continuousLimitTime: "60",
   };
 
-  const { control, handleSubmit, reset, trigger, formState } = useForm<ScheduleFormData>({
-    mode: "onChange",
-    resolver: (...args) => zodResolver(scheduleFormSchema(t, _pointType))(...args),
-    defaultValues: defaultEmptyValues,
-  });
+  const { control, handleSubmit, reset, trigger, formState, getValues } = useForm<ScheduleFormData>(
+    {
+      mode: "onChange",
+      resolver: (...args) => zodResolver(scheduleFormSchema(t, _pointType))(...args),
+      defaultValues: defaultEmptyValues,
+    },
+  );
 
   const prevLangRef = React.useRef(i18n.language);
   /** Re-validate only fields that already have errors when user switches language */
@@ -115,12 +117,6 @@ export const OScheduleSettingPanel = ({
     );
     const finalData = { ...data, ...normalized };
 
-    /** Check time range overlap */
-    if (isTimeOverlapping(finalData, activeRows, selectedRow?.id ?? null)) {
-      notification.warning(t("validation.timeOverlap"));
-      return;
-    }
-
     if (selectedRow) {
       updateRow(selectedRow.id, {
         ...finalData,
@@ -135,6 +131,21 @@ export const OScheduleSettingPanel = ({
       addRow(row);
       reset(defaultEmptyValues);
     }
+  };
+
+  const handlePreSubmit = () => {
+    const values = getValues();
+    const normalized = normalizeEndTime(
+      values.startHour,
+      values.startMinute,
+      values.endHour,
+      values.endMinute,
+    );
+    if (isTimeOverlapping({ ...values, ...normalized }, activeRows, selectedRow?.id ?? null)) {
+      notification.warning(t("validation.timeOverlap"));
+      return;
+    }
+    void handleSubmit(onSubmit)();
   };
 
   const patternSelectOptions = React.useMemo(
@@ -241,7 +252,7 @@ export const OScheduleSettingPanel = ({
         )}
         <AButton
           className="bg-primary hover:bg-primary/80 text-white min-w-[100px]"
-          onClick={handleSubmit(onSubmit)}
+          onClick={handlePreSubmit}
         >
           {selectedRow ? t("button.update") : t("button.add")}
         </AButton>

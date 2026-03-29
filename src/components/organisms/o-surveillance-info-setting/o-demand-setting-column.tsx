@@ -89,7 +89,11 @@ export function getODemandSettingTableColumn({
       size: 120,
       minSize: 120,
       header: () => (
-        <Body2 className="font-bold text-slate-700">{t("table.demand.noteLight")}</Body2>
+        <Body2 className="font-bold text-slate-700">
+          {t("table.demand.noteLight")}
+          <br />
+          {t("table.demand.triggerRestoreValue")}
+        </Body2>
       ),
       cell: ({ row }) => (
         <Body2 className="text-slate-800">
@@ -104,7 +108,11 @@ export function getODemandSettingTableColumn({
       size: 120,
       minSize: 120,
       header: () => (
-        <Body2 className="font-bold text-slate-700">{t("table.demand.noteHeavy")}</Body2>
+        <Body2 className="font-bold text-slate-700">
+          {t("table.demand.noteHeavy")}
+          <br />
+          {t("table.demand.triggerRestoreValue")}
+        </Body2>
       ),
       cell: ({ row }) => (
         <Body2 className="text-slate-800">
@@ -119,7 +127,11 @@ export function getODemandSettingTableColumn({
       size: 120,
       minSize: 120,
       header: () => (
-        <Body2 className="font-bold text-slate-700">{t("table.demand.alertLight")}</Body2>
+        <Body2 className="font-bold text-slate-700">
+          {t("table.demand.alertLight")}
+          <br />
+          {t("table.demand.triggerRestoreValue")}
+        </Body2>
       ),
       cell: ({ row }) => (
         <Body2 className="text-slate-800">
@@ -134,7 +146,11 @@ export function getODemandSettingTableColumn({
       size: 120,
       minSize: 120,
       header: () => (
-        <Body2 className="font-bold text-slate-700">{t("table.demand.alertHeavy")}</Body2>
+        <Body2 className="font-bold text-slate-700">
+          {t("table.demand.alertHeavy")}
+          <br />
+          {t("table.demand.triggerRestoreValue")}
+        </Body2>
       ),
       cell: ({ row }) => (
         <Body2 className="text-slate-800">

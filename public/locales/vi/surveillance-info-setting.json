@@ -43,10 +43,11 @@
     "checkbox": "Chọn",
     "demand": {
       "targetValue": "Giá trị mục tiêu",
-      "noteLight": "Chú ý Giá trị phát sinh/phục hồi",
-      "noteHeavy": "Cần lưu ý Giá trị phát sinh/phục hồi",
-      "alertLight": "Cảnh báo nhẹ Giá trị phát sinh/phục hồi",
-      "alertHeavy": "Cảnh báo nghiêm trọng Giá trị phát sinh/phục hồi"
+      "noteLight": "Chú ý",
+      "noteHeavy": "Cần lưu ý",
+      "alertLight": "Cảnh báo nhẹ",
+      "alertHeavy": "Cảnh báo nghiêm trọng",
+      "triggerRestoreValue": "Giá trị phát sinh/phục hồi"
     },
     "analog": {
       "upperLimitTrigger": "Giá trị phát sinh ngưỡng trên",
@@ -128,21 +129,27 @@
       "prohibitChar": "Chứa ký tự không được phép"
     },
     "demand": {
-      "targetRequired": "Giá trị mục tiêu là bắt buộc",
+      "targetRequired": "Vui lòng nhập giá trị mục tiêu.",
+      "numericFormat": "Vui lòng nhập số dương, tối đa 6 chữ số phần nguyên và 4 chữ số phần thập phân.",
       "atLeastOnePair": "Phải nhập ít nhất một cặp cảnh báo",
-      "triggerGeRestore": "Giá trị phát sinh phải ≥ giá trị phục hồi",
+      "atLeastOneTriggerOrRestore": "Vui lòng nhập ít nhất một giá trị phát sinh/phục hồi.",
+      "pairRequired": "Vui lòng nhập {{field}}.",
+      "triggerGeRestore": "{{trigger}} phải lớn hơn hoặc bằng {{restore}}.",
+      "crossLevelRestoreGtTrigger": "{{restore}} phải lớn hơn {{trigger}}.",
+      "targetGreaterThanTrigger": "Giá trị mục tiêu phải lớn hơn {{field}}.",
       "crossLevel": "Mức cao hơn phải có giá trị lớn hơn mức thấp hơn"
     },
     "analog": {
       "atLeastOnePair": "Phải nhập ít nhất một cặp giới hạn (trên hoặc dưới)",
+      "atLeastOneTriggerOrRestore": "Vui lòng nhập ít nhất một giá trị phát sinh/phục hồi.",
       "pairRequired": "Cần nhập cả giá trị phát sinh và phục hồi",
       "reqUpperTrigger": "Vui lòng nhập giá trị phát sinh ngưỡng trên",
       "reqUpperRestore": "Vui lòng nhập giá trị phục hồi ngưỡng trên",
       "reqLowerTrigger": "Vui lòng nhập giá trị phát sinh ngưỡng dưới",
       "reqLowerRestore": "Vui lòng nhập giá trị phục hồi ngưỡng dưới",
       "upperTriggerGtRestore": "Vui lòng nhập giá trị phát sinh lớn hơn giá trị phục hồi. (Giá trị phát sinh ngưỡng trên, Giá trị phục hồi ngưỡng trên)",
-      "lowerTriggerLtRestore": "Vui lòng nhập giá trị phát sinh nhỏ hơn giá trị phục hồi. (Giá trị phát sinh giới hạn dưới, Giá trị phục hồi giới hạn dưới)",
-      "upperRestoreGeLowerRestore": "Phục hồi giới hạn trên phải lớn hơn hoặc bằng phục hồi giới hạn dưới"
+      "lowerTriggerLtRestore": "Giá trị phát sinh phải nhỏ hơn giá trị phục hồi. (Ngưỡng dưới)",
+      "upperRestoreGtLowerRestore": "Giá trị phục hồi ngưỡng trên phải lớn hơn giá trị phục hồi ngưỡng dưới."
     },
     "schedule": {
       "atLeastOneAction": "Phải có ít nhất một hành động điều khiển"
