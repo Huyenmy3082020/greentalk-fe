@@ -113,7 +113,7 @@ export const OSurveillanceControlModal = ({
 
   const handleDelete = (points: SurveillanceControlPoint[]) => {
     if (currentPoints.length === 0 || points.length === 0) {
-      notification.error(t("message.noControl"));
+      notification.error(t("message.noRowSelected"));
       return;
     }
 

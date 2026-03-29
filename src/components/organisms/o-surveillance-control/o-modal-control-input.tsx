@@ -171,7 +171,6 @@ export const OModalControlInput = ({
               onChange={handleAoEnumChange}
               options={aoEnumOptions}
               size="xl"
-              clearable
               disabled={!selectedSearchPoint}
               label={t("modal.selectionControlTitle")}
               className={errors.doValue && "border-red-500"}
