@@ -11,7 +11,7 @@ export function AlertBanner({ hoveredBit }: AlertBannerProps) {
   return (
     <div
       className={cn(
-        "mb-3 w-full  rounded-md border  h-[50px] flex justify-center items-center ",
+        "mb-3 w-full  rounded-md border  h-12.5 flex justify-center items-center ",
         hoveredBit?.colorBg,
       )}
     >
