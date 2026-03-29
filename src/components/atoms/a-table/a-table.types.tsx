@@ -1,6 +1,6 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
 import type { ATableConfig, FilterTableSchema } from "@/lib/configs";
-import type { ColumnSort, Row, RowData } from "@tanstack/react-table";
+import type { Cell, ColumnSort, Row, RowData } from "@tanstack/react-table";
 
 /**
  * ATable is a thin UI layer on top of TanStack Table.
@@ -71,6 +71,7 @@ declare module "@tanstack/react-table" {
      * Optional classname for cell
      */
     cellClassName?: string | ((row: TData) => string);
+    onCellClick?: (cell: Cell<TData, unknown>, row: Row<TData>, index?: number) => void;
   }
 }
 

@@ -17,13 +17,8 @@ import { EMPTY_DATA } from "@/lib/constants";
 
 const cssCommon = "flex items-center text-foreground  cursor-pointer flex-col h-full";
 
-const renderAlertCell = (
-  value: string | null,
-  controls: string[],
-  onClick: () => void,
-  t: TFunction,
-) => (
-  <div className={cssCommon} onClick={onClick}>
+const renderAlertCell = (value: string | null, controls: string[], t: TFunction) => (
+  <div className={cssCommon}>
     <Body2 className="mb-2">{value ?? EMPTY_DATA}</Body2>
 
     <Body2 className="text-center">{t("table.control")}</Body2>
@@ -139,11 +134,11 @@ const getDemandOnlyColumns = (
         renderAlertCell(
           row.original.alertLevelValue?.[li]?.[ti] ?? null,
           row.original.alertLevelControls?.[li]?.[ti] ?? [],
-          () => onCellClick(row.original, li, ti, row.index),
           t,
         ),
       meta: {
-        cellClassName: index === 0 ? "align-middle" : "align-top",
+        cellClassName: index === 0 ? "align-middle" : "align-top ",
+        onCellClick: (_cell, row) => onCellClick(row.original, li, ti, row.index),
       },
       minSize: 200,
       maxSize: 200,
@@ -172,12 +167,12 @@ const getLimitOnlyColumns = (
         renderAlertCell(
           row.original.alertLevelValue?.[li]?.[ti] ?? null,
           row.original.alertLevelControls?.[li]?.[ti] ?? [],
-          () => onCellClick(row.original, li, ti, row.index),
           t,
         ),
       size: 200,
       meta: {
         cellClassName: "align-top",
+        onCellClick: (_cell, row) => onCellClick(row.original, li, ti, row.index),
       },
     }),
   ),
