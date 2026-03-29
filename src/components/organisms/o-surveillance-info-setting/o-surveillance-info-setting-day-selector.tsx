@@ -38,15 +38,19 @@ export const OSurveillanceInfoSettingDaySelector = ({
 
   const getChipClasses = (dayIndex: number): string => {
     const active = isDayActive(dayIndex);
+    const hoverClass =
+      activeTab === "work"
+        ? "hover:bg-primary hover:text-white"
+        : "hover:bg-red-500 hover:text-white";
 
     if (!active) {
-      return "bg-gray-50 text-gray-400 border-gray-200";
+      return `bg-gray-50 text-gray-400 border-gray-200 ${hoverClass}`;
     }
 
     if (activeTab === "work") {
-      return "bg-primary text-white border-primary";
+      return `bg-primary text-white border-primary ${hoverClass}`;
     }
-    return "bg-red-500 text-white border-red-500";
+    return `bg-red-500 text-white border-red-500 ${hoverClass}`;
   };
 
   const handleTabChange = (value: string) => {
@@ -86,7 +90,7 @@ export const OSurveillanceInfoSettingDaySelector = ({
             key={key}
             type="button"
             onClick={() => handleDayToggle(index)}
-            className={`w-9 h-9 flex items-center justify-center border text-sm font-medium rounded-sm cursor-pointer transition-colors hover:text-white ${getChipClasses(index)}`}
+            className={`w-9 h-9 flex items-center justify-center border text-sm font-medium rounded-sm cursor-pointer transition-colors ${getChipClasses(index)}`}
           >
             {t(`common:weekdays.${index}`)}
           </AButton>

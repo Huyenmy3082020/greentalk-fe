@@ -54,12 +54,12 @@ export const OScheduleEditModal = ({
     () => ({
       startHour: "00",
       startMinute: "00",
-      endHour: "00",
       endMinute: "00",
       inTimeAction: "",
       endTimeAction: "",
       continuousLimitTime: "-",
       ...defaultValues,
+      endHour: (defaultValues?.endHour === "24" ? "00" : defaultValues?.endHour || "00") as string,
     }),
     [defaultValues],
   );

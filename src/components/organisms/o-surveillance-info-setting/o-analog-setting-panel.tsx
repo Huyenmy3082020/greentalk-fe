@@ -50,7 +50,7 @@ export const OAnalogSettingPanel = ({ selectedRow }: OAnalogSettingPanelProps) =
     lowerLimitMessage: globalMessages.lowerLimitMessage || "",
   };
 
-  const { control, handleSubmit, reset, trigger, formState, getValues } = useForm<AnalogFormData>({
+  const { control, reset, trigger, formState, getValues } = useForm<AnalogFormData>({
     mode: "onChange",
     resolver: (...args) => zodResolver(analogFormSchema(t))(...args),
     defaultValues: defaultEmptyValues,
@@ -175,7 +175,23 @@ export const OAnalogSettingPanel = ({ selectedRow }: OAnalogSettingPanelProps) =
     }
   };
 
-  const handlePreSubmit = () => {
+  const handlePreSubmit = async () => {
+    const valid = await trigger(
+      [
+        "startHour",
+        "startMinute",
+        "endHour",
+        "endMinute",
+        "upperLimitTrigger",
+        "upperLimitRestore",
+        "lowerLimitTrigger",
+        "lowerLimitRestore",
+      ],
+      { shouldFocus: true },
+    );
+
+    if (!valid) return;
+
     const values = getValues();
     const normalized = normalizeEndTime(
       values.startHour,
@@ -187,7 +203,7 @@ export const OAnalogSettingPanel = ({ selectedRow }: OAnalogSettingPanelProps) =
       notification.warning(t("validation.timeOverlap"));
       return;
     }
-    void handleSubmit(onSubmit)();
+    onSubmit(values);
   };
 
   return (

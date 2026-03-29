@@ -73,13 +73,13 @@ export const OCycleEditModal = ({
     () => ({
       startHour: "00",
       startMinute: "00",
-      endHour: "00",
       endMinute: "00",
       cyclePatternId: "",
       inTimeAction: "",
       endTimeAction: "",
       continuousLimitTime: "10",
       ...defaultValues,
+      endHour: (defaultValues?.endHour === "24" ? "00" : defaultValues?.endHour || "00") as string,
     }),
     [defaultValues],
   );
@@ -259,7 +259,7 @@ export const OCycleEditModal = ({
     <ADialog
       open={open}
       onOpenChange={onOpenChange}
-      title={t("title.cycleEdit")}
+      // title={t("title.cycleEdit")}
       cancelText={t("button.cancel", { ns: "common" })}
       confirmText={t("button.save", { ns: "common" })}
       onConfirm={handlePreSubmit}

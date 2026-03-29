@@ -5,6 +5,7 @@ import { useTranslation } from "react-i18next";
 import type { TFunction } from "i18next";
 
 import { AChartWrapper } from "@/components/atoms/a-chart/a-chart-wrapper";
+import { EMPTY_DATA } from "@/lib/constants";
 import { useSurveillanceInfoSettingStore } from "@/stores/surveillance-info-setting.store";
 import {
   SurveillancePointType,
@@ -181,59 +182,64 @@ const createClockOptions = (
           endH = row.endHour ?? "00";
           endM = row.endMinute ?? "00";
 
+          const formatVal = (val?: string | null) => {
+            if (!val || val === "ー" || val === "-" || val === EMPTY_DATA) return "null";
+            return val;
+          };
+
           if (pt === SurveillancePointType.DEMAND) {
             const d = row as DemandRow;
             contentHtml = `
               <div style="display: flex; justify-content: space-between; margin-bottom: 4px;">
-              <span style="${labelStyle}">${t("table.demand.targetValue")}:</span><span style="${valueStyle}">${d.targetValue}</span>
+              <span style="${labelStyle}">${t("table.demand.targetValue")}:</span><span style="${valueStyle}">${formatVal(d.targetValue)}</span>
             </div>
             <div style="display: flex; justify-content: space-between; margin-bottom: 4px;">
-              <span style="${labelStyle}">${t("table.demand.noteLight")}:</span><span style="${valueStyle}">${d.noteLightTrigger}/${d.noteLightRestore}</span>
+              <span style="${labelStyle}">${t("table.demand.noteLight")}:</span><span style="${valueStyle}">${formatVal(d.noteLightTrigger)}/${formatVal(d.noteLightRestore)}</span>
             </div>
             <div style="display: flex; justify-content: space-between;">
-              <span style="${labelStyle}">${t("table.demand.alertHeavy")}:</span><span style="${valueStyle}">${d.alertHeavyTrigger}/${d.alertHeavyRestore}</span>
+              <span style="${labelStyle}">${t("table.demand.alertHeavy")}:</span><span style="${valueStyle}">${formatVal(d.alertHeavyTrigger)}/${formatVal(d.alertHeavyRestore)}</span>
             </div>
           `;
           } else if (pt === SurveillancePointType.ANALOG) {
             const d = row as AnalogRow;
             contentHtml = `
             <div style="display: flex; justify-content: space-between; margin-bottom: 4px;">
-              <span style="${labelStyle}">${t("table.analog.upperLimitTrigger")}:</span><span style="${valueStyle}">${d.upperLimitTrigger}</span>
+              <span style="${labelStyle}">${t("table.analog.upperLimitTrigger")}:</span><span style="${valueStyle}">${formatVal(d.upperLimitTrigger)}</span>
             </div>
             <div style="display: flex; justify-content: space-between; margin-bottom: 4px;">
-              <span style="${labelStyle}">${t("table.analog.upperLimitRestore")}:</span><span style="${valueStyle}">${d.upperLimitRestore}</span>
+              <span style="${labelStyle}">${t("table.analog.upperLimitRestore")}:</span><span style="${valueStyle}">${formatVal(d.upperLimitRestore)}</span>
             </div>
             <div style="display: flex; justify-content: space-between; margin-bottom: 4px;">
-              <span style="${labelStyle}">${t("table.analog.lowerLimitTrigger")}:</span><span style="${valueStyle}">${d.lowerLimitTrigger}</span>
+              <span style="${labelStyle}">${t("table.analog.lowerLimitTrigger")}:</span><span style="${valueStyle}">${formatVal(d.lowerLimitTrigger)}</span>
             </div>
             <div style="display: flex; justify-content: space-between;">
-              <span style="${labelStyle}">${t("table.analog.lowerLimitRestore")}:</span><span style="${valueStyle}">${d.lowerLimitRestore}</span>
+              <span style="${labelStyle}">${t("table.analog.lowerLimitRestore")}:</span><span style="${valueStyle}">${formatVal(d.lowerLimitRestore)}</span>
             </div>
           `;
           } else if (pt === SurveillancePointType.SCHEDULE) {
             const d = row as ScheduleRow;
             contentHtml = `
             <div style="display: flex; justify-content: space-between; margin-bottom: 4px;">
-              <span style="${labelStyle}">${t("table.schedule.inTimeAction")}:</span><span style="${valueStyle}">${d.inTimeAction}</span>
+              <span style="${labelStyle}">${t("table.schedule.inTimeAction")}:</span><span style="${valueStyle}">${formatVal(d.inTimeAction)}</span>
             </div>
             <div style="display: flex; justify-content: space-between; margin-bottom: 4px;">
-              <span style="${labelStyle}">${t("table.schedule.endTimeAction")}:</span><span style="${valueStyle}">${d.endTimeAction}</span>
+              <span style="${labelStyle}">${t("table.schedule.endTimeAction")}:</span><span style="${valueStyle}">${formatVal(d.analogValueEnd)}</span>
             </div>
             <div style="display: flex; justify-content: space-between;">
-              <span style="${labelStyle}">${t("table.schedule.limitTime")}:</span><span style="${valueStyle}">${d.continuousLimitTime}</span>
+              <span style="${labelStyle}">${t("table.schedule.limitTime")}:</span><span style="${valueStyle}">${formatVal(d.continuousLimitTime)}</span>
             </div>
           `;
           } else if (pt === SurveillancePointType.CYCLE) {
             const d = row as CycleRow;
             contentHtml = `
             <div style="display: flex; justify-content: space-between;">
-              <span style="${labelStyle}">${t("table.cycle.cyclePattern")}:</span><span style="${valueStyle}">${d.cyclePatternName}</span>
+              <span style="${labelStyle}">${t("table.cycle.cyclePattern")}:</span><span style="${valueStyle}">${formatVal(d.cyclePatternName)}</span>
             </div>
           `;
           }
         } // close 'else'
 
-        const timeRangeStr = `${t("table.time")} ${startH}${t("time.hour")}${startM}${t("time.minute")}〜${endH}${t("time.hour")}${endM}${t("time.minute")}`;
+        const timeRangeStr = `${t("table.time")} ${startH}:${startM}〜${endH}:${endM}`;
 
         return `
           <div style="font-size: 12px; min-width: 220px; color: #0f172a;">

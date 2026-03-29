@@ -8,16 +8,23 @@ import { AField, AFieldError } from "@/components/atoms/a-field";
 import { AInput } from "@/components/atoms/a-input";
 import { ASelect } from "@/components/atoms/a-select";
 import { Body2 } from "@/components/atoms/a-typography";
+import { EMPTY_DATA } from "@/lib/constants";
 
 interface MCycleFormFieldsProps {
   control: Control<CycleFormData>;
   actionOptions?: ASelectOption<Record<string, unknown>>[];
-  /** Whether control fields should render as Select (Do/AoEnum) or Input (Ao) */
   isSelectControl?: boolean;
   valueUnit?: string;
-  /** Optional ID prefix for modal context */
   idPrefix?: string;
 }
+
+const LIMIT_TIME_OPTIONS: ASelectOption<Record<string, unknown>>[] = [
+  { label: " ", value: EMPTY_DATA },
+  ...Array.from({ length: 60 }).map((_, i) => ({
+    label: (i + 1).toString(),
+    value: (i + 1).toString(),
+  })),
+];
 
 /**
  * Description: Shared form fields for Cycle surveillance control inputs (inTimeAction, endTimeAction, continuousLimitTime).
@@ -112,13 +119,13 @@ export const MCycleFormFields = ({
         render={({ field, fieldState }) => (
           <AField data-invalid={fieldState.invalid}>
             <div className="flex items-end gap-x-2">
-              <AInput
+              <ASelect
                 id={`${idPrefix}continuousLimitTime`}
                 name="continuousLimitTime"
                 label={t("panel.schedule.continuousLimitTime")}
                 value={field.value}
                 onChange={field.onChange}
-                aria-invalid={fieldState.invalid}
+                options={LIMIT_TIME_OPTIONS}
                 classNames={{ wrapper: "flex-1" }}
               />
               <Body2 className="text-slate-600 pb-2.5 shrink-0">{t("panel.schedule.minute")}</Body2>

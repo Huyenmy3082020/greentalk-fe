@@ -58,6 +58,8 @@ export const OScheduleSettingTable = () => {
     if (selectedRows.length === 1) {
       setEditingRow(selectedRows[0].original);
       setEditModalOpen(true);
+    } else if (selectedRows.length > 1) {
+      notification.warning(t("validation.multipleMonitoringSettingsSelected"));
     } else {
       notification.warning(t("validation.noMonitoringSettingsSelected"));
     }

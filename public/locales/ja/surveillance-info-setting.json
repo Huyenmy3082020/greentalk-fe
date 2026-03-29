@@ -61,11 +61,13 @@
       "limitTime": "制限時間"
     },
     "cycle": {
-      "cyclePattern": "サイクルパターン",
+      "cyclePattern": "サイクル制御",
       "controlFor": "時間内制御",
       "controlEnd": "終了時制御",
       "limitTime": "制限時間",
-      "minutes": "分"
+      "minutes": "分",
+      "inTimeAction": "時間内制御内容",
+      "endTimeAction": "終了時制御内容"
     }
   },
   "panel": {
@@ -130,7 +132,7 @@
     },
     "demand": {
       "targetRequired": "目標値を入力してください。",
-      "numericFormat": "正の数値で、整数部6桁以下、小数部4桁以下で入力してください。",
+      "numericFormat": "正の数値で、整数部9桁以下、小数部4桁以下で入力してください。",
       "atLeastOnePair": "少なくとも1つの警報レベルを入力してください",
       "atLeastOneTriggerOrRestore": "発生値/復旧値を最低一つ入力してください。",
       "pairRequired": "{{field}} を入力してください。",
@@ -163,6 +165,7 @@
     },
     "timeOverlap": "時間帯が重複しています",
     "noMonitoringSettingsSelected": "監視設定が選択されていません。",
+    "multipleMonitoringSettingsSelected": "複数の監視設定を同時に変更することは出来ません。",
     "submit": {
       "demandMessageRequired": "メッセージを入力してください",
       "analogMessageRequired": "メッセージを入力してください"
@@ -175,7 +178,7 @@
   "confirm": {
     "emptyTable": {
       "title": "確認",
-      "message": "未設定ですがよろしいですか？（監視を行わない設定となります）"
+      "message": "監視期間の設定がないため、通常期間として登録されません。　宜しいですか？"
     }
   }
 }

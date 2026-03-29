@@ -66,7 +66,6 @@ export const ODemandEditModal = ({
     () => ({
       startHour: "00",
       startMinute: "00",
-      endHour: "00",
       endMinute: "00",
       targetValue: "",
       noteLightTrigger: "",
@@ -82,6 +81,7 @@ export const ODemandEditModal = ({
       alertLightMessage: globalAlertLightMsg,
       alertHeavyMessage: globalAlertHeavyMsg,
       ...defaultValues,
+      endHour: (defaultValues?.endHour === "24" ? "00" : defaultValues?.endHour || "00") as string,
     }),
     // eslint-disable-next-line react-hooks/exhaustive-deps
     [defaultValues],

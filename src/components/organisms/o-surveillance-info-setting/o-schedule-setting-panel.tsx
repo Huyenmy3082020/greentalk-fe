@@ -40,14 +40,17 @@ export const OScheduleSettingPanel = ({
   const updateRow = useSurveillanceInfoSettingStore((s) => s.updateRow);
   const clearSelection = useSurveillanceInfoSettingStore((s) => s.clearSelection);
 
+  const isSelectControl = _pointType === PointType.DO || _pointType === PointType.AO_ENUM;
+  const actionDefault = isSelectControl ? EMPTY_DATA : "";
+
   const defaultEmptyValues: ScheduleFormData = {
     startHour: "00",
     startMinute: "00",
     endHour: "00",
     endMinute: "00",
-    inTimeAction: EMPTY_DATA,
-    endTimeAction: EMPTY_DATA,
-    continuousLimitTime: "60",
+    inTimeAction: actionDefault,
+    endTimeAction: actionDefault,
+    continuousLimitTime: "",
   };
 
   const { control, handleSubmit, reset, trigger, formState, getValues } = useForm<ScheduleFormData>(
@@ -76,8 +79,8 @@ export const OScheduleSettingPanel = ({
         startMinute: selectedRow.startMinute,
         endHour: selectedRow.endHour,
         endMinute: selectedRow.endMinute,
-        inTimeAction: selectedRow.inTimeAction || EMPTY_DATA,
-        endTimeAction: selectedRow.endTimeAction || EMPTY_DATA,
+        inTimeAction: selectedRow.inTimeAction || actionDefault,
+        endTimeAction: selectedRow.endTimeAction || actionDefault,
         continuousLimitTime: selectedRow.continuousLimitTime,
       });
     } else {
@@ -126,6 +129,8 @@ export const OScheduleSettingPanel = ({
       const row: ScheduleRow = {
         id: nanoid(),
         periodId: "",
+        analogValue: "",
+        analogValueEnd: "",
         ...finalData,
       };
       addRow(row);

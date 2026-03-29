@@ -49,7 +49,6 @@ export const OAnalogEditModal = ({
     () => ({
       startHour: "00",
       startMinute: "00",
-      endHour: "00",
       endMinute: "00",
       upperLimitTrigger: "",
       upperLimitRestore: "",
@@ -58,6 +57,7 @@ export const OAnalogEditModal = ({
       upperLimitMessage: "",
       lowerLimitMessage: "",
       ...defaultValues,
+      endHour: (defaultValues?.endHour === "24" ? "00" : defaultValues?.endHour || "00") as string,
     }),
     [defaultValues],
   );

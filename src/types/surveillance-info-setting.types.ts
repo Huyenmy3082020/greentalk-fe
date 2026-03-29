@@ -280,6 +280,8 @@ export interface ScheduleRow extends BaseRow {
   inTimeAction: string;
   endTimeAction: string;
   continuousLimitTime: string;
+  analogValue: string;
+  analogValueEnd: string;
 }
 
 /**

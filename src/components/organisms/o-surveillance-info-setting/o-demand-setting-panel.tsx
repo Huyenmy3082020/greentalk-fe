@@ -75,7 +75,7 @@ export const ODemandSettingPanel = ({
     alertHeavyMessage: initialMessages?.alertHeavyMessage ?? "",
   };
 
-  const { control, handleSubmit, reset, trigger, formState, getValues } = useForm<DemandFormData>({
+  const { control, reset, trigger, formState, getValues } = useForm<DemandFormData>({
     mode: "onChange",
     resolver: (...args) => zodResolver(demandFormSchema(t))(...args),
     defaultValues: defaultEmptyValues,
@@ -183,11 +183,32 @@ export const ODemandSettingPanel = ({
         alertHeavyMessage: finalData.alertHeavyMessage ?? "",
       };
       addRow(row);
-      reset(defaultEmptyValues);
+      // reset(defaultEmptyValues);
     }
   };
 
-  const handlePreSubmit = () => {
+  const handlePreSubmit = async () => {
+    const valid = await trigger(
+      [
+        "startHour",
+        "startMinute",
+        "endHour",
+        "endMinute",
+        "targetValue",
+        "noteLightTrigger",
+        "noteLightRestore",
+        "noteHeavyTrigger",
+        "noteHeavyRestore",
+        "alertLightTrigger",
+        "alertLightRestore",
+        "alertHeavyTrigger",
+        "alertHeavyRestore",
+      ],
+      { shouldFocus: true },
+    );
+
+    if (!valid) return;
+
     const values = getValues();
     const normalized = normalizeEndTime(
       values.startHour,
@@ -199,7 +220,7 @@ export const ODemandSettingPanel = ({
       notification.warning(t("validation.timeOverlap"));
       return;
     }
-    void handleSubmit(onSubmit)();
+    onSubmit(values);
   };
 
   return (

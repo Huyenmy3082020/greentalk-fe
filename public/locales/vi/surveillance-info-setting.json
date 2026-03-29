@@ -65,7 +65,9 @@
       "controlFor": "Thời gian trong điều khiển",
       "controlEnd": "Điều khiển kết thúc",
       "limitTime": "Giới hạn thời gian",
-      "minutes": "phút"
+      "minutes": "phút",
+      "inTimeAction": "Nội dung điều khiển trong thời gian",
+      "endTimeAction": "Nội dung điều khiển khi kết thúc"
     }
   },
   "panel": {
@@ -130,7 +132,7 @@
     },
     "demand": {
       "targetRequired": "Vui lòng nhập giá trị mục tiêu.",
-      "numericFormat": "Vui lòng nhập số dương, tối đa 6 chữ số phần nguyên và 4 chữ số phần thập phân.",
+      "numericFormat": "Vui lòng nhập số dương, tối đa 9 chữ số phần nguyên và 4 chữ số phần thập phân.",
       "atLeastOnePair": "Phải nhập ít nhất một cặp cảnh báo",
       "atLeastOneTriggerOrRestore": "Vui lòng nhập ít nhất một giá trị phát sinh/phục hồi.",
       "pairRequired": "Vui lòng nhập {{field}}.",
@@ -163,6 +165,7 @@
     },
     "timeOverlap": "Khoảng thời gian trùng lặp với mục đã có",
     "noMonitoringSettingsSelected": "Không có cài đặt giám sát nào được chọn.",
+    "multipleMonitoringSettingsSelected": "Không thể chỉnh sửa nhiều cài đặt giám sát cùng lúc.",
     "submit": {
       "demandMessageRequired": "Vui lòng nhập tin nhắn chú ý/cảnh báo",
       "analogMessageRequired": "Vui lòng nhập tin nhắn giới hạn trên/dưới"
@@ -175,7 +178,7 @@
   "confirm": {
     "emptyTable": {
       "title": "Xác nhận",
-      "message": "Chưa có cài đặt nào, hệ thống sẽ lưu thành kỳ không giám sát. Chắc chắn không?"
+      "message": "Vì chưa thiết lập thời gian giám sát, nên sẽ không được đăng ký làm kỳ thông thường. Bạn có chắc chắn không?"
     }
   }
 }
