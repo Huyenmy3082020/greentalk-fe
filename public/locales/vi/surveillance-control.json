@@ -16,35 +16,35 @@
     "control": "Điều khiển",
     "alertLevelName100_0": {
       "type": "Giá trị phát sinh",
-      "label": "Cảnh báo Chú ý"
+      "label": "cảnh báo Chú ý"
     },
     "alertLevelName100_1": {
       "type": "Giá trị phục hồi",
-      "label": "Cảnh báo Chú ý"
+      "label": "cảnh báo Chú ý"
     },
     "alertLevelName200_0": {
       "type": "Giá trị phát sinh",
-      "label": "Cảnh báo Cần lưu ý"
+      "label": "cảnh báo Cần lưu ý"
     },
     "alertLevelName200_1": {
       "type": "Giá trị phục hồi",
-      "label": "Cảnh báo Cần lưu ý"
+      "label": "cảnh báo Cần lưu ý"
     },
     "alertLevelName300_0": {
       "type": "Giá trị phát sinh",
-      "label": "Cảnh báo nhẹ"
+      "label": "cảnh báo nhẹ"
     },
     "alertLevelName300_1": {
       "type": "Giá trị phục hồi",
-      "label": "Cảnh báo nhẹ"
+      "label": "cảnh báo nhẹ"
     },
     "alertLevelName400_0": {
       "type": "Giá trị phát sinh",
-      "label": "Cảnh báo nghiêm trọng"
+      "label": "cảnh báo nghiêm trọng"
     },
     "alertLevelName400_1": {
       "type": "Giá trị phục hồi",
-      "label": "Cảnh báo nghiêm trọng"
+      "label": "cảnh báo nghiêm trọng"
     },
 
     "upperLimitOccurrence": "Giá trị phát sinh ngưỡng trên",

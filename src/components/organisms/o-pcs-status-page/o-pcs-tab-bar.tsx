@@ -49,7 +49,7 @@ export function OPcsTabBar({
             >
               {renderDot(badge)}
               <Subtitle2>
-                {index === 0 ? t("tab_label_main") : t("tab_label", { index: index + 1 })}
+                {index === 0 ? t("tab_label_main") : t("tab_label", { index: index })}
               </Subtitle2>
             </div>
           );
