@@ -69,13 +69,14 @@ export function createControlSettingsSchema(t: TFunction) {
       const aoRows = data?.selectedPoints.filter((r) => r.pointTypeName === PointType.AO);
       for (const row of aoRows) {
         const val = data.settingValues[row.pointId] ?? "";
-        console.log("val", val);
-        if (!val || !validateAoValue(val, row.significantL, row.significantR)) {
+        const significantL = row.significantL;
+        const significantR = row.significantR;
+        if (!val) {
           ctx.addIssue({
             code: z.ZodIssueCode.custom,
             message: t("msg.invalidAoValue", {
-              sigL: row.significantL,
-              sigR: row.significantR,
+              sigL: significantL,
+              sigR: significantR,
             }),
             path: ["settingValues", row.pointId],
           });
@@ -83,6 +84,15 @@ export function createControlSettingsSchema(t: TFunction) {
           ctx.addIssue({
             code: z.ZodIssueCode.custom,
             message: t("msg.prohibitedChar"),
+            path: ["settingValues", row.pointId],
+          });
+        } else if (!validateAoValue(val, significantL, significantR)) {
+          ctx.addIssue({
+            code: z.ZodIssueCode.custom,
+            message: t("msg.invalidAoValue", {
+              sigL: significantL,
+              sigR: significantR,
+            }),
             path: ["settingValues", row.pointId],
           });
         }
