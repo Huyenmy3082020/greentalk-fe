@@ -15,36 +15,36 @@
     "demandDesiredValue": "Giá trị mục tiêu",
     "control": "Điều khiển",
     "alertLevelName100_0": {
-      "type": "Giá trị phát sinh",
-      "label": "cảnh báo Chú ý"
+      "type": "giá trị phát sinh",
+      "label": "Cảnh báo Chú ý"
     },
     "alertLevelName100_1": {
-      "type": "Giá trị phục hồi",
-      "label": "cảnh báo Chú ý"
+      "type": "giá trị phục hồi",
+      "label": "Cảnh báo Chú ý"
     },
     "alertLevelName200_0": {
-      "type": "Giá trị phát sinh",
-      "label": "cảnh báo Cần lưu ý"
+      "type": "giá trị phát sinh",
+      "label": "Cảnh báo Cần lưu ý"
     },
     "alertLevelName200_1": {
-      "type": "Giá trị phục hồi",
-      "label": "cảnh báo Cần lưu ý"
+      "type": "giá trị phục hồi",
+      "label": "Cảnh báo Cần lưu ý"
     },
     "alertLevelName300_0": {
-      "type": "Giá trị phát sinh",
-      "label": "cảnh báo nhẹ"
+      "type": "giá trị phát sinh",
+      "label": "Cảnh báo nhẹ"
     },
     "alertLevelName300_1": {
-      "type": "Giá trị phục hồi",
-      "label": "cảnh báo nhẹ"
+      "type": "giá trị phục hồi",
+      "label": "Cảnh báo nhẹ"
     },
     "alertLevelName400_0": {
-      "type": "Giá trị phát sinh",
-      "label": "cảnh báo nghiêm trọng"
+      "type": "giá trị phát sinh",
+      "label": "Cảnh báo nghiêm trọng"
     },
     "alertLevelName400_1": {
-      "type": "Giá trị phục hồi",
-      "label": "cảnh báo nghiêm trọng"
+      "type": "giá trị phục hồi",
+      "label": "Cảnh báo nghiêm trọng"
     },
 
     "upperLimitOccurrence": "Giá trị phát sinh ngưỡng trên",
