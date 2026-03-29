@@ -54,7 +54,6 @@ interface ATableProps<TData> extends React.ComponentProps<"div"> {
 
   /** ADD: style cho toàn bộ row (dùng alertColor HEX/RGB) */
   getRowStyle?: (row: Row<TData>) => React.CSSProperties;
-
   classNames?: {
     wrapper?: string;
     container?: string;
@@ -148,6 +147,7 @@ export function ATable<TData>({
                           ...getCommonPinningStyles({ column: cell.column }),
                           maxWidth: cell.column.columnDef.maxSize,
                         }}
+                        onClick={() => meta?.onCellClick?.(cell, row)}
                         className={cn(
                           "px-4 py-3 leading-[18px] align-middle truncate border-b border-b-slate-200",
                           typeof meta?.cellClassName === "function"

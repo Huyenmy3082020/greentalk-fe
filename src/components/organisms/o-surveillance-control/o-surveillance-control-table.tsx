@@ -38,11 +38,11 @@ export const OSurveillanceControlTable = ({
   const navigate = useNavigate();
   const { isRegisterControlSetting, registerControlSettingMutation } =
     useSurveillanceControlMutations();
-
+  const surveillanceType = searchParams.get("suType");
   const handleDirectRoute = () => {
     const urlSurveillanceTermInfo = {
       pid: searchParams.get("pid") ?? "",
-      suType: searchParams.get("suType") ?? "",
+      suType: surveillanceType ?? "",
       pgid: searchParams.get("pgid") ?? "",
     };
 
@@ -137,9 +137,9 @@ export const OSurveillanceControlTable = ({
         t,
         onExclusion: handleExclusion,
         onCellClick,
-        surveillanceType: responseData?.surveillanceType,
+        surveillanceType: Number(surveillanceType),
       }),
-    [t, onCellClick, responseData, handleExclusion],
+    [t, onCellClick, handleExclusion, surveillanceType],
   );
   const tableData = React.useMemo(
     () =>
