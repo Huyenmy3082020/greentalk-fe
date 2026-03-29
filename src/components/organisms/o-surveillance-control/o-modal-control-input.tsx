@@ -171,6 +171,8 @@ export const OModalControlInput = ({
               onChange={handleAoEnumChange}
               options={aoEnumOptions}
               size="xl"
+              clearable
+              required
               disabled={!selectedSearchPoint}
               label={t("modal.selectionControlTitle")}
               className={errors.doValue && "border-red-500"}
@@ -193,6 +195,7 @@ export const OModalControlInput = ({
                 options={DO_OPTIONS}
                 size="xl"
                 clearable
+                required
                 disabled={!selectedSearchPoint}
                 label={t("modal.selectionControlTitle")}
                 aria-invalid={errors.doValue}
@@ -219,6 +222,7 @@ export const OModalControlInput = ({
                 classNames={{
                   label: errors.aoValue && "text-red-500",
                 }}
+                required
               />
               {selectedSearchPoint?.unitName && (
                 <Subtitle1 className=" h-11 flex items-center justify-center ">

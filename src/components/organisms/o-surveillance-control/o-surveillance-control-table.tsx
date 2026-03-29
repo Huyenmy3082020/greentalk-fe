@@ -196,7 +196,8 @@ export const OSurveillanceControlTable = ({
         </div>
         <ATable
           classNames={{
-            wrapper: "**:data-[slot=table-container]:max-h-[500px]",
+            wrapper:
+              "**:data-[slot=table-container]:max-h-[500px] **:data-[slot=table-container]:[overflow-anchor:none] ",
           }}
           table={table}
           isLoading={isLoading}
