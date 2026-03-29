@@ -22,20 +22,17 @@ interface PointRowProps {
 export default function PointRow({ point, statusMap, onBitHover, onBitLeave }: PointRowProps) {
   const raw = getPointRawValue(point, statusMap);
   const commErr = isCommError(raw);
-
   const bits = parseBits(raw);
   const { t } = useTranslation("pcs-status");
 
   const hasAlert = bits?.some(
     (b, i) => b === "1" && point.bitErrorFlgs[i] === "1" && !!point.bitErrorNames[i],
   );
-  const empty = bits?.some((b, i) => !b && !point.bitErrorFlgs[i] && !point.bitErrorNames[i]);
-
   const hexText = raw === undefined ? "" : commErr ? t(`${raw}`) : toHex4(raw);
-
   const bitProps = { point, bits, rawValue: raw, onHover: onBitHover, onLeave: onBitLeave };
   const { pcs, status } = parseJP(point?.pointName || "");
 
+  const { i18n } = useTranslation();
   return (
     <div className="flex  items-center gap-2 border-b border-gray-100 py-4 rounded-2xl  hover:bg-gray-50/60 last:border-b-0">
       <Content2 className="w-[30%] ">
@@ -62,10 +59,10 @@ export default function PointRow({ point, statusMap, onBitHover, onBitLeave }: P
         {/* Hex value badge */}
         <div
           className={cn(
-            "w-[106px] h-8 shrink-0 border text-foreground text-sm font-medium rounded flex justify-center items-center",
-            commErr ? "  text-white bg-alarm-4" : "",
+            " h-8 shrink-0 border text-foreground text-sm bg-gray-400 font-medium rounded flex justify-center items-center",
+            !!commErr && "  text-white bg-alarm-4",
             !commErr && hasAlert ? "bg-yellow-400 " : "",
-            !empty && !hasAlert ? " bg-gray-400" : "",
+            i18n.language === "en" ? "w-40" : "w-27.5",
           )}
         >
           {hexText}

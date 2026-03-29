@@ -46,7 +46,7 @@ export function usePcsStatusSearchQuery(params: pcStatusSearchParams, enabled: b
 export function usePcsStatusQuery(
   params: pcsStatusParams,
   enabled: boolean,
-  //   refetchInterval = 5000,
+  refetchInterval = 5000,
 ) {
   const query = useQuery({
     queryKey: QUERY_KEYS.PCS_STATUS.GET_STATUS(params),
@@ -54,7 +54,7 @@ export function usePcsStatusQuery(
     enabled,
     refetchOnMount: "always",
     staleTime: 0,
-    // refetchInterval: enabled ? refetchInterval : false,
+    refetchInterval: enabled ? refetchInterval : false,
   });
 
   return {
