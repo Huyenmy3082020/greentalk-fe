@@ -78,3 +78,17 @@ export interface HoveredBit {
   name: string;
   colorBg: string;
 }
+
+export const PointStatePCSValue = {
+  IDLE: "idle",
+  COMM_ERROR: "comm-error",
+  ALERT: "alert",
+  OK: "ok",
+} as const;
+export type PointStatePCSType = (typeof PointStatePCSValue)[keyof typeof PointStatePCSValue];
+
+export const TabBadgeValue = {
+  ERROR: "error",
+  ALERT: "alert",
+} as const;
+export type TabBadgeType = (typeof TabBadgeValue)[keyof typeof TabBadgeValue] | null;

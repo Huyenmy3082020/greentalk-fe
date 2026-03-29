@@ -1,20 +1,15 @@
-import type {
-  NormalizedPoint,
-  PcsNormalizedData,
-  PcsRawValue,
-  PcsStatusMap,
-  TabItem,
+import {
+  PointStatePCSValue,
+  TabBadgeValue,
+  type NormalizedPoint,
+  type PcsNormalizedData,
+  type PcsRawValue,
+  type PcsStatusMap,
+  type PointStatePCSType,
+  type TabBadgeType,
+  type TabItem,
 } from "@/types";
 
-// ── Data Transform ───────────────────────────────────────────
-
-/**
- * Chuẩn hóa 1 point từ API (flat fields) → object có arrays.
- * API trả về: bitErrorName0..15, bitErrorFlg0..15 (flat)
- * Sau normalize: bitErrorNames[i] / bitErrorFlgs[i] (index = bit number)
- * index 0 = bit0 (LSB), index 15 = bit15 (MSB)
- *
- */
 export function normalizePoint(raw: TabItem): NormalizedPoint {
   const record = raw as unknown as Record<string, string | null>;
   const bitErrorNames = Array.from({ length: 16 }, (_, i) => record[`bitErrorName${i}`] ?? null);
@@ -48,7 +43,7 @@ export function parseBits(rawValue: PcsRawValue): string[] | null {
 }
 
 /*
-  Kiểm tra xem rawValue có phải lỗi giao tiếp không (không phải số).
+  Kiểm tra xem rawValue có phải lỗi giao tiếp không.
  */
 export function isCommError(rawValue: PcsRawValue): boolean {
   if (rawValue === undefined || rawValue === null) return false;
@@ -56,7 +51,7 @@ export function isCommError(rawValue: PcsRawValue): boolean {
 }
 
 /**
- Chuyển rawValue → chuỗi HEX 4 ký tự để hiển thị.
+ Chuyển rawValue → chuỗi HEX 4 
  */
 export function toHex4(rawValue: PcsRawValue): string {
   const num = Math.floor(parseFloat(String(rawValue)));
@@ -74,35 +69,29 @@ export function getPointRawValue(point: NormalizedPoint, statusMap: PcsStatusMap
 /**
  * Tính trạng thái của 1 point dựa vào statusMap.
  */
-export function getPointState(
-  point: NormalizedPoint,
-  statusMap: PcsStatusMap,
-): "idle" | "comm-error" | "alert" | "ok" {
+export function getPointState(point: NormalizedPoint, statusMap: PcsStatusMap): PointStatePCSType {
   const raw = getPointRawValue(point, statusMap);
-  if (raw === undefined) return "idle";
-  if (isCommError(raw)) return "comm-error";
+  if (raw === undefined) return PointStatePCSValue.IDLE;
+  if (isCommError(raw)) return PointStatePCSValue.COMM_ERROR;
   const bits = parseBits(raw);
-  if (!bits) return "idle";
+  if (!bits) return PointStatePCSValue.IDLE;
   const hasAlert = bits.some(
     (b, i) => b === "1" && point.bitErrorFlgs[i] === "1" && !!point.bitErrorNames[i],
   );
-  return hasAlert ? "alert" : "ok";
+  return hasAlert ? PointStatePCSValue.ALERT : PointStatePCSValue.OK;
 }
 
 /**
  * Tính badge cảnh báo của 1 tab từ toàn bộ points trong tab.
  */
-export function getTabBadge(
-  points: NormalizedPoint[],
-  statusMap: PcsStatusMap,
-): "error" | "alert" | null {
+export function getTabBadge(points: NormalizedPoint[], statusMap: PcsStatusMap): TabBadgeType {
   let hasAlert = false;
   for (const p of points) {
     const state = getPointState(p, statusMap);
-    if (state === "comm-error") return "error";
-    if (state === "alert") hasAlert = true;
+    if (state === PointStatePCSValue.COMM_ERROR) return TabBadgeValue.ERROR;
+    if (state === PointStatePCSValue.ALERT) hasAlert = true;
   }
-  return hasAlert ? "alert" : null;
+  return hasAlert ? TabBadgeValue.ALERT : null;
 }
 export const parseJP = (text: string) => {
   const match = text.match(/パワコン(\d+)\s*ステータス(\d+)/);

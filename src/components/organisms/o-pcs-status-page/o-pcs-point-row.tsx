@@ -59,9 +59,10 @@ export default function PointRow({ point, statusMap, onBitHover, onBitLeave }: P
         {/* Hex value badge */}
         <div
           className={cn(
-            " h-8 shrink-0 border text-foreground text-sm bg-gray-400 font-medium rounded flex justify-center items-center",
+            " h-8 shrink-0 border text-foreground text-sm bg-white font-medium rounded flex justify-center items-center",
             !!commErr && "  text-white bg-alarm-4",
             !commErr && hasAlert ? "bg-yellow-400 " : "",
+            !commErr && !hasAlert && "bg-gray-400 ",
             i18n.language === "en" ? "w-40" : "w-27.5",
           )}
         >
