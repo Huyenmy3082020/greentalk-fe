@@ -3,17 +3,27 @@ import React from "react";
 import { Controller, useForm } from "react-hook-form";
 import { useTranslation } from "react-i18next";
 
-import { demandFormSchema, type DemandFormData } from "../o-surveillance-info-setting-schema";
+import {
+  demandFormSchema,
+  validateDemandCrossFields,
+  type DemandFormData,
+} from "../o-surveillance-info-setting-schema";
 
 import { ADialog } from "@/components/atoms/a-dialog";
 import { ASelect } from "@/components/atoms/a-select";
 import { Body2, Subtitle1 } from "@/components/atoms/a-typography";
 import { MDemandFormFields } from "@/components/organisms/o-surveillance-info-setting/m-surveillance-form-fields";
+import {
+  isTimeOverlapping,
+  normalizeEndTime,
+} from "@/components/organisms/o-surveillance-info-setting/o-cycle-setting-utils";
+import { notification } from "@/lib/notification";
+import { useSurveillanceInfoSettingStore } from "@/stores/surveillance-info-setting.store";
 
 type Props = {
   open: boolean;
   onOpenChange: (open: boolean) => void;
-  defaultValues?: Partial<DemandFormData>;
+  defaultValues?: Partial<DemandFormData> & { id?: string };
   onSave: (data: DemandFormData) => void;
   valueUnit?: string;
 };
@@ -39,6 +49,19 @@ export const ODemandEditModal = ({
 }: Props) => {
   const { t, i18n } = useTranslation(["surveillance-info-setting", "common"]);
 
+  /**
+   * Read global messages from store to use as fallback for message fields.
+   * Messages are shared across all rows — row-level values override if present.
+   */
+  const globalNoteLightMsg = useSurveillanceInfoSettingStore((s) => s.demandMessageNoteLevelLight);
+  const globalNoteHeavyMsg = useSurveillanceInfoSettingStore((s) => s.demandMessageNoteLevelHeavy);
+  const globalAlertLightMsg = useSurveillanceInfoSettingStore(
+    (s) => s.demandMessageAlertLevelLight,
+  );
+  const globalAlertHeavyMsg = useSurveillanceInfoSettingStore(
+    (s) => s.demandMessageAlertLevelHeavy,
+  );
+
   const baseDefaultValues: DemandFormData = React.useMemo(
     () => ({
       startHour: "00",
@@ -54,16 +77,17 @@ export const ODemandEditModal = ({
       alertLightRestore: "",
       alertHeavyTrigger: "",
       alertHeavyRestore: "",
-      noteLightMessage: "",
-      noteHeavyMessage: "",
-      alertLightMessage: "",
-      alertHeavyMessage: "",
+      noteLightMessage: globalNoteLightMsg,
+      noteHeavyMessage: globalNoteHeavyMsg,
+      alertLightMessage: globalAlertLightMsg,
+      alertHeavyMessage: globalAlertHeavyMsg,
       ...defaultValues,
     }),
+    // eslint-disable-next-line react-hooks/exhaustive-deps
     [defaultValues],
   );
 
-  const { control, handleSubmit, reset, trigger, formState } = useForm<DemandFormData>({
+  const { control, handleSubmit, reset, trigger, formState, getValues } = useForm<DemandFormData>({
     resolver: (...args) => zodResolver(demandFormSchema(t))(...args),
     defaultValues: baseDefaultValues,
   });
@@ -87,22 +111,46 @@ export const ODemandEditModal = ({
     }
   }, [i18n.language, open, trigger, formState.errors]);
 
+  const activeRows = useSurveillanceInfoSettingStore((s) =>
+    s.activeTab === "work" ? s.workRows : s.unworkRows,
+  );
+
   const onSubmit = (data: DemandFormData) => {
+    const crossFieldError = validateDemandCrossFields(data, t);
+    if (crossFieldError) {
+      notification.warning(crossFieldError);
+      return;
+    }
     onSave(data);
     onOpenChange(false);
+  };
+
+  const handlePreSubmit = (e?: React.FormEvent) => {
+    e?.preventDefault();
+    const values = getValues();
+    const normalized = normalizeEndTime(
+      values.startHour,
+      values.startMinute,
+      values.endHour,
+      values.endMinute,
+    );
+    if (isTimeOverlapping({ ...values, ...normalized }, activeRows, defaultValues?.id)) {
+      notification.warning(t("validation.timeOverlap"));
+      return;
+    }
+    void handleSubmit(onSubmit)(e);
   };
 
   return (
     <ADialog
       open={open}
       onOpenChange={onOpenChange}
-      title={t("title.demandEdit")}
       cancelText={t("button.cancel", { ns: "common" })}
       confirmText={t("button.save", { ns: "common" })}
-      onConfirm={handleSubmit(onSubmit)}
-      className="max-w-2xl"
+      onConfirm={handlePreSubmit}
+      className="sm:max-w-4xl"
     >
-      <form onSubmit={handleSubmit(onSubmit)} className="flex flex-col gap-6">
+      <form onSubmit={handlePreSubmit} className="flex flex-col gap-6">
         {/* Time section */}
         <div className="flex flex-col gap-y-4">
           <Subtitle1 className="font-bold text-slate-800">{t("panel.applyTime")}</Subtitle1>

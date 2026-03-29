@@ -17,7 +17,11 @@ import {
   useSurveillanceInfoSettingStore,
 } from "@/stores/surveillance-info-setting.store";
 
-export const ODemandSettingTable = () => {
+interface ODemandSettingTableProps {
+  valueUnit?: string;
+}
+
+export const ODemandSettingTable = ({ valueUnit = "" }: ODemandSettingTableProps) => {
   const { t } = useTranslation("surveillance-info-setting");
   const rows = useSurveillanceInfoSettingStore((s) =>
     s.activeTab === "work" ? s.workRows : s.unworkRows,
@@ -92,7 +96,6 @@ export const ODemandSettingTable = () => {
         />
         <AButton
           className="bg-primary hover:bg-primary/80 text-white min-w-[100px]"
-          // disabled={selectedIds.length !== 1}
           onClick={handleEditClick}
         >
           {t("button.edit")}
@@ -105,6 +108,7 @@ export const ODemandSettingTable = () => {
           onOpenChange={setEditModalOpen}
           defaultValues={editingRow}
           onSave={handleSave}
+          valueUnit={valueUnit}
         />
       )}
     </div>

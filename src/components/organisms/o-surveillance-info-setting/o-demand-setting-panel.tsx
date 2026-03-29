@@ -6,28 +6,40 @@ import { useTranslation } from "react-i18next";
 import { useShallow } from "zustand/react/shallow";
 
 import { isTimeOverlapping, normalizeEndTime } from "./o-cycle-setting-utils";
-import { demandFormSchema, type DemandFormData } from "./o-surveillance-info-setting-schema";
+import {
+  demandFormSchema,
+  validateDemandCrossFields,
+  type DemandFormData,
+} from "./o-surveillance-info-setting-schema";
 
 import type { DemandRow } from "@/types";
 
 import { AButton } from "@/components/atoms/a-button";
 import { AField, AFieldError } from "@/components/atoms/a-field";
+import { AInput } from "@/components/atoms/a-input";
 import { ASelect } from "@/components/atoms/a-select";
 import { Body2, Subtitle1 } from "@/components/atoms/a-typography";
 import { MDemandFormFields } from "@/components/organisms/o-surveillance-info-setting/m-surveillance-form-fields";
 import { notification } from "@/lib/notification";
 import { useSurveillanceInfoSettingStore } from "@/stores/surveillance-info-setting.store";
 
+interface DemandInitialMessages {
+  noteLightMessage: string;
+  noteHeavyMessage: string;
+  alertLightMessage: string;
+  alertHeavyMessage: string;
+}
+
 interface ODemandSettingPanelProps {
   valueUnit?: string;
-  messageOptions?: { label: string; value: string }[];
   selectedRow?: DemandRow | null;
+  initialMessages?: DemandInitialMessages;
 }
 
 export const ODemandSettingPanel = ({
   valueUnit = "",
-  messageOptions = [],
   selectedRow,
+  initialMessages,
 }: ODemandSettingPanelProps) => {
   const { t, i18n } = useTranslation(["surveillance-info-setting", "common", "point-group"]);
   const addRow = useSurveillanceInfoSettingStore((s) => s.addRow);
@@ -57,13 +69,13 @@ export const ODemandSettingPanel = ({
     alertLightRestore: "",
     alertHeavyTrigger: "",
     alertHeavyRestore: "",
-    noteLightMessage: globalMessages.noteLightMessage,
-    noteHeavyMessage: globalMessages.noteHeavyMessage,
-    alertLightMessage: globalMessages.alertLightMessage,
-    alertHeavyMessage: globalMessages.alertHeavyMessage,
+    noteLightMessage: initialMessages?.noteLightMessage ?? "",
+    noteHeavyMessage: initialMessages?.noteHeavyMessage ?? "",
+    alertLightMessage: initialMessages?.alertLightMessage ?? "",
+    alertHeavyMessage: initialMessages?.alertHeavyMessage ?? "",
   };
 
-  const { control, handleSubmit, reset, trigger, formState } = useForm<DemandFormData>({
+  const { control, handleSubmit, reset, trigger, formState, getValues } = useForm<DemandFormData>({
     mode: "onChange",
     resolver: (...args) => zodResolver(demandFormSchema(t))(...args),
     defaultValues: defaultEmptyValues,
@@ -116,13 +128,7 @@ export const ODemandSettingPanel = ({
         alertHeavyMessage: selectedRow.alertHeavyMessage || globalMessages.alertHeavyMessage,
       });
     } else {
-      reset({
-        ...defaultEmptyValues,
-        noteLightMessage: globalMessages.noteLightMessage,
-        noteHeavyMessage: globalMessages.noteHeavyMessage,
-        alertLightMessage: globalMessages.alertLightMessage,
-        alertHeavyMessage: globalMessages.alertHeavyMessage,
-      });
+      reset(defaultEmptyValues);
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [selectedRow, reset]);
@@ -142,39 +148,12 @@ export const ODemandSettingPanel = ({
   );
 
   const onSubmit = (data: DemandFormData) => {
-    // ─── Cross-field comparison validations (shown as notifications) ───
-    const pairs = [
-      { trigger: data.noteLightTrigger, restore: data.noteLightRestore },
-      { trigger: data.noteHeavyTrigger, restore: data.noteHeavyRestore },
-      { trigger: data.alertLightTrigger, restore: data.alertLightRestore },
-      { trigger: data.alertHeavyTrigger, restore: data.alertHeavyRestore },
-    ];
-
-    for (const pair of pairs) {
-      if (pair.trigger && pair.restore) {
-        const triggerVal = parseFloat(pair.trigger);
-        const restoreVal = parseFloat(pair.restore);
-        if (!isNaN(triggerVal) && !isNaN(restoreVal) && triggerVal < restoreVal) {
-          notification.warning(t("validation.demand.triggerGeRestore"));
-          return;
-        }
-      }
+    // ── Cross-field validations (notification-based) ──
+    const crossFieldError = validateDemandCrossFields(data, t);
+    if (crossFieldError) {
+      notification.warning(crossFieldError);
+      return;
     }
-
-    const values = [
-      { key: "noteLightTrigger", val: parseFloat(data.noteLightTrigger) },
-      { key: "noteHeavyTrigger", val: parseFloat(data.noteHeavyTrigger) },
-      { key: "alertLightTrigger", val: parseFloat(data.alertLightTrigger) },
-      { key: "alertHeavyTrigger", val: parseFloat(data.alertHeavyTrigger) },
-    ].filter((v) => !isNaN(v.val));
-
-    for (let i = 1; i < values.length; i++) {
-      if (values[i].val <= values[i - 1].val) {
-        notification.warning(t("validation.demand.crossLevel"));
-        return;
-      }
-    }
-    // ─────────────────────────────────────────────────────────────
 
     const normalized = normalizeEndTime(
       data.startHour,
@@ -183,12 +162,6 @@ export const ODemandSettingPanel = ({
       data.endMinute,
     );
     const finalData = { ...data, ...normalized };
-
-    /** Check time range overlap */
-    if (isTimeOverlapping(finalData, activeRows, selectedRow?.id ?? null)) {
-      notification.warning(t("validation.timeOverlap"));
-      return;
-    }
 
     if (selectedRow) {
       updateRow(selectedRow.id, {
@@ -214,9 +187,24 @@ export const ODemandSettingPanel = ({
     }
   };
 
+  const handlePreSubmit = () => {
+    const values = getValues();
+    const normalized = normalizeEndTime(
+      values.startHour,
+      values.startMinute,
+      values.endHour,
+      values.endMinute,
+    );
+    if (isTimeOverlapping({ ...values, ...normalized }, activeRows, selectedRow?.id ?? null)) {
+      notification.warning(t("validation.timeOverlap"));
+      return;
+    }
+    void handleSubmit(onSubmit)();
+  };
+
   return (
     <div className="flex-1 flex flex-col gap-y-6 pr-2 pb-2">
-      {/* Section 1 — Messages (4 Select) */}
+      {/* Section 1 — Messages (4 Text Inputs) */}
       <div className="flex flex-col gap-y-4">
         <Subtitle1 className="font-bold text-slate-800">{t("panel.demand.messageTitle")}</Subtitle1>
         <div className="flex flex-col gap-y-4 bg-white p-4 rounded-xl">
@@ -225,13 +213,13 @@ export const ODemandSettingPanel = ({
             control={control}
             render={({ field, fieldState }) => (
               <AField data-invalid={fieldState.invalid}>
-                <ASelect
+                <AInput
                   id="noteLightMessage"
-                  name="noteLightMessage"
                   label={t("panel.demand.noteLightMessage")}
                   value={field.value}
                   onChange={field.onChange}
-                  options={messageOptions}
+                  onBlur={field.onBlur}
+                  aria-invalid={fieldState.invalid}
                   classNames={{ wrapper: "w-full", label: "bg-white" }}
                 />
                 {fieldState.invalid && <AFieldError errors={[fieldState.error]} />}
@@ -243,13 +231,13 @@ export const ODemandSettingPanel = ({
             control={control}
             render={({ field, fieldState }) => (
               <AField data-invalid={fieldState.invalid}>
-                <ASelect
+                <AInput
                   id="noteHeavyMessage"
-                  name="noteHeavyMessage"
                   label={t("panel.demand.noteHeavyMessage")}
                   value={field.value}
                   onChange={field.onChange}
-                  options={messageOptions}
+                  onBlur={field.onBlur}
+                  aria-invalid={fieldState.invalid}
                   classNames={{ wrapper: "w-full", label: "bg-white" }}
                 />
                 {fieldState.invalid && <AFieldError errors={[fieldState.error]} />}
@@ -261,13 +249,13 @@ export const ODemandSettingPanel = ({
             control={control}
             render={({ field, fieldState }) => (
               <AField data-invalid={fieldState.invalid}>
-                <ASelect
+                <AInput
                   id="alertLightMessage"
-                  name="alertLightMessage"
                   label={t("panel.demand.alertLightMessage")}
                   value={field.value}
                   onChange={field.onChange}
-                  options={messageOptions}
+                  onBlur={field.onBlur}
+                  aria-invalid={fieldState.invalid}
                   classNames={{ wrapper: "w-full", label: "bg-white" }}
                 />
                 {fieldState.invalid && <AFieldError errors={[fieldState.error]} />}
@@ -279,13 +267,13 @@ export const ODemandSettingPanel = ({
             control={control}
             render={({ field, fieldState }) => (
               <AField data-invalid={fieldState.invalid}>
-                <ASelect
+                <AInput
                   id="alertHeavyMessage"
-                  name="alertHeavyMessage"
                   label={t("panel.demand.alertHeavyMessage")}
                   value={field.value}
                   onChange={field.onChange}
-                  options={messageOptions}
+                  onBlur={field.onBlur}
+                  aria-invalid={fieldState.invalid}
                   classNames={{ wrapper: "w-full", label: "bg-white" }}
                 />
                 {fieldState.invalid && <AFieldError errors={[fieldState.error]} />}
@@ -380,11 +368,9 @@ export const ODemandSettingPanel = ({
         )}
         <AButton
           className="bg-primary hover:bg-primary/80 text-white min-w-[100px]"
-          onClick={handleSubmit(onSubmit)}
+          onClick={handlePreSubmit}
         >
-          {selectedRow
-            ? t("button.update", { ns: "common" })
-            : t("groupConnect.add", { ns: "point-group" })}
+          {selectedRow ? t("button.update") : t("button.add")}
         </AButton>
       </div>
     </div>

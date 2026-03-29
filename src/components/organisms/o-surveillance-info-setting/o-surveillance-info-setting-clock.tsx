@@ -181,7 +181,6 @@ const createClockOptions = (
           endH = row.endHour ?? "00";
           endM = row.endMinute ?? "00";
 
-          // Depending on the surveillance type, build different tooltip content
           if (pt === SurveillancePointType.DEMAND) {
             const d = row as DemandRow;
             contentHtml = `

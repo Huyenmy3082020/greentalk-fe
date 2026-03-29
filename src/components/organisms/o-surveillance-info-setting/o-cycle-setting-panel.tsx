@@ -300,13 +300,6 @@ export const OCycleSettingPanel = ({
     );
     const finalData = { ...data, ...normalized };
 
-    /** Check time range overlap */
-    const activeRows = activeTab === "work" ? workRows : unworkRows;
-    if (isTimeOverlapping(finalData, activeRows, selectedRow?.id ?? null)) {
-      notification.warning(t("validation.timeOverlap"));
-      return;
-    }
-
     const mappedControlList = steps.map((s) => ({
       orderId: nanoid(),
       cyclePatternTime: s.time,
@@ -345,6 +338,22 @@ export const OCycleSettingPanel = ({
       reset(defaultEmptyValues);
       setSteps([]);
     }
+  };
+
+  const handlePreSubmit = () => {
+    const values = getValues();
+    const normalized = normalizeEndTime(
+      values.startHour,
+      values.startMinute,
+      values.endHour,
+      values.endMinute,
+    );
+    const activeRows = activeTab === "work" ? workRows : unworkRows;
+    if (isTimeOverlapping({ ...values, ...normalized }, activeRows, selectedRow?.id ?? null)) {
+      notification.warning(t("validation.timeOverlap"));
+      return;
+    }
+    void handleSubmit(onSubmit, onError)();
   };
 
   return (
@@ -489,7 +498,7 @@ export const OCycleSettingPanel = ({
           </AButton>
           <AButton
             className="bg-primary hover:bg-primary/80 text-white min-w-[100px]"
-            onClick={handleSubmit(onSubmit, onError)}
+            onClick={handlePreSubmit}
             type="button"
           >
             {selectedRow ? t("button.update") : t("button.add")}

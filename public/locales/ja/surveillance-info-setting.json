@@ -43,10 +43,11 @@
     "checkbox": "選択",
     "demand": {
       "targetValue": "目標値",
-      "noteLight": "軽注意報 発生値/復旧値",
-      "noteHeavy": "重注意報 発生値/復旧値",
-      "alertLight": "軽警報 発生値/復旧値",
-      "alertHeavy": "重警報 発生値/復旧値"
+      "noteLight": "軽注意報",
+      "noteHeavy": "重注意報",
+      "alertLight": "軽警報",
+      "alertHeavy": "重警報",
+      "triggerRestoreValue": "発生値/復旧値"
     },
     "analog": {
       "upperLimitTrigger": "上限発生値",
@@ -80,14 +81,14 @@
       "trigger": "発生値",
       "restore": "復旧値",
       "message": "メッセージ",
-      "noteLightTrigger": "軽注意報発生値",
-      "noteLightRestore": "軽注意報復旧値",
-      "noteHeavyTrigger": "重注意報発生値",
-      "noteHeavyRestore": "重注意報復旧値",
-      "alertLightTrigger": "軽警報発生値",
-      "alertLightRestore": "軽警報復旧値",
-      "alertHeavyTrigger": "重警報発生値",
-      "alertHeavyRestore": "重警報復旧値",
+      "noteLightTrigger": "軽注意報 発生値",
+      "noteLightRestore": "軽注意報 復旧値",
+      "noteHeavyTrigger": "重注意報 発生値",
+      "noteHeavyRestore": "重注意報 復旧値",
+      "alertLightTrigger": "軽警報 発生値",
+      "alertLightRestore": "軽警報 復旧値",
+      "alertHeavyTrigger": "重警報 発生値",
+      "alertHeavyRestore": "重警報 復旧値",
       "noteLightMessage": "軽注意報発生時メッセージ",
       "noteHeavyMessage": "重注意報発生時メッセージ",
       "alertLightMessage": "軽警報発生時メッセージ",
@@ -128,13 +129,19 @@
       "prohibitChar": "使用できない文字が含まれています"
     },
     "demand": {
-      "targetRequired": "目標値は必須です",
+      "targetRequired": "目標値を入力してください。",
+      "numericFormat": "正の数値で、整数部6桁以下、小数部4桁以下で入力してください。",
       "atLeastOnePair": "少なくとも1つの警報レベルを入力してください",
-      "triggerGeRestore": "発生値は復旧値以上である必要があります",
+      "atLeastOneTriggerOrRestore": "発生値/復旧値を最低一つ入力してください。",
+      "pairRequired": "{{field}} を入力してください。",
+      "triggerGeRestore": "{{trigger}} は {{restore}} 以上の値を入力してください。",
+      "crossLevelRestoreGtTrigger": "{{restore}} は {{trigger}} より大きい値を入力してください。",
+      "targetGreaterThanTrigger": "目標値は {{field}} より大きい値を入力して下さい。",
       "crossLevel": "上位レベルの値は下位レベルより大きくなければなりません"
     },
     "analog": {
       "atLeastOnePair": "上限または下限のいずれかを入力してください",
+      "atLeastOneTriggerOrRestore": "発生値/復旧値を最低一つ入力してください。",
       "pairRequired": "発生値と復旧値は両方入力してください",
       "reqUpperTrigger": "上限発生値 を入力してください",
       "reqUpperRestore": "上限復旧値 を入力してください",
@@ -142,7 +149,7 @@
       "reqLowerRestore": "下限復旧値 を入力してください",
       "upperTriggerGtRestore": "発生値は復旧値より大きい値を入力して下さい。 (上限発生値, 上限復旧値)",
       "lowerTriggerLtRestore": "発生値は復旧値より小さい値を入力して下さい。(下限発生値, 下限復旧値)",
-      "upperRestoreGeLowerRestore": "上限復旧値は下限復旧値以上である必要があります"
+      "upperRestoreGtLowerRestore": "上限復旧値は下限復旧値より大きい値を入力して下さい。"
     },
     "schedule": {
       "atLeastOneAction": "時間内制御または終了時制御のいずれかを入力してください"

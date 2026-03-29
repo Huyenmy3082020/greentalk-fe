@@ -9,11 +9,17 @@ import { ADialog } from "@/components/atoms/a-dialog";
 import { ASelect } from "@/components/atoms/a-select";
 import { Body2, Subtitle1 } from "@/components/atoms/a-typography";
 import { MAnalogFormFields } from "@/components/organisms/o-surveillance-info-setting/m-surveillance-form-fields";
+import {
+  isTimeOverlapping,
+  normalizeEndTime,
+} from "@/components/organisms/o-surveillance-info-setting/o-cycle-setting-utils";
+import { notification } from "@/lib/notification";
+import { useSurveillanceInfoSettingStore } from "@/stores/surveillance-info-setting.store";
 
 type Props = {
   open: boolean;
   onOpenChange: (open: boolean) => void;
-  defaultValues?: Partial<AnalogFormData>;
+  defaultValues?: Partial<AnalogFormData> & { id?: string };
   onSave: (data: AnalogFormData) => void;
   valueUnit?: string;
 };
@@ -56,7 +62,7 @@ export const OAnalogEditModal = ({
     [defaultValues],
   );
 
-  const { control, handleSubmit, reset, trigger, formState } = useForm<AnalogFormData>({
+  const { control, handleSubmit, reset, trigger, formState, getValues } = useForm<AnalogFormData>({
     resolver: (...args) => zodResolver(analogFormSchema(t))(...args),
     defaultValues: baseDefaultValues,
   });
@@ -80,25 +86,75 @@ export const OAnalogEditModal = ({
     }
   }, [i18n.language, open, trigger, formState.errors]);
 
+  const activeRows = useSurveillanceInfoSettingStore((s) =>
+    s.activeTab === "work" ? s.workRows : s.unworkRows,
+  );
+
   const onSubmit = (data: AnalogFormData) => {
+    // ─── Cross-field validation ───
+    if (
+      !data.upperLimitTrigger &&
+      !data.upperLimitRestore &&
+      !data.lowerLimitTrigger &&
+      !data.lowerLimitRestore
+    ) {
+      notification.warning(t("validation.analog.atLeastOneTriggerOrRestore"));
+      return;
+    }
+
+    const ut = parseFloat(data.upperLimitTrigger);
+    const ur = parseFloat(data.upperLimitRestore);
+    if (!isNaN(ut) && !isNaN(ur) && ut <= ur) {
+      notification.warning(t("validation.analog.upperTriggerGtRestore"));
+      return;
+    }
+
+    const lt = parseFloat(data.lowerLimitTrigger);
+    const lr = parseFloat(data.lowerLimitRestore);
+    if (!isNaN(lt) && !isNaN(lr) && lt >= lr) {
+      notification.warning(t("validation.analog.lowerTriggerLtRestore"));
+      return;
+    }
+
+    if (!isNaN(ur) && !isNaN(lr) && ur <= lr) {
+      notification.warning(t("validation.analog.upperRestoreGtLowerRestore"));
+      return;
+    }
+
     onSave(data);
     onOpenChange(false);
+  };
+
+  const handlePreSubmit = (e?: React.FormEvent) => {
+    e?.preventDefault();
+    const values = getValues();
+    const normalized = normalizeEndTime(
+      values.startHour,
+      values.startMinute,
+      values.endHour,
+      values.endMinute,
+    );
+    if (isTimeOverlapping({ ...values, ...normalized }, activeRows, defaultValues?.id)) {
+      notification.warning(t("validation.timeOverlap"));
+      return;
+    }
+    void handleSubmit(onSubmit)(e);
   };
 
   return (
     <ADialog
       open={open}
       onOpenChange={onOpenChange}
-      title={t("title.analogEdit")}
+      // title={t("title.analogEdit")}
       cancelText={t("button.cancel", { ns: "common" })}
       confirmText={t("button.save", { ns: "common" })}
-      onConfirm={handleSubmit(onSubmit)}
+      onConfirm={handlePreSubmit}
       className="max-w-2xl"
     >
-      <form onSubmit={handleSubmit(onSubmit)} className="flex flex-col gap-6">
+      <form onSubmit={handlePreSubmit} className="flex flex-col gap-6">
         {/* Time section */}
         <div className="flex flex-col gap-y-4">
-          <Subtitle1 className="font-bold text-slate-800">{t("panel.applyTime")}</Subtitle1>
+          <Subtitle1 className="font-bold text-slate-800">{t("panel.titleTime")}</Subtitle1>
           <div className="grid grid-cols-2 gap-x-8">
             {/* Start */}
             <div className="flex flex-col gap-y-2">
@@ -164,7 +220,12 @@ export const OAnalogEditModal = ({
         </div>
 
         {/* Limit fields */}
-        <MAnalogFormFields control={control} valueUnit={valueUnit} layout="modal" />
+        <MAnalogFormFields
+          control={control}
+          valueUnit={valueUnit}
+          title={t("panel.analog.title2")}
+          layout="modal"
+        />
       </form>
     </ADialog>
   );
