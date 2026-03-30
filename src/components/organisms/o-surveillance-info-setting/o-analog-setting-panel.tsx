@@ -234,11 +234,11 @@ export const OAnalogSettingPanel = ({ selectedRow, initialMessages }: OAnalogSet
   };
 
   return (
-    <div className="flex-1 flex flex-col gap-y-6 pr-2 pb-2">
+    <div className="flex-1 flex flex-col gap-y-6 bg-white p-4 rounded-2xl pr-2 pb-2">
       {/* Messages */}
       <div className="flex flex-col gap-y-4">
         <Subtitle1 className="font-bold text-slate-800">{t("panel.analog.messageTitle")}</Subtitle1>
-        <div className="flex flex-col gap-y-4 bg-white p-4 rounded-xl">
+        <div className="flex flex-col gap-y-4 rounded-xl">
           <Controller
             name="upperLimitMessage"
             control={control}

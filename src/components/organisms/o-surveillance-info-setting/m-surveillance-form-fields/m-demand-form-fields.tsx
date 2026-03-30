@@ -110,45 +110,53 @@ const DemandPairRow = ({
     /* Modal: trigger and restore side by side in one row */
     return (
       <div className="flex items-start gap-x-4">
-        <div className="flex items-center gap-x-2 flex-1">
+        <div className="flex-1 flex max-w-[50%]">
           <Controller
             name={triggerName}
             control={control}
             render={({ field, fieldState }) => (
               <AField data-invalid={fieldState.invalid} className="flex-1">
-                <AInput
-                  id={`${idPrefix}${triggerName}`}
-                  label={t(`panel.demand.${triggerName}`)}
-                  value={field.value}
-                  onChange={field.onChange}
-                  aria-invalid={fieldState.invalid}
-                  classNames={{ label: "bg-white" }}
-                />
+                <div className="flex items-end gap-x-2">
+                  <AInput
+                    id={`${idPrefix}${triggerName}`}
+                    label={t(`panel.demand.${triggerName}`)}
+                    value={field.value}
+                    onChange={field.onChange}
+                    aria-invalid={fieldState.invalid}
+                    classNames={{ wrapper: "flex-1", label: "bg-white" }}
+                  />
+                  {valueUnit && (
+                    <Body2 className="text-slate-600 pb-2.5 shrink-0">{valueUnit}</Body2>
+                  )}
+                </div>
                 {fieldState.invalid && <AFieldError errors={[fieldState.error]} />}
               </AField>
             )}
           />
-          {valueUnit && <Body2 className="text-slate-600 shrink-0">{valueUnit}</Body2>}
         </div>
-        <div className="flex items-center gap-x-2 flex-1">
+        <div className="flex-1 flex max-w-[50%]">
           <Controller
             name={restoreName}
             control={control}
             render={({ field, fieldState }) => (
               <AField data-invalid={fieldState.invalid} className="flex-1">
-                <AInput
-                  id={`${idPrefix}${restoreName}`}
-                  label={t(`panel.demand.${restoreName}`)}
-                  value={field.value}
-                  onChange={field.onChange}
-                  aria-invalid={fieldState.invalid}
-                  classNames={{ label: "bg-white" }}
-                />
+                <div className="flex items-end gap-x-2">
+                  <AInput
+                    id={`${idPrefix}${restoreName}`}
+                    label={t(`panel.demand.${restoreName}`)}
+                    value={field.value}
+                    onChange={field.onChange}
+                    aria-invalid={fieldState.invalid}
+                    classNames={{ wrapper: "flex-1", label: "bg-white" }}
+                  />
+                  {valueUnit && (
+                    <Body2 className="text-slate-600 pb-2.5 shrink-0">{valueUnit}</Body2>
+                  )}
+                </div>
                 {fieldState.invalid && <AFieldError errors={[fieldState.error]} />}
               </AField>
             )}
           />
-          {valueUnit && <Body2 className="text-slate-600 shrink-0">{valueUnit}</Body2>}
         </div>
       </div>
     );
@@ -157,53 +165,59 @@ const DemandPairRow = ({
   /* Panel: side-by-side in a row */
   return (
     <div className="flex items-start gap-x-2">
-      <div className="flex items-center gap-x-2 flex-1">
+      <div className="flex-1 flex max-w-[50%]">
         <Controller
           name={triggerName}
           control={control}
           render={({ field, fieldState }) => (
             <AField data-invalid={fieldState.invalid} className="flex-1">
-              <AInput
-                id={triggerName}
-                name={triggerName}
-                label={t(`panel.demand.${triggerName}`)}
-                value={field.value}
-                onChange={field.onChange}
-                aria-invalid={fieldState.invalid}
-                className="h-14 pt-3"
-                classNames={{
-                  label: "bg-white",
-                }}
-              />
+              <div className="flex items-end gap-x-2">
+                <AInput
+                  id={triggerName}
+                  name={triggerName}
+                  label={t(`panel.demand.${triggerName}`)}
+                  value={field.value}
+                  onChange={field.onChange}
+                  aria-invalid={fieldState.invalid}
+                  className="h-14 pt-3"
+                  classNames={{
+                    wrapper: "flex-1",
+                    label: "bg-white",
+                  }}
+                />
+                {valueUnit && <Body2 className="text-slate-600 pb-4 shrink-0">{valueUnit}</Body2>}
+              </div>
               {fieldState.invalid && <AFieldError errors={[fieldState.error]} />}
             </AField>
           )}
         />
-        {valueUnit && <Body2 className="text-slate-600 shrink-0">{valueUnit}</Body2>}
       </div>
-      <div className="flex items-center gap-x-2 flex-1">
+      <div className="flex-1 flex max-w-[50%]">
         <Controller
           name={restoreName}
           control={control}
           render={({ field, fieldState }) => (
             <AField data-invalid={fieldState.invalid} className="flex-1">
-              <AInput
-                id={restoreName}
-                name={restoreName}
-                label={t(`panel.demand.${restoreName}`)}
-                value={field.value}
-                onChange={field.onChange}
-                aria-invalid={fieldState.invalid}
-                className="h-14 pt-3"
-                classNames={{
-                  label: "bg-white",
-                }}
-              />
+              <div className="flex items-end gap-x-2">
+                <AInput
+                  id={restoreName}
+                  name={restoreName}
+                  label={t(`panel.demand.${restoreName}`)}
+                  value={field.value}
+                  onChange={field.onChange}
+                  aria-invalid={fieldState.invalid}
+                  className="h-14 pt-3"
+                  classNames={{
+                    wrapper: "flex-1",
+                    label: "bg-white",
+                  }}
+                />
+                {valueUnit && <Body2 className="text-slate-600 pb-4 shrink-0">{valueUnit}</Body2>}
+              </div>
               {fieldState.invalid && <AFieldError errors={[fieldState.error]} />}
             </AField>
           )}
         />
-        {valueUnit && <Body2 className="text-slate-600 shrink-0">{valueUnit}</Body2>}
       </div>
     </div>
   );
