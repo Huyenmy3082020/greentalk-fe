@@ -26,6 +26,7 @@ type Props = {
   actionOptions?: ASelectOption<Record<string, unknown>>[];
   /** Value unit for Ao point type (e.g. "V") */
   valueUnit?: string;
+  pointType: string;
 };
 
 /** Hour options 00-23 */
@@ -47,6 +48,7 @@ export const OScheduleEditModal = ({
   onSave,
   actionOptions = [],
   valueUnit = "",
+  pointType,
 }: Props) => {
   const { t, i18n } = useTranslation(["surveillance-info-setting", "common"]);
 
@@ -78,7 +80,6 @@ export const OScheduleEditModal = ({
   }, [open, baseDefaultValues, reset]);
 
   const prevLangRef = React.useRef(i18n.language);
-  /** Re-validate only fields that already have errors when modal is open */
   React.useEffect(() => {
     if (prevLangRef.current === i18n.language) return;
     prevLangRef.current = i18n.language;
@@ -128,7 +129,7 @@ export const OScheduleEditModal = ({
       <form onSubmit={handlePreSubmit} className="flex flex-col gap-6">
         {/* Time section */}
         <div className="flex flex-col gap-y-4">
-          <Subtitle1 className="font-bold text-slate-800">{t("panel.applyTime")}</Subtitle1>
+          <Subtitle1 className="font-bold text-slate-800">{t("panel.titleTime")}</Subtitle1>
           <div className="grid grid-cols-2 gap-x-8">
             <div className="flex flex-col gap-y-2">
               <Body2 className="font-bold text-slate-800">{t("time.start")}</Body2>
@@ -193,6 +194,7 @@ export const OScheduleEditModal = ({
 
         {/* Schedule fields */}
         <MScheduleFormFields
+          pointType={pointType}
           control={control}
           actionOptions={actionOptions}
           valueUnit={valueUnit}

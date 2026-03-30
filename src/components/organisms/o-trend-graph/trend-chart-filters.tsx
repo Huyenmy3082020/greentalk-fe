@@ -19,7 +19,7 @@ interface TrendChartFiltersProps {
 }
 
 /**
- * Thanh filter biểu đồ: Scale (Auto/Manual), Max/Min inputs, Graduation
+ * Chart filter bar: Scale (Auto/Manual), Max/Min inputs, Graduation
  */
 export const TrendChartFilters = ({
   scaleMode,

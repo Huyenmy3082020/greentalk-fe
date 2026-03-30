@@ -61,7 +61,7 @@ export const ODemandGraphStatusStrip = ({
   plotLeft,
   hasData = true,
   alertLevelSums,
-  // mode,
+  mode,
 }: DemandGraphStatusStripProps & {
   plotLeft?: number;
   hasData?: boolean;
@@ -148,7 +148,8 @@ export const ODemandGraphStatusStrip = ({
                 isNewCycleCell
                   ? hasData &&
                     alertLevelArrays?.length &&
-                    mergedLevels[mergedLevels.length - 1] >= 0
+                    mergedLevels[mergedLevels.length - 1] >= 0 &&
+                    mode === "current"
                     ? STATUS_COLORS.normal
                     : "bg-white"
                   : STATUS_COLORS[statusType],

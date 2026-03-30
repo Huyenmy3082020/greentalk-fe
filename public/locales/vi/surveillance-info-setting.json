@@ -61,7 +61,7 @@
       "limitTime": "Thời gian giới hạn"
     },
     "cycle": {
-      "cyclePattern": "Mẫu chu kỳ",
+      "cyclePattern": "Điều khiển theo chu kỳ",
       "controlFor": "Thời gian trong điều khiển",
       "controlEnd": "Điều khiển kết thúc",
       "limitTime": "Giới hạn thời gian",
