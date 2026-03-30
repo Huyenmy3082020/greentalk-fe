@@ -51,6 +51,6 @@
     "typeNotConsistent": "Tất cả điểm phải cùng loại trong chế độ hàng loạt",
     "prohibitedChar": "Giá trị cài đặt chứa ký tự cấm",
     "invalidAoValue": "Giá trị có thể nhập là {{sigL}} chữ số nguyên và {{sigR}} chữ số thập phân",
-    "invalidEntered": "Bạn đã nhập giá trị không hợp lệ."
+    "invalidEntered": "Giá trị nhập vào không hợp lệ."
   }
 }

@@ -32,7 +32,7 @@ export const OControlSettingCellInvidual = ({ row }: { row: Row<PointControlSett
 
   if (pointTypeName === PointType.AO) {
     if (!isIndividual) {
-      return <AInput className={cn("bg-white")} disabled />;
+      return <AInput className={cn("bg-white w-[268px]")} disabled />;
     }
 
     return (
@@ -66,15 +66,17 @@ export const OControlSettingCellInvidual = ({ row }: { row: Row<PointControlSett
         control={form.control}
         name={`settingValues.${pointId}` as any}
         render={({ field }) => (
-          <ASelect
-            id={`setting-${pointId}`}
-            name={field.name}
-            options={enumOptions}
-            value={field.value as string}
-            onChange={field.onChange}
-            disabled={isDisabled}
-            autoFillValue
-          />
+          <AField className="w-[268px]">
+            <ASelect
+              id={`setting-${pointId}`}
+              name={field.name}
+              options={enumOptions}
+              value={field.value as string}
+              onChange={field.onChange}
+              disabled={isDisabled}
+              autoFillValue
+            />
+          </AField>
         )}
       />
     );
@@ -91,15 +93,17 @@ export const OControlSettingCellInvidual = ({ row }: { row: Row<PointControlSett
       control={form.control}
       name={`settingValues.${pointId}` as any}
       render={({ field }) => (
-        <ASelect
-          id={`setting-${pointId}`}
-          name={field.name}
-          options={doOptions}
-          value={field.value as string}
-          onChange={field.onChange}
-          disabled={isDisabled}
-          autoFillValue
-        />
+        <AField className="w-[268px]">
+          <ASelect
+            id={`setting-${pointId}`}
+            name={field.name}
+            options={doOptions}
+            value={field.value as string}
+            onChange={field.onChange}
+            disabled={isDisabled}
+            autoFillValue
+          />
+        </AField>
       )}
     />
   );

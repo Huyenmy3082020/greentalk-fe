@@ -66,8 +66,8 @@ export function getControlSettingsColumn({
     },
     {
       id: "currentValue",
-      size: 160,
-      minSize: 160,
+      size: 200,
+      minSize: 200,
       accessorFn: (row) => row.currentValueName ?? "",
       header: ({ column }) => (
         <ATableColumnHeader column={column} label={t("table.currentValue")} />
