@@ -212,6 +212,7 @@ export const getSurveillanceControlColumns = ({
               e.stopPropagation();
               onExclusion([row.original]);
             }}
+            type="button"
           >
             <Trash2Icon className="size-5 text-red-500" />
           </AButton>
