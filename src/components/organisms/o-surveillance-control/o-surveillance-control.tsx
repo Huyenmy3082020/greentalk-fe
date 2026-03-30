@@ -50,105 +50,114 @@ export const OSurveillanceControl = () => {
     }
   }, [dataSurveillanceControl]);
 
-  const onCellClick: OnCellClickSurveillanceControlRow = (row, levelIdx, typeIdx, indexData) => {
-    const alertValue = row.alertLevelValue?.[levelIdx]?.[typeIdx];
-    if (!alertValue) return;
+  const onCellClick: OnCellClickSurveillanceControlRow = React.useCallback(
+    (row, levelIdx, typeIdx, indexData) => {
+      const alertValue = row.alertLevelValue?.[levelIdx]?.[typeIdx];
+      if (!alertValue) return;
 
-    const getAlertType = () => {
-      if (responseData?.surveillanceType === 1) {
-        // 4 mức: 100=軽注意報, 200=重注意報, 300=軽警報, 400=重警報
+      const getAlertType = () => {
+        if (responseData?.surveillanceType === 1) {
+          // 4 mức: 100=軽注意報, 200=重注意報, 300=軽警報, 400=重警報
+          const levelNames = [
+            "modal.alertLevelName100", // 軽注意報
+            "modal.alertLevelName200", // 重注意報
+            "modal.alertLevelName300", // 軽警報
+            "modal.alertLevelName400", // 重警報
+          ];
+
+          return t(`${levelNames[levelIdx]}_${typeIdx}`);
+        }
+
+        // surveillanceType == 3
         const levelNames = [
-          "modal.alertLevelName100", // 軽注意報
-          "modal.alertLevelName200", // 重注意報
-          "modal.alertLevelName300", // 軽警報
-          "modal.alertLevelName400", // 重警報
+          [t("modal.upperLimitOccurrence"), t("modal.upperLimitRestoration")],
+          [t("modal.lowerLimitOccurrence"), t("modal.lowerLimitRestoration")],
         ];
+        return levelNames?.[levelIdx]?.[typeIdx];
+      };
 
-        return t(`${levelNames[levelIdx]}_${typeIdx}`);
-      }
+      const modal_alertTitle =
+        typeIdx === 0
+          ? t("modal.alertValue") // "発生値"
+          : t("modal.alertRestorationValue"); // "復旧値"
 
-      // surveillanceType == 3
-      const levelNames = [
-        [t("modal.upperLimitOccurrence"), t("modal.upperLimitRestoration")],
-        [t("modal.lowerLimitOccurrence"), t("modal.lowerLimitRestoration")],
-      ];
-      return levelNames?.[levelIdx]?.[typeIdx];
-    };
+      const restoreFlg: "0" | "1" = typeIdx === 0 ? "0" : "1";
 
-    const modal_alertTitle =
-      typeIdx === 0
-        ? t("modal.alertValue") // "発生値"
-        : t("modal.alertRestorationValue"); // "復旧値"
+      const surveillanceIds = row.ctlSurveillanceIds?.[levelIdx]?.[typeIdx] ?? "";
+      const pointIds = row.ctlPointIds?.[levelIdx]?.[typeIdx] ?? "";
+      const pointNames = row.ctlPointNames?.[levelIdx]?.[typeIdx] ?? "";
+      const pointTypes = row.ctlPointTypes?.[levelIdx]?.[typeIdx] ?? "";
+      const pointValues = row.ctlPointValues?.[levelIdx]?.[typeIdx] ?? "";
+      const pointRealTypes = row.ctlPointRealTypes?.[levelIdx]?.[typeIdx] ?? "";
+      const pointRealValues = row.ctlPointRealValues?.[levelIdx]?.[typeIdx] ?? "";
+      const pointUnitNames = row.ctlPointUnitNames?.[levelIdx]?.[typeIdx] ?? "";
+      const pointAuths = row.ctlPointAuths?.[levelIdx]?.[typeIdx] ?? "";
+      const controlKeepTimes = row.ctlKeepTimes?.[levelIdx]?.[typeIdx] ?? "";
+      const controlLimitTimes = row.ctlLimitTimes?.[levelIdx]?.[typeIdx] ?? "";
 
-    const restoreFlg: "0" | "1" = typeIdx === 0 ? "0" : "1";
+      const listSurveillanceId = surveillanceIds.split(",");
+      const listPointId = pointIds.split(",");
+      const listPointName = pointNames.split(",");
+      const listPointType = pointTypes.split(",");
+      const listPointValue = pointValues.split(",");
+      const listPointRealType = pointRealTypes.split(",");
+      const listPointRealValue = pointRealValues.split(",");
+      const listPointUnitName = pointUnitNames.split(",");
+      const listPointAuths = pointAuths.split(",");
+      const listControlKeepTimes = controlKeepTimes.split(",");
+      const listControlLimitTimes = controlLimitTimes.split(",");
 
-    const surveillanceIds = row.ctlSurveillanceIds?.[levelIdx]?.[typeIdx] ?? "";
-    const pointIds = row.ctlPointIds?.[levelIdx]?.[typeIdx] ?? "";
-    const pointNames = row.ctlPointNames?.[levelIdx]?.[typeIdx] ?? "";
-    const pointTypes = row.ctlPointTypes?.[levelIdx]?.[typeIdx] ?? "";
-    const pointValues = row.ctlPointValues?.[levelIdx]?.[typeIdx] ?? "";
-    const pointRealTypes = row.ctlPointRealTypes?.[levelIdx]?.[typeIdx] ?? "";
-    const pointRealValues = row.ctlPointRealValues?.[levelIdx]?.[typeIdx] ?? "";
-    const pointUnitNames = row.ctlPointUnitNames?.[levelIdx]?.[typeIdx] ?? "";
-    const pointAuths = row.ctlPointAuths?.[levelIdx]?.[typeIdx] ?? "";
-    const controlKeepTimes = row.ctlKeepTimes?.[levelIdx]?.[typeIdx] ?? "";
-    const controlLimitTimes = row.ctlLimitTimes?.[levelIdx]?.[typeIdx] ?? "";
+      //  Build currentPoints cho searchTable0
+      const currentPoints: SurveillanceControlPoint[] = listPointId
+        .filter((id: string) => id !== "")
+        .map((_: string, i: number) => ({
+          ctlSurveilanceId: listSurveillanceId[i] ?? "",
+          ctlPointId: listPointId[i] ?? "",
+          ctlPointName: listPointName[i] ?? "",
+          ctlPointType: listPointType[i] ?? "",
+          ctlPointValue: listPointValue[i] ?? "",
+          ctlPointRealType: listPointRealType[i] ?? "",
+          ctlPointRealValue: listPointRealValue[i] ?? "",
+          ctlPointUnitName: listPointUnitName[i] ?? "",
+          ctlPointAuth: (listPointAuths[i] ?? "1") as "0" | "1",
+          ctlKeepTime: restoreFlg === "1" ? "" : (listControlKeepTimes[i] ?? ""),
+          ctlLimitTime: restoreFlg === "1" ? "" : (listControlLimitTimes[i] ?? ""),
+        }));
 
-    const listSurveillanceId = surveillanceIds.split(",");
-    const listPointId = pointIds.split(",");
-    const listPointName = pointNames.split(",");
-    const listPointType = pointTypes.split(",");
-    const listPointValue = pointValues.split(",");
-    const listPointRealType = pointRealTypes.split(",");
-    const listPointRealValue = pointRealValues.split(",");
-    const listPointUnitName = pointUnitNames.split(",");
-    const listPointAuths = pointAuths.split(",");
-    const listControlKeepTimes = controlKeepTimes.split(",");
-    const listControlLimitTimes = controlLimitTimes.split(",");
+      setDataModal({
+        modal_pointName: responseData?.pointName || "",
+        //  surveillanceType
+        modal_surveillanceTypeName:
+          responseData?.surveillanceType === 1
+            ? t("modal.surveillanceTypeName.demand") // "デマンド監視"
+            : t("modal.surveillanceTypeName.updown"), // "上下限監視"
 
-    //  Build currentPoints cho searchTable0
-    const currentPoints: SurveillanceControlPoint[] = listPointId
-      .filter((id: string) => id !== "")
-      .map((_: string, i: number) => ({
-        ctlSurveilanceId: listSurveillanceId[i] ?? "",
-        ctlPointId: listPointId[i] ?? "",
-        ctlPointName: listPointName[i] ?? "",
-        ctlPointType: listPointType[i] ?? "",
-        ctlPointValue: listPointValue[i] ?? "",
-        ctlPointRealType: listPointRealType[i] ?? "",
-        ctlPointRealValue: listPointRealValue[i] ?? "",
-        ctlPointUnitName: listPointUnitName[i] ?? "",
-        ctlPointAuth: (listPointAuths[i] ?? "1") as "0" | "1",
-        ctlKeepTime: restoreFlg === "1" ? "" : (listControlKeepTimes[i] ?? ""),
-        ctlLimitTime: restoreFlg === "1" ? "" : (listControlLimitTimes[i] ?? ""),
-      }));
+        modal_periodBaseLongName:
+          responseData?.periodSurveillanceType === "1"
+            ? t("modal.periodBaseNormal") // "通常稼働"
+            : t("modal.periodBaseSpecial"), // "特別稼働"
 
-    setDataModal({
-      modal_pointName: responseData?.pointName || "",
-      //  surveillanceType
-      modal_surveillanceTypeName:
-        responseData?.surveillanceType === 1
-          ? t("modal.surveillanceTypeName.demand") // "デマンド監視"
-          : t("modal.surveillanceTypeName.updown"), // "上下限監視"
-
-      modal_periodBaseLongName:
-        responseData?.periodSurveillanceType === "1"
-          ? t("modal.periodBaseNormal") // "通常稼働"
-          : t("modal.periodBaseSpecial"), // "特別稼働"
-
-      modal_periodTime: row.periodTime,
-      modal_alertType: getAlertType(),
-      modal_alertTitle: modal_alertTitle,
-      modal_alertValue: alertValue,
-      modal_parentRowNum: levelIdx,
-      modal_parentColNum: typeIdx,
-      selectTable: peropdBaseFlag,
-      restoreFlg,
-      currentPoints,
-      modal_rowIndex: indexData,
-    });
-    setIsOpen(true);
-  };
+        modal_periodTime: row.periodTime,
+        modal_alertType: getAlertType(),
+        modal_alertTitle: modal_alertTitle,
+        modal_alertValue: alertValue,
+        modal_parentRowNum: levelIdx,
+        modal_parentColNum: typeIdx,
+        selectTable: peropdBaseFlag,
+        restoreFlg,
+        currentPoints,
+        modal_rowIndex: indexData,
+      });
+      setIsOpen(true);
+    },
+    [
+      peropdBaseFlag,
+      responseData?.periodSurveillanceType,
+      responseData?.pointName,
+      responseData?.surveillanceType,
+      t,
+    ],
+  );
 
   const handleRegister = ({ colNum, rowIndex, points, rowNum, tableFlag }: OnRegisterParams) => {
     const updateList = (list: SurveillanceControlRow[]) =>

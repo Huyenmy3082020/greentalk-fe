@@ -157,9 +157,7 @@ export const OSurveillanceControlTable = ({
     shallow: true,
     clearOnDefault: true,
     enableRowSelection: true,
-    throttleMs: Infinity,
     autoResetPageIndex: false,
-
     queryKeys: {
       sort:
         peropdBaseFlag === PERIOPD_BASE_FLAG.WORK
@@ -196,8 +194,7 @@ export const OSurveillanceControlTable = ({
         </div>
         <ATable
           classNames={{
-            wrapper:
-              "**:data-[slot=table-container]:max-h-[500px] **:data-[slot=table-container]:[overflow-anchor:none] ",
+            wrapper: "**:data-[slot=table-container]:max-h-[500px]",
           }}
           table={table}
           isLoading={isLoading}
