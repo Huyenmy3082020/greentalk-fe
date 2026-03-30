@@ -37,7 +37,7 @@ export const ODeviceEditSelects = ({
   handleProductChange,
   isUpdate,
 }: ODeviceEditSelectsProps) => (
-  <div className="flex flex-col gap-4 rounded-lg border border-slate-200 bg-white p-4">
+  <div className="flex flex-col gap-4 rounded-lg bg-white p-4">
     <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
       <Controller
         name="deviceName"
@@ -53,6 +53,9 @@ export const ODeviceEditSelects = ({
               value={field.value}
               onChange={field.onChange}
               aria-invalid={fieldState.invalid}
+              classNames={{
+                label: "bg-white",
+              }}
             />
             {fieldState.invalid && <AFieldError errors={[fieldState.error]} />}
           </AField>
@@ -80,6 +83,9 @@ export const ODeviceEditSelects = ({
                 value={field.value}
                 onChange={(val) => handleMakerChange(val)}
                 disabled={isUpdate}
+                classNames={{
+                  label: "bg-white",
+                }}
               />
               {fieldState.invalid && <AFieldError errors={[fieldState.error]} />}
             </AField>
@@ -110,6 +116,9 @@ export const ODeviceEditSelects = ({
                 value={field.value}
                 onChange={(val) => handleTypeChange(val)}
                 disabled={isUpdate}
+                classNames={{
+                  label: "bg-white",
+                }}
               />
               {fieldState.invalid && <AFieldError errors={[fieldState.error]} />}
             </AField>
@@ -138,6 +147,9 @@ export const ODeviceEditSelects = ({
                 value={field.value}
                 onChange={(val) => handleProductChange(val)}
                 disabled={isUpdate}
+                classNames={{
+                  label: "bg-white",
+                }}
               />
               {fieldState.invalid && <AFieldError errors={[fieldState.error]} />}
             </AField>

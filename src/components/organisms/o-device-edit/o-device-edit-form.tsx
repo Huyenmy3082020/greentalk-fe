@@ -4,11 +4,25 @@ import { ODeviceEditDynamicSections } from "./o-device-edit-dynamic-sections";
 import { ODeviceEditSelects } from "./o-device-edit-selects";
 import { useDeviceEditForm } from "./use-device-edit-form";
 
+import { Content1, Subtitle1 } from "@/components/atoms/a-typography/a-typography";
+import { getSearchParamValue } from "@/lib/configs";
+import { EMPTY_DATA } from "@/lib/constants";
+
 export const ODeviceEditForm = () => {
   const hook = useDeviceEditForm();
+  const deviceId = getSearchParamValue(location.search, "did");
+  const isEditMode = deviceId !== null && deviceId !== undefined && String(deviceId).trim() !== "";
 
   return (
     <div className="flex flex-col gap-6 w-full">
+      {isEditMode && (
+        <div className="flex items-center gap-3 bg-white p-3 rounded-md">
+          <Subtitle1 className="w-[150px] text-slate-900">{hook.t("deviceId")}</Subtitle1>
+          <Content1 className="text-secondary-foreground font-medium">
+            {deviceId || EMPTY_DATA}
+          </Content1>
+        </div>
+      )}
       <ODeviceEditSelects
         form={hook.form}
         t={hook.t}

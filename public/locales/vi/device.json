@@ -37,8 +37,10 @@
       "makerRequired": "Hãng sản xuất là bắt buộc.",
       "deviceTypeRequired": "Loại thiết bị là bắt buộc.",
       "deviceInfoRequired": "Tên sản phẩm là bắt buộc.",
-      "settingRequired": "Trường này là bắt buộc.",
-      "settingInvalidFormat": "Giá trị nhập không đúng định dạng."
+      "settingRequired": " là bắt buộc",
+      "settingInvalidFormat": " không đúng định dạng",
+      "settingMustBeNumber": " phải là một số",
+      "settingMax": " không vượt quá 36 ký tự"
     }
   }
 }

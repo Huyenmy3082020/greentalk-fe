@@ -37,8 +37,10 @@
       "makerRequired": "メーカーは必須です。",
       "deviceTypeRequired": "デバイスタイプは必須です。",
       "deviceInfoRequired": "製品名は必須です。",
-      "settingRequired": "この項目は必須です。",
-      "settingInvalidFormat": "入力値の形式が正しくありません。"
+      "settingRequired": " は必須項目です。",
+      "settingInvalidFormat": " の形式が正しくありません。",
+      "settingMax": " の形式が正しくありません。",
+      "settingMustBeNumber": " 数字で入力してください"
     }
   }
 }

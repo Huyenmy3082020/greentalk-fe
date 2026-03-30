@@ -403,6 +403,13 @@ export const useDeviceMutations = () => {
       exact: false,
     });
   };
+  const invalidateDeviceDetail = async (deviceId?: number | null) => {
+    if (!deviceId) return;
+
+    await queryClient.invalidateQueries({
+      queryKey: QUERY_KEYS.DEVICE.GET_DETAIL_DEVICE(String(deviceId)),
+    });
+  };
 
   /** SAVE create */
   const saveMutation = useMutation({
@@ -418,16 +425,14 @@ export const useDeviceMutations = () => {
 
   /** SAVE update */
   const updateMutation = useMutation({
-    mutationFn: (
-      payload: Omit<
-        DeviceSaveRequest,
-        "deviceInfoId" | "parentDeviceId" | "properties" | "sampling"
-      >,
-    ) => deviceService.updateDevice(payload),
-    onSuccess: async (data: ApiResponse<DeviceSaveResponse>) => {
+    mutationFn: (payload: DeviceSaveRequest) => deviceService.updateDevice(payload),
+
+    onSuccess: async (data: ApiResponse<DeviceSaveResponse>, variables: DeviceSaveRequest) => {
       await invalidateDeviceList();
+      await invalidateDeviceDetail(variables?.deviceId);
       notification.success(data.message);
     },
+
     onError: (error) => {
       handleError(error);
     },
