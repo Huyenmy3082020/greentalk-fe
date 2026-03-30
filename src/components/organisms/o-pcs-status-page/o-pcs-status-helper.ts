@@ -61,7 +61,8 @@ export function toHex4(rawValue: PcsRawValue): string {
 }
 
 export function getPointRawValue(point: NormalizedPoint, statusMap: PcsStatusMap): PcsRawValue {
-  const pointKey = point.pointId ? String(point.pointId) : "";
+  if (!point.pointId) return undefined;
+  const pointKey = String(point.pointId);
   if (pointKey && pointKey in statusMap) return statusMap[pointKey];
   return statusMap[String(point.deviceDataId)];
 }
@@ -100,4 +101,25 @@ export const parseJP = (text: string) => {
     pcs: match ? Number(match[1]) : null,
     status: match ? Number(match[2]) : null,
   };
+};
+
+export const colorPCSStatus = {
+  alert: {
+    background: "bg-[#f59e0b]",
+    text: "text-[#f59e0b]",
+    border: "border-[#f59e0b]",
+  },
+  error: {
+    background: "bg-alarm-4",
+    text: "text-alarm-4",
+    border: "border-alarm-4",
+  },
+  normal: {
+    background: "bg-gray-400",
+    text: "",
+  },
+  blue: {
+    background: "bg-[#93c5fd]",
+    text: "",
+  },
 };

@@ -1,7 +1,14 @@
 import { useTranslation } from "react-i18next";
 
 import OPcsBitCell from "./o-pcs-bit-cell";
-import { getPointRawValue, isCommError, parseBits, parseJP, toHex4 } from "./o-pcs-status-helper";
+import {
+  colorPCSStatus,
+  getPointRawValue,
+  isCommError,
+  parseBits,
+  parseJP,
+  toHex4,
+} from "./o-pcs-status-helper";
 
 import type { BitIndex, HoveredBit, NormalizedPoint, PcsStatusMap } from "@/types";
 
@@ -28,14 +35,20 @@ export default function PointRow({ point, statusMap, onBitHover, onBitLeave }: P
   const hasAlert = bits?.some(
     (b, i) => b === "1" && point.bitErrorFlgs[i] === "1" && !!point.bitErrorNames[i],
   );
+  const hasNormal = point.bitErrorNames.every((name) => !name);
   const hexText = raw === undefined ? "" : commErr ? t(`${raw}`) : toHex4(raw);
   const bitProps = { point, bits, rawValue: raw, onHover: onBitHover, onLeave: onBitLeave };
   const { pcs, status } = parseJP(point?.pointName || "");
 
   const { i18n } = useTranslation();
   return (
-    <div className="flex  items-center gap-2 border-b border-gray-100 py-4 rounded-2xl  hover:bg-gray-50/60 last:border-b-0">
-      <Content2 className="w-[30%] ">
+    <div className="flex gap-3 xl:gap-17.5  items-center border-b border-gray-100 py-4 rounded-2xl  hover:bg-gray-50/60 last:border-b-0">
+      <Content2
+        className={cn(
+          "w-[30%] h-8  rounded pl-4 flex items-center  ",
+          hasNormal && "bg-gray-400 text-white",
+        )}
+      >
         {pcs && status ? t("pcs_status", { pcs, status }) : point.pointName}
       </Content2>
 
@@ -59,10 +72,10 @@ export default function PointRow({ point, statusMap, onBitHover, onBitLeave }: P
         {/* Hex value badge */}
         <div
           className={cn(
-            " h-8 shrink-0 border text-foreground text-sm bg-white font-medium rounded flex justify-center items-center",
-            !!commErr && "  text-white bg-alarm-4",
-            !commErr && hasAlert ? "bg-yellow-400 " : "",
-            !commErr && !hasAlert && "bg-gray-400 ",
+            " h-8 shrink-0 border text-foreground text-sm font-medium rounded  bg-white not-first:flex justify-center items-center",
+            hasNormal && `${colorPCSStatus.normal.background} text-white `,
+            !!commErr && `${colorPCSStatus.error.background}  `,
+            !commErr && hasAlert && `${colorPCSStatus.alert.background}  `,
             i18n.language === "en" ? "w-40" : "w-27.5",
           )}
         >

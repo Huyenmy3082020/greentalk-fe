@@ -1,6 +1,6 @@
 import { useTranslation } from "react-i18next";
 
-import { getTabBadge } from "./o-pcs-status-helper";
+import { colorPCSStatus, getTabBadge } from "./o-pcs-status-helper";
 
 import { Subtitle2 } from "@/components/atoms/a-typography";
 import { cn } from "@/lib/utils";
@@ -25,10 +25,10 @@ export function OPcsTabBar({
   const renderDot = (badge: string) => {
     const color =
       badge === TabBadgeValue.ERROR
-        ? "bg-alarm-4"
+        ? colorPCSStatus.error.background
         : badge === TabBadgeValue.ALERT
-          ? "bg-yellow-400"
-          : "bg-transparent";
+          ? colorPCSStatus.alert.background
+          : colorPCSStatus.normal.background;
 
     return <span className={cn("size-2 shrink-0 rounded-full", color)} />;
   };
@@ -47,7 +47,9 @@ export function OPcsTabBar({
                 isActive && " font-semibold text-foreground border-b-foreground ",
 
                 isActive && badge === TabBadgeValue.ERROR && "text-alarm-4 border-b-alarm-4 ",
-                isActive && badge === TabBadgeValue.ALERT && "text-yellow-400 border-b-yellow-400",
+                isActive &&
+                  badge === TabBadgeValue.ALERT &&
+                  `${colorPCSStatus.alert.text} ${colorPCSStatus.alert.border} `,
               )}
             >
               {renderDot(badge)}
