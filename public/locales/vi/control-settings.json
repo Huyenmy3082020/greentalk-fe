@@ -30,6 +30,7 @@
     "note": "Ghi chú",
     "controlResult": "Kết quả điều khiển riêng lẻ",
     "remarks": "Ghi chú",
+    "unitName": "Đơn vị",
     "status": {
       "normal": "Bình thường",
       "unusual": "Lỗi giao tiếp",

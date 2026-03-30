@@ -36,11 +36,14 @@ export const useControlSettingsPointTypeQuery = (
   const query = useQuery<ApiListData<ControlSettingsPointType>>({
     queryKey: QUERY_KEYS.CONTROL_SETTING.GET_POINT_TYPE(params),
     queryFn: () => controlSettingService.getControlSettingsPointType(params),
+    staleTime: 0,
     placeholderData: keepPreviousData,
+    refetchOnMount: "always",
     ...options,
   });
   return {
     data: query?.data?.content ?? [],
+    isLoading: query.isLoading,
   };
 };
 
@@ -53,10 +56,12 @@ export const useControlSettingsUnitQuery = (
     queryKey: QUERY_KEYS.CONTROL_SETTING.GET_UNIT(mode, params),
     queryFn: () => controlSettingService.getControlSettingsUnit(params),
     staleTime: 0,
+    refetchOnMount: "always",
     ...options,
   });
   return {
     data: query?.data?.content ?? [],
+    isLoading: query.isLoading,
   };
 };
 

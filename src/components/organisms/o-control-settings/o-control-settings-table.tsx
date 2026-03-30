@@ -1,12 +1,11 @@
 import React from "react";
-import { Controller, useFormContext } from "react-hook-form";
+import { Controller } from "react-hook-form";
 import { useTranslation } from "react-i18next";
 
 import { getControlSettingsColumn } from "./o-control-settings-column";
 import { useControlSettingsContext } from "./o-control-settings-provider";
 import { DO_OPTIONS } from "./o-control-settings.constant";
 
-import type { ControlSettingsFormValues } from "./o-control-settings-schema";
 import type { ColumnDef } from "@tanstack/react-table";
 
 import { AButton } from "@/components/atoms/a-button";
@@ -22,7 +21,6 @@ import { useTable } from "@/hooks/use-table";
 import { cn } from "@/lib/utils";
 import {
   ControlSettingsModeValue,
-  OverallResultStatus,
   PointType,
   type ControlSettingsMode,
   type PointControlSettings,
@@ -32,6 +30,7 @@ export const OControlSettingsTable = () => {
   const { t } = useTranslation("control-settings");
   const {
     mode,
+    isSearching,
     handleModeChange,
     appliedSearch,
     dataTable,
@@ -39,7 +38,6 @@ export const OControlSettingsTable = () => {
     overallResult,
     handleExecuteControl,
   } = useControlSettingsContext();
-  const { setValue } = useFormContext<ControlSettingsFormValues>();
 
   // ── Mode radio ─────────────────────────────────────────────
   const modeItems = React.useMemo(
@@ -69,7 +67,6 @@ export const OControlSettingsTable = () => {
     shallow: false,
     clearOnDefault: true,
     defaultColumn: { minSize: 40, maxSize: 800 },
-    enableRowSelection: (row) => row.original?.canControl,
     autoResetPageIndex: false,
   });
 
@@ -78,14 +75,8 @@ export const OControlSettingsTable = () => {
   const showAoBatchInput = appliedSearch.pointTypeName === PointType.AO;
   const showDoBatchInput = appliedSearch.pointTypeName === PointType.DO;
 
-  const selectedRows = table.getSelectedRowModel().rows;
-  React.useEffect(() => {
-    const selected = selectedRows.map((r) => r.original).filter((r) => r.canControl);
-    setValue("selectedPoints", selected, { shouldValidate: false });
-  }, [selectedRows, setValue]);
-
   return (
-    <Card className="border-none py-4 gap-4">
+    <Card className="border-none py-4 gap-4 flex-1 min-h-0">
       <CardHeader className="px-4 items-end gap-y-0">
         <div className="flex flex-col gap-2">
           <Subtitle1 className="text-foreground">{t("toolbar.title")}</Subtitle1>
@@ -114,7 +105,11 @@ export const OControlSettingsTable = () => {
         <ATable
           table={table}
           withPagination={false}
-          classNames={{ container: cn("border-none shadow-none p-0") }}
+          isLoading={isSearching || isExecuting}
+          classNames={{
+            container: cn("border-none shadow-none p-0"),
+            wrapper: "**:data-[slot=table-container]:max-h-[500px]",
+          }}
         >
           <div className="flex items-start gap-4 mb-4">
             {showAoBatchInput && (
@@ -188,14 +183,7 @@ export const OControlSettingsTable = () => {
               {isExecuting ? (
                 <ALoading />
               ) : (
-                <Subtitle2
-                  className={cn("text-foreground", {
-                    "text-green-500": overallResult?.status === OverallResultStatus.SUCCESS,
-                    "text-red-500":
-                      overallResult?.status === OverallResultStatus.FAILURE ||
-                      overallResult?.status === OverallResultStatus?.PARTIAL,
-                  })}
-                >
+                <Subtitle2 className={cn("text-foreground font-medium")}>
                   {overallResult?.text
                     ? t(overallResult?.text, {
                         count: overallResult?.successCount ?? 0,

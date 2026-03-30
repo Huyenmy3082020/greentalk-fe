@@ -91,7 +91,9 @@ export const ControlSettingsProvider = ({ children }: { children: React.ReactNod
     (newMode: ControlSettingsMode) => {
       if (isExecuting) return;
       const currentSelected = form.getValues("selectedPoints");
+
       if (newMode === ControlSettingsModeValue.BATCH) {
+        form.unregister("settingValues" as any);
         form.reset({
           mode: ControlSettingsModeValue.BATCH,
           batchAoValue: "",
@@ -102,7 +104,7 @@ export const ControlSettingsProvider = ({ children }: { children: React.ReactNod
         form.reset({
           mode: ControlSettingsModeValue.INDIVIDUAL,
           settingValues: {},
-          selectedPoints: currentSelected, // ← giữ lại
+          selectedPoints: currentSelected,
         });
       }
     },
@@ -137,7 +139,7 @@ export const ControlSettingsProvider = ({ children }: { children: React.ReactNod
           }
         : { mode: ControlSettingsModeValue.INDIVIDUAL, settingValues: {}, selectedPoints: [] },
     );
-
+    setDataTable([]);
     setOverallResult(undefined);
     setAppliedSearch(searchState);
 
@@ -156,7 +158,7 @@ export const ControlSettingsProvider = ({ children }: { children: React.ReactNod
     async (formData: ControlSettingsFormValues) => {
       const { selectedPoints } = formData;
 
-      const batchAoVal = "batchAoValue" in formData ? formData.batchAoValue : "";
+      const batchAoVal = "batchAoValue" in formData ? formData.batchAoValue.trim() : "";
       const batchDoVal = "batchDoValue" in formData ? formData.batchDoValue : "";
       const settingVals = "settingValues" in formData ? formData.settingValues : {};
 

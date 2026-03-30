@@ -30,6 +30,7 @@
     "note": "Note",
     "controlResult": "Individual Control Result",
     "remarks": "Remarks",
+    "unitName": "Unit",
     "status": {
       "normal": "Normal",
       "unusual": "Communication Error",
