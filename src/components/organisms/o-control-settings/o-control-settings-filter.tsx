@@ -55,7 +55,12 @@ export const OControlSettingsFilter = () => {
   );
 
   const handleGroupChange = (value: string) => {
-    handleSearchStateChange({ ...searchState, groupId: value });
+    handleSearchStateChange({
+      ...searchState,
+      groupId: value,
+      unitId: "",
+      unitName: "",
+    });
   };
 
   const handlePointTypeChange = (value: string, options?: ASelectOption) => {

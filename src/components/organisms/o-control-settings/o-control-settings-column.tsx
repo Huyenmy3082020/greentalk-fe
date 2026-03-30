@@ -73,8 +73,7 @@ export function getControlSettingsColumn({
         <ATableColumnHeader column={column} label={t("table.currentValue")} />
       ),
       cell: ({ row }) => {
-        const { currentValueName, currentValueId, unitName, pointTypeName, canControl } =
-          row.original;
+        const { currentValueName, currentValueId, pointTypeName, canControl } = row.original;
 
         if (!currentValueName && currentValueId === undefined) return EMPTY_DATA;
 
@@ -92,8 +91,8 @@ export function getControlSettingsColumn({
           return <Body2>{t("table.status.normal")}</Body2>;
         }
 
-        if (pointTypeName === PointType.AO && unitName) {
-          return `${currentValueName} [${unitName}]`;
+        if (pointTypeName === PointType.AO) {
+          return `${currentValueName}`;
         }
 
         return currentValueName;

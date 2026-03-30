@@ -125,7 +125,6 @@ export const ControlSettingsProvider = ({ children }: { children: React.ReactNod
     },
     [form],
   );
-
   const handleSearch = React.useCallback(async () => {
     hasManuallySearched.current = true;
     const currentMode = form.getValues("mode");
@@ -139,6 +138,7 @@ export const ControlSettingsProvider = ({ children }: { children: React.ReactNod
           }
         : { mode: ControlSettingsModeValue.INDIVIDUAL, settingValues: {}, selectedPoints: [] },
     );
+
     setDataTable([]);
     setOverallResult(undefined);
     setAppliedSearch(searchState);

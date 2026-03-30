@@ -50,6 +50,7 @@
     "noPointSelected": "制御ポイントが選択されていません。",
     "typeNotConsistent": "一括モードでは、選択したポイントのポイント種別を統一してください。",
     "prohibitedChar": "設定値に禁則文字を含んでいます。",
-    "invalidAoValue": "入力できる数値は整数{{sigL}}桁、小数{{sigR}}桁です。"
+    "invalidAoValue": "入力できる数値は整数{{sigL}}桁、小数{{sigR}}桁です。",
+    "invalidEntered": "設定できない値が入力されています。"
   }
 }

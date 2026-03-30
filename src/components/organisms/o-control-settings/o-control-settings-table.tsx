@@ -179,7 +179,7 @@ export const OControlSettingsTable = () => {
             </div>
 
             <div className="flex-1 h-11 flex items-center justify-center gap-2 rounded-lg px-4 py-2 mt-2.5 bg-slate-100">
-              <Body2 className="text-secondary-foreground">{t("toolbar.overallResult")}</Body2>
+              <Body2 className="text-foreground font-medium">{t("toolbar.overallResult")}</Body2>
               {isExecuting ? (
                 <ALoading />
               ) : (

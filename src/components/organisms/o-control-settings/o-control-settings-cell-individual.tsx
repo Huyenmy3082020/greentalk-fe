@@ -7,7 +7,7 @@ import { CONTROL_SETTING_STATUS } from "./o-control-settings.constant";
 import type { ControlSettingsFormValues } from "./o-control-settings-schema";
 import type { Row } from "@tanstack/react-table";
 
-import { AFieldError } from "@/components/atoms/a-field";
+import { AField, AFieldError } from "@/components/atoms/a-field";
 import { AInput } from "@/components/atoms/a-input";
 import { ASelect } from "@/components/atoms/a-select";
 import { Body2 } from "@/components/atoms/a-typography";
@@ -19,8 +19,7 @@ export const OControlSettingCellInvidual = ({ row }: { row: Row<PointControlSett
   const { mode, isExecuting } = useControlSettingsContext();
   const form = useFormContext<ControlSettingsFormValues>();
 
-  const { pointTypeName, pointId, aoEnumItems, unitName, canControl, settingValueId } =
-    row.original;
+  const { pointTypeName, pointId, aoEnumItems, canControl, settingValueId } = row.original;
 
   // ── canControl = false ──────────────────────────────────────
   if (!canControl) {
@@ -41,18 +40,15 @@ export const OControlSettingCellInvidual = ({ row }: { row: Row<PointControlSett
         control={form.control}
         name={`settingValues.${pointId}` as any}
         render={({ field, fieldState }) => (
-          <div className="flex flex-col gap-0.5 w-[268px]">
-            <div className="flex items-center gap-1">
-              <AInput
-                {...field}
-                className={cn("bg-white text-right")}
-                disabled={isDisabled}
-                aria-invalid={fieldState.invalid}
-              />
-              {unitName && <Body2>{`[${unitName}]`}</Body2>}
-            </div>
+          <AField className="w-[268px]">
+            <AInput
+              {...field}
+              className={cn("bg-white text-right")}
+              disabled={isDisabled}
+              aria-invalid={fieldState.invalid}
+            />
             {fieldState.invalid && <AFieldError errors={[fieldState.error]} />}
-          </div>
+          </AField>
         )}
       />
     );
