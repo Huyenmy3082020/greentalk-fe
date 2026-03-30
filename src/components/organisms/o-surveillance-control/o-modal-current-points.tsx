@@ -74,6 +74,7 @@ export const OModalCurrentPoints = ({
           size="sm"
           className="text-red-500 h-9 border-red-500  hover:text-red-500"
           onClick={() => onDelete(selectedRows)}
+          type="button"
         >
           {t("actions.exclusion")}
         </AButton>
