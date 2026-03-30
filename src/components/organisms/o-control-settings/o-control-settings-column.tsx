@@ -1,11 +1,11 @@
-import { IndividualValueCell } from "./o-control-settings-individual-cell";
+import { OControlSettingCellInvidual } from "./o-control-settings-cell-individual";
+import { SelectHeaderCell, SelectRowCell } from "./o-control-settings-cell-select";
 import { CONTROL_SETTING_STATUS } from "./o-control-settings.constant";
 import { getPointControlSettingResult } from "./o-control-settings.helper";
 
 import type { ColumnDef } from "@tanstack/react-table";
 import type { TFunction } from "i18next";
 
-import { ACheckbox } from "@/components/atoms/a-checkbox";
 import { ATableColumnHeader } from "@/components/atoms/a-table";
 import { Body2 } from "@/components/atoms/a-typography";
 import { EMPTY_DATA } from "@/lib/constants";
@@ -25,38 +25,15 @@ export function getControlSettingsColumn({
       id: "select",
       size: 48,
       minSize: 48,
-      header: ({ table }) => {
-        const selectableRows = table.getRowModel().rows.filter((row) => row.original.canControl);
-
-        const selectedCount = selectableRows.filter((row) => row.getIsSelected()).length;
-
-        const allSelected = selectableRows.length > 0 && selectedCount === selectableRows.length;
-        const someSelected = selectedCount > 0 && selectedCount < selectableRows.length;
-
-        return (
-          <ACheckbox
-            checked={allSelected || (someSelected && "indeterminate")}
-            onCheckedChange={(value) => {
-              selectableRows.forEach((row) => row.toggleSelected(!!value));
-            }}
-            disabled={isExecuting}
-            aria-label="Select all"
-            className="translate-y-0.5 size-5 border-[1.5px]"
-          />
-        );
-      },
+      header: ({ table }) => (
+        <SelectHeaderCell
+          rows={table.getRowModel().rows.map((r) => r.original)}
+          isExecuting={isExecuting}
+        />
+      ),
       cell: ({ row }) => {
-        const canControl = row.original.canControl;
-        if (!canControl) return null;
-        return (
-          <ACheckbox
-            checked={row.getIsSelected()}
-            onCheckedChange={(value) => row.toggleSelected(!!value)}
-            aria-label="Select row"
-            disabled={!canControl || isExecuting}
-            className="translate-y-0.5 size-5"
-          />
-        );
+        if (!row.original.canControl) return null;
+        return <SelectRowCell row={row.original} isExecuting={isExecuting} />;
       },
       enableSorting: false,
       enableHiding: false,
@@ -91,6 +68,7 @@ export function getControlSettingsColumn({
       id: "currentValue",
       size: 160,
       minSize: 160,
+      accessorFn: (row) => row.currentValueName ?? "",
       header: ({ column }) => (
         <ATableColumnHeader column={column} label={t("table.currentValue")} />
       ),
@@ -122,15 +100,29 @@ export function getControlSettingsColumn({
       },
       enableColumnFilter: false,
       enableHiding: false,
+      enableSorting: true,
     },
     {
       id: "individualValue",
       size: 300,
-      header: () => (
-        <span className="text-sm font-medium text-foreground">{t("table.individualValue")}</span>
+      accessorFn: (row) => row.settingValueName ?? "",
+      header: ({ column }) => (
+        <ATableColumnHeader column={column} label={t("table.individualValue")} />
       ),
-      cell: ({ row }) => <IndividualValueCell row={row} />,
-      enableSorting: false,
+      cell: ({ row }) => <OControlSettingCellInvidual row={row} />,
+      enableColumnFilter: false,
+      enableHiding: false,
+    },
+    {
+      id: "unitName",
+      accessorFn: (row) => row?.unitName,
+      header: ({ column }) => <ATableColumnHeader column={column} label={t("table.unitName")} />,
+      cell: ({ row }) => {
+        const unitName = row.original?.unitName;
+        if (!unitName) return EMPTY_DATA;
+        return <Body2>{`[${row.original.unitName}]`}</Body2>;
+      },
+      enableColumnFilter: false,
       enableHiding: false,
     },
     {
@@ -156,14 +148,22 @@ export function getControlSettingsColumn({
     {
       accessorKey: "detail",
       size: 200,
-      minSize: 200,
+      minSize: 450,
+      maxSize: 450,
       header: ({ column }) => <ATableColumnHeader column={column} label={t("table.note")} />,
       cell: ({ row }) => {
         const detail = row.original?.detail;
         if (!detail) return EMPTY_DATA;
         const isFailure = row.original?.result === ControlSettingsPointResult.FAILED;
+        const lines = detail.split(/(?<=[。．.!\n])\s*/g).filter(Boolean);
         return (
-          <Body2 className={`${isFailure ? "text-red-500" : "text-green-500"}`}>{detail}</Body2>
+          <div
+            className={`text-xs flex flex-col gap-0.5 ${isFailure ? "text-red-500" : "text-green-500"}`}
+          >
+            {lines.map((line, index) => (
+              <Body2 key={index}>{line}</Body2>
+            ))}
+          </div>
         );
       },
       enableColumnFilter: false,

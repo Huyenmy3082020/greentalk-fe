@@ -20,9 +20,11 @@ export const OControlSettingsFilter = () => {
   const { mode, searchState, isSearching, isExecuting, handleSearchStateChange, handleSearch } =
     useControlSettingsContext();
 
-  const { data: groups } = usePointGroupQuery();
-  const { data: pointTypeList } = useControlSettingsPointTypeQuery({ mode });
-  const { data: units } = useControlSettingsUnitQuery(
+  const { data: groups, isLoading: isGroupLoading } = usePointGroupQuery();
+  const { data: pointTypeList, isLoading: isPointTypeLoading } = useControlSettingsPointTypeQuery({
+    mode,
+  });
+  const { data: units, isLoading: isUnitLoading } = useControlSettingsUnitQuery(
     mode,
     {
       groupId: searchState?.groupId,
@@ -144,7 +146,7 @@ export const OControlSettingsFilter = () => {
           className="min-w-[100px]"
           onClick={handleSearch}
           loading={isSearching}
-          disabled={isExecuting}
+          disabled={isExecuting || isGroupLoading || isPointTypeLoading || isUnitLoading}
         >
           {t("filter.search")}
         </AButton>

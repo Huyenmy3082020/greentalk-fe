@@ -28,6 +28,7 @@ export const usePointGroupQuery = (queryParamsPointGroup?: { isGetAi: boolean })
     queryKey: QUERY_KEYS.POINT_GROUP.GET_LIST,
     queryFn: () => pointGroupService.getPointGroupList(queryParamsPointGroup?.isGetAi),
     staleTime: 0,
+    refetchOnMount: "always",
   });
 
   return {

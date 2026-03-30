@@ -37,7 +37,7 @@ export function createControlSettingsSchema(t: TFunction) {
       const minSigL = Math.min(...aoRows.map((r) => parseInt(r.significantL, 10)));
       const minSigR = Math.min(...aoRows.map((r) => parseInt(r.significantR, 10)));
 
-      if (!data.batchAoValue) {
+      if (!data.batchAoValue.trim()) {
         ctx.addIssue({
           code: z.ZodIssueCode.custom,
           message: t("msg.invalidAoValue", { sigL: minSigL, sigR: minSigR }),
@@ -71,7 +71,7 @@ export function createControlSettingsSchema(t: TFunction) {
         const val = data.settingValues[row.pointId] ?? "";
         const significantL = row.significantL;
         const significantR = row.significantR;
-        if (!val) {
+        if (!val.trim()) {
           ctx.addIssue({
             code: z.ZodIssueCode.custom,
             message: t("msg.invalidAoValue", {

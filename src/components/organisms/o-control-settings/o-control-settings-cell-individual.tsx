@@ -1,9 +1,10 @@
-import { Controller } from "react-hook-form";
+import { Controller, useFormContext } from "react-hook-form";
 import { useTranslation } from "react-i18next";
 
 import { useControlSettingsContext } from "./o-control-settings-provider";
 import { CONTROL_SETTING_STATUS } from "./o-control-settings.constant";
 
+import type { ControlSettingsFormValues } from "./o-control-settings-schema";
 import type { Row } from "@tanstack/react-table";
 
 import { AFieldError } from "@/components/atoms/a-field";
@@ -13,9 +14,10 @@ import { Body2 } from "@/components/atoms/a-typography";
 import { cn } from "@/lib/utils";
 import { ControlSettingsModeValue, PointType, type PointControlSettings } from "@/types";
 
-export const IndividualValueCell = ({ row }: { row: Row<PointControlSettings> }) => {
+export const OControlSettingCellInvidual = ({ row }: { row: Row<PointControlSettings> }) => {
   const { t } = useTranslation("control-settings");
   const { mode, isExecuting } = useControlSettingsContext();
+  const form = useFormContext<ControlSettingsFormValues>();
 
   const { pointTypeName, pointId, aoEnumItems, unitName, canControl, settingValueId } =
     row.original;
@@ -30,15 +32,20 @@ export const IndividualValueCell = ({ row }: { row: Row<PointControlSettings> })
   const isDisabled = !isIndividual || isExecuting;
 
   if (pointTypeName === PointType.AO) {
+    if (!isIndividual) {
+      return <AInput className={cn("bg-white")} disabled />;
+    }
+
     return (
       <Controller
+        control={form.control}
         name={`settingValues.${pointId}` as any}
         render={({ field, fieldState }) => (
           <div className="flex flex-col gap-0.5 w-[268px]">
             <div className="flex items-center gap-1">
               <AInput
                 {...field}
-                className={cn("bg-white")}
+                className={cn("bg-white text-right")}
                 disabled={isDisabled}
                 aria-invalid={fieldState.invalid}
               />
@@ -60,6 +67,7 @@ export const IndividualValueCell = ({ row }: { row: Row<PointControlSettings> })
 
     return (
       <Controller
+        control={form.control}
         name={`settingValues.${pointId}` as any}
         render={({ field }) => (
           <ASelect
@@ -84,6 +92,7 @@ export const IndividualValueCell = ({ row }: { row: Row<PointControlSettings> })
 
   return (
     <Controller
+      control={form.control}
       name={`settingValues.${pointId}` as any}
       render={({ field }) => (
         <ASelect
