@@ -74,10 +74,7 @@ export function createControlSettingsSchema(t: TFunction) {
         if (!val.trim()) {
           ctx.addIssue({
             code: z.ZodIssueCode.custom,
-            message: t("msg.invalidAoValue", {
-              sigL: significantL,
-              sigR: significantR,
-            }),
+            message: t("msg.invalidEntered"),
             path: ["settingValues", row.pointId],
           });
         } else if (hasProhibitedCharacter(val)) {
@@ -89,10 +86,7 @@ export function createControlSettingsSchema(t: TFunction) {
         } else if (!validateAoValue(val, significantL, significantR)) {
           ctx.addIssue({
             code: z.ZodIssueCode.custom,
-            message: t("msg.invalidAoValue", {
-              sigL: significantL,
-              sigR: significantR,
-            }),
+            message: t("msg.invalidEntered"),
             path: ["settingValues", row.pointId],
           });
         }

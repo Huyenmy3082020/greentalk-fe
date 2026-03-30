@@ -50,6 +50,7 @@
     "noPointSelected": "No control point selected",
     "typeNotConsistent": "All selected points must be the same type in batch mode",
     "prohibitedChar": "The set value contains prohibited characters",
-    "invalidAoValue": "Input value must be {{sigL}} integer digits and {{sigR}} decimal places"
+    "invalidAoValue": "Input value must be {{sigL}} integer digits and {{sigR}} decimal places",
+    "invalidEntered": "An invalid value has been entered."
   }
 }
