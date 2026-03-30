@@ -20,6 +20,7 @@ export const ODeviceEditDetails = ({ form, t }: ODeviceEditDetailsProps) => (
           id="serialNumber"
           name="serialNumber"
           label={t("form.serialNumber")}
+          placeholder={t("form.serialNumber")}
           value={field.value}
           onChange={field.onChange}
         />

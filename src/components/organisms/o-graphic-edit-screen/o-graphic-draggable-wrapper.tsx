@@ -11,7 +11,13 @@ interface DraggableWrapperProps {
   children: React.ReactNode;
 }
 
-export function DraggableWrapper({ x, y, zIndex, onDragEnd, children }: DraggableWrapperProps) {
+export function OGraphicDraggableWrapper({
+  x,
+  y,
+  zIndex,
+  onDragEnd,
+  children,
+}: DraggableWrapperProps) {
   const ref = useRef<HTMLDivElement>(null);
   const [position, setPosition] = useState({ x, y });
 

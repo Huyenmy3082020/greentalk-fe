@@ -48,6 +48,7 @@ export const ODeviceEditSelects = ({
               id="deviceName"
               name="deviceName"
               label={t("deviceName")}
+              placeholder={t("deviceName")}
               required
               value={field.value}
               onChange={field.onChange}
@@ -73,6 +74,7 @@ export const ODeviceEditSelects = ({
                 id="deviceMakerId"
                 name="deviceMakerId"
                 label={t("makerName")}
+                placeholder={t("makerName")}
                 required
                 options={makerOptions}
                 value={field.value}
@@ -102,6 +104,7 @@ export const ODeviceEditSelects = ({
                 id="deviceTypeId"
                 name="deviceTypeId"
                 label={t("form.deviceType")}
+                placeholder={t("form.deviceType")}
                 required
                 options={deviceTypeOptions}
                 value={field.value}
@@ -129,6 +132,7 @@ export const ODeviceEditSelects = ({
                 id="deviceInfoId"
                 name="deviceInfoId"
                 label={t("deviceProductName")}
+                placeholder={t("deviceProductName")}
                 required
                 options={productOptions}
                 value={field.value}

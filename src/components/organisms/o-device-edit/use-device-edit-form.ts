@@ -209,8 +209,11 @@ export const useDeviceEditForm = () => {
   );
 
   const ipFlag = selectedProduct?.deviceIpaddressFlag ?? "";
-
-  const showCtRating = parsedInfoId > 0 && ipFlag !== IP_FLAG_GATEWAY;
+  const hasValidCtRating = React.useMemo(
+    () => ctRatings.some((ct) => Number(ct.ctRating) !== -1),
+    [ctRatings],
+  );
+  const showCtRating = parsedInfoId > 0 && ipFlag !== IP_FLAG_GATEWAY && hasValidCtRating;
   const showParentDevice = parsedInfoId > 0 && ipFlag !== IP_FLAG_GATEWAY;
   const showSampling = parsedInfoId > 0 && samplingTime !== null && samplingTime?.enabled === true;
   const showSettings = parsedInfoId > 0 && deviceSettings.length > 0;
