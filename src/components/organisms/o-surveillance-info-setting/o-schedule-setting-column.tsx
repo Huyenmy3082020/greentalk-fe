@@ -1,6 +1,5 @@
 import { Trash2Icon } from "lucide-react";
 
-import type { ScheduleRow } from "@/types";
 import type { ColumnDef } from "@tanstack/react-table";
 import type { TFunction } from "i18next";
 
@@ -8,10 +7,12 @@ import { AButton } from "@/components/atoms/a-button";
 import { ACheckbox } from "@/components/atoms/a-checkbox";
 import { Body2 } from "@/components/atoms/a-typography";
 import { EMPTY_DATA } from "@/lib/constants";
+import { PointType, type ScheduleRow } from "@/types";
 
 interface GetOScheduleSettingTableColumnProps {
   t: TFunction;
   removeRows: (rowIds: string[]) => void;
+  pointType: string;
 }
 
 /**
@@ -22,6 +23,7 @@ interface GetOScheduleSettingTableColumnProps {
 export function getOScheduleSettingTableColumn({
   t,
   removeRows,
+  pointType,
 }: GetOScheduleSettingTableColumnProps): ColumnDef<ScheduleRow>[] {
   return [
     {
@@ -103,13 +105,19 @@ export function getOScheduleSettingTableColumn({
       size: 120,
       minSize: 120,
       header: () => (
-        <Body2 className="font-bold text-slate-700">{t("table.schedule.limitTime")}</Body2>
+        <Body2 className="font-bold text-slate-700">
+          {t("panel.schedule.continuousLimitTime")}
+        </Body2>
       ),
       cell: ({ row }) => {
         const value = row.original.continuousLimitTime;
         return (
           <Body2 className="text-slate-800">
-            {value && value !== EMPTY_DATA ? `${value}${t("panel.schedule.minute")}` : EMPTY_DATA}
+            {value && value !== EMPTY_DATA
+              ? pointType === PointType.DO
+                ? value
+                : `${value}${t("panel.schedule.minute")}`
+              : EMPTY_DATA}
           </Body2>
         );
       },

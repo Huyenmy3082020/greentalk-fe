@@ -17,7 +17,13 @@ import {
   useSurveillanceInfoSettingStore,
 } from "@/stores/surveillance-info-setting.store";
 
-export const OScheduleSettingTable = () => {
+export const OScheduleSettingTable = ({
+  pointType,
+  valueUnit,
+}: {
+  pointType: string;
+  valueUnit?: string;
+}) => {
   const { t } = useTranslation("surveillance-info-setting");
   const rows = useSurveillanceInfoSettingStore((s) =>
     s.activeTab === "work" ? s.workRows : s.unworkRows,
@@ -34,9 +40,27 @@ export const OScheduleSettingTable = () => {
   const [editModalOpen, setEditModalOpen] = React.useState(false);
   const [editingRow, setEditingRow] = React.useState<ScheduleRow | null>(null);
 
+  /**
+   * Description: Wraps removeRows to check disabled field before deletion.
+   * @param {string[]} ids - Row IDs to remove
+   */
+  const safeRemoveRows = React.useCallback(
+    (ids: string[]) => {
+      const hasDisabledRow = scheduleRows.some(
+        (row) => ids.includes(row.id) && row.disabled?.trim(),
+      );
+      if (hasDisabledRow) {
+        notification.error(t("validation.controlExistsCannotDelete"));
+        return;
+      }
+      removeRows(ids);
+    },
+    [scheduleRows, removeRows, t],
+  );
+
   const columns = React.useMemo<ColumnDef<ScheduleRow>[]>(
-    () => getOScheduleSettingTableColumn({ t, removeRows }),
-    [t, removeRows],
+    () => getOScheduleSettingTableColumn({ t, removeRows: safeRemoveRows, pointType }),
+    [t, safeRemoveRows, pointType],
   );
 
   const { table } = useTable<ScheduleRow>({
@@ -85,7 +109,7 @@ export const OScheduleSettingTable = () => {
           selectedRows={selectedIds.length}
           disabled={selectedIds.length === 0}
           onDelete={() => {
-            removeRows(selectedIds);
+            safeRemoveRows(selectedIds);
             table.resetRowSelection();
           }}
           onClearSelectedRows={() => table.resetRowSelection()}
@@ -105,6 +129,7 @@ export const OScheduleSettingTable = () => {
           onOpenChange={setEditModalOpen}
           defaultValues={editingRow}
           onSave={handleSave}
+          valueUnit={valueUnit}
         />
       )}
     </div>

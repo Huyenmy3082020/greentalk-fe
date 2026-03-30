@@ -5,9 +5,11 @@ import { AButton } from "@/components/atoms/a-button";
 export const OSurveillanceInfoSettingActions = ({
   handleSave,
   handleCancel,
+  isLoading,
 }: {
   handleSave: () => void;
   handleCancel: () => void;
+  isLoading?: boolean;
 }) => {
   const { t } = useTranslation(["surveillance-info-setting", "common"]);
 
@@ -16,7 +18,11 @@ export const OSurveillanceInfoSettingActions = ({
       <AButton onClick={handleCancel} variant="outline" className="w-[160px]">
         {t("button.cancel", { ns: "common" })}
       </AButton>
-      <AButton className="w-[160px] bg-primary hover:bg-primary/80 text-white" onClick={handleSave}>
+      <AButton
+        className="w-[160px] bg-primary hover:bg-primary/80 text-white"
+        onClick={handleSave}
+        loading={isLoading}
+      >
         {t("button.register", { ns: "common" })}
       </AButton>
     </div>

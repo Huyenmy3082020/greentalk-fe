@@ -44,9 +44,25 @@ export const OCycleSettingTable = ({
   const [editModalOpen, setEditModalOpen] = React.useState(false);
   const [editingRow, setEditingRow] = React.useState<CycleRow | null>(null);
 
+  /**
+   * Description: Wraps removeRows to check disabled field before deletion.
+   * @param {string[]} ids - Row IDs to remove
+   */
+  const safeRemoveRows = React.useCallback(
+    (ids: string[]) => {
+      const hasDisabledRow = cycleRows.some((row) => ids.includes(row.id) && row.disabled?.trim());
+      if (hasDisabledRow) {
+        notification.error(t("validation.controlExistsCannotDelete"));
+        return;
+      }
+      removeRows(ids);
+    },
+    [cycleRows, removeRows, t],
+  );
+
   const columns = React.useMemo<ColumnDef<CycleRow>[]>(
-    () => getOCycleSettingTableColumn({ t, removeRows }),
-    [t, removeRows],
+    () => getOCycleSettingTableColumn({ t, removeRows: safeRemoveRows }),
+    [t, safeRemoveRows],
   );
 
   const { table } = useTable<CycleRow>({
@@ -103,7 +119,7 @@ export const OCycleSettingTable = ({
           selectedRows={selectedIds.length}
           disabled={selectedIds.length === 0}
           onDelete={() => {
-            removeRows(selectedIds);
+            safeRemoveRows(selectedIds);
             table.resetRowSelection();
           }}
           onClearSelectedRows={() => table.resetRowSelection()}

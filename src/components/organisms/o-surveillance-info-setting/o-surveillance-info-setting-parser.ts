@@ -20,6 +20,7 @@ const parseDemandRow = (item: ScheduleItem): DemandRow => ({
   startMinute: item.minute,
   endHour: item.secondHour,
   endMinute: item.secondMinute,
+  disabled: item.disabled || "",
   targetValue: item.desiredValue === EMPTY_DATA ? "" : item.desiredValue,
   noteLightTrigger: item.alertValueOfNoteLevelLight,
   noteLightRestore: item.restoreValueOfNoteLevelLight,
@@ -42,6 +43,7 @@ const parseAnalogRow = (item: ScheduleItem): AnalogRow => ({
   startMinute: item.minute,
   endHour: item.secondHour,
   endMinute: item.secondMinute,
+  disabled: item.disabled || "",
   upperLimitTrigger: item.alertValueUpper,
   upperLimitRestore: item.restoreValueUpper,
   lowerLimitTrigger: item.alertValueLower,
@@ -64,11 +66,11 @@ const parseScheduleRow = (item: ScheduleItem): ScheduleRow => {
   if (pt === PointType.DO) {
     inTimeAction = item.controlStatus || stateParts[0] || "";
     endTimeAction = item.controlEndStatus || stateParts[1] || "";
-    limitTime = item.controlLimitTime || stateParts[2] || "";
+    limitTime = item.controlLimitTime ?? stateParts[2] ?? "";
   } else if (pt === PointType.AO) {
     inTimeAction = item.analogValue || stateParts[0] || "";
     endTimeAction = item.analogValueEnd || stateParts[1] || "";
-    limitTime = item.controlLimitTime || stateParts[2] || "";
+    limitTime = item.controlLimitTime ?? stateParts[2] ?? "";
   } else if (pt === PointType.AO_ENUM) {
     inTimeAction = item.analogEnumString || stateParts[0] || "";
     endTimeAction = item.analogEnumEndString || stateParts[1] || "";
@@ -83,7 +85,7 @@ const parseScheduleRow = (item: ScheduleItem): ScheduleRow => {
       item.analogValueEnd ||
       item.analogEnumEndString ||
       "";
-    limitTime = item.controlLimitTime || stateParts[2] || "";
+    limitTime = item.controlLimitTime ?? stateParts[2] ?? "";
   }
 
   return {
@@ -93,6 +95,7 @@ const parseScheduleRow = (item: ScheduleItem): ScheduleRow => {
     startMinute: item.minute,
     endHour: item.secondHour,
     endMinute: item.secondMinute,
+    disabled: item.disabled || "",
     inTimeAction,
     endTimeAction,
     continuousLimitTime: limitTime,
@@ -115,6 +118,7 @@ const parseCycleRow = (item: ScheduleItem, cyclePatterns: WordingSelectOption[])
     startMinute: item.minute,
     endHour: item.secondHour,
     endMinute: item.secondMinute,
+    disabled: item.disabled || "",
     cyclePatternId: patternId,
     cyclePatternName: patternName,
     inTimeAction: item.controlStatus,

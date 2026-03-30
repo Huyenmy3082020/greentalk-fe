@@ -38,9 +38,26 @@ export const ODemandSettingTable = ({ valueUnit = "" }: ODemandSettingTableProps
   const [editModalOpen, setEditModalOpen] = React.useState(false);
   const [editingRow, setEditingRow] = React.useState<DemandRow | null>(null);
 
+  /**
+   * Description: Wraps removeRows to check disabled field before deletion.
+   * Rows with active control commands (non-empty disabled) cannot be deleted.
+   * @param {string[]} ids - Row IDs to remove
+   */
+  const safeRemoveRows = React.useCallback(
+    (ids: string[]) => {
+      const hasDisabledRow = demandRows.some((row) => ids.includes(row.id) && row.disabled?.trim());
+      if (hasDisabledRow) {
+        notification.error(t("validation.controlExistsCannotDelete"));
+        return;
+      }
+      removeRows(ids);
+    },
+    [demandRows, removeRows, t],
+  );
+
   const columns = React.useMemo<ColumnDef<DemandRow>[]>(
-    () => getODemandSettingTableColumn({ t, removeRows }),
-    [t, removeRows],
+    () => getODemandSettingTableColumn({ t, removeRows: safeRemoveRows }),
+    [t, safeRemoveRows],
   );
 
   const { table } = useTable<DemandRow>({
@@ -91,7 +108,7 @@ export const ODemandSettingTable = ({ valueUnit = "" }: ODemandSettingTableProps
           selectedRows={selectedIds.length}
           disabled={selectedIds.length === 0}
           onDelete={() => {
-            removeRows(selectedIds);
+            safeRemoveRows(selectedIds);
             table.resetRowSelection();
           }}
           onClearSelectedRows={() => table.resetRowSelection()}

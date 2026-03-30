@@ -34,9 +34,25 @@ export const OAnalogSettingTable = () => {
   const [editModalOpen, setEditModalOpen] = React.useState(false);
   const [editingRow, setEditingRow] = React.useState<AnalogRow | null>(null);
 
+  /**
+   * Description: Wraps removeRows to check disabled field before deletion.
+   * @param {string[]} ids - Row IDs to remove
+   */
+  const safeRemoveRows = React.useCallback(
+    (ids: string[]) => {
+      const hasDisabledRow = analogRows.some((row) => ids.includes(row.id) && row.disabled?.trim());
+      if (hasDisabledRow) {
+        notification.error(t("validation.controlExistsCannotDelete"));
+        return;
+      }
+      removeRows(ids);
+    },
+    [analogRows, removeRows, t],
+  );
+
   const columns = React.useMemo<ColumnDef<AnalogRow>[]>(
-    () => getOAnalogSettingTableColumn({ t, removeRows }),
-    [t, removeRows],
+    () => getOAnalogSettingTableColumn({ t, removeRows: safeRemoveRows }),
+    [t, safeRemoveRows],
   );
 
   const { table } = useTable<AnalogRow>({
@@ -82,7 +98,7 @@ export const OAnalogSettingTable = () => {
           selectedRows={selectedIds.length}
           disabled={selectedIds.length === 0}
           onDelete={() => {
-            removeRows(selectedIds);
+            safeRemoveRows(selectedIds);
             table.resetRowSelection();
           }}
           onClearSelectedRows={() => table.resetRowSelection()}

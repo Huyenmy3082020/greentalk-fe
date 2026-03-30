@@ -19,11 +19,12 @@ import {
 } from "@/components/organisms/o-surveillance-info-setting/o-cycle-setting-utils";
 import { notification } from "@/lib/notification";
 import { useSurveillanceInfoSettingStore } from "@/stores/surveillance-info-setting.store";
+import { DisableCode } from "@/types";
 
 type Props = {
   open: boolean;
   onOpenChange: (open: boolean) => void;
-  defaultValues?: Partial<DemandFormData> & { id?: string };
+  defaultValues?: Partial<DemandFormData> & { id?: string; disabled?: string };
   onSave: (data: DemandFormData) => void;
   valueUnit?: string;
 };
@@ -121,6 +122,47 @@ export const ODemandEditModal = ({
       notification.warning(crossFieldError);
       return;
     }
+
+    /**
+     * Validate that user cannot clear trigger/restore values for alert levels
+     * that have active control commands indicated by the disabled field.
+     */
+    const disabledStr = defaultValues?.disabled || "";
+    if (disabledStr.trim()) {
+      const disabledCodes = disabledStr
+        .split(",")
+        .map((c) => c.trim())
+        .filter(Boolean);
+      const levelToFields: Array<{
+        code: string;
+        trigger: keyof DemandFormData;
+        restore: keyof DemandFormData;
+      }> = [
+        { code: DisableCode.NOTE_LIGHT, trigger: "noteLightTrigger", restore: "noteLightRestore" },
+        { code: DisableCode.NOTE_HEAVY, trigger: "noteHeavyTrigger", restore: "noteHeavyRestore" },
+        {
+          code: DisableCode.ALERT_LIGHT,
+          trigger: "alertLightTrigger",
+          restore: "alertLightRestore",
+        },
+        {
+          code: DisableCode.ALERT_HEAVY,
+          trigger: "alertHeavyTrigger",
+          restore: "alertHeavyRestore",
+        },
+      ];
+
+      for (const { code, trigger, restore } of levelToFields) {
+        if (
+          disabledCodes.includes(code) &&
+          (!data[trigger]?.toString().trim() || !data[restore]?.toString().trim())
+        ) {
+          notification.error(t("validation.controlExistsCannotClearLevel"));
+          return;
+        }
+      }
+    }
+
     onSave(data);
     onOpenChange(false);
   };
@@ -146,7 +188,7 @@ export const ODemandEditModal = ({
       open={open}
       onOpenChange={onOpenChange}
       cancelText={t("button.cancel", { ns: "common" })}
-      confirmText={t("button.save", { ns: "common" })}
+      confirmText={t("button.decide", { ns: "common" })}
       onConfirm={handlePreSubmit}
       className="sm:max-w-4xl"
     >

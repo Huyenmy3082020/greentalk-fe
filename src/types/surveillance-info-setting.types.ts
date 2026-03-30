@@ -13,6 +13,20 @@ export const SurveillancePointType = {
 export type SurveillancePointTypeType =
   (typeof SurveillancePointType)[keyof typeof SurveillancePointType];
 
+/**
+ * Disable codes returned from API indicating active control commands exist.
+ * "100" = Note Light (注意(軽)), "200" = Note Heavy (注意(重)),
+ * "300" = Alert Light (警報(軽)), "400" = Alert Heavy (警報(重))
+ */
+export const DisableCode = {
+  NOTE_LIGHT: "100",
+  NOTE_HEAVY: "200",
+  ALERT_LIGHT: "300",
+  ALERT_HEAVY: "400",
+} as const;
+
+export type DisableCodeType = (typeof DisableCode)[keyof typeof DisableCode];
+
 export type WorkType = "work" | "unwork";
 
 export type DayOfWeekType = {
@@ -240,6 +254,8 @@ interface BaseRow {
   startMinute: string;
   endHour: string;
   endMinute: string;
+  /** Comma-separated disable codes from API (e.g. "100,200,"). Non-empty means row has active controls. */
+  disabled: string;
 }
 
 /**

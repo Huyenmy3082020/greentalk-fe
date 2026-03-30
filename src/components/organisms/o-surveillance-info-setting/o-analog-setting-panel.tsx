@@ -3,7 +3,6 @@ import { nanoid } from "nanoid";
 import { useEffect, useRef } from "react";
 import { Controller, useForm, useWatch } from "react-hook-form";
 import { useTranslation } from "react-i18next";
-import { useShallow } from "zustand/react/shallow";
 
 import { isTimeOverlapping, normalizeEndTime } from "./o-cycle-setting-utils";
 import { analogFormSchema, type AnalogFormData } from "./o-surveillance-info-setting-schema";
@@ -20,22 +19,22 @@ import { MAnalogFormFields } from "@/components/organisms/o-surveillance-info-se
 import { notification } from "@/lib/notification";
 import { useSurveillanceInfoSettingStore } from "@/stores/surveillance-info-setting.store";
 
-interface OAnalogSettingPanelProps {
-  selectedRow?: AnalogRow | null;
+interface AnalogInitialMessages {
+  upperLimitMessage: string;
+  lowerLimitMessage: string;
 }
 
-export const OAnalogSettingPanel = ({ selectedRow }: OAnalogSettingPanelProps) => {
+interface OAnalogSettingPanelProps {
+  selectedRow?: AnalogRow | null;
+  initialMessages?: AnalogInitialMessages;
+}
+
+export const OAnalogSettingPanel = ({ selectedRow, initialMessages }: OAnalogSettingPanelProps) => {
   const { t, i18n } = useTranslation("surveillance-info-setting");
   const addRow = useSurveillanceInfoSettingStore((s) => s.addRow);
   const updateRow = useSurveillanceInfoSettingStore((s) => s.updateRow);
   const clearSelection = useSurveillanceInfoSettingStore((s) => s.clearSelection);
   const setAnalogMessages = useSurveillanceInfoSettingStore((s) => s.setAnalogMessages);
-  const globalMessages = useSurveillanceInfoSettingStore(
-    useShallow((s) => ({
-      upperLimitMessage: s.analogMessageAlertUpper,
-      lowerLimitMessage: s.analogMessageAlertLower,
-    })),
-  );
 
   const defaultEmptyValues: AnalogFormData = {
     startHour: "00",
@@ -46,8 +45,8 @@ export const OAnalogSettingPanel = ({ selectedRow }: OAnalogSettingPanelProps) =
     upperLimitRestore: "",
     lowerLimitTrigger: "",
     lowerLimitRestore: "",
-    upperLimitMessage: globalMessages.upperLimitMessage || "",
-    lowerLimitMessage: globalMessages.lowerLimitMessage || "",
+    upperLimitMessage: initialMessages?.upperLimitMessage ?? "",
+    lowerLimitMessage: initialMessages?.lowerLimitMessage ?? "",
   };
 
   const { control, reset, trigger, formState, getValues } = useForm<AnalogFormData>({
@@ -78,6 +77,7 @@ export const OAnalogSettingPanel = ({ selectedRow }: OAnalogSettingPanelProps) =
   }, [upperLimitMessage, lowerLimitMessage, setAnalogMessages]);
 
   useEffect(() => {
+    const currentValues = getValues();
     if (selectedRow) {
       reset({
         startHour: selectedRow.startHour,
@@ -88,14 +88,14 @@ export const OAnalogSettingPanel = ({ selectedRow }: OAnalogSettingPanelProps) =
         upperLimitRestore: selectedRow.upperLimitRestore || "",
         lowerLimitTrigger: selectedRow.lowerLimitTrigger || "",
         lowerLimitRestore: selectedRow.lowerLimitRestore || "",
-        upperLimitMessage: selectedRow.upperLimitMessage || globalMessages.upperLimitMessage || "",
-        lowerLimitMessage: selectedRow.lowerLimitMessage || globalMessages.lowerLimitMessage || "",
+        upperLimitMessage: selectedRow.upperLimitMessage || currentValues.upperLimitMessage || "",
+        lowerLimitMessage: selectedRow.lowerLimitMessage || currentValues.lowerLimitMessage || "",
       });
     } else {
       reset({
         ...defaultEmptyValues,
-        upperLimitMessage: globalMessages.upperLimitMessage || "",
-        lowerLimitMessage: globalMessages.lowerLimitMessage || "",
+        upperLimitMessage: currentValues.upperLimitMessage,
+        lowerLimitMessage: currentValues.lowerLimitMessage,
       });
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -126,24 +126,52 @@ export const OAnalogSettingPanel = ({ selectedRow }: OAnalogSettingPanelProps) =
       return;
     }
 
+    let hasError = false;
+
     const ut = parseFloat(data.upperLimitTrigger);
     const ur = parseFloat(data.upperLimitRestore);
     if (!isNaN(ut) && !isNaN(ur) && ut <= ur) {
+      // setError("upperLimitTrigger", {
+      //   type: "manual",
+      //   message: t("validation.analog.upperTriggerGtRestore"),
+      // });
+      // setError("upperLimitRestore", {
+      //   type: "manual",
+      //   message: t("validation.analog.upperTriggerGtRestore"),
+      // });
       notification.warning(t("validation.analog.upperTriggerGtRestore"));
-      return;
+      hasError = true;
     }
 
     const lt = parseFloat(data.lowerLimitTrigger);
     const lr = parseFloat(data.lowerLimitRestore);
     if (!isNaN(lt) && !isNaN(lr) && lt >= lr) {
+      // setError("lowerLimitTrigger", {
+      //   type: "manual",
+      //   message: t("validation.analog.lowerTriggerLtRestore"),
+      // });
+      // setError("lowerLimitRestore", {
+      //   type: "manual",
+      //   message: t("validation.analog.lowerTriggerLtRestore"),
+      // });
       notification.warning(t("validation.analog.lowerTriggerLtRestore"));
-      return;
+      hasError = true;
     }
 
     if (!isNaN(ur) && !isNaN(lr) && ur <= lr) {
+      // setError("upperLimitRestore", {
+      //   type: "manual",
+      //   message: t("validation.analog.upperRestoreGtLowerRestore"),
+      // });
+      // setError("lowerLimitRestore", {
+      //   type: "manual",
+      //   message: t("validation.analog.upperRestoreGtLowerRestore"),
+      // });
       notification.warning(t("validation.analog.upperRestoreGtLowerRestore"));
-      return;
+      hasError = true;
     }
+
+    if (hasError) return;
 
     const normalized = normalizeEndTime(
       data.startHour,
@@ -164,6 +192,7 @@ export const OAnalogSettingPanel = ({ selectedRow }: OAnalogSettingPanelProps) =
       const row: AnalogRow = {
         id: nanoid(),
         periodId: "",
+        disabled: "",
         ...finalData,
         upperLimitMessage: finalData.upperLimitMessage ?? "",
         lowerLimitMessage: finalData.lowerLimitMessage ?? "",
@@ -218,6 +247,9 @@ export const OAnalogSettingPanel = ({ selectedRow }: OAnalogSettingPanelProps) =
                 <AInput
                   id="upperLimitMessage"
                   name="upperLimitMessage"
+                  classNames={{
+                    label: "bg-white",
+                  }}
                   label={t("panel.analog.upperLimitMessage")}
                   value={field.value}
                   onChange={field.onChange}
@@ -236,6 +268,9 @@ export const OAnalogSettingPanel = ({ selectedRow }: OAnalogSettingPanelProps) =
                 <AInput
                   id="lowerLimitMessage"
                   name="lowerLimitMessage"
+                  classNames={{
+                    label: "bg-white",
+                  }}
                   label={t("panel.analog.lowerLimitMessage")}
                   value={field.value}
                   onChange={field.onChange}
@@ -263,7 +298,7 @@ export const OAnalogSettingPanel = ({ selectedRow }: OAnalogSettingPanelProps) =
                     {...field}
                     label={t("time.hour")}
                     options={hourOptions}
-                    classNames={{ wrapper: "flex-1" }}
+                    classNames={{ wrapper: "flex-1", label: "bg-white" }}
                   />
                 )}
               />
@@ -275,7 +310,7 @@ export const OAnalogSettingPanel = ({ selectedRow }: OAnalogSettingPanelProps) =
                     {...field}
                     label={t("time.minute")}
                     options={minuteOptions}
-                    classNames={{ wrapper: "flex-1" }}
+                    classNames={{ wrapper: "flex-1", label: "bg-white" }}
                   />
                 )}
               />
@@ -292,7 +327,7 @@ export const OAnalogSettingPanel = ({ selectedRow }: OAnalogSettingPanelProps) =
                     {...field}
                     label={t("time.hour")}
                     options={hourOptions}
-                    classNames={{ wrapper: "flex-1" }}
+                    classNames={{ wrapper: "flex-1", label: "bg-white" }}
                   />
                 )}
               />
@@ -304,7 +339,7 @@ export const OAnalogSettingPanel = ({ selectedRow }: OAnalogSettingPanelProps) =
                     {...field}
                     label={t("time.minute")}
                     options={minuteOptions}
-                    classNames={{ wrapper: "flex-1" }}
+                    classNames={{ wrapper: "flex-1", label: "bg-white" }}
                   />
                 )}
               />

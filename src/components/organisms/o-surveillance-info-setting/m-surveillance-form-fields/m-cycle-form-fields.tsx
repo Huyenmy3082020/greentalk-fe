@@ -58,6 +58,7 @@ export const MCycleFormFields = ({
                 value={field.value}
                 onChange={field.onChange}
                 options={actionOptions}
+                clearable
               />
             ) : (
               <div className="flex items-end gap-x-2">
@@ -92,6 +93,7 @@ export const MCycleFormFields = ({
                 value={field.value}
                 onChange={field.onChange}
                 options={actionOptions}
+                clearable
               />
             ) : (
               <div className="flex items-end gap-x-2">

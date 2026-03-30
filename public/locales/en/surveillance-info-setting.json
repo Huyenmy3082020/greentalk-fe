@@ -127,8 +127,8 @@
   "validation": {
     "numericFormat": "Please enter a value with up to 9 digits in the integer part and up to 4 digits in the decimal part",
     "message": {
-      "maxLength": "Must be {{max}} characters or less",
-      "prohibitChar": "Contains prohibited characters"
+      "maxLength": "Please do not enter more than {{max}} characters",
+      "prohibitChar": "Message contains prohibited characters"
     },
     "demand": {
       "targetRequired": "Please enter the target value.",
@@ -163,7 +163,9 @@
       "atLeastOneActionSubtableDetail": "{{order}} Time={{time}}min",
       "minuteRequired": "Please select minutes"
     },
-    "timeOverlap": "Time range overlaps with an existing entry",
+    "timeOverlap": "Overlapping times cannot be registered",
+    "controlExistsCannotDelete": "Control commands exist in this setting and cannot be deleted.",
+    "controlExistsCannotClearLevel": "Cannot clear values of an alert level that has active control commands.",
     "noMonitoringSettingsSelected": "No monitoring settings have been selected.",
     "multipleMonitoringSettingsSelected": "Multiple monitoring settings cannot be edited at the same time.",
     "submit": {
