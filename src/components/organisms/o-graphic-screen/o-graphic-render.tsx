@@ -1,4 +1,4 @@
-import { DraggableWrapper } from "../o-graphic-edit-screen/o-graphic-draggable-wrapper";
+import { OGraphicDraggableWrapper } from "../o-graphic-edit-screen";
 
 import { BackgroundImage } from "./o-graphic-backgroud-image";
 import { ImageItem } from "./o-graphic-image";
@@ -41,7 +41,7 @@ export function GraphicRenderer({ item, mode, onPositionChange }: GraphicRendere
   const isBackground = item.graphicItemId === GraphicItemType.BACKGROUND_IMAGE;
   if (mode === GraphicEditMode.EDIT && !isBackground) {
     return (
-      <DraggableWrapper
+      <OGraphicDraggableWrapper
         x={item.xpoint ?? 0}
         y={item.ypoint ?? 0}
         zIndex={item.stackingOrder}
@@ -50,7 +50,7 @@ export function GraphicRenderer({ item, mode, onPositionChange }: GraphicRendere
         }}
       >
         {content}
-      </DraggableWrapper>
+      </OGraphicDraggableWrapper>
     );
   }
 

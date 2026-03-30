@@ -16,7 +16,7 @@ interface Props {
   dataGraphicList: GraphicPointList[];
 }
 
-export function GraphicPointValue({ dataGraphicObjects, dataGraphicList }: Props) {
+export function OGraphicPointValue({ dataGraphicObjects, dataGraphicList }: Props) {
   const { t } = useTranslation("graphic");
 
   const getValues = (type: number, valueType = 0) => {

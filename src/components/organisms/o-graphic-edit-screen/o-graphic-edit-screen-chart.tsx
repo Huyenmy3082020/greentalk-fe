@@ -9,7 +9,7 @@ interface Props {
   dataGraphicObjects: GraphicObject[];
 }
 
-export const GraphicChart = ({ dataGraphicObjects }: Props) => {
+export const OGraphicEditChart = ({ dataGraphicObjects }: Props) => {
   const item = dataGraphicObjects?.[0];
 
   if (!item) return null;

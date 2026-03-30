@@ -11,11 +11,11 @@ import { mapGraphicObjectResponse } from "../o-graphic-screen/o-graphic-helper";
 import { GraphicRenderer } from "../o-graphic-screen/o-graphic-render";
 import { LinkableGraphicWrapper } from "../o-graphic-screen/o-graphic-screen-chart-render-link";
 
-import { DraggableWrapper } from "./o-graphic-draggable-wrapper";
+import { OGraphicDraggableWrapper } from "./o-graphic-draggable-wrapper";
 import { OGraphicEditActions } from "./o-graphic-edit-actions";
 import { OGraphicEditForm } from "./o-graphic-edit-form";
-import { GraphicChart } from "./o-graphic-edit-screen-chart";
-import { GraphicPointValue } from "./o-graphic-edit-screen-point";
+import { OGraphicEditChart } from "./o-graphic-edit-screen-chart";
+import { OGraphicPointValue } from "./o-graphic-edit-screen-point";
 import { createGraphicFormSchema, type GraphicFormData } from "./o-graphic-edit-screnn-schema";
 
 import { AButton } from "@/components/atoms/a-button";
@@ -152,7 +152,7 @@ export function OGraphicEditScreen() {
                 type={GraphicEditMode.EDIT}
                 obj={point}
               >
-                <DraggableWrapper
+                <OGraphicDraggableWrapper
                   x={point.xpoint}
                   y={point.ypoint}
                   zIndex={point.stackingOrder}
@@ -160,11 +160,11 @@ export function OGraphicEditScreen() {
                     handlePositionChange(point.graphicObjectId, x, y, point.graphicId)
                   }
                 >
-                  <GraphicPointValue
+                  <OGraphicPointValue
                     dataGraphicObjects={[point]}
                     dataGraphicList={dataGraphicPointList}
                   />
-                </DraggableWrapper>
+                </OGraphicDraggableWrapper>
               </LinkableGraphicWrapper>
             ))}
 
@@ -175,7 +175,7 @@ export function OGraphicEditScreen() {
                 obj={point}
                 zIndex={point.stackingOrder}
               >
-                <DraggableWrapper
+                <OGraphicDraggableWrapper
                   x={point.xpoint}
                   zIndex={point.stackingOrder}
                   y={point.ypoint}
@@ -183,8 +183,8 @@ export function OGraphicEditScreen() {
                     handlePositionChange(point.graphicObjectId, x, y, point.graphicId)
                   }
                 >
-                  <GraphicChart dataGraphicObjects={[point]} />
-                </DraggableWrapper>
+                  <OGraphicEditChart dataGraphicObjects={[point]} />
+                </OGraphicDraggableWrapper>
               </LinkableGraphicWrapper>
             ))}
           </div>
