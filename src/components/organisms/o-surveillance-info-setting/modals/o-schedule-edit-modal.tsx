@@ -119,9 +119,9 @@ export const OScheduleEditModal = ({
     <ADialog
       open={open}
       onOpenChange={onOpenChange}
-      title={t("title.scheduleEdit")}
+      // title={t("title.scheduleEdit")}
       cancelText={t("button.cancel", { ns: "common" })}
-      confirmText={t("button.save", { ns: "common" })}
+      confirmText={t("button.decide", { ns: "common" })}
       onConfirm={handlePreSubmit}
       className="max-w-2xl"
     >

@@ -276,7 +276,7 @@ export const buildSavePayload = ({
     cycle: data.cycle || basicInfo.cycle || null,
     mask: data.mask || basicInfo.mask || null,
 
-    demandValueUnitId: queryParams.demandUnitId || data.demandValueUnitId || null,
+    demandValueUnitId: queryParams.demandValueUnitId?.toString() || data.demandValueUnitId || null,
     demandAi: data.demandAi || null,
     periodSurveillanceType:
       data.periodSurveillanceType || queryParams.periodSurveillanceType || null,

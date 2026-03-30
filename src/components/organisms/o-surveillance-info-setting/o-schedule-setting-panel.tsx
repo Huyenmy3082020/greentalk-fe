@@ -128,6 +128,7 @@ export const OScheduleSettingPanel = ({
       const row: ScheduleRow = {
         id: nanoid(),
         periodId: "",
+        disabled: "",
         analogValue: "",
         analogValueEnd: "",
         ...finalData,

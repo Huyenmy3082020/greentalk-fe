@@ -127,8 +127,8 @@
   "validation": {
     "numericFormat": "値は整数部9桁以下、小数部4桁以下の数字で入力して下さい。",
     "message": {
-      "maxLength": "{{max}}文字以下で入力してください",
-      "prohibitChar": "使用できない文字が含まれています"
+      "maxLength": "{{max}}文字以上入力しないでください。",
+      "prohibitChar": "メッセージに禁則文字を含んでいます。"
     },
     "demand": {
       "targetRequired": "目標値を入力してください。",
@@ -163,7 +163,9 @@
       "atLeastOneActionSubtableDetail": "{{order}} 時間={{time}}分",
       "minuteRequired": "分を選択してください"
     },
-    "timeOverlap": "時間帯が重複しています",
+    "timeOverlap": "重複する時間は登録出来ません。",
+    "controlExistsCannotDelete": "制御がこの設定に存在しているため、削除できません。",
+    "controlExistsCannotClearLevel": "制御命令が存在する警報レベルの値を削除することはできません。",
     "noMonitoringSettingsSelected": "監視設定が選択されていません。",
     "multipleMonitoringSettingsSelected": "複数の監視設定を同時に変更することは出来ません。",
     "submit": {

@@ -56,7 +56,7 @@ export const MAnalogFormFields = ({
                     value={field.value}
                     onChange={field.onChange}
                     aria-invalid={fieldState.invalid}
-                    classNames={{ wrapper: "flex-1" }}
+                    classNames={{ wrapper: "flex-1", label: "bg-white" }}
                   />
                   {valueUnit && (
                     <Body2 className="text-slate-600 pb-2.5 shrink-0">{valueUnit}</Body2>
@@ -78,7 +78,7 @@ export const MAnalogFormFields = ({
                     value={field.value}
                     onChange={field.onChange}
                     aria-invalid={fieldState.invalid}
-                    classNames={{ wrapper: "flex-1" }}
+                    classNames={{ wrapper: "flex-1", label: "bg-white" }}
                   />
                   {valueUnit && (
                     <Body2 className="text-slate-600 pb-2.5 shrink-0">{valueUnit}</Body2>
@@ -102,7 +102,7 @@ export const MAnalogFormFields = ({
                     value={field.value}
                     onChange={field.onChange}
                     aria-invalid={fieldState.invalid}
-                    classNames={{ wrapper: "flex-1" }}
+                    classNames={{ wrapper: "flex-1", label: "bg-white" }}
                   />
                   {valueUnit && (
                     <Body2 className="text-slate-600 pb-2.5 shrink-0">{valueUnit}</Body2>
@@ -124,7 +124,7 @@ export const MAnalogFormFields = ({
                     value={field.value}
                     onChange={field.onChange}
                     aria-invalid={fieldState.invalid}
-                    classNames={{ wrapper: "flex-1" }}
+                    classNames={{ wrapper: "flex-1", label: "bg-white" }}
                   />
                   {valueUnit && (
                     <Body2 className="text-slate-600 pb-2.5 shrink-0">{valueUnit}</Body2>
@@ -156,7 +156,7 @@ export const MAnalogFormFields = ({
                 value={field.value}
                 onChange={field.onChange}
                 aria-invalid={fieldState.invalid}
-                classNames={{ wrapper: "flex-1" }}
+                classNames={{ wrapper: "flex-1", label: "bg-white" }}
               />
               {fieldState.invalid && <AFieldError errors={[fieldState.error]} />}
             </AField>
@@ -174,7 +174,7 @@ export const MAnalogFormFields = ({
                 value={field.value}
                 onChange={field.onChange}
                 aria-invalid={fieldState.invalid}
-                classNames={{ wrapper: "flex-1" }}
+                classNames={{ wrapper: "flex-1", label: "bg-white" }}
               />
               {fieldState.invalid && <AFieldError errors={[fieldState.error]} />}
             </AField>
@@ -192,7 +192,7 @@ export const MAnalogFormFields = ({
                 value={field.value}
                 onChange={field.onChange}
                 aria-invalid={fieldState.invalid}
-                classNames={{ wrapper: "flex-1" }}
+                classNames={{ wrapper: "flex-1", label: "bg-white" }}
               />
               {fieldState.invalid && <AFieldError errors={[fieldState.error]} />}
             </AField>
@@ -210,7 +210,7 @@ export const MAnalogFormFields = ({
                 value={field.value}
                 onChange={field.onChange}
                 aria-invalid={fieldState.invalid}
-                classNames={{ wrapper: "flex-1" }}
+                classNames={{ wrapper: "flex-1", label: "bg-white" }}
               />
               {fieldState.invalid && <AFieldError errors={[fieldState.error]} />}
             </AField>

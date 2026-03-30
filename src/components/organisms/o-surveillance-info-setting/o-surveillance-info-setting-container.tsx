@@ -49,7 +49,7 @@ type Props = {
 };
 
 export const OSurveillanceInfoSettingContainer = ({ queryParams }: Props) => {
-  const { data, isLoading } = useSurveillanceInfoSettingQuery(queryParams);
+  const { data, isLoading, refetch } = useSurveillanceInfoSettingQuery(queryParams);
   const setRows = useSurveillanceInfoSettingStore((s) => s.setRows);
   const resetStore = useSurveillanceInfoSettingStore((s) => s.resetStore);
 
@@ -130,7 +130,7 @@ export const OSurveillanceInfoSettingContainer = ({ queryParams }: Props) => {
 
   if (isLoading) {
     return (
-      <div className="w-full flex-1 flex min-h-0">
+      <div className="w-full flex-1 flex justify-center items-center min-h-0">
         <APageLoading />
       </div>
     );
@@ -158,7 +158,9 @@ export const OSurveillanceInfoSettingContainer = ({ queryParams }: Props) => {
       await saveInfoSettingMutation(payload);
       handleCancel();
     } catch {
-      console.error("Error saving surveillance info setting");
+      /** On 400 error: close confirm dialog and refetch detail to sync latest data */
+      setShowEmptyConfirm(false);
+      void refetch();
     }
   };
 
@@ -230,7 +232,9 @@ export const OSurveillanceInfoSettingContainer = ({ queryParams }: Props) => {
       case SurveillancePointType.ANALOG:
         return <OAnalogSettingTable />;
       case SurveillancePointType.SCHEDULE:
-        return <OScheduleSettingTable />;
+        return (
+          <OScheduleSettingTable pointType={pointType} valueUnit={data.wordingValueUnit || ""} />
+        );
       case SurveillancePointType.CYCLE:
         return (
           <OCycleSettingTable
@@ -263,7 +267,15 @@ export const OSurveillanceInfoSettingContainer = ({ queryParams }: Props) => {
           />
         );
       case SurveillancePointType.ANALOG:
-        return <OAnalogSettingPanel selectedRow={selectedRow as AnalogRow | null} />;
+        return (
+          <OAnalogSettingPanel
+            selectedRow={selectedRow as AnalogRow | null}
+            initialMessages={{
+              upperLimitMessage: data.analogMessageAlertUpper || "",
+              lowerLimitMessage: data.analogMessageAlertLower || "",
+            }}
+          />
+        );
       case SurveillancePointType.SCHEDULE:
         return (
           <OScheduleSettingPanel
@@ -310,7 +322,11 @@ export const OSurveillanceInfoSettingContainer = ({ queryParams }: Props) => {
             {/* Panel */}
             {renderPanelByType()}
             {/* Button */}
-            <OSurveillanceInfoSettingActions handleSave={handleSave} handleCancel={handleCancel} />
+            <OSurveillanceInfoSettingActions
+              handleSave={handleSave}
+              handleCancel={handleCancel}
+              isLoading={isSaveInfoSetting}
+            />
           </div>
         </>
       </div>

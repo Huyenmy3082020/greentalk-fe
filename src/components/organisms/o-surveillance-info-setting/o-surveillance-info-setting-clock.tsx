@@ -183,7 +183,7 @@ const createClockOptions = (
           endM = row.endMinute ?? "00";
 
           const formatVal = (val?: string | null) => {
-            if (!val || val === "ー" || val === "-" || val === EMPTY_DATA) return "null";
+            if (!val || val === "ー" || val === "-" || val === EMPTY_DATA) return "";
             return val;
           };
 
@@ -196,7 +196,13 @@ const createClockOptions = (
             <div style="display: flex; justify-content: space-between; margin-bottom: 4px;">
               <span style="${labelStyle}">${t("table.demand.noteLight")}:</span><span style="${valueStyle}">${formatVal(d.noteLightTrigger)}/${formatVal(d.noteLightRestore)}</span>
             </div>
-            <div style="display: flex; justify-content: space-between;">
+            <div style="display: flex; justify-content: space-between; margin-bottom: 4px;">
+              <span style="${labelStyle}">${t("table.demand.noteHeavy")}:</span><span style="${valueStyle}">${formatVal(d.noteHeavyTrigger)}/${formatVal(d.noteHeavyRestore)}</span>
+            </div>
+            <div style="display: flex; justify-content: space-between; margin-bottom: 4px;">
+              <span style="${labelStyle}">${t("table.demand.alertLight")}:</span><span style="${valueStyle}">${formatVal(d.alertLightTrigger)}/${formatVal(d.alertLightRestore)}</span>
+            </div>
+            <div style="display: flex; justify-content: space-between; margin-bottom: 4px;">
               <span style="${labelStyle}">${t("table.demand.alertHeavy")}:</span><span style="${valueStyle}">${formatVal(d.alertHeavyTrigger)}/${formatVal(d.alertHeavyRestore)}</span>
             </div>
           `;
@@ -212,7 +218,7 @@ const createClockOptions = (
             <div style="display: flex; justify-content: space-between; margin-bottom: 4px;">
               <span style="${labelStyle}">${t("table.analog.lowerLimitTrigger")}:</span><span style="${valueStyle}">${formatVal(d.lowerLimitTrigger)}</span>
             </div>
-            <div style="display: flex; justify-content: space-between;">
+            <div style="display: flex; justify-content: space-between; margin-bottom: 4px;">
               <span style="${labelStyle}">${t("table.analog.lowerLimitRestore")}:</span><span style="${valueStyle}">${formatVal(d.lowerLimitRestore)}</span>
             </div>
           `;
@@ -225,29 +231,29 @@ const createClockOptions = (
             <div style="display: flex; justify-content: space-between; margin-bottom: 4px;">
               <span style="${labelStyle}">${t("table.schedule.endTimeAction")}:</span><span style="${valueStyle}">${formatVal(d.analogValueEnd)}</span>
             </div>
-            <div style="display: flex; justify-content: space-between;">
-              <span style="${labelStyle}">${t("table.schedule.limitTime")}:</span><span style="${valueStyle}">${formatVal(d.continuousLimitTime)}</span>
+            <div style="display: flex; justify-content: space-between; margin-bottom: 4px;">
+              <span style="${labelStyle}">${t("panel.schedule.continuousLimitTime")}:</span><span style="${valueStyle}">${formatVal(d.continuousLimitTime)}</span>
             </div>
           `;
           } else if (pt === SurveillancePointType.CYCLE) {
             const d = row as CycleRow;
             contentHtml = `
-            <div style="display: flex; justify-content: space-between;">
+            <div style="display: flex; justify-content: space-between; margin-bottom: 4px;">
               <span style="${labelStyle}">${t("table.cycle.cyclePattern")}:</span><span style="${valueStyle}">${formatVal(d.cyclePatternName)}</span>
             </div>
           `;
           }
         } // close 'else'
 
-        const timeRangeStr = `${t("table.time")} ${startH}:${startM}〜${endH}:${endM}`;
-
         return `
           <div style="font-size: 12px; min-width: 220px; color: #0f172a;">
             <div style="text-align: left;">
               ${contentHtml2}
             </div>
-            <div style="margin-bottom: 8px; font-weight: bold; ${contentHtml ? "border-bottom: 1px solid #e2e8f0; padding-bottom: 8px;" : ""}">${timeRangeStr}</div>
             ${contentHtml}
+            <div style="display: flex; justify-content: space-between; margin-top: 4px;">
+              <span style="${labelStyle}">${t("table.time")}:</span><span style="${valueStyle}">${startH}:${startM}〜${endH}:${endM}</span>
+            </div>
           </div>
         `;
       },

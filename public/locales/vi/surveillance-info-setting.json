@@ -127,8 +127,8 @@
   "validation": {
     "numericFormat": "Vui lòng nhập giá trị với phần nguyên tối đa 9 chữ số và phần thập phân tối đa 4 chữ số",
     "message": {
-      "maxLength": "Không được vượt quá {{max}} ký tự",
-      "prohibitChar": "Chứa ký tự không được phép"
+      "maxLength": "Vui lòng không nhập quá {{max}} ký tự",
+      "prohibitChar": "Thông báo chứa ký tự không hợp lệ"
     },
     "demand": {
       "targetRequired": "Vui lòng nhập giá trị mục tiêu.",
@@ -163,7 +163,9 @@
       "atLeastOneActionSubtableDetail": "{{order}} Thời gian={{time}}phút",
       "minuteRequired": "Vui lòng chọn phút"
     },
-    "timeOverlap": "Khoảng thời gian trùng lặp với mục đã có",
+    "timeOverlap": "Không thể đăng ký các khung giờ bị trùng lặp",
+    "controlExistsCannotDelete": "Điều khiển đang tồn tại ở cài đặt này, không thể xóa.",
+    "controlExistsCannotClearLevel": "Không thể xóa giá trị của mức cảnh báo đang có lệnh điều khiển.",
     "noMonitoringSettingsSelected": "Không có cài đặt giám sát nào được chọn.",
     "multipleMonitoringSettingsSelected": "Không thể chỉnh sửa nhiều cài đặt giám sát cùng lúc.",
     "submit": {

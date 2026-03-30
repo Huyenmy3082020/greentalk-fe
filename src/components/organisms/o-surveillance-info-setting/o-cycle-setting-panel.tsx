@@ -334,6 +334,7 @@ export const OCycleSettingPanel = ({
       const row: CycleRow = {
         id: nanoid(),
         periodId: "",
+        disabled: "",
         ...finalData,
         cyclePatternId: finalData.cyclePatternId,
         cyclePatternName: selectedPattern?.selectName ?? finalData.cyclePatternId,

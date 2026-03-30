@@ -261,7 +261,7 @@ export const OCycleEditModal = ({
       onOpenChange={onOpenChange}
       // title={t("title.cycleEdit")}
       cancelText={t("button.cancel", { ns: "common" })}
-      confirmText={t("button.save", { ns: "common" })}
+      confirmText={t("button.decide", { ns: "common" })}
       onConfirm={handlePreSubmit}
       className={cn("w-[80vw] sm:max-w-[789px]")}
     >
