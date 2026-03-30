@@ -2,27 +2,31 @@ import React from "react";
 import { useTranslation } from "react-i18next";
 
 import { OScheduleEditModal } from "./modals";
+import { buildSchedulePatternOptions, DO_ACTION_OPTIONS } from "./o-cycle-setting-utils";
 import { getOScheduleSettingTableColumn } from "./o-schedule-setting-column";
 
 import type { ScheduleFormData } from "./o-surveillance-info-setting-schema";
-import type { ScheduleRow } from "@/types";
 import type { ColumnDef } from "@tanstack/react-table";
 
 import { AButton, AButtonDeleteRows } from "@/components/atoms/a-button";
 import { ATable } from "@/components/atoms/a-table";
 import { useTable } from "@/hooks/use-table";
+import { EMPTY_DATA } from "@/lib/constants";
 import { notification } from "@/lib/notification";
 import {
   isScheduleRow,
   useSurveillanceInfoSettingStore,
 } from "@/stores/surveillance-info-setting.store";
+import { PointType, type ScheduleRow, type WordingSelectOption } from "@/types";
 
 export const OScheduleSettingTable = ({
   pointType,
   valueUnit,
+  cyclePatternList,
 }: {
   pointType: string;
   valueUnit?: string;
+  cyclePatternList: WordingSelectOption[];
 }) => {
   const { t } = useTranslation("surveillance-info-setting");
   const rows = useSurveillanceInfoSettingStore((s) =>
@@ -39,6 +43,19 @@ export const OScheduleSettingTable = ({
 
   const [editModalOpen, setEditModalOpen] = React.useState(false);
   const [editingRow, setEditingRow] = React.useState<ScheduleRow | null>(null);
+
+  const patternSelectOptions = React.useMemo(
+    () => buildSchedulePatternOptions(cyclePatternList),
+    [cyclePatternList],
+  );
+
+  const actionOptions = React.useMemo(() => {
+    if (pointType === PointType.DO) return DO_ACTION_OPTIONS;
+    if (pointType === PointType.AO_ENUM) {
+      return [{ label: EMPTY_DATA, value: EMPTY_DATA }, ...patternSelectOptions];
+    }
+    return [];
+  }, [pointType, patternSelectOptions]);
 
   /**
    * Description: Wraps removeRows to check disabled field before deletion.
@@ -130,6 +147,8 @@ export const OScheduleSettingTable = ({
           defaultValues={editingRow}
           onSave={handleSave}
           valueUnit={valueUnit}
+          pointType={pointType}
+          actionOptions={actionOptions}
         />
       )}
     </div>

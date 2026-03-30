@@ -187,61 +187,47 @@ const createClockOptions = (
             return val;
           };
 
+          const buildRow = (label: string, text: string, allowEmpty = false) => {
+            if (!allowEmpty) {
+              const clean = text.replace(new RegExp("[/ー-]", "g"), "").trim();
+              if (!clean) return "";
+            }
+            return `
+              <div style="display: flex; justify-content: space-between; margin-bottom: 4px;">
+                <span style="${labelStyle}">${label}:</span><span style="${valueStyle}">${text}</span>
+              </div>
+            `;
+          };
+
           if (pt === SurveillancePointType.DEMAND) {
             const d = row as DemandRow;
             contentHtml = `
-              <div style="display: flex; justify-content: space-between; margin-bottom: 4px;">
-              <span style="${labelStyle}">${t("table.demand.targetValue")}:</span><span style="${valueStyle}">${formatVal(d.targetValue)}</span>
-            </div>
-            <div style="display: flex; justify-content: space-between; margin-bottom: 4px;">
-              <span style="${labelStyle}">${t("table.demand.noteLight")}:</span><span style="${valueStyle}">${formatVal(d.noteLightTrigger)}/${formatVal(d.noteLightRestore)}</span>
-            </div>
-            <div style="display: flex; justify-content: space-between; margin-bottom: 4px;">
-              <span style="${labelStyle}">${t("table.demand.noteHeavy")}:</span><span style="${valueStyle}">${formatVal(d.noteHeavyTrigger)}/${formatVal(d.noteHeavyRestore)}</span>
-            </div>
-            <div style="display: flex; justify-content: space-between; margin-bottom: 4px;">
-              <span style="${labelStyle}">${t("table.demand.alertLight")}:</span><span style="${valueStyle}">${formatVal(d.alertLightTrigger)}/${formatVal(d.alertLightRestore)}</span>
-            </div>
-            <div style="display: flex; justify-content: space-between; margin-bottom: 4px;">
-              <span style="${labelStyle}">${t("table.demand.alertHeavy")}:</span><span style="${valueStyle}">${formatVal(d.alertHeavyTrigger)}/${formatVal(d.alertHeavyRestore)}</span>
-            </div>
-          `;
+              ${buildRow(String(t("table.demand.targetValue")), formatVal(d.targetValue))}
+              ${buildRow(String(t("table.demand.noteLight")), `${formatVal(d.noteLightTrigger)}/${formatVal(d.noteLightRestore)}`)}
+              ${buildRow(String(t("table.demand.noteHeavy")), `${formatVal(d.noteHeavyTrigger)}/${formatVal(d.noteHeavyRestore)}`)}
+              ${buildRow(String(t("table.demand.alertLight")), `${formatVal(d.alertLightTrigger)}/${formatVal(d.alertLightRestore)}`)}
+              ${buildRow(String(t("table.demand.alertHeavy")), `${formatVal(d.alertHeavyTrigger)}/${formatVal(d.alertHeavyRestore)}`)}
+            `;
           } else if (pt === SurveillancePointType.ANALOG) {
             const d = row as AnalogRow;
             contentHtml = `
-            <div style="display: flex; justify-content: space-between; margin-bottom: 4px;">
-              <span style="${labelStyle}">${t("table.analog.upperLimitTrigger")}:</span><span style="${valueStyle}">${formatVal(d.upperLimitTrigger)}</span>
-            </div>
-            <div style="display: flex; justify-content: space-between; margin-bottom: 4px;">
-              <span style="${labelStyle}">${t("table.analog.upperLimitRestore")}:</span><span style="${valueStyle}">${formatVal(d.upperLimitRestore)}</span>
-            </div>
-            <div style="display: flex; justify-content: space-between; margin-bottom: 4px;">
-              <span style="${labelStyle}">${t("table.analog.lowerLimitTrigger")}:</span><span style="${valueStyle}">${formatVal(d.lowerLimitTrigger)}</span>
-            </div>
-            <div style="display: flex; justify-content: space-between; margin-bottom: 4px;">
-              <span style="${labelStyle}">${t("table.analog.lowerLimitRestore")}:</span><span style="${valueStyle}">${formatVal(d.lowerLimitRestore)}</span>
-            </div>
-          `;
+              ${buildRow(String(t("table.analog.upperLimitTrigger")), formatVal(d.upperLimitTrigger))}
+              ${buildRow(String(t("table.analog.upperLimitRestore")), formatVal(d.upperLimitRestore))}
+              ${buildRow(String(t("table.analog.lowerLimitTrigger")), formatVal(d.lowerLimitTrigger))}
+              ${buildRow(String(t("table.analog.lowerLimitRestore")), formatVal(d.lowerLimitRestore))}
+            `;
           } else if (pt === SurveillancePointType.SCHEDULE) {
             const d = row as ScheduleRow;
             contentHtml = `
-            <div style="display: flex; justify-content: space-between; margin-bottom: 4px;">
-              <span style="${labelStyle}">${t("table.schedule.inTimeAction")}:</span><span style="${valueStyle}">${formatVal(d.inTimeAction)}</span>
-            </div>
-            <div style="display: flex; justify-content: space-between; margin-bottom: 4px;">
-              <span style="${labelStyle}">${t("table.schedule.endTimeAction")}:</span><span style="${valueStyle}">${formatVal(d.analogValueEnd)}</span>
-            </div>
-            <div style="display: flex; justify-content: space-between; margin-bottom: 4px;">
-              <span style="${labelStyle}">${t("panel.schedule.continuousLimitTime")}:</span><span style="${valueStyle}">${formatVal(d.continuousLimitTime)}</span>
-            </div>
-          `;
+              ${buildRow(String(t("table.schedule.inTimeAction")), formatVal(d.inTimeAction), true)}
+              ${buildRow(String(t("table.schedule.endTimeAction")), formatVal(d.analogValueEnd), true)}
+              ${buildRow(String(t("panel.schedule.continuousLimitTime")), formatVal(d.continuousLimitTime), true)}
+            `;
           } else if (pt === SurveillancePointType.CYCLE) {
             const d = row as CycleRow;
             contentHtml = `
-            <div style="display: flex; justify-content: space-between; margin-bottom: 4px;">
-              <span style="${labelStyle}">${t("table.cycle.cyclePattern")}:</span><span style="${valueStyle}">${formatVal(d.cyclePatternName)}</span>
-            </div>
-          `;
+              ${buildRow(String(t("table.cycle.cyclePattern")), formatVal(d.cyclePatternName), true)}
+            `;
           }
         } // close 'else'
 

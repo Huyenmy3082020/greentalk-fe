@@ -1,4 +1,4 @@
-import { useMutation, useQuery } from "@tanstack/react-query";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { type AxiosError } from "axios";
 
 import type {
@@ -32,6 +32,8 @@ interface UseSurveillanceInfoSettingMutationsProps {
 export const useSurveillanceInfoSettingMutations = (
   props?: UseSurveillanceInfoSettingMutationsProps,
 ) => {
+  const queryClient = useQueryClient();
+
   const saveMutation = useMutation({
     mutationFn: async (payload: SurveillanceInfoSettingRequestBody) => {
       const res = await surveillanceInfoSettingService.saveInfoSetting(payload);
@@ -39,6 +41,9 @@ export const useSurveillanceInfoSettingMutations = (
     },
     onSuccess: async (data: ApiResponse<string>) => {
       notification.success(data?.message || props?.successMessage || "");
+      void queryClient.invalidateQueries({
+        queryKey: QUERY_KEYS.SURVEILLANCE_INFO_SETTING.base,
+      });
     },
     onError: (error: AppError) => {
       const appErr = handleError(error, false);

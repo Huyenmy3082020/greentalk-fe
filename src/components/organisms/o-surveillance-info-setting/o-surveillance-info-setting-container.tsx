@@ -24,7 +24,7 @@ import {
 import { AAlertDialog } from "@/components/atoms/a-alert-dialog";
 import { APageLoading } from "@/components/atoms/a-loading";
 import { ROUTES } from "@/lib/configs";
-import { notification } from "@/lib/notification";
+// import { notification } from "@/lib/notification";
 import {
   useSurveillanceInfoSettingMutations,
   useSurveillanceInfoSettingQuery,
@@ -42,6 +42,8 @@ import {
   type ScheduleRow,
   type AnalogRow,
   type CycleRow,
+  type ScheduleItem,
+  type SurveillanceRow,
 } from "@/types";
 
 type Props = {
@@ -82,6 +84,7 @@ export const OSurveillanceInfoSettingContainer = ({ queryParams }: Props) => {
   const setUnworkRows = useSurveillanceInfoSettingStore((s) => s.setUnworkRows);
   const setDemandMessages = useSurveillanceInfoSettingStore((s) => s.setDemandMessages);
   const setAnalogMessages = useSurveillanceInfoSettingStore((s) => s.setAnalogMessages);
+  const setActiveTab = useSurveillanceInfoSettingStore((s) => s.setActiveTab);
 
   const { basicInfo } = useSurveillanceTermStore(
     useShallow((state) => ({
@@ -90,20 +93,40 @@ export const OSurveillanceInfoSettingContainer = ({ queryParams }: Props) => {
   );
 
   const navigate = useNavigate();
+
   useEffect(() => {
     if (data?.surveillancePointType !== undefined) {
       const typeNum = Number(data.surveillancePointType);
 
-      const parsedWorkRows = parseScheduleListToRows(
-        data.workScheduleList,
-        typeNum,
-        data.wordingSelectCyclePatternList,
-      );
-      const parsedUnworkRows = parseScheduleListToRows(
-        data.unworkScheduleList,
-        typeNum,
-        data.wordingSelectCyclePatternList,
-      );
+      const pType = String(queryParams.periodSurveillanceType || data.periodSurveillanceType);
+
+      let parsedWorkRows: SurveillanceRow[] = [];
+      let parsedUnworkRows: SurveillanceRow[] = [];
+
+      if (pType === "1") {
+        parsedWorkRows = parseScheduleListToRows(
+          data.workScheduleList,
+          typeNum,
+          data.wordingSelectCyclePatternList,
+        );
+        parsedUnworkRows = parseScheduleListToRows(
+          data.unworkScheduleList || (data.unworkScheduleCheck as unknown as ScheduleItem[]),
+          typeNum,
+          data.wordingSelectCyclePatternList,
+        );
+      } else if (pType === "2") {
+        parsedUnworkRows = parseScheduleListToRows(
+          data.unworkScheduleList || (data.unworkScheduleCheck as unknown as ScheduleItem[]),
+          typeNum,
+          data.wordingSelectCyclePatternList,
+        );
+      } else {
+        parsedWorkRows = parseScheduleListToRows(
+          data.unworkScheduleList,
+          typeNum,
+          data.wordingSelectCyclePatternList,
+        );
+      }
 
       setWorkRows(parsedWorkRows);
       setUnworkRows(parsedUnworkRows);
@@ -121,6 +144,13 @@ export const OSurveillanceInfoSettingContainer = ({ queryParams }: Props) => {
         alertUpper: data.analogMessageAlertUpper || "",
         alertLower: data.analogMessageAlertLower || "",
       });
+
+      if (
+        String(queryParams.periodSurveillanceType) === "2" ||
+        String(data.periodSurveillanceType) === "2"
+      ) {
+        setActiveTab("unwork");
+      }
     }
     return () => {
       resetStore();
@@ -157,8 +187,8 @@ export const OSurveillanceInfoSettingContainer = ({ queryParams }: Props) => {
 
       await saveInfoSettingMutation(payload);
       handleCancel();
-    } catch {
-      /** On 400 error: close confirm dialog and refetch detail to sync latest data */
+    } catch (error) {
+      console.error("error", error);
       setShowEmptyConfirm(false);
       void refetch();
     }
@@ -203,10 +233,14 @@ export const OSurveillanceInfoSettingContainer = ({ queryParams }: Props) => {
       }
     }
 
-    if (invalidMessageError) {
-      notification.warning(invalidMessageError);
-      return;
-    }
+    // if (invalidMessageError) {
+    //   notification.warning(invalidMessageError);
+    //   return;
+    // }
+
+    console.warn("VALIDATE:", {
+      invalidMessageError,
+    });
 
     proceedSave();
   };
@@ -233,7 +267,11 @@ export const OSurveillanceInfoSettingContainer = ({ queryParams }: Props) => {
         return <OAnalogSettingTable />;
       case SurveillancePointType.SCHEDULE:
         return (
-          <OScheduleSettingTable pointType={pointType} valueUnit={data.wordingValueUnit || ""} />
+          <OScheduleSettingTable
+            pointType={pointType}
+            valueUnit={data.wordingValueUnit || ""}
+            cyclePatternList={data.wordingSelectAoEnumList ?? []}
+          />
         );
       case SurveillancePointType.CYCLE:
         return (

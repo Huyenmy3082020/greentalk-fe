@@ -26,7 +26,7 @@ export const MPageHeader = () => {
         ) : (
           <H4>{t(currentTitle)}</H4>
         )}
-        <div className="flex-1 flex w-full lg:w-auto text-right lg:justify-end min-w-0 pb-1 lg:pb-0">
+        <div className="flex-1 flex w-full lg:flex-none lg:w-auto text-right lg:justify-end min-w-0 pb-1 lg:pb-0">
           {rightContent}
         </div>
       </div>

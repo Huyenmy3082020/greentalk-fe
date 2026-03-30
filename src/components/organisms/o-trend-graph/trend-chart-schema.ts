@@ -13,12 +13,18 @@ export const createScaleSchema = (t: TFunction) =>
       maxValue: z
         .string()
         .refine((v) => v.trim() === "" || v.length <= 7, t("validation.maxLength"))
-        .refine((v) => v.trim() === "" || /^-?\d+$/.test(v.trim()), t("validation.integerOnly"))
+        .refine(
+          (v) => v.trim() === "" || /^[+-]?\d+(\.\d+)?$/.test(v.trim()),
+          t("validation.invalidValue"),
+        )
         .refine((v) => v.trim() === "" || Number.isFinite(Number(v)), t("validation.invalidValue")),
       minValue: z
         .string()
         .refine((v) => v.trim() === "" || v.length <= 7, t("validation.maxLength"))
-        .refine((v) => v.trim() === "" || /^-?\d+$/.test(v.trim()), t("validation.integerOnly"))
+        .refine(
+          (v) => v.trim() === "" || /^[+-]?\d+(\.\d+)?$/.test(v.trim()),
+          t("validation.invalidValue"),
+        )
         .refine((v) => v.trim() === "" || Number.isFinite(Number(v)), t("validation.invalidValue")),
     })
     .superRefine((data, ctx) => {

@@ -252,6 +252,19 @@ export const buildSavePayload = ({
   queryParams,
   basicInfo,
 }: BuildPayloadParams): SurveillanceInfoSettingRequestBody => {
+  const pType = data.periodSurveillanceType || queryParams.periodSurveillanceType || null;
+  let finalWorkCheck: ScheduleItem[] = [];
+  let finalUnworkCheck: ScheduleItem[] = [];
+
+  if (String(pType) === "1") {
+    finalWorkCheck = serializeRows(workRows, data, queryParams);
+    finalUnworkCheck = serializeRows(unworkRows, data, queryParams);
+  } else if (String(pType) === "2") {
+    finalUnworkCheck = serializeRows(unworkRows, data, queryParams);
+  } else {
+    finalWorkCheck = serializeRows(unworkRows, data, queryParams);
+  }
+
   return {
     pointId: data.pointId.toString(),
     pointType: data.pointType,
@@ -271,22 +284,21 @@ export const buildSavePayload = ({
 
     periodGroupId: data.periodGroupId || null,
     periodGroupName:
-      queryParams.periodGroupName || data.periodGroupName || basicInfo.periodGroupName || null,
+      queryParams.periodGroupName || data.periodGroupName || basicInfo?.periodGroupName || null,
     periodId: data.periodId || null,
-    cycle: data.cycle || basicInfo.cycle || null,
-    mask: data.mask || basicInfo.mask || null,
+    cycle: data.cycle || basicInfo?.cycle || null,
+    mask: data.mask || basicInfo?.mask || null,
 
     demandValueUnitId: queryParams.demandValueUnitId?.toString() || data.demandValueUnitId || null,
     demandAi: data.demandAi || null,
-    periodSurveillanceType:
-      data.periodSurveillanceType || queryParams.periodSurveillanceType || null,
+    periodSurveillanceType: pType,
     type: queryParams.type || data.type,
 
     workWeek: workDays.map((d) => d.toString()),
     unworkWeek: unworkDays.map((d) => d.toString()),
 
-    workScheduleCheck: serializeRows(workRows, data, queryParams),
-    unworkScheduleCheck: serializeRows(unworkRows, data, queryParams),
+    workScheduleCheck: finalWorkCheck,
+    unworkScheduleCheck: finalUnworkCheck,
 
     demandMessageNoteLevelLight: globalMessages.demandMessageNoteLevelLight,
     demandMessageNoteLevelHeavy: globalMessages.demandMessageNoteLevelHeavy,

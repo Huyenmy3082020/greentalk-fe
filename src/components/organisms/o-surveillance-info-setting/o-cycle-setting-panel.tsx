@@ -382,7 +382,7 @@ export const OCycleSettingPanel = ({
                     {...field}
                     label={t("time.hour")}
                     options={hourOptions}
-                    classNames={{ wrapper: "flex-1" }}
+                    classNames={{ wrapper: "flex-1", label: "bg-white" }}
                     placeholder="-"
                   />
                 )}
@@ -395,7 +395,7 @@ export const OCycleSettingPanel = ({
                     {...field}
                     label={t("time.minute")}
                     options={minuteOptions}
-                    classNames={{ wrapper: "flex-1" }}
+                    classNames={{ wrapper: "flex-1", label: "bg-white" }}
                     placeholder="-"
                   />
                 )}
@@ -413,7 +413,7 @@ export const OCycleSettingPanel = ({
                     {...field}
                     label={t("time.hour")}
                     options={hourOptions}
-                    classNames={{ wrapper: "flex-1" }}
+                    classNames={{ wrapper: "flex-1", label: "bg-white" }}
                     placeholder="-"
                   />
                 )}
@@ -426,7 +426,7 @@ export const OCycleSettingPanel = ({
                     {...field}
                     label={t("time.minute")}
                     options={minuteOptions}
-                    classNames={{ wrapper: "flex-1" }}
+                    classNames={{ wrapper: "flex-1", label: "bg-white" }}
                     placeholder="-"
                   />
                 )}
@@ -450,6 +450,7 @@ export const OCycleSettingPanel = ({
                   label={t("panel.cycle.cyclePattern")}
                   options={patternSelectOptions}
                   placeholder={t("panel.cycle.cyclePattern")}
+                  classNames={{ label: "bg-white" }}
                 />
                 {fieldState.invalid && <AFieldError errors={[fieldState.error]} />}
               </AField>

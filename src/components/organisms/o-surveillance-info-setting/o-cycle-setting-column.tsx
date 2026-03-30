@@ -54,7 +54,7 @@ export function getOCycleSettingTableColumn({
       id: "time",
       size: 200,
       minSize: 200,
-      header: () => <Body2 className="font-bold text-slate-700">{t("table.time")}</Body2>,
+      header: () => <Body2 className="font-bold text-slate-700">{t("panel.titleTime")}</Body2>,
       cell: ({ row }) => {
         const r = row.original;
         return (
@@ -110,7 +110,7 @@ export function getOCycleSettingTableColumn({
                         id: `${row.original.id}-${index}-3`,
                         label: (
                           <Body2 className="text-slate-500">
-                            {t("table.schedule.continuousLimitTime")}:{" "}
+                            {t("panel.schedule.continuousLimitTime")}:{" "}
                             {item.limitTimeString || item.limitTime || EMPTY_DATA}
                           </Body2>
                         ),
