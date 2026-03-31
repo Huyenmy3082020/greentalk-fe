@@ -75,7 +75,6 @@ export function getOCycleSettingTableColumn({
       cell: ({ row }) => {
         const { cyclePatternControlList } = row.original;
         const list = cyclePatternControlList || [];
-        console.log("list", list, row);
 
         return (
           <div className="flex flex-col gap-2 max-h-30 overflow-y-auto [ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
