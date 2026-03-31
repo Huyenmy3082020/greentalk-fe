@@ -270,20 +270,18 @@ export interface DeviceResultState {
 
 export interface DeviceDetailResponse {
   deviceId: number;
+  deviceInfoId: number;
+  deviceParentId: number | null;
+  deviceSerialNumber: string;
+  deviceAcquisitionDate: string | null;
   deviceName: string;
-  deviceMakerId?: number;
-  deviceTypeId?: number;
-  deviceInfoId?: number;
-  parentDeviceId?: number | null;
-  serialNumber?: string;
-  acquisitionDate?: string;
-  ctRating?: number | null;
-  properties?: { propertyId: number; value: string }[];
-  sampling?: {
-    enabled: boolean;
-    requestInterval: number;
-    startingMinute: number;
-    startingSecond: number;
-  };
-  [key: string]: unknown;
+  updateTime: string;
+
+  ctValueList: unknown[];
+  device: Record<string, unknown> | null;
+  deviceInfo: Record<string, unknown> | null;
+  deviceDataScaleList: unknown[] | null;
+  devicePropertyValueList: Record<string, unknown>[];
+  ie3PointsetTreeList: unknown[];
+  sampling: Record<string, unknown> | null;
 }

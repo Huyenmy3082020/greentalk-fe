@@ -37,8 +37,10 @@
       "makerRequired": "Manufacturer is required.",
       "deviceTypeRequired": "Device type is required.",
       "deviceInfoRequired": "Product name is required.",
-      "settingRequired": "This field is required.",
-      "settingInvalidFormat": "The entered value has an invalid format."
+      "settingRequired": " is required.",
+      "settingInvalidFormat": " has an invalid format.",
+      "settingMax": " must not exceed 36 characters",
+      "settingMustBeNumber": "must be a number"
     }
   }
 }

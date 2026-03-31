@@ -63,9 +63,8 @@ export const useDeviceEditForm = () => {
       startingMinute: "",
       startingSecond: "",
     },
-    mode: "onSubmit",
+    mode: "onChange",
   });
-
   const watchedMakerId = useWatch({ control: form.control, name: "deviceMakerId" });
   const watchedTypeId = useWatch({ control: form.control, name: "deviceTypeId" });
   const watchedInfoId = useWatch({ control: form.control, name: "deviceInfoId" });
@@ -144,13 +143,21 @@ export const useDeviceEditForm = () => {
     if (isEditMode && deviceDetail) {
       form.reset({
         deviceName: deviceDetail.deviceName || "",
-        deviceMakerId: deviceDetail.deviceMakerId ? String(deviceDetail.deviceMakerId) : "",
-        deviceTypeId: deviceDetail.deviceTypeId ? String(deviceDetail.deviceTypeId) : "",
-        deviceInfoId: deviceDetail.deviceInfoId ? String(deviceDetail.deviceInfoId) : "",
-        deviceParentId: deviceDetail.parentDeviceId ? String(deviceDetail.parentDeviceId) : "",
-        serialNumber: deviceDetail.serialNumber || "",
-        purchaseDate: deviceDetail.acquisitionDate ? new Date(deviceDetail.acquisitionDate) : null,
-        ctRating: deviceDetail.ctRating ? String(deviceDetail.ctRating) : "",
+        deviceMakerId: deviceDetail.deviceInfo?.deviceMakerId
+          ? String(deviceDetail.deviceInfo.deviceMakerId)
+          : "",
+        deviceTypeId: deviceDetail.deviceInfo?.deviceTypeId
+          ? String(deviceDetail.deviceInfo.deviceTypeId)
+          : "",
+        deviceInfoId: deviceDetail.deviceInfo?.deviceInfoId
+          ? String(deviceDetail.deviceInfo.deviceInfoId)
+          : "",
+        deviceParentId: deviceDetail.deviceParentId ? String(deviceDetail.deviceParentId) : "",
+        serialNumber: deviceDetail.deviceSerialNumber || "",
+        purchaseDate: deviceDetail.deviceAcquisitionDate
+          ? new Date(deviceDetail.deviceAcquisitionDate)
+          : null,
+        ctRating: "",
         requestInterval: deviceDetail.sampling?.requestInterval
           ? String(deviceDetail.sampling.requestInterval)
           : "",
@@ -160,11 +167,17 @@ export const useDeviceEditForm = () => {
         startingSecond: deviceDetail.sampling?.startingSecond
           ? String(deviceDetail.sampling.startingSecond)
           : "",
-        settings: Array.isArray(deviceDetail.properties)
-          ? deviceDetail.properties.reduce(
+        settings: Array.isArray(deviceDetail?.devicePropertyValueList)
+          ? deviceDetail.devicePropertyValueList.reduce(
               (acc: Record<string, string>, item: Record<string, unknown>) => {
-                const key = item.propertyId ?? item.devicePropertyId;
-                if (key) acc[String(key)] = String(item.value ?? item.devicePropertyValue ?? "");
+                const key = item.propertyId ?? item.devicePropertyId ?? item.dpvDevicePropertyId;
+
+                const value = item.value ?? item.devicePropertyValue ?? "";
+
+                if (key !== null && key !== undefined) {
+                  acc[String(key)] = String(value);
+                }
+
                 return acc;
               },
               {} as Record<string, string>,
@@ -292,42 +305,6 @@ export const useDeviceEditForm = () => {
     [ctRatings],
   );
 
-  /**
-   * Description: Validates dynamic text-type settings for required + regex pattern.
-   * Uses form.setError() since Controller rules are ignored when zodResolver is active.
-   * @returns {boolean} - true if all settings are valid
-   */
-  const validateDynamicSettings = React.useCallback(() => {
-    let isValid = true;
-
-    for (const setting of deviceSettings) {
-      if (setting.type !== SETTING_TYPE_DEVICE.INPUT) continue;
-
-      const key = String(setting.devicePropertyId);
-      const fieldName = `settings.${key}` as const;
-      const value = form.getValues(fieldName);
-
-      if (!value || value.trim() === "") {
-        form.setError(fieldName, {
-          type: "required",
-          message: t("form.validation.settingRequired"),
-        });
-        isValid = false;
-      } else if (setting.valueReg) {
-        const regex = new RegExp(setting.valueReg);
-        if (!regex.test(value)) {
-          form.setError(fieldName, {
-            type: "pattern",
-            message: t("form.validation.settingInvalidFormat"),
-          });
-          isValid = false;
-        }
-      }
-    }
-
-    return isValid;
-  }, [deviceSettings, form, t]);
-
   const getSettingDisplayValue = (
     type: string,
     value: string,
@@ -341,8 +318,6 @@ export const useDeviceEditForm = () => {
     return value;
   };
   const handleSubmit = form.handleSubmit(async (data) => {
-    if (!validateDynamicSettings()) return;
-
     const properties = deviceSettings.map((setting) => ({
       propertyId: setting.devicePropertyId,
       type: setting.type,
@@ -359,36 +334,25 @@ export const useDeviceEditForm = () => {
         : undefined,
     };
 
-    // const payload:
-    //   | DeviceSaveRequest
-    //   | Omit<DeviceSaveRequest, "deviceInfoId" | "parentDeviceId" | "properties" | "sampling"> = {
-    //   ...basePayload,
-    //   ...(!isEditMode && {
-    //     deviceInfoId: Number(data.deviceInfoId),
-    //     parentDeviceId: data.deviceParentId ? Number(data.deviceParentId) : 0,
-    //     properties,
-    //     sampling: showSampling
-    //       ? {
-    //           enabled: true,
-    //           requestInterval: Number(data.requestInterval) || 60,
-    //           startingMinute: Number(data.startingMinute) || 0,
-    //           startingSecond: Number(data.startingSecond) || 0,
-    //         }
-    //       : undefined,
-    //   }),
-    // };
-
-    // const response = await save(payload);
-
     let response;
     if (isEditMode && deviceId) {
-      const updatePayload: Omit<
-        DeviceSaveRequest,
-        "deviceInfoId" | "parentDeviceId" | "properties" | "sampling"
-      > = {
+      const updatePayload: DeviceSaveRequest = {
         ...basePayload,
+        deviceId: Number(deviceId),
+        deviceInfoId: Number(data.deviceInfoId),
+        parentDeviceId: data.deviceParentId ? Number(data.deviceParentId) : 0,
+        properties,
+        sampling: showSampling
+          ? {
+              enabled: true,
+              requestInterval: Number(data.requestInterval) || 60,
+              startingMinute: Number(data.startingMinute) || 0,
+              startingSecond: Number(data.startingSecond) || 0,
+            }
+          : undefined,
       };
       response = await update(updatePayload);
+      console.log("Update response:", response);
     } else {
       const properties = deviceSettings.map((setting) => ({
         propertyId: setting.devicePropertyId,
@@ -419,7 +383,7 @@ export const useDeviceEditForm = () => {
 
     const resultState: DeviceResultState = {
       isEditMode,
-      deviceId: response.data.deviceId || null,
+      deviceId: response?.data?.deviceId ?? (isEditMode && deviceId ? Number(deviceId) : null),
       deviceName: data.deviceName,
       makerName: selectedMaker?.label ?? "",
       deviceTypeName: selectedType?.label ?? "",
@@ -450,7 +414,15 @@ export const useDeviceEditForm = () => {
       purchaseDate: data.purchaseDate ? formatDateTime(data.purchaseDate, "DISPLAY_WITH_TIME") : "",
     };
 
-    navigate(ROUTES.DASHBOARD.UTILITY.DEVICE_RESULT, { state: resultState });
+    if (isEditMode) {
+      navigate(`${ROUTES.DASHBOARD.UTILITY.DEVICE_RESULT}?did=${deviceId}`, {
+        state: resultState,
+      });
+    } else {
+      navigate(`${ROUTES.DASHBOARD.UTILITY.DEVICE_RESULT}`, {
+        state: resultState,
+      });
+    }
   });
 
   const handleBackToList = () => {

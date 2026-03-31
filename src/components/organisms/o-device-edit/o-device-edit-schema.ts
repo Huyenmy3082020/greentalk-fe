@@ -3,7 +3,6 @@ import { z } from "zod";
 import type { TFunction } from "i18next";
 
 import { PROHIBITED_CHARS_REGEX } from "@/lib/constants";
-
 /**
  * Description: Creates Zod validation schema for Device Edit form
  * @param {TFunction} t - i18n translation function

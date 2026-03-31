@@ -1,10 +1,10 @@
 import { Controller, type UseFormReturn } from "react-hook-form";
 
+import { OSettingInputField } from "./o-setting-input-filed";
+
 import type { DeviceEditFormData } from "./o-device-edit-schema";
 import type { ASelectOption } from "@/components/atoms/a-select/a-select.types";
 
-import { AField, AFieldError } from "@/components/atoms/a-field";
-import { AInput } from "@/components/atoms/a-input";
 import { ASelect } from "@/components/atoms/a-select";
 import { Subtitle1 } from "@/components/atoms/a-typography";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -91,188 +91,190 @@ export const ODeviceEditDynamicSections = ({
   isLoadingCtRating,
   isLoadingSampling,
   isUpdate,
-}: ODeviceEditDynamicSectionsProps) => (
-  <>
-    {(showSettings || isLoadingSettings) && (
-      <div className="flex flex-col gap-4 rounded-lg border border-slate-200 bg-white p-4">
-        <Subtitle1 className="text-slate-900">{t("deviceSetting")}</Subtitle1>
+}: ODeviceEditDynamicSectionsProps) => {
+  return (
+    <>
+      {(showSettings || isLoadingSettings) && (
+        <div className="flex flex-col gap-4 rounded-lg bg-white p-4">
+          <Subtitle1 className="text-slate-900">{t("deviceSetting")}</Subtitle1>
 
-        {isLoadingSettings ? (
-          <SettingsSkeleton />
-        ) : (
-          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4">
-            {deviceSettings.map((setting) => {
-              const isTextInput = setting.type === SETTING_TYPE_DEVICE.INPUT;
+          {isLoadingSettings ? (
+            <SettingsSkeleton />
+          ) : (
+            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4">
+              {deviceSettings.map((setting) => {
+                const isTextInput = setting.type === SETTING_TYPE_DEVICE.INPUT;
 
-              if (isTextInput) {
+                if (isTextInput) {
+                  return (
+                    <OSettingInputField
+                      key={setting.devicePropertyId}
+                      setting={setting}
+                      form={form}
+                      t={t}
+                    />
+                  );
+                }
+
+                const selectOptions = parseSettingOptions(setting.valueSel || "");
                 return (
                   <Controller
                     key={setting.devicePropertyId}
                     name={`settings.${String(setting.devicePropertyId)}`}
                     control={form.control}
-                    defaultValue={setting.devicePropertyValue}
-                    render={({ field, fieldState }) => (
-                      <AField data-invalid={fieldState.invalid}>
-                        <AInput
-                          id={`setting-${setting.devicePropertyId}`}
-                          name={`setting-${setting.devicePropertyId}`}
-                          label={setting.devicePropertyName}
-                          required
-                          value={field.value}
-                          onChange={field.onChange}
-                          aria-invalid={fieldState.invalid}
-                        />
-                        {fieldState.invalid && <AFieldError errors={[fieldState.error]} />}
-                      </AField>
+                    render={({ field }) => (
+                      <ASelect
+                        id={`setting-${setting.devicePropertyId}`}
+                        name={`setting-${setting.devicePropertyId}`}
+                        label={`${setting.devicePropertyId} . ${setting.devicePropertyName}`}
+                        required
+                        options={selectOptions}
+                        value={field.value}
+                        onChange={(val) => field.onChange(val)}
+                        autoFillValue
+                        classNames={{
+                          label: "bg-white",
+                        }}
+                      />
                     )}
                   />
                 );
-              }
+              })}
+            </div>
+          )}
+        </div>
+      )}
 
-              const selectOptions = parseSettingOptions(setting.valueSel || "");
-              return (
-                <Controller
-                  key={setting.devicePropertyId}
-                  name={`settings.${String(setting.devicePropertyId)}`}
-                  control={form.control}
-                  defaultValue=""
-                  render={({ field }) => (
-                    <ASelect
-                      id={`setting-${setting.devicePropertyId}`}
-                      name={`setting-${setting.devicePropertyId}`}
-                      label={setting.devicePropertyName}
-                      required
-                      options={selectOptions}
-                      value={field.value}
-                      onChange={(val) => field.onChange(val)}
-                      autoFillValue
-                    />
-                  )}
-                />
-              );
-            })}
-          </div>
-        )}
-      </div>
-    )}
+      {(showCtRating || isLoadingCtRating) && (
+        <div className="flex flex-col gap-4 rounded-lg bg-white p-4">
+          <Subtitle1 className="text-slate-900">{t("form.ctSetting")}</Subtitle1>
+          {isLoadingCtRating ? (
+            <SingleFieldSkeleton />
+          ) : (
+            <div className="w-full max-w-sm">
+              <Controller
+                name="ctRating"
+                control={form.control}
+                render={({ field }) => (
+                  <ASelect
+                    id="ctRating"
+                    name="ctRating"
+                    label={t("form.rating")}
+                    options={ctRatingOptions}
+                    value={field.value}
+                    onChange={(val) => field.onChange(val)}
+                    autoFillValue
+                    disabled={isUpdate}
+                    classNames={{
+                      label: "bg-white",
+                    }}
+                  />
+                )}
+              />
+            </div>
+          )}
+        </div>
+      )}
 
-    {(showCtRating || isLoadingCtRating) && (
-      <div className="flex flex-col gap-4 rounded-lg border border-slate-200 p-4">
-        <Subtitle1 className="text-slate-900">{t("form.ctSetting")}</Subtitle1>
-        {isLoadingCtRating ? (
-          <SingleFieldSkeleton />
-        ) : (
-          <div className="w-full max-w-sm">
-            <Controller
-              name="ctRating"
-              control={form.control}
-              render={({ field }) => (
-                <ASelect
-                  id="ctRating"
-                  name="ctRating"
-                  label={t("form.rating")}
-                  options={ctRatingOptions}
-                  value={field.value}
-                  onChange={(val) => field.onChange(val)}
-                  autoFillValue
-                  disabled={isUpdate}
-                />
-              )}
-            />
-          </div>
-        )}
-      </div>
-    )}
+      {(showParentDevice || isLoadingParents) && (
+        <div className="flex flex-col gap-4 rounded-lg bg-white p-4">
+          <Subtitle1 className="text-slate-900">{t("form.parentDevice")}</Subtitle1>
+          {isLoadingParents ? (
+            <SingleFieldSkeleton />
+          ) : (
+            <div className="w-full max-w-sm">
+              <Controller
+                name="deviceParentId"
+                control={form.control}
+                render={({ field }) => (
+                  <ASelect
+                    id="deviceParentId"
+                    name="deviceParentId"
+                    label={t("deviceParentName")}
+                    options={parentDeviceOptions}
+                    value={field.value}
+                    onChange={(val) => field.onChange(val)}
+                    autoFillValue
+                  />
+                )}
+              />
+            </div>
+          )}
+        </div>
+      )}
 
-    {(showParentDevice || isLoadingParents) && (
-      <div className="flex flex-col gap-4 rounded-lg border border-slate-200 p-4">
-        <Subtitle1 className="text-slate-900">{t("form.parentDevice")}</Subtitle1>
-        {isLoadingParents ? (
-          <SingleFieldSkeleton />
-        ) : (
-          <div className="w-full max-w-sm">
-            <Controller
-              name="deviceParentId"
-              control={form.control}
-              render={({ field }) => (
-                <ASelect
-                  id="deviceParentId"
-                  name="deviceParentId"
-                  label={t("deviceParentName")}
-                  options={parentDeviceOptions}
-                  value={field.value}
-                  onChange={(val) => field.onChange(val)}
-                  autoFillValue
-                />
-              )}
-            />
-          </div>
-        )}
-      </div>
-    )}
-
-    {isLoadingSampling && showSampling && (
-      <div className="flex flex-col gap-4 rounded-lg border border-slate-200 p-4">
-        <Subtitle1 className="text-slate-900">{t("form.samplingTime")}</Subtitle1>
-        {isLoadingSampling ? (
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-            {Array.from({ length: 3 }).map((_, i) => (
-              <div key={i} className="flex flex-col gap-2">
-                <Skeleton className="h-4 w-24" />
-                <Skeleton className="h-10 w-full rounded-md" />
-              </div>
-            ))}
-          </div>
-        ) : (
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-            <Controller
-              name="requestInterval"
-              control={form.control}
-              render={({ field }) => (
-                <ASelect
-                  id="requestInterval"
-                  name="requestInterval"
-                  label={t("form.requestInterval")}
-                  options={SAMPLING_INTERVAL_OPTIONS}
-                  value={field.value}
-                  onChange={(val) => field.onChange(val)}
-                  autoFillValue
-                />
-              )}
-            />
-            <Controller
-              name="startingMinute"
-              control={form.control}
-              render={({ field }) => (
-                <ASelect
-                  id="startingMinute"
-                  name="startingMinute"
-                  label={t("form.startingMinute")}
-                  options={MINUTE_OPTIONS}
-                  value={field.value}
-                  onChange={(val) => field.onChange(val)}
-                  autoFillValue
-                />
-              )}
-            />
-            <Controller
-              name="startingSecond"
-              control={form.control}
-              render={({ field }) => (
-                <ASelect
-                  id="startingSecond"
-                  name="startingSecond"
-                  label={t("form.startingSecond")}
-                  options={SECOND_OPTIONS}
-                  value={field.value}
-                  onChange={(val) => field.onChange(val)}
-                  autoFillValue
-                />
-              )}
-            />
-          </div>
-        )}
-      </div>
-    )}
-  </>
-);
+      {isLoadingSampling && showSampling && (
+        <div className="flex flex-col gap-4 rounded-lg bg-white p-4">
+          <Subtitle1 className="text-slate-900">{t("form.samplingTime")}</Subtitle1>
+          {isLoadingSampling ? (
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+              {Array.from({ length: 3 }).map((_, i) => (
+                <div key={i} className="flex flex-col gap-2">
+                  <Skeleton className="h-4 w-24" />
+                  <Skeleton className="h-10 w-full rounded-md" />
+                </div>
+              ))}
+            </div>
+          ) : (
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+              <Controller
+                name="requestInterval"
+                control={form.control}
+                render={({ field }) => (
+                  <ASelect
+                    id="requestInterval"
+                    name="requestInterval"
+                    label={t("form.requestInterval")}
+                    options={SAMPLING_INTERVAL_OPTIONS}
+                    value={field.value}
+                    onChange={(val) => field.onChange(val)}
+                    autoFillValue
+                    classNames={{
+                      label: "bg-white",
+                    }}
+                  />
+                )}
+              />
+              <Controller
+                name="startingMinute"
+                control={form.control}
+                render={({ field }) => (
+                  <ASelect
+                    id="startingMinute"
+                    name="startingMinute"
+                    label={t("form.startingMinute")}
+                    options={MINUTE_OPTIONS}
+                    value={field.value}
+                    onChange={(val) => field.onChange(val)}
+                    autoFillValue
+                    classNames={{
+                      label: "bg-white",
+                    }}
+                  />
+                )}
+              />
+              <Controller
+                name="startingSecond"
+                control={form.control}
+                render={({ field }) => (
+                  <ASelect
+                    id="startingSecond"
+                    name="startingSecond"
+                    label={t("form.startingSecond")}
+                    options={SECOND_OPTIONS}
+                    value={field.value}
+                    onChange={(val) => field.onChange(val)}
+                    autoFillValue
+                    classNames={{
+                      label: "bg-white",
+                    }}
+                  />
+                )}
+              />
+            </div>
+          )}
+        </div>
+      )}
+    </>
+  );
+};

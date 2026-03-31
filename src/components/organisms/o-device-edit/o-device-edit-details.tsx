@@ -11,7 +11,7 @@ interface ODeviceEditDetailsProps {
 }
 
 export const ODeviceEditDetails = ({ form, t }: ODeviceEditDetailsProps) => (
-  <div className="grid grid-cols-1 md:grid-cols-2 gap-4 items-stretch border-slate-200 bg-white p-4">
+  <div className="grid grid-cols-1 md:grid-cols-2 gap-4 items-stretch  bg-white p-4">
     <Controller
       name="serialNumber"
       control={form.control}
@@ -23,6 +23,9 @@ export const ODeviceEditDetails = ({ form, t }: ODeviceEditDetailsProps) => (
           placeholder={t("form.serialNumber")}
           value={field.value}
           onChange={field.onChange}
+          classNames={{
+            label: "bg-white",
+          }}
         />
       )}
     />
@@ -35,7 +38,8 @@ export const ODeviceEditDetails = ({ form, t }: ODeviceEditDetailsProps) => (
           id="purchaseDate"
           label={t("form.purchaseDate")}
           classNames={{
-            wrapper: "h-full w-full",
+            wrapper: "h-full w-full ",
+            label: "bg-white",
           }}
           className="h-[44px] w-full"
           selected={field.value ?? undefined}

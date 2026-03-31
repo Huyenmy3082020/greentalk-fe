@@ -600,8 +600,8 @@ export const dashboardRouteConfig: RouteConfig[] = [
             path: ROUTES.DASHBOARD.UTILITY.DEVICE_EDIT,
             title: "title.utility.deviceEdit",
             getBreadcrumbTitle: ({ search }) => {
-              const gid = getSearchParamValue(search, "gid");
-              return gid !== null && gid !== ""
+              const did = getSearchParamValue(search, "did");
+              return did !== null && did !== ""
                 ? "breadcrumb.utility.deviceEdit"
                 : "breadcrumb.utility.deviceRegistration";
             },
@@ -614,8 +614,8 @@ export const dashboardRouteConfig: RouteConfig[] = [
             path: ROUTES.DASHBOARD.UTILITY.DEVICE_RESULT,
             title: "title.utility.deviceEdit",
             getBreadcrumbTitle: ({ search }) => {
-              const gid = getSearchParamValue(search, "gid");
-              return gid !== null && gid !== ""
+              const did = getSearchParamValue(search, "did");
+              return did !== null && did !== ""
                 ? "breadcrumb.utility.deviceEdit"
                 : "breadcrumb.utility.deviceRegistration";
             },
