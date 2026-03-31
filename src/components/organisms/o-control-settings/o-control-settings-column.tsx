@@ -23,8 +23,6 @@ export function getControlSettingsColumn({
   return [
     {
       id: "select",
-      size: 48,
-      minSize: 48,
       header: ({ table }) => (
         <SelectHeaderCell
           rows={table.getRowModel().rows.map((r) => r.original)}
@@ -40,16 +38,12 @@ export function getControlSettingsColumn({
     },
     {
       accessorKey: "pointTypeName",
-      size: 120,
-      minSize: 120,
       header: ({ column }) => <ATableColumnHeader column={column} label={t("table.pointType")} />,
       enableColumnFilter: false,
       enableHiding: false,
     },
     {
       id: "pointId",
-      size: 80,
-      minSize: 80,
       header: ({ column }) => <ATableColumnHeader column={column} label={t("table.pointId")} />,
       accessorFn: (row) => row.pointId,
       enableColumnFilter: false,
@@ -57,8 +51,6 @@ export function getControlSettingsColumn({
     },
     {
       accessorKey: "pointName",
-      size: 200,
-      minSize: 200,
       header: ({ column }) => <ATableColumnHeader column={column} label={t("table.pointName")} />,
       cell: ({ row }) => row.original?.pointName ?? EMPTY_DATA,
       enableColumnFilter: false,
@@ -66,8 +58,6 @@ export function getControlSettingsColumn({
     },
     {
       id: "currentValue",
-      size: 200,
-      minSize: 200,
       accessorFn: (row) => row.currentValueName ?? "",
       header: ({ column }) => (
         <ATableColumnHeader column={column} label={t("table.currentValue")} />
@@ -103,7 +93,6 @@ export function getControlSettingsColumn({
     },
     {
       id: "individualValue",
-      size: 300,
       accessorFn: (row) => row.settingValueName ?? "",
       header: ({ column }) => (
         <ATableColumnHeader column={column} label={t("table.individualValue")} />
@@ -126,8 +115,6 @@ export function getControlSettingsColumn({
     },
     {
       accessorKey: "result",
-      size: 140,
-      minSize: 140,
       header: ({ column }) => (
         <ATableColumnHeader column={column} label={t("table.individualResult")} />
       ),
@@ -146,9 +133,6 @@ export function getControlSettingsColumn({
     },
     {
       accessorKey: "detail",
-      size: 200,
-      minSize: 450,
-      maxSize: 450,
       header: ({ column }) => <ATableColumnHeader column={column} label={t("table.note")} />,
       cell: ({ row }) => {
         const detail = row.original?.detail;

@@ -139,7 +139,6 @@ export const ControlSettingsProvider = ({ children }: { children: React.ReactNod
         : { mode: ControlSettingsModeValue.INDIVIDUAL, settingValues: {}, selectedPoints: [] },
     );
 
-    setDataTable([]);
     setOverallResult(undefined);
     setAppliedSearch(searchState);
 

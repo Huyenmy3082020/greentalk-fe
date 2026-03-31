@@ -42,6 +42,7 @@
     "nameRequired": "Tên mẫu chu kỳ chưa được nhập",
     "noteMaxLength": "Mô tả mẫu chu kỳ không được vượt quá 50 ký tự",
     "noteInvalidChars": "Mô tả mẫu chu kỳ chứa các ký tự bị cấm",
+    "noteMaxRow": "Số dòng trong phần mô tả của Cycle Pattern đã vượt quá giới hạn tối đa (10 dòng)",
     "totalTimeInvalid": "Tổng thời gian giám sát phải là 30 hoặc 60 phút"
   }
 }
