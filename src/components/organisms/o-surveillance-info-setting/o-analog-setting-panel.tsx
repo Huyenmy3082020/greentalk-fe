@@ -28,12 +28,14 @@ interface OAnalogSettingPanelProps {
   selectedRow?: AnalogRow | null;
   initialMessages?: AnalogInitialMessages;
   externalErrors?: Record<string, string>;
+  valueUnit?: string;
 }
 
 export const OAnalogSettingPanel = ({
   selectedRow,
   initialMessages,
   externalErrors,
+  valueUnit,
 }: OAnalogSettingPanelProps) => {
   const { t, i18n } = useTranslation("surveillance-info-setting");
   const addRow = useSurveillanceInfoSettingStore((s) => s.addRow);
@@ -363,7 +365,12 @@ export const OAnalogSettingPanel = ({
 
       {/* Limits */}
       <div className="bg-white p-4 rounded-xl">
-        <MAnalogFormFields control={control} layout="panel" title={t("panel.analog.title2")} />
+        <MAnalogFormFields
+          control={control}
+          layout="panel"
+          title={t("panel.analog.title2")}
+          valueUnit={valueUnit}
+        />
 
         <div className="flex justify-end mt-2 gap-2 pt-4">
           {selectedRow && (

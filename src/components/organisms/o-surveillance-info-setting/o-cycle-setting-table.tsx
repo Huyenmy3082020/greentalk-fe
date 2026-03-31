@@ -3,7 +3,7 @@ import { useTranslation } from "react-i18next";
 
 import { OCycleEditModal } from "./modals";
 import { getOCycleSettingTableColumn } from "./o-cycle-setting-column";
-import { DO_ACTION_OPTIONS } from "./o-cycle-setting-utils";
+import { buildSchedulePatternOptions, DO_ACTION_OPTIONS } from "./o-cycle-setting-utils";
 
 import type { CycleFormData } from "./o-surveillance-info-setting-schema";
 import type { ColumnDef } from "@tanstack/react-table";
@@ -22,11 +22,13 @@ import { PointType, type CycleRow, type WordingSelectOption } from "@/types";
 interface OCycleSettingTableProps {
   pointType?: string;
   cyclePatternList?: WordingSelectOption[];
+  enumOptions?: WordingSelectOption[];
 }
 
 export const OCycleSettingTable = ({
   pointType = PointType.DO,
   cyclePatternList = [],
+  enumOptions = [],
 }: OCycleSettingTableProps) => {
   const { t } = useTranslation("surveillance-info-setting");
   const rows = useSurveillanceInfoSettingStore((s) =>
@@ -77,13 +79,18 @@ export const OCycleSettingTable = ({
   const selectedRows = table.getFilteredSelectedRowModel().rows;
   const selectedIds = selectedRows.map((r) => r.original.id);
 
+  const patternSelectOptions = React.useMemo(
+    () => buildSchedulePatternOptions(enumOptions),
+    [enumOptions],
+  );
+
   const actionOptions = React.useMemo(() => {
     if (pointType === PointType.DO) return DO_ACTION_OPTIONS;
     if (pointType === PointType.AO_ENUM) {
-      return [{ label: EMPTY_DATA, value: EMPTY_DATA }];
+      return [{ label: EMPTY_DATA, value: EMPTY_DATA }, ...patternSelectOptions];
     }
     return [];
-  }, [pointType]);
+  }, [pointType, patternSelectOptions]);
 
   /**
    * Description: Opens edit modal with the first selected row's data.

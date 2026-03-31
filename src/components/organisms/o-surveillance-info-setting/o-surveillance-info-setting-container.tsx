@@ -55,7 +55,7 @@ export const OSurveillanceInfoSettingContainer = ({ queryParams }: Props) => {
   const setRows = useSurveillanceInfoSettingStore((s) => s.setRows);
   const resetStore = useSurveillanceInfoSettingStore((s) => s.resetStore);
 
-  const { t } = useTranslation("surveillance-info-setting");
+  const { t } = useTranslation(["surveillance-info-setting", "surveillance-term"]);
   const { saveInfoSettingMutation, isSaveInfoSetting } = useSurveillanceInfoSettingMutations({
     successMessage: t("save.success"),
     errorMessage: t("save.error"),
@@ -186,8 +186,8 @@ export const OSurveillanceInfoSettingContainer = ({ queryParams }: Props) => {
         basicInfo,
       });
 
-      await saveInfoSettingMutation(payload);
-      handleCancel();
+      const res = await saveInfoSettingMutation(payload);
+      handleCancel(res.data);
     } catch (error) {
       console.error("error", error);
       setShowEmptyConfirm(false);
@@ -347,12 +347,13 @@ export const OSurveillanceInfoSettingContainer = ({ queryParams }: Props) => {
     proceedSave();
   };
 
-  const handleCancel = () => {
+  const handleCancel = (periodGroupId?: unknown) => {
     navigate({
       pathname: ROUTES.DASHBOARD.UTILITY.SURVEILLANCE_TERM_INFO,
       search: createSearchParams({
         pid: String(queryParams.pointId),
         suType: String(queryParams.surveillanceType ?? data?.surveillancePointType ?? ""),
+        pgid: String(periodGroupId),
         ...(queryParams.periodGroupId && { pgid: String(queryParams.periodGroupId) }),
       }).toString(),
     });
@@ -366,7 +367,7 @@ export const OSurveillanceInfoSettingContainer = ({ queryParams }: Props) => {
       case SurveillancePointType.DEMAND:
         return <ODemandSettingTable valueUnit={data.wordingValueUnit || ""} />;
       case SurveillancePointType.ANALOG:
-        return <OAnalogSettingTable />;
+        return <OAnalogSettingTable valueUnit={data.wordingValueUnit || ""} />;
       case SurveillancePointType.SCHEDULE:
         return (
           <OScheduleSettingTable
@@ -379,6 +380,7 @@ export const OSurveillanceInfoSettingContainer = ({ queryParams }: Props) => {
         return (
           <OCycleSettingTable
             pointType={pointType}
+            enumOptions={data.wordingSelectAoEnumList ?? []}
             cyclePatternList={data.wordingSelectCyclePatternList ?? []}
           />
         );
@@ -410,6 +412,7 @@ export const OSurveillanceInfoSettingContainer = ({ queryParams }: Props) => {
       case SurveillancePointType.ANALOG:
         return (
           <OAnalogSettingPanel
+            valueUnit={data.wordingValueUnit || ""}
             selectedRow={selectedRow as AnalogRow | null}
             initialMessages={{
               upperLimitMessage: data.analogMessageAlertUpper || "",
@@ -474,31 +477,29 @@ export const OSurveillanceInfoSettingContainer = ({ queryParams }: Props) => {
         </>
       </div>
 
-      <AAlertDialog
+      {/* <AAlertDialog
         open={showEmptyConfirm}
         onOpenChange={setShowEmptyConfirm}
         // title={t("confirm.emptyTable.title", "確認")}
         description={t(
           "confirm.emptyTable.message",
-          "監視期間の設定がないため、通常期間として登録されません。　宜しいですか？",
+          "監視期間の設定がないため、通常期間として登録されません。宜しいですか？",
         )}
         cancelText={t("button.cancel")}
         actionText={t("button.register")}
         onAction={proceedSave}
         isLoading={isSaveInfoSetting}
-      />
+        /> */}
 
-      {/* <AAlertDialog
-        open={blockerBack.state === "blocked"}
-        title={t("message.notRegistered")}
+      <AAlertDialog
+        open={showEmptyConfirm}
+        title={t("surveillance-term:message.notRegistered")}
         cancelText={t("button.cancel", { ns: "common" })}
         actionText={t("button.confirm", { ns: "common" })}
-        onAction={() => {
-          clearBasicInfo();
-          blockerBack?.proceed?.();
-        }}
-        onCancel={() => blockerBack?.reset?.()}
-      /> */}
+        onAction={proceedSave}
+        isLoading={isSaveInfoSetting}
+        onCancel={() => setShowEmptyConfirm(false)}
+      />
     </div>
   );
 };

@@ -265,7 +265,7 @@ export const OCycleEditModal = ({
       cancelText={t("button.cancel", { ns: "common" })}
       confirmText={t("button.decide", { ns: "common" })}
       onConfirm={handlePreSubmit}
-      className={cn("w-[80vw] sm:max-w-[789px]")}
+      className={cn("w-[80vw] max-w-[789px] md:max-w-4xl")}
     >
       <form onSubmit={handlePreSubmit} className="flex flex-col gap-6 overflow-hidden">
         {/* Time section */}

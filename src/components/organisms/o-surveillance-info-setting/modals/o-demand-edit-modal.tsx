@@ -190,7 +190,7 @@ export const ODemandEditModal = ({
       cancelText={t("button.cancel", { ns: "common" })}
       confirmText={t("button.decide", { ns: "common" })}
       onConfirm={handlePreSubmit}
-      className="sm:max-w-4xl"
+      className="sm:max-w-4xl max-w-2xl"
     >
       <form onSubmit={handlePreSubmit} className="flex flex-col gap-6">
         {/* Time section */}

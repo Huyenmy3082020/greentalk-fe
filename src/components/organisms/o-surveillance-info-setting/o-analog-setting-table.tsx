@@ -17,7 +17,7 @@ import {
   useSurveillanceInfoSettingStore,
 } from "@/stores/surveillance-info-setting.store";
 
-export const OAnalogSettingTable = () => {
+export const OAnalogSettingTable = ({ valueUnit }: { valueUnit?: string }) => {
   const { t } = useTranslation("surveillance-info-setting");
   const rows = useSurveillanceInfoSettingStore((s) =>
     s.activeTab === "work" ? s.workRows : s.unworkRows,
@@ -118,6 +118,7 @@ export const OAnalogSettingTable = () => {
           onOpenChange={setEditModalOpen}
           defaultValues={editingRow}
           onSave={handleSave}
+          valueUnit={valueUnit}
         />
       )}
     </div>
