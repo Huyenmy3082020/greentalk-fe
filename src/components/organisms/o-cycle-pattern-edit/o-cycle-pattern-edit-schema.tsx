@@ -20,6 +20,9 @@ export const cyclePatternEditSchema = (t: TFunction) =>
       .refine((val) => !PROHIBITED_CHARS_REGEX.test(val), {
         message: t("validation.nameInvalidChars"),
       })
+      .refine((val) => val.trim() !== "", {
+        message: t("validation.nameRequired"),
+      })
       .trim(),
     note: z
       .string()
