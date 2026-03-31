@@ -280,7 +280,7 @@ export const buildSavePayload = ({
       queryParams.endMM && queryParams.endDD ? queryParams.endMM + queryParams.endDD : data.endDate,
     endMm: queryParams.endMM || data.endMm,
     endDd: queryParams.endDD || data.endDd,
-    year: queryParams.updateYear || data.year,
+    year: queryParams.year?.toString() || data.year || null,
 
     periodGroupId: data.periodGroupId || null,
     periodGroupName:

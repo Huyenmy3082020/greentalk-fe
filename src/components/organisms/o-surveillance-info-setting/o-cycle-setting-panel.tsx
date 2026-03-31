@@ -118,6 +118,8 @@ export const OCycleSettingPanel = ({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [selectedRow, reset]);
 
+  const isEmptyAction = (val?: string) => !val || val === EMPTY_DATA || val === "-";
+
   const hourOptions = Array.from({ length: 24 }).map((_, i) => {
     const val = i.toString().padStart(2, "0");
     return { label: val, value: val };
@@ -228,7 +230,7 @@ export const OCycleSettingPanel = ({
           const val = getValue<string>();
           return (
             <Body2 className="text-slate-800">
-              {val && val !== EMPTY_DATA ? `${val}${t("time.minute")}` : EMPTY_DATA}
+              {isEmptyAction(val) ? `${val}${t("time.minute")}` : EMPTY_DATA}
             </Body2>
           );
         },
@@ -281,8 +283,6 @@ export const OCycleSettingPanel = ({
       toast.warning(t("validation.cycle.noStepSelected"));
       return;
     }
-
-    const isEmptyAction = (val?: string) => !val || val === EMPTY_DATA || val === "-";
 
     const invalidSteps = steps.filter(
       (s) => isEmptyAction(s.inTimeAction) && isEmptyAction(s.endTimeAction),
@@ -366,11 +366,11 @@ export const OCycleSettingPanel = ({
   };
 
   return (
-    <div className="flex-1 flex flex-col gap-y-6 bg-white p-4 rounded-2xl pr-2 pb-2">
+    <div className="flex-1 flex flex-col gap-y-6 pr-2 pb-2">
       {/* Time */}
       <div className="flex flex-col gap-y-4">
         <Subtitle1 className="font-bold text-slate-800">{t("panel.applyTime")}</Subtitle1>
-        <div className="flex flex-col gap-y-4 rounded-xl">
+        <div className="flex flex-col gap-y-4 bg-white p-4 rounded-xl">
           <div className="flex flex-col gap-y-2">
             <Body2 className="font-bold text-slate-800">{t("time.start")}</Body2>
             <div className="flex items-center gap-x-4">

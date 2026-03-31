@@ -167,11 +167,11 @@ export const OScheduleSettingPanel = ({
   }, [_pointType, patternSelectOptions]);
 
   return (
-    <div className="flex-1 flex flex-col gap-y-6 bg-white p-4 rounded-2xl pr-2 pb-2">
+    <div className="flex-1 flex flex-col gap-y-6 pr-2 pb-2">
       {/* Time */}
       <div className="flex flex-col gap-y-4">
         <Subtitle1 className="font-bold text-slate-800">{t("panel.applyTime")}</Subtitle1>
-        <div className="flex flex-col gap-y-4 rounded-xl">
+        <div className="flex flex-col gap-y-4 bg-white p-4 rounded-xl">
           <div className="flex flex-col gap-y-2">
             <Body2 className="font-bold text-slate-800">{t("time.start")}</Body2>
             <div className="flex items-center gap-x-4">
