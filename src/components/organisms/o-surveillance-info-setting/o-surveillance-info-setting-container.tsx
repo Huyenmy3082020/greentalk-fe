@@ -24,7 +24,7 @@ import {
 import { AAlertDialog } from "@/components/atoms/a-alert-dialog";
 import { APageLoading } from "@/components/atoms/a-loading";
 import { ROUTES } from "@/lib/configs";
-// import { notification } from "@/lib/notification";
+import { notification } from "@/lib/notification";
 import {
   useSurveillanceInfoSettingMutations,
   useSurveillanceInfoSettingQuery,
@@ -61,6 +61,7 @@ export const OSurveillanceInfoSettingContainer = ({ queryParams }: Props) => {
     errorMessage: t("save.error"),
   });
   const [showEmptyConfirm, setShowEmptyConfirm] = useState(false);
+  const [formErrors, setFormErrors] = useState<Record<string, string>>({});
 
   const workRows = useSurveillanceInfoSettingStore((s) => s.workRows);
   const unworkRows = useSurveillanceInfoSettingStore((s) => s.unworkRows);
@@ -207,43 +208,141 @@ export const OSurveillanceInfoSettingContainer = ({ queryParams }: Props) => {
     const store = useSurveillanceInfoSettingStore.getState();
 
     let invalidMessageError = "";
+    const newFormErrors: Record<string, string> = {};
+    let notificationError = "";
 
     if (surveillancePointTypeNum === SurveillancePointType.DEMAND) {
-      const msgs = [
-        store.demandMessageNoteLevelLight,
-        store.demandMessageNoteLevelHeavy,
-        store.demandMessageAlertLevelLight,
-        store.demandMessageAlertLevelHeavy,
-        store.analogMessageAlertLower,
-        store.analogMessageAlertUpper,
+      const demandMessages = [
+        {
+          field: "noteLightMessage",
+          val: store.demandMessageNoteLevelLight,
+          triggerKey: "noteLightTrigger",
+          restoreKey: "noteLightRestore",
+          name: `${t("table.demand.noteLight")} ${t("table.demand.triggerRestoreValue")}`,
+        },
+        {
+          field: "noteHeavyMessage",
+          val: store.demandMessageNoteLevelHeavy,
+          triggerKey: "noteHeavyTrigger",
+          restoreKey: "noteHeavyRestore",
+          name: `${t("table.demand.noteHeavy")} ${t("table.demand.triggerRestoreValue")}`,
+        },
+        {
+          field: "alertLightMessage",
+          val: store.demandMessageAlertLevelLight,
+          triggerKey: "alertLightTrigger",
+          restoreKey: "alertLightRestore",
+          name: `${t("table.demand.alertLight")} ${t("table.demand.triggerRestoreValue")}`,
+        },
+        {
+          field: "alertHeavyMessage",
+          val: store.demandMessageAlertLevelHeavy,
+          triggerKey: "alertHeavyTrigger",
+          restoreKey: "alertHeavyRestore",
+          name: `${t("table.demand.alertHeavy")} ${t("table.demand.triggerRestoreValue")}`,
+        },
       ];
-      for (const msg of msgs) {
-        const res = msgSchema.safeParse(msg);
+
+      for (const msg of demandMessages) {
+        const res = msgSchema.safeParse(msg.val);
         if (!res.success) {
           invalidMessageError = res.error.issues[0]?.message || t("validation.generalInformation");
-          break;
+          newFormErrors[msg.field] = invalidMessageError;
+        }
+
+        const hasBoundsInAnyRow = allRows.some((r) => {
+          const dr = r as DemandRow;
+          return dr[msg.triggerKey as keyof DemandRow] || dr[msg.restoreKey as keyof DemandRow];
+        });
+        const hasMissingBoundsInAnyRow = allRows.some((r) => {
+          const dr = r as DemandRow;
+          return !dr[msg.triggerKey as keyof DemandRow] || !dr[msg.restoreKey as keyof DemandRow];
+        });
+
+        if (!msg.val && hasBoundsInAnyRow) {
+          let errKey = "validation.submit.demandMessageRequiredNoteLight";
+          if (msg.field === "noteHeavyMessage")
+            errKey = "validation.submit.demandMessageRequiredNoteHeavy";
+          else if (msg.field === "alertLightMessage")
+            errKey = "validation.submit.demandMessageRequiredAlertLight";
+          else if (msg.field === "alertHeavyMessage")
+            errKey = "validation.submit.demandMessageRequiredAlertHeavy";
+
+          const err = t(errKey);
+          newFormErrors[msg.field] = err;
+          invalidMessageError = err;
+        }
+
+        if (msg.val && hasMissingBoundsInAnyRow) {
+          notificationError = t("validation.demand.pairRequired", { field: msg.name });
         }
       }
     } else if (surveillancePointTypeNum === SurveillancePointType.ANALOG) {
-      const msgs = [store.analogMessageAlertUpper, store.analogMessageAlertLower];
-      for (const msg of msgs) {
-        const res = msgSchema.safeParse(msg);
+      const analogMessages = [
+        {
+          field: "upperLimitMessage",
+          val: store.analogMessageAlertUpper,
+          triggerKey: "upperLimitTrigger",
+          restoreKey: "upperLimitRestore",
+          name: `${t("table.analog.upperLimitTrigger")}, ${t("table.analog.upperLimitRestore")}`,
+        },
+        {
+          field: "lowerLimitMessage",
+          val: store.analogMessageAlertLower,
+          triggerKey: "lowerLimitTrigger",
+          restoreKey: "lowerLimitRestore",
+          name: `${t("table.analog.lowerLimitTrigger")}, ${t("table.analog.lowerLimitRestore")}`,
+        },
+      ];
+      for (const msg of analogMessages) {
+        const res = msgSchema.safeParse(msg.val);
         if (!res.success) {
           invalidMessageError = res.error.issues[0]?.message || t("validation.generalInformation");
-          break;
+          newFormErrors[msg.field] = invalidMessageError;
+        }
+
+        const hasBoundsInAnyRow = allRows.some((r) => {
+          const ar = r as AnalogRow;
+          return ar[msg.triggerKey as keyof AnalogRow] || ar[msg.restoreKey as keyof AnalogRow];
+        });
+        const hasMissingBoundsInAnyRow = allRows.some((r) => {
+          const ar = r as AnalogRow;
+          return !ar[msg.triggerKey as keyof AnalogRow] || !ar[msg.restoreKey as keyof AnalogRow];
+        });
+
+        if (!msg.val && hasBoundsInAnyRow) {
+          const errKey =
+            msg.field === "upperLimitMessage"
+              ? "validation.submit.analogMessageRequiredUpper"
+              : "validation.submit.analogMessageRequiredLower";
+          const err = t(errKey);
+          newFormErrors[msg.field] = err;
+          invalidMessageError = err;
+        }
+
+        if (msg.val && hasMissingBoundsInAnyRow) {
+          notificationError = t("validation.analog.pairRequired", { field: msg.name });
         }
       }
     }
 
-    if (invalidMessageError) {
-      // validate so sánh cho ngưỡng trên dưới
-      // notification.warning(invalidMessageError);
+    setFormErrors(newFormErrors);
+
+    if (Object.keys(newFormErrors).length > 0) {
+      setTimeout(() => {
+        const firstErrorId = Object.keys(newFormErrors)[0];
+        if (firstErrorId) {
+          const el = document.getElementById(firstErrorId);
+          if (el) el.focus();
+        }
+      }, 0);
       return;
     }
 
-    console.warn("VALIDATE:", {
-      invalidMessageError,
-    });
+    if (notificationError) {
+      notification.warning(notificationError);
+      return;
+    }
 
     proceedSave();
   };
@@ -305,6 +404,7 @@ export const OSurveillanceInfoSettingContainer = ({ queryParams }: Props) => {
               alertLightMessage: data.demandMessageAlertLevelLight || "",
               alertHeavyMessage: data.demandMessageAlertLevelHeavy || "",
             }}
+            externalErrors={formErrors}
           />
         );
       case SurveillancePointType.ANALOG:
@@ -315,6 +415,7 @@ export const OSurveillanceInfoSettingContainer = ({ queryParams }: Props) => {
               upperLimitMessage: data.analogMessageAlertUpper || "",
               lowerLimitMessage: data.analogMessageAlertLower || "",
             }}
+            externalErrors={formErrors}
           />
         );
       case SurveillancePointType.SCHEDULE:

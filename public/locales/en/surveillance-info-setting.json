@@ -125,6 +125,7 @@
     }
   },
   "validation": {
+    "generalInformation": "Invalid information",
     "numericFormat": "Please enter a value with up to 9 digits in the integer part and up to 4 digits in the decimal part",
     "message": {
       "maxLength": "Please do not enter more than {{max}} characters",
@@ -170,8 +171,12 @@
     "noMonitoringSettingsSelected": "No monitoring settings have been selected.",
     "multipleMonitoringSettingsSelected": "Multiple monitoring settings cannot be edited at the same time.",
     "submit": {
-      "demandMessageRequired": "Please enter the Warning/Alert Message",
-      "analogMessageRequired": "Please enter the Upper/Lower Limit Message"
+      "demandMessageRequiredNoteLight": "Please enter the Notice Message",
+      "demandMessageRequiredNoteHeavy": "Please enter the Attention Message",
+      "demandMessageRequiredAlertLight": "Please enter the Alert Message",
+      "demandMessageRequiredAlertHeavy": "Please enter the Severe Alarm Message",
+      "analogMessageRequiredUpper": "Please enter the Upper Limit Message",
+      "analogMessageRequiredLower": "Please enter the Lower Limit Message"
     }
   },
   "save": {
