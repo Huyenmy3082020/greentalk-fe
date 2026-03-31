@@ -141,6 +141,7 @@ export const OCycleSettingTable = ({
           onSave={handleSave}
           cyclePatternList={cyclePatternList}
           actionOptions={actionOptions}
+          pointType={pointType}
         />
       )}
     </div>

@@ -214,6 +214,8 @@ export const OSurveillanceInfoSettingContainer = ({ queryParams }: Props) => {
         store.demandMessageNoteLevelHeavy,
         store.demandMessageAlertLevelLight,
         store.demandMessageAlertLevelHeavy,
+        store.analogMessageAlertLower,
+        store.analogMessageAlertUpper,
       ];
       for (const msg of msgs) {
         const res = msgSchema.safeParse(msg);
@@ -233,10 +235,11 @@ export const OSurveillanceInfoSettingContainer = ({ queryParams }: Props) => {
       }
     }
 
-    // if (invalidMessageError) {
-    //   notification.warning(invalidMessageError);
-    //   return;
-    // }
+    if (invalidMessageError) {
+      // validate so sánh cho ngưỡng trên dưới
+      // notification.warning(invalidMessageError);
+      return;
+    }
 
     console.warn("VALIDATE:", {
       invalidMessageError,
@@ -329,6 +332,7 @@ export const OSurveillanceInfoSettingContainer = ({ queryParams }: Props) => {
             pointType={pointType}
             valueUnit={data.wordingValueUnit || ""}
             cyclePatternList={data.wordingSelectCyclePatternList ?? []}
+            enumOptions={data.wordingSelectAoEnumList ?? []}
             selectedRow={selectedRow as CycleRow | null}
           />
         );
@@ -372,7 +376,7 @@ export const OSurveillanceInfoSettingContainer = ({ queryParams }: Props) => {
       <AAlertDialog
         open={showEmptyConfirm}
         onOpenChange={setShowEmptyConfirm}
-        title={t("confirm.emptyTable.title", "確認")}
+        // title={t("confirm.emptyTable.title", "確認")}
         description={t(
           "confirm.emptyTable.message",
           "監視期間の設定がないため、通常期間として登録されません。　宜しいですか？",
@@ -382,6 +386,18 @@ export const OSurveillanceInfoSettingContainer = ({ queryParams }: Props) => {
         onAction={proceedSave}
         isLoading={isSaveInfoSetting}
       />
+
+      {/* <AAlertDialog
+        open={blockerBack.state === "blocked"}
+        title={t("message.notRegistered")}
+        cancelText={t("button.cancel", { ns: "common" })}
+        actionText={t("button.confirm", { ns: "common" })}
+        onAction={() => {
+          clearBasicInfo();
+          blockerBack?.proceed?.();
+        }}
+        onCancel={() => blockerBack?.reset?.()}
+      /> */}
     </div>
   );
 };

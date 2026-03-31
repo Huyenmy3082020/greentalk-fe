@@ -373,27 +373,26 @@ export const ODemandSettingPanel = ({
       {/* Section 3 — Values (target + trigger/restore pairs) */}
       <div className="bg-white p-4 rounded-xl">
         <MDemandFormFields control={control} valueUnit={valueUnit} layout="panel" />
-      </div>
-
-      <div className="flex justify-end mt-2 gap-2">
-        {selectedRow && (
+        <div className="flex justify-end mt-2 gap-2 pt-4">
+          {selectedRow && (
+            <AButton
+              variant="outline"
+              className="min-w-[100px]"
+              onClick={() => {
+                clearSelection();
+                reset(defaultEmptyValues);
+              }}
+            >
+              {t("button.cancel")}
+            </AButton>
+          )}
           <AButton
-            variant="outline"
-            className="min-w-[100px]"
-            onClick={() => {
-              clearSelection();
-              reset(defaultEmptyValues);
-            }}
+            className="bg-primary hover:bg-primary/80 text-white min-w-[100px]"
+            onClick={handlePreSubmit}
           >
-            {t("button.cancel")}
+            {selectedRow ? t("button.update") : t("button.add")}
           </AButton>
-        )}
-        <AButton
-          className="bg-primary hover:bg-primary/80 text-white min-w-[100px]"
-          onClick={handlePreSubmit}
-        >
-          {selectedRow ? t("button.update") : t("button.add")}
-        </AButton>
+        </div>
       </div>
     </div>
   );

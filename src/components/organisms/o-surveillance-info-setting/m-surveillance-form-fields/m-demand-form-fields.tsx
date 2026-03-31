@@ -59,7 +59,7 @@ export const MDemandFormFields = ({
                 aria-invalid={fieldState.invalid}
                 classNames={{ wrapper: "flex-1", label: "bg-white" }}
               />
-              {valueUnit && <Body2 className="text-slate-600 pb-2.5 shrink-0">{valueUnit}</Body2>}
+              {valueUnit && <Body2 className="text-foreground pb-2.5 shrink-0">{valueUnit}</Body2>}
             </div>
             {fieldState.invalid && <AFieldError errors={[fieldState.error]} />}
           </AField>
@@ -126,7 +126,7 @@ const DemandPairRow = ({
                     classNames={{ wrapper: "flex-1", label: "bg-white" }}
                   />
                   {valueUnit && (
-                    <Body2 className="text-slate-600 pb-2.5 shrink-0">{valueUnit}</Body2>
+                    <Body2 className="text-foreground pb-2.5 shrink-0">{valueUnit}</Body2>
                   )}
                 </div>
                 {fieldState.invalid && <AFieldError errors={[fieldState.error]} />}
@@ -150,7 +150,7 @@ const DemandPairRow = ({
                     classNames={{ wrapper: "flex-1", label: "bg-white" }}
                   />
                   {valueUnit && (
-                    <Body2 className="text-slate-600 pb-2.5 shrink-0">{valueUnit}</Body2>
+                    <Body2 className="text-foreground pb-2.5 shrink-0">{valueUnit}</Body2>
                   )}
                 </div>
                 {fieldState.invalid && <AFieldError errors={[fieldState.error]} />}
@@ -185,7 +185,7 @@ const DemandPairRow = ({
                     label: "bg-white",
                   }}
                 />
-                {valueUnit && <Body2 className="text-slate-600 pb-4 shrink-0">{valueUnit}</Body2>}
+                {valueUnit && <Body2 className="text-foreground pb-4 shrink-0">{valueUnit}</Body2>}
               </div>
               {fieldState.invalid && <AFieldError errors={[fieldState.error]} />}
             </AField>
@@ -212,7 +212,7 @@ const DemandPairRow = ({
                     label: "bg-white",
                   }}
                 />
-                {valueUnit && <Body2 className="text-slate-600 pb-4 shrink-0">{valueUnit}</Body2>}
+                {valueUnit && <Body2 className="text-foreground pb-4 shrink-0">{valueUnit}</Body2>}
               </div>
               {fieldState.invalid && <AFieldError errors={[fieldState.error]} />}
             </AField>

@@ -59,7 +59,7 @@ export const MAnalogFormFields = ({
                     classNames={{ wrapper: "flex-1", label: "bg-white" }}
                   />
                   {valueUnit && (
-                    <Body2 className="text-slate-600 pb-2.5 shrink-0">{valueUnit}</Body2>
+                    <Body2 className="text-foreground pb-2.5 shrink-0">{valueUnit}</Body2>
                   )}
                 </div>
                 {fieldState.invalid && <AFieldError errors={[fieldState.error]} />}
@@ -81,7 +81,7 @@ export const MAnalogFormFields = ({
                     classNames={{ wrapper: "flex-1", label: "bg-white" }}
                   />
                   {valueUnit && (
-                    <Body2 className="text-slate-600 pb-2.5 shrink-0">{valueUnit}</Body2>
+                    <Body2 className="text-foreground pb-2.5 shrink-0">{valueUnit}</Body2>
                   )}
                 </div>
                 {fieldState.invalid && <AFieldError errors={[fieldState.error]} />}
@@ -105,7 +105,7 @@ export const MAnalogFormFields = ({
                     classNames={{ wrapper: "flex-1", label: "bg-white" }}
                   />
                   {valueUnit && (
-                    <Body2 className="text-slate-600 pb-2.5 shrink-0">{valueUnit}</Body2>
+                    <Body2 className="text-foreground pb-2.5 shrink-0">{valueUnit}</Body2>
                   )}
                 </div>
                 {fieldState.invalid && <AFieldError errors={[fieldState.error]} />}
@@ -127,7 +127,7 @@ export const MAnalogFormFields = ({
                     classNames={{ wrapper: "flex-1", label: "bg-white" }}
                   />
                   {valueUnit && (
-                    <Body2 className="text-slate-600 pb-2.5 shrink-0">{valueUnit}</Body2>
+                    <Body2 className="text-foreground pb-2.5 shrink-0">{valueUnit}</Body2>
                   )}
                 </div>
                 {fieldState.invalid && <AFieldError errors={[fieldState.error]} />}

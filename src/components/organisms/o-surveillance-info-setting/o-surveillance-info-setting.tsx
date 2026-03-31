@@ -43,13 +43,13 @@ function SurveillanceInfoSettingHeader({ queryParams }: { queryParams: GetInfoSe
     const safeStart = isNormal
       ? formatDateText(data.startDate) || startDateParams
       : data.startDate
-        ? formatDateText(data.startDate) + queryParams.year
-        : startDateParams + queryParams.year;
+        ? queryParams.year + "-" + formatDateText(data.startDate)
+        : queryParams.year + "-" + startDateParams;
     const safeEnd = isNormal
-      ? queryParams.year
+      ? formatDateText(data.endDate) || endDateParams
       : data.endDate
-        ? formatDateText(data.endDate)
-        : endDateParams;
+        ? queryParams.year + "-" + formatDateText(data.endDate)
+        : queryParams.year + "-" + endDateParams;
 
     const dateRangeText = safeStart && safeEnd ? `${safeStart}~${safeEnd}` : safeStart || safeEnd;
 

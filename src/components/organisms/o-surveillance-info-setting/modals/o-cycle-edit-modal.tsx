@@ -40,6 +40,7 @@ type Props = {
   valueUnit?: string;
   /** Cycle pattern list from API wordingSelectCyclePatternList */
   cyclePatternList?: WordingSelectOption[];
+  pointType?: string;
 };
 
 /** Hour options 00-23 */
@@ -63,6 +64,7 @@ export const OCycleEditModal = ({
   actionOptions = [],
   valueUnit = "",
   cyclePatternList = [],
+  pointType,
 }: Props) => {
   const { t, i18n } = useTranslation(["surveillance-info-setting", "common"]);
 
@@ -85,7 +87,7 @@ export const OCycleEditModal = ({
   );
 
   const { control, handleSubmit, getValues, reset, trigger, formState } = useForm<CycleFormData>({
-    resolver: (...args) => zodResolver(cycleFormSchema(t))(...args),
+    resolver: (...args) => zodResolver(cycleFormSchema(t, pointType))(...args),
     defaultValues: baseDefaultValues,
   });
 

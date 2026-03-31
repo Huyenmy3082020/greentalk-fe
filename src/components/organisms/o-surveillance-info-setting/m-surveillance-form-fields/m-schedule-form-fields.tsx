@@ -59,7 +59,6 @@ export const MScheduleFormFields = ({
           value={field.value}
           onChange={field.onChange}
           classNames={{ wrapper: "w-full", label: "bg-white" }}
-          clearable
         />
       );
     }
@@ -73,7 +72,7 @@ export const MScheduleFormFields = ({
           aria-invalid={fieldState.invalid}
           classNames={{ wrapper: "flex-1", label: "bg-white" }}
         />
-        {valueUnit && <Body2 className="text-slate-600 pb-2.5 shrink-0">{valueUnit}</Body2>}
+        {valueUnit && <Body2 className="text-foreground pb-2.5 shrink-0">{valueUnit}</Body2>}
       </div>
     );
   };
@@ -91,7 +90,6 @@ export const MScheduleFormFields = ({
           value={field.value}
           onChange={field.onChange}
           classNames={{ wrapper: "w-full", label: "bg-white" }}
-          clearable
         />
       );
     }
@@ -105,7 +103,7 @@ export const MScheduleFormFields = ({
           aria-invalid={fieldState.invalid}
           classNames={{ wrapper: "flex-1", label: "bg-white" }}
         />
-        {valueUnit && <Body2 className="text-slate-600 pb-2.5 shrink-0">{valueUnit}</Body2>}
+        {valueUnit && <Body2 className="text-foreground pb-2.5 shrink-0">{valueUnit}</Body2>}
       </div>
     );
   };
@@ -148,7 +146,7 @@ export const MScheduleFormFields = ({
               classNames={{ wrapper: "flex-1", label: "bg-white" }}
               clearable
             />
-            <Body2 className="text-slate-600 pb-2.5 shrink-0">{t("panel.schedule.minute")}</Body2>
+            <Body2 className="text-foreground pb-2.5 shrink-0">{t("panel.schedule.minute")}</Body2>
           </div>
         )}
       />

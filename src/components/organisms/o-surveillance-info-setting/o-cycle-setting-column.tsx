@@ -75,6 +75,7 @@ export function getOCycleSettingTableColumn({
       cell: ({ row }) => {
         const { cyclePatternControlList } = row.original;
         const list = cyclePatternControlList || [];
+        console.log("list", list, row);
 
         return (
           <div className="flex flex-col gap-2 max-h-30 overflow-y-auto [ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
@@ -86,7 +87,8 @@ export function getOCycleSettingTableColumn({
                     id: `${row.original.id}-${index}`,
                     label: (
                       <Body2>
-                        {item.cyclePatternTime} {t("panel.cycle.monitoringTime")}
+                        {item.cyclePatternTime + " "} {t("panel.schedule.minute")}
+                        {/* {t("panel.cycle.monitoringTime")} */}
                       </Body2>
                     ),
                     children: [
@@ -111,7 +113,8 @@ export function getOCycleSettingTableColumn({
                         label: (
                           <Body2 className="text-slate-500">
                             {t("panel.schedule.continuousLimitTime")}:{" "}
-                            {item.limitTimeString || item.limitTime || EMPTY_DATA}
+                            {item.limitTimeString || item.limitTime || EMPTY_DATA}{" "}
+                            {t("panel.schedule.minute")}
                           </Body2>
                         ),
                       },

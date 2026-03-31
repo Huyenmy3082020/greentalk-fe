@@ -12,6 +12,7 @@ import {
   DO_ACTION_OPTIONS,
   isTimeOverlapping,
   normalizeEndTime,
+  buildSchedulePatternOptions,
 } from "./o-cycle-setting-utils";
 import { cycleFormSchema, type CycleFormData } from "./o-surveillance-info-setting-schema";
 
@@ -30,7 +31,7 @@ import { type CycleRow, type CycleStep, type WordingSelectOption, PointType } fr
 interface OCycleSettingPanelProps {
   pointType?: string;
   valueUnit?: string;
-  enumOptions?: { label: string; value: string }[];
+  enumOptions?: WordingSelectOption[];
   cyclePatternList?: WordingSelectOption[];
   selectedRow?: CycleRow | null;
 }
@@ -130,13 +131,18 @@ export const OCycleSettingPanel = ({
     return { label: val, value: val };
   });
 
+  const patternOptionsAoEnum = React.useMemo(
+    () => buildSchedulePatternOptions(enumOptions),
+    [enumOptions],
+  );
+
   const actionOptions = React.useMemo(() => {
     if (pointType === PointType.DO) return DO_ACTION_OPTIONS;
     if (pointType === PointType.AO_ENUM) {
-      return [{ label: EMPTY_DATA, value: EMPTY_DATA }, ...enumOptions];
+      return [{ label: EMPTY_DATA, value: EMPTY_DATA }, ...patternOptionsAoEnum];
     }
     return [];
-  }, [pointType, enumOptions]);
+  }, [pointType, patternOptionsAoEnum]);
 
   const patternSelectOptions = React.useMemo(
     () => buildCyclePatternOptions(cyclePatternList),
@@ -207,7 +213,9 @@ export const OCycleSettingPanel = ({
           <Body2 className="font-bold text-slate-700">{t("table.cycle.inTimeAction")}</Body2>
         ),
         cell: ({ getValue }) => (
-          <Body2 className="text-slate-800">{getValue<string>() || EMPTY_DATA}</Body2>
+          <Body2 className="text-slate-800">
+            {!isEmptyAction(getValue<string>()) ? getValue<string>() : EMPTY_DATA}
+          </Body2>
         ),
       },
       {
@@ -216,7 +224,9 @@ export const OCycleSettingPanel = ({
           <Body2 className="font-bold text-slate-700">{t("table.cycle.endTimeAction")}</Body2>
         ),
         cell: ({ getValue }) => (
-          <Body2 className="text-slate-800">{getValue<string>() || EMPTY_DATA}</Body2>
+          <Body2 className="text-slate-800">
+            {!isEmptyAction(getValue<string>()) ? getValue<string>() : EMPTY_DATA}
+          </Body2>
         ),
       },
       {
@@ -230,7 +240,7 @@ export const OCycleSettingPanel = ({
           const val = getValue<string>();
           return (
             <Body2 className="text-slate-800">
-              {isEmptyAction(val) ? `${val}${t("time.minute")}` : EMPTY_DATA}
+              {!isEmptyAction(val) ? `${val}${t("time.minute")}` : EMPTY_DATA}
             </Body2>
           );
         },
@@ -257,6 +267,11 @@ export const OCycleSettingPanel = ({
     const inAction = getValues("inTimeAction");
     const endAction = getValues("endTimeAction");
     const limitTime = getValues("continuousLimitTime");
+
+    if (isEmptyAction(inAction) && isEmptyAction(endAction)) {
+      notification.warning(t("validation.cycle.noActionSelected"));
+      return;
+    }
 
     setSteps((prev) =>
       prev.map((step) =>
@@ -320,7 +335,7 @@ export const OCycleSettingPanel = ({
       limitTimeString:
         s.continuousLimitTime === EMPTY_DATA || s.continuousLimitTime === ""
           ? EMPTY_DATA
-          : `${s.continuousLimitTime} minutes`,
+          : `${s.continuousLimitTime} ${t("panel.schedule.minute")}`,
     }));
 
     if (selectedRow) {
@@ -345,7 +360,7 @@ export const OCycleSettingPanel = ({
       };
       addRow(row);
       // reset(defaultEmptyValues);
-      setSteps([]);
+      // setSteps([]);
     }
   };
 
@@ -383,7 +398,7 @@ export const OCycleSettingPanel = ({
                     label={t("time.hour")}
                     options={hourOptions}
                     classNames={{ wrapper: "flex-1", label: "bg-white" }}
-                    placeholder="-"
+                    placeholder={EMPTY_DATA}
                   />
                 )}
               />
@@ -396,7 +411,7 @@ export const OCycleSettingPanel = ({
                     label={t("time.minute")}
                     options={minuteOptions}
                     classNames={{ wrapper: "flex-1", label: "bg-white" }}
-                    placeholder="-"
+                    placeholder={EMPTY_DATA}
                   />
                 )}
               />
@@ -414,7 +429,7 @@ export const OCycleSettingPanel = ({
                     label={t("time.hour")}
                     options={hourOptions}
                     classNames={{ wrapper: "flex-1", label: "bg-white" }}
-                    placeholder="-"
+                    placeholder={EMPTY_DATA}
                   />
                 )}
               />
@@ -427,7 +442,7 @@ export const OCycleSettingPanel = ({
                     label={t("time.minute")}
                     options={minuteOptions}
                     classNames={{ wrapper: "flex-1", label: "bg-white" }}
-                    placeholder="-"
+                    placeholder={EMPTY_DATA}
                   />
                 )}
               />
@@ -476,44 +491,46 @@ export const OCycleSettingPanel = ({
           />
         </div>
 
-        <MCycleFormFields
-          control={control}
-          actionOptions={actionOptions}
-          isSelectControl={isSelectControl}
-          valueUnit={valueUnit}
-          idPrefix="modal-cycle-"
-        />
+        <div className="bg-white p-4 rounded-xl">
+          <MCycleFormFields
+            control={control}
+            actionOptions={actionOptions}
+            isSelectControl={isSelectControl}
+            valueUnit={valueUnit}
+            idPrefix="modal-cycle-"
+          />
 
-        <div className="flex justify-end gap-x-3 mt-2">
-          {selectedRow && (
+          <div className="flex justify-end gap-x-3 pt-4 mt-2">
+            {selectedRow && (
+              <AButton
+                variant="outline"
+                className="min-w-[100px]"
+                onClick={() => {
+                  clearSelection();
+                  reset(defaultEmptyValues);
+                  setSteps([]);
+                }}
+                type="button"
+              >
+                {t("button.cancel")}
+              </AButton>
+            )}
             <AButton
               variant="outline"
-              className="min-w-[100px]"
-              onClick={() => {
-                clearSelection();
-                reset(defaultEmptyValues);
-                setSteps([]);
-              }}
+              className="border-primary text-primary hover:bg-primary/5 min-w-[100px]"
+              onClick={onSet}
               type="button"
             >
-              {t("button.cancel")}
+              {t("button.setting")}
             </AButton>
-          )}
-          <AButton
-            variant="outline"
-            className="border-primary text-primary hover:bg-primary/5 min-w-[100px]"
-            onClick={onSet}
-            type="button"
-          >
-            {t("button.setting")}
-          </AButton>
-          <AButton
-            className="bg-primary hover:bg-primary/80 text-white min-w-[100px]"
-            onClick={handlePreSubmit}
-            type="button"
-          >
-            {selectedRow ? t("button.update") : t("button.add")}
-          </AButton>
+            <AButton
+              className="bg-primary hover:bg-primary/80 text-white min-w-[100px]"
+              onClick={handlePreSubmit}
+              type="button"
+            >
+              {selectedRow ? t("button.update") : t("button.add")}
+            </AButton>
+          </div>
         </div>
       </div>
     </div>
