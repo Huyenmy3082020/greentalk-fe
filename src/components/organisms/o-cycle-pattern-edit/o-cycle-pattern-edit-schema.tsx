@@ -27,6 +27,7 @@ export const cyclePatternEditSchema = (t: TFunction) =>
       .refine((val) => !PROHIBITED_CHARS_REGEX.test(val), {
         message: t("validation.noteInvalidChars"),
       })
+      .refine((val) => val.split("\n").length <= 10, t("validation.noteMaxRow"))
       .optional(),
 
     cycleSurveillanceTimes: z

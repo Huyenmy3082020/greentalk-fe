@@ -81,7 +81,7 @@
     },
     "control": {
       "root": "Control",
-      "settings": "Control settings",
+      "settings": "Control Settings",
       "settingsPopup": "Individual Control Settings"
     },
     "solarViewR": {
@@ -159,7 +159,7 @@
     },
     "control": {
       "root": "Control",
-      "settings": "Surveillance Control"
+      "settings": "Control Settings"
     },
     "solarViewR": {
       "root": "SolarView®",

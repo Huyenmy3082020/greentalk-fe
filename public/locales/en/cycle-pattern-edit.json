@@ -42,6 +42,7 @@
     "nameRequired": "Cycle pattern name is required",
     "noteMaxLength": "Cycle pattern description must be 50 characters or less",
     "noteInvalidChars": "Cycle pattern description contains prohibited characters",
+    "noteMaxRow": "The cycle pattern description exceeds 10 lines.",
     "totalTimeInvalid": "Total surveillance time must be 30 or 60 minutes"
   }
 }
