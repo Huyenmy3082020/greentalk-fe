@@ -15,6 +15,7 @@ import {
   isTimeOverlapping,
   normalizeEndTime,
 } from "@/components/organisms/o-surveillance-info-setting/o-cycle-setting-utils";
+import { EMPTY_DATA } from "@/lib/constants";
 import { notification } from "@/lib/notification";
 import { useSurveillanceInfoSettingStore } from "@/stores/surveillance-info-setting.store";
 
@@ -59,7 +60,7 @@ export const OScheduleEditModal = ({
       endMinute: "00",
       inTimeAction: "",
       endTimeAction: "",
-      continuousLimitTime: "-",
+      continuousLimitTime: EMPTY_DATA,
       ...defaultValues,
       endHour: (defaultValues?.endHour === "24" ? "00" : defaultValues?.endHour || "00") as string,
     }),
@@ -68,7 +69,7 @@ export const OScheduleEditModal = ({
 
   const { control, handleSubmit, reset, trigger, formState, getValues } = useForm<ScheduleFormData>(
     {
-      resolver: (...args) => zodResolver(scheduleFormSchema(t))(...args),
+      resolver: (...args) => zodResolver(scheduleFormSchema(t, pointType))(...args),
       defaultValues: baseDefaultValues,
     },
   );

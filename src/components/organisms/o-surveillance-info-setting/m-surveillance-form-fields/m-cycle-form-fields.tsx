@@ -58,7 +58,6 @@ export const MCycleFormFields = ({
                 value={field.value}
                 onChange={field.onChange}
                 options={actionOptions}
-                clearable
               />
             ) : (
               <div className="flex items-end gap-x-2">
@@ -71,7 +70,9 @@ export const MCycleFormFields = ({
                   aria-invalid={fieldState.invalid}
                   classNames={{ wrapper: "flex-1" }}
                 />
-                {valueUnit && <Body2 className="text-slate-600 pb-2.5 shrink-0">{valueUnit}</Body2>}
+                {valueUnit && (
+                  <Body2 className="text-foreground pb-2.5 shrink-0">{valueUnit}</Body2>
+                )}
               </div>
             )}
             {fieldState.invalid && <AFieldError errors={[fieldState.error]} />}
@@ -93,7 +94,6 @@ export const MCycleFormFields = ({
                 value={field.value}
                 onChange={field.onChange}
                 options={actionOptions}
-                clearable
               />
             ) : (
               <div className="flex items-end gap-x-2">
@@ -106,7 +106,9 @@ export const MCycleFormFields = ({
                   aria-invalid={fieldState.invalid}
                   classNames={{ wrapper: "flex-1" }}
                 />
-                {valueUnit && <Body2 className="text-slate-600 pb-2.5 shrink-0">{valueUnit}</Body2>}
+                {valueUnit && (
+                  <Body2 className="text-foreground pb-2.5 shrink-0">{valueUnit}</Body2>
+                )}
               </div>
             )}
             {fieldState.invalid && <AFieldError errors={[fieldState.error]} />}
@@ -130,7 +132,9 @@ export const MCycleFormFields = ({
                 options={LIMIT_TIME_OPTIONS}
                 classNames={{ wrapper: "flex-1" }}
               />
-              <Body2 className="text-slate-600 pb-2.5 shrink-0">{t("panel.schedule.minute")}</Body2>
+              <Body2 className="text-foreground pb-2.5 shrink-0">
+                {t("panel.schedule.minute")}
+              </Body2>
             </div>
             {fieldState.invalid && <AFieldError errors={[fieldState.error]} />}
           </AField>

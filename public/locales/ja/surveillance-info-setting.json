@@ -159,7 +159,8 @@
     "cycle": {
       "patternRequired": "サイクルパターンを選択してください",
       "noStepSelected": "制御サイクルパターンが選択されていません。",
-      "atLeastOneActionSubtable": "時刻内制御か終了制御のどちらかを入力してください。",
+      "atLeastOneActionSubtable": "時刻内制御か終了時刻のどちらかを入力してください。",
+      "noActionSelected": "時刻内制御か終了時制御のどちらかを入力してください。",
       "atLeastOneActionSubtableDetail": "{{order}} 時間={{time}}分",
       "minuteRequired": "分を選択してください"
     },

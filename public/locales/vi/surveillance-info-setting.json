@@ -56,8 +56,8 @@
       "lowerLimitRestore": "Giá trị phục hồi ngưỡng dưới"
     },
     "schedule": {
-      "inTimeAction": "Điều khiển trong thời gian",
-      "endTimeAction": "Điều khiển khi kết thúc",
+      "inTimeAction": "Điều khiển \n trong thời gian",
+      "endTimeAction": "Điều khiển \n khi kết thúc",
       "limitTime": "Thời gian giới hạn"
     },
     "cycle": {
@@ -112,7 +112,7 @@
       "title": "Cài đặt giám sát lịch trình",
       "inTimeAction": "Điều khiển trong thời gian",
       "endTimeAction": "Điều khiển khi kết thúc",
-      "continuousLimitTime": "Thời gian giới hạn điều khiển liên tục",
+      "continuousLimitTime": "Thời gian giới hạn \n điều khiển liên tục",
       "minute": "phút",
       "controlCycle": "Chu kỳ điều khiển"
     },
@@ -160,6 +160,7 @@
       "patternRequired": "Vui lòng chọn mẫu chu kỳ",
       "noStepSelected": "Chưa chọn dòng mẫu chu kỳ điều khiển.",
       "atLeastOneActionSubtable": "Vui lòng nhập điều khiển trong thời gian hoặc điều khiển kết thúc.",
+      "noActionSelected": "Vui lòng nhập điều khiển trong thời gian hoặc điều khiển kết thúc.",
       "atLeastOneActionSubtableDetail": "{{order}} Thời gian={{time}}phút",
       "minuteRequired": "Vui lòng chọn phút"
     },

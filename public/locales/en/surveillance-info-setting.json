@@ -56,8 +56,8 @@
       "lowerLimitRestore": "Lower Limit Recovery Value"
     },
     "schedule": {
-      "inTimeAction": "In-Time Control",
-      "endTimeAction": "End-Time Control",
+      "inTimeAction": "In-Time \nControl",
+      "endTimeAction": "End-Time \nControl",
       "limitTime": "Limit Time"
     },
     "cycle": {
@@ -160,6 +160,7 @@
       "patternRequired": "Please select cycle pattern",
       "noStepSelected": "Control cycle pattern is not selected.",
       "atLeastOneActionSubtable": "Please enter either in-time control or end-time control.",
+      "noActionSelected": "Please enter either in-time control or end-time control.",
       "atLeastOneActionSubtableDetail": "{{order}} Time={{time}}min",
       "minuteRequired": "Please select minutes"
     },

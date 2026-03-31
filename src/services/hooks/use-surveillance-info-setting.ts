@@ -20,6 +20,7 @@ export const useSurveillanceInfoSettingQuery = (params: GetInfoSettingParams) =>
     queryKey: QUERY_KEYS.SURVEILLANCE_INFO_SETTING.get(apiParams),
     queryFn: async () => surveillanceInfoSettingService.getInfoSetting(apiParams),
     enabled: !!params.pointId,
+    staleTime: 0,
     refetchOnMount: true,
   });
 };

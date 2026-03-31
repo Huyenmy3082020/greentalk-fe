@@ -105,7 +105,7 @@ export function getOScheduleSettingTableColumn({
       size: 120,
       minSize: 120,
       header: () => (
-        <Body2 className="font-bold text-slate-700">
+        <Body2 className="font-bold text-slate-700 whitespace-pre-line leading-tight">
           {t("panel.schedule.continuousLimitTime")}
         </Body2>
       ),
@@ -113,10 +113,10 @@ export function getOScheduleSettingTableColumn({
         const value = row.original.continuousLimitTime;
         return (
           <Body2 className="text-slate-800">
-            {value && value !== EMPTY_DATA
+            {value && value !== EMPTY_DATA && value !== "-"
               ? pointType === PointType.DO
-                ? value
-                : `${value}${t("panel.schedule.minute")}`
+                ? `${value} ${t("panel.schedule.minute")}`
+                : `${value} ${t("panel.schedule.minute")}`
               : EMPTY_DATA}
           </Body2>
         );

@@ -3,10 +3,6 @@
 import React, { useCallback, useEffect, useMemo, useState } from "react";
 import { useShallow } from "zustand/shallow";
 
-// Mock data kept for reference/fallback — uncomment to use
-// import { generateMockSeriesData, MOCK_DATA_CARDS } from "./mock";
-// import { SERIES_COLORS } from "./mock";
-
 import { getFavoritePoints } from "@/components/molecules/m-popup/m-point-select-popup";
 import { getRoundedTime30 } from "@/components/organisms/o-demand-graph/demand-helper";
 import {
@@ -18,6 +14,7 @@ import {
   type TrendTimeMode,
 } from "@/components/organisms/o-trend-graph";
 import { DEMAND_POINT_SELECTED_COLORS } from "@/lib/configs";
+import { handleError } from "@/lib/error-handler";
 import { useDemandPointsSelectQuery } from "@/services/hooks";
 import { usePointGroupQuery } from "@/services/hooks/use-point-group";
 import { useTrendGraphQuery } from "@/services/hooks/use-trend-graph";
@@ -103,7 +100,12 @@ export default function TrendGraphPage() {
     displayMethod === "pointGroup" ? "" : activePoints.map((p) => p.pointId).join(", ");
   const queryDatetime = timeMode === "past" && selectedTime ? selectedTime : "";
 
-  const { data: trendData, refetch } = useTrendGraphQuery(
+  const {
+    data: trendData,
+    refetch,
+    error,
+    isError,
+  } = useTrendGraphQuery(
     currentTime,
     {
       pointIdList,
@@ -115,6 +117,12 @@ export default function TrendGraphPage() {
       enabled: isDataReady,
     },
   );
+
+  useEffect(() => {
+    if (isError && error) {
+      handleError(error, true);
+    }
+  }, [isError, error]);
 
   const timeOptions = useMemo(
     () =>

@@ -203,10 +203,10 @@ const createClockOptions = (
             const d = row as DemandRow;
             contentHtml = `
               ${buildRow(String(t("table.demand.targetValue")), formatVal(d.targetValue))}
-              ${buildRow(String(t("table.demand.noteLight")), `${formatVal(d.noteLightTrigger)}/${formatVal(d.noteLightRestore)}`)}
-              ${buildRow(String(t("table.demand.noteHeavy")), `${formatVal(d.noteHeavyTrigger)}/${formatVal(d.noteHeavyRestore)}`)}
-              ${buildRow(String(t("table.demand.alertLight")), `${formatVal(d.alertLightTrigger)}/${formatVal(d.alertLightRestore)}`)}
-              ${buildRow(String(t("table.demand.alertHeavy")), `${formatVal(d.alertHeavyTrigger)}/${formatVal(d.alertHeavyRestore)}`)}
+              ${buildRow(String(`${t("table.demand.noteLight")} ${t("table.demand.triggerRestoreValue").toLowerCase()}`), `${formatVal(d.noteLightTrigger)}/${formatVal(d.noteLightRestore)}`)}
+              ${buildRow(String(`${t("table.demand.noteHeavy")} ${t("table.demand.triggerRestoreValue").toLowerCase()}`), `${formatVal(d.noteHeavyTrigger)}/${formatVal(d.noteHeavyRestore)}`)}
+              ${buildRow(String(`${t("table.demand.alertLight")} ${t("table.demand.triggerRestoreValue").toLowerCase()}`), `${formatVal(d.alertLightTrigger)}/${formatVal(d.alertLightRestore)}`)}
+              ${buildRow(String(`${t("table.demand.alertHeavy")} ${t("table.demand.triggerRestoreValue").toLowerCase()}`), `${formatVal(d.alertHeavyTrigger)}/${formatVal(d.alertHeavyRestore)}`)}
             `;
           } else if (pt === SurveillancePointType.ANALOG) {
             const d = row as AnalogRow;
