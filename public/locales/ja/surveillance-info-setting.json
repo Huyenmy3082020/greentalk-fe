@@ -125,6 +125,7 @@
     }
   },
   "validation": {
+    "generalInformation": "無効な情報",
     "numericFormat": "値は整数部9桁以下、小数部4桁以下の数字で入力して下さい。",
     "message": {
       "maxLength": "{{max}}文字以上入力しないでください。",
@@ -170,8 +171,12 @@
     "noMonitoringSettingsSelected": "監視設定が選択されていません。",
     "multipleMonitoringSettingsSelected": "複数の監視設定を同時に変更することは出来ません。",
     "submit": {
-      "demandMessageRequired": "メッセージを入力してください",
-      "analogMessageRequired": "メッセージを入力してください"
+      "demandMessageRequiredNoteLight": "軽注意報発生時メッセージを入力してください",
+      "demandMessageRequiredNoteHeavy": "重注意報発生時メッセージを入力してください",
+      "demandMessageRequiredAlertLight": "軽警報発生時メッセージを入力してください",
+      "demandMessageRequiredAlertHeavy": "重警報発生時メッセージを入力してください",
+      "analogMessageRequiredUpper": "上限発生時メッセージを入力してください",
+      "analogMessageRequiredLower": "下限発生時メッセージを入力してください"
     }
   },
   "save": {

@@ -34,12 +34,14 @@ interface ODemandSettingPanelProps {
   valueUnit?: string;
   selectedRow?: DemandRow | null;
   initialMessages?: DemandInitialMessages;
+  externalErrors?: Record<string, string>;
 }
 
 export const ODemandSettingPanel = ({
   valueUnit = "",
   selectedRow,
   initialMessages,
+  externalErrors,
 }: ODemandSettingPanelProps) => {
   const { t, i18n } = useTranslation(["surveillance-info-setting", "common", "point-group"]);
   const addRow = useSurveillanceInfoSettingStore((s) => s.addRow);
@@ -75,11 +77,19 @@ export const ODemandSettingPanel = ({
     alertHeavyMessage: initialMessages?.alertHeavyMessage ?? "",
   };
 
-  const { control, reset, trigger, formState, getValues } = useForm<DemandFormData>({
+  const { control, reset, trigger, formState, getValues, setError } = useForm<DemandFormData>({
     mode: "onChange",
     resolver: (...args) => zodResolver(demandFormSchema(t))(...args),
     defaultValues: defaultEmptyValues,
   });
+
+  useEffect(() => {
+    if (externalErrors && Object.keys(externalErrors).length > 0) {
+      Object.entries(externalErrors).forEach(([field, msg]) => {
+        setError(field as keyof DemandFormData, { type: "server", message: msg });
+      });
+    }
+  }, [externalErrors, setError]);
 
   const prevLangRef = React.useRef(i18n.language);
   /** Re-validate only fields that already have errors when user switches language */

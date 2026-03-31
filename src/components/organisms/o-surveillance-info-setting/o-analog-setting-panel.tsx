@@ -27,9 +27,14 @@ interface AnalogInitialMessages {
 interface OAnalogSettingPanelProps {
   selectedRow?: AnalogRow | null;
   initialMessages?: AnalogInitialMessages;
+  externalErrors?: Record<string, string>;
 }
 
-export const OAnalogSettingPanel = ({ selectedRow, initialMessages }: OAnalogSettingPanelProps) => {
+export const OAnalogSettingPanel = ({
+  selectedRow,
+  initialMessages,
+  externalErrors,
+}: OAnalogSettingPanelProps) => {
   const { t, i18n } = useTranslation("surveillance-info-setting");
   const addRow = useSurveillanceInfoSettingStore((s) => s.addRow);
   const updateRow = useSurveillanceInfoSettingStore((s) => s.updateRow);
@@ -49,11 +54,19 @@ export const OAnalogSettingPanel = ({ selectedRow, initialMessages }: OAnalogSet
     lowerLimitMessage: initialMessages?.lowerLimitMessage ?? "",
   };
 
-  const { control, reset, trigger, formState, getValues } = useForm<AnalogFormData>({
+  const { control, reset, trigger, formState, getValues, setError } = useForm<AnalogFormData>({
     mode: "onChange",
     resolver: (...args) => zodResolver(analogFormSchema(t))(...args),
     defaultValues: defaultEmptyValues,
   });
+
+  useEffect(() => {
+    if (externalErrors && Object.keys(externalErrors).length > 0) {
+      Object.entries(externalErrors).forEach(([field, msg]) => {
+        setError(field as keyof AnalogFormData, { type: "server", message: msg });
+      });
+    }
+  }, [externalErrors, setError]);
 
   const prevLangRef = useRef(i18n.language);
   /** Re-validate only fields that already have errors when user switches language */

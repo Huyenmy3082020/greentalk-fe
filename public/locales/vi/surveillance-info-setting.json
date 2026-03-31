@@ -125,6 +125,7 @@
     }
   },
   "validation": {
+    "generalInformation": "Thông tin không hợp lệ",
     "numericFormat": "Vui lòng nhập giá trị với phần nguyên tối đa 9 chữ số và phần thập phân tối đa 4 chữ số",
     "message": {
       "maxLength": "Vui lòng không nhập quá {{max}} ký tự",
@@ -170,8 +171,12 @@
     "noMonitoringSettingsSelected": "Không có cài đặt giám sát nào được chọn.",
     "multipleMonitoringSettingsSelected": "Không thể chỉnh sửa nhiều cài đặt giám sát cùng lúc.",
     "submit": {
-      "demandMessageRequired": "Vui lòng nhập tin nhắn chú ý/cảnh báo",
-      "analogMessageRequired": "Vui lòng nhập tin nhắn giới hạn trên/dưới"
+      "demandMessageRequiredNoteLight": "Vui lòng nhập thông báo khi xảy ra cảnh báo Chú ý",
+      "demandMessageRequiredNoteHeavy": "Vui lòng nhập thông báo khi xảy ra cảnh báo Cần lưu ý",
+      "demandMessageRequiredAlertLight": "Vui lòng nhập thông báo khi xảy ra cảnh báo nhẹ",
+      "demandMessageRequiredAlertHeavy": "Vui lòng nhập thông báo khi xảy ra cảnh báo nghiêm trọng",
+      "analogMessageRequiredUpper": "Vui lòng nhập thông báo khi vượt ngưỡng trên",
+      "analogMessageRequiredLower": "Vui lòng nhập thông báo khi vượt ngưỡng dưới"
     }
   },
   "save": {

@@ -46,7 +46,7 @@ export const useDemandTimeQuery = (
       const resolvedFilter = {
         ...filter,
         datetime:
-          filter.datetime || filter.typeGraph === 1
+          !filter.datetime && filter.typeGraph === 1
             ? formatDateTime(fallbackDatetime, "API_WITH_TIME")
             : formatDateTime(new Date().toISOString(), "DISPLAY_WITH_TIME"),
       };
