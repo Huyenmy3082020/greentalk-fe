@@ -51,7 +51,7 @@ export function isCommError(rawValue: PcsRawValue): boolean {
 }
 
 /**
- Chuyển rawValue → chuỗi HEX 4 
+ Chuyển rawValue → chuỗi HEX 4
  */
 export function toHex4(rawValue: PcsRawValue): string {
   const num = Math.floor(parseFloat(String(rawValue)));

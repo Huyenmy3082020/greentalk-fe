@@ -24,31 +24,33 @@ export default function OPcsBitCell({ bitIndex, point, bits, onHover, onLeave }:
   const canHover = !isGray;
 
   const renderColor = () => {
+    const normal = `${colorPCSStatus.normal.background} hover:${colorPCSStatus.normal.background}/80`;
+    const alert = `${colorPCSStatus.alert.background} hover:${colorPCSStatus.alert.background}/80`;
+    const blue = `${colorPCSStatus.blue.background} hover:${colorPCSStatus.blue.background}/80`;
+    const white = "bg-white hover:bg-gray-100";
     // không có định nghĩa
-    if (!defined) return colorPCSStatus.normal.background;
+    if (!defined) return normal;
 
     // BIT = 1
 
     if (isOnBit) {
-      if (errorFlg === "1") return colorPCSStatus.alert.background; //  vàng
-      if (errorFlg === "0") return colorPCSStatus.blue.background; //  xanh
-      return colorPCSStatus.normal.background; //  xám (null)
+      if (errorFlg === "1") return alert; //  vàng
+      if (errorFlg === "0") return blue; //  xanh
+      return normal; //  xám (null)
     }
 
     // BIT = 0
 
     if (!isOnBit) {
-      return defined ? "bg-white" : colorPCSStatus.normal.background;
+      return defined ? white : normal;
     }
-    return colorPCSStatus.normal.background; // fallback
+    return normal; // fallback
   };
+
+  const background = renderColor();
   return (
     <div
-      title={canHover ? errorName : undefined}
-      className={cn(
-        "min-w-6 min-h-8 border-gray-300 cursor-pointer rounded border ",
-        renderColor(),
-      )}
+      className={cn("min-w-6 min-h-8 border-gray-300 cursor-pointer rounded border ", background)}
       onMouseEnter={() => {
         if (canHover) onHover?.({ name: errorName, colorBg: renderColor() });
       }}
