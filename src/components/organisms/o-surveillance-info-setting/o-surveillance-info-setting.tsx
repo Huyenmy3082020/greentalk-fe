@@ -13,7 +13,7 @@ import { cn } from "@/lib/utils";
 import { usePageHeader } from "@/providers/page-header";
 import { useSurveillanceInfoSettingQuery } from "@/services/hooks/use-surveillance-info-setting";
 
-const formatDateText = (dateStr?: string) => {
+const formatDateText = (dateStr?: string | null) => {
   if (!dateStr) return "";
   const parts = dateStr.split("-");
   if (parts.length >= 3) {
@@ -38,8 +38,18 @@ function SurveillanceInfoSettingHeader({ queryParams }: { queryParams: GetInfoSe
     const endDateParams =
       queryParams.endMM && queryParams.endDD ? `${queryParams.endMM}-${queryParams.endDD}` : "";
 
-    const safeStart = data.startDate ? formatDateText(data.startDate) : startDateParams;
-    const safeEnd = data.endDate ? formatDateText(data.endDate) : endDateParams;
+    const isNormal = queryParams.periodSurveillanceType === "1";
+
+    const safeStart = isNormal
+      ? formatDateText(data.startDate) || startDateParams
+      : data.startDate
+        ? formatDateText(data.startDate) + queryParams.year
+        : startDateParams + queryParams.year;
+    const safeEnd = isNormal
+      ? queryParams.year
+      : data.endDate
+        ? formatDateText(data.endDate)
+        : endDateParams;
 
     const dateRangeText = safeStart && safeEnd ? `${safeStart}~${safeEnd}` : safeStart || safeEnd;
 
