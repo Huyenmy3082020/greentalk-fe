@@ -11,8 +11,12 @@
   "pointSettingSize": "Point Setting Amount",
   "deviceRegistrationCount": "Number of registered devices",
   "maxDeviceRegistrationError": "Cannot register any more devices.",
+  "ctSetting": "Rated",
   "deviceDeleteRestrictedDialog": {
     "description": "Please unregister the child device before attempting to delete it again."
+  },
+  "notification": {
+    "noSettingsToSave": "Setting items is required"
   },
   "form": {
     "deviceRegistration": "Device Registration",
@@ -26,6 +30,7 @@
     "samplingTime": "Sampling Time",
     "requestInterval": "Request Interval (min)",
     "startingMinute": "Starting Minute",
+    "bulkDevice": "Next",
     "startingSecond": "Starting Second",
     "backToList": "Back To List",
     "register": "Register",
@@ -40,7 +45,9 @@
       "settingRequired": " is required.",
       "settingInvalidFormat": " has an invalid format.",
       "settingMax": " must not exceed 36 characters",
-      "settingMustBeNumber": "must be a number"
+      "settingMustBeNumber": "must be a number",
+      "serialNumberMaxLength": "Serial Number must not exceed 50 characters.",
+      "serialNumberInvalid": "Serial Number contains invalid characters"
     }
   }
 }

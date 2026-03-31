@@ -60,6 +60,8 @@ export const ODeviceEditForm = () => {
       <ODeviceEditActions
         t={hook.t}
         handleSubmit={hook.handleSubmit}
+        handleNavigatorBulkDevice={hook.handleNavigatorBulkDevice}
+        diid={hook.diid}
         handleBackToList={hook.handleBackToList}
         isSaving={hook.isSaving}
         isEditMode={hook.isEditMode}

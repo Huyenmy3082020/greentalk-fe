@@ -1,3 +1,4 @@
+import React, { useState } from "react";
 import { Controller, type UseFormReturn } from "react-hook-form";
 
 import type { DeviceEditFormData } from "./o-device-edit-schema";
@@ -10,22 +11,41 @@ export const OSettingInputField = ({
   setting,
   form,
   t,
+  resetKey,
 }: {
   setting: Partial<DeviceSettingItem>;
   form: UseFormReturn<DeviceEditFormData>;
   t: (key: string) => string;
+  resetKey?: string | number;
 }) => {
+  const [isClearedByReset, setIsClearedByReset] = useState(false);
+
+  React.useEffect(() => {
+    setIsClearedByReset(true);
+  }, [resetKey]);
+
   return (
     <Controller
       name={`settings.${String(setting.devicePropertyId)}`}
       control={form.control}
       defaultValue={setting.devicePropertyValue ?? ""}
       render={({ field }) => {
-        const value = field.value;
-        const isDirty = form.formState.dirtyFields?.settings?.[String(setting.devicePropertyId)];
+        const value = field.value ?? "";
+        const fieldKey = String(setting.devicePropertyId);
+
+        const isDirty = form.formState.dirtyFields?.settings?.[fieldKey];
+        const isSubmitted = form.formState.isSubmitted || form.formState.submitCount > 0;
+
+        const shouldShowError = !isClearedByReset && (isDirty || isSubmitted);
+
+        const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+          setIsClearedByReset(false);
+          field.onChange(e);
+        };
+
         let error = "";
 
-        if (isDirty) {
+        if (shouldShowError) {
           if (!value || value.trim() === "") {
             error = `${setting.devicePropertyName} ${t("form.validation.settingRequired")}`;
           } else if (value.length > 36) {
@@ -37,10 +57,13 @@ export const OSettingInputField = ({
             }
           }
         }
+
         return (
           <AField data-invalid={!!error}>
             <AInput
               {...field}
+              value={value}
+              onChange={handleChange}
               id={`setting-${setting.devicePropertyId}`}
               name={`setting-${setting.devicePropertyId}`}
               label={`${setting.devicePropertyId} . ${setting.devicePropertyName}`}

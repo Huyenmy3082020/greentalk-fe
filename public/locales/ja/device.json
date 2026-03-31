@@ -11,8 +11,12 @@
   "pointSettingSize": "ポイント設定数",
   "deviceRegistrationCount": "デバイス登録数",
   "maxDeviceRegistrationError": "これ以上登録できません。",
+  "ctSetting": "定格",
   "deviceDeleteRestrictedDialog": {
     "description": "子デバイス登録を解除してから再度削除してください。"
+  },
+  "notification": {
+    "noSettingsToSave": "設定項目は必須項目です。"
   },
   "form": {
     "deviceRegistration": "デバイス登録",
@@ -25,6 +29,7 @@
     "ctSetting": "CT設定",
     "samplingTime": "サンプリング時間",
     "requestInterval": "要求間隔（分）",
+    "bulkDevice": "次へ",
     "startingMinute": "起点時刻（分）",
     "startingSecond": "起点時刻（秒）",
     "backToList": "一覧へ戻る",
@@ -32,15 +37,17 @@
     "update": "更新",
     "validation": {
       "deviceNameRequired": "デバイス名称は必須です。",
-      "deviceNameMaxLength": "デバイス名称は20文字以内で入力してください。",
-      "deviceNameProhibitedChars": "デバイス名称に禁則文字を含んでいます。",
+      "deviceNameMaxLength": " デバイス名称の長さが最大値20を超えています。",
+      "deviceNameProhibitedChars": "デバイス名称に禁則文字が入力されています。",
       "makerRequired": "メーカーは必須です。",
       "deviceTypeRequired": "デバイスタイプは必須です。",
       "deviceInfoRequired": "製品名は必須です。",
       "settingRequired": " は必須項目です。",
       "settingInvalidFormat": " の形式が正しくありません。",
-      "settingMax": " の形式が正しくありません。",
-      "settingMustBeNumber": " 数字で入力してください"
+      "settingMax": " の長さが最大値36を超えています。",
+      "settingMustBeNumber": " 数字で入力してください",
+      "serialNumberMaxLength": "シリアル番号の長さが最大値50を超えています。",
+      "serialNumberInvalid": "シリアル番号に禁則文字が入力されています。"
     }
   }
 }
