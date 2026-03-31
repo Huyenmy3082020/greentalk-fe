@@ -13,7 +13,7 @@ import {
 import { cycleFormSchema, type CycleFormData } from "../o-surveillance-info-setting-schema";
 
 import type { ASelectOption } from "@/components/atoms/a-select/a-select.types";
-import type { CycleStep, WordingSelectOption } from "@/types";
+import type { CyclePatternControl, CycleRow, CycleStep, WordingSelectOption } from "@/types";
 
 import { AButton } from "@/components/atoms/a-button";
 import { ADialog } from "@/components/atoms/a-dialog";
@@ -23,6 +23,7 @@ import { ATable } from "@/components/atoms/a-table";
 import { Body2, Subtitle1 } from "@/components/atoms/a-typography";
 import { MCycleFormFields } from "@/components/organisms/o-surveillance-info-setting/m-surveillance-form-fields";
 import { Checkbox } from "@/components/ui/checkbox";
+import { EMPTY_DATA } from "@/lib/constants";
 import { notification } from "@/lib/notification";
 import { cn } from "@/lib/utils";
 import { useSurveillanceInfoSettingStore } from "@/stores/surveillance-info-setting.store";
@@ -116,19 +117,44 @@ export const OCycleEditModal = ({
     [cyclePatternList],
   );
 
+  const isEmptyAction = (val?: string) => !val || val === EMPTY_DATA || val === "-";
+
   /**
    * When pattern changes, parse selectValue CSV into sub-table rows.
-   * No API call needed — data is already in cyclePatternList.
+   * If the selected pattern matches the default pattern from an existing row,
+   * restore the customized control values from defaultValues.
    */
   const selectedPatternId = useWatch({ control, name: "cyclePatternId" });
   React.useEffect(() => {
     if (selectedPatternId) {
-      const parsed = getCycleStepsByPatternId(cyclePatternList, selectedPatternId);
+      let parsed = getCycleStepsByPatternId(cyclePatternList, selectedPatternId);
+
+      const existingControls = (defaultValues as Partial<CycleRow>)?.cyclePatternControlList;
+
+      if (
+        String(defaultValues?.cyclePatternId) === String(selectedPatternId) &&
+        existingControls &&
+        existingControls.length > 0
+      ) {
+        parsed = parsed.map((step) => {
+          const custom = existingControls.find((c) => String(c.orderId) === String(step.order));
+          if (custom) {
+            return {
+              ...step,
+              inTimeAction: custom.controlFor || EMPTY_DATA,
+              endTimeAction: custom.controlEnd || EMPTY_DATA,
+              continuousLimitTime: custom.limitTime || EMPTY_DATA,
+            };
+          }
+          return step;
+        });
+      }
+
       setSteps(parsed);
     } else {
       setSteps([]);
     }
-  }, [selectedPatternId, cyclePatternList]);
+  }, [selectedPatternId, cyclePatternList, defaultValues]);
 
   /** Sub-table column definitions */
   const subTableColumns = React.useMemo<ColumnDef<CycleStep>[]>(
@@ -211,11 +237,19 @@ export const OCycleEditModal = ({
    */
   const onSet = () => {
     const selectedIds = subTable.getSelectedRowModel().rows.map((r) => r.original.id);
-    if (selectedIds.length === 0) return;
+    if (selectedIds.length === 0) {
+      notification.warning(t("validation.cycle.noStepSelected"));
+      return;
+    }
 
     const inAction = getValues("inTimeAction");
     const endAction = getValues("endTimeAction");
     const limitTime = getValues("continuousLimitTime");
+
+    if (isEmptyAction(inAction) && isEmptyAction(endAction)) {
+      notification.warning(t("validation.cycle.noActionSelected"));
+      return;
+    }
 
     setSteps((prev) =>
       prev.map((step) =>
@@ -237,7 +271,19 @@ export const OCycleEditModal = ({
   );
 
   const onSubmit = (data: CycleFormData) => {
-    onSave(data);
+    const cyclePatternControlList: CyclePatternControl[] = steps.map((step) => ({
+      orderId: String(step.order),
+      cyclePatternTime: step.time,
+      controlFor: step.inTimeAction === EMPTY_DATA ? "" : step.inTimeAction,
+      controlEnd: step.endTimeAction === EMPTY_DATA ? "" : step.endTimeAction,
+      limitTime: step.continuousLimitTime === EMPTY_DATA ? "" : step.continuousLimitTime,
+      limitTimeString: "",
+    }));
+
+    onSave({
+      ...data,
+      cyclePatternControlList,
+    } as unknown as CycleFormData);
     onOpenChange(false);
   };
 
@@ -265,7 +311,7 @@ export const OCycleEditModal = ({
       cancelText={t("button.cancel", { ns: "common" })}
       confirmText={t("button.decide", { ns: "common" })}
       onConfirm={handlePreSubmit}
-      className={cn("w-[80vw] max-w-[789px] md:max-w-4xl")}
+      className={cn("md:max-w-[692px] max-w-2xl")}
     >
       <form onSubmit={handlePreSubmit} className="flex flex-col gap-6 overflow-hidden">
         {/* Time section */}

@@ -145,6 +145,7 @@ export const MScheduleFormFields = ({
               onChange={field.onChange}
               classNames={{ wrapper: "flex-1", label: "bg-white" }}
               clearable
+              onClear={() => field.onChange(CONTINUOUS_LIMIT_TIME_OPTIONS[0].value)}
             />
             <Body2 className="text-foreground pb-2.5 shrink-0">{t("panel.schedule.minute")}</Body2>
           </div>

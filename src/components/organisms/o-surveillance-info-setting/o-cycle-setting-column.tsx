@@ -78,50 +78,55 @@ export function getOCycleSettingTableColumn({
 
         return (
           <div className="flex flex-col gap-2 max-h-30 overflow-y-auto [ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-            {list.map((item, index) => (
-              <ATree
-                key={index}
-                items={[
-                  {
-                    id: `${row.original.id}-${index}`,
-                    label: (
-                      <Body2>
-                        {item.cyclePatternTime + " "} {t("panel.schedule.minute")}
-                        {/* {t("panel.cycle.monitoringTime")} */}
-                      </Body2>
-                    ),
-                    children: [
-                      {
-                        id: `${row.original.id}-${index}-1`,
-                        label: (
-                          <Body2 className="text-slate-500">
-                            {t("table.cycle.inTimeAction")}: {item.controlFor || EMPTY_DATA}
-                          </Body2>
-                        ),
-                      },
-                      {
-                        id: `${row.original.id}-${index}-2`,
-                        label: (
-                          <Body2 className="text-slate-500">
-                            {t("table.cycle.endTimeAction")}: {item.controlEnd || EMPTY_DATA}
-                          </Body2>
-                        ),
-                      },
-                      {
-                        id: `${row.original.id}-${index}-3`,
-                        label: (
-                          <Body2 className="text-slate-500">
-                            {t("panel.schedule.continuousLimitTime")}:{" "}
-                            {item.limitTimeString || item.limitTime || EMPTY_DATA}{" "}
-                            {t("panel.schedule.minute")}
-                          </Body2>
-                        ),
-                      },
-                    ],
-                  },
-                ]}
-              />
-            ))}
+            {list.map((item, index) => {
+              const limitTimeVal = item.limitTimeString || item.limitTime;
+
+              return (
+                <ATree
+                  key={index}
+                  items={[
+                    {
+                      id: `${row.original.id}-${index}`,
+                      label: (
+                        <Body2>
+                          {item.cyclePatternTime + " "} {t("panel.schedule.minute")}
+                          {/* {t("panel.cycle.monitoringTime")} */}
+                        </Body2>
+                      ),
+                      children: [
+                        {
+                          id: `${row.original.id}-${index}-1`,
+                          label: (
+                            <Body2 className="text-slate-500">
+                              {t("table.cycle.inTimeAction")}: {item.controlFor || EMPTY_DATA}
+                            </Body2>
+                          ),
+                        },
+                        {
+                          id: `${row.original.id}-${index}-2`,
+                          label: (
+                            <Body2 className="text-slate-500">
+                              {t("table.cycle.endTimeAction")}: {item.controlEnd || EMPTY_DATA}
+                            </Body2>
+                          ),
+                        },
+                        {
+                          id: `${row.original.id}-${index}-3`,
+                          label: (
+                            <Body2 className="text-slate-500">
+                              {t("panel.schedule.continuousLimitTime")}:{" "}
+                              {limitTimeVal && limitTimeVal !== EMPTY_DATA
+                                ? `${limitTimeVal}${t("panel.schedule.minute")}`
+                                : EMPTY_DATA}
+                            </Body2>
+                          ),
+                        },
+                      ],
+                    },
+                  ]}
+                />
+              );
+            })}
           </div>
         );
       },

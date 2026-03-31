@@ -125,7 +125,7 @@ export const OScheduleEditModal = ({
       cancelText={t("button.cancel", { ns: "common" })}
       confirmText={t("button.decide", { ns: "common" })}
       onConfirm={handlePreSubmit}
-      className="md:max-w-4xl max-w-[789px]"
+      className="md:max-w-[692px] max-w-4xl"
     >
       <form onSubmit={handlePreSubmit} className="flex flex-col gap-6">
         {/* Time section */}

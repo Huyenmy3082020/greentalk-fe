@@ -131,6 +131,8 @@ export const MCycleFormFields = ({
                 onChange={field.onChange}
                 options={LIMIT_TIME_OPTIONS}
                 classNames={{ wrapper: "flex-1" }}
+                clearable
+                onClear={() => field.onChange(LIMIT_TIME_OPTIONS[0].value)}
               />
               <Body2 className="text-foreground pb-2.5 shrink-0">
                 {t("panel.schedule.minute")}

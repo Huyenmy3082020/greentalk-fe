@@ -335,9 +335,9 @@ export const OCycleSettingPanel = ({
       limitTimeString:
         s.continuousLimitTime === EMPTY_DATA || s.continuousLimitTime === ""
           ? EMPTY_DATA
-          : `${s.continuousLimitTime} ${t("panel.schedule.minute")}`,
+          : `${s.continuousLimitTime}`,
     }));
-
+    // ${t("panel.schedule.minute")}
     if (selectedRow) {
       updateRow(selectedRow.id, {
         ...finalData,
