@@ -1,0 +1,161 @@
+import React, { createContext, useContext } from "react";
+import { FormProvider, useFieldArray } from "react-hook-form";
+import { useTranslation } from "react-i18next";
+import { useLocation } from "react-router";
+
+import {
+  createDevicePointBatchEditSchema,
+  type DevicePointBatchEditFormData,
+} from "./o-device-point-batch-edit.schema";
+
+import { useI18nForm } from "@/hooks";
+import { getSearchParamValue } from "@/lib/configs";
+import { useDevicePointBatchQuery } from "@/services/hooks";
+import {
+  DevicePointPattern,
+  DevicePointStatus,
+  type DevicePointBatchData,
+  type DevicePointBatchFormPoint,
+  type DevicePointPatternType,
+} from "@/types";
+
+interface DevicePointBatchEditContextValue {
+  data: DevicePointBatchData | undefined;
+  dataRefetch: () => void;
+  deviceId: string;
+  isLoading: boolean;
+  activeTab?: string;
+  setActiveTab: (tab: string) => void;
+  indexMap: Record<number, number>;
+  applyDevicePattern: (deviceName: string, pattern: DevicePointPatternType) => void;
+  deleteConfirm?: boolean;
+  setDeleteConfirm: React.Dispatch<React.SetStateAction<boolean>>;
+}
+
+// ─── Context ─────────────────────────────────────────────────────────────────
+
+const DevicePointBatchEditContext = createContext<DevicePointBatchEditContextValue | null>(null);
+
+// ─── Provider ────────────────────────────────────────────────────────────────
+
+export const ODevicePointBatchEditProvider = ({ children }: { children: React.ReactNode }) => {
+  const location = useLocation();
+  const deviceId = getSearchParamValue(location.search, "did") ?? "";
+  const { t } = useTranslation("device-batch");
+
+  const { data, isLoading, refetch: dataRefetch } = useDevicePointBatchQuery(deviceId);
+
+  const [activeTab, setActiveTab] = React.useState<string | undefined>();
+  const [deleteConfirm, setDeleteConfirm] = React.useState<boolean>(false);
+
+  // ── Build flat points array from all tabs for form initialization ──────────
+  const initialPoints = React.useMemo<DevicePointBatchFormPoint[]>(() => {
+    if (!data?.tabs) return [];
+    return data.tabs.flatMap((tab) =>
+      (tab.points ?? []).map((point) => ({
+        // read-only identifiers
+        deviceDataId: point.deviceDataId,
+        pointId: point.pointId,
+        pointType: point.pointType,
+        // editable fields
+        pointName: point.pointName ?? "",
+        pointStatus: point.pointStatus ?? DevicePointStatus.NORMAL,
+        integral: point.integral ?? "",
+        fractional: point.fractional ?? "",
+        // checkbox state
+        makeChecked: false,
+        updateChecked: false,
+        deleteChecked: false,
+      })),
+    );
+  }, [data]);
+
+  const schema = React.useMemo(() => createDevicePointBatchEditSchema(t), [t]);
+
+  const form = useI18nForm<DevicePointBatchEditFormData>({
+    schema,
+    values: { points: initialPoints },
+  });
+
+  const { fields } = useFieldArray({ control: form.control, name: "points" });
+
+  const indexMap = React.useMemo<Record<number, number>>(
+    () =>
+      fields.reduce(
+        (acc, field, index) => {
+          acc[field.deviceDataId] = index;
+          return acc;
+        },
+        {} as Record<number, number>,
+      ),
+    [fields],
+  );
+
+  // ── Default active tab ────────────────────────────────────────────────────
+  React.useEffect(() => {
+    if (!activeTab && data?.tabs && data.tabs.length !== 0) {
+      setActiveTab(data.tabs[0]?.tabName);
+    }
+  }, [activeTab, data?.tabs]);
+
+  const applyDevicePattern = React.useCallback(
+    (deviceName: string, pattern: DevicePointPatternType) => {
+      if (!data?.tabs) return;
+
+      data?.tabs?.forEach((tab) => {
+        tab.points?.forEach((point) => {
+          const index = indexMap[point.deviceDataId];
+          if (index === undefined) return;
+
+          const current = form.getValues(`points.${index}`);
+          const isNew = point.pointId === null;
+          const isChecked = isNew ? current.makeChecked : current.updateChecked;
+          if (!isChecked) return;
+
+          let newName = deviceName;
+          if (pattern === DevicePointPattern.DEVICE_DATA_NAME) {
+            newName =
+              deviceName.length > 0
+                ? `${deviceName} ${point.deviceDataName}`
+                : point.deviceDataName;
+          } else if (pattern === DevicePointPattern.SERIAL_NUMBER) {
+            newName =
+              deviceName.length > 0
+                ? `${deviceName} ${point.deviceDataId}`
+                : String(point.deviceDataId);
+          }
+
+          form.setValue(`points.${index}.pointName`, newName, { shouldValidate: false });
+        });
+      });
+    },
+    [form, data?.tabs, indexMap],
+  );
+
+  return (
+    <DevicePointBatchEditContext.Provider
+      value={{
+        data,
+        dataRefetch,
+        deviceId,
+        isLoading,
+        activeTab,
+        setActiveTab,
+        indexMap,
+        applyDevicePattern,
+        deleteConfirm,
+        setDeleteConfirm,
+      }}
+    >
+      <FormProvider {...form}>{children}</FormProvider>
+    </DevicePointBatchEditContext.Provider>
+  );
+};
+
+export const useDevicePointBatchEditContext = (): DevicePointBatchEditContextValue => {
+  const ctx = useContext(DevicePointBatchEditContext);
+  if (!ctx) {
+    throw new Error("useDevicePointBatchEdit must be used within <DevicePointBatchEditProvider>");
+  }
+  return ctx;
+};

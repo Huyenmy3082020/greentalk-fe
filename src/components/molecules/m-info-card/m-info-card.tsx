@@ -19,11 +19,11 @@ import { cn } from "@/lib/utils";
   cardClassName,
 }: MInfoCardProps) => {
   return (
-    <div className="flex flex-col gap-2">
+    <div className="flex flex-col gap-2 ">
       <H6 className={titleClassName}>{title}</H6>
       <div
         className={cn(
-          "flex flex-1 flex-col gap-3 rounded-2xl border-0 bg-white p-4 min-h-[230px]",
+          "flex flex-1 flex-col gap-3 rounded-2xl border-0 bg-white p-4 min-h-[230px] shadow-sm",
           cardClassName,
         )}
       >
@@ -32,7 +32,7 @@ import { cn } from "@/lib/utils";
             <div className="grid grid-cols-[150px_1fr] gap-4 items-start">
               <Subtitle1 className={cn("font-medium", labelClassName)}>{row.label}</Subtitle1>
               <Subtitle1 className={cn("font-medium", valueClassName)}>
-                {row.value ?? EMPTY_DATA}
+                {row?.value ?? EMPTY_DATA}
               </Subtitle1>
             </div>
             {index < rows.length - 1 && <Separator className="mt-3 bg-gray-200" />}

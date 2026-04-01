@@ -30,3 +30,4 @@ export * from "./use-database-construction";
 export * from "./use-surveillance-info";
 export * from "./use-surveillance-term";
 export * from "./use-control-settings";
+export * from "./use-device-batch";

@@ -1,6 +1,6 @@
 export interface MInfoCardRow {
   label: string;
-  value: string;
+  value?: string;
 }
 
 export interface MInfoCardProps {

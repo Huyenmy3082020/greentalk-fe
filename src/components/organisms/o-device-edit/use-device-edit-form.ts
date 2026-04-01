@@ -481,7 +481,7 @@ export const useDeviceEditForm = () => {
     isLoadingSampling;
 
   const handleNavigatorBulkDevice = () => {
-    // navigate(`${ROUTES.DASHBOARD.UTILITY.DEVICE_POINT_BATCH_EDIT}?did=${deviceId}`);
+    navigate(`${ROUTES.DASHBOARD.UTILITY.DEVICE_POINT_BATCH_EDIT}?did=${deviceId}`);
   };
 
   return {

@@ -33,6 +33,7 @@ export type DeviceInfo = {
   ie3PointId: string;
   deviceParentId: number;
   deviceParentName: string;
+  deviceType?: string;
 };
 
 export interface DeviceData extends PointTypeFields {

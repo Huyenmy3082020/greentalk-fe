@@ -72,6 +72,9 @@ const ControlSettingsPopupPage = lazy(() => import("@/app/dashboard/list/point-l
 const PcsStatusPage = lazy(() => import("@/app/dashboard/solar-view-r/pcs-status/page"));
 const AccountSettingsPage = lazy(() => import("@/app/dashboard/account/settings/page"));
 const DeviceSettingsPage = lazy(() => import("@/app/dashboard/utility/device-settings/page"));
+const DevicePointBatchEditPage = lazy(
+  () => import("@/app/dashboard/utility/device-settings/device-point-batch-edit"),
+);
 const DeviceEdit = lazy(() => import("@/app/dashboard/utility/device-settings/edit"));
 const DeviceResultPage = lazy(() => import("@/app/dashboard/utility/device-settings/result"));
 const PointsInfoPage = lazy(() => import("@/app/dashboard/utility/point-info/page"));
@@ -211,6 +214,7 @@ export const ROUTES = {
       ROOT: "/utility",
       DEVICE_LIST: "/utility/deviceList",
       DEVICE_EDIT: "/utility/deviceList/deviceEdit",
+      DEVICE_POINT_BATCH_EDIT: "/utility/deviceList/deviceEdit/devicePointBatchEdit",
       DEVICE_RESULT: "/utility/deviceList/deviceResult",
       POINT_INFO: "/utility/pointInfoList",
       POINT_INFO_EDIT: "/utility/pointInfoList/pointInfoEdit",
@@ -607,6 +611,17 @@ export const dashboardRouteConfig: RouteConfig[] = [
             },
             showInSidebar: false,
             component: DeviceEdit,
+            children: [
+              {
+                id: 99913,
+                menuId: 999,
+                path: ROUTES.DASHBOARD.UTILITY.DEVICE_POINT_BATCH_EDIT,
+                title: "title.utility.devicePointBatchEdit",
+                breadcrumbTitle: "breadcrumb.utility.devicePointBatchEdit",
+                showInSidebar: false,
+                component: DevicePointBatchEditPage,
+              },
+            ],
           },
           {
             id: 99912,

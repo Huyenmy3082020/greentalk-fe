@@ -20,7 +20,7 @@ import { cn } from "@/lib/utils";
  * - Optional actionSlot for rendering buttons/actions next to tabs
  */
 export const ATabs = React.forwardRef<HTMLDivElement, ATabsProps>(
-  ({ tabs, defaultValue, value, onChange, className, actionSlot, ...props }, ref) => {
+  ({ tabs, defaultValue, value, onChange, className, actionSlot, classNames, ...props }, ref) => {
     const firstTab = tabs[0];
     return (
       <Tabs
@@ -33,9 +33,17 @@ export const ATabs = React.forwardRef<HTMLDivElement, ATabsProps>(
         className={cn("w-[400px]", className)}
       >
         <div
-          className={cn(actionSlot && "flex items-center justify-between gap-4 sm:overflow-auto")}
+          className={cn(
+            actionSlot && "flex items-center justify-between gap-4 sm:overflow-auto",
+            classNames?.wrapper,
+          )}
         >
-          <TabsList className={cn("h-10 bg-transparent p-0 border-0 sm:overflow-x-auto")}>
+          <TabsList
+            className={cn(
+              "h-10 bg-transparent p-0 border-0 sm:overflow-x-auto",
+              classNames?.tabsList,
+            )}
+          >
             {tabs.map(
               (tab, index) =>
                 !tab.hidden && (

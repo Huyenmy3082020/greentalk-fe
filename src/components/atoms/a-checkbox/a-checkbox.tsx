@@ -11,7 +11,15 @@ import { cn } from "@/lib/utils";
 export const ACheckbox = React.forwardRef<HTMLButtonElement, ACheckboxProps>(
   ({ id, label, description, className, classNames, disabled, ...props }, ref) => {
     return (
-      <div className="flex items-start gap-2">
+      <div
+        className={cn(
+          "flex items-start ",
+          {
+            "gap-2": !!label,
+          },
+          classNames?.wrapper,
+        )}
+      >
         <Checkbox
           ref={ref}
           id={id}
