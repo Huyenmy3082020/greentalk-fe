@@ -19,25 +19,17 @@ import {
 import {
   ControlSettingsModeValue,
   type ControlSettingSearchParams,
-  type ControlSettingsMode,
+  type ControlSettingsPointResultType,
   type OverallResultType,
   type PointControlSettings,
 } from "@/types";
 
 interface ControlSettingsContextValue {
-  mode: ControlSettingsMode;
-  handleModeChange: (mode: ControlSettingsMode) => void;
-
   isSearching: boolean;
   searchState: ControlSettingSearchParams;
   handleSearchStateChange: (state: ControlSettingSearchParams) => void;
   handleSearch: () => Promise<void>;
-  appliedSearch: ControlSettingSearchParams;
-
   dataTable: PointControlSettings[];
-
-  clearFieldError: (pointId: string) => void;
-
   isExecuting: boolean;
   overallResult?: OverallResultType;
   handleExecuteControl: () => void;
@@ -59,23 +51,17 @@ export const ControlSettingsProvider = ({ children }: { children: React.ReactNod
     mode: "onChange",
   });
 
-  const mode = form.watch("mode");
+  const initialSearchState: ControlSettingSearchParams = {
+    mode: ControlSettingsModeValue.BATCH,
+    groupId: "",
+    pointType: "",
+    pointTypeName: "",
+    unitId: "",
+    unitName: "",
+  };
 
-  // ── Search state ───────────────────────────────────────────
-  const [appliedSearch, setAppliedSearch] = React.useState<ControlSettingSearchParams>({
-    groupId: "",
-    pointType: "",
-    pointTypeName: "",
-    unitId: "",
-    unitName: "",
-  });
-  const [searchState, setSearchState] = React.useState<ControlSettingSearchParams>({
-    groupId: "",
-    pointType: "",
-    pointTypeName: "",
-    unitId: "",
-    unitName: "",
-  });
+  const [searchState, setSearchState] =
+    React.useState<ControlSettingSearchParams>(initialSearchState);
 
   const [dataTable, setDataTable] = React.useState<PointControlSettings[]>([]);
   const [overallResult, setOverallResult] = React.useState<OverallResultType | undefined>();
@@ -87,30 +73,6 @@ export const ControlSettingsProvider = ({ children }: { children: React.ReactNod
 
   // ── Handlers ───────────────────────────────────────────────
 
-  const handleModeChange = React.useCallback(
-    (newMode: ControlSettingsMode) => {
-      if (isExecuting) return;
-      const currentSelected = form.getValues("selectedPoints");
-
-      if (newMode === ControlSettingsModeValue.BATCH) {
-        form.unregister("settingValues" as any);
-        form.reset({
-          mode: ControlSettingsModeValue.BATCH,
-          batchAoValue: "",
-          batchDoValue: "",
-          selectedPoints: currentSelected,
-        });
-      } else {
-        form.reset({
-          mode: ControlSettingsModeValue.INDIVIDUAL,
-          settingValues: {},
-          selectedPoints: currentSelected,
-        });
-      }
-    },
-    [isExecuting, form],
-  );
-
   const handleSearchStateChange = React.useCallback(
     (newFilter: ControlSettingSearchParams) => {
       if (isExecuting) return;
@@ -119,28 +81,34 @@ export const ControlSettingsProvider = ({ children }: { children: React.ReactNod
     [isExecuting],
   );
 
-  const clearFieldError = React.useCallback(
-    (pointId: string) => {
-      form.clearErrors(`settingValues.${pointId}` as any);
-    },
-    [form],
-  );
   const handleSearch = React.useCallback(async () => {
     hasManuallySearched.current = true;
-    const currentMode = form.getValues("mode");
-    form.reset(
-      currentMode === ControlSettingsModeValue.BATCH
-        ? {
-            mode: ControlSettingsModeValue.BATCH,
-            batchAoValue: "",
-            batchDoValue: "",
-            selectedPoints: [],
-          }
-        : { mode: ControlSettingsModeValue.INDIVIDUAL, settingValues: {}, selectedPoints: [] },
-    );
+
+    const resetValues = {
+      [ControlSettingsModeValue.BATCH]: {
+        mode: ControlSettingsModeValue.BATCH,
+        batchAoValue: "",
+        batchDoValue: "",
+        settingValues: {},
+        selectedPoints: [],
+      },
+      [ControlSettingsModeValue.INDIVIDUAL]: {
+        mode: ControlSettingsModeValue.INDIVIDUAL,
+        settingValues: {},
+        selectedPoints: [],
+      },
+    }[searchState.mode];
+
+    form.reset({
+      ...resetValues,
+      groupId: searchState.groupId,
+      pointType: searchState.pointType,
+      pointTypeName: searchState.pointTypeName,
+      unitId: searchState.unitId,
+      unitName: searchState.unitName,
+    });
 
     setOverallResult(undefined);
-    setAppliedSearch(searchState);
 
     const pointType =
       !searchState?.pointType || searchState?.pointType === EMPTY_DATA
@@ -148,7 +116,12 @@ export const ControlSettingsProvider = ({ children }: { children: React.ReactNod
         : searchState?.pointType;
 
     await searchMutate(
-      { pointType, groupId: searchState?.groupId, unitId: searchState?.unitId },
+      {
+        mode: searchState.mode,
+        pointType,
+        groupId: searchState?.groupId,
+        unitId: searchState?.unitId,
+      },
       { onSuccess: (data) => setDataTable(data) },
     );
   }, [searchState, searchMutate, form]);
@@ -162,10 +135,10 @@ export const ControlSettingsProvider = ({ children }: { children: React.ReactNod
       const settingVals = "settingValues" in formData ? formData.settingValues : {};
 
       const batchData = {
-        pointTypeName: appliedSearch.pointTypeName ?? "",
+        pointTypeName: formData.pointTypeName ?? "",
         batchAoValue: batchAoVal,
         batchDoValue: batchDoVal,
-        batchUnitName: appliedSearch.unitName ?? "",
+        batchUnitName: formData.unitName ?? "",
       };
 
       const writePayload = buildExecutionPayload({
@@ -180,12 +153,12 @@ export const ControlSettingsProvider = ({ children }: { children: React.ReactNod
         onSuccess: (writeResult) => {
           const resultMap = new Map(writeResult.map((r) => [String(r.pointId), r]));
 
-          const updatedRows = dataTable.map((row) => {
+          const updatedRows: PointControlSettings[] = dataTable.map((row) => {
             const res = resultMap.get(row.pointId);
             if (!res) return row;
             return {
               ...row,
-              result: res.controlResult,
+              result: res.controlResult as ControlSettingsPointResultType,
               detail: res.pointDetail,
             };
           });
@@ -205,12 +178,12 @@ export const ControlSettingsProvider = ({ children }: { children: React.ReactNod
         },
       });
     },
-    [appliedSearch, dataTable, controlExecution],
+    [dataTable, controlExecution],
   );
 
   const handleExecuteControl = React.useCallback(async () => {
-    const mode = form.getValues("mode");
     const selectedPoints = form.getValues("selectedPoints");
+    const mode = form.getValues("mode");
 
     if (selectedPoints?.length === 0) {
       notification.error(t("msg.noPointSelected"));
@@ -230,36 +203,28 @@ export const ControlSettingsProvider = ({ children }: { children: React.ReactNod
 
   React.useEffect(() => {
     if (!hasManuallySearched.current && searchState.unitName) {
-      setAppliedSearch((prev) => ({ ...prev, unitName: searchState.unitName }));
+      form.setValue("unitName", searchState.unitName);
       hasManuallySearched.current = true;
     }
-  }, [searchState]);
+  }, [form, searchState]);
 
   const value = React.useMemo<ControlSettingsContextValue>(
     () => ({
-      mode,
-      handleModeChange,
-      appliedSearch,
       searchState,
       isSearching,
       handleSearchStateChange,
       handleSearch,
       dataTable,
-      clearFieldError,
       isExecuting,
       overallResult,
       handleExecuteControl,
     }),
     [
-      mode,
-      handleModeChange,
-      appliedSearch,
       searchState,
       isSearching,
       handleSearchStateChange,
       handleSearch,
       dataTable,
-      clearFieldError,
       isExecuting,
       overallResult,
       handleExecuteControl,

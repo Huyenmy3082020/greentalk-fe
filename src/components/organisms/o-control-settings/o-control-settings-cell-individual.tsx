@@ -1,4 +1,4 @@
-import { Controller, useFormContext } from "react-hook-form";
+import { Controller, useFormContext, useWatch } from "react-hook-form";
 import { useTranslation } from "react-i18next";
 
 import { useControlSettingsContext } from "./o-control-settings-provider";
@@ -16,8 +16,13 @@ import { ControlSettingsModeValue, PointType, type PointControlSettings } from "
 
 export const OControlSettingCellInvidual = ({ row }: { row: Row<PointControlSettings> }) => {
   const { t } = useTranslation("control-settings");
-  const { mode, isExecuting } = useControlSettingsContext();
+  const { isExecuting } = useControlSettingsContext();
   const form = useFormContext<ControlSettingsFormValues>();
+
+  const [mode] = useWatch({
+    control: form.control,
+    name: ["mode"],
+  });
 
   const { pointTypeName, pointId, aoEnumItems, canControl, settingValueId } = row.original;
 

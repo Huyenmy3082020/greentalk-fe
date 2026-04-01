@@ -54,6 +54,8 @@ export function validateAoValue(
   const intPart = parts[0].replace(/^-/, ""); // remove negative sign
   const decPart = parts[1] ?? "";
 
+  if (intPart.length === 0) return false;
+
   return intPart.length <= sigL && decPart.length <= sigR;
 }
 

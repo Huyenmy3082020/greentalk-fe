@@ -11,7 +11,7 @@ export type ControlSettingsMode =
 export const ControlSettingsPointResult = {
   FAILED: "0",
   SUCCESS: "1",
-};
+} as const;
 export type ControlSettingsPointResultType =
   (typeof ControlSettingsPointResult)[keyof typeof ControlSettingsPointResult];
 
@@ -65,6 +65,7 @@ export interface BatchControlPointResult {
 }
 
 export type ControlSettingSearchParams = {
+  mode: ControlSettingsMode;
   groupId?: string;
   pointType?: string;
   pointTypeName?: string;

@@ -8,6 +8,11 @@ import { ControlSettingsModeValue, PointType, type PointControlSettings } from "
 
 const baseSchema = z.object({
   selectedPoints: z.custom<PointControlSettings[]>().default([]),
+  groupId: z.string().optional().default(""),
+  pointType: z.string().optional().default(""),
+  pointTypeName: z.string().optional().default(""),
+  unitId: z.string().optional().default(""),
+  unitName: z.string().optional().default(""),
 });
 
 const batchSchema = baseSchema.extend({
