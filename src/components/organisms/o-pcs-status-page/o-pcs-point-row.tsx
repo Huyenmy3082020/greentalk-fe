@@ -40,19 +40,19 @@ export default function PointRow({ point, statusMap, onBitHover, onBitLeave }: P
   const bitProps = { point, bits, rawValue: raw, onHover: onBitHover, onLeave: onBitLeave };
   const { pcs, status } = parseJP(point?.pointName || "");
 
-  const { i18n } = useTranslation();
   return (
-    <div className="flex gap-3 xl:gap-17.5  items-center border-b border-gray-100 py-4 rounded-2xl  hover:bg-gray-50/60 last:border-b-0">
+    <div className="grid grid-cols-12 gap-3 xl:gap-17.5  items-center border-b border-gray-100 py-4 rounded-2xl  hover:bg-gray-50/60 last:border-b-0">
       <Content2
         className={cn(
-          "w-[30%] h-8  rounded pl-4 flex items-center  ",
+          "col-span-3 min-h-8 rounded px-4 py-1 flex items-center",
           hasNormal && "bg-gray-400 text-white",
+          "white",
         )}
       >
         {pcs && status ? t("pcs_status", { pcs, status }) : point.pointName}
       </Content2>
 
-      <div className="flex flex-1 items-center justify-between gap-4">
+      <div className="col-span-9 flex items-center justify-between gap-4">
         <div className="flex gap-3">
           {/* Nhóm bit cao: bit15 ~ bit8 */}
           <div className="flex gap-1">
@@ -72,11 +72,10 @@ export default function PointRow({ point, statusMap, onBitHover, onBitLeave }: P
         {/* Hex value badge */}
         <div
           className={cn(
-            " h-8 shrink-0 border text-foreground text-sm font-medium rounded  bg-white not-first:flex justify-center items-center",
+            "w-36 px-1 h-8 shrink-0 border text-foreground text-sm font-medium rounded  bg-white not-first:flex justify-center items-center",
             hasNormal && `${colorPCSStatus.normal.background} text-white `,
-            !!commErr && `${colorPCSStatus.error.background}  `,
+            !!commErr && `${colorPCSStatus.error.background}  text-white`,
             !commErr && hasAlert && `${colorPCSStatus.alert.background}  `,
-            i18n.language === "en" ? "w-40" : "w-27.5",
           )}
         >
           {hexText}
