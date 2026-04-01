@@ -15,11 +15,12 @@ import {
 } from "@/components/organisms/o-surveillance-info-setting/o-cycle-setting-utils";
 import { notification } from "@/lib/notification";
 import { useSurveillanceInfoSettingStore } from "@/stores/surveillance-info-setting.store";
+import { DisableCode } from "@/types";
 
 type Props = {
   open: boolean;
   onOpenChange: (open: boolean) => void;
-  defaultValues?: Partial<AnalogFormData> & { id?: string };
+  defaultValues?: Partial<AnalogFormData> & { id?: string; disabled?: string };
   onSave: (data: AnalogFormData) => void;
   valueUnit?: string;
 };
@@ -91,7 +92,6 @@ export const OAnalogEditModal = ({
   );
 
   const onSubmit = (data: AnalogFormData) => {
-    // ─── Cross-field validation ───
     if (
       !data.upperLimitTrigger &&
       !data.upperLimitRestore &&
@@ -148,6 +148,44 @@ export const OAnalogEditModal = ({
     }
 
     if (hasError) return;
+
+    /**
+     * Validate that user cannot clear trigger/restore values for levels
+     * that have active control commands indicated by the disabled field.
+     */
+    const disabledStr = defaultValues?.disabled || "";
+    if (disabledStr.trim()) {
+      const disabledCodes = disabledStr
+        .split("/")
+        .map((c) => c.trim())
+        .filter(Boolean);
+      const levelToFields: Array<{
+        code: string;
+        trigger: keyof AnalogFormData;
+        restore: keyof AnalogFormData;
+      }> = [
+        {
+          code: DisableCode.NOTE_LIGHT,
+          trigger: "upperLimitTrigger",
+          restore: "upperLimitRestore",
+        },
+        {
+          code: DisableCode.NOTE_HEAVY,
+          trigger: "lowerLimitTrigger",
+          restore: "lowerLimitRestore",
+        },
+      ];
+
+      for (const { code, trigger, restore } of levelToFields) {
+        if (
+          disabledCodes.includes(code) &&
+          (!data[trigger]?.toString().trim() || !data[restore]?.toString().trim())
+        ) {
+          notification.error(t("validation.controlExistsCannotClearLevel"));
+          return;
+        }
+      }
+    }
 
     onSave(data);
     onOpenChange(false);
