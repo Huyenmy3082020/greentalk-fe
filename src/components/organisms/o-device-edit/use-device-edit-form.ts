@@ -4,6 +4,7 @@ import { useTranslation } from "react-i18next";
 import { useLocation, useNavigate } from "react-router";
 
 import { parseSettingOptions } from "./o-device-edit-dynamic-sections";
+import { buildSafeRegex } from "./o-device-edit-hepler";
 import { createDeviceEditSchema, type DeviceEditFormData } from "./o-device-edit-schema";
 
 import type { ASelectOption } from "@/components/atoms/a-select/a-select.types";
@@ -295,8 +296,8 @@ export const useDeviceEditForm = () => {
         });
         isValid = false;
       } else if (setting.valueReg) {
-        const regex = new RegExp(setting.valueReg);
-        if (!regex.test(value)) {
+        const regex = buildSafeRegex(setting.valueReg);
+        if (regex && !regex.test(value)) {
           form.setError(fieldName, {
             type: "pattern",
             message: t("form.validation.settingInvalidFormat"),

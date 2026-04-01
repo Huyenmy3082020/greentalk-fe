@@ -73,7 +73,7 @@ export const ODeviceResult = () => {
             <div className="flex items-center gap-2">
               <Subtitle1 className="w-[180px]">{t("form.ctSetting")}</Subtitle1>
               <Subtitle1 className="text-secondary-foreground">
-                {state.ctSetting ?? EMPTY_DATA}
+                {state.ctSetting !== "" ? `${state.ctSetting} A` : null}
               </Subtitle1>
             </div>
             <Separator className="bg-gray-200" />

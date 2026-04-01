@@ -193,6 +193,7 @@ export const ODeviceEditDynamicSections = ({
                     value={field.value}
                     onChange={(val) => field.onChange(val)}
                     autoFillValue
+                    classNames={{ label: "bg-white" }}
                   />
                 )}
               />
