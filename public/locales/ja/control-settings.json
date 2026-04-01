@@ -4,7 +4,8 @@
     "group": "グループ",
     "pointType": "ポイント種別",
     "unit": "単位",
-    "search": "検索"
+    "search": "検索",
+    "settingMode": "設定モード"
   },
   "toolbar": {
     "title": "2.設定情報の登録",
