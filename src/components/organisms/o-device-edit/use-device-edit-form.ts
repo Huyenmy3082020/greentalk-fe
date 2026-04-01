@@ -1,6 +1,5 @@
-import { zodResolver } from "@hookform/resolvers/zod";
-import React from "react";
-import { useForm, useWatch } from "react-hook-form";
+import React, { useMemo } from "react";
+import { useWatch } from "react-hook-form";
 import { useTranslation } from "react-i18next";
 import { useLocation, useNavigate } from "react-router";
 
@@ -9,8 +8,10 @@ import { createDeviceEditSchema, type DeviceEditFormData } from "./o-device-edit
 
 import type { ASelectOption } from "@/components/atoms/a-select/a-select.types";
 
+import { useI18nForm } from "@/hooks";
 import { ROUTES, getSearchParamValue } from "@/lib/configs";
 import { formatDateTime } from "@/lib/helpers";
+import { notification } from "@/lib/notification";
 import {
   useDeviceCtRatingQuery,
   useDeviceInfoByTypeQuery,
@@ -45,10 +46,10 @@ export const useDeviceEditForm = () => {
   const deviceId = getSearchParamValue(location.search, "did");
   const isEditMode = deviceId !== null && deviceId !== undefined && String(deviceId).trim() !== "";
 
-  const schema = React.useMemo(() => createDeviceEditSchema(t), [t]);
+  const schema = useMemo(() => createDeviceEditSchema(t), [t]);
 
-  const form = useForm<DeviceEditFormData>({
-    resolver: zodResolver(schema),
+  const form = useI18nForm<DeviceEditFormData>({
+    schema,
     defaultValues: {
       deviceName: "",
       deviceMakerId: "",
@@ -65,6 +66,7 @@ export const useDeviceEditForm = () => {
     },
     mode: "onChange",
   });
+
   const watchedMakerId = useWatch({ control: form.control, name: "deviceMakerId" });
   const watchedTypeId = useWatch({ control: form.control, name: "deviceTypeId" });
   const watchedInfoId = useWatch({ control: form.control, name: "deviceInfoId" });
@@ -256,6 +258,7 @@ export const useDeviceEditForm = () => {
       form.setValue("requestInterval", "");
       form.setValue("startingMinute", "");
       form.setValue("startingSecond", "");
+      form.clearErrors("settings");
     },
     [form],
   );
@@ -269,9 +272,41 @@ export const useDeviceEditForm = () => {
       form.setValue("requestInterval", "");
       form.setValue("startingMinute", "");
       form.setValue("startingSecond", "");
+      form.clearErrors("settings"); // 👈 thêm
     },
     [form],
   );
+  /**
+   * Description: Validates dynamic text-type settings for required + regex pattern.
+   * Uses form.setError() since Controller rules are ignored when zodResolver is active.
+   * @returns {boolean} - true if all settings are valid
+   */
+  const validateDynamicSettings = React.useCallback(() => {
+    let isValid = true;
+    for (const setting of deviceSettings) {
+      if (setting.type !== SETTING_TYPE_DEVICE.INPUT) continue;
+      const key = String(setting.devicePropertyId);
+      const fieldName = `settings.${key}` as const;
+      const value = form.getValues(fieldName);
+      if (!value || value.trim() === "") {
+        form.setError(fieldName, {
+          type: "required",
+          message: t("form.validation.settingRequired"),
+        });
+        isValid = false;
+      } else if (setting.valueReg) {
+        const regex = new RegExp(setting.valueReg);
+        if (!regex.test(value)) {
+          form.setError(fieldName, {
+            type: "pattern",
+            message: t("form.validation.settingInvalidFormat"),
+          });
+          isValid = false;
+        }
+      }
+    }
+    return isValid;
+  }, [deviceSettings, form, t]);
 
   const makerOptions = React.useMemo<ASelectOption[]>(
     () => makerList.map((m) => ({ value: String(m.deviceMakerId), label: m.companyName })),
@@ -318,12 +353,16 @@ export const useDeviceEditForm = () => {
     return value;
   };
   const handleSubmit = form.handleSubmit(async (data) => {
+    if (!validateDynamicSettings()) return;
     const properties = deviceSettings.map((setting) => ({
       propertyId: setting.devicePropertyId,
       type: setting.type,
       value: data.settings?.[String(setting.devicePropertyId)] ?? setting.devicePropertyValue,
     }));
-
+    if (properties.length === 0) {
+      notification.error(t("notification.noSettingsToSave"));
+      return;
+    }
     const basePayload = {
       deviceId: isEditMode && deviceId ? Number(deviceId) : null,
       deviceName: data.deviceName,
@@ -352,12 +391,15 @@ export const useDeviceEditForm = () => {
           : undefined,
       };
       response = await update(updatePayload);
-      console.log("Update response:", response);
     } else {
       const properties = deviceSettings.map((setting) => ({
         propertyId: setting.devicePropertyId,
         value: data.settings?.[String(setting.devicePropertyId)] ?? setting.devicePropertyValue,
       }));
+      if (properties.length === 0) {
+        notification.error(t("notification.noSettingsToSave"));
+        return;
+      }
       const createPayload: DeviceSaveRequest = {
         ...basePayload,
         deviceId: null,
@@ -438,6 +480,10 @@ export const useDeviceEditForm = () => {
     isLoadingCtRating ||
     isLoadingSampling;
 
+  const handleNavigatorBulkDevice = () => {
+    // navigate(`${ROUTES.DASHBOARD.UTILITY.DEVICE_POINT_BATCH_EDIT}?did=${deviceId}`);
+  };
+
   return {
     form,
     isEditMode,
@@ -465,6 +511,7 @@ export const useDeviceEditForm = () => {
 
     handleSubmit,
     handleBackToList,
+    handleNavigatorBulkDevice,
 
     isLoadingMakers,
     isLoadingDeviceTypes,
@@ -477,5 +524,6 @@ export const useDeviceEditForm = () => {
     isLoadingDependentData,
     isSaving,
     isUpdating,
+    diid: parsedInfoId,
   };
 };

@@ -18,7 +18,8 @@ export const createDeviceEditSchema = (t: TFunction) =>
       .refine(
         (val) => !PROHIBITED_CHARS_REGEX.test(val),
         t("device:form.validation.deviceNameProhibitedChars"),
-      ),
+      )
+      .trim(),
 
     deviceMakerId: z.string().min(1, t("device:form.validation.makerRequired")),
 
@@ -26,7 +27,14 @@ export const createDeviceEditSchema = (t: TFunction) =>
 
     deviceInfoId: z.string().min(1, t("device:form.validation.deviceInfoRequired")),
 
-    serialNumber: z.string().max(100).optional(),
+    serialNumber: z
+      .string()
+      .max(50, { message: t("device:form.validation.serialNumberMaxLength") })
+      .refine(
+        (val) => !PROHIBITED_CHARS_REGEX.test(val),
+        t("device:form.validation.serialNumberInvalid"),
+      )
+      .trim(),
 
     purchaseDate: z.date().optional().nullable(),
 

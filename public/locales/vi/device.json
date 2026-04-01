@@ -10,9 +10,13 @@
   "deviceSettingSize": "Số thiết bị cài đặt",
   "pointSettingSize": "Số điểm cài đặt",
   "deviceRegistrationCount": "Số lượng thiết bị đã đăng ký",
+  "ctSetting": "Thông số định mức",
   "maxDeviceRegistrationError": "Không thể đăng ký thêm thiết bị.",
   "deviceDeleteRestrictedDialog": {
     "description": "Hãy hủy đăng ký thiết bị phụ trước rồi sau đó xóa lại."
+  },
+  "notification": {
+    "noSettingsToSave": "Hạng mục thiết lập là bắt buộc"
   },
   "form": {
     "deviceRegistration": "Đăng ký thiết bị",
@@ -20,6 +24,7 @@
     "deviceType": "Loại thiết bị",
     "parentDevice": "Thiết bị cha",
     "serialNumber": "Mã sê-ri",
+    "bulkDevice": "Tiếp theo",
     "purchaseDate": "Ngày điền",
     "rating": "Định mức CT",
     "ctSetting": "Cấu hình CT",
@@ -32,7 +37,7 @@
     "update": "Cập nhật",
     "validation": {
       "deviceNameRequired": "Tên thiết bị là bắt buộc.",
-      "deviceNameMaxLength": "Tên thiết bị không được vượt quá 20 ký tự.",
+      "deviceNameMaxLength": "Tên thiết bị không vượt quá 20 ký tự.",
       "deviceNameProhibitedChars": "Tên thiết bị chứa ký tự bị cấm.",
       "makerRequired": "Hãng sản xuất là bắt buộc.",
       "deviceTypeRequired": "Loại thiết bị là bắt buộc.",
@@ -40,7 +45,9 @@
       "settingRequired": " là bắt buộc",
       "settingInvalidFormat": " không đúng định dạng",
       "settingMustBeNumber": " phải là một số",
-      "settingMax": " không vượt quá 36 ký tự"
+      "settingMax": " không vượt quá 36 ký tự",
+      "serialNumberMaxLength": "Mã sê-ri không vượt quá 50 ký tự",
+      "serialNumberInvalid": "Mã sê-ri chứa ký tự không hợp lệ"
     }
   }
 }

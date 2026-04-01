@@ -93,29 +93,30 @@ export const ODeviceEditDynamicSections = ({
   isUpdate,
 }: ODeviceEditDynamicSectionsProps) => {
   return (
-    <>
-      {(showSettings || isLoadingSettings) && (
-        <div className="flex flex-col gap-4 rounded-lg bg-white p-4">
-          <Subtitle1 className="text-slate-900">{t("deviceSetting")}</Subtitle1>
+    // Card + title luôn hiển thị, không phụ thuộc điều kiện nào
+    <div className="flex flex-col gap-6 rounded-lg bg-white p-4">
+      <Subtitle1 className="text-slate-900">{t("deviceSetting")}</Subtitle1>
 
+      {/* Settings */}
+      {(showSettings || isLoadingSettings) && (
+        <>
           {isLoadingSettings ? (
             <SettingsSkeleton />
           ) : (
             <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4">
               {deviceSettings.map((setting) => {
                 const isTextInput = setting.type === SETTING_TYPE_DEVICE.INPUT;
-
                 if (isTextInput) {
                   return (
                     <OSettingInputField
-                      key={setting.devicePropertyId}
+                      key={setting.devicePropertyName}
                       setting={setting}
                       form={form}
                       t={t}
+                      resetKey={setting.devicePropertyName}
                     />
                   );
                 }
-
                 const selectOptions = parseSettingOptions(setting.valueSel || "");
                 return (
                   <Controller
@@ -132,9 +133,7 @@ export const ODeviceEditDynamicSections = ({
                         value={field.value}
                         onChange={(val) => field.onChange(val)}
                         autoFillValue
-                        classNames={{
-                          label: "bg-white",
-                        }}
+                        classNames={{ label: "bg-white" }}
                       />
                     )}
                   />
@@ -142,12 +141,13 @@ export const ODeviceEditDynamicSections = ({
               })}
             </div>
           )}
-        </div>
+        </>
       )}
 
+      {/* CT Rating */}
       {(showCtRating || isLoadingCtRating) && (
-        <div className="flex flex-col gap-4 rounded-lg bg-white p-4">
-          <Subtitle1 className="text-slate-900">{t("form.ctSetting")}</Subtitle1>
+        <>
+          <Subtitle1 className="text-slate-900">{t("ctSetting")}</Subtitle1>
           {isLoadingCtRating ? (
             <SingleFieldSkeleton />
           ) : (
@@ -158,26 +158,25 @@ export const ODeviceEditDynamicSections = ({
                 render={({ field }) => (
                   <ASelect
                     id="ctRating"
-                    name="ctRating"
-                    label={t("form.rating")}
+                    name="ctSetting"
+                    label={t("ctSetting")}
                     options={ctRatingOptions}
                     value={field.value}
                     onChange={(val) => field.onChange(val)}
                     autoFillValue
                     disabled={isUpdate}
-                    classNames={{
-                      label: "bg-white",
-                    }}
+                    classNames={{ label: "bg-white" }}
                   />
                 )}
               />
             </div>
           )}
-        </div>
+        </>
       )}
 
+      {/* Parent Device */}
       {(showParentDevice || isLoadingParents) && (
-        <div className="flex flex-col gap-4 rounded-lg bg-white p-4">
+        <>
           <Subtitle1 className="text-slate-900">{t("form.parentDevice")}</Subtitle1>
           {isLoadingParents ? (
             <SingleFieldSkeleton />
@@ -200,11 +199,12 @@ export const ODeviceEditDynamicSections = ({
               />
             </div>
           )}
-        </div>
+        </>
       )}
 
-      {isLoadingSampling && showSampling && (
-        <div className="flex flex-col gap-4 rounded-lg bg-white p-4">
+      {/* Sampling */}
+      {(showSampling || isLoadingSampling) && (
+        <>
           <Subtitle1 className="text-slate-900">{t("form.samplingTime")}</Subtitle1>
           {isLoadingSampling ? (
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
@@ -229,9 +229,7 @@ export const ODeviceEditDynamicSections = ({
                     value={field.value}
                     onChange={(val) => field.onChange(val)}
                     autoFillValue
-                    classNames={{
-                      label: "bg-white",
-                    }}
+                    classNames={{ label: "bg-white" }}
                   />
                 )}
               />
@@ -247,9 +245,7 @@ export const ODeviceEditDynamicSections = ({
                     value={field.value}
                     onChange={(val) => field.onChange(val)}
                     autoFillValue
-                    classNames={{
-                      label: "bg-white",
-                    }}
+                    classNames={{ label: "bg-white" }}
                   />
                 )}
               />
@@ -265,16 +261,14 @@ export const ODeviceEditDynamicSections = ({
                     value={field.value}
                     onChange={(val) => field.onChange(val)}
                     autoFillValue
-                    classNames={{
-                      label: "bg-white",
-                    }}
+                    classNames={{ label: "bg-white" }}
                   />
                 )}
               />
             </div>
           )}
-        </div>
+        </>
       )}
-    </>
+    </div>
   );
 };
