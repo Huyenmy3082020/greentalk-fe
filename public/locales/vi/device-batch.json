@@ -1,0 +1,74 @@
+{
+  "title": "Đăng ký hàng loạt điểm thiết bị",
+  "deviceId": "ID thiết bị",
+  "deviceName": "Tên thiết bị",
+  "deviceMakerName": "Nhà sản xuất thiết bị",
+  "deviceType": "Loại thiết bị",
+  "deviceProductName": "Mã model của thiết bị",
+  "pointNamePattern": "Mẫu tên điểm",
+  "pattern": "Mẫu",
+  "patternApply": "Thiết lập",
+  "deleteAllPoints": "Xóa hàng loạt điểm đã đăng ký",
+  "selectAll": "Chọn tất cả",
+  "patterns": {
+    "deviceDataName": "Tên dữ liệu thiết bị",
+    "sequentialNumber": "Số thứ tự",
+    "noInitialInput": "Không có đầu vào ban đầu"
+  },
+  "table": {
+    "pointId": "ID điểm",
+    "pointName": "Tên điểm",
+    "pointStatus": "Trạng thái điểm",
+    "pointType": "Loại điểm",
+    "deviceData": "Dữ liệu thiết bị",
+    "unit": "Đơn vị",
+    "significantDigits": "Cài đặt hiển thị (chữ số)",
+    "create": "Tạo mới",
+    "update": "Cập nhật",
+    "delete": "Xóa",
+    "integral": "Số nguyên",
+    "fractional": "Số thập phân",
+    "digit": "chữ số"
+  },
+  "pointStatus": {
+    "normal": "Bình thường",
+    "leaving": "Không hoạt động"
+  },
+  "patternOptions": {
+    "deviceDataName": "Tên dữ liệu thiết bị",
+    "deviceDataId": "ID dữ liệu thiết bị",
+    "custom": "Chỉ văn bản"
+  },
+  "alerts": {
+    "deleteAllConfirm": "Tất cả điểm đã đăng ký của thiết bị này sẽ bị xóa. Bạn có chắc không?",
+    "noPointSelected": "Không có điểm nào được chọn.",
+    "patternIllegal": "Tên điểm chứa ký tự bị cấm.",
+    "registerConfirmCreate": "Tạo mới: ",
+    "registerConfirmUpdate": "Cập nhật: ",
+    "registerConfirmDelete": "Xóa: ",
+    "registerConfirmUnit": " mục",
+    "registerConfirmSuffix": "\nTiến hành đăng ký?",
+    "back": "Thông tin được nhập trên màn hình sẽ bị loại bỏ. Bạn có chắc chắn không?"
+  },
+  "errors": {
+    "blank": "Không có nội dung đăng ký.",
+    "prohibited": "Chứa ký tự bị cấm.",
+    "nameTooLong": "Tên thiết bị không vượt quá 20 ký tự.",
+    "tooLong": "Vượt quá giới hạn ký tự cho phép.",
+    "notNumber": "Chỉ được phép nhập số nửa chiều rộng.",
+    "integralZero": "Nhập giá trị từ 1 trở lên.",
+    "fractionalRange": "Nhập giá trị từ 0 đến 4.",
+    "pointNameRequired": "Tên điểm là bắt buộc.",
+    "pointNameTooLong": "Tên điểm không vượt quá 20 ký tự.",
+    "pointNameProhibited": "Có chứa các ký tự cấm được đăng ký.",
+    "digitsTooLong": "Thiết đặt hiển thị (chữ số) không vượt quá 1 ký tự."
+  },
+  "success": {
+    "deleteAll": "Đã hoàn tất xóa hàng loạt các điểm.",
+    "register": "Thiết đặt điểm đã hoàn tất."
+  },
+  "tabs": {
+    "main": "PHần chính",
+    "powerConditioner": "Bộ biến tần {{number}}"
+  }
+}

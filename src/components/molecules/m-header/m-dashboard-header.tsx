@@ -1,4 +1,5 @@
 import { MenuIcon } from "lucide-react";
+import { Link } from "react-router";
 
 import { MSelectLanguage } from "../m-select-language";
 
@@ -6,6 +7,7 @@ import { AButton } from "@/components/atoms/a-button";
 import { ALogo } from "@/components/atoms/a-logo";
 import { ANavbarUser } from "@/components/atoms/a-navbar";
 import { useSidebar } from "@/components/ui/sidebar";
+import { ROUTES, serializeUrl } from "@/lib/configs";
 import { cn } from "@/lib/utils";
 
 interface Props {
@@ -25,6 +27,13 @@ export function MDashboardHeader({ canViewSidebar }: Props) {
           )}
           <ALogo size="sm" className="max-sm:hidden" />
         </div>
+        <Link
+          to={serializeUrl(ROUTES.DASHBOARD.UTILITY.DEVICE_POINT_BATCH_EDIT, {
+            did: "5",
+          })}
+        >
+          To
+        </Link>
         <div className="ml-auto flex items-center gap-5">
           <MSelectLanguage />
           <ANavbarUser />

@@ -36,6 +36,7 @@ i18n
       "control-settings",
       "surveillance-info-setting",
       "pcs-status",
+      "device-batch",
     ],
     defaultNS: "common",
     backend: {

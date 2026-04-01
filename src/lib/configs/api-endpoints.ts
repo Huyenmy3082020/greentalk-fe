@@ -141,6 +141,9 @@ export const API_ENDPOINTS = {
     GET_CT_RATING: "/devices/get-ct-ratting",
     GET_SAMPLING_TIME: "/devices/get-sampling-time",
     GET_DETAIL_DEVICE: (deviceId: string) => `/devices/detail?deviceId=${deviceId}`,
+    GET_POINT_BATCH: `/devices/bulk/get-device-point-info`,
+    REGISTER_POINT_BATCH: "/devices/point-batch/register",
+    DELETE_ALL_POINT_BATCH: "/devices/bulk/delete",
   },
   FUNCTION_TYPE: {
     GET_LIST: "/function-type/get-function-type-list",

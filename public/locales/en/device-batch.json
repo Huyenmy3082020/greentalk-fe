@@ -1,0 +1,74 @@
+{
+  "title": "Device Point Bulk Registration",
+  "deviceId": "Device ID",
+  "deviceName": "Device Name",
+  "deviceMakerName": "Device Manufacturer",
+  "deviceType": "Device Type",
+  "deviceProductName": "Device Model",
+  "pointNamePattern": "Point Name Pattern",
+  "pattern": "Pattern",
+  "patternApply": "Settings",
+  "deleteAllPoints": "Bulk Delete Registered Points",
+  "selectAll": "Select All",
+  "patterns": {
+    "deviceDataName": "Device Data Name",
+    "sequentialNumber": "Sequential Number",
+    "noInitialInput": "No Initial Input"
+  },
+  "table": {
+    "pointId": "Point ID",
+    "pointName": "Point Name",
+    "pointStatus": "Point Status",
+    "pointType": "Point Type",
+    "deviceData": "Device Data",
+    "unit": "Unit",
+    "significantDigits": "Display (Digit) Settings",
+    "create": "Create",
+    "update": "Update",
+    "delete": "Delete",
+    "integral": "Integer",
+    "fractional": "Decimal",
+    "digit": "digit(s)"
+  },
+  "pointStatus": {
+    "normal": "Normal",
+    "leaving": "Inactive"
+  },
+  "patternOptions": {
+    "deviceDataName": "Device Data Name",
+    "deviceDataId": "Device Data ID",
+    "custom": "Text Only"
+  },
+  "alerts": {
+    "deleteAllConfirm": "All registered points of this device will be deleted. Are you sure?",
+    "noPointSelected": "No points are selected.",
+    "patternIllegal": "The point name contains prohibited characters.",
+    "registerConfirmCreate": "Create: ",
+    "registerConfirmUpdate": "Update: ",
+    "registerConfirmDelete": "Delete: ",
+    "registerConfirmUnit": " item(s)",
+    "registerConfirmSuffix": "\nProceed with registration?",
+    "back": "The information entered on the screen will be discarded.Are you sure?"
+  },
+  "errors": {
+    "blank": "No registered content.",
+    "prohibited": "Prohibited characters are registered.",
+    "nameTooLong": "Device name must not exceed 20 characters.",
+    "tooLong": "Exceeds maximum character limit.",
+    "notNumber": "Only half-width numeric values can be registered.",
+    "integralZero": "Enter a value of 1 or more.",
+    "fractionalRange": "Enter a value between 0 and 4.",
+    "pointNameRequired": "Point name is required.",
+    "pointNameTooLong": "Point name must not exceed 20 characters.",
+    "pointNameProhibited": "Prohibited characters are registered.",
+    "digitsTooLong": "Display (digit) settings must not exceed 1 character."
+  },
+  "success": {
+    "deleteAll": "Bulk point deletion completed.",
+    "register": "Point settings completed."
+  },
+  "tabs": {
+    "main": "Main Unit",
+    "powerConditioner": "Power Conditioner {{number}}"
+  }
+}

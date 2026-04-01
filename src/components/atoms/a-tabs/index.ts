@@ -1,2 +1,2 @@
 export { ATabs } from "./a-tabs";
-export type { ATabsProps } from "./a-tabs.types";
+export type { ATabsProps, ATabItem } from "./a-tabs.types";
