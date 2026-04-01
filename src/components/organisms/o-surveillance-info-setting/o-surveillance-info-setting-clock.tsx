@@ -220,7 +220,7 @@ const createClockOptions = (
             const d = row as ScheduleRow;
             contentHtml = `
               ${buildRow(String(t("table.schedule.inTimeAction")), formatVal(d.inTimeAction), true)}
-              ${buildRow(String(t("table.schedule.endTimeAction")), formatVal(d.analogValueEnd), true)}
+              ${buildRow(String(t("table.schedule.endTimeAction")), formatVal(d.analogValueEnd || d.endTimeAction), true)}
               ${buildRow(String(t("panel.schedule.continuousLimitTime")), formatVal(d.continuousLimitTime), true)}
             `;
           } else if (pt === SurveillancePointType.CYCLE) {

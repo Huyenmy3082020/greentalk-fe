@@ -130,7 +130,7 @@ export const ODemandEditModal = ({
     const disabledStr = defaultValues?.disabled || "";
     if (disabledStr.trim()) {
       const disabledCodes = disabledStr
-        .split(",")
+        .split("/")
         .map((c) => c.trim())
         .filter(Boolean);
       const levelToFields: Array<{
@@ -190,7 +190,7 @@ export const ODemandEditModal = ({
       cancelText={t("button.cancel", { ns: "common" })}
       confirmText={t("button.decide", { ns: "common" })}
       onConfirm={handlePreSubmit}
-      className="sm:max-w-4xl"
+      className="md:max-w-[789px] max-w-2xl"
     >
       <form onSubmit={handlePreSubmit} className="flex flex-col gap-6">
         {/* Time section */}

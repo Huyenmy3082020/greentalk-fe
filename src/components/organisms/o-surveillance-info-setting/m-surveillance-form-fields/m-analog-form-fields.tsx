@@ -149,15 +149,20 @@ export const MAnalogFormFields = ({
           control={control}
           render={({ field, fieldState }) => (
             <AField data-invalid={fieldState.invalid}>
-              <AInput
-                id="upperLimitTrigger"
-                name="upperLimitTrigger"
-                label={t("panel.analog.upperLimitTrigger")}
-                value={field.value}
-                onChange={field.onChange}
-                aria-invalid={fieldState.invalid}
-                classNames={{ wrapper: "flex-1", label: "bg-white" }}
-              />
+              <div className="flex items-end gap-x-2">
+                <AInput
+                  id="upperLimitTrigger"
+                  name="upperLimitTrigger"
+                  label={t("panel.analog.upperLimitTrigger")}
+                  value={field.value}
+                  onChange={field.onChange}
+                  aria-invalid={fieldState.invalid}
+                  classNames={{ wrapper: "flex-1", label: "bg-white" }}
+                />
+                {valueUnit && (
+                  <Body2 className="text-foreground pb-2.5 shrink-0">{valueUnit}</Body2>
+                )}
+              </div>
               {fieldState.invalid && <AFieldError errors={[fieldState.error]} />}
             </AField>
           )}
@@ -167,15 +172,20 @@ export const MAnalogFormFields = ({
           control={control}
           render={({ field, fieldState }) => (
             <AField data-invalid={fieldState.invalid}>
-              <AInput
-                id="upperLimitRestore"
-                name="upperLimitRestore"
-                label={t("panel.analog.upperLimitRestore")}
-                value={field.value}
-                onChange={field.onChange}
-                aria-invalid={fieldState.invalid}
-                classNames={{ wrapper: "flex-1", label: "bg-white" }}
-              />
+              <div className="flex items-end gap-x-2">
+                <AInput
+                  id="upperLimitRestore"
+                  name="upperLimitRestore"
+                  label={t("panel.analog.upperLimitRestore")}
+                  value={field.value}
+                  onChange={field.onChange}
+                  aria-invalid={fieldState.invalid}
+                  classNames={{ wrapper: "flex-1", label: "bg-white" }}
+                />
+                {valueUnit && (
+                  <Body2 className="text-foreground pb-2.5 shrink-0">{valueUnit}</Body2>
+                )}
+              </div>
               {fieldState.invalid && <AFieldError errors={[fieldState.error]} />}
             </AField>
           )}
@@ -185,15 +195,20 @@ export const MAnalogFormFields = ({
           control={control}
           render={({ field, fieldState }) => (
             <AField data-invalid={fieldState.invalid}>
-              <AInput
-                id="lowerLimitTrigger"
-                name="lowerLimitTrigger"
-                label={t("panel.analog.lowerLimitTrigger")}
-                value={field.value}
-                onChange={field.onChange}
-                aria-invalid={fieldState.invalid}
-                classNames={{ wrapper: "flex-1", label: "bg-white" }}
-              />
+              <div className="flex items-end gap-x-2">
+                <AInput
+                  id="lowerLimitTrigger"
+                  name="lowerLimitTrigger"
+                  label={t("panel.analog.lowerLimitTrigger")}
+                  value={field.value}
+                  onChange={field.onChange}
+                  aria-invalid={fieldState.invalid}
+                  classNames={{ wrapper: "flex-1", label: "bg-white" }}
+                />
+                {valueUnit && (
+                  <Body2 className="text-foreground pb-2.5 shrink-0">{valueUnit}</Body2>
+                )}
+              </div>
               {fieldState.invalid && <AFieldError errors={[fieldState.error]} />}
             </AField>
           )}
@@ -203,15 +218,20 @@ export const MAnalogFormFields = ({
           control={control}
           render={({ field, fieldState }) => (
             <AField data-invalid={fieldState.invalid}>
-              <AInput
-                id="lowerLimitRestore"
-                name="lowerLimitRestore"
-                label={t("panel.analog.lowerLimitRestore")}
-                value={field.value}
-                onChange={field.onChange}
-                aria-invalid={fieldState.invalid}
-                classNames={{ wrapper: "flex-1", label: "bg-white" }}
-              />
+              <div className="flex items-end gap-x-2">
+                <AInput
+                  id="lowerLimitRestore"
+                  name="lowerLimitRestore"
+                  label={t("panel.analog.lowerLimitRestore")}
+                  value={field.value}
+                  onChange={field.onChange}
+                  aria-invalid={fieldState.invalid}
+                  classNames={{ wrapper: "flex-1", label: "bg-white" }}
+                />
+                {valueUnit && (
+                  <Body2 className="text-foreground pb-2.5 shrink-0">{valueUnit}</Body2>
+                )}
+              </div>
               {fieldState.invalid && <AFieldError errors={[fieldState.error]} />}
             </AField>
           )}

@@ -85,10 +85,10 @@ export const validateDemandCrossFields = (data: DemandFormData, t: TFunction): s
   const isFilled = (val?: string) => val !== undefined && val !== "" && val !== EMPTY_DATA;
   const toNum = (val: string) => Number(val);
 
-  // ── 1. At least 1 complete pair (trigger + restore) ──
   const hasAtLeastOnePair = DEMAND_LEVEL_ORDER.some(
-    (level) => isFilled(data[level.trigger] as string) && isFilled(data[level.restore] as string),
+    (level) => isFilled(data[level.trigger] as string) || isFilled(data[level.restore] as string),
   );
+
   if (!hasAtLeastOnePair) {
     return t("validation.demand.atLeastOneTriggerOrRestore");
   }

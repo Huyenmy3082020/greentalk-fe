@@ -43,11 +43,15 @@ export const useDemandTimeQuery = (
 
         fallbackDatetime = `${yyyy}/${mm}/${dd} ${hh}:${roundedMinutes}:00`;
       }
+
       const resolvedFilter = {
         ...filter,
         datetime:
-          !filter.datetime && filter.typeGraph === 1
-            ? formatDateTime(fallbackDatetime, "API_WITH_TIME")
+          filter.datetime || filter.typeGraph === 1
+            ? formatDateTime(
+                fallbackDatetime || filter.datetime || new Date().toISOString(),
+                "API_WITH_TIME",
+              )
             : formatDateTime(new Date().toISOString(), "DISPLAY_WITH_TIME"),
       };
 
