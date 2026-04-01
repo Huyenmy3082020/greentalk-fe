@@ -1,64 +1,42 @@
 import React from "react";
-import { Controller } from "react-hook-form";
+import { Controller, useFormContext, useWatch } from "react-hook-form";
 import { useTranslation } from "react-i18next";
 
 import { getControlSettingsColumn } from "./o-control-settings-column";
 import { useControlSettingsContext } from "./o-control-settings-provider";
 import { DO_OPTIONS } from "./o-control-settings.constant";
 
+import type { ControlSettingsFormValues } from "./o-control-settings-schema";
 import type { ColumnDef } from "@tanstack/react-table";
 
 import { AButton } from "@/components/atoms/a-button";
 import { AField, AFieldError } from "@/components/atoms/a-field";
 import { AInput } from "@/components/atoms/a-input";
 import { ALoading } from "@/components/atoms/a-loading";
-import { ARadioGroup } from "@/components/atoms/a-radio-group";
 import { ASelect } from "@/components/atoms/a-select";
 import { ATable } from "@/components/atoms/a-table";
 import { Body2, Subtitle1, Subtitle2 } from "@/components/atoms/a-typography";
 import { Card, CardAction, CardContent, CardHeader } from "@/components/ui/card";
 import { useTable } from "@/hooks/use-table";
 import { cn } from "@/lib/utils";
-import {
-  ControlSettingsModeValue,
-  PointType,
-  type ControlSettingsMode,
-  type PointControlSettings,
-} from "@/types";
+import { ControlSettingsModeValue, PointType, type PointControlSettings } from "@/types";
 
 export const OControlSettingsTable = () => {
   const { t } = useTranslation("control-settings");
-  const {
-    mode,
-    isSearching,
-    handleModeChange,
-    appliedSearch,
-    dataTable,
-    isExecuting,
-    overallResult,
-    handleExecuteControl,
-  } = useControlSettingsContext();
+  const { isSearching, dataTable, isExecuting, overallResult, handleExecuteControl } =
+    useControlSettingsContext();
+  const form = useFormContext<ControlSettingsFormValues>();
 
-  // ── Mode radio ─────────────────────────────────────────────
-  const modeItems = React.useMemo(
-    () => [
-      { id: "batch-mode", value: ControlSettingsModeValue.BATCH, label: t("toolbar.batchMode") },
-      {
-        id: "individual-mode",
-        value: ControlSettingsModeValue.INDIVIDUAL,
-        label: t("toolbar.individualMode"),
-      },
-    ],
-    [t],
-  );
+  const [mode, pointTypeName, unitName] = useWatch({
+    control: form.control,
+    name: ["mode", "pointTypeName", "unitName"],
+  });
 
-  // ── Columns ────────────────────────────────────────────────
   const columns = React.useMemo<ColumnDef<PointControlSettings>[]>(
     () => getControlSettingsColumn({ t, isExecuting }),
     [t, isExecuting],
   );
 
-  // ── Table ──────────────────────────────────────────────────
   const { table } = useTable<PointControlSettings>({
     data: dataTable,
     columns,
@@ -70,24 +48,15 @@ export const OControlSettingsTable = () => {
     autoResetPageIndex: false,
   });
 
-  // ── Derived state ──────────────────────────────────────────
   const isIndividualMode = mode === ControlSettingsModeValue.INDIVIDUAL;
-  const showAoBatchInput = appliedSearch.pointTypeName === PointType.AO;
-  const showDoBatchInput = appliedSearch.pointTypeName === PointType.DO;
+  const showAoBatchInput = pointTypeName === PointType.AO;
+  const showDoBatchInput = pointTypeName === PointType.DO;
 
   return (
     <Card className="border-none py-4 gap-4 flex-1 min-h-0">
       <CardHeader className="px-4 items-end gap-y-0">
         <div className="flex flex-col gap-2">
           <Subtitle1 className="text-foreground">{t("toolbar.title")}</Subtitle1>
-          {/* Dùng handleModeChange thay vì Controller vì cần form.reset khi đổi mode */}
-          <ARadioGroup
-            value={mode}
-            onValueChange={(val) => handleModeChange(val as ControlSettingsMode)}
-            variant="horizontal"
-            items={modeItems}
-            disabled={isExecuting}
-          />
         </div>
         <CardAction className="self-end">
           <AButton
@@ -171,10 +140,8 @@ export const OControlSettingsTable = () => {
             )}
 
             <div className="h-11 w-[120px] rounded-lg border border-gray-300 flex items-center justify-center mt-2.5">
-              {appliedSearch.unitName && (
-                <Body2 className="text-foreground whitespace-nowrap">
-                  [{appliedSearch.unitName}]
-                </Body2>
+              {unitName && (
+                <Body2 className="text-foreground whitespace-nowrap">[{unitName}]</Body2>
               )}
             </div>
 

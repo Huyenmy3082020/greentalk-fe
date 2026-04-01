@@ -4,6 +4,7 @@ import { useTranslation } from "react-i18next";
 import { useControlSettingsContext } from "./o-control-settings-provider";
 
 import { AButton } from "@/components/atoms/a-button";
+import { ARadioGroup } from "@/components/atoms/a-radio-group";
 import { ASelect, type ASelectOption } from "@/components/atoms/a-select";
 import { Subtitle1 } from "@/components/atoms/a-typography";
 import { Card, CardContent, CardTitle } from "@/components/ui/card";
@@ -13,19 +14,19 @@ import {
   useControlSettingsUnitQuery,
   usePointGroupQuery,
 } from "@/services/hooks";
-import { PointType } from "@/types";
+import { ControlSettingsModeValue, PointType, type ControlSettingsMode } from "@/types";
 
 export const OControlSettingsFilter = () => {
   const { t } = useTranslation("control-settings");
-  const { mode, searchState, isSearching, isExecuting, handleSearchStateChange, handleSearch } =
+  const { searchState, isSearching, isExecuting, handleSearchStateChange, handleSearch } =
     useControlSettingsContext();
 
   const { data: groups, isLoading: isGroupLoading } = usePointGroupQuery();
   const { data: pointTypeList, isLoading: isPointTypeLoading } = useControlSettingsPointTypeQuery({
-    mode,
+    mode: searchState.mode,
   });
   const { data: units, isLoading: isUnitLoading } = useControlSettingsUnitQuery(
-    mode,
+    searchState.mode,
     {
       groupId: searchState?.groupId,
       pointType: searchState.pointType !== EMPTY_DATA ? searchState.pointType : "",
@@ -53,6 +54,17 @@ export const OControlSettingsFilter = () => {
       })),
     [pointTypeList],
   );
+  const modeItems = React.useMemo(
+    () => [
+      { id: "batch-mode", value: ControlSettingsModeValue.BATCH, label: t("toolbar.batchMode") },
+      {
+        id: "individual-mode",
+        value: ControlSettingsModeValue.INDIVIDUAL,
+        label: t("toolbar.individualMode"),
+      },
+    ],
+    [t],
+  );
 
   const handleGroupChange = (value: string) => {
     handleSearchStateChange({
@@ -78,6 +90,10 @@ export const OControlSettingsFilter = () => {
     handleSearchStateChange({ ...searchState, unitId, unitName });
   };
 
+  const handleModeChange = (value: ControlSettingsMode) => {
+    handleSearchStateChange({ ...searchState, mode: value });
+  };
+
   React.useEffect(() => {
     if (pointTypeOptions.length === 0) return;
 
@@ -98,8 +114,15 @@ export const OControlSettingsFilter = () => {
 
   return (
     <Card className="py-4 border-none gap-2">
-      <CardTitle className="px-4">
+      <CardTitle className="px-4 gap-2 flex flex-col">
         <Subtitle1 className="text-foreground">{t("filter.title")}</Subtitle1>
+        <ARadioGroup
+          value={searchState.mode}
+          onValueChange={(val) => handleModeChange(val as ControlSettingsMode)}
+          variant="horizontal"
+          items={modeItems}
+          disabled={isExecuting}
+        />
       </CardTitle>
 
       <CardContent className="px-4 flex gap-6 items-end">
