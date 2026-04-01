@@ -4,7 +4,8 @@
     "group": "Group",
     "pointType": "Point Type",
     "unit": "Unit",
-    "search": "Search"
+    "search": "Search",
+    "settingMode": "Setting Mode"
   },
   "toolbar": {
     "title": "2. Register Setting Information",

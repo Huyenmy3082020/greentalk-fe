@@ -4,7 +4,8 @@
     "group": "Nhóm",
     "pointType": "Loại điểm",
     "unit": "Đơn vị",
-    "search": "Tìm kiếm"
+    "search": "Tìm kiếm",
+    "settingMode": "Chế độ cài đặt"
   },
   "toolbar": {
     "title": "2. Đăng ký thông tin cài đặt",

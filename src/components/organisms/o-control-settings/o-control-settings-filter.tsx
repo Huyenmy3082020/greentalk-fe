@@ -4,7 +4,6 @@ import { useTranslation } from "react-i18next";
 import { useControlSettingsContext } from "./o-control-settings-provider";
 
 import { AButton } from "@/components/atoms/a-button";
-import { ARadioGroup } from "@/components/atoms/a-radio-group";
 import { ASelect, type ASelectOption } from "@/components/atoms/a-select";
 import { Subtitle1 } from "@/components/atoms/a-typography";
 import { Card, CardContent, CardTitle } from "@/components/ui/card";
@@ -116,17 +115,21 @@ export const OControlSettingsFilter = () => {
     <Card className="py-4 border-none gap-2">
       <CardTitle className="px-4 gap-2 flex flex-col">
         <Subtitle1 className="text-foreground">{t("filter.title")}</Subtitle1>
-        <ARadioGroup
-          value={searchState.mode}
-          onValueChange={(val) => handleModeChange(val as ControlSettingsMode)}
-          variant="horizontal"
-          items={modeItems}
-          disabled={isExecuting}
-        />
       </CardTitle>
 
       <CardContent className="px-4 flex gap-6 items-end">
-        <div className="flex-1 grid grid-cols-3 gap-4">
+        <div className="flex-1 grid grid-cols-4 gap-4 max-lg:grid-cols-2">
+          <ASelect
+            name="mode"
+            id="control-settings-mode"
+            label={t("filter.settingMode")}
+            placeholder={t("filter.settingMode")}
+            options={modeItems}
+            value={searchState.mode}
+            onChange={(value) => handleModeChange(value as ControlSettingsMode)}
+            classNames={{ label: "bg-white" }}
+            disabled={isExecuting}
+          />
           {/* Group select */}
           <ASelect
             clearable
