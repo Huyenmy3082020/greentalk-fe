@@ -77,8 +77,8 @@ export const ODevicePointBatchEditPattern = () => {
                 <AField data-invalid={fieldState.invalid}>
                   <AInput
                     {...field}
-                    label={t("pointNamePattern")}
-                    placeholder={t("pointNamePattern")}
+                    label={t("deviceName")}
+                    placeholder={t("deviceName")}
                     aria-invalid={fieldState.invalid}
                   />
                   {fieldState.invalid && <AFieldError errors={[fieldState.error]} />}

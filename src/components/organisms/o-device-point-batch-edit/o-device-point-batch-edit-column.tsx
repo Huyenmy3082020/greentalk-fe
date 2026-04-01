@@ -14,6 +14,7 @@ import { AField, AFieldError } from "@/components/atoms/a-field";
 import { AInput } from "@/components/atoms/a-input";
 import { ARadioGroup } from "@/components/atoms/a-radio-group";
 import { ATableColumnHeader } from "@/components/atoms/a-table";
+import { ATooltip } from "@/components/atoms/a-tooltip";
 import { Body2, Content1 } from "@/components/atoms/a-typography";
 import { EMPTY_DATA } from "@/lib/constants";
 import { cn } from "@/lib/utils";
@@ -53,19 +54,21 @@ const PointNameCell = ({ row }: { row: Row<DevicePointBatch> }) => {
     <Controller
       control={control}
       name={`points.${index}.pointName`}
-      render={({ field, fieldState }) => (
-        <AField data-invalid={fieldState.invalid}>
-          <AInput
-            {...field}
-            disabled={!isEditable || isDeleted}
-            aria-invalid={fieldState.invalid}
-            variant="md"
-            className="w-[268px]"
-            classNames={{ wrapper: "w-[268px]" }}
-          />
-          {fieldState.error && <AFieldError errors={[fieldState.error]} />}
-        </AField>
-      )}
+      render={({ field, fieldState }) => {
+        return (
+          <AField data-invalid={fieldState.invalid}>
+            <AInput
+              {...field}
+              disabled={!isEditable || isDeleted}
+              aria-invalid={fieldState.invalid}
+              variant="md"
+              className="w-[268px]"
+              classNames={{ wrapper: "w-[268px]" }}
+            />
+            {fieldState.error && <AFieldError errors={[fieldState.error]} />}
+          </AField>
+        );
+      }}
     />
   );
 };
@@ -121,44 +124,57 @@ const SignificantDigitsCell = ({ row, t }: { row: Row<DevicePointBatch>; t: TFun
 
   return (
     <div className="flex items-center gap-1 whitespace-nowrap">
-      <Body2>{t("table.integral")}</Body2>
       <Controller
         control={control}
         name={`points.${index}.integral`}
         render={({ field, fieldState }) => (
-          <AField data-invalid={fieldState.invalid}>
-            <AInput
-              {...field}
-              variant="sm"
-              disabled={disabled}
-              aria-invalid={fieldState.invalid}
-              className="w-8"
-              classNames={{ wrapper: "w-8" }}
-            />
-            {fieldState.error && <AFieldError errors={[fieldState.error]} />}
-          </AField>
+          <ATooltip
+            content={fieldState.error?.message}
+            contentClassName="bg-red-100 text-red-500 [&_svg]:bg-red-100 [&_svg]:fill-red-100"
+          >
+            <AField data-invalid={fieldState.invalid}>
+              <div className="flex items-center">
+                <Body2>{t("table.integral")}</Body2>
+                <AInput
+                  {...field}
+                  variant="sm"
+                  disabled={disabled}
+                  aria-invalid={fieldState.invalid}
+                  className="w-8"
+                  classNames={{ wrapper: "w-8" }}
+                />
+                <Body2>{t("table.digit")}</Body2>
+              </div>
+            </AField>
+          </ATooltip>
         )}
       />
-      <Body2>{t("table.digit")}</Body2>
-      <Body2>{t("table.fractional")}</Body2>
+
       <Controller
         control={control}
         name={`points.${index}.fractional`}
         render={({ field, fieldState }) => (
-          <AField data-invalid={fieldState.invalid}>
-            <AInput
-              {...field}
-              variant="sm"
-              disabled={disabled}
-              aria-invalid={fieldState.invalid}
-              className="w-8"
-              classNames={{ wrapper: "w-8" }}
-            />
-            {fieldState.error && <AFieldError errors={[fieldState.error]} />}
-          </AField>
+          <ATooltip
+            content={fieldState?.error?.message}
+            contentClassName="bg-red-100 text-red-500 [&_svg]:bg-red-100 [&_svg]:fill-red-100"
+          >
+            <AField data-invalid={fieldState.invalid}>
+              <div className="flex items-center">
+                <Body2>{t("table.fractional")}</Body2>
+                <AInput
+                  {...field}
+                  variant="sm"
+                  disabled={disabled}
+                  aria-invalid={fieldState.invalid}
+                  className="w-8"
+                  classNames={{ wrapper: "w-8" }}
+                />
+                <Body2>{t("table.digit")}</Body2>
+              </div>
+            </AField>
+          </ATooltip>
         )}
       />
-      <Body2>{t("table.digit")}</Body2>
     </div>
   );
 };

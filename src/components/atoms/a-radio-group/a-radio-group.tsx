@@ -29,6 +29,8 @@ export const radioGroupItemVariants = cva(
     aria-invalid:border-destructive/60 aria-invalid:ring-destructive/10 dark:aria-invalid:border-destructive dark:aria-invalid:ring-destructive/20
     [[data-invalid=true]_&]:border-destructive/60 [[data-invalid=true]_&]:ring-destructive/10  dark:[[data-invalid=true]_&]:border-destructive dark:[[data-invalid=true]_&]:ring-destructive/20
     border-input text-primary data-[state=checked]:bg-primary data-[state=checked]:border-primary data-[state=checked]:text-primary-foreground
+    data-[state=checked]:disabled:bg-gray-400 data-[state=checked]:disabled:border-gray-400
+
   `,
   {
     variants: {

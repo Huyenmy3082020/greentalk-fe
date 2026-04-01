@@ -4,12 +4,21 @@ import { useDevicePointBatchEditContext } from "./o-device-point-batch-edit-prov
 
 import { AButton } from "@/components/atoms/a-button";
 import { MConfirmDeleteDialog } from "@/components/molecules/m-dialog";
+import { useDevicePointBatchMutations } from "@/services/hooks";
 
 export const ODeleteDevicePointBatchDialog = () => {
   const { t } = useTranslation("device-batch");
-  const { deleteConfirm, setDeleteConfirm } = useDevicePointBatchEditContext();
+  const { deviceId, deleteConfirm, setDeleteConfirm } = useDevicePointBatchEditContext();
+  const { deleteAll, isDeletingAll } = useDevicePointBatchMutations();
 
-  const handleDelete = () => {};
+  const handleDelete = async () => {
+    if (!deviceId) return;
+    await deleteAll(deviceId, {
+      onSettled: () => {
+        setDeleteConfirm(false);
+      },
+    });
+  };
   return (
     <div className="flex justify-end">
       <AButton variant="destructive" onClick={() => setDeleteConfirm(true)}>
@@ -18,7 +27,7 @@ export const ODeleteDevicePointBatchDialog = () => {
       <MConfirmDeleteDialog
         open={deleteConfirm}
         title={t("alerts.deleteAllConfirm")}
-        isLoading={false}
+        isLoading={isDeletingAll}
         onDelete={handleDelete}
         onCancel={() => setDeleteConfirm(false)}
       />

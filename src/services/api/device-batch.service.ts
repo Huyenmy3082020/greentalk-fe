@@ -1,6 +1,6 @@
-import { del, get } from "../axios";
+import { del, get, post } from "../axios";
 
-import type { DevicePointBatchData } from "@/types";
+import type { ApiResponse, DevicePointBatchData, DevicePointsEditRequest } from "@/types";
 
 import { API_ENDPOINTS } from "@/lib/configs";
 
@@ -12,11 +12,16 @@ export const deviceBatchService = {
     return response.data;
   },
 
-  async deleteDevicePointAll(deviceId: string): Promise<void> {
-    await del<void>(API_ENDPOINTS.DEVICE.DELETE_ALL_POINT_BATCH, {
-      data: {
-        deviceId,
-      },
+  async deleteAllDevicePoints(deviceId: string): Promise<ApiResponse<void>> {
+    const params = {
+      deviceId: Number(deviceId),
+    };
+    return await del<void>(API_ENDPOINTS.DEVICE.DELETE_ALL_POINT_BATCH, {
+      params,
     });
+  },
+
+  async editDevicePointsBatch(request: DevicePointsEditRequest): Promise<ApiResponse<void>> {
+    return await post<void>(API_ENDPOINTS.DEVICE.EDIT_POINT_BATCH, request);
   },
 };

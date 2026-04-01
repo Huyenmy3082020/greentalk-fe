@@ -1,16 +1,13 @@
-import { useQuery } from "@tanstack/react-query";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 
 import { deviceBatchService } from "../api/device-batch.service";
 
-import type { DevicePointBatchData } from "@/types";
+import type { ApiResponse, DevicePointBatchData, DevicePointsEditRequest } from "@/types";
 
 import { QUERY_KEYS } from "@/lib/configs";
+import { handleError } from "@/lib/error-handler";
+import { notification } from "@/lib/notification";
 
-/**
- * Description: Query hook for device point batch edit initial data
- * @param {string} deviceId - Device identifier
- * @returns point batch data and query states
- */
 export const useDevicePointBatchQuery = (deviceId: string) => {
   const query = useQuery<DevicePointBatchData>({
     queryKey: QUERY_KEYS.DEVICE.GET_POINT_BATCH(deviceId),
@@ -28,45 +25,43 @@ export const useDevicePointBatchQuery = (deviceId: string) => {
   };
 };
 
-/**
- * Description: Mutation hooks for device point batch register + delete-all
- * @returns register and deleteAll mutation functions and states
- */
-// export const useDevicePointBatchMutations = () => {
-//   const queryClient = useQueryClient();
+export const useDevicePointBatchMutations = () => {
+  const queryClient = useQueryClient();
 
-//   const registerMutation = useMutation({
-//     mutationFn: (payload: DevicePointBatchRegisterRequest) =>
-//       deviceService.registerDevicePointBatch(payload),
-//     onSuccess: async (data: ApiResponse<void>, variables) => {
-//       await queryClient.invalidateQueries({
-//         queryKey: QUERY_KEYS.DEVICE.GET_POINT_BATCH(variables.deviceId),
-//         exact: false,
-//       });
-//       notification.success(data.message);
-//     },
-//     onError: (error) => {
-//       handleError(error);
-//     },
-//   });
+  const refetchDevicePointBatch = async (deviceId: string) => {
+    await queryClient.invalidateQueries({
+      queryKey: QUERY_KEYS.DEVICE.GET_POINT_BATCH(deviceId),
+    });
+  };
 
-//   const deleteAllMutation = useMutation({
-//     mutationFn: (deviceId: string) => deviceService.deleteAllDevicePoints(deviceId),
-//     onSuccess: async (data: ApiResponse<void>) => {
-//       notification.success(data.message);
-//     },
-//     onError: (error) => {
-//       handleError(error);
-//     },
-//   });
+  const registerMutation = useMutation({
+    mutationFn: (payload: DevicePointsEditRequest) =>
+      deviceBatchService.editDevicePointsBatch(payload),
+    onSuccess: async (data: ApiResponse<void>, variables) => {
+      refetchDevicePointBatch(String(variables.deviceId));
+      notification.success(data.message);
+    },
+    onError: (error) => {
+      handleError(error);
+    },
+  });
 
-//   return {
-//     register: registerMutation.mutateAsync,
-//     isRegistering: registerMutation.isPending,
+  const deleteAllMutation = useMutation({
+    mutationFn: (deviceId: string) => deviceBatchService.deleteAllDevicePoints(deviceId),
+    onSuccess: async (data: ApiResponse<void>, deviceId) => {
+      refetchDevicePointBatch(deviceId);
+      notification.success(data.message);
+    },
+    onError: (error) => {
+      handleError(error);
+    },
+  });
 
-//     deleteAll: deleteAllMutation.mutateAsync,
-//     isDeletingAll: deleteAllMutation.isPending,
+  return {
+    register: registerMutation.mutateAsync,
+    isRegistering: registerMutation.isPending,
 
-//     isMutating: registerMutation.isPending || deleteAllMutation.isPending,
-//   };
-// };
+    deleteAll: deleteAllMutation.mutateAsync,
+    isDeletingAll: deleteAllMutation.isPending,
+  };
+};
