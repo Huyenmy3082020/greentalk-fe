@@ -38,7 +38,7 @@
     "validation": {
       "deviceNameRequired": "Device name is required.",
       "deviceNameMaxLength": "Device name must be 20 characters or less.",
-      "deviceNameProhibitedChars": "Device name contains prohibited characters.",
+      "deviceNameProhibitedChars": "Device name contains invalid characters",
       "makerRequired": "Manufacturer is required.",
       "deviceTypeRequired": "Device type is required.",
       "deviceInfoRequired": "Product name is required.",

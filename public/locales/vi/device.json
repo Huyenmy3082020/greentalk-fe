@@ -38,7 +38,7 @@
     "validation": {
       "deviceNameRequired": "Tên thiết bị là bắt buộc.",
       "deviceNameMaxLength": "Tên thiết bị không vượt quá 20 ký tự.",
-      "deviceNameProhibitedChars": "Tên thiết bị chứa ký tự bị cấm.",
+      "deviceNameProhibitedChars": "Tên thiết bị chứa ký tự không hợp lệ.",
       "makerRequired": "Hãng sản xuất là bắt buộc.",
       "deviceTypeRequired": "Loại thiết bị là bắt buộc.",
       "deviceInfoRequired": "Tên sản phẩm là bắt buộc.",

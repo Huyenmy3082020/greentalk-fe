@@ -103,7 +103,7 @@ export const ODeviceEditDynamicSections = ({
           {isLoadingSettings ? (
             <SettingsSkeleton />
           ) : (
-            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
               {deviceSettings.map((setting) => {
                 const isTextInput = setting.type === SETTING_TYPE_DEVICE.INPUT;
                 if (isTextInput) {
@@ -113,7 +113,6 @@ export const ODeviceEditDynamicSections = ({
                       setting={setting}
                       form={form}
                       t={t}
-                      resetKey={setting.devicePropertyName}
                     />
                   );
                 }
