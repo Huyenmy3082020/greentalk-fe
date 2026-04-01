@@ -1,5 +1,7 @@
 import React, { useState } from "react";
-import { Controller, type UseFormReturn } from "react-hook-form";
+import { Controller, useWatch, type UseFormReturn } from "react-hook-form";
+
+import { buildSafeRegex } from "./o-device-edit-hepler";
 
 import type { DeviceEditFormData } from "./o-device-edit-schema";
 import type { DeviceSettingItem } from "@/types";
@@ -11,18 +13,37 @@ export const OSettingInputField = ({
   setting,
   form,
   t,
-  resetKey,
 }: {
   setting: Partial<DeviceSettingItem>;
   form: UseFormReturn<DeviceEditFormData>;
   t: (key: string) => string;
-  resetKey?: string | number;
 }) => {
-  const [isClearedByReset, setIsClearedByReset] = useState(false);
+  const [showError, setShowError] = useState(false);
+
+  const submitCount = form.formState.submitCount;
+
+  const watchedMakerId = useWatch({
+    control: form.control,
+    name: "deviceMakerId",
+  });
+  const watchedTypeId = useWatch({
+    control: form.control,
+    name: "deviceTypeId",
+  });
+  const watchedInfoId = useWatch({
+    control: form.control,
+    name: "deviceInfoId",
+  });
 
   React.useEffect(() => {
-    setIsClearedByReset(true);
-  }, [resetKey]);
+    if (submitCount > 0) {
+      setShowError(true);
+    }
+  }, [submitCount]);
+
+  React.useEffect(() => {
+    setShowError(false);
+  }, [watchedMakerId, watchedTypeId, watchedInfoId]);
 
   return (
     <Controller
@@ -31,28 +52,17 @@ export const OSettingInputField = ({
       defaultValue={setting.devicePropertyValue ?? ""}
       render={({ field }) => {
         const value = field.value ?? "";
-        const fieldKey = String(setting.devicePropertyId);
-
-        const isDirty = form.formState.dirtyFields?.settings?.[fieldKey];
-        const isSubmitted = form.formState.isSubmitted || form.formState.submitCount > 0;
-
-        const shouldShowError = !isClearedByReset && (isDirty || isSubmitted);
-
-        const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-          setIsClearedByReset(false);
-          field.onChange(e);
-        };
 
         let error = "";
 
-        if (shouldShowError) {
+        if (showError) {
           if (!value || value.trim() === "") {
             error = `${setting.devicePropertyName} ${t("form.validation.settingRequired")}`;
           } else if (value.length > 36) {
             error = `${setting.devicePropertyName} ${t("form.validation.settingMax")}`;
           } else if (setting.valueReg) {
-            const regex = new RegExp(setting.valueReg);
-            if (!regex.test(value)) {
+            const regex = buildSafeRegex(setting.valueReg);
+            if (regex && !regex.test(value)) {
               error = `${setting.devicePropertyName} ${t("form.validation.settingInvalidFormat")}`;
             }
           }
@@ -63,17 +73,26 @@ export const OSettingInputField = ({
             <AInput
               {...field}
               value={value}
-              onChange={handleChange}
+              onChange={(e) => {
+                field.onChange(e);
+
+                if (!showError) {
+                  setShowError(true);
+                }
+
+                form.trigger(`settings.${String(setting.devicePropertyId)}`);
+              }}
               id={`setting-${setting.devicePropertyId}`}
               name={`setting-${setting.devicePropertyId}`}
-              label={`${setting.devicePropertyId} . ${setting.devicePropertyName}`}
+              label={`${setting.devicePropertyId}. ${setting.devicePropertyName}`}
               placeholder={setting.devicePropertyName}
               required
               aria-invalid={!!error}
               classNames={{
-                label: "bg-white",
+                label: "bg-white whitespace-nowrap",
               }}
             />
+
             {error && <p className="mt-1 text-xs text-red-500">{error}</p>}
           </AField>
         );

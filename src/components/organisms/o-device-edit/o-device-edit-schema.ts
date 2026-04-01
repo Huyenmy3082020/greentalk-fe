@@ -19,6 +19,9 @@ export const createDeviceEditSchema = (t: TFunction) =>
         (val) => !PROHIBITED_CHARS_REGEX.test(val),
         t("device:form.validation.deviceNameProhibitedChars"),
       )
+      .refine((val) => val.trim() !== "", {
+        message: t("device:form.validation.deviceNameRequired"),
+      })
       .trim(),
 
     deviceMakerId: z.string().min(1, t("device:form.validation.makerRequired")),
