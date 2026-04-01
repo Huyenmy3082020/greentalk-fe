@@ -137,7 +137,7 @@
       "atLeastOnePair": "Phải nhập ít nhất một cặp cảnh báo",
       "atLeastOneTriggerOrRestore": "Vui lòng nhập ít nhất một giá trị phát sinh/phục hồi.",
       "pairRequired": "Vui lòng nhập {{field}}.",
-      "triggerGeRestore": "{{trigger}} phải lớn hơn hoặc bằng {{restore}}.",
+      "triggerGeRestore": "Vui lòng nhập giá trị {{trigger}} phải lớn hơn hoặc bằng {{restore}}.",
       "crossLevelRestoreGtTrigger": "{{restore}} phải lớn hơn {{trigger}}.",
       "targetGreaterThanTrigger": "Giá trị mục tiêu phải lớn hơn {{field}}.",
       "crossLevel": "Mức cao hơn phải có giá trị lớn hơn mức thấp hơn"

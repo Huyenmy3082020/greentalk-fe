@@ -62,11 +62,10 @@ export const OAnalogEditModal = ({
     [defaultValues],
   );
 
-  const { control, handleSubmit, reset, trigger, formState, getValues, setError } =
-    useForm<AnalogFormData>({
-      resolver: (...args) => zodResolver(analogFormSchema(t))(...args),
-      defaultValues: baseDefaultValues,
-    });
+  const { control, handleSubmit, reset, trigger, formState, getValues } = useForm<AnalogFormData>({
+    resolver: (...args) => zodResolver(analogFormSchema(t))(...args),
+    defaultValues: baseDefaultValues,
+  });
 
   React.useEffect(() => {
     if (open) {
@@ -108,14 +107,14 @@ export const OAnalogEditModal = ({
     const ut = parseFloat(data.upperLimitTrigger);
     const ur = parseFloat(data.upperLimitRestore);
     if (!isNaN(ut) && !isNaN(ur) && ut <= ur) {
-      setError("upperLimitTrigger", {
-        type: "manual",
-        message: t("validation.analog.upperTriggerGtRestore"),
-      });
-      setError("upperLimitRestore", {
-        type: "manual",
-        message: t("validation.analog.upperTriggerGtRestore"),
-      });
+      // setError("upperLimitTrigger", {
+      //   type: "manual",
+      //   message: t("validation.analog.upperTriggerGtRestore"),
+      // });
+      // setError("upperLimitRestore", {
+      //   type: "manual",
+      //   message: t("validation.analog.upperTriggerGtRestore"),
+      // });
       notification.warning(t("validation.analog.upperTriggerGtRestore"));
       hasError = true;
     }
@@ -123,27 +122,27 @@ export const OAnalogEditModal = ({
     const lt = parseFloat(data.lowerLimitTrigger);
     const lr = parseFloat(data.lowerLimitRestore);
     if (!isNaN(lt) && !isNaN(lr) && lt >= lr) {
-      setError("lowerLimitTrigger", {
-        type: "manual",
-        message: t("validation.analog.lowerTriggerLtRestore"),
-      });
-      setError("lowerLimitRestore", {
-        type: "manual",
-        message: t("validation.analog.lowerTriggerLtRestore"),
-      });
+      // setError("lowerLimitTrigger", {
+      //   type: "manual",
+      //   message: t("validation.analog.lowerTriggerLtRestore"),
+      // });
+      // setError("lowerLimitRestore", {
+      //   type: "manual",
+      //   message: t("validation.analog.lowerTriggerLtRestore"),
+      // });
       notification.warning(t("validation.analog.lowerTriggerLtRestore"));
       hasError = true;
     }
 
     if (!isNaN(ur) && !isNaN(lr) && ur <= lr) {
-      setError("upperLimitRestore", {
-        type: "manual",
-        message: t("validation.analog.upperRestoreGtLowerRestore"),
-      });
-      setError("lowerLimitRestore", {
-        type: "manual",
-        message: t("validation.analog.upperRestoreGtLowerRestore"),
-      });
+      // setError("upperLimitRestore", {
+      //   type: "manual",
+      //   message: t("validation.analog.upperRestoreGtLowerRestore"),
+      // });
+      // setError("lowerLimitRestore", {
+      //   type: "manual",
+      //   message: t("validation.analog.upperRestoreGtLowerRestore"),
+      // });
       notification.warning(t("validation.analog.upperRestoreGtLowerRestore"));
       hasError = true;
     }

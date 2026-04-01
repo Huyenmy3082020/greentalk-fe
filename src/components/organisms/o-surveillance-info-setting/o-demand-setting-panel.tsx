@@ -92,7 +92,6 @@ export const ODemandSettingPanel = ({
   }, [externalErrors, setError]);
 
   const prevLangRef = React.useRef(i18n.language);
-  /** Re-validate only fields that already have errors when user switches language */
   useEffect(() => {
     if (prevLangRef.current === i18n.language) return;
     prevLangRef.current = i18n.language;
@@ -158,7 +157,6 @@ export const ODemandSettingPanel = ({
   );
 
   const onSubmit = (data: DemandFormData) => {
-    // ── Cross-field validations (notification-based) ──
     const crossFieldError = validateDemandCrossFields(data, t);
     if (crossFieldError) {
       notification.warning(crossFieldError);
