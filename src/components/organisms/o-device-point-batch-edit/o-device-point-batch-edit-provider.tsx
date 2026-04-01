@@ -17,6 +17,7 @@ import {
   type DevicePointBatchData,
   type DevicePointBatchFormPoint,
   type DevicePointPatternType,
+  type DevicePointStatusType,
 } from "@/types";
 
 interface DevicePointBatchEditContextValue {
@@ -59,7 +60,7 @@ export const ODevicePointBatchEditProvider = ({ children }: { children: React.Re
         pointType: point.pointType,
         // editable fields
         pointName: point.pointName ?? "",
-        pointStatus: point.pointStatus ?? DevicePointStatus.NORMAL,
+        pointStatus: String(point.pointStatus ?? DevicePointStatus.NORMAL) as DevicePointStatusType,
         integral: point.integral ?? "",
         fractional: point.fractional ?? "",
         // checkbox state
@@ -74,7 +75,8 @@ export const ODevicePointBatchEditProvider = ({ children }: { children: React.Re
 
   const form = useI18nForm<DevicePointBatchEditFormData>({
     schema,
-    values: { points: initialPoints },
+    defaultValues: { points: initialPoints },
+    mode: "onChange",
   });
 
   const { fields } = useFieldArray({ control: form.control, name: "points" });
@@ -90,13 +92,6 @@ export const ODevicePointBatchEditProvider = ({ children }: { children: React.Re
       ),
     [fields],
   );
-
-  // ── Default active tab ────────────────────────────────────────────────────
-  React.useEffect(() => {
-    if (!activeTab && data?.tabs && data.tabs.length !== 0) {
-      setActiveTab(data.tabs[0]?.tabName);
-    }
-  }, [activeTab, data?.tabs]);
 
   const applyDevicePattern = React.useCallback(
     (deviceName: string, pattern: DevicePointPatternType) => {
@@ -125,13 +120,22 @@ export const ODevicePointBatchEditProvider = ({ children }: { children: React.Re
                 : String(point.deviceDataId);
           }
 
-          form.setValue(`points.${index}.pointName`, newName, { shouldValidate: false });
+          form.setValue(`points.${index}.pointName`, newName, { shouldValidate: true });
         });
       });
     },
     [form, data?.tabs, indexMap],
   );
 
+  React.useEffect(() => {
+    if (!activeTab && data?.tabs && data.tabs.length !== 0) {
+      setActiveTab(data.tabs[0]?.tabName);
+    }
+  }, [activeTab, data?.tabs]);
+
+  React.useEffect(() => {
+    form.reset({ points: initialPoints });
+  }, [form, initialPoints]);
   return (
     <DevicePointBatchEditContext.Provider
       value={{

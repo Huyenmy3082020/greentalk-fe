@@ -213,7 +213,7 @@
         "normal": "スケジュール監視通常期間設定",
         "special": "スケジュール監視特殊期間設定"
       },
-      "devicePointBatchEdit": "デバイスポイント一括登録"
+      "devicePointBatchEdit": "ポイントー括登録"
     }
   },
   "title": {
@@ -277,7 +277,7 @@
       "controlListDetail": "制御情報詳細",
       "userUpdate": "ユーザ更新",
       "deviceEdit": "デバイス編集",
-      "devicePointBatchEdit": "デバイスポイント一括登録",
+      "devicePointBatchEdit": "ポイントー括登録",
       "pointGroupEdit": "ポイントグループ更新",
       "pointGroupConnect": "ポイントグループ更新",
       "cyclePatternList": "サイクルパターン一覧",

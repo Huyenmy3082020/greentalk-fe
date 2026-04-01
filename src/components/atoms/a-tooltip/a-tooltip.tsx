@@ -35,22 +35,24 @@ export const ATooltip = ({
   showArrow = true,
   disabled = false,
 }: ATooltipProps) => {
-  /* When disabled or no content, render children without tooltip */
-  if (disabled || !content) {
+  if (disabled) {
     return <>{children}</>;
   }
 
   return (
     <Tooltip>
       <TooltipTrigger asChild={asChild}>{children}</TooltipTrigger>
-      <TooltipContent
-        side={side}
-        align={align}
-        sideOffset={sideOffset}
-        className={cn(!showArrow && "[&>svg]:hidden", contentClassName)}
-      >
-        {content}
-      </TooltipContent>
+      {/* Chỉ render TooltipContent khi có content, không switch tree cha */}
+      {content && (
+        <TooltipContent
+          side={side}
+          align={align}
+          sideOffset={sideOffset}
+          className={cn(!showArrow && "[&>svg]:hidden", contentClassName)}
+        >
+          {content}
+        </TooltipContent>
+      )}
     </Tooltip>
   );
 };

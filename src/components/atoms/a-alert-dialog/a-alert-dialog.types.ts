@@ -13,7 +13,7 @@ export type AAlertDialogProps = {
   /** Optional trigger element to open the dialog. */
   children?: React.ReactNode;
   /** Dialog title displayed in the header. */
-  title?: string;
+  title?: string | React.ReactNode;
   /** Optional description text shown under the title. */
   description?: string;
   /** Label for the cancel button. Falls back to i18n default when omitted. */

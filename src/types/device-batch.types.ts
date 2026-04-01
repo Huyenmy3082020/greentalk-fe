@@ -65,3 +65,16 @@ export type DevicePointBatchFormPoint = DevicePointBatchRow & {
 export type DevicePointBatchFormValues = {
   points: DevicePointBatchFormPoint[];
 };
+
+export type DevicePointsEditRequest = {
+  deviceId: number;
+  dataList: {
+    pointId: number | null;
+    pointName: string;
+    pointStatus: string;
+    deviceDataId: number;
+    integral: string;
+    fractional: string;
+  }[];
+  deleteIdList: (number | null)[];
+};

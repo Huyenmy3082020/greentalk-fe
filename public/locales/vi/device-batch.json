@@ -42,7 +42,7 @@
   "alerts": {
     "deleteAllConfirm": "Tất cả điểm đã đăng ký của thiết bị này sẽ bị xóa. Bạn có chắc không?",
     "noPointSelected": "Không có điểm nào được chọn.",
-    "patternIllegal": "Tên điểm chứa ký tự bị cấm.",
+    "patternIllegal": "Có chứa các ký tự cấm được đăng ký",
     "registerConfirmCreate": "Tạo mới: ",
     "registerConfirmUpdate": "Cập nhật: ",
     "registerConfirmDelete": "Xóa: ",
@@ -51,12 +51,12 @@
     "back": "Thông tin được nhập trên màn hình sẽ bị loại bỏ. Bạn có chắc chắn không?"
   },
   "errors": {
-    "blank": "Không có nội dung đăng ký.",
+    "blank": "Không có nội dung nào được đăng ký",
     "prohibited": "Chứa ký tự bị cấm.",
     "nameTooLong": "Tên thiết bị không vượt quá 20 ký tự.",
     "tooLong": "Vượt quá giới hạn ký tự cho phép.",
     "notNumber": "Chỉ được phép nhập số nửa chiều rộng.",
-    "integralZero": "Nhập giá trị từ 1 trở lên.",
+    "integralZero": "Thiết lập hiển thị (chữ số) không vượt quá 1 ký tự",
     "fractionalRange": "Nhập giá trị từ 0 đến 4.",
     "pointNameRequired": "Tên điểm là bắt buộc.",
     "pointNameTooLong": "Tên điểm không vượt quá 20 ký tự.",
@@ -68,7 +68,7 @@
     "register": "Thiết đặt điểm đã hoàn tất."
   },
   "tabs": {
-    "main": "PHần chính",
+    "main": "Phần chính",
     "powerConditioner": "Bộ biến tần {{number}}"
   }
 }

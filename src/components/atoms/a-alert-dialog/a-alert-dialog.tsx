@@ -50,7 +50,7 @@ export const AAlertDialog = ({
       <AlertDialogContent>
         <AlertDialogHeader>
           <AlertDialogTitle>
-            <H6>{title}</H6>
+            {typeof title === "string" ? <H6>{title}</H6> : title}
           </AlertDialogTitle>
 
           {hasDescription && (

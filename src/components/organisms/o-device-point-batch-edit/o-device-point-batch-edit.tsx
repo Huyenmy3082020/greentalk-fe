@@ -9,10 +9,6 @@ import { APageLoading } from "@/components/atoms/a-loading";
 
 export const ODevicePointBatchEdit = () => {
   const { isLoading } = useDevicePointBatchEditContext();
-  const handleRegister = () => {
-    // TODO: implement register logic
-  };
-
   if (isLoading) return <APageLoading />;
   return (
     <div className="flex flex-col gap-6 w-full">
@@ -20,7 +16,7 @@ export const ODevicePointBatchEdit = () => {
       <ODevicePointBatchEditPattern />
       <ODeleteDevicePointBatchDialog />
       <ODevicePointBatchEditTabs />
-      <ODevicePointBatchEditActions onRegister={handleRegister} isRegistering={false} />
+      <ODevicePointBatchEditActions />
     </div>
   );
 };

@@ -28,7 +28,6 @@ export const createDevicePointBatchEditSchema = (t: TFunction) =>
       points.forEach((point, index) => {
         const isNew = point.pointId === null;
         const shouldValidate = isNew ? point.makeChecked : point.updateChecked;
-
         // Skip rows that are not selected or are marked for deletion
         if (!shouldValidate || point.deleteChecked) return;
 

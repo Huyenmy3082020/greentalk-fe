@@ -42,7 +42,7 @@
   "alerts": {
     "deleteAllConfirm": "このデバイスに登録済みのポイントが全て削除されますが、宜しいですか？",
     "noPointSelected": "ポイントが1件も選択されていません。",
-    "patternIllegal": "ポイント名称に禁則文字が設定されています。",
+    "patternIllegal": "禁則文字が登録されています。",
     "registerConfirmCreate": "作成：",
     "registerConfirmUpdate": "更新：",
     "registerConfirmDelete": "削除：",
@@ -56,7 +56,7 @@
     "nameTooLong": "デバイス名称の長さが最大値20を超えています。",
     "tooLong": "登録可能文字数を超えています。",
     "notNumber": "半角数値のみ登録可能です。",
-    "integralZero": "1以上の値を入力してください。",
+    "integralZero": "表示(桁)設定の長さが最大値1を超えています。",
     "fractionalRange": "0〜4の値を入力してください。",
     "pointNameRequired": "ポイント名称は必須です。",
     "pointNameTooLong": "ポイント名称の長さが最大値20を超えています。",
