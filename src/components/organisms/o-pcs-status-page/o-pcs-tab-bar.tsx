@@ -33,8 +33,8 @@ export function OPcsTabBar({
     return <span className={cn("size-2 shrink-0 rounded-full", color)} />;
   };
   return (
-    <div className="  flex justify-end mb-2 mt-4  ">
-      <div className="border-b flex  border-gray-200 pb-2  overflow-x-auto">
+    <div className=" flex justify-end mb-2 mt-4  ">
+      <div className="flex overflow-x-auto">
         {tabNames.map((name, index) => {
           const isActive = activeTab === name;
           const badge = getTabBadge(pcsData[name] ?? [], statusMap) || "";

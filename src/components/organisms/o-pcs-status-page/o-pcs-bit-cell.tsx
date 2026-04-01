@@ -24,9 +24,9 @@ export default function OPcsBitCell({ bitIndex, point, bits, onHover, onLeave }:
   const canHover = !isGray;
 
   const renderColor = () => {
-    const normal = `${colorPCSStatus.normal.background} hover:${colorPCSStatus.normal.background}/80`;
-    const alert = `${colorPCSStatus.alert.background} hover:${colorPCSStatus.alert.background}/80`;
-    const blue = `${colorPCSStatus.blue.background} hover:${colorPCSStatus.blue.background}/80`;
+    const normal = `${colorPCSStatus.normal.background}`;
+    const alert = `${colorPCSStatus.alert.background} hover:bg-[#FFCA59]`;
+    const blue = `${colorPCSStatus.blue.background} hover:bg-[#A7BAEB]`;
     const white = "bg-white hover:bg-gray-100";
     // không có định nghĩa
     if (!defined) return normal;
@@ -50,7 +50,10 @@ export default function OPcsBitCell({ bitIndex, point, bits, onHover, onLeave }:
   const background = renderColor();
   return (
     <div
-      className={cn("min-w-6 min-h-8 border-gray-300 cursor-pointer rounded border ", background)}
+      className={cn(
+        "size-6 aspect-square border-gray-300 cursor-pointer rounded border ",
+        background,
+      )}
       onMouseEnter={() => {
         if (canHover) onHover?.({ name: errorName, colorBg: renderColor() });
       }}
