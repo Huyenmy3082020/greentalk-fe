@@ -28,7 +28,7 @@ export const ODevicePointBatchEditTabs = () => {
         value: tab.tabName,
         label: index === 0 ? t("tabs.main") : t("tabs.powerConditioner", { number: index }),
         content: <ODevicePointBatchEditTable points={tab.points ?? []} />,
-        hasError,
+        isError: hasError,
       };
     });
   }, [t, data?.tabs, indexMap, formState.errors]);
