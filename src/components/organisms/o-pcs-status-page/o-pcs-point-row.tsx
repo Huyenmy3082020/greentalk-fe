@@ -72,7 +72,7 @@ export default function PointRow({ point, statusMap, onBitHover, onBitLeave }: P
         {/* Hex value badge */}
         <div
           className={cn(
-            "w-36 px-1 h-8 shrink-0 border text-foreground text-sm font-medium rounded  bg-white not-first:flex justify-center items-center",
+            "w-40 px-1 h-8 shrink-0 border text-foreground text-sm font-medium rounded  bg-white not-first:flex justify-center items-center",
             hasNormal && `${colorPCSStatus.normal.background} text-white `,
             !!commErr && `${colorPCSStatus.error.background}  text-white`,
             !commErr && hasAlert && `${colorPCSStatus.alert.background}  `,
