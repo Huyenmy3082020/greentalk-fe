@@ -187,7 +187,19 @@ export const OSurveillanceInfoSettingContainer = ({ queryParams }: Props) => {
       });
 
       const res = await saveInfoSettingMutation(payload);
-      handleCancel(res.data);
+
+      const apiPgid = res.data;
+      const finalPgid =
+        typeof apiPgid === "string" || typeof apiPgid === "number" ? String(apiPgid) : null;
+
+      navigate({
+        pathname: ROUTES.DASHBOARD.UTILITY.SURVEILLANCE_TERM_INFO,
+        search: createSearchParams({
+          pid: String(queryParams.pointId),
+          suType: String(queryParams.surveillanceType ?? data?.surveillancePointType ?? ""),
+          ...(finalPgid ? { pgid: String(finalPgid) } : {}),
+        }).toString(),
+      });
     } catch (error) {
       console.error("error", error);
       setShowEmptyConfirm(false);
@@ -336,15 +348,13 @@ export const OSurveillanceInfoSettingContainer = ({ queryParams }: Props) => {
     proceedSave();
   };
 
-  const handleCancel = (periodGroupId?: unknown) => {
+  const handleCancel = () => {
     navigate({
       pathname: ROUTES.DASHBOARD.UTILITY.SURVEILLANCE_TERM_INFO,
       search: createSearchParams({
         pid: String(queryParams.pointId),
         suType: String(queryParams.surveillanceType ?? data?.surveillancePointType ?? ""),
-        ...(queryParams.periodGroupId
-          ? { pgid: String(queryParams.periodGroupId) }
-          : { pgid: String(periodGroupId) }),
+        ...(queryParams.periodGroupId ? { pgid: String(queryParams.periodGroupId) } : {}),
       }).toString(),
     });
   };

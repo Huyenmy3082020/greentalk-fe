@@ -19,7 +19,7 @@ import { cycleFormSchema, type CycleFormData } from "./o-surveillance-info-setti
 import { AButton } from "@/components/atoms/a-button";
 import { AField, AFieldError } from "@/components/atoms/a-field";
 import { ASelect } from "@/components/atoms/a-select";
-import { ATable } from "@/components/atoms/a-table";
+import { ATable, ATableColumnHeader } from "@/components/atoms/a-table";
 import { Body2, Subtitle1 } from "@/components/atoms/a-typography";
 import { MCycleFormFields } from "@/components/organisms/o-surveillance-info-setting/m-surveillance-form-fields";
 import { Checkbox } from "@/components/ui/checkbox";
@@ -100,7 +100,7 @@ export const OCycleSettingPanel = ({
       if (selectedRow.cyclePatternControlList && selectedRow.cyclePatternControlList.length > 0) {
         setSteps(
           selectedRow.cyclePatternControlList.map((c, i) => ({
-            id: nanoid(),
+            id: String(i + 1),
             order: i + 1,
             time: c.cyclePatternTime,
             inTimeAction: c.controlFor,
@@ -181,14 +181,14 @@ export const OCycleSettingPanel = ({
               (subTable.getIsSomePageRowsSelected() && "indeterminate")
             }
             onCheckedChange={(value) => subTable.toggleAllPageRowsSelected(!!value)}
-            className="border-slate-400 data-[state=checked]:bg-green-600 data-[state=checked]:border-green-600"
+            className="border-slate-300 data-[state=checked]:bg-primary data-[state=checked]:border-primary"
           />
         ),
         cell: ({ row }) => (
           <Checkbox
             checked={row.getIsSelected()}
             onCheckedChange={(value) => row.toggleSelected(!!value)}
-            className="border-slate-400 data-[state=checked]:bg-green-600 data-[state=checked]:border-green-600"
+            className="border-slate-300 data-[state=checked]:bg-primary data-[state=checked]:border-primary"
           />
         ),
         size: 40,
@@ -197,11 +197,11 @@ export const OCycleSettingPanel = ({
       },
       {
         accessorKey: "time",
-        header: () => (
-          <Body2 className="font-bold text-slate-700">{t("panel.cycle.monitoringTime")}</Body2>
+        header: ({ column }) => (
+          <ATableColumnHeader column={column} label={t("panel.cycle.monitoringTime")} />
         ),
         cell: ({ getValue }) => (
-          <Body2 className="text-slate-800">
+          <Body2 className="text-foreground">
             {getValue<string>()}
             {t("time.minute")}
           </Body2>
@@ -209,37 +209,35 @@ export const OCycleSettingPanel = ({
       },
       {
         accessorKey: "inTimeAction",
-        header: () => (
-          <Body2 className="font-bold text-slate-700">{t("table.cycle.inTimeAction")}</Body2>
+        header: ({ column }) => (
+          <ATableColumnHeader column={column} label={t("table.cycle.inTimeAction")} />
         ),
         cell: ({ getValue }) => (
-          <Body2 className="text-slate-800">
+          <Body2 className="text-foreground">
             {!isEmptyAction(getValue<string>()) ? getValue<string>() : EMPTY_DATA}
           </Body2>
         ),
       },
       {
         accessorKey: "endTimeAction",
-        header: () => (
-          <Body2 className="font-bold text-slate-700">{t("table.cycle.endTimeAction")}</Body2>
+        header: ({ column }) => (
+          <ATableColumnHeader column={column} label={t("table.cycle.endTimeAction")} />
         ),
         cell: ({ getValue }) => (
-          <Body2 className="text-slate-800">
+          <Body2 className="text-foreground">
             {!isEmptyAction(getValue<string>()) ? getValue<string>() : EMPTY_DATA}
           </Body2>
         ),
       },
       {
         accessorKey: "continuousLimitTime",
-        header: () => (
-          <Body2 className="font-bold text-slate-700">
-            {t("panel.schedule.continuousLimitTime")}
-          </Body2>
+        header: ({ column }) => (
+          <ATableColumnHeader column={column} label={t("panel.schedule.continuousLimitTime")} />
         ),
         cell: ({ getValue }) => {
           const val = getValue<string>();
           return (
-            <Body2 className="text-slate-800">
+            <Body2 className="text-foreground">
               {!isEmptyAction(val) ? `${val}${t("time.minute")}` : EMPTY_DATA}
             </Body2>
           );
@@ -324,7 +322,7 @@ export const OCycleSettingPanel = ({
     const finalData = { ...data, ...normalized };
 
     const mappedControlList = steps.map((s) => ({
-      orderId: nanoid(),
+      orderId: String(s.order),
       cyclePatternTime: s.time,
       controlFor: s.inTimeAction,
       controlEnd: s.endTimeAction,
@@ -485,7 +483,8 @@ export const OCycleSettingPanel = ({
             table={subTable}
             withPagination={false}
             classNames={{
-              container: "p-0 rounded-lg shadow-none border border-slate-200",
+              container:
+                "p-0 rounded-lg shadow-none border border-slate-200 max-h-[200px] overflow-y-auto",
             }}
             noDataText={t("panel.cycle.selectPattern")}
           />

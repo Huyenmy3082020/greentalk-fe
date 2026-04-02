@@ -97,7 +97,23 @@ export const OScheduleEditModal = ({
   );
 
   const onSubmit = (data: ScheduleFormData) => {
-    onSave(data);
+    if (
+      (!data.inTimeAction || data.inTimeAction === EMPTY_DATA) &&
+      (!data.endTimeAction || data.endTimeAction === EMPTY_DATA)
+    ) {
+      notification.warning(t("validation.schedule.atLeastOneAction"));
+      return;
+    }
+
+    const normalized = normalizeEndTime(
+      data.startHour,
+      data.startMinute,
+      data.endHour,
+      data.endMinute,
+    );
+    const finalData = { ...data, ...normalized };
+
+    onSave(finalData);
     onOpenChange(false);
   };
 
@@ -143,7 +159,7 @@ export const OScheduleEditModal = ({
                       {...field}
                       label={t("time.hour")}
                       options={HOUR_OPTIONS}
-                      classNames={{ wrapper: "flex-1" }}
+                      classNames={{ wrapper: "flex-1", label: "bg-white" }}
                     />
                   )}
                 />
@@ -155,7 +171,7 @@ export const OScheduleEditModal = ({
                       {...field}
                       label={t("time.minute")}
                       options={MINUTE_OPTIONS}
-                      classNames={{ wrapper: "flex-1" }}
+                      classNames={{ wrapper: "flex-1", label: "bg-white" }}
                     />
                   )}
                 />
@@ -172,7 +188,7 @@ export const OScheduleEditModal = ({
                       {...field}
                       label={t("time.hour")}
                       options={HOUR_OPTIONS}
-                      classNames={{ wrapper: "flex-1" }}
+                      classNames={{ wrapper: "flex-1", label: "bg-white" }}
                     />
                   )}
                 />
@@ -184,7 +200,7 @@ export const OScheduleEditModal = ({
                       {...field}
                       label={t("time.minute")}
                       options={MINUTE_OPTIONS}
-                      classNames={{ wrapper: "flex-1" }}
+                      classNames={{ wrapper: "flex-1", label: "bg-white" }}
                     />
                   )}
                 />

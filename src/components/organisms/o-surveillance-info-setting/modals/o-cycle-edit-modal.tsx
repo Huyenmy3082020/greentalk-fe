@@ -216,7 +216,11 @@ export const OCycleEditModal = ({
         ),
         cell: ({ getValue }) => {
           const val = getValue<string>();
-          return <Body2 className="text-slate-800">{val && val !== "-" ? `${val}分` : "-"}</Body2>;
+          return (
+            <Body2 className="text-slate-800">
+              {!isEmptyAction(val) ? `${val}${t("time.minute")}` : EMPTY_DATA}
+            </Body2>
+          );
         },
       },
     ],
@@ -414,7 +418,8 @@ export const OCycleEditModal = ({
             table={subTable}
             withPagination={false}
             classNames={{
-              container: "p-0 rounded-lg shadow-none border border-slate-200",
+              container:
+                "p-0 rounded-lg shadow-none border border-slate-200 max-h-[200px] overflow-y-auto",
             }}
             noDataText={t("panel.cycle.selectPattern")}
           />

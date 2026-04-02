@@ -1,5 +1,3 @@
-import { nanoid } from "nanoid";
-
 import { getSearchParamValue } from "@/lib/configs";
 import { EMPTY_DATA } from "@/lib/constants";
 import {
@@ -105,7 +103,7 @@ export const parseCycleSelectValues = (selectValues: string[]): CycleStep[] => {
     const [orderStr, time, inTimeAction, endTimeAction, continuousLimitTime] = parts;
 
     return {
-      id: nanoid(),
+      id: String(orderStr),
       order: Number(orderStr) || 0,
       time: time || "0",
       inTimeAction: inTimeAction || EMPTY_DATA,
