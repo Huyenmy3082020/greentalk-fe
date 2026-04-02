@@ -40,9 +40,15 @@ export const OAnalogSettingTable = ({ valueUnit }: { valueUnit?: string }) => {
    */
   const safeRemoveRows = React.useCallback(
     (ids: string[]) => {
-      const hasDisabledRow = analogRows.some((row) => ids.includes(row.id) && row.disabled?.trim());
-      if (hasDisabledRow) {
-        notification.error(t("validation.controlExistsCannotDelete"));
+      const disabledRows = analogRows.filter((row) => ids.includes(row.id) && row.disabled?.trim());
+      if (disabledRows.length > 0) {
+        const details = disabledRows.map(
+          (row) =>
+            `${t("time.start")} ${row.startHour}:${row.startMinute} ~ ${t("time.end")} ${row.endHour}:${row.endMinute}`,
+        );
+        notification.error(t("validation.controlExistsCannotDelete"), {
+          description: details.join("\n"),
+        });
         return;
       }
       removeRows(ids);

@@ -328,7 +328,7 @@ export const OCycleSettingPanel = ({
       controlEnd: s.endTimeAction,
       limitTime:
         s.continuousLimitTime === EMPTY_DATA || s.continuousLimitTime === ""
-          ? "0"
+          ? EMPTY_DATA
           : s.continuousLimitTime,
       limitTimeString:
         s.continuousLimitTime === EMPTY_DATA || s.continuousLimitTime === ""

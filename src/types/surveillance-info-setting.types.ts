@@ -25,6 +25,11 @@ export const DisableCode = {
   ALERT_HEAVY: "400",
 } as const;
 
+export const DisableCodeAnalog = {
+  UPPER_LIMIT: "200",
+  LOWER_LIMIT: "201",
+} as const;
+
 export type DisableCodeType = (typeof DisableCode)[keyof typeof DisableCode];
 
 export type WorkType = "work" | "unwork";

@@ -77,11 +77,11 @@ export const ODemandEditModal = ({
       alertLightRestore: "",
       alertHeavyTrigger: "",
       alertHeavyRestore: "",
-      noteLightMessage: globalNoteLightMsg,
-      noteHeavyMessage: globalNoteHeavyMsg,
-      alertLightMessage: globalAlertLightMsg,
-      alertHeavyMessage: globalAlertHeavyMsg,
       ...defaultValues,
+      noteLightMessage: defaultValues?.noteLightMessage || globalNoteLightMsg,
+      noteHeavyMessage: defaultValues?.noteHeavyMessage || globalNoteHeavyMsg,
+      alertLightMessage: defaultValues?.alertLightMessage || globalAlertLightMsg,
+      alertHeavyMessage: defaultValues?.alertHeavyMessage || globalAlertHeavyMsg,
       endHour: (defaultValues?.endHour === "24" ? "00" : defaultValues?.endHour || "00") as string,
     }),
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -137,27 +137,40 @@ export const ODemandEditModal = ({
         code: string;
         trigger: keyof DemandFormData;
         restore: keyof DemandFormData;
+        fieldsText: string;
       }> = [
-        { code: DisableCode.NOTE_LIGHT, trigger: "noteLightTrigger", restore: "noteLightRestore" },
-        { code: DisableCode.NOTE_HEAVY, trigger: "noteHeavyTrigger", restore: "noteHeavyRestore" },
+        {
+          code: DisableCode.NOTE_LIGHT,
+          trigger: "noteLightTrigger",
+          restore: "noteLightRestore",
+          fieldsText: `${t("panel.demand.noteLightTrigger")}／${t("panel.demand.noteLightRestore")}`,
+        },
+        {
+          code: DisableCode.NOTE_HEAVY,
+          trigger: "noteHeavyTrigger",
+          restore: "noteHeavyRestore",
+          fieldsText: `${t("panel.demand.noteHeavyTrigger")}／${t("panel.demand.noteHeavyRestore")}`,
+        },
         {
           code: DisableCode.ALERT_LIGHT,
           trigger: "alertLightTrigger",
           restore: "alertLightRestore",
+          fieldsText: `${t("panel.demand.alertLightTrigger")}／${t("panel.demand.alertLightRestore")}`,
         },
         {
           code: DisableCode.ALERT_HEAVY,
           trigger: "alertHeavyTrigger",
           restore: "alertHeavyRestore",
+          fieldsText: `${t("panel.demand.alertHeavyTrigger")}／${t("panel.demand.alertHeavyRestore")}`,
         },
       ];
 
-      for (const { code, trigger, restore } of levelToFields) {
+      for (const { code, trigger, restore, fieldsText } of levelToFields) {
         if (
           disabledCodes.includes(code) &&
           (!data[trigger]?.toString().trim() || !data[restore]?.toString().trim())
         ) {
-          notification.error(t("validation.controlExistsCannotClearLevel"));
+          notification.error(t("validation.controlExistsCannotClearLevel", { fields: fieldsText }));
           return;
         }
       }

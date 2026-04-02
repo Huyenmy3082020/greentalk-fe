@@ -167,7 +167,7 @@
     },
     "timeOverlap": "Không thể đăng ký các khung giờ bị trùng lặp",
     "controlExistsCannotDelete": "Điều khiển đang tồn tại ở cài đặt này, không thể xóa.",
-    "controlExistsCannotClearLevel": "Không thể xóa giá trị của mức cảnh báo đang có lệnh điều khiển.",
+    "controlExistsCannotClearLevel": "Không thể xóa giá trị của mức cảnh báo đang có lệnh điều khiển.\n{{fields}}",
     "noMonitoringSettingsSelected": "Không có cài đặt giám sát nào được chọn.",
     "multipleMonitoringSettingsSelected": "Không thể chỉnh sửa nhiều cài đặt giám sát cùng lúc.",
     "submit": {

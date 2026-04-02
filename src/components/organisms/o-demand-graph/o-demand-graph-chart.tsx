@@ -185,6 +185,10 @@ export const ODemandGraphChart = ({
     tooltip: {
       shared: true,
       useHTML: true,
+      backgroundColor: "white",
+      borderColor: "#e2e8f0",
+      borderRadius: 8,
+      shadow: true,
       formatter: function () {
         const points = this.points;
         if (!points || points.length === 0) return false;
