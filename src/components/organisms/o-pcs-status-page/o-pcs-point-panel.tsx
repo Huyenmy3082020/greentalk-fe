@@ -11,7 +11,7 @@ interface OPcsPointPanelProps {
 
 export function OPcsPointPanel({ points, statusMap, onBitHover, onBitLeave }: OPcsPointPanelProps) {
   return (
-    <div className="max-lg:w-max overflow-x-auto">
+    <div className="w-auto overflow-x-auto">
       {points.map((point) => (
         <PointRow
           key={point.deviceDataId}
