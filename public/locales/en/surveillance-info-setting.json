@@ -167,7 +167,7 @@
     },
     "timeOverlap": "Overlapping times cannot be registered",
     "controlExistsCannotDelete": "Control commands exist in this setting and cannot be deleted.",
-    "controlExistsCannotClearLevel": "Cannot clear values of an alert level that has active control commands.",
+    "controlExistsCannotClearLevel": "Cannot clear values of an alert level that has active control commands.\n{{fields}}",
     "noMonitoringSettingsSelected": "No monitoring settings have been selected.",
     "multipleMonitoringSettingsSelected": "Multiple monitoring settings cannot be edited at the same time.",
     "submit": {

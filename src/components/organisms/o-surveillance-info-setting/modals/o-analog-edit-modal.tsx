@@ -2,6 +2,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import React from "react";
 import { Controller, useForm } from "react-hook-form";
 import { useTranslation } from "react-i18next";
+import { useShallow } from "zustand/shallow";
 
 import { analogFormSchema, type AnalogFormData } from "../o-surveillance-info-setting-schema";
 
@@ -15,7 +16,7 @@ import {
 } from "@/components/organisms/o-surveillance-info-setting/o-cycle-setting-utils";
 import { notification } from "@/lib/notification";
 import { useSurveillanceInfoSettingStore } from "@/stores/surveillance-info-setting.store";
-import { DisableCode } from "@/types";
+import { DisableCodeAnalog } from "@/types";
 
 type Props = {
   open: boolean;
@@ -46,6 +47,13 @@ export const OAnalogEditModal = ({
 }: Props) => {
   const { t, i18n } = useTranslation(["surveillance-info-setting", "common"]);
 
+  const analogMessages = useSurveillanceInfoSettingStore(
+    useShallow((s) => ({
+      analogMessageAlertUpper: s.analogMessageAlertUpper,
+      analogMessageAlertLower: s.analogMessageAlertLower,
+    })),
+  );
+
   const baseDefaultValues: AnalogFormData = React.useMemo(
     () => ({
       startHour: "00",
@@ -55,12 +63,14 @@ export const OAnalogEditModal = ({
       upperLimitRestore: "",
       lowerLimitTrigger: "",
       lowerLimitRestore: "",
-      upperLimitMessage: "",
-      lowerLimitMessage: "",
       ...defaultValues,
+      upperLimitMessage:
+        defaultValues?.upperLimitMessage || analogMessages?.analogMessageAlertUpper || "",
+      lowerLimitMessage:
+        defaultValues?.lowerLimitMessage || analogMessages?.analogMessageAlertLower || "",
       endHour: (defaultValues?.endHour === "24" ? "00" : defaultValues?.endHour || "00") as string,
     }),
-    [defaultValues],
+    [defaultValues, analogMessages],
   );
 
   const { control, handleSubmit, reset, trigger, formState, getValues } = useForm<AnalogFormData>({
@@ -150,7 +160,7 @@ export const OAnalogEditModal = ({
     if (hasError) return;
 
     /**
-     * Validate that user cannot clear trigger/restore values for levels
+     * Validate that user cannot clear values for levels
      * that have active control commands indicated by the disabled field.
      */
     const disabledStr = defaultValues?.disabled || "";
@@ -161,27 +171,35 @@ export const OAnalogEditModal = ({
         .filter(Boolean);
       const levelToFields: Array<{
         code: string;
+        messageField: keyof AnalogFormData;
         trigger: keyof AnalogFormData;
         restore: keyof AnalogFormData;
+        fieldsText: string;
       }> = [
         {
-          code: DisableCode.NOTE_LIGHT,
+          code: DisableCodeAnalog.UPPER_LIMIT,
+          messageField: "upperLimitMessage",
           trigger: "upperLimitTrigger",
           restore: "upperLimitRestore",
+          fieldsText: `${t("panel.analog.upperLimitTrigger")}／${t("panel.analog.upperLimitRestore")}`,
         },
         {
-          code: DisableCode.NOTE_HEAVY,
+          code: DisableCodeAnalog.LOWER_LIMIT,
+          messageField: "lowerLimitMessage",
           trigger: "lowerLimitTrigger",
           restore: "lowerLimitRestore",
+          fieldsText: `${t("panel.analog.lowerLimitTrigger")}／${t("panel.analog.lowerLimitRestore")}`,
         },
       ];
 
-      for (const { code, trigger, restore } of levelToFields) {
+      for (const { code, trigger, restore, fieldsText } of levelToFields) {
         if (
           disabledCodes.includes(code) &&
-          (!data[trigger]?.toString().trim() || !data[restore]?.toString().trim())
+          // data[messageField]?.toString().trim() &&
+          !data[trigger]?.toString()?.trim() &&
+          !data[restore]?.toString()?.trim()
         ) {
-          notification.error(t("validation.controlExistsCannotClearLevel"));
+          notification.error(t("validation.controlExistsCannotClearLevel", { fields: fieldsText }));
           return;
         }
       }
