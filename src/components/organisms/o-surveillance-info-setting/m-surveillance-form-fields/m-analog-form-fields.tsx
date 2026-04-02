@@ -47,6 +47,7 @@ export const MAnalogFormFields = ({
           <Controller
             name="upperLimitTrigger"
             control={control}
+            rules={{ deps: ["upperLimitRestore"] }}
             render={({ field, fieldState }) => (
               <AField data-invalid={fieldState.invalid}>
                 <div className="flex items-end gap-x-2">
@@ -69,6 +70,7 @@ export const MAnalogFormFields = ({
           <Controller
             name="lowerLimitTrigger"
             control={control}
+            rules={{ deps: ["lowerLimitRestore"] }}
             render={({ field, fieldState }) => (
               <AField data-invalid={fieldState.invalid}>
                 <div className="flex items-end gap-x-2">
@@ -93,6 +95,7 @@ export const MAnalogFormFields = ({
           <Controller
             name="upperLimitRestore"
             control={control}
+            rules={{ deps: ["upperLimitTrigger"] }}
             render={({ field, fieldState }) => (
               <AField data-invalid={fieldState.invalid}>
                 <div className="flex items-end gap-x-2">
@@ -115,6 +118,7 @@ export const MAnalogFormFields = ({
           <Controller
             name="lowerLimitRestore"
             control={control}
+            rules={{ deps: ["lowerLimitTrigger"] }}
             render={({ field, fieldState }) => (
               <AField data-invalid={fieldState.invalid}>
                 <div className="flex items-end gap-x-2">
@@ -147,6 +151,7 @@ export const MAnalogFormFields = ({
         <Controller
           name="upperLimitTrigger"
           control={control}
+          rules={{ deps: ["upperLimitRestore"] }}
           render={({ field, fieldState }) => (
             <AField data-invalid={fieldState.invalid}>
               <div className="flex items-end gap-x-2">
@@ -170,6 +175,7 @@ export const MAnalogFormFields = ({
         <Controller
           name="upperLimitRestore"
           control={control}
+          rules={{ deps: ["upperLimitTrigger"] }}
           render={({ field, fieldState }) => (
             <AField data-invalid={fieldState.invalid}>
               <div className="flex items-end gap-x-2">
@@ -193,6 +199,7 @@ export const MAnalogFormFields = ({
         <Controller
           name="lowerLimitTrigger"
           control={control}
+          rules={{ deps: ["lowerLimitRestore"] }}
           render={({ field, fieldState }) => (
             <AField data-invalid={fieldState.invalid}>
               <div className="flex items-end gap-x-2">
@@ -216,6 +223,7 @@ export const MAnalogFormFields = ({
         <Controller
           name="lowerLimitRestore"
           control={control}
+          rules={{ deps: ["lowerLimitTrigger"] }}
           render={({ field, fieldState }) => (
             <AField data-invalid={fieldState.invalid}>
               <div className="flex items-end gap-x-2">

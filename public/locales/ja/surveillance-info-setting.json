@@ -167,7 +167,7 @@
     },
     "timeOverlap": "重複する時間は登録出来ません。",
     "controlExistsCannotDelete": "制御がこの設定に存在しているため、削除できません。",
-    "controlExistsCannotClearLevel": "制御命令が存在する警報レベルの値を削除することはできません。",
+    "controlExistsCannotClearLevel": "制御情報が存在する監視設定を削除することは出来ません。",
     "noMonitoringSettingsSelected": "監視設定が選択されていません。",
     "multipleMonitoringSettingsSelected": "複数の監視設定を同時に変更することは出来ません。",
     "submit": {

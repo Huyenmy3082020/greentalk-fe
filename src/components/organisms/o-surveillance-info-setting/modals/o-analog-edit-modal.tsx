@@ -15,11 +15,12 @@ import {
 } from "@/components/organisms/o-surveillance-info-setting/o-cycle-setting-utils";
 import { notification } from "@/lib/notification";
 import { useSurveillanceInfoSettingStore } from "@/stores/surveillance-info-setting.store";
+import { DisableCode } from "@/types";
 
 type Props = {
   open: boolean;
   onOpenChange: (open: boolean) => void;
-  defaultValues?: Partial<AnalogFormData> & { id?: string };
+  defaultValues?: Partial<AnalogFormData> & { id?: string; disabled?: string };
   onSave: (data: AnalogFormData) => void;
   valueUnit?: string;
 };
@@ -62,11 +63,10 @@ export const OAnalogEditModal = ({
     [defaultValues],
   );
 
-  const { control, handleSubmit, reset, trigger, formState, getValues, setError } =
-    useForm<AnalogFormData>({
-      resolver: (...args) => zodResolver(analogFormSchema(t))(...args),
-      defaultValues: baseDefaultValues,
-    });
+  const { control, handleSubmit, reset, trigger, formState, getValues } = useForm<AnalogFormData>({
+    resolver: (...args) => zodResolver(analogFormSchema(t))(...args),
+    defaultValues: baseDefaultValues,
+  });
 
   React.useEffect(() => {
     if (open) {
@@ -92,7 +92,6 @@ export const OAnalogEditModal = ({
   );
 
   const onSubmit = (data: AnalogFormData) => {
-    // ─── Cross-field validation ───
     if (
       !data.upperLimitTrigger &&
       !data.upperLimitRestore &&
@@ -108,14 +107,14 @@ export const OAnalogEditModal = ({
     const ut = parseFloat(data.upperLimitTrigger);
     const ur = parseFloat(data.upperLimitRestore);
     if (!isNaN(ut) && !isNaN(ur) && ut <= ur) {
-      setError("upperLimitTrigger", {
-        type: "manual",
-        message: t("validation.analog.upperTriggerGtRestore"),
-      });
-      setError("upperLimitRestore", {
-        type: "manual",
-        message: t("validation.analog.upperTriggerGtRestore"),
-      });
+      // setError("upperLimitTrigger", {
+      //   type: "manual",
+      //   message: t("validation.analog.upperTriggerGtRestore"),
+      // });
+      // setError("upperLimitRestore", {
+      //   type: "manual",
+      //   message: t("validation.analog.upperTriggerGtRestore"),
+      // });
       notification.warning(t("validation.analog.upperTriggerGtRestore"));
       hasError = true;
     }
@@ -123,32 +122,70 @@ export const OAnalogEditModal = ({
     const lt = parseFloat(data.lowerLimitTrigger);
     const lr = parseFloat(data.lowerLimitRestore);
     if (!isNaN(lt) && !isNaN(lr) && lt >= lr) {
-      setError("lowerLimitTrigger", {
-        type: "manual",
-        message: t("validation.analog.lowerTriggerLtRestore"),
-      });
-      setError("lowerLimitRestore", {
-        type: "manual",
-        message: t("validation.analog.lowerTriggerLtRestore"),
-      });
+      // setError("lowerLimitTrigger", {
+      //   type: "manual",
+      //   message: t("validation.analog.lowerTriggerLtRestore"),
+      // });
+      // setError("lowerLimitRestore", {
+      //   type: "manual",
+      //   message: t("validation.analog.lowerTriggerLtRestore"),
+      // });
       notification.warning(t("validation.analog.lowerTriggerLtRestore"));
       hasError = true;
     }
 
     if (!isNaN(ur) && !isNaN(lr) && ur <= lr) {
-      setError("upperLimitRestore", {
-        type: "manual",
-        message: t("validation.analog.upperRestoreGtLowerRestore"),
-      });
-      setError("lowerLimitRestore", {
-        type: "manual",
-        message: t("validation.analog.upperRestoreGtLowerRestore"),
-      });
+      // setError("upperLimitRestore", {
+      //   type: "manual",
+      //   message: t("validation.analog.upperRestoreGtLowerRestore"),
+      // });
+      // setError("lowerLimitRestore", {
+      //   type: "manual",
+      //   message: t("validation.analog.upperRestoreGtLowerRestore"),
+      // });
       notification.warning(t("validation.analog.upperRestoreGtLowerRestore"));
       hasError = true;
     }
 
     if (hasError) return;
+
+    /**
+     * Validate that user cannot clear trigger/restore values for levels
+     * that have active control commands indicated by the disabled field.
+     */
+    const disabledStr = defaultValues?.disabled || "";
+    if (disabledStr.trim()) {
+      const disabledCodes = disabledStr
+        .split("/")
+        .map((c) => c.trim())
+        .filter(Boolean);
+      const levelToFields: Array<{
+        code: string;
+        trigger: keyof AnalogFormData;
+        restore: keyof AnalogFormData;
+      }> = [
+        {
+          code: DisableCode.NOTE_LIGHT,
+          trigger: "upperLimitTrigger",
+          restore: "upperLimitRestore",
+        },
+        {
+          code: DisableCode.NOTE_HEAVY,
+          trigger: "lowerLimitTrigger",
+          restore: "lowerLimitRestore",
+        },
+      ];
+
+      for (const { code, trigger, restore } of levelToFields) {
+        if (
+          disabledCodes.includes(code) &&
+          (!data[trigger]?.toString().trim() || !data[restore]?.toString().trim())
+        ) {
+          notification.error(t("validation.controlExistsCannotClearLevel"));
+          return;
+        }
+      }
+    }
 
     onSave(data);
     onOpenChange(false);

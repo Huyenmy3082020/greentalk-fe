@@ -114,6 +114,7 @@ const DemandPairRow = ({
           <Controller
             name={triggerName}
             control={control}
+            rules={{ deps: [restoreName] }}
             render={({ field, fieldState }) => (
               <AField data-invalid={fieldState.invalid} className="flex-1">
                 <div className="flex items-end gap-x-2">
@@ -138,6 +139,7 @@ const DemandPairRow = ({
           <Controller
             name={restoreName}
             control={control}
+            rules={{ deps: [triggerName] }}
             render={({ field, fieldState }) => (
               <AField data-invalid={fieldState.invalid} className="flex-1">
                 <div className="flex items-end gap-x-2">
@@ -169,6 +171,7 @@ const DemandPairRow = ({
         <Controller
           name={triggerName}
           control={control}
+          rules={{ deps: [restoreName] }}
           render={({ field, fieldState }) => (
             <AField data-invalid={fieldState.invalid} className="flex-1">
               <div className="flex items-end gap-x-2">
@@ -196,6 +199,7 @@ const DemandPairRow = ({
         <Controller
           name={restoreName}
           control={control}
+          rules={{ deps: [triggerName] }}
           render={({ field, fieldState }) => (
             <AField data-invalid={fieldState.invalid} className="flex-1">
               <div className="flex items-end gap-x-2">
