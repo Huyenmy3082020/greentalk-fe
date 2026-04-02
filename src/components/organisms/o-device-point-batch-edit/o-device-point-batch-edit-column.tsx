@@ -20,8 +20,6 @@ import { EMPTY_DATA } from "@/lib/constants";
 import { cn } from "@/lib/utils";
 import { DevicePointStatus, type DevicePointBatch, type DevicePointStatusType } from "@/types";
 
-// ─── Shared hook for row activity state ───────────────────────────────────────
-
 const useRowState = (deviceDataId: number, pointId: number | null) => {
   const { indexMap } = useDevicePointBatchEditContext();
   const { control } = useFormContext<DevicePointBatchEditFormData>();
@@ -128,11 +126,11 @@ const SignificantDigitsCell = ({ row, t }: { row: Row<DevicePointBatch>; t: TFun
         control={control}
         name={`points.${index}.integral`}
         render={({ field, fieldState }) => (
-          <ATooltip
-            content={fieldState.error?.message}
-            contentClassName="bg-red-100 text-red-500 [&_svg]:bg-red-100 [&_svg]:fill-red-100"
-          >
-            <AField data-invalid={fieldState.invalid}>
+          <AField data-invalid={fieldState.invalid}>
+            <ATooltip
+              content={fieldState.error?.message}
+              contentClassName="bg-red-100 text-red-500 [&_svg]:bg-red-100 [&_svg]:fill-red-100"
+            >
               <div className="flex items-center">
                 <Body2>{t("table.integral")}</Body2>
                 <AInput
@@ -145,8 +143,8 @@ const SignificantDigitsCell = ({ row, t }: { row: Row<DevicePointBatch>; t: TFun
                 />
                 <Body2>{t("table.digit")}</Body2>
               </div>
-            </AField>
-          </ATooltip>
+            </ATooltip>
+          </AField>
         )}
       />
 
@@ -271,7 +269,6 @@ const MakeAllCheckHeader = ({ newPoints, t }: { newPoints: DevicePointBatch[]; t
         checked={allChecked}
         indeterminate={indeterminate}
         onChange={handleAll}
-        disabled={newPoints.length === 0}
       />
     </div>
   );
@@ -310,7 +307,6 @@ const UpdateAllCheckHeader = ({
         checked={allChecked}
         indeterminate={indeterminate}
         onChange={handleAll}
-        disabled={existingPoints.length === 0}
       />
     </div>
   );
@@ -349,7 +345,6 @@ const DeleteAllCheckHeader = ({
         checked={allChecked}
         indeterminate={indeterminate}
         onChange={handleAll}
-        disabled={existingPoints.length === 0}
       />
     </div>
   );

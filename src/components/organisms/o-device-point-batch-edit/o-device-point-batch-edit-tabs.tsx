@@ -40,7 +40,7 @@ export const ODevicePointBatchEditTabs = () => {
       onChange={setActiveTab}
       className="w-full"
       classNames={{
-        wrapper: "w-full overflow-x-auto",
+        wrapper: "w-full overflow-x-auto text-end",
       }}
     />
   );
