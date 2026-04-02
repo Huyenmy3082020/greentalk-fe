@@ -52,7 +52,6 @@
   },
   "errors": {
     "blank": "No registered content",
-    "prohibited": "Prohibited characters are registered.",
     "nameTooLong": "Device name must not exceed 20 characters.",
     "tooLong": "Exceeds maximum character limit.",
     "notNumber": "Only half-width numeric values can be registered.",

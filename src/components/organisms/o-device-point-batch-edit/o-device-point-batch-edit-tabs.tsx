@@ -28,7 +28,7 @@ export const ODevicePointBatchEditTabs = () => {
         value: tab.tabName,
         label: index === 0 ? t("tabs.main") : t("tabs.powerConditioner", { number: index }),
         content: <ODevicePointBatchEditTable points={tab.points ?? []} />,
-        hasError,
+        isError: hasError,
       };
     });
   }, [t, data?.tabs, indexMap, formState.errors]);
@@ -40,7 +40,7 @@ export const ODevicePointBatchEditTabs = () => {
       onChange={setActiveTab}
       className="w-full"
       classNames={{
-        wrapper: "w-full overflow-x-auto",
+        wrapper: "w-full overflow-x-auto text-end",
       }}
     />
   );

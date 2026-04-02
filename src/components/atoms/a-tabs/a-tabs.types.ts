@@ -12,6 +12,7 @@ export type ATabItem = {
   disabled?: boolean;
   /** Whether the tab should be visually hidden. */
   hidden?: boolean;
+  isError?: boolean;
 };
 
 /**

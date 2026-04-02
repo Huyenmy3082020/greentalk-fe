@@ -60,17 +60,35 @@ export const ATabs = React.forwardRef<HTMLDivElement, ATabsProps>(
                       "data-[state=inactive]:text-muted-foreground data-[state=inactive]:font-medium",
                       "data-[state=active]:bg-transparent data-[state=active]:shadow-none data-[state=active]:border-b-primary data-[state=active]:text-primary data-[state=active]:font-medium",
                       "hover:border-b-primary",
+
+                      {
+                        "data-[state=active]:border-b-red-500 data-[state=active]:text-red-500 hover:border-b-red-500":
+                          !!tab.isError,
+                      },
                     )}
                   >
-                    <DotIcon className="size-1.5 shrink-0 group-data-[state=inactive]:invisible" />
-                    <Subtitle2
-                      className={cn(
-                        "text-slate-400 group-data-[state=active]:text-primary",
-                        "group-hover:text-primary",
-                      )}
-                    >
-                      {tab.label}
-                    </Subtitle2>
+                    <DotIcon
+                      className={cn("size-1.5 shrink-0 group-data-[state=inactive]:invisible", {
+                        "group-data-[state=active]:text-red-500 [&_circle]:fill-red-500":
+                          !!tab.isError,
+                      })}
+                    />
+                    {typeof tab.label === "string" ? (
+                      <Subtitle2
+                        className={cn(
+                          "text-slate-400 group-data-[state=active]:text-primary",
+                          "group-hover:text-primary",
+                          {
+                            "text-red-500 group-data-[state=active]:text-red-500 group-hover:text-red-500":
+                              !!tab?.isError,
+                          },
+                        )}
+                      >
+                        {tab.label}
+                      </Subtitle2>
+                    ) : (
+                      tab.label
+                    )}
                   </TabsTrigger>
                 ),
             )}

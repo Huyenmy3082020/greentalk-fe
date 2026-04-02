@@ -23,9 +23,14 @@ import { DevicePointPattern, type DevicePointPatternType } from "@/types";
 
 const devicePointBatchEditPatternSchema = (t: TFunction) =>
   z.object({
-    deviceName: z.string().refine((val) => !PROHIBITED_CHARS_REGEX.test(val), {
-      message: t("alerts.patternIllegal"),
-    }),
+    deviceName: z
+      .string()
+      .max(20, {
+        error: t("errors.nameTooLong"),
+      })
+      .refine((val) => !PROHIBITED_CHARS_REGEX.test(val), {
+        message: t("alerts.patternIllegal"),
+      }),
     pattern: z.custom<DevicePointPatternType>().default(DevicePointPattern.DEVICE_DATA_NAME),
   });
 

@@ -52,7 +52,6 @@
   },
   "errors": {
     "blank": "Không có nội dung nào được đăng ký",
-    "prohibited": "Chứa ký tự bị cấm.",
     "nameTooLong": "Tên thiết bị không vượt quá 20 ký tự.",
     "tooLong": "Vượt quá giới hạn ký tự cho phép.",
     "notNumber": "Chỉ được phép nhập số nửa chiều rộng.",

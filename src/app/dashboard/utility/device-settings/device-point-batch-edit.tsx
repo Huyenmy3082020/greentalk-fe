@@ -6,7 +6,7 @@ import {
 export default function DevicePointBatchEditPage() {
   return (
     <ODevicePointBatchEditProvider>
-      <ODevicePointBatchEdit />;
+      <ODevicePointBatchEdit />
     </ODevicePointBatchEditProvider>
   );
 }

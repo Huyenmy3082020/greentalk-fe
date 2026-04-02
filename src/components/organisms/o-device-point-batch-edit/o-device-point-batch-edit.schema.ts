@@ -67,10 +67,16 @@ export const createDevicePointBatchEditSchema = (t: TFunction) =>
             message: t("errors.notNumber"),
             path: [index, "integral"],
           });
-        } else if (Number(point.integral) < 1) {
+        } else if (point.integral.length > 1) {
           ctx.addIssue({
             code: z.ZodIssueCode.custom,
             message: t("errors.integralZero"),
+            path: [index, "integral"],
+          });
+        } else if (Number(point.integral) === 0) {
+          ctx.addIssue({
+            code: z.ZodIssueCode.custom,
+            message: t("errors.pointNameProhibited"),
             path: [index, "integral"],
           });
         }
