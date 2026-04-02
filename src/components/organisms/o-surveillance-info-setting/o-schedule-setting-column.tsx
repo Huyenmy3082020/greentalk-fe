@@ -115,7 +115,7 @@ export function getOScheduleSettingTableColumn({
           <Body2 className="text-slate-800">
             {value && value !== EMPTY_DATA && value !== "-"
               ? pointType === PointType.DO
-                ? `${value} ${t("panel.schedule.minute")}`
+                ? `${value}`
                 : `${value} ${t("panel.schedule.minute")}`
               : EMPTY_DATA}
           </Body2>

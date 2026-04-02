@@ -15,6 +15,7 @@ import type { OTrendGraphChartProps, TrendScaleMode } from "./trend-chart.types"
 import type { z } from "zod";
 
 import { AChartWrapper } from "@/components/atoms/a-chart";
+import { ALoading } from "@/components/atoms/a-loading";
 import { useTrendGraphStore } from "@/stores";
 
 /** Debounce timer cho navigator zoom detection (module-level) */
@@ -27,6 +28,8 @@ export const OTrendGraphChart = ({
   yGroupMode = "point",
   onYGroupModeChange,
   hasSelectedPoints = true,
+  apiErrorMsg,
+  isLoading,
 }: OTrendGraphChartProps) => {
   const { t } = useTranslation("trend-graph");
   const [hiddenSeries, setHiddenSeries] = useState<Set<number>>(new Set());
@@ -389,8 +392,23 @@ export const OTrendGraphChart = ({
           onZoom={handleZoom}
           onToggleSeries={handleToggleSeries}
         />
+        {isLoading && (
+          <div
+            className="w-full flex items-center justify-center rounded-lg border border-border bg-white"
+            style={{ height: 420 }}
+          >
+            <ALoading className="size-8" />
+          </div>
+        )}
 
-        {!hasSelectedPoints || !seriesData.some((s) => s.data.length > 0) ? (
+        {apiErrorMsg ? (
+          <div
+            className="w-full flex items-center justify-center rounded-lg border border-border bg-white"
+            style={{ height: 420 }}
+          >
+            <span className="text-sm text-foreground font-medium">{apiErrorMsg}</span>
+          </div>
+        ) : !hasSelectedPoints || !seriesData.some((s) => s.data.length > 0) ? (
           <div
             className="w-full flex items-center justify-center rounded-lg border border-border bg-white"
             style={{ height: 420 }}

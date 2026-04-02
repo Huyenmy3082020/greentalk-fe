@@ -28,7 +28,6 @@ export default function TrendGraphPage() {
   const [displayMethod, setDisplayMethod] = useState<TrendDisplayMethod>("pointSelect");
   const [selectedPointGroup, setSelectedPointGroup] = useState("");
 
-  /** Khi mở popup chọn điểm, đồng thời switch radio về "pointSelect" */
   const handleOpenPointSelectPopup = (open: boolean) => {
     setOpenPointSelectPopup(open);
     if (open) setDisplayMethod("pointSelect");
@@ -60,11 +59,9 @@ export default function TrendGraphPage() {
   });
 
   const activePoints = useMemo(() => {
-    // After init, always respect user's selection (even if empty = no points)
     if (hasInitFavoriteByScreen[MenuId.TREND]) {
       return pointSelectedList ?? [];
     }
-    // Before init: fallback to favorite points from API
     if (favoritePointData.length > 0) {
       return getFavoritePoints(favoritePointData);
     }
@@ -95,7 +92,6 @@ export default function TrendGraphPage() {
 
   const isDataReady = displayMethod === "pointGroup" ? !!effectivePointGroup : !isFavoriteLoading;
 
-  // Build query params reactively — when activePoints or other deps change, queryKey changes → auto refetch
   const pointIdList =
     displayMethod === "pointGroup" ? "" : activePoints.map((p) => p.pointId).join(", ");
   const queryDatetime = timeMode === "past" && selectedTime ? selectedTime : "";
@@ -105,6 +101,7 @@ export default function TrendGraphPage() {
     refetch,
     error,
     isError,
+    isLoading,
   } = useTrendGraphQuery(
     currentTime,
     {
@@ -118,10 +115,11 @@ export default function TrendGraphPage() {
     },
   );
 
-  useEffect(() => {
+  const apiErrorMsg = useMemo(() => {
     if (isError && error) {
-      handleError(error, true);
+      return handleError(error, false).message;
     }
+    return null;
   }, [isError, error]);
 
   const timeOptions = useMemo(
@@ -208,9 +206,6 @@ export default function TrendGraphPage() {
     }));
   }, [trendData]);
 
-  /**
-   * Trigger manual data refetch when the display button is clicked.
-   */
   const handleDisplayClick = () => {
     refetch();
   };
@@ -246,6 +241,8 @@ export default function TrendGraphPage() {
         hasSelectedPoints={
           displayMethod === "pointGroup" ? !!effectivePointGroup : activePoints.length > 0
         }
+        apiErrorMsg={apiErrorMsg}
+        isLoading={isLoading}
       />
     </div>
   );

@@ -137,7 +137,7 @@
       "atLeastOnePair": "At least one alert level pair is required",
       "atLeastOneTriggerOrRestore": "Please enter at least one occurrence/recovery value.",
       "pairRequired": "Please enter {{field}}.",
-      "triggerGeRestore": "{{trigger}} must be greater than or equal to {{restore}}.",
+      "triggerGeRestore": "Please enter a {{trigger}} that is greater than or equal to the {{restore}}.",
       "crossLevelRestoreGtTrigger": "{{restore}} must be greater than {{trigger}}.",
       "targetGreaterThanTrigger": "Target value must be greater than {{field}}.",
       "crossLevel": "Higher level must have a greater value than lower level"
@@ -155,7 +155,7 @@
       "upperRestoreGtLowerRestore": "Upper recovery value must be greater than lower recovery value."
     },
     "schedule": {
-      "atLeastOneAction": "At least one control action is required"
+      "atLeastOneAction": "Please enter either in-time control or end-time control."
     },
     "cycle": {
       "patternRequired": "Please select cycle pattern",

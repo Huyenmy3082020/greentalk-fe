@@ -182,9 +182,9 @@ const createClockOptions = (
           endH = row.endHour ?? "00";
           endM = row.endMinute ?? "00";
 
-          const formatVal = (val?: string | null) => {
+          const formatVal = (val?: string | null, suffix: string = "") => {
             if (!val || val === "ー" || val === "-" || val === EMPTY_DATA) return "";
-            return val;
+            return val + suffix;
           };
 
           const buildRow = (label: string, text: string, allowEmpty = false) => {
@@ -221,7 +221,7 @@ const createClockOptions = (
             contentHtml = `
               ${buildRow(String(t("table.schedule.inTimeAction")), formatVal(d.inTimeAction), true)}
               ${buildRow(String(t("table.schedule.endTimeAction")), formatVal(d.analogValueEnd || d.endTimeAction), true)}
-              ${buildRow(String(t("panel.schedule.continuousLimitTime")), formatVal(d.continuousLimitTime), true)}
+              ${buildRow(String(t("panel.schedule.continuousLimitTime")), formatVal(d.continuousLimitTime, String(t("time.minute"))), true)}
             `;
           } else if (pt === SurveillancePointType.CYCLE) {
             const d = row as CycleRow;
