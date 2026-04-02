@@ -28,7 +28,7 @@ export const OScheduleSettingTable = ({
   valueUnit?: string;
   cyclePatternList: WordingSelectOption[];
 }) => {
-  const { t } = useTranslation("surveillance-info-setting");
+  const { t } = useTranslation(["surveillance-info-setting", "common"]);
   const rows = useSurveillanceInfoSettingStore((s) =>
     s.activeTab === "work" ? s.workRows : s.unworkRows,
   );
@@ -136,7 +136,7 @@ export const OScheduleSettingTable = ({
           // disabled={selectedIds.length !== 1}
           onClick={handleEditClick}
         >
-          {t("button.edit")}
+          {t("common:button.change")}
         </AButton>
       </div>
 

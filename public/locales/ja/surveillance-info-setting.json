@@ -137,7 +137,7 @@
       "atLeastOnePair": "少なくとも1つの警報レベルを入力してください",
       "atLeastOneTriggerOrRestore": "発生値/復旧値を最低一つ入力してください。",
       "pairRequired": "{{field}} を入力してください。",
-      "triggerGeRestore": "{{trigger}} は {{restore}} 以上の値を入力してください。",
+      "triggerGeRestore": "{{triggerShort}}は{{restoreShort}}以上の値を入力して下さい。{{level}} {{triggerShort}} {{restoreShort}}",
       "crossLevelRestoreGtTrigger": "{{restore}} は {{trigger}} より大きい値を入力してください。",
       "targetGreaterThanTrigger": "目標値は {{field}} より大きい値を入力して下さい。",
       "crossLevel": "上位レベルの値は下位レベルより大きくなければなりません"
@@ -155,7 +155,7 @@
       "upperRestoreGtLowerRestore": "上限復旧値は下限復旧値より大きい値を入力して下さい。"
     },
     "schedule": {
-      "atLeastOneAction": "時間内制御または終了時制御のいずれかを入力してください"
+      "atLeastOneAction": "時刻内制御か終了時制御のどちらかを入力してください。"
     },
     "cycle": {
       "patternRequired": "サイクルパターンを選択してください",

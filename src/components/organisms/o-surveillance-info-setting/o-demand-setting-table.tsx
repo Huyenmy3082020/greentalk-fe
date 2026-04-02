@@ -22,7 +22,7 @@ interface ODemandSettingTableProps {
 }
 
 export const ODemandSettingTable = ({ valueUnit = "" }: ODemandSettingTableProps) => {
-  const { t } = useTranslation("surveillance-info-setting");
+  const { t } = useTranslation(["surveillance-info-setting", "common"]);
   const rows = useSurveillanceInfoSettingStore((s) =>
     s.activeTab === "work" ? s.workRows : s.unworkRows,
   );
@@ -117,7 +117,7 @@ export const ODemandSettingTable = ({ valueUnit = "" }: ODemandSettingTableProps
           className="bg-primary hover:bg-primary/80 text-white min-w-[100px]"
           onClick={handleEditClick}
         >
-          {t("button.edit")}
+          {t("common:button.change")}
         </AButton>
       </div>
 

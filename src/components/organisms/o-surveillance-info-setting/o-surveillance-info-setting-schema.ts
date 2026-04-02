@@ -118,6 +118,9 @@ export const validateDemandCrossFields = (data: DemandFormData, t: TFunction): s
         return t("validation.demand.triggerGeRestore", {
           trigger: t(`panel.demand.${level.trigger}`),
           restore: t(`panel.demand.${level.restore}`),
+          level: t(`table.demand.${level.labelKey}`),
+          triggerShort: t("panel.demand.trigger"),
+          restoreShort: t("panel.demand.restore"),
         });
       }
     }

@@ -58,6 +58,9 @@ export const MCycleFormFields = ({
                 value={field.value}
                 onChange={field.onChange}
                 options={actionOptions}
+                classNames={{
+                  label: "bg-white",
+                }}
               />
             ) : (
               <div className="flex items-end gap-x-2">
@@ -94,6 +97,9 @@ export const MCycleFormFields = ({
                 value={field.value}
                 onChange={field.onChange}
                 options={actionOptions}
+                classNames={{
+                  label: "bg-white",
+                }}
               />
             ) : (
               <div className="flex items-end gap-x-2">
@@ -130,7 +136,7 @@ export const MCycleFormFields = ({
                 value={field.value}
                 onChange={field.onChange}
                 options={LIMIT_TIME_OPTIONS}
-                classNames={{ wrapper: "flex-1" }}
+                classNames={{ wrapper: "flex-1", label: "bg-white" }}
                 clearable
                 onClear={() => field.onChange(LIMIT_TIME_OPTIONS[0].value)}
               />
