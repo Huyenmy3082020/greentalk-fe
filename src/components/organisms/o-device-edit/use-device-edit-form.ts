@@ -224,7 +224,6 @@ export const useDeviceEditForm = () => {
     [deviceInfoByType, watchedInfoId],
   );
 
-  console.log("ctRatings", ctRatings.length);
   const ipFlag = selectedProduct?.deviceIpaddressFlag ?? "";
   const hasValidCtRating = React.useMemo(
     () => ctRatings.some((ct) => Number(ct.ctRating) !== -1),
