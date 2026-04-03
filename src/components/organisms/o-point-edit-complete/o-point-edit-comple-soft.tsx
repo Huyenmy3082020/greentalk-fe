@@ -43,7 +43,6 @@ export const OPointEditCompleteSoft = ({ data }: Props) => {
         </div>
       </div>
       <Separator className="bg-gray-200" />
-      {/*  TODO: point type name*/}
       <div className="flex items-start gap-2">
         <Subtitle1 className="w-[180px]">{t("fields.calcOrder")}</Subtitle1>
         <Content1 className="text-secondary-foreground">{data?.calcOrder}</Content1>

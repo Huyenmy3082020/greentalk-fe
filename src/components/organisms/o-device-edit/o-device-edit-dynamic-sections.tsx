@@ -95,8 +95,37 @@ export const ODeviceEditDynamicSections = ({
   return (
     // Card + title luôn hiển thị, không phụ thuộc điều kiện nào
     <div className="flex flex-col gap-6 rounded-lg bg-white p-4">
+      {/* CT Rating */}
+      {(showCtRating || isLoadingCtRating) && (
+        <>
+          <Subtitle1 className="text-slate-900">{t("ctSetting")}</Subtitle1>
+          {isLoadingCtRating ? (
+            <SingleFieldSkeleton />
+          ) : (
+            <div className="w-full max-w-sm">
+              <Controller
+                name="ctRating"
+                control={form.control}
+                render={({ field }) => (
+                  <ASelect
+                    id="ctRating"
+                    name="ctSetting"
+                    label={t("ctSetting")}
+                    options={ctRatingOptions}
+                    value={field.value}
+                    onChange={(val) => field.onChange(val)}
+                    autoFillValue
+                    required
+                    disabled={isUpdate}
+                    classNames={{ label: "bg-white" }}
+                  />
+                )}
+              />
+            </div>
+          )}
+        </>
+      )}
       <Subtitle1 className="text-slate-900">{t("deviceSetting")}</Subtitle1>
-
       {/* Settings */}
       {(showSettings || isLoadingSettings) && (
         <>
@@ -143,36 +172,6 @@ export const ODeviceEditDynamicSections = ({
         </>
       )}
 
-      {/* CT Rating */}
-      {(showCtRating || isLoadingCtRating) && (
-        <>
-          <Subtitle1 className="text-slate-900">{t("ctSetting")}</Subtitle1>
-          {isLoadingCtRating ? (
-            <SingleFieldSkeleton />
-          ) : (
-            <div className="w-full max-w-sm">
-              <Controller
-                name="ctRating"
-                control={form.control}
-                render={({ field }) => (
-                  <ASelect
-                    id="ctRating"
-                    name="ctSetting"
-                    label={t("ctSetting")}
-                    options={ctRatingOptions}
-                    value={field.value}
-                    onChange={(val) => field.onChange(val)}
-                    autoFillValue
-                    disabled={isUpdate}
-                    classNames={{ label: "bg-white" }}
-                  />
-                )}
-              />
-            </div>
-          )}
-        </>
-      )}
-
       {/* Parent Device */}
       {(showParentDevice || isLoadingParents) && (
         <>
@@ -191,6 +190,7 @@ export const ODeviceEditDynamicSections = ({
                     label={t("deviceParentName")}
                     options={parentDeviceOptions}
                     value={field.value}
+                    required
                     onChange={(val) => field.onChange(val)}
                     autoFillValue
                     classNames={{ label: "bg-white" }}

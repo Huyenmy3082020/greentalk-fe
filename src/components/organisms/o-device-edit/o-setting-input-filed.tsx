@@ -63,7 +63,7 @@ export const OSettingInputField = ({
           } else if (setting.valueReg) {
             const regex = buildSafeRegex(setting.valueReg);
             if (regex && !regex.test(value)) {
-              error = `${setting.devicePropertyName} ${t("form.validation.settingInvalidFormat")}`;
+              error = `${setting.devicePropertyName}${t("form.validation.settingInvalidFormat")}`;
             }
           }
         }

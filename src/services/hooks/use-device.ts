@@ -72,7 +72,7 @@ export const useDeviceListQuery = (filter?: DeviceFilterQuery) => {
   const query = useQuery<DeviceListResponse>({
     queryKey: QUERY_KEYS.DEVICE.LIST(filter),
     queryFn: () => deviceService.getListDevice(filter),
-    staleTime: 5 * 60 * 1000,
+    staleTime: 0,
     retry: false,
     placeholderData: keepPreviousData,
   });
@@ -95,7 +95,8 @@ export const useDeviceMakerListQuery = () => {
   const query = useQuery<DeviceMakerListResponse>({
     queryKey: QUERY_KEYS.DEVICE.GET_MAKER_LIST,
     queryFn: () => deviceService.getDeviceMakerList(),
-    staleTime: 5 * 60 * 1000,
+    staleTime: 0,
+    refetchOnMount: true,
     retry: false,
   });
   return {
@@ -121,7 +122,8 @@ export const useDeviceInfoListQuery = ({ isUpdate, options }: DeviceInfoListQuer
   const query = useQuery<ApiListData<DeviceInfo>>({
     queryKey: QUERY_KEYS.DEVICE.GET_INFO_LIST(isUpdate),
     queryFn: () => deviceService.getDeviceInfoList(isUpdate),
-    staleTime: 5 * 60 * 1000,
+    staleTime: 0,
+    refetchOnMount: true,
     retry: false,
     ...options,
   });
@@ -150,7 +152,8 @@ export const useDeviceDataListQuery = ({ params, options }: DeviceDataListQueryP
   const query = useQuery<DeviceDataResponse>({
     queryKey: QUERY_KEYS.DEVICE.GET_DATA_LIST(params),
     queryFn: () => deviceService.getDeviceDataList(params),
-    staleTime: 5 * 60 * 1000,
+    staleTime: 0,
+    refetchOnMount: true,
     retry: false,
     ...options,
   });
@@ -179,7 +182,8 @@ export const useDeviceDataBaseListQuery = ({ params, options }: DeviceDataBaseLi
   const query = useQuery<DeviceDataBase>({
     queryKey: QUERY_KEYS.DEVICE.GET_DATA_BASE_LIST(params),
     queryFn: () => deviceService.getDeviceDataBaseList(params),
-    staleTime: 5 * 60 * 1000,
+    staleTime: 0,
+    refetchOnMount: true,
     retry: false,
     ...options,
   });
@@ -207,7 +211,8 @@ export const useDeviceTypeListQuery = ({ params, options }: DeviceTypeListQueryP
   const query = useQuery<ApiResponse<DeviceType[]>>({
     queryKey: QUERY_KEYS.DEVICE.GET_DEVICE_TYPE(params),
     queryFn: () => deviceService.getDeviceTypeList(params),
-    staleTime: 5 * 60 * 1000,
+    staleTime: 0,
+    refetchOnMount: true,
     retry: false,
     enabled: params.dmid > 0,
     ...options,
@@ -236,7 +241,8 @@ export const useDeviceInfoByTypeQuery = ({ params, options }: DeviceInfoByTypeQu
   const query = useQuery<ApiResponse<DeviceInfoByType[]>>({
     queryKey: QUERY_KEYS.DEVICE.GET_DEVICE_INFO_BY_TYPE(params),
     queryFn: () => deviceService.getDeviceInfoByType(params),
-    staleTime: 5 * 60 * 1000,
+    staleTime: 0,
+    refetchOnMount: true,
     retry: false,
     enabled: params.dtid > 0,
     ...options,
@@ -265,7 +271,8 @@ export const useDeviceSettingQuery = ({ params, options }: DeviceSettingQueryPro
   const query = useQuery<ApiResponse<DeviceSettingItem[]>>({
     queryKey: QUERY_KEYS.DEVICE.GET_DEVICE_SETTING(params),
     queryFn: () => deviceService.getDeviceSetting(params),
-    staleTime: 5 * 60 * 1000,
+    staleTime: 0,
+    refetchOnMount: true,
     retry: false,
     enabled: params.diid > 0,
     ...options,
@@ -294,7 +301,8 @@ export const useDeviceParentListQuery = ({ params, options }: DeviceParentQueryP
   const query = useQuery<ApiResponse<DeviceParent[]>>({
     queryKey: QUERY_KEYS.DEVICE.GET_PARENT_DEVICES(params),
     queryFn: () => deviceService.getParentDevices(params),
-    staleTime: 5 * 60 * 1000,
+    staleTime: 0,
+    refetchOnMount: true,
     retry: false,
     enabled: params.diid > 0,
     ...options,
@@ -323,7 +331,8 @@ export const useDeviceCtRatingQuery = ({ params, options }: DeviceCtRatingQueryP
   const query = useQuery<ApiResponse<DeviceCtRating[]>>({
     queryKey: QUERY_KEYS.DEVICE.GET_CT_RATING(params),
     queryFn: () => deviceService.getCtRating(params),
-    staleTime: 5 * 60 * 1000,
+    staleTime: 0,
+    refetchOnMount: true,
     retry: false,
     enabled: params.diid > 0,
     ...options,
@@ -352,7 +361,8 @@ export const useDeviceSamplingTimeQuery = ({ params, options }: DeviceSamplingTi
   const query = useQuery<ApiResponse<DeviceSamplingTime>>({
     queryKey: QUERY_KEYS.DEVICE.GET_SAMPLING_TIME(params),
     queryFn: () => deviceService.getSamplingTime(params),
-    staleTime: 5 * 60 * 1000,
+    staleTime: 0,
+    refetchOnMount: true,
     retry: false,
     enabled: params.diid > 0,
     ...options,
@@ -376,7 +386,7 @@ export const useDeviceDetailQuery = (deviceId: string) => {
   const query = useQuery<ApiResponse<DeviceDetailResponse>>({
     queryKey: QUERY_KEYS.DEVICE.GET_DETAIL_DEVICE(deviceId),
     queryFn: () => deviceService.getDetailDevice(deviceId),
-    staleTime: 5 * 60 * 1000,
+    staleTime: 0,
     retry: false,
     enabled: deviceId !== null && deviceId !== undefined && String(deviceId).trim() !== "",
   });
