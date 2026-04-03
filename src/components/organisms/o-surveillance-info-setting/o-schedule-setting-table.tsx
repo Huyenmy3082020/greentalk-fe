@@ -118,7 +118,11 @@ export const OScheduleSettingTable = ({
 
   return (
     <div className="flex flex-col">
-      <ATable table={table} withPagination={false} />
+      <ATable
+        table={table}
+        classNames={{ container: "max-h-[400px] overflow-y-auto" }}
+        withPagination={false}
+      />
 
       {/* Table Footer */}
       <div className="p-4 flex justify-end gap-x-4 bg-white">

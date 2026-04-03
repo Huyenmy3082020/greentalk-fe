@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useCallback, useEffect, useMemo, useState } from "react";
+import { useTranslation } from "react-i18next";
 import { useShallow } from "zustand/shallow";
 
 import { getFavoritePoints } from "@/components/molecules/m-popup/m-point-select-popup";
@@ -27,6 +28,8 @@ export default function TrendGraphPage() {
   const [openPointSelectPopup, setOpenPointSelectPopup] = useState(false);
   const [displayMethod, setDisplayMethod] = useState<TrendDisplayMethod>("pointSelect");
   const [selectedPointGroup, setSelectedPointGroup] = useState("");
+
+  const { i18n } = useTranslation();
 
   const handleOpenPointSelectPopup = (open: boolean) => {
     setOpenPointSelectPopup(open);
@@ -117,10 +120,22 @@ export default function TrendGraphPage() {
 
   const apiErrorMsg = useMemo(() => {
     if (isError && error) {
-      return handleError(error, false).message;
+      const backendError = (error as { response?: { data?: { error?: unknown } } })?.response?.data
+        ?.error;
+
+      return {
+        code: typeof backendError === "string" ? backendError : String(backendError || ""),
+        message: handleError(error, false).message,
+      };
     }
     return null;
   }, [isError, error]);
+
+  useEffect(() => {
+    if (isDataReady) {
+      refetch();
+    }
+  }, [i18n.language, isDataReady, refetch]);
 
   const timeOptions = useMemo(
     () =>

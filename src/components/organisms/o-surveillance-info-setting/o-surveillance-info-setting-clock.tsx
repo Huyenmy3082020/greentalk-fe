@@ -26,18 +26,18 @@ type Segment = {
 };
 
 const ANALOG_COLORS = [
-  "#00c951", // Màu 1: green500
-  "#00a6f4", // Màu 2: sky500
-  "#00bc7d", // Màu 3: emerald500
-  "#7ccf00", // Màu 4: lime500
-  "#ff2056", // Màu 5: rose500
-  "#2b7fff", // Màu 6: blue500
-  "#00bba7", // Màu 7: teal500
-  "#ff6900", // Màu 8: orange500
-  "#00b8db", // Màu 9: cyan500
-  "#efb100", // Màu 10: yellow500
-  "#615fff", // Màu 11: indigo500
-  "#ff6467", // Màu 12: red400
+  "#00c951", // Color 1: green500
+  "#00a6f4", // Color 2: sky500
+  "#00bc7d", // Color 3: emerald500
+  "#7ccf00", // Color 4: lime500
+  "#ff2056", // Color 5: rose500
+  "#2b7fff", // Color 6: blue500
+  "#00bba7", // Color 7: teal500
+  "#ff6900", // Color 8: orange500
+  "#00b8db", // Color 9: cyan500
+  "#efb100", // Color 10: yellow500
+  "#615fff", // Color 11: indigo500
+  "#ff6467", // Color 12: red400
 ];
 const EMPTY_COLOR = "rgba(200, 200, 200, 0.5)";
 
