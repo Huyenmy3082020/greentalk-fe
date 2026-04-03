@@ -193,7 +193,7 @@ export const OTrendGraphChart = ({
       min: dataMax - activeZoom * 60 * 1000,
       max: dataMax,
     };
-  }, [seriesData, activeZoom, frameFrom, frameTo]);
+  }, [seriesData, activeZoom, frameFrom, frameTo, customXRange]);
 
   /**
    * Description: Debounced callback fired by the Highcharts navigator/scrollbar on every
@@ -401,12 +401,14 @@ export const OTrendGraphChart = ({
           </div>
         )}
 
-        {apiErrorMsg ? (
+        {apiErrorMsg?.code === "GC30.message.oldFile" ? (
           <div
             className="w-full flex items-center justify-center rounded-lg border border-border bg-white"
             style={{ height: 420 }}
           >
-            <span className="text-sm text-foreground font-medium">{apiErrorMsg}</span>
+            <span className="text-sm text-foreground font-medium whitespace-pre-wrap">
+              {apiErrorMsg.message}
+            </span>
           </div>
         ) : !hasSelectedPoints || !seriesData.some((s) => s.data.length > 0) ? (
           <div
