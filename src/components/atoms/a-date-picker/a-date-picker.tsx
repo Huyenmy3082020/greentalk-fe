@@ -31,7 +31,7 @@ export const ADatePicker = React.forwardRef<HTMLButtonElement, ADateSinglePicker
       disabled,
       calendarProps,
       className,
-      required,
+      required = true,
       dateFormat = "DISPLAY",
       classNames,
       disabledDay,
@@ -104,7 +104,7 @@ export const ADatePicker = React.forwardRef<HTMLButtonElement, ADateSinglePicker
           </PopoverTrigger>
           <PopoverContent className="w-auto overflow-hidden p-0" align="start">
             <ACalendar
-              required
+              required={required}
               mode="single"
               selected={date}
               defaultMonth={date}

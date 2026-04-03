@@ -1,3 +1,4 @@
+import { endOfYear } from "date-fns";
 import { Controller, type UseFormReturn } from "react-hook-form";
 
 import type { DeviceEditFormData } from "./o-device-edit-schema";
@@ -49,7 +50,8 @@ export const ODeviceEditDetails = ({ form, t }: ODeviceEditDetailsProps) => (
           className="h-[44px] w-full"
           selected={field.value ?? undefined}
           onSelect={(date) => field.onChange(date)}
-          disabledDay={{ after: new Date(new Date().getFullYear(), 11, 31, 23, 59, 59, 999) }}
+          disabledDay={{ after: endOfYear(new Date()) }}
+          required={false}
         />
       )}
     />
