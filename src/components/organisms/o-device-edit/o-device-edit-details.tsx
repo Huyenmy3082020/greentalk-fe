@@ -47,6 +47,7 @@ export const ODeviceEditDetails = ({ form, t }: ODeviceEditDetailsProps) => (
           <ADatePicker
             id="purchaseDate"
             label={t("form.purchaseDate")}
+            placeholder={t("form.purchaseDate")}
             classNames={{
               wrapper: "h-full w-full",
               label: "bg-white",

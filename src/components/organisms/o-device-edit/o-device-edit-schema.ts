@@ -21,9 +21,7 @@ export const createDeviceEditSchema = (t: TFunction) =>
       )
       .refine((val) => val.trim() !== "", {
         message: t("device:form.validation.deviceNameRequired"),
-      })
-      .trim(),
-
+      }),
     deviceMakerId: z.string().min(1, t("device:form.validation.makerRequired")),
 
     deviceTypeId: z.string().min(1, t("device:form.validation.deviceTypeRequired")),
@@ -36,9 +34,7 @@ export const createDeviceEditSchema = (t: TFunction) =>
       .refine(
         (val) => !PROHIBITED_CHARS_REGEX.test(val),
         t("device:form.validation.serialNumberInvalid"),
-      )
-      .trim(),
-
+      ),
     purchaseDate: z.date().optional().nullable(),
 
     settings: z.record(z.string(), z.string().optional()).optional(),
