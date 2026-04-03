@@ -73,15 +73,18 @@ export const AAlertDialog = ({
           )}
 
           <AlertDialogAction
+            disabled={isLoading || actionButtonProps?.disabled}
             {...actionButtonProps}
             className={cn(
               buttonVariants({ variant }),
-              "min-w-[120px] cursor-pointer",
+              "min-w-[120px]",
+              !isLoading && !actionButtonProps?.disabled && "cursor-pointer",
               actionButtonProps?.className,
             )}
             onClick={(e) => {
               e.preventDefault();
               e.stopPropagation();
+              if (isLoading) return;
               onAction?.();
             }}
           >

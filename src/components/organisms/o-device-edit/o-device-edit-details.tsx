@@ -1,3 +1,4 @@
+import { endOfDay } from "date-fns";
 import { Controller, type UseFormReturn } from "react-hook-form";
 
 import type { DeviceEditFormData } from "./o-device-edit-schema";
@@ -38,20 +39,29 @@ export const ODeviceEditDetails = ({ form, t }: ODeviceEditDetailsProps) => (
     <Controller
       name="purchaseDate"
       control={form.control}
-      render={({ field }) => (
-        <ADatePicker
-          id="purchaseDate"
-          label={t("form.purchaseDate")}
-          classNames={{
-            wrapper: "h-full w-full ",
-            label: "bg-white",
-          }}
-          className="h-[44px] w-full"
-          selected={field.value ?? undefined}
-          onSelect={(date) => field.onChange(date)}
-          disabledDay={{ after: new Date(new Date().getFullYear(), 11, 31, 23, 59, 59, 999) }}
-        />
-      )}
+      render={({ field }) => {
+        const minDate = new Date(1970, 0, 1);
+        const today = endOfDay(new Date());
+
+        return (
+          <ADatePicker
+            id="purchaseDate"
+            label={t("form.purchaseDate")}
+            classNames={{
+              wrapper: "h-full w-full",
+              label: "bg-white",
+            }}
+            className="h-[44px] w-full"
+            required={false}
+            selected={field.value ?? undefined}
+            onSelect={(date) => field.onChange(date)}
+            calendarProps={{
+              startMonth: minDate,
+              endMonth: today,
+            }}
+          />
+        );
+      }}
     />
   </div>
 );

@@ -57,13 +57,13 @@ export const OSettingInputField = ({
 
         if (showError) {
           if (!value || value.trim() === "") {
-            error = `${setting.devicePropertyName} ${t("form.validation.settingRequired")}`;
+            error = `${setting.devicePropertyName}${t("form.validation.settingRequired")}`;
           } else if (value.length > 36) {
-            error = `${setting.devicePropertyName} ${t("form.validation.settingMax")}`;
+            error = `${setting.devicePropertyName}${t("form.validation.settingMax")}`;
           } else if (setting.valueReg) {
             const regex = buildSafeRegex(setting.valueReg);
             if (regex && !regex.test(value)) {
-              error = `${setting.devicePropertyName} ${t("form.validation.settingInvalidFormat")}`;
+              error = `${setting.devicePropertyName}${t("form.validation.settingInvalidFormat")}`;
             }
           }
         }

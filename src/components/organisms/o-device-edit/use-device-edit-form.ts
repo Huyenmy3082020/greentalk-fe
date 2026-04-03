@@ -229,7 +229,8 @@ export const useDeviceEditForm = () => {
     () => ctRatings.some((ct) => Number(ct.ctRating) !== -1),
     [ctRatings],
   );
-  const showCtRating = parsedInfoId > 0 && ipFlag !== IP_FLAG_GATEWAY && hasValidCtRating;
+  const showCtRating =
+    parsedInfoId > 0 && ipFlag !== IP_FLAG_GATEWAY && (hasValidCtRating || ctRatings.length === 0);
   const showParentDevice = parsedInfoId > 0 && ipFlag !== IP_FLAG_GATEWAY;
   const showSampling = parsedInfoId > 0 && samplingTime !== null && samplingTime?.enabled === true;
   const showSettings = parsedInfoId > 0 && deviceSettings.length > 0;
@@ -241,7 +242,6 @@ export const useDeviceEditForm = () => {
       form.setValue("deviceInfoId", "");
       form.setValue("deviceParentId", "");
       form.setValue("ctRating", "");
-      form.setValue("settings", {});
       form.setValue("requestInterval", "");
       form.setValue("startingMinute", "");
       form.setValue("startingSecond", "");
@@ -273,7 +273,7 @@ export const useDeviceEditForm = () => {
       form.setValue("requestInterval", "");
       form.setValue("startingMinute", "");
       form.setValue("startingSecond", "");
-      form.clearErrors("settings"); // 👈 thêm
+      form.clearErrors("settings");
     },
     [form],
   );
