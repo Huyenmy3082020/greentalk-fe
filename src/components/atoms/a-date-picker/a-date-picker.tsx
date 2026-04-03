@@ -35,6 +35,7 @@ export const ADatePicker = React.forwardRef<HTMLButtonElement, ADateSinglePicker
       dateFormat = "DISPLAY",
       classNames,
       disabledDay,
+      placeholder,
       ...props
     },
     ref,
@@ -94,7 +95,9 @@ export const ADatePicker = React.forwardRef<HTMLButtonElement, ADateSinglePicker
               )}
               {...props}
             >
-              {date ? formatDateTime(date, dateFormat, dateLocale) : t("datePicker.selectDate")}
+              {date
+                ? formatDateTime(date, dateFormat, dateLocale)
+                : placeholder || t("datePicker.selectDate")}
               <CalendarDays
                 className={cn("size-4  group-hover:enabled:text-primary", {
                   "text-gray-400": disabled,

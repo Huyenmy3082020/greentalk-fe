@@ -46,6 +46,7 @@ export type ADateSinglePickerProps = {
    * Callback fired when the selected date changes.
    */
   onSelect: (date: Date | undefined) => void;
+  placeholder?: string;
 } & ADatePickerProps;
 
 export type ADateRangePickerProps = {

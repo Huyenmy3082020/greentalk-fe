@@ -70,7 +70,7 @@ const SettingsSkeleton = () => (
 );
 
 const SingleFieldSkeleton = () => (
-  <div className="flex flex-col gap-2 w-full max-w-sm">
+  <div className="flex flex-col gap-2 w-full">
     <Skeleton className="h-4 w-20" />
     <Skeleton className="h-10 w-full rounded-md" />
   </div>
@@ -94,7 +94,7 @@ export const ODeviceEditDynamicSections = ({
 }: ODeviceEditDynamicSectionsProps) => {
   return (
     // Card + title luôn hiển thị, không phụ thuộc điều kiện nào
-    <div className="flex flex-col gap-6 rounded-lg bg-white p-4">
+    <div className="flex flex-col gap-6 rounded-lg bg-white p-4 ">
       {/* CT Rating */}
       {(showCtRating || isLoadingCtRating) && (
         <>
@@ -102,7 +102,7 @@ export const ODeviceEditDynamicSections = ({
           {isLoadingCtRating ? (
             <SingleFieldSkeleton />
           ) : (
-            <div className="w-full max-w-sm">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
               <Controller
                 name="ctRating"
                 control={form.control}
@@ -179,7 +179,7 @@ export const ODeviceEditDynamicSections = ({
           {isLoadingParents ? (
             <SingleFieldSkeleton />
           ) : (
-            <div className="w-full max-w-sm">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
               <Controller
                 name="deviceParentId"
                 control={form.control}
@@ -207,7 +207,7 @@ export const ODeviceEditDynamicSections = ({
         <>
           <Subtitle1 className="text-slate-900">{t("form.samplingTime")}</Subtitle1>
           {isLoadingSampling ? (
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
               {Array.from({ length: 3 }).map((_, i) => (
                 <div key={i} className="flex flex-col gap-2">
                   <Skeleton className="h-4 w-24" />
@@ -216,7 +216,7 @@ export const ODeviceEditDynamicSections = ({
               ))}
             </div>
           ) : (
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
               <Controller
                 name="requestInterval"
                 control={form.control}
