@@ -16,9 +16,11 @@ import {
   type GetSurveillanceTermMonitoringSpecialParams,
   type MonitoringPeriod,
   type PeriodFormValues,
+  type SurveillanceTermActions,
   type SurveillanceTermDetail,
   type SurveillanceTermDetailQueryParams,
   type SurveillanceTermPeriodType,
+  type SurveillanceTermState,
   type SurveillanceTermTypeType,
 } from "@/types";
 
@@ -30,6 +32,8 @@ interface SurveillanceTermContextValue {
   isDetailLoading: boolean;
   surveillanceType?: SurveillanceTermTypeType;
   surveillanceList: MonitoringPeriod[];
+  basicInfo?: SurveillanceTermState["basicInfo"];
+  setBasicInfo: SurveillanceTermActions["setBasicInfo"];
 
   // Period
   period: SurveillanceTermPeriodType;
@@ -155,6 +159,8 @@ export const OSurveillanceTermProvider = ({ children }: SurveillanceTermProvider
 
   const value = React.useMemo<SurveillanceTermContextValue>(
     () => ({
+      basicInfo,
+      setBasicInfo,
       params,
       setParams,
       period,
@@ -178,6 +184,8 @@ export const OSurveillanceTermProvider = ({ children }: SurveillanceTermProvider
       clearBasicInfo,
     }),
     [
+      basicInfo,
+      setBasicInfo,
       params,
       setParams,
       period,

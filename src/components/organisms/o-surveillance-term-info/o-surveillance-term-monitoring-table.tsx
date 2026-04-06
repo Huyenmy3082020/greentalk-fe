@@ -21,6 +21,7 @@ export const OSurveillanceTermMonitoringTable = () => {
   const navigate = useNavigate();
   const { t } = useTranslation("surveillance-term");
   const {
+    basicInfo,
     termDetail,
     periodYear,
     surveillanceList,
@@ -102,12 +103,12 @@ export const OSurveillanceTermMonitoringTable = () => {
         endDD,
         periodSurveillanceType: selectedMonitoring.type,
         suType: String(termDetail?.surveillanceType),
-        cycle: termDetail?.cycle ?? "",
         scheduleCycleType: termDetail?.scheduleCycleType ?? "",
-        demandUnitId: termDetail?.demandUnitId ?? "",
-        demandAiId: termDetail?.demandAiId ?? "",
-        maskTime: termDetail?.maskTime ?? "",
-        averageCalculationId: termDetail?.averageCalculationId ?? "",
+        cycle: basicInfo?.cycle ?? "",
+        demandUnitId: basicInfo?.demandUnitId ?? "",
+        demandAiId: basicInfo?.demandAiId ?? "",
+        maskTime: basicInfo?.maskTime ?? "",
+        averageCalculationId: basicInfo?.averageCalculationId ?? "",
       }).toString(),
     });
   };

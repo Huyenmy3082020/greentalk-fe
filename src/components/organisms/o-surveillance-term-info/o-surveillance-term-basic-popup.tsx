@@ -2,7 +2,6 @@ import React from "react";
 import { Controller } from "react-hook-form";
 import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router";
-import { useShallow } from "zustand/shallow";
 
 import {
   surveillanceTermBasicSchema,
@@ -26,23 +25,24 @@ import { AField, AFieldError } from "@/components/atoms/a-field";
 import { AInput } from "@/components/atoms/a-input";
 import { ASelect } from "@/components/atoms/a-select";
 import { useI18nForm } from "@/hooks";
+import { ROUTES, serializeUrl } from "@/lib/configs";
 import { cn } from "@/lib/utils";
 import { useSurveillanceTermDetailMutations } from "@/services/hooks";
-import { useSurveillanceTermStore } from "@/stores/surveillance-term.store";
 import { SurveillanceTermType } from "@/types";
 
 export const OSurveillanceTermBasicPopup = () => {
   const navigate = useNavigate();
   const { t } = useTranslation("surveillance-term");
-  const { basicInfo, setBasicInfo } = useSurveillanceTermStore(
-    useShallow((state) => ({
-      basicInfo: state.basicInfo,
-      setBasicInfo: state.setBasicInfo,
-    })),
-  );
 
-  const { termDetail, surveillanceType, periodYear, setOpenBasicPopup } =
-    useSurveillanceTermContext();
+  const {
+    params,
+    basicInfo,
+    setBasicInfo,
+    termDetail,
+    surveillanceType,
+    periodYear,
+    setOpenBasicPopup,
+  } = useSurveillanceTermContext();
 
   const { updateBasicInfo, isUpdatingBasicInfo } = useSurveillanceTermDetailMutations();
 
@@ -120,7 +120,11 @@ export const OSurveillanceTermBasicPopup = () => {
   const handleCancel = () => {
     const confirmedName = termDetail?.periodGroupName || basicInfo?.periodGroupName;
     if (!confirmedName) {
-      navigate(-1);
+      navigate(
+        serializeUrl(ROUTES.DASHBOARD.UTILITY.SURVEILLANCE_INFO_DETAIL, {
+          pid: params?.pid,
+        }),
+      );
     } else {
       setOpenBasicPopup?.(false);
     }
