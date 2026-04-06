@@ -1,20 +1,45 @@
 {
   "downloadSection": {
     "title": "Database Construction File Download",
-    "createFile": "Create File"
+    "createFile": "Create File",
+    "download": "Download",
+    "createdAtLabel": "File Creation Date and Time"
   },
   "uploadSection": {
     "title": "Database Construction File Upload",
     "selectFile": "Database Construction",
     "selectFileHighlight": "Select File",
     "acceptedFormat": "db_products.gt",
-    "upload": "Upload"
+    "upload": "Upload",
+    "uploadedAtLabel": "File Upload Date and Time",
+    "apply": "Apply",
+    "delete": "Delete",
+    "noFileSelected": "No upload file specified"
   },
   "historySection": {
     "title": "Database Construction File Reflection History",
-    "uploadedAt": "Upload Date/Time",
-    "processedAt": "Processing Date/Time",
+    "uploadedAt": "Upload Date and Time",
+    "processedAt": "Processing Date and Time",
     "result": "Processing Result",
     "noHistory": "No file reflection history available."
+  },
+  "button": {
+    "cancel": "Cancel",
+    "confirm": "Confirm"
+  },
+  "dialog": {
+    "title": "Confirm Override",
+    "content": "The existing download file will be overwritten. Do you wish to proceed?",
+    "reflectTitle": "Confirm Update",
+    "reflectContent": "The content of the uploaded file will be applied to GreenTALK. Do you wish to proceed?"
+  },
+  "databaseConstruction": {
+    "processResult": {
+      "beforeProcessing": "Before Processing",
+      "processing": "Processing",
+      "success": "Success",
+      "failure": "Failure",
+      "none": "None"
+    }
   }
 }

@@ -1,9 +1,12 @@
+import { getProcessResultLabel } from "./o-database-construction-helper";
+
 import type { DatabaseConstructionHistory } from "@/types";
 import type { ColumnDef } from "@tanstack/react-table";
 import type { TFunction } from "i18next";
 
 import { ATableColumnHeader } from "@/components/atoms/a-table";
 import { Body2 } from "@/components/atoms/a-typography";
+import { EMPTY_DATA } from "@/lib/constants";
 
 /**
  * Generate column definitions for the database construction history table.
@@ -33,7 +36,7 @@ export const getDatabaseConstructionColumns = (
     header: ({ column }) => (
       <ATableColumnHeader column={column} label={t("historySection.processedAt")} />
     ),
-    cell: ({ row }) => <Body2>{row.original.processTime}</Body2>,
+    cell: ({ row }) => <Body2>{row.original.processTime ?? EMPTY_DATA}</Body2>,
     enableSorting: true,
     enableHiding: false,
   },
@@ -43,7 +46,11 @@ export const getDatabaseConstructionColumns = (
     header: ({ column }) => (
       <ATableColumnHeader column={column} label={t("historySection.result")} />
     ),
-    cell: ({ row }) => <Body2 dangerouslySetInnerHTML={renderHtml(row.original.processResult)} />,
+    cell: ({ row }) => (
+      <Body2
+        dangerouslySetInnerHTML={renderHtml(getProcessResultLabel(row.original.processResult, t))}
+      />
+    ),
     enableSorting: true,
     enableHiding: false,
   },

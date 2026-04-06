@@ -1,20 +1,46 @@
 {
   "downloadSection": {
-    "title": "Tải xuống tệp xây dựng cơ sở dữ liệu",
-    "createFile": "Tạo tệp"
+    "title": "Tải xuống tệp cấu hình xây dựng cơ sở dữ liệu",
+    "createFile": "Tạo tệp",
+    "download": "Tải xuống",
+    "createdAtLabel": "Ngày giờ tạo tệp tải xuống"
   },
   "uploadSection": {
-    "title": "Tải lên tệp xây dựng cơ sở dữ liệu",
+    "title": "Tải lên tệp cấu hình xây dựng cơ sở dữ liệu",
     "selectFile": "Xây dựng cơ sở dữ liệu",
     "selectFileHighlight": "Chọn tệp",
     "acceptedFormat": "db_products.gt",
-    "upload": "Tải lên"
+    "upload": "Tải lên",
+    "uploadedAtLabel": "Ngày giờ tải tệp lên",
+    "apply": "Phản ánh",
+    "delete": "Xóa",
+    "noFileSelected": "Chưa chỉ định tệp tải lên"
   },
   "historySection": {
-    "title": "Lịch sử phản ánh tệp xây dựng cơ sở dữ liệu",
+    "title": "Lịch sử áp dụng tệp cấu trúc cơ sở dữ liệu",
     "uploadedAt": "Ngày giờ tải lên",
+
     "processedAt": "Ngày giờ xử lý",
     "result": "Kết quả xử lý",
-    "noHistory": "Không có lịch sử phản ánh tệp."
+    "noHistory": "Không có lịch sử áp dụng tệp."
+  },
+  "button": {
+    "cancel": "Thoát",
+    "confirm": "Xác nhận"
+  },
+  "dialog": {
+    "title": "Xác nhận ghi đè",
+    "content": "Tệp tải xuống đã tồn tại sẽ bị ghi đè, bạn có chắc chắn muốn tiếp tục?",
+    "reflectTitle": "Xác nhận cập nhật",
+    "reflectContent": "Nội dung tệp tải lên sẽ được áp dụng vào GreenTALK, bạn có chắc chắn muốn tiếp tục?"
+  },
+  "databaseConstruction": {
+    "processResult": {
+      "beforeProcessing": "Trước khi bắt đầu xử lý",
+      "processing": "Đang xử lý",
+      "success": "Thành công",
+      "failure": "Thất bại",
+      "none": "Không có"
+    }
   }
 }

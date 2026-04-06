@@ -303,6 +303,7 @@ export const QUERY_KEYS = {
   },
   DATABASE_CONSTRUCTION: {
     GET_HISTORY: ["database-construction", "history"] as const,
+    GET_PAGE_DATA: ["database-construction", "page-data"] as const,
   },
   CONTROL_SETTING: {
     SEARCH: (params: ControlSettingSearchParams) =>
