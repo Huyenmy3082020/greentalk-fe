@@ -41,10 +41,10 @@ export const OSurveillanceTermPeriodSettings = () => {
   }, [t, period]);
 
   const handleRegister = async () => {
-    const startMM = periodFormValues.startMM;
-    const startDD = periodFormValues.startDD;
-    const endMM = periodFormValues.endMM;
-    const endDD = periodFormValues.endDD;
+    const startMM = periodFormValues.startMM.padStart(2, "0");
+    const startDD = periodFormValues.startDD.padStart(2, "0");
+    const endMM = periodFormValues.endMM.padStart(2, "0");
+    const endDD = periodFormValues.endDD.padStart(2, "0");
 
     if (period === SurveillanceTermPeriod.SPECIAL) {
       if (
@@ -62,10 +62,10 @@ export const OSurveillanceTermPeriodSettings = () => {
         year: periodYear,
         periodGroupId: termDetail?.periodGroupId,
         periodSurveillanceType: period,
-        startMM: startMM.padStart(2, "0"),
-        startDD: startDD.padStart(2, "0"),
-        endMM: endMM.padStart(2, "0"),
-        endDD: endDD.padStart(2, "0"),
+        startMM,
+        startDD,
+        endMM,
+        endDD,
       },
       {
         onSuccess: () => {
@@ -77,10 +77,10 @@ export const OSurveillanceTermPeriodSettings = () => {
               periodId: termDetail?.periodId ?? "",
               periodGroupName: termDetail?.periodGroupName ?? "",
               year: String(periodYear),
-              startMM: periodFormValues.startMM,
-              startDD: periodFormValues.startDD,
-              endMM: periodFormValues.endMM,
-              endDD: periodFormValues.endDD,
+              startMM,
+              startDD,
+              endMM,
+              endDD,
               periodSurveillanceType: period,
               suType: String(termDetail?.surveillanceType),
               cycle: termDetail?.cycle ?? "",

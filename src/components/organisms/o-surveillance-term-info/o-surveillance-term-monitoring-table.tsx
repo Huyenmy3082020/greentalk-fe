@@ -82,26 +82,32 @@ export const OSurveillanceTermMonitoringTable = () => {
       notification.error(t("message.notSelectedPeriod"));
       return;
     }
+
+    const startMM = selectedMonitoring.startDate.substring(0, 2);
+    const startDD = selectedMonitoring.startDate.substring(2, 4);
+    const endMM = selectedMonitoring.endDate.substring(0, 2);
+    const endDD = selectedMonitoring.endDate.substring(2, 4);
+
     navigate({
       pathname: ROUTES.DASHBOARD.UTILITY.SURVEILLANCE_INFO_SETTING,
       search: createSearchParams({
         pid: String(termDetail?.pointId),
         pgid: termDetail?.periodGroupId ?? "",
         periodId: selectedMonitoring.periodId,
-        year: String(periodYear),
-        startMM: selectedMonitoring.startDate.substring(0, 2),
-        startDD: selectedMonitoring.startDate.substring(2, 4),
-        endMM: selectedMonitoring.endDate.substring(0, 2),
-        endDD: selectedMonitoring.endDate.substring(2, 4),
-        periodSurveillanceType: selectedMonitoring.type,
         periodGroupName: termDetail?.periodGroupName ?? "",
-        scheduleCycleType: termDetail?.scheduleCycleType ?? "",
+        year: String(periodYear),
+        startMM,
+        startDD,
+        endMM,
+        endDD,
+        periodSurveillanceType: selectedMonitoring.type,
+        suType: String(termDetail?.surveillanceType),
         cycle: termDetail?.cycle ?? "",
-        maskTime: termDetail?.maskTime ?? "",
+        scheduleCycleType: termDetail?.scheduleCycleType ?? "",
         demandUnitId: termDetail?.demandUnitId ?? "",
         demandAiId: termDetail?.demandAiId ?? "",
+        maskTime: termDetail?.maskTime ?? "",
         averageCalculationId: termDetail?.averageCalculationId ?? "",
-        suType: String(termDetail?.surveillanceType),
       }).toString(),
     });
   };
