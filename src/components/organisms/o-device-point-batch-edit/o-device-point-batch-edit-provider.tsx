@@ -1,11 +1,13 @@
 import React, { createContext, useContext } from "react";
-import { FormProvider, useFieldArray } from "react-hook-form";
+import { FormProvider, useFieldArray, type UseFormReturn } from "react-hook-form";
 import { useTranslation } from "react-i18next";
 import { useLocation } from "react-router";
 
 import {
   createDevicePointBatchEditSchema,
+  devicePointBatchEditPatternSchema,
   type DevicePointBatchEditFormData,
+  type DevicePointBatchEditPatternFormData,
 } from "./o-device-point-batch-edit.schema";
 
 import { useI18nForm } from "@/hooks";
@@ -25,12 +27,14 @@ interface DevicePointBatchEditContextValue {
   dataRefetch: () => void;
   deviceId: string;
   isLoading: boolean;
+  isRefetching: boolean;
   activeTab?: string;
   setActiveTab: (tab: string) => void;
   indexMap: Record<number, number>;
   applyDevicePattern: (deviceName: string, pattern: DevicePointPatternType) => void;
   deleteConfirm?: boolean;
   setDeleteConfirm: React.Dispatch<React.SetStateAction<boolean>>;
+  formPattern: UseFormReturn<DevicePointBatchEditPatternFormData>;
 }
 
 // ─── Context ─────────────────────────────────────────────────────────────────
@@ -44,7 +48,12 @@ export const ODevicePointBatchEditProvider = ({ children }: { children: React.Re
   const deviceId = getSearchParamValue(location.search, "did") ?? "";
   const { t } = useTranslation("device-batch");
 
-  const { data, isLoading, refetch: dataRefetch } = useDevicePointBatchQuery(deviceId);
+  const {
+    data,
+    isLoading,
+    refetch: dataRefetch,
+    isRefetching,
+  } = useDevicePointBatchQuery(deviceId);
 
   const [activeTab, setActiveTab] = React.useState<string | undefined>();
   const [deleteConfirm, setDeleteConfirm] = React.useState<boolean>(false);
@@ -71,11 +80,22 @@ export const ODevicePointBatchEditProvider = ({ children }: { children: React.Re
     );
   }, [data]);
 
+  const formPattern = useI18nForm<DevicePointBatchEditPatternFormData>({
+    schema: devicePointBatchEditPatternSchema(t),
+    values: {
+      deviceName: data?.deviceName ?? "",
+      pattern: DevicePointPattern.DEVICE_DATA_NAME,
+    },
+    mode: "onChange",
+  });
+
   const schema = React.useMemo(() => createDevicePointBatchEditSchema(t), [t]);
 
   const form = useI18nForm<DevicePointBatchEditFormData>({
     schema,
-    defaultValues: { points: initialPoints },
+    defaultValues: {
+      points: initialPoints,
+    },
     mode: "onChange",
   });
 
@@ -143,12 +163,14 @@ export const ODevicePointBatchEditProvider = ({ children }: { children: React.Re
         dataRefetch,
         deviceId,
         isLoading,
+        isRefetching,
         activeTab,
         setActiveTab,
         indexMap,
         applyDevicePattern,
         deleteConfirm,
         setDeleteConfirm,
+        formPattern,
       }}
     >
       <FormProvider {...form}>{children}</FormProvider>

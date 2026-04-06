@@ -241,6 +241,12 @@ export const ROUTES = {
   },
 } as const;
 
+export const autoRedirectPath: string[] = [
+  ROUTES.SYSTEM_ERROR,
+  ROUTES.SESSION_TIMEOUT,
+  ROUTES.AUTH.ROOT,
+  ROUTES.AUTH.LOGIN,
+];
 /**
  * Sidebar route configuration
  * The Id field is synchronized with the Database. Please do not make arbitrary changes

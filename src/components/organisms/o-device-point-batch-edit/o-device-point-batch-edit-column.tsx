@@ -14,7 +14,6 @@ import { AField, AFieldError } from "@/components/atoms/a-field";
 import { AInput } from "@/components/atoms/a-input";
 import { ARadioGroup } from "@/components/atoms/a-radio-group";
 import { ATableColumnHeader } from "@/components/atoms/a-table";
-import { ATooltip } from "@/components/atoms/a-tooltip";
 import { Body2, Content1 } from "@/components/atoms/a-typography";
 import { EMPTY_DATA } from "@/lib/constants";
 import { cn } from "@/lib/utils";
@@ -107,7 +106,7 @@ const PointStatusCell = ({ row }: { row: Row<DevicePointBatch> }) => {
   );
 };
 
-const SignificantDigitsCell = ({ row, t }: { row: Row<DevicePointBatch>; t: TFunction }) => {
+const IntegralCell = ({ row, t }: { row: Row<DevicePointBatch>; t: TFunction }) => {
   const { control } = useFormContext<DevicePointBatchEditFormData>();
   const { index, isEditable, isDeleted } = useRowState(
     row.original.deviceDataId,
@@ -117,63 +116,65 @@ const SignificantDigitsCell = ({ row, t }: { row: Row<DevicePointBatch>; t: TFun
   const showDigits = DIGIT_TYPES.has(row.original.pointType ?? "");
 
   if (!showDigits) {
-    return <span className="invisible">{t("table.significantDigits")}</span>;
+    return <span className="invisible">{t("table.integral")}</span>;
   }
 
   return (
-    <div className="flex items-center gap-1 whitespace-nowrap">
-      <Controller
-        control={control}
-        name={`points.${index}.integral`}
-        render={({ field, fieldState }) => (
-          <AField data-invalid={fieldState.invalid}>
-            <ATooltip
-              content={fieldState.error?.message}
-              contentClassName="bg-red-100 text-red-500 [&_svg]:bg-red-100 [&_svg]:fill-red-100"
-            >
-              <div className="flex items-center">
-                <Body2>{t("table.integral")}</Body2>
-                <AInput
-                  {...field}
-                  variant="sm"
-                  disabled={disabled}
-                  aria-invalid={fieldState.invalid}
-                  className="w-8"
-                  classNames={{ wrapper: "w-8" }}
-                />
-                <Body2>{t("table.digit")}</Body2>
-              </div>
-            </ATooltip>
-          </AField>
-        )}
-      />
+    <Controller
+      control={control}
+      name={`points.${index}.integral`}
+      render={({ field, fieldState }) => (
+        <AField data-invalid={fieldState.invalid} className="w-full">
+          <AInput
+            {...field}
+            variant="md"
+            disabled={disabled}
+            aria-invalid={fieldState.invalid}
+            className="w-full"
+            classNames={{ wrapper: "w-full" }}
+          />
+          {fieldState.error && (
+            <AFieldError errors={[fieldState.error]} className="whitespace-break-spaces" />
+          )}
+        </AField>
+      )}
+    />
+  );
+};
 
-      <Controller
-        control={control}
-        name={`points.${index}.fractional`}
-        render={({ field, fieldState }) => (
-          <ATooltip
-            content={fieldState?.error?.message}
-            contentClassName="bg-red-100 text-red-500 [&_svg]:bg-red-100 [&_svg]:fill-red-100"
-          >
-            <AField data-invalid={fieldState.invalid}>
-              <div className="flex items-center">
-                <Body2>{t("table.fractional")}</Body2>
-                <AInput
-                  {...field}
-                  variant="sm"
-                  disabled={disabled}
-                  aria-invalid={fieldState.invalid}
-                  className="w-8"
-                  classNames={{ wrapper: "w-8" }}
-                />
-                <Body2>{t("table.digit")}</Body2>
-              </div>
-            </AField>
-          </ATooltip>
-        )}
-      />
-    </div>
+const FractionalCell = ({ row, t }: { row: Row<DevicePointBatch>; t: TFunction }) => {
+  const { control } = useFormContext<DevicePointBatchEditFormData>();
+  const { index, isEditable, isDeleted } = useRowState(
+    row.original.deviceDataId,
+    row.original.pointId,
+  );
+  const disabled = !isEditable || isDeleted;
+  const showDigits = DIGIT_TYPES.has(row.original.pointType ?? "");
+
+  if (!showDigits) {
+    return <span className="invisible">{t("table.fractional")}</span>;
+  }
+
+  return (
+    <Controller
+      control={control}
+      name={`points.${index}.fractional`}
+      render={({ field, fieldState }) => (
+        <AField data-invalid={fieldState.invalid} className="w-full">
+          <AInput
+            {...field}
+            variant="md"
+            disabled={disabled}
+            aria-invalid={fieldState.invalid}
+            className="w-full"
+            classNames={{ wrapper: "w-full" }}
+          />
+          {fieldState.error && (
+            <AFieldError errors={[fieldState.error]} className="whitespace-break-spaces" />
+          )}
+        </AField>
+      )}
+    />
   );
 };
 
@@ -181,7 +182,7 @@ const SignificantDigitsCell = ({ row, t }: { row: Row<DevicePointBatch>; t: TFun
 
 const MakeCheckCell = ({ row }: { row: Row<DevicePointBatch> }) => {
   const { indexMap } = useDevicePointBatchEditContext();
-  const { control, setValue } = useFormContext<DevicePointBatchEditFormData>();
+  const { control, setValue, clearErrors } = useFormContext<DevicePointBatchEditFormData>();
 
   const index = indexMap[row.original.deviceDataId];
   const checked = useWatch({ control, name: `points.${index}.makeChecked` });
@@ -191,9 +192,16 @@ const MakeCheckCell = ({ row }: { row: Row<DevicePointBatch> }) => {
     <div className="flex justify-center">
       <ACheckbox
         checked={!!checked}
-        onCheckedChange={(val: boolean) =>
-          setValue(`points.${index}.makeChecked`, val, { shouldValidate: false })
-        }
+        onCheckedChange={(val: boolean) => {
+          setValue(`points.${index}.makeChecked`, val, { shouldValidate: false });
+          if (!val) {
+            clearErrors([
+              `points.${index}.pointName`,
+              `points.${index}.integral`,
+              `points.${index}.fractional`,
+            ]);
+          }
+        }}
         className="size-5"
       />
     </div>
@@ -202,14 +210,22 @@ const MakeCheckCell = ({ row }: { row: Row<DevicePointBatch> }) => {
 
 const UpdateCheckCell = ({ row }: { row: Row<DevicePointBatch> }) => {
   const { indexMap } = useDevicePointBatchEditContext();
-  const { control, setValue } = useFormContext<DevicePointBatchEditFormData>();
+  const { control, setValue, clearErrors } = useFormContext<DevicePointBatchEditFormData>();
 
   const index = indexMap[row.original.deviceDataId];
   const checked = useWatch({ control, name: `points.${index}.updateChecked` });
 
   const handleChange = (val: boolean) => {
     setValue(`points.${index}.updateChecked`, val, { shouldValidate: false });
-    if (val) setValue(`points.${index}.deleteChecked`, false, { shouldValidate: false });
+    if (val) {
+      setValue(`points.${index}.deleteChecked`, false, { shouldValidate: false });
+    } else {
+      clearErrors([
+        `points.${index}.pointName`,
+        `points.${index}.integral`,
+        `points.${index}.fractional`,
+      ]);
+    }
   };
   if (row.original.pointId === null) return null;
 
@@ -244,7 +260,7 @@ const DeleteCheckCell = ({ row }: { row: Row<DevicePointBatch> }) => {
 
 const MakeAllCheckHeader = ({ newPoints, t }: { newPoints: DevicePointBatch[]; t: TFunction }) => {
   const { indexMap } = useDevicePointBatchEditContext();
-  const { control, setValue } = useFormContext<DevicePointBatchEditFormData>();
+  const { control, setValue, clearErrors } = useFormContext<DevicePointBatchEditFormData>();
 
   const values = useWatch({
     control,
@@ -255,11 +271,18 @@ const MakeAllCheckHeader = ({ newPoints, t }: { newPoints: DevicePointBatch[]; t
   const indeterminate = !allChecked && (values as boolean[]).some(Boolean);
 
   const handleAll = (checked: boolean) => {
-    newPoints.forEach((p) =>
-      setValue(`points.${indexMap[p.deviceDataId]}.makeChecked`, checked, {
-        shouldValidate: false,
-      }),
-    );
+    newPoints.forEach((p) => {
+      const index = indexMap[p.deviceDataId];
+      setValue(`points.${index}.makeChecked`, checked, { shouldValidate: false });
+      // ← Khi uncheck all: clear errors cho từng row
+      if (!checked) {
+        clearErrors([
+          `points.${index}.pointName`,
+          `points.${index}.integral`,
+          `points.${index}.fractional`,
+        ]);
+      }
+    });
   };
 
   return (
@@ -282,7 +305,7 @@ const UpdateAllCheckHeader = ({
   t: TFunction;
 }) => {
   const { indexMap } = useDevicePointBatchEditContext();
-  const { control, setValue } = useFormContext<DevicePointBatchEditFormData>();
+  const { control, setValue, clearErrors } = useFormContext<DevicePointBatchEditFormData>();
 
   const values = useWatch({
     control,
@@ -296,7 +319,16 @@ const UpdateAllCheckHeader = ({
     existingPoints.forEach((p) => {
       const index = indexMap[p.deviceDataId];
       setValue(`points.${index}.updateChecked`, checked, { shouldValidate: false });
-      if (checked) setValue(`points.${index}.deleteChecked`, false, { shouldValidate: false });
+      if (checked) {
+        setValue(`points.${index}.deleteChecked`, false, { shouldValidate: false });
+      } else {
+        // ← Khi uncheck all: clear errors cho từng row
+        clearErrors([
+          `points.${index}.pointName`,
+          `points.${index}.integral`,
+          `points.${index}.fractional`,
+        ]);
+      }
     });
   };
 
@@ -435,11 +467,19 @@ export const getODevicePointBatchColumns = ({ t, points }: GetODevicePointBatchC
 
     // ── 表示(桁)設定 ──────────────────────────────────────────────────────────
     columnHelper.display({
-      id: "significantDigits",
-      header: ({ column }) => (
-        <ATableColumnHeader column={column} label={t("table.significantDigits")} />
-      ),
-      cell: ({ row }) => <SignificantDigitsCell row={row} t={t} />,
+      id: "integral",
+      header: ({ column }) => <ATableColumnHeader column={column} label={t("table.integral")} />,
+      cell: ({ row }) => <IntegralCell row={row} t={t} />,
+      size: 185,
+      minSize: 185,
+    }),
+
+    columnHelper.display({
+      id: "fractional",
+      header: ({ column }) => <ATableColumnHeader column={column} label={t("table.fractional")} />,
+      cell: ({ row }) => <FractionalCell row={row} t={t} />,
+      size: 185,
+      minSize: 185,
     }),
 
     // ── 作成 ──────────────────────────────────────────────────────────────────

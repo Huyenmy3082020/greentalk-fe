@@ -5,7 +5,7 @@ import { DIGIT_TYPES } from "./o-device-point-batch-edit.constant";
 import type { TFunction } from "i18next";
 
 import { PROHIBITED_CHARS_REGEX } from "@/lib/constants";
-import { DevicePointStatus } from "@/types";
+import { DevicePointPattern, DevicePointStatus, type DevicePointPatternType } from "@/types";
 
 const pointFieldSchema = z.object({
   deviceDataId: z.number(),
@@ -32,7 +32,7 @@ export const createDevicePointBatchEditSchema = (t: TFunction) =>
         if (!shouldValidate || point.deleteChecked) return;
 
         // ── pointName ──────────────────────────────────────────────
-        if (!point.pointName || point.pointName.trim() === "") {
+        if (!point.pointName) {
           ctx.addIssue({
             code: z.ZodIssueCode.custom,
             message: t("errors.pointNameRequired"),
@@ -93,6 +93,12 @@ export const createDevicePointBatchEditSchema = (t: TFunction) =>
             message: t("errors.notNumber"),
             path: [index, "fractional"],
           });
+        } else if (point.fractional.length > 1) {
+          ctx.addIssue({
+            code: z.ZodIssueCode.custom,
+            message: t("errors.fractionalZero"),
+            path: [index, "fractional"],
+          });
         } else if (Number(point.fractional) > 4) {
           ctx.addIssue({
             code: z.ZodIssueCode.custom,
@@ -106,4 +112,21 @@ export const createDevicePointBatchEditSchema = (t: TFunction) =>
 
 export type DevicePointBatchEditFormData = z.infer<
   ReturnType<typeof createDevicePointBatchEditSchema>
+>;
+
+export const devicePointBatchEditPatternSchema = (t: TFunction) =>
+  z.object({
+    deviceName: z
+      .string()
+      .max(20, {
+        error: t("errors.nameTooLong"),
+      })
+      .refine((val) => !PROHIBITED_CHARS_REGEX.test(val), {
+        message: t("alerts.patternIllegal"),
+      }),
+    pattern: z.custom<DevicePointPatternType>().default(DevicePointPattern.DEVICE_DATA_NAME),
+  });
+
+export type DevicePointBatchEditPatternFormData = z.infer<
+  ReturnType<typeof devicePointBatchEditPatternSchema>
 >;

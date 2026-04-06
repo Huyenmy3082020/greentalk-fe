@@ -5,7 +5,7 @@ import { useShallow } from "zustand/shallow";
 
 import { getSurveillanceTermBasicInfo } from "./o-surveillance-term.helper";
 
-import { ROUTES, searchParams, serializeUrl } from "@/lib/configs";
+import { autoRedirectPath, ROUTES, searchParams, serializeUrl } from "@/lib/configs";
 import {
   useSurveillanceTermDetailQuery,
   useSurveillanceTermMonitoringSpecialQuery,
@@ -120,6 +120,8 @@ export const OSurveillanceTermProvider = ({ children }: SurveillanceTermProvider
 
   /** Blocker When periodGroupId is Falsy */
   const blockerBack = useBlocker(({ nextLocation }) => {
+    if (autoRedirectPath.includes(nextLocation.pathname)) return false;
+
     const isLeavingTerm = !nextLocation.pathname?.includes("surveillanceTermInfo");
     const hasNoPeriodGroup = !termDetail?.periodGroupId && !!basicInfo?.periodGroupName;
     if (isLeavingTerm) {

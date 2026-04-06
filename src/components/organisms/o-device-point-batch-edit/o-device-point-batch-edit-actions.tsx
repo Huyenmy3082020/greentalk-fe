@@ -12,7 +12,7 @@ import type { DevicePointsEditRequest } from "@/types";
 import { AAlertDialog } from "@/components/atoms/a-alert-dialog";
 import { AButton } from "@/components/atoms/a-button";
 import { H6 } from "@/components/atoms/a-typography";
-import { ROUTES, serializeUrl } from "@/lib/configs";
+import { autoRedirectPath, ROUTES, serializeUrl } from "@/lib/configs";
 import { notification } from "@/lib/notification";
 import { useDevicePointBatchMutations } from "@/services/hooks";
 import { useAuthStore } from "@/stores";
@@ -20,7 +20,7 @@ import { useAuthStore } from "@/stores";
 export const ODevicePointBatchEditActions = () => {
   const navigate = useNavigate();
   const { t } = useTranslation("device-batch");
-  const { deviceId, data } = useDevicePointBatchEditContext();
+  const { deviceId, data, formPattern } = useDevicePointBatchEditContext();
   const { register, isRegistering } = useDevicePointBatchMutations();
   const { isAuthenticated } = useAuthStore(
     useShallow((state) => ({
@@ -49,6 +49,7 @@ export const ODevicePointBatchEditActions = () => {
   );
 
   const blockerBack = useBlocker(({ currentLocation, nextLocation }) => {
+    if (autoRedirectPath.includes(nextLocation.pathname)) return false;
     return (
       nextLocation.pathname !== currentLocation.pathname && !!data?.deviceId && !!isAuthenticated
     );
@@ -94,7 +95,11 @@ export const ODevicePointBatchEditActions = () => {
         .map((p) => p.pointId),
     };
 
-    await register(payload);
+    await register(payload, {
+      onSuccess: () => {
+        formPattern.reset();
+      },
+    });
   };
 
   const onInvalid = () => {
