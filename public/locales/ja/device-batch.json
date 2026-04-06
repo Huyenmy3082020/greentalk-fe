@@ -22,13 +22,11 @@
     "pointType": "ポイント種別",
     "deviceData": "デバイスデータ",
     "unit": "単位",
-    "significantDigits": "表示(桁)設定",
     "create": "作成",
     "update": "更新",
     "delete": "削除",
-    "integral": "整数",
-    "fractional": "小数",
-    "digit": "桁"
+    "integral": "整数表示(桁)設定",
+    "fractional": "小数表示(桁)設定"
   },
   "pointStatus": {
     "normal": "正常",
@@ -55,12 +53,12 @@
     "nameTooLong": "デバイス名称の長さが最大値20を超えています。",
     "tooLong": "登録可能文字数を超えています。",
     "notNumber": "半角数値のみ登録可能です。",
-    "integralZero": "表示(桁)設定の長さが最大値1を超えています。",
+    "integralZero": "整数表示(桁)設定の長さが最大値1を超えています。",
+    "fractionalZero": "小数表示(桁)設定の長さが最大値1を超えています。",
     "fractionalRange": "0〜4の値を入力してください。",
-    "pointNameRequired": "ポイント名称は必須です。",
+    "pointNameRequired": "登録内容がありません。",
     "pointNameTooLong": "ポイント名称の長さが最大値20を超えています。",
-    "pointNameProhibited": "禁則文字が登録されています。",
-    "digitsTooLong": "表示(桁)設定の長さが最大値1を超えています。"
+    "pointNameProhibited": "禁則文字が登録されています。"
   },
   "success": {
     "deleteAll": "ポイント一括削除が完了しました。",

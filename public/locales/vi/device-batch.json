@@ -22,13 +22,11 @@
     "pointType": "Loại điểm",
     "deviceData": "Dữ liệu thiết bị",
     "unit": "Đơn vị",
-    "significantDigits": "Cài đặt hiển thị (chữ số)",
     "create": "Tạo mới",
     "update": "Cập nhật",
     "delete": "Xóa",
-    "integral": "Số nguyên",
-    "fractional": "Số thập phân",
-    "digit": "chữ số"
+    "integral": "Số chữ số phần nguyên",
+    "fractional": "Số chữ số phần thập phân"
   },
   "pointStatus": {
     "normal": "Bình thường",
@@ -51,16 +49,16 @@
     "back": "Thông tin được nhập trên màn hình sẽ bị loại bỏ. Bạn có chắc chắn không?"
   },
   "errors": {
-    "blank": "Không có nội dung nào được đăng ký",
-    "nameTooLong": "Tên thiết bị không vượt quá 20 ký tự.",
-    "tooLong": "Vượt quá giới hạn ký tự cho phép.",
-    "notNumber": "Chỉ được phép nhập số nửa chiều rộng.",
-    "integralZero": "Thiết lập hiển thị (chữ số) không vượt quá 1 ký tự",
-    "fractionalRange": "Nhập giá trị từ 0 đến 4.",
-    "pointNameRequired": "Tên điểm là bắt buộc.",
-    "pointNameTooLong": "Tên điểm không vượt quá 20 ký tự.",
-    "pointNameProhibited": "Có chứa các ký tự cấm được đăng ký.",
-    "digitsTooLong": "Thiết đặt hiển thị (chữ số) không vượt quá 1 ký tự."
+    "blank": "Không có dữ liệu đã đăng ký",
+    "nameTooLong": "Tên thiết bị không vượt quá 20 ký tự",
+    "tooLong": "Vượt quá giới hạn ký tự cho phép",
+    "notNumber": "Chỉ nhập số (half-width)",
+    "integralZero": "Số chữ số phần nguyên vượt quá tối đa 1",
+    "fractionalZero": "Số chữ số phần thập phân vượt quá tối đa 1",
+    "fractionalRange": "Nhập giá trị từ 0 đến 4",
+    "pointNameRequired": "Không có dữ liệu đã đăng ký",
+    "pointNameTooLong": "Tên điểm không vượt quá 20 ký tự",
+    "pointNameProhibited": "Có chứa các ký tự cấm được đăng ký"
   },
   "success": {
     "deleteAll": "Đã hoàn tất xóa hàng loạt các điểm.",

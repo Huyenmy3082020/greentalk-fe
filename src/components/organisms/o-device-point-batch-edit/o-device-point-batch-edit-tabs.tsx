@@ -11,7 +11,8 @@ import { ATabs, type ATabItem } from "@/components/atoms/a-tabs";
 
 export const ODevicePointBatchEditTabs = () => {
   const { t } = useTranslation("device-batch");
-  const { data, activeTab, setActiveTab, indexMap } = useDevicePointBatchEditContext();
+  const { data, activeTab, setActiveTab, indexMap, isRefetching } =
+    useDevicePointBatchEditContext();
   const { formState } = useFormContext<DevicePointBatchEditFormData>();
 
   const tabs: ATabItem[] = React.useMemo(() => {
@@ -27,11 +28,16 @@ export const ODevicePointBatchEditTabs = () => {
       return {
         value: tab.tabName,
         label: index === 0 ? t("tabs.main") : t("tabs.powerConditioner", { number: index }),
-        content: <ODevicePointBatchEditTable points={tab.points ?? []} />,
+        content: (
+          <ODevicePointBatchEditTable
+            points={tab.points ?? []}
+            isLoading={isRefetching || formState.isSubmitting}
+          />
+        ),
         isError: hasError,
       };
     });
-  }, [t, data?.tabs, indexMap, formState.errors]);
+  }, [t, data?.tabs, indexMap, formState, isRefetching]);
 
   return (
     <ATabs

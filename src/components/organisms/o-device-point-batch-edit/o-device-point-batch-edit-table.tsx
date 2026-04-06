@@ -10,9 +10,10 @@ import { useTable } from "@/hooks";
 
 interface Props {
   points: DevicePointBatch[];
+  isLoading: boolean;
 }
 
-export const ODevicePointBatchEditTable = ({ points }: Props) => {
+export const ODevicePointBatchEditTable = ({ points, isLoading }: Props) => {
   const { t } = useTranslation("device-batch");
   const columns = React.useMemo(() => getODevicePointBatchColumns({ t, points }), [t, points]);
 
@@ -29,6 +30,7 @@ export const ODevicePointBatchEditTable = ({ points }: Props) => {
       classNames={{
         container: "**:data-[slot=table-container]:max-h-[500px]",
       }}
+      isLoading={isLoading}
     />
   );
 };

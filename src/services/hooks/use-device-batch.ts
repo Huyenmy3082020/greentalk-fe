@@ -19,6 +19,7 @@ export const useDevicePointBatchQuery = (deviceId: string) => {
   return {
     data: query.data,
     isLoading: query.isLoading,
+    isRefetching: query.isRefetching,
     isError: query.isError,
     error: query.error,
     refetch: query.refetch,
