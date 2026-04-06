@@ -84,7 +84,6 @@ export function OGraphicDraggableWrapper({
 
   const handleTouchMove = useCallback((e: TouchEvent) => {
     if (!draggingRef.current) return;
-    e.preventDefault();
     movedRef.current = true;
     const touch = e.touches[0];
     const clamped = clampPosition(
@@ -136,7 +135,7 @@ export function OGraphicDraggableWrapper({
         zIndex,
         cursor: "move",
         userSelect: "none",
-        touchAction: "none",
+        touchAction: "auto",
       }}
     >
       {children}
