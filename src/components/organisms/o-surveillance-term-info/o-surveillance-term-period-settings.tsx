@@ -18,8 +18,15 @@ import { SurveillanceTermPeriod } from "@/types";
 export const OSurveillanceTermPeriodSettings = () => {
   const { t } = useTranslation("surveillance-term");
   const navigate = useNavigate();
-  const { termDetail, period, setPeriod, periodFormValues, setPeriodFormValues, periodYear } =
-    useSurveillanceTermContext();
+  const {
+    basicInfo,
+    termDetail,
+    period,
+    setPeriod,
+    periodFormValues,
+    setPeriodFormValues,
+    periodYear,
+  } = useSurveillanceTermContext();
   const { checkRegisterPeriod, isCheckingRegisterPeriod } = useSurveillanceTermDetailMutations();
 
   const periodOptions = React.useMemo(() => {
@@ -83,10 +90,11 @@ export const OSurveillanceTermPeriodSettings = () => {
               endDD,
               periodSurveillanceType: period,
               suType: String(termDetail?.surveillanceType),
-              cycle: termDetail?.cycle ?? "",
               scheduleCycleType: termDetail?.scheduleCycleType ?? "",
-              demandUnitId: termDetail?.demandUnitId ?? "",
-              demandAiId: termDetail?.demandAiId ?? "",
+              cycle: basicInfo?.cycle ?? "",
+              demandUnitId: basicInfo?.demandUnitId ?? "",
+              demandAiId: basicInfo?.demandAiId ?? "",
+              averageCalculationId: basicInfo?.averageCalculationId ?? "",
             }).toString(),
           });
         },
