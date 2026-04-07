@@ -114,7 +114,7 @@ export const ODatabaseConstructionUpload = ({
             <AButton
               onClick={onDelete}
               loading={isDeleting}
-              disabled={isUploading}
+              disabled={uploadFileName === null || isUploading}
               variant="outline"
               size="lg"
               className={cn(
@@ -127,7 +127,7 @@ export const ODatabaseConstructionUpload = ({
             <AButton
               onClick={onApply}
               loading={isApplying}
-              disabled={isUploading}
+              disabled={uploadFileName === null || isUploading}
               size="lg"
               className="min-w-[88px]"
             >
