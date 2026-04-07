@@ -46,6 +46,8 @@ export const ODemandSettingTable = ({ valueUnit = "" }: ODemandSettingTableProps
   const safeRemoveRows = React.useCallback(
     (ids: string[]) => {
       const disabledRows = demandRows.filter((row) => ids.includes(row.id) && row.disabled?.trim());
+      const removableIds = ids.filter((id) => !disabledRows.some((row) => row.id === id));
+
       if (disabledRows.length > 0) {
         const details = disabledRows.map(
           (row) =>
@@ -54,9 +56,11 @@ export const ODemandSettingTable = ({ valueUnit = "" }: ODemandSettingTableProps
         notification.error(t("validation.controlExistsCannotDelete"), {
           description: details.join("\n"),
         });
-        return;
       }
-      removeRows(ids);
+
+      if (removableIds.length > 0) {
+        removeRows(removableIds);
+      }
     },
     [demandRows, removeRows, t],
   );

@@ -1,7 +1,6 @@
 "use client";
 
-import { useEffect } from "react";
-import { useTranslation } from "react-i18next";
+import { useMemo } from "react";
 import { useSearchParams } from "react-router";
 
 import { OSurveillanceInfoSettingContainer } from "./o-surveillance-info-setting-container";
@@ -10,7 +9,6 @@ import type { GetInfoSettingParams } from "@/types";
 
 import { H4 } from "@/components/atoms/a-typography";
 import { cn } from "@/lib/utils";
-import { usePageHeader } from "@/providers/page-header";
 import { useSurveillanceInfoSettingQuery } from "@/services/hooks/use-surveillance-info-setting";
 
 const formatDateText = (dateStr?: string | null) => {
@@ -23,14 +21,12 @@ const formatDateText = (dateStr?: string | null) => {
 };
 
 function SurveillanceInfoSettingHeader({ queryParams }: { queryParams: GetInfoSettingParams }) {
-  const { setRightContent, clearRightContent, setTitleAppend, clearTitleAppend } = usePageHeader();
   const { data } = useSurveillanceInfoSettingQuery(queryParams);
 
-  const { i18n } = useTranslation();
-  const { language } = i18n;
+  /** Derived date range text from query params and API data */
+  const dateRangeText = useMemo(() => {
+    if (!data) return "";
 
-  useEffect(() => {
-    if (!data) return;
     const startDateParams =
       queryParams.startMM && queryParams.startDD
         ? `${queryParams.startMM}-${queryParams.startDD}`
@@ -51,33 +47,19 @@ function SurveillanceInfoSettingHeader({ queryParams }: { queryParams: GetInfoSe
         ? queryParams.year + "-" + formatDateText(data.endDate)
         : queryParams.year + "-" + endDateParams;
 
-    const dateRangeText = safeStart && safeEnd ? `${safeStart}~${safeEnd}` : safeStart || safeEnd;
+    return safeStart && safeEnd ? `${safeStart}~${safeEnd}` : safeStart || safeEnd;
+  }, [data, queryParams]);
 
-    setTitleAppend(
-      <H4 className={cn("text-foreground", language === "vi" ? "w-[70%]" : "")}>
-        {dateRangeText}
-      </H4>,
-    );
-
-    setRightContent(
-      <H4 className={cn("text-foreground w-full")}>【 {data.wordingPageTitlePointName} 】</H4>,
-    );
-
-    return () => {
-      clearTitleAppend();
-      clearRightContent();
-    };
-  }, [
-    data,
-    setRightContent,
-    clearRightContent,
-    setTitleAppend,
-    clearTitleAppend,
-    queryParams,
-    language,
-  ]);
-
-  return null;
+  return (
+    <div className="flex items-center justify-between">
+      <H4 className="text-foreground shrink-0 whitespace-nowrap">{dateRangeText}</H4>
+      {data?.wordingPageTitlePointName && (
+        <H4 className={cn("text-foreground shrink-0 w-auto")}>
+          【 {data?.wordingPageTitlePointName} 】
+        </H4>
+      )}
+    </div>
+  );
 }
 
 export const OSurveillanceInfoSetting = () => {
@@ -104,6 +86,7 @@ export const OSurveillanceInfoSetting = () => {
       (searchParams[0].get("suType") === "2"
         ? searchParams[0].get("scheduleCycleType")
         : searchParams[0].get("suType")) || undefined,
+    surveillanceType: searchParams[0].get("suType") || undefined,
     periodGroupName: searchParams[0].get("periodGroupName") || undefined,
   };
 

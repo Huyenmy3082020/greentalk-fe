@@ -90,7 +90,7 @@ export const OSurveillanceTermPeriodSettings = () => {
               endDD,
               periodSurveillanceType: period,
               suType: String(termDetail?.surveillanceType),
-              scheduleCycleType: termDetail?.scheduleCycleType ?? "",
+              scheduleCycleType: basicInfo?.scheduleCycleType ?? "",
               cycle: basicInfo?.cycle ?? "",
               demandUnitId: basicInfo?.demandUnitId ?? "",
               demandAiId: basicInfo?.demandAiId ?? "",

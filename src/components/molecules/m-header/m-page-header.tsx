@@ -15,18 +15,18 @@ export const MPageHeader = () => {
   const currentTitle = getRouteTitle(location.pathname, location.search);
 
   return (
-    <div className="space-y-2">
+    <div className="space-y-4">
       <ABreadcrumb items={breadcrumbItems} />
-      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 lg:flex-nowrap">
+      <div className="flex flex-col xl:flex-row xl:items-center justify-between gap-4">
         {titleAppend ? (
-          <div className="flex flex-wrap items-center gap-4 xl:gap-14 lg:flex-nowrap">
-            <H4>{t(currentTitle)}</H4>
-            {titleAppend}
+          <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4 xl:gap-14 flex-1 min-w-0">
+            <H4 className="wrap-break-word">{t(currentTitle)}</H4>
+            <div className="shrink-0">{titleAppend}</div>
           </div>
         ) : (
-          <H4>{t(currentTitle)}</H4>
+          <H4 className="wrap-break-word flex-1 min-w-0">{t(currentTitle)}</H4>
         )}
-        <div className="flex-1 flex w-full lg:flex-none lg:w-auto text-right lg:justify-end min-w-0 pb-1 lg:pb-0">
+        <div className="flex w-full justify-end xl:w-auto xl:justify-end shrink-0">
           {rightContent}
         </div>
       </div>

@@ -6,22 +6,32 @@ import { EMPTY_DATA, NUMERIC_PATTERN, PROHIBITED_CHARS_REGEX } from "@/lib/const
 import { PointType } from "@/types";
 
 const numericString = (t: TFunction) =>
-  z.string().refine((val) => val === "" || val === EMPTY_DATA || NUMERIC_PATTERN.test(val), {
-    message: t("validation.numericFormat"),
-  });
+  z
+    .string()
+    .refine(
+      (val) => val.trim() === "" || val.trim() === EMPTY_DATA || NUMERIC_PATTERN.test(val.trim()),
+      {
+        message: t("validation.numericFormat"),
+      },
+    );
 
 /** Demand-specific: only positive, max 6 integer + 4 decimal */
 const demandNumericString = (t: TFunction) =>
-  z.string().refine((val) => val === "" || val === EMPTY_DATA || NUMERIC_PATTERN.test(val), {
-    message: t("validation.demand.numericFormat"),
-  });
+  z
+    .string()
+    .refine(
+      (val) => val.trim() === "" || val.trim() === EMPTY_DATA || NUMERIC_PATTERN.test(val.trim()),
+      {
+        message: t("validation.demand.numericFormat"),
+      },
+    );
 
-export const messageField = (t: TFunction) =>
+export const messageField = (t: TFunction, fieldName: string) =>
   z
     .string()
     .max(30, { message: t("validation.message.maxLength", { max: 30 }) })
     .refine((val) => !PROHIBITED_CHARS_REGEX.test(val), {
-      message: t("validation.message.prohibitChar"),
+      message: t("validation.message.prohibitChar", { field: fieldName }),
     })
     .optional()
     .or(z.literal(""));
@@ -65,10 +75,10 @@ export const demandFormSchema = (t: TFunction) =>
     alertLightRestore: demandNumericString(t),
     alertHeavyTrigger: demandNumericString(t),
     alertHeavyRestore: demandNumericString(t),
-    noteLightMessage: messageField(t),
-    noteHeavyMessage: messageField(t),
-    alertLightMessage: messageField(t),
-    alertHeavyMessage: messageField(t),
+    noteLightMessage: messageField(t, t("panel.demand.noteLight")),
+    noteHeavyMessage: messageField(t, t("panel.demand.noteHeavy")),
+    alertLightMessage: messageField(t, t("panel.demand.alertLight")),
+    alertHeavyMessage: messageField(t, t("panel.demand.alertHeavy")),
   });
 
 export type DemandFormData = z.infer<ReturnType<typeof demandFormSchema>>;
@@ -168,51 +178,50 @@ export const validateDemandCrossFields = (data: DemandFormData, t: TFunction): s
 // ─── ANALOG Schema ─────────────────────────────────────────────
 
 export const analogFormSchema = (t: TFunction) =>
-  z
-    .object({
-      ...baseTimeFields,
-      upperLimitTrigger: numericString(t),
-      upperLimitRestore: numericString(t),
-      lowerLimitTrigger: numericString(t),
-      lowerLimitRestore: numericString(t),
-      upperLimitMessage: messageField(t),
-      lowerLimitMessage: messageField(t),
-    })
-    .superRefine((data, ctx) => {
-      const isFilled = (val?: string) => val !== undefined && val !== "" && val !== EMPTY_DATA;
+  z.object({
+    ...baseTimeFields,
+    upperLimitTrigger: numericString(t),
+    upperLimitRestore: numericString(t),
+    lowerLimitTrigger: numericString(t),
+    lowerLimitRestore: numericString(t),
+    upperLimitMessage: messageField(t, t("panel.analog.upperLimitMessage")),
+    lowerLimitMessage: messageField(t, t("panel.analog.lowerLimitMessage")),
+  });
+// .superRefine((data, ctx) => {
+//   const isFilled = (val?: string) => val !== undefined && val !== "" && val !== EMPTY_DATA;
 
-      // Pair completeness: if one filled, the other must be too
-      const upperFilled = isFilled(data.upperLimitTrigger) || isFilled(data.upperLimitRestore);
-      const lowerFilled = isFilled(data.lowerLimitTrigger) || isFilled(data.lowerLimitRestore);
+//   // Pair completeness: if one filled, the other must be too
+//   const upperFilled = isFilled(data.upperLimitTrigger) || isFilled(data.upperLimitRestore);
+//   const lowerFilled = isFilled(data.lowerLimitTrigger) || isFilled(data.lowerLimitRestore);
 
-      // if (!upperFilled && !lowerFilled) {
-      //   ctx.addIssue({
-      //     code: z.ZodIssueCode.custom,
-      //     message: t("validation.analog.atLeastOnePair"),
-      //     path: ["upperLimitTrigger"],
-      //   });
-      // }
+//   // if (!upperFilled && !lowerFilled) {
+//   //   ctx.addIssue({
+//   //     code: z.ZodIssueCode.custom,
+//   //     message: t("validation.analog.atLeastOnePair"),
+//   //     path: ["upperLimitTrigger"],
+//   //   });
+//   // }
 
-      if (upperFilled && (!isFilled(data.upperLimitTrigger) || !isFilled(data.upperLimitRestore))) {
-        ctx.addIssue({
-          code: z.ZodIssueCode.custom,
-          message: !isFilled(data.upperLimitTrigger)
-            ? t("validation.analog.reqUpperTrigger")
-            : t("validation.analog.reqUpperRestore"),
-          path: [!isFilled(data.upperLimitTrigger) ? "upperLimitTrigger" : "upperLimitRestore"],
-        });
-      }
+//   if (upperFilled && (!isFilled(data.upperLimitTrigger) || !isFilled(data.upperLimitRestore))) {
+//     ctx.addIssue({
+//       code: z.ZodIssueCode.custom,
+//       message: !isFilled(data.upperLimitTrigger)
+//         ? t("validation.analog.reqUpperTrigger")
+//         : t("validation.analog.reqUpperRestore"),
+//       path: [!isFilled(data.upperLimitTrigger) ? "upperLimitTrigger" : "upperLimitRestore"],
+//     });
+//   }
 
-      if (lowerFilled && (!isFilled(data.lowerLimitTrigger) || !isFilled(data.lowerLimitRestore))) {
-        ctx.addIssue({
-          code: z.ZodIssueCode.custom,
-          message: !isFilled(data.lowerLimitTrigger)
-            ? t("validation.analog.reqLowerTrigger")
-            : t("validation.analog.reqLowerRestore"),
-          path: [!isFilled(data.lowerLimitTrigger) ? "lowerLimitTrigger" : "lowerLimitRestore"],
-        });
-      }
-    });
+//   if (lowerFilled && (!isFilled(data.lowerLimitTrigger) || !isFilled(data.lowerLimitRestore))) {
+//     ctx.addIssue({
+//       code: z.ZodIssueCode.custom,
+//       message: !isFilled(data.lowerLimitTrigger)
+//         ? t("validation.analog.reqLowerTrigger")
+//         : t("validation.analog.reqLowerRestore"),
+//       path: [!isFilled(data.lowerLimitTrigger) ? "lowerLimitTrigger" : "lowerLimitRestore"],
+//     });
+//   }
+// });
 
 export type AnalogFormData = z.infer<ReturnType<typeof analogFormSchema>>;
 

@@ -216,7 +216,6 @@ export const OSurveillanceInfoSettingContainer = ({ queryParams }: Props) => {
       return;
     }
 
-    const msgSchema = messageField(t);
     const store = useSurveillanceInfoSettingStore.getState();
 
     let invalidMessageError = "";
@@ -230,6 +229,7 @@ export const OSurveillanceInfoSettingContainer = ({ queryParams }: Props) => {
           triggerKey: "noteLightTrigger",
           restoreKey: "noteLightRestore",
           name: `${t("table.demand.noteLight")} ${t("table.demand.triggerRestoreValue")}`,
+          label: t("panel.demand.noteLight"),
         },
         {
           field: "noteHeavyMessage",
@@ -237,6 +237,7 @@ export const OSurveillanceInfoSettingContainer = ({ queryParams }: Props) => {
           triggerKey: "noteHeavyTrigger",
           restoreKey: "noteHeavyRestore",
           name: `${t("table.demand.noteHeavy")} ${t("table.demand.triggerRestoreValue")}`,
+          label: t("panel.demand.noteHeavy"),
         },
         {
           field: "alertLightMessage",
@@ -244,6 +245,7 @@ export const OSurveillanceInfoSettingContainer = ({ queryParams }: Props) => {
           triggerKey: "alertLightTrigger",
           restoreKey: "alertLightRestore",
           name: `${t("table.demand.alertLight")} ${t("table.demand.triggerRestoreValue")}`,
+          label: t("panel.demand.alertLight"),
         },
         {
           field: "alertHeavyMessage",
@@ -251,6 +253,7 @@ export const OSurveillanceInfoSettingContainer = ({ queryParams }: Props) => {
           triggerKey: "alertHeavyTrigger",
           restoreKey: "alertHeavyRestore",
           name: `${t("table.demand.alertHeavy")} ${t("table.demand.triggerRestoreValue")}`,
+          label: t("panel.demand.alertHeavy"),
         },
       ];
 
@@ -273,13 +276,13 @@ export const OSurveillanceInfoSettingContainer = ({ queryParams }: Props) => {
 
             const err = t(errKey);
             newFormErrors[msg.field] = err;
-            invalidMessageError = err;
+            if (!invalidMessageError) invalidMessageError = err;
           } else {
-            const res = msgSchema.safeParse(msg.val);
+            const res = messageField(t, msg.label).safeParse(msg.val);
             if (!res.success) {
-              invalidMessageError =
-                res.error.issues[0]?.message || t("validation.generalInformation");
-              newFormErrors[msg.field] = invalidMessageError;
+              const fieldError = res.error.issues[0]?.message || t("validation.generalInformation");
+              newFormErrors[msg.field] = fieldError;
+              if (!invalidMessageError) invalidMessageError = fieldError;
             }
           }
         }
@@ -292,6 +295,7 @@ export const OSurveillanceInfoSettingContainer = ({ queryParams }: Props) => {
           triggerKey: "upperLimitTrigger",
           restoreKey: "upperLimitRestore",
           name: `${t("table.analog.upperLimitTrigger")}, ${t("table.analog.upperLimitRestore")}`,
+          label: t("panel.analog.upperLimitMessage"),
         },
         {
           field: "lowerLimitMessage",
@@ -299,6 +303,7 @@ export const OSurveillanceInfoSettingContainer = ({ queryParams }: Props) => {
           triggerKey: "lowerLimitTrigger",
           restoreKey: "lowerLimitRestore",
           name: `${t("table.analog.lowerLimitTrigger")}, ${t("table.analog.lowerLimitRestore")}`,
+          label: t("panel.analog.lowerLimitMessage"),
         },
       ];
       for (const msg of analogMessages) {
@@ -316,13 +321,13 @@ export const OSurveillanceInfoSettingContainer = ({ queryParams }: Props) => {
                 : "validation.submit.analogMessageRequiredLower";
             const err = t(errKey);
             newFormErrors[msg.field] = err;
-            invalidMessageError = err;
+            if (!invalidMessageError) invalidMessageError = err;
           } else {
-            const res = msgSchema.safeParse(msg.val);
+            const res = messageField(t, msg.label).safeParse(msg.val);
             if (!res.success) {
-              invalidMessageError =
-                res.error.issues[0]?.message || t("validation.generalInformation");
-              newFormErrors[msg.field] = invalidMessageError;
+              const fieldError = res.error.issues[0]?.message || t("validation.generalInformation");
+              newFormErrors[msg.field] = fieldError;
+              if (!invalidMessageError) invalidMessageError = fieldError;
             }
           }
         }
@@ -353,7 +358,7 @@ export const OSurveillanceInfoSettingContainer = ({ queryParams }: Props) => {
       pathname: ROUTES.DASHBOARD.UTILITY.SURVEILLANCE_TERM_INFO,
       search: createSearchParams({
         pid: String(queryParams.pointId),
-        suType: String(queryParams.surveillanceType ?? data?.surveillancePointType ?? ""),
+        suType: String(queryParams.surveillanceType ?? ""),
         ...(queryParams.periodGroupId ? { pgid: String(queryParams.periodGroupId) } : {}),
       }).toString(),
     });
@@ -446,7 +451,7 @@ export const OSurveillanceInfoSettingContainer = ({ queryParams }: Props) => {
   };
 
   return (
-    <div className="w-full flex-1 flex flex-col h-full p-6 gap-y-6 rounded-lg">
+    <div className="w-full flex-1 flex flex-col h-full py-6 gap-y-6 rounded-lg">
       <div className="w-full flex-1 flex flex-col 2xl:flex-row min-h-0 gap-y-4 2xl:gap-y-0 gap-x-6">
         <>
           <div className="flex-1 min-w-0 min-h-fit p-4 gap-y-4 flex flex-col bg-white rounded-xl">
@@ -479,7 +484,7 @@ export const OSurveillanceInfoSettingContainer = ({ queryParams }: Props) => {
 
       <AAlertDialog
         open={showEmptyConfirm}
-        title={t("surveillance-term:message.notRegistered")}
+        title={t("surveillance-info-setting:confirm.emptyTable.notRegistered")}
         cancelText={t("button.cancel", { ns: "common" })}
         actionText={t("button.confirm", { ns: "common" })}
         onAction={proceedSave}

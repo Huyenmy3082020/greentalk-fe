@@ -37,11 +37,15 @@ export const OCycleSettingTable = ({
   const removeRows = useSurveillanceInfoSettingStore((s) => s.removeRows);
   const updateRow = useSurveillanceInfoSettingStore((s) => s.updateRow);
 
-  const cycleRows = rows.filter(isCycleRow).sort((a, b) => {
-    const timeA = Number(a.startHour) * 60 + Number(a.startMinute);
-    const timeB = Number(b.startHour) * 60 + Number(b.startMinute);
-    return timeA - timeB;
-  });
+  const cycleRows = React.useMemo(
+    () =>
+      rows.filter(isCycleRow).sort((a, b) => {
+        const timeA = Number(a.startHour) * 60 + Number(a.startMinute);
+        const timeB = Number(b.startHour) * 60 + Number(b.startMinute);
+        return timeA - timeB;
+      }),
+    [rows],
+  );
 
   const [editModalOpen, setEditModalOpen] = React.useState(false);
   const [editingRow, setEditingRow] = React.useState<CycleRow | null>(null);
@@ -63,8 +67,8 @@ export const OCycleSettingTable = ({
   );
 
   const columns = React.useMemo<ColumnDef<CycleRow>[]>(
-    () => getOCycleSettingTableColumn({ t, removeRows: safeRemoveRows }),
-    [t, safeRemoveRows],
+    () => getOCycleSettingTableColumn({ t }),
+    [t],
   );
 
   const { table } = useTable<CycleRow>({
@@ -74,6 +78,9 @@ export const OCycleSettingTable = ({
     getRowId: (row) => row.id,
     shallow: false,
     clearOnDefault: true,
+    meta: {
+      removeRows: safeRemoveRows,
+    },
   });
 
   const selectedRows = table.getFilteredSelectedRowModel().rows;

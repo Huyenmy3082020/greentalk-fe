@@ -147,10 +147,12 @@ export const ODemandSettingPanel = ({
     return { label: val, value: val };
   });
 
-  const minuteOptions = Array.from({ length: 60 }).map((_, i) => {
-    const val = i.toString().padStart(2, "0");
-    return { label: val, value: val };
-  });
+  // const minuteOptions = Array.from({ length: 60 }).map((_, i) => {
+  //   const val = i.toString().padStart(2, "0");
+  //   return { label: val, value: val };
+  // });
+
+  const minuteOptions = [{ label: "00", value: "00" }];
 
   const activeRows = useSurveillanceInfoSettingStore((s) =>
     s.activeTab === "work" ? s.workRows : s.unworkRows,
@@ -218,7 +220,11 @@ export const ODemandSettingPanel = ({
 
     if (!valid) return;
 
-    const values = getValues();
+    const rawValues = getValues();
+    const values = Object.fromEntries(
+      Object.entries(rawValues).map(([k, v]) => [k, typeof v === "string" ? v.trim() : v]),
+    ) as typeof rawValues;
+
     const normalized = normalizeEndTime(
       values.startHour,
       values.startMinute,
@@ -245,7 +251,7 @@ export const ODemandSettingPanel = ({
               <AField data-invalid={fieldState.invalid}>
                 <AInput
                   id="noteLightMessage"
-                  label={t("panel.demand.noteLightMessage")}
+                  label={t("panel.demand.noteLightMessage").toLocaleLowerCase()}
                   value={field.value}
                   onChange={field.onChange}
                   onBlur={field.onBlur}

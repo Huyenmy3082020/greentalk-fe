@@ -36,7 +36,8 @@
   },
   "clock": {
     "am": "AM",
-    "pm": "PM"
+    "pm": "PM",
+    "valueSuffix": "{{value}} {{suffix}}"
   },
   "table": {
     "time": "Time",
@@ -126,14 +127,14 @@
   },
   "validation": {
     "generalInformation": "Invalid information",
-    "numericFormat": "Please enter a value with up to 9 digits in the integer part and up to 4 digits in the decimal part",
+    "numericFormat": "Max 9 integer digits, 4 decimal places",
     "message": {
       "maxLength": "Please do not enter more than {{max}} characters",
-      "prohibitChar": "Message contains prohibited characters"
+      "prohibitChar": "{{field}} message contains prohibited characters."
     },
     "demand": {
       "targetRequired": "Please enter the target value.",
-      "numericFormat": "Please enter a positive number with up to 9 integer digits and 4 decimal digits.",
+      "numericFormat": "Max 9 integer digits, 4 decimal places.",
       "atLeastOnePair": "At least one alert level pair is required",
       "atLeastOneTriggerOrRestore": "Please enter at least one occurrence/recovery value.",
       "pairRequired": "Please enter {{field}}.",
@@ -186,7 +187,8 @@
   "confirm": {
     "emptyTable": {
       "title": "Confirm",
-      "message": "Since there is no monitoring period setting, it will not be registered as a normal period. Are you sure?"
+      "message": "Since there is no monitoring period setting, it will not be registered as a normal period. Are you sure?",
+      "notRegistered": "If no surveillance period is registered, the surveillance information will not be saved. Do you want to proceed?"
     }
   }
 }

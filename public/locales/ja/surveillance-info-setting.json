@@ -36,7 +36,8 @@
   },
   "clock": {
     "am": "AM",
-    "pm": "PM"
+    "pm": "PM",
+    "valueSuffix": "{{value}}{{suffix}}"
   },
   "table": {
     "time": "時刻",
@@ -126,14 +127,14 @@
   },
   "validation": {
     "generalInformation": "無効な情報",
-    "numericFormat": "値は整数部9桁以下、小数部4桁以下の数字で入力して下さい。",
+    "numericFormat": "値は整数部９桁以下、小数部４桁以下の数字で入力して下さい。",
     "message": {
       "maxLength": "{{max}}文字以上入力しないでください。",
-      "prohibitChar": "メッセージに禁則文字を含んでいます。"
+      "prohibitChar": "{{field}} に禁則文字が入力されています"
     },
     "demand": {
       "targetRequired": "目標値を入力してください。",
-      "numericFormat": "正の数値で、整数部9桁以下、小数部4桁以下で入力してください。",
+      "numericFormat": "値は整数部９桁以下、小数部４桁以下の数字で入力して下さい。",
       "atLeastOnePair": "少なくとも1つの警報レベルを入力してください",
       "atLeastOneTriggerOrRestore": "発生値/復旧値を最低一つ入力してください。",
       "pairRequired": "{{field}} を入力してください。",
@@ -146,10 +147,10 @@
       "atLeastOnePair": "上限または下限のいずれかを入力してください",
       "atLeastOneTriggerOrRestore": "発生値/復旧値を最低一つ入力してください。",
       "pairRequired": "発生値と復旧値は両方入力してください",
-      "reqUpperTrigger": "上限発生値 を入力してください",
-      "reqUpperRestore": "上限復旧値 を入力してください",
-      "reqLowerTrigger": "下限発生値 を入力してください",
-      "reqLowerRestore": "下限復旧値 を入力してください",
+      "reqUpperTrigger": "上限発生値を入力してください",
+      "reqUpperRestore": "上限復旧値を入力してください",
+      "reqLowerTrigger": "下限発生値を入力してください",
+      "reqLowerRestore": "下限復旧値を入力してください",
       "upperTriggerGtRestore": "発生値は復旧値より大きい値を入力して下さい。 (上限発生値, 上限復旧値)",
       "lowerTriggerLtRestore": "発生値は復旧値より小さい値を入力して下さい。(下限発生値, 下限復旧値)",
       "upperRestoreGtLowerRestore": "上限復旧値は下限復旧値より大きい値を入力して下さい。"
@@ -166,7 +167,7 @@
       "minuteRequired": "分を選択してください"
     },
     "timeOverlap": "重複する時間は登録出来ません。",
-    "controlExistsCannotDelete": "制御がこの設定に存在しているため、削除できません。",
+    "controlExistsCannotDelete": "制御情報が存在する監視設定を削除することは出来ません。",
     "controlExistsCannotClearLevel": "制御情報が存在する監視設定を削除することは出来ません。\n{{fields}}",
     "noMonitoringSettingsSelected": "監視設定が選択されていません。",
     "multipleMonitoringSettingsSelected": "複数の監視設定を同時に変更することは出来ません。",
@@ -186,7 +187,8 @@
   "confirm": {
     "emptyTable": {
       "title": "確認",
-      "message": "監視期間の設定がないため、通常期間として登録されません。　宜しいですか？"
+      "message": "監視期間の設定がないため、通常期間として登録されません。　宜しいですか？",
+      "notRegistered": "監視期間の設定がないため、通常期間として登録されません。　宜しいですか？"
     }
   }
 }

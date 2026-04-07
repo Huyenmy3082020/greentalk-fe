@@ -184,7 +184,7 @@ const createClockOptions = (
 
           const formatVal = (val?: string | null, suffix: string = "") => {
             if (!val || val === "ー" || val === "-" || val === EMPTY_DATA) return "";
-            return val + suffix;
+            return suffix ? String(t("clock.valueSuffix", { value: val, suffix })) : val;
           };
 
           const buildRow = (label: string, text: string, allowEmpty = false) => {
@@ -193,7 +193,7 @@ const createClockOptions = (
               if (!clean) return "";
             }
             return `
-              <div style="display: flex; justify-content: space-between; margin-bottom: 4px;">
+              <div style="display: flex; justify-content: space-between; gap: 8px; margin-bottom: 4px;">
                 <span style="${labelStyle}">${label}:</span><span style="${valueStyle}">${text}</span>
               </div>
             `;
@@ -221,7 +221,7 @@ const createClockOptions = (
             contentHtml = `
               ${buildRow(String(t("table.schedule.inTimeAction")), formatVal(d.inTimeAction), true)}
               ${buildRow(String(t("table.schedule.endTimeAction")), formatVal(d.analogValueEnd || d.endTimeAction), true)}
-              ${buildRow(String(t("panel.schedule.continuousLimitTime")), formatVal(d.continuousLimitTime, String(t("time.minute"))), true)}
+              ${buildRow(String(t("panel.schedule.continuousLimitTime")), formatVal(d.continuousLimitTime, String(t("table.cycle.minutes"))), true)}
             `;
           } else if (pt === SurveillancePointType.CYCLE) {
             const d = row as CycleRow;
@@ -313,7 +313,7 @@ export const OSurveillanceInfoSettingClock = ({
   const resolvedPointTypeStr = pointType ?? PointType.AO;
 
   const isScheduleDO =
-    resolvedType === SurveillancePointType.SCHEDULE && resolvedPointTypeStr.toLowerCase() === "do";
+    resolvedType === SurveillancePointType.SCHEDULE && resolvedPointTypeStr === PointType.DO;
 
   const segments: Segment[] = React.useMemo(() => {
     const sortedRows = [...rows].sort((a, b) => {
