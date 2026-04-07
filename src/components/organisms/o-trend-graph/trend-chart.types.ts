@@ -1,3 +1,6 @@
+import type { ApiError } from "@/types";
+import type { AxiosError } from "axios";
+
 export type TrendTimeMode = "current" | "past";
 
 export type TrendDisplayMethod = "pointSelect" | "pointGroup";
@@ -22,7 +25,7 @@ export interface OTrendGraphChartProps {
   yGroupMode?: "point" | "unit";
   onYGroupModeChange?: (mode: "point" | "unit") => void;
   hasSelectedPoints?: boolean;
-  error?: string;
+  error?: AxiosError<ApiError> | null;
   isLoading?: boolean;
   invalidField?: string | null;
 }

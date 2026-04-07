@@ -108,7 +108,6 @@ export default function TrendGraphPage() {
     refetch,
     isError,
     error,
-    message,
     isLoading,
     invalidField,
   } = useTrendGraphQuery(
@@ -227,10 +226,11 @@ export default function TrendGraphPage() {
   };
 
   React.useEffect(() => {
+    const message = error?.response?.data?.message;
     if (isError && message) {
       notification.error(message);
     }
-  }, [isError, message]);
+  }, [isError, error]);
 
   return (
     <div className="flex flex-col gap-4">

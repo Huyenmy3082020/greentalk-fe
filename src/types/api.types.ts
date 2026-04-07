@@ -21,5 +21,9 @@ export type ApiListData<T = unknown, O extends object = object> = {
 } & O;
 
 export type ApiError = {
+  status?: number;
+  error?: string;
+  invalidField?: string;
+  timestamp?: string;
   message: string;
 };

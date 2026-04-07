@@ -374,7 +374,6 @@ export const OTrendGraphChart = ({
     });
   }, []);
 
-  console.log("first", error, error && isTrendErrorCode(error));
   return (
     <div className="space-y-3">
       <TrendChartFilters
