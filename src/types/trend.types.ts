@@ -1,3 +1,9 @@
+export const TrendErrorCode = {
+  OLD_FILE: "GC30.message.oldFile",
+  INTERNAL_FILE: "internal.file.error",
+};
+export type TrendErrorCodeType = (typeof TrendErrorCode)[keyof typeof TrendErrorCode];
+
 export interface TrendQueryParams {
   pointIdList: string;
   toDate: string;

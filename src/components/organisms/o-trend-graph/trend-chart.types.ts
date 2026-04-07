@@ -22,6 +22,7 @@ export interface OTrendGraphChartProps {
   yGroupMode?: "point" | "unit";
   onYGroupModeChange?: (mode: "point" | "unit") => void;
   hasSelectedPoints?: boolean;
-  apiErrorMsg?: { code: string; message: string } | null;
+  error?: string;
   isLoading?: boolean;
+  invalidField?: string | null;
 }

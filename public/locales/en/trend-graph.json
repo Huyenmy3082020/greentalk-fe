@@ -27,5 +27,7 @@
     "invalidValue": "Please check again entered value",
     "maxGreaterThanMin": "Max value must be greater than min value."
   },
-  "noPointSelected": "Can not read the trend file."
+  "noPointSelected": "No points are selected.",
+  "canReadFile": "Can not read the trend file.",
+  "oldFile": "The following file was last modified more than 1 day ago."
 }

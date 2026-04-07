@@ -32,7 +32,9 @@ export const useTrendGraphQuery = (
     data: query.data?.data,
     isLoading: query.isLoading || query.isFetching || query.isPending,
     isError: query.isError,
-    error: query.error,
+    error: query.data?.error,
+    message: query.data?.message,
     refetch: query.refetch,
+    invalidField: query.data?.invalidField,
   };
 };
