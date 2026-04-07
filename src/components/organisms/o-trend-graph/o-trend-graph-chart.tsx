@@ -374,6 +374,7 @@ export const OTrendGraphChart = ({
     });
   }, []);
 
+  console.log("first", error, error && isTrendErrorCode(error));
   return (
     <div className="space-y-3">
       <TrendChartFilters
@@ -417,7 +418,7 @@ export const OTrendGraphChart = ({
               {getTrendErrorMessage(t, error, invalidField)}
             </span>
           </div>
-        ) : (
+        ) : seriesData.some((s) => s.data.length > 0) ? (
           <div className="w-full" style={{ minHeight: 420 }}>
             <AChartWrapper
               highcharts={Highcharts}
@@ -426,6 +427,8 @@ export const OTrendGraphChart = ({
               options={options}
             />
           </div>
+        ) : (
+          <div style={{ minHeight: 420 }} />
         )}
       </div>
     </div>
