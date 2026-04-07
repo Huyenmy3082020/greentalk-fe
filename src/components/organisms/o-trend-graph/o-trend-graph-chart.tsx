@@ -5,6 +5,7 @@ import { useForm } from "react-hook-form";
 import { useTranslation } from "react-i18next";
 import { useShallow } from "zustand/shallow";
 
+import { getTrendErrorMessage, isTrendErrorCode } from "./o-trend-graph.helper";
 import { TrendChartFilters } from "./trend-chart-filters";
 import { getTrendChartOptions } from "./trend-chart-options";
 import { createScaleSchema } from "./trend-chart-schema";
@@ -28,8 +29,9 @@ export const OTrendGraphChart = ({
   yGroupMode = "point",
   onYGroupModeChange,
   hasSelectedPoints = true,
-  apiErrorMsg,
+  error,
   isLoading,
+  invalidField,
 }: OTrendGraphChartProps) => {
   const { t } = useTranslation("trend-graph");
   const [hiddenSeries, setHiddenSeries] = useState<Set<number>>(new Set());
@@ -392,30 +394,28 @@ export const OTrendGraphChart = ({
           onZoom={handleZoom}
           onToggleSeries={handleToggleSeries}
         />
-        {isLoading && (
+        {isLoading ? (
           <div
             className="w-full flex items-center justify-center rounded-lg border border-border bg-white"
             style={{ height: 420 }}
           >
             <ALoading className="size-8" />
           </div>
-        )}
-
-        {apiErrorMsg?.code === "GC30.message.oldFile" ? (
-          <div
-            className="w-full flex items-center justify-center rounded-lg border border-border bg-white"
-            style={{ height: 420 }}
-          >
-            <span className="text-sm text-foreground font-medium whitespace-pre-wrap">
-              {apiErrorMsg.message}
-            </span>
-          </div>
-        ) : !hasSelectedPoints || !seriesData.some((s) => s.data.length > 0) ? (
+        ) : !hasSelectedPoints ? (
           <div
             className="w-full flex items-center justify-center rounded-lg border border-border bg-white"
             style={{ height: 420 }}
           >
             <span className="text-sm text-muted-foreground">{t("noPointSelected")}</span>
+          </div>
+        ) : error && isTrendErrorCode(error) ? (
+          <div
+            className="w-full flex items-center justify-center rounded-lg border border-border bg-white"
+            style={{ height: 420 }}
+          >
+            <span className="text-sm text-muted-foreground whitespace-pre-wrap">
+              {getTrendErrorMessage(t, error, invalidField)}
+            </span>
           </div>
         ) : (
           <div className="w-full" style={{ minHeight: 420 }}>

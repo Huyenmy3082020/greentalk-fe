@@ -27,5 +27,7 @@
     "invalidValue": "入力した値を確認してください。",
     "maxGreaterThanMin": "最大値は最小値より大きくしてください。"
   },
-  "noPointSelected": "トレンドファイルが読み込みできません。"
+  "noPointSelected": "ポイントが選択されていません。",
+  "canReadFile": "トレンドファイルが読み込みできません。",
+  "oldFile": "以下のファイルの最終更新日付から１日以上経過しています。"
 }

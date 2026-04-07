@@ -15,7 +15,7 @@ import {
   type TrendTimeMode,
 } from "@/components/organisms/o-trend-graph";
 import { DEMAND_POINT_SELECTED_COLORS } from "@/lib/configs";
-import { handleError } from "@/lib/error-handler";
+import { notification } from "@/lib/notification";
 import { useDemandPointsSelectQuery } from "@/services/hooks";
 import { usePointGroupQuery } from "@/services/hooks/use-point-group";
 import { useTrendGraphQuery } from "@/services/hooks/use-trend-graph";
@@ -99,12 +99,18 @@ export default function TrendGraphPage() {
     displayMethod === "pointGroup" ? "" : activePoints.map((p) => p.pointId).join(", ");
   const queryDatetime = timeMode === "past" && selectedTime ? selectedTime : "";
 
+  const hasSelectedPoints = React.useMemo(() => {
+    return displayMethod === "pointGroup" ? !!effectivePointGroup : activePoints.length > 0;
+  }, [activePoints.length, displayMethod, effectivePointGroup]);
+
   const {
     data: trendData,
     refetch,
-    error,
     isError,
+    error,
+    message,
     isLoading,
+    invalidField,
   } = useTrendGraphQuery(
     currentTime,
     {
@@ -117,19 +123,6 @@ export default function TrendGraphPage() {
       enabled: isDataReady,
     },
   );
-
-  const apiErrorMsg = useMemo(() => {
-    if (isError && error) {
-      const backendError = (error as { response?: { data?: { error?: unknown } } })?.response?.data
-        ?.error;
-
-      return {
-        code: typeof backendError === "string" ? backendError : String(backendError || ""),
-        message: handleError(error, false).message,
-      };
-    }
-    return null;
-  }, [isError, error]);
 
   useEffect(() => {
     if (isDataReady) {
@@ -205,11 +198,19 @@ export default function TrendGraphPage() {
   const dataCards = useMemo(() => {
     if (!trendData?.listPointData?.length) {
       /** Placeholder 8 cards khi chưa có data */
-      return Array.from({ length: 8 }, (_, i) => ({
-        label: "",
-        value: "",
-        color: DEMAND_POINT_SELECTED_COLORS[i % DEMAND_POINT_SELECTED_COLORS.length],
-      }));
+      if (displayMethod === "pointSelect") {
+        return activePoints.map((activePoint, i) => ({
+          label: activePoint.pointName,
+          value: activePoint?.unitName,
+          color: DEMAND_POINT_SELECTED_COLORS[i % DEMAND_POINT_SELECTED_COLORS.length],
+        }));
+      } else {
+        return Array.from({ length: 8 }, (_, i) => ({
+          label: "",
+          value: "",
+          color: DEMAND_POINT_SELECTED_COLORS[i % DEMAND_POINT_SELECTED_COLORS.length],
+        }));
+      }
     }
     return trendData.listPointData.map((point, index) => ({
       label: point.pointName,
@@ -219,11 +220,17 @@ export default function TrendGraphPage() {
       color:
         point.color || DEMAND_POINT_SELECTED_COLORS[index % DEMAND_POINT_SELECTED_COLORS.length],
     }));
-  }, [trendData]);
+  }, [trendData, activePoints, displayMethod]);
 
   const handleDisplayClick = () => {
     refetch();
   };
+
+  React.useEffect(() => {
+    if (isError && message) {
+      notification.error(message);
+    }
+  }, [isError, message]);
 
   return (
     <div className="flex flex-col gap-4">
@@ -253,11 +260,10 @@ export default function TrendGraphPage() {
         onYGroupModeChange={setYGroupMode}
         dataDateFrom={trendData?.dataDateFrom ?? null}
         dataDateTo={trendData?.dataDateTo ?? null}
-        hasSelectedPoints={
-          displayMethod === "pointGroup" ? !!effectivePointGroup : activePoints.length > 0
-        }
-        apiErrorMsg={apiErrorMsg}
+        hasSelectedPoints={hasSelectedPoints}
+        error={error}
         isLoading={isLoading}
+        invalidField={invalidField}
       />
     </div>
   );
