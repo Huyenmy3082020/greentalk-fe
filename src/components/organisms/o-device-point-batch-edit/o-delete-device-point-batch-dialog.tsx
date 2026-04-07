@@ -8,12 +8,16 @@ import { useDevicePointBatchMutations } from "@/services/hooks";
 
 export const ODeleteDevicePointBatchDialog = () => {
   const { t } = useTranslation("device-batch");
-  const { deviceId, deleteConfirm, setDeleteConfirm } = useDevicePointBatchEditContext();
+  const { deviceId, deleteConfirm, setDeleteConfirm, dataRefetch } =
+    useDevicePointBatchEditContext();
   const { deleteAll, isDeletingAll } = useDevicePointBatchMutations();
 
   const handleDelete = async () => {
     if (!deviceId) return;
     await deleteAll(deviceId, {
+      onSuccess: () => {
+        dataRefetch();
+      },
       onSettled: () => {
         setDeleteConfirm(false);
       },

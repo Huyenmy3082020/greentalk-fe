@@ -1,4 +1,4 @@
-import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { useMutation, useQuery } from "@tanstack/react-query";
 
 import { deviceBatchService } from "../api/device-batch.service";
 
@@ -14,6 +14,7 @@ export const useDevicePointBatchQuery = (deviceId: string) => {
     queryFn: () => deviceBatchService.getDevicePointBatch(deviceId),
     enabled: deviceId !== null && deviceId !== undefined && String(deviceId).trim() !== "",
     refetchOnMount: "always",
+    staleTime: 0,
   });
 
   return {
@@ -27,19 +28,10 @@ export const useDevicePointBatchQuery = (deviceId: string) => {
 };
 
 export const useDevicePointBatchMutations = () => {
-  const queryClient = useQueryClient();
-
-  const refetchDevicePointBatch = async (deviceId: string) => {
-    await queryClient.invalidateQueries({
-      queryKey: QUERY_KEYS.DEVICE.GET_POINT_BATCH(deviceId),
-    });
-  };
-
   const registerMutation = useMutation({
     mutationFn: (payload: DevicePointsEditRequest) =>
       deviceBatchService.editDevicePointsBatch(payload),
-    onSuccess: async (data: ApiResponse<void>, variables) => {
-      refetchDevicePointBatch(String(variables.deviceId));
+    onSuccess: async (data: ApiResponse<void>) => {
       notification.success(data.message);
     },
     onError: (error) => {
@@ -49,8 +41,7 @@ export const useDevicePointBatchMutations = () => {
 
   const deleteAllMutation = useMutation({
     mutationFn: (deviceId: string) => deviceBatchService.deleteAllDevicePoints(deviceId),
-    onSuccess: async (data: ApiResponse<void>, deviceId) => {
-      refetchDevicePointBatch(deviceId);
+    onSuccess: async (data: ApiResponse<void>) => {
       notification.success(data.message);
     },
     onError: (error) => {
