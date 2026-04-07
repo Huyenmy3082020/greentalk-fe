@@ -7,7 +7,7 @@
   },
   "uploadSection": {
     "title": "データベース構築ファイルアップロード",
-    "selectFile": "データベース構築",
+    "selectFile": "ータベース構築ファイルアップロード",
     "selectFileHighlight": "ファイル選択",
     "acceptedFormat": "db_products.gt",
     "upload": "アップロード",

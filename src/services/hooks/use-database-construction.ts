@@ -17,6 +17,27 @@ import {
  * Description: Hook to fetch database construction file reflection history.
  * @returns Query result with history data, loading state, and refetch
  */
+
+export const useInvalidateDatabaseConstructionQueries = () => {
+  const queryClient = useQueryClient();
+
+  const invalidatePageData = async () => {
+    await queryClient.invalidateQueries({
+      queryKey: QUERY_KEYS.DATABASE_CONSTRUCTION.GET_PAGE_DATA,
+    });
+  };
+
+  const invalidateFileHistory = async () => {
+    await queryClient.invalidateQueries({
+      queryKey: QUERY_KEYS.DATABASE_CONSTRUCTION.GET_HISTORY,
+    });
+  };
+
+  return {
+    invalidatePageData,
+    invalidateFileHistory,
+  };
+};
 export const useDatabaseConstructionHistoryQuery = () => {
   const query = useQuery<DatabaseConstructionHistory[]>({
     queryKey: QUERY_KEYS.DATABASE_CONSTRUCTION.GET_HISTORY,
@@ -33,11 +54,14 @@ export const useDatabaseConstructionHistoryQuery = () => {
 };
 
 export const useUploadFileMutation = () => {
+  const { invalidatePageData, invalidateFileHistory } = useInvalidateDatabaseConstructionQueries();
   const uploadMutation = useMutation({
     mutationFn: async (file: File) => {
       return await databaseConstructionService.uploadFile(file);
     },
     onSuccess: async (data: ApiResponse<void>) => {
+      await invalidatePageData();
+      await invalidateFileHistory();
       notification.success(data.message);
     },
     onError: (error) => {
@@ -54,11 +78,14 @@ export const useUploadFileMutation = () => {
 };
 
 export const useReflectFileMutation = () => {
+  const { invalidatePageData, invalidateFileHistory } = useInvalidateDatabaseConstructionQueries();
   const reflectMutation = useMutation({
     mutationFn: async () => {
       return await databaseConstructionService.reflect();
     },
     onSuccess: async (data: ApiResponse<void>) => {
+      invalidatePageData();
+      invalidateFileHistory();
       notification.success(data.message);
     },
     onError: (error) => {
@@ -75,19 +102,7 @@ export const useReflectFileMutation = () => {
 };
 
 export const useDeleteFileMutation = () => {
-  const queryClient = useQueryClient();
-
-  const invalidateFileHistory = async () => {
-    await queryClient.invalidateQueries({
-      queryKey: QUERY_KEYS.DATABASE_CONSTRUCTION.GET_HISTORY,
-    });
-  };
-  const invalidatePageData = async () => {
-    await queryClient.invalidateQueries({
-      queryKey: QUERY_KEYS.DATABASE_CONSTRUCTION.GET_PAGE_DATA,
-    });
-  };
-
+  const { invalidatePageData, invalidateFileHistory } = useInvalidateDatabaseConstructionQueries();
   const deleteMutation = useMutation({
     mutationFn: async () => {
       return await databaseConstructionService.delete();
@@ -162,10 +177,14 @@ export const useDownloadFileMutation = ({ downloadFileName }: UseDownloadFileMut
   };
 };
 export const useCreateFileMutation = () => {
+  const { invalidatePageData } = useInvalidateDatabaseConstructionQueries();
+
   const createFile = useMutation({
     mutationFn: () => databaseConstructionService.createFile(),
     onSuccess: (data: ApiResponse<void>) => {
       notification.success(data.message);
+
+      invalidatePageData();
     },
     onError: (error: AppError) => {
       handleError(error, true);

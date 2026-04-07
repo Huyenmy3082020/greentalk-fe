@@ -29,7 +29,6 @@ export const ODatabaseConstructionUpload = ({
   onUpload,
   onDelete,
   onApply,
-
   isUploading = false,
   isDeleting = false,
   isApplying = false,
@@ -38,15 +37,14 @@ export const ODatabaseConstructionUpload = ({
 }: ODatabaseConstructionUploadProps) => {
   const { t } = useTranslation("database-construction");
   const fileInputRef = React.useRef<HTMLInputElement>(null);
-
   const handleFilePickerClick = () => {
     fileInputRef.current?.click();
   };
 
   const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0] ?? null;
-    onFileSelect(file);
 
+    onFileSelect(file);
     if (fileInputRef.current) {
       fileInputRef.current.value = "";
     }
@@ -67,15 +65,11 @@ export const ODatabaseConstructionUpload = ({
             <div className="flex size-12 items-center justify-center rounded-lg  text-white">
               <FolderIcon className="size-16" />
             </div>
-
             <Body2 className="text-center text-secondary-foreground">
               {t("uploadSection.selectFile")}
               <span className="text-primary">{t("uploadSection.selectFileHighlight")}</span>
             </Body2>
-
-            <Body2 className="text-center text-slate-400">
-              {selectedFile?.name ?? uploadFileName}
-            </Body2>
+            <Body2 className="text-center text-slate-400">{selectedFile?.name}</Body2>{" "}
           </button>
 
           <input

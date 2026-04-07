@@ -29,6 +29,7 @@ export const ODatabaseConstructionDownload = ({
   isCreating = false,
   isDownloading = false,
   downloadFileMakeDate,
+  downloadFileName,
 }: ODatabaseConstructionDownloadProps) => {
   const { t } = useTranslation("database-construction");
 
@@ -63,7 +64,7 @@ export const ODatabaseConstructionDownload = ({
           <AButton
             onClick={onDownload}
             loading={isDownloading}
-            disabled={isCreating}
+            disabled={downloadFileName === null}
             size="lg"
             iconLeft={<Download className="size-5" />}
             className="min-w-[180px]"

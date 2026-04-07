@@ -1,23 +1,23 @@
 {
   "downloadSection": {
     "title": "Database Construction File Download",
-    "createFile": "Create File",
+    "createFile": "File Creation",
     "download": "Download",
-    "createdAtLabel": "File Creation Date and Time"
+    "createdAtLabel": "Download File Creation Date and Time"
   },
   "uploadSection": {
     "title": "Database Construction File Upload",
-    "selectFile": "Database Construction",
+    "selectFile": "Database Construction File Upload",
     "selectFileHighlight": "Select File",
     "acceptedFormat": "db_products.gt",
     "upload": "Upload",
     "uploadedAtLabel": "File Upload Date and Time",
-    "apply": "Apply",
-    "delete": "Delete",
-    "noFileSelected": "No upload file specified"
+    "apply": "Reflect",
+    "delete": "Delete    ",
+    "noFileSelected": "No upload file has been specified."
   },
   "historySection": {
-    "title": "Database Construction File Reflection History",
+    "title": "Database Construction File Application  History",
     "uploadedAt": "Upload Date and Time",
     "processedAt": "Processing Date and Time",
     "result": "Processing Result",
