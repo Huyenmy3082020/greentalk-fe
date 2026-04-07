@@ -34,6 +34,6 @@ export const useTrendGraphQuery = (
     isError: query.isError,
     error: query?.error,
     refetch: query.refetch,
-    invalidField: query.data?.invalidField,
+    invalidField: query?.error?.response?.data?.invalidField,
   };
 };
