@@ -210,15 +210,22 @@ const MakeCheckCell = ({ row }: { row: Row<DevicePointBatch> }) => {
 
 const UpdateCheckCell = ({ row }: { row: Row<DevicePointBatch> }) => {
   const { indexMap } = useDevicePointBatchEditContext();
-  const { control, setValue, clearErrors } = useFormContext<DevicePointBatchEditFormData>();
+  const { control, setValue, clearErrors, trigger } =
+    useFormContext<DevicePointBatchEditFormData>();
 
   const index = indexMap[row.original.deviceDataId];
   const checked = useWatch({ control, name: `points.${index}.updateChecked` });
 
   const handleChange = (val: boolean) => {
-    setValue(`points.${index}.updateChecked`, val, { shouldValidate: false });
+    setValue(`points.${index}.updateChecked`, val);
+
     if (val) {
-      setValue(`points.${index}.deleteChecked`, false, { shouldValidate: false });
+      setValue(`points.${index}.deleteChecked`, false);
+      trigger([
+        `points.${index}.pointName`,
+        `points.${index}.integral`,
+        `points.${index}.fractional`,
+      ]);
     } else {
       clearErrors([
         `points.${index}.pointName`,
@@ -472,6 +479,9 @@ export const getODevicePointBatchColumns = ({ t, points }: GetODevicePointBatchC
       cell: ({ row }) => <IntegralCell row={row} t={t} />,
       size: 185,
       minSize: 185,
+      meta: {
+        cellClassName: "align-top",
+      },
     }),
 
     columnHelper.display({
@@ -480,6 +490,9 @@ export const getODevicePointBatchColumns = ({ t, points }: GetODevicePointBatchC
       cell: ({ row }) => <FractionalCell row={row} t={t} />,
       size: 185,
       minSize: 185,
+      meta: {
+        cellClassName: "align-top",
+      },
     }),
 
     // ── 作成 ──────────────────────────────────────────────────────────────────

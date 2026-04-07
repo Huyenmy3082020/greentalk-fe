@@ -20,7 +20,7 @@ import { useAuthStore } from "@/stores";
 export const ODevicePointBatchEditActions = () => {
   const navigate = useNavigate();
   const { t } = useTranslation("device-batch");
-  const { deviceId, data, formPattern } = useDevicePointBatchEditContext();
+  const { deviceId, data, formPattern, dataRefetch } = useDevicePointBatchEditContext();
   const { register, isRegistering } = useDevicePointBatchMutations();
   const { isAuthenticated } = useAuthStore(
     useShallow((state) => ({
@@ -98,6 +98,7 @@ export const ODevicePointBatchEditActions = () => {
     await register(payload, {
       onSuccess: () => {
         formPattern.reset();
+        dataRefetch();
       },
     });
   };
