@@ -39,10 +39,6 @@ export const OPointListTable = ({ data, isLoading, filter, setFilter }: OPointLi
       try {
         const res = await mutateAsync({ pointId });
 
-        if (!res || !res.currentValueId) {
-          return;
-        }
-
         setPopupInfo({
           pointId: res.pointId,
           pointTypeName: res.pointTypeName,

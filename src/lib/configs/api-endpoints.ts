@@ -217,9 +217,12 @@ export const API_ENDPOINTS = {
   },
   DATABASE_CONSTRUCTION: {
     GET_HISTORY: "/database-construction/db-construction-history",
-    CREATE_FILE: "/gt-editor/create",
-    UPLOAD_FILE: "/gt-editor/upload",
-    UPDATE: "/gt-editor/update",
+    CREATE_FILE: "/database-construction/make-download-file",
+    UPLOAD_FILE: "/database-construction/upload-file",
+    GET_PAGE_DATA: "/database-construction/page-data",
+    REFLECT: "/database-construction/reflect-upload-file",
+    DELETE: "/database-construction/delete-upload-file",
+    DOWNLOAD: "/database-construction/make-download-file",
   },
   CONTROL_SETTING: {
     GET_POINT_TYPE: "/control-setting/get-point-type-list",

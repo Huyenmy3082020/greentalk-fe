@@ -1,14 +1,20 @@
 {
   "downloadSection": {
     "title": "データベース構築ファイルダウンロード",
-    "createFile": "ファイル作成"
+    "createFile": "ファイル作成",
+    "download": "ダウンロード",
+    "createdAtLabel": "ダウンロードファイル作成日時"
   },
   "uploadSection": {
     "title": "データベース構築ファイルアップロード",
     "selectFile": "データベース構築",
     "selectFileHighlight": "ファイル選択",
     "acceptedFormat": "db_products.gt",
-    "upload": "アップロード"
+    "upload": "アップロード",
+    "uploadedAtLabel": "ファイルアップロード日時",
+    "apply": "反映",
+    "delete": "削除",
+    "noFileSelected": "アップロードファイルが指定されていません。"
   },
   "historySection": {
     "title": "データベース構築ファイル反映履歴",
@@ -16,5 +22,24 @@
     "processedAt": "処理日時",
     "result": "処理結果",
     "noHistory": "ファイル反映履歴がありません。"
+  },
+  "button": {
+    "cancel": "中止",
+    "confirm": "確認"
+  },
+  "dialog": {
+    "title": "上書き確認",
+    "content": "既に存在しているダウンロードファイルを上書きしますが、宜しいですか？",
+    "reflectTitle": "アップロードの確認 ",
+    "reflectContent": "アップロードファイルの内容がGreenTALKに反映されますが、宜しいですか？"
+  },
+  "databaseConstruction": {
+    "processResult": {
+      "beforeProcessing": "処理開始前",
+      "processing": "処理中",
+      "success": "成功",
+      "failure": "失敗",
+      "none": "なし"
+    }
   }
 }

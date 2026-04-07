@@ -1,18 +1,23 @@
+import { useQueryClient } from "@tanstack/react-query";
 import React from "react";
 import { useTranslation } from "react-i18next";
 
+import { ODatabaseConstructionDeleteDialog } from "./o-database-construction-delete-dialog";
+import { ODatabaseConstructionDialog } from "./o-database-construction-dialog";
 import { ODatabaseConstructionDownload } from "./o-database-construction-download";
 import { ODatabaseConstructionHistory } from "./o-database-construction-history";
 import { ODatabaseConstructionUpload } from "./o-database-construction-upload";
+import { ODatabaseConstructionReflectDialog } from "./o-database-constrution-reflect";
 
 import { AButton } from "@/components/atoms/a-button";
 import { ButtonText } from "@/components/atoms/a-typography";
+import { QUERY_KEYS } from "@/lib/configs";
 import { notification } from "@/lib/notification";
 import {
-  useDatabaseConstructionCreateMutation,
   useDatabaseConstructionHistoryQuery,
-  useDatabaseConstructionUpdateMutation,
-  useDatabaseConstructionUploadMutation,
+  useDatabaseConstructionPageDataQuery,
+  useDownloadFileMutation,
+  useUploadFileMutation,
 } from "@/services/hooks";
 
 /**
@@ -27,65 +32,92 @@ export const ODatabaseConstruction = () => {
   const [selectedFile, setSelectedFile] = React.useState<File | null>(null);
 
   const { data: historyData, isLoading: isHistoryLoading } = useDatabaseConstructionHistoryQuery();
-  const createMutation = useDatabaseConstructionCreateMutation();
-  const uploadMutation = useDatabaseConstructionUploadMutation();
-  const updateMutation = useDatabaseConstructionUpdateMutation();
+  const { data: pageData } = useDatabaseConstructionPageDataQuery();
 
-  const handleCreateFile = React.useCallback(() => {
-    createMutation.mutate(undefined, {
-      onSuccess: () => {
-        notification.success(t("downloadSection.createFile"));
-      },
+  const { uploadFile, isUploading } = useUploadFileMutation();
+  const { downloadFile } = useDownloadFileMutation({
+    downloadFileName: pageData?.downloadFileName,
+  });
+
+  const [open, setOpen] = React.useState(false);
+  const [openDeleteDialog, setOpenDeleteDialog] = React.useState(false);
+  const [openReflectDialog, setOpenReflectDialog] = React.useState(false);
+
+  const handleCreateFile = () => {
+    setOpen(true);
+  };
+
+  const handleUpload = () => {
+    if (!selectedFile) {
+      notification.error(t("uploadSection.noFileSelected"));
+      return;
+    }
+    uploadFile(selectedFile!);
+  };
+
+  const queryClient = useQueryClient();
+
+  const handleUpdate = async () => {
+    setSelectedFile(null);
+    await queryClient.invalidateQueries({
+      queryKey: QUERY_KEYS.DATABASE_CONSTRUCTION.GET_PAGE_DATA,
     });
-  }, [createMutation, t]);
+  };
 
-  const handleUpload = React.useCallback(() => {
-    if (!selectedFile) return;
+  const handleOnApply = () => {
+    setOpenReflectDialog(true);
+  };
 
-    uploadMutation.mutate(selectedFile, {
-      onSuccess: () => {
-        setSelectedFile(null);
-        notification.success(t("uploadSection.upload"));
-      },
-    });
-  }, [selectedFile, uploadMutation, t]);
+  const handleDeleteFile = () => {
+    setOpenDeleteDialog(true);
+  };
 
-  const handleUpdate = React.useCallback(() => {
-    updateMutation.mutate(undefined, {
-      onSuccess: () => {
-        notification.success(t("common:button.update"));
-      },
-    });
-  }, [updateMutation, t]);
-
+  const handleDownloadFile = () => {
+    downloadFile();
+  };
   return (
-    <div className="flex flex-col gap-8">
-      <div className="flex justify-end">
-        <AButton
-          className="w-[10%] h-[38px]"
-          onClick={handleUpdate}
-          loading={updateMutation.isPending}
-        >
-          <ButtonText>{t("common:button.update")}</ButtonText>
-        </AButton>
-      </div>
+    <>
+      <div className="flex flex-col gap-8">
+        {/* Download + Upload cards row */}
+        <div className="flex flex-col gap-8 lg:flex-row">
+          <ODatabaseConstructionDownload
+            onCreateFile={handleCreateFile}
+            onDownload={handleDownloadFile}
+            downloadFileName={pageData?.downloadFileName}
+            downloadFileMakeDate={pageData?.downloadFileMakeDate}
+          />
+          <ODatabaseConstructionUpload
+            selectedFile={selectedFile}
+            onFileSelect={setSelectedFile}
+            isUploading={isUploading}
+            onUpload={handleUpload}
+            onApply={handleOnApply}
+            onDelete={handleDeleteFile}
+            uploadedAt={historyData[0]?.uploadTime}
+            uploadFileName={pageData?.uploadFileName}
+            uploadFileDate={pageData?.uploadFileDate}
+          />
+        </div>
 
-      {/* Download + Upload cards row */}
-      <div className="flex flex-col gap-8 lg:flex-row">
-        <ODatabaseConstructionDownload
-          onCreateFile={handleCreateFile}
-          isCreating={createMutation.isPending}
-        />
-        <ODatabaseConstructionUpload
-          selectedFile={selectedFile}
-          onFileSelect={setSelectedFile}
-          onUpload={handleUpload}
-          isUploading={uploadMutation.isPending}
-        />
-      </div>
+        {/* History table */}
+        <ODatabaseConstructionHistory data={historyData} isLoading={isHistoryLoading} />
 
-      {/* History table */}
-      <ODatabaseConstructionHistory data={historyData} isLoading={isHistoryLoading} />
-    </div>
+        <div className="flex justify-end">
+          <AButton className="h-[38px] min-w-[120px]" onClick={handleUpdate}>
+            <ButtonText>{t("common:button.update")}</ButtonText>
+          </AButton>
+        </div>
+      </div>
+      <ODatabaseConstructionDialog open={open} onOpenChange={setOpen} t={t} />
+      <ODatabaseConstructionDeleteDialog
+        open={openDeleteDialog}
+        onOpenChange={setOpenDeleteDialog}
+      />
+      <ODatabaseConstructionReflectDialog
+        open={openReflectDialog}
+        onOpenChange={setOpenReflectDialog}
+        t={t}
+      />
+    </>
   );
 };
