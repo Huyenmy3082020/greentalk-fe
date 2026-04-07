@@ -57,7 +57,7 @@ export const ODatabaseConstructionDownload = ({
         <div className="flex items-end justify-between gap-4">
           <div className="flex flex-col gap-1">
             <Body2 className="text-foreground">{t("downloadSection.createdAtLabel")}</Body2>
-            <Body2 className="text-muted-foreground">{downloadFileMakeDate || EMPTY_DATA}</Body2>
+            <Body2 className="text-muted-foreground">{downloadFileMakeDate ?? EMPTY_DATA}</Body2>
           </div>
 
           <AButton
