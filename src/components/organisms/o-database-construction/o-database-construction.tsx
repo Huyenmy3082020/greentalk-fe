@@ -1,22 +1,23 @@
-import { useQueryClient } from "@tanstack/react-query";
 import React from "react";
 import { useTranslation } from "react-i18next";
 
 import { ODatabaseConstructionDeleteDialog } from "./o-database-construction-delete-dialog";
-import { ODatabaseConstructionDialog } from "./o-database-construction-dialog";
 import { ODatabaseConstructionDownload } from "./o-database-construction-download";
+import { ODatabaseConstructionDialog } from "./o-database-construction-download-dialog";
 import { ODatabaseConstructionHistory } from "./o-database-construction-history";
 import { ODatabaseConstructionUpload } from "./o-database-construction-upload";
+import { ODatabaseConstructionUploadDialog } from "./o-database-construction-upload-dialog";
 import { ODatabaseConstructionReflectDialog } from "./o-database-constrution-reflect";
 
 import { AButton } from "@/components/atoms/a-button";
 import { ButtonText } from "@/components/atoms/a-typography";
-import { QUERY_KEYS } from "@/lib/configs";
 import { notification } from "@/lib/notification";
 import {
+  useCreateFileMutation,
   useDatabaseConstructionHistoryQuery,
   useDatabaseConstructionPageDataQuery,
   useDownloadFileMutation,
+  useInvalidateDatabaseConstructionQueries,
   useUploadFileMutation,
 } from "@/services/hooks";
 
@@ -33,35 +34,47 @@ export const ODatabaseConstruction = () => {
 
   const { data: historyData, isLoading: isHistoryLoading } = useDatabaseConstructionHistoryQuery();
   const { data: pageData } = useDatabaseConstructionPageDataQuery();
+  const { invalidatePageData, invalidateFileHistory } = useInvalidateDatabaseConstructionQueries();
 
-  const { uploadFile, isUploading } = useUploadFileMutation();
   const { downloadFile } = useDownloadFileMutation({
     downloadFileName: pageData?.downloadFileName,
   });
 
+  const { createFile } = useCreateFileMutation();
   const [open, setOpen] = React.useState(false);
   const [openDeleteDialog, setOpenDeleteDialog] = React.useState(false);
   const [openReflectDialog, setOpenReflectDialog] = React.useState(false);
+  const [openUploadDialog, setOpenUploadDialog] = React.useState(false);
 
   const handleCreateFile = () => {
-    setOpen(true);
+    if (pageData?.downloadFileName) {
+      setOpen(true);
+    } else {
+      createFile();
+    }
   };
 
-  const handleUpload = () => {
+  const { uploadFile, isUploading } = useUploadFileMutation();
+  const handleUpload = async () => {
     if (!selectedFile) {
       notification.error(t("uploadSection.noFileSelected"));
       return;
     }
-    uploadFile(selectedFile!);
+
+    if (pageData?.uploadFileName === null) {
+      try {
+        await uploadFile(selectedFile);
+        setSelectedFile(null);
+      } catch (error) {
+        console.error(error);
+      }
+    } else {
+      setOpenUploadDialog(true);
+    }
   };
-
-  const queryClient = useQueryClient();
-
   const handleUpdate = async () => {
-    setSelectedFile(null);
-    await queryClient.invalidateQueries({
-      queryKey: QUERY_KEYS.DATABASE_CONSTRUCTION.GET_PAGE_DATA,
-    });
+    invalidateFileHistory();
+    invalidatePageData();
   };
 
   const handleOnApply = () => {
@@ -73,6 +86,9 @@ export const ODatabaseConstruction = () => {
   };
 
   const handleDownloadFile = () => {
+    if (!pageData?.downloadFileName) {
+      return;
+    }
     downloadFile();
   };
   return (
@@ -108,7 +124,11 @@ export const ODatabaseConstruction = () => {
           </AButton>
         </div>
       </div>
-      <ODatabaseConstructionDialog open={open} onOpenChange={setOpen} t={t} />
+      <ODatabaseConstructionDialog
+        open={open && pageData?.downloadFileName !== null}
+        onOpenChange={setOpen}
+        t={t}
+      />
       <ODatabaseConstructionDeleteDialog
         open={openDeleteDialog}
         onOpenChange={setOpenDeleteDialog}
@@ -117,6 +137,14 @@ export const ODatabaseConstruction = () => {
         open={openReflectDialog}
         onOpenChange={setOpenReflectDialog}
         t={t}
+      />
+      <ODatabaseConstructionUploadDialog
+        open={openUploadDialog && pageData?.uploadFileName !== null}
+        selectedFile={selectedFile}
+        setSelectedFile={setSelectedFile}
+        onOpenChange={setOpenUploadDialog}
+        t={t}
+        isLoading={isUploading}
       />
     </>
   );
