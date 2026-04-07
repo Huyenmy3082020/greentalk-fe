@@ -240,6 +240,7 @@ export const ODemandGraphChart = ({
       },
     },
     legend: {
+      enabled: true,
       align: "right",
       verticalAlign: "top",
       layout: "horizontal",
