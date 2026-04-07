@@ -38,11 +38,11 @@ export const normalizeEndTime = (
   startMinute: string,
   endHour: string,
   endMinute: string,
-): { endHour: string; endMinute: string } => {
-  if (startHour === "00" && startMinute === "00" && endHour === "00" && endMinute === "00") {
-    return { endHour: "24", endMinute: "00" };
+): { startHour: string; startMinute: string; endHour: string; endMinute: string } => {
+  if (startHour === endHour && startMinute === endMinute) {
+    return { startHour: "00", startMinute: "00", endHour: "24", endMinute: "00" };
   }
-  return { endHour, endMinute };
+  return { startHour, startMinute, endHour, endMinute };
 };
 
 /**
@@ -67,6 +67,7 @@ export const isTimeOverlapping = (
 
   const newStart = toMinutes(newRange.startHour, newRange.startMinute);
   const newEnd = toMinutes(newRange.endHour, newRange.endMinute, true);
+
   const newIntervals = getIntervals(newStart, newEnd);
 
   return existingRows.some((row) => {

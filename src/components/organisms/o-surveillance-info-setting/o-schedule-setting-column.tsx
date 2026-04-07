@@ -7,7 +7,7 @@ import { AButton } from "@/components/atoms/a-button";
 import { ACheckbox } from "@/components/atoms/a-checkbox";
 import { Body2 } from "@/components/atoms/a-typography";
 import { EMPTY_DATA } from "@/lib/constants";
-import { PointType, type ScheduleRow } from "@/types";
+import { type ScheduleRow } from "@/types";
 
 interface GetOScheduleSettingTableColumnProps {
   t: TFunction;
@@ -23,7 +23,7 @@ interface GetOScheduleSettingTableColumnProps {
 export function getOScheduleSettingTableColumn({
   t,
   removeRows,
-  pointType,
+  // pointType,
 }: GetOScheduleSettingTableColumnProps): ColumnDef<ScheduleRow>[] {
   return [
     {
@@ -114,10 +114,11 @@ export function getOScheduleSettingTableColumn({
         return (
           <Body2 className="text-slate-800">
             {value && value !== EMPTY_DATA && value !== "-"
-              ? pointType === PointType.DO
-                ? `${value}`
-                : `${value} ${t("panel.schedule.minute")}`
-              : EMPTY_DATA}
+              ? `${value}`
+              : // ? pointType === PointType.DO
+                // ? `${value}`
+                // : `${value} ${t("panel.schedule.minute")}`
+                EMPTY_DATA}
           </Body2>
         );
       },

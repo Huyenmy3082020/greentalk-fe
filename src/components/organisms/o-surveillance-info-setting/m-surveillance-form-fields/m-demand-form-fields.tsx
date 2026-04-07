@@ -120,7 +120,7 @@ const DemandPairRow = ({
                 <div className="flex items-end gap-x-2">
                   <AInput
                     id={`${idPrefix}${triggerName}`}
-                    label={t(`panel.demand.${triggerName}`)}
+                    label={t(`panel.demand.${triggerName}`).toLocaleLowerCase()}
                     value={field.value}
                     onChange={field.onChange}
                     aria-invalid={fieldState.invalid}
@@ -145,7 +145,7 @@ const DemandPairRow = ({
                 <div className="flex items-end gap-x-2">
                   <AInput
                     id={`${idPrefix}${restoreName}`}
-                    label={t(`panel.demand.${restoreName}`)}
+                    label={t(`panel.demand.${restoreName}`).toLocaleLowerCase()}
                     value={field.value}
                     onChange={field.onChange}
                     aria-invalid={fieldState.invalid}

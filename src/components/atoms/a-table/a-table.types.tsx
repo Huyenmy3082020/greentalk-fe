@@ -25,6 +25,12 @@ declare module "@tanstack/react-table" {
     selectRow?: TData | null;
 
     onSelectRow?: (row: TData) => void;
+
+    /**
+     * Callback to remove rows by their IDs.
+     * Used by column definitions that need delete actions without coupling to closure deps.
+     */
+    removeRows?: (ids: string[]) => void;
   }
 
   interface ColumnMeta<TData extends RowData, TValue> {

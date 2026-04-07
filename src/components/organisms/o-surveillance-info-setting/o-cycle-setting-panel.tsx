@@ -52,6 +52,7 @@ export const OCycleSettingPanel = ({
   const unworkRows = useSurveillanceInfoSettingStore((s) => s.unworkRows);
 
   const [steps, setSteps] = React.useState<CycleStep[]>([]);
+  const [rowSelection, setRowSelection] = React.useState<Record<string, boolean>>({});
 
   const isSelectControl = pointType === PointType.DO || pointType === PointType.AO_ENUM;
   const actionDefault = isSelectControl ? EMPTY_DATA : "";
@@ -168,6 +169,7 @@ export const OCycleSettingPanel = ({
     } else {
       setSteps([]);
     }
+    setRowSelection({});
   }, [selectedPatternId, cyclePatternList, selectedRow]);
 
   const subTableColumns = React.useMemo<ColumnDef<CycleStep>[]>(
@@ -206,6 +208,7 @@ export const OCycleSettingPanel = ({
             {t("time.minute")}
           </Body2>
         ),
+        enableSorting: false,
       },
       {
         accessorKey: "inTimeAction",
@@ -217,6 +220,7 @@ export const OCycleSettingPanel = ({
             {!isEmptyAction(getValue<string>()) ? getValue<string>() : EMPTY_DATA}
           </Body2>
         ),
+        enableSorting: false,
       },
       {
         accessorKey: "endTimeAction",
@@ -228,6 +232,7 @@ export const OCycleSettingPanel = ({
             {!isEmptyAction(getValue<string>()) ? getValue<string>() : EMPTY_DATA}
           </Body2>
         ),
+        enableSorting: false,
       },
       {
         accessorKey: "continuousLimitTime",
@@ -242,6 +247,7 @@ export const OCycleSettingPanel = ({
             </Body2>
           );
         },
+        enableSorting: false,
       },
     ],
     [t],
@@ -253,6 +259,8 @@ export const OCycleSettingPanel = ({
     getCoreRowModel: getCoreRowModel(),
     getRowId: (row) => row.id,
     enableRowSelection: true,
+    state: { rowSelection },
+    onRowSelectionChange: setRowSelection,
   });
 
   const onSet = () => {

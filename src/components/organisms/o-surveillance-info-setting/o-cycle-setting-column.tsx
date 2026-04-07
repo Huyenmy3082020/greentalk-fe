@@ -1,6 +1,8 @@
 import { Trash2Icon } from "lucide-react";
+import React from "react";
+import { useTranslation } from "react-i18next";
 
-import type { CycleRow } from "@/types";
+import type { CyclePatternControl, CycleRow } from "@/types";
 import type { ColumnDef } from "@tanstack/react-table";
 import type { TFunction } from "i18next";
 
@@ -10,9 +12,82 @@ import { ATree } from "@/components/atoms/a-tree";
 import { Body2 } from "@/components/atoms/a-typography";
 import { EMPTY_DATA } from "@/lib/constants";
 
+const EMPTY_LIST: CyclePatternControl[] = [];
+
+interface CyclePatternCellProps {
+  rowId: string;
+  list: CyclePatternControl[];
+}
+
+/**
+ * Description: Standalone cell component for cycle pattern column.
+ * Extracted to preserve ATree expanded state across table re-renders.
+ * Uses useTranslation internally to avoid t prop reference changes breaking memo.
+ */
+const CyclePatternCell = React.memo<CyclePatternCellProps>(
+  ({ rowId, list }) => {
+    const { t } = useTranslation("surveillance-info-setting");
+
+    return (
+      <div className="flex flex-col gap-2 [ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+        {list.map((item, index) => {
+          const limitTimeVal = item.limitTimeString || item.limitTime;
+
+          return (
+            <ATree
+              key={index}
+              items={[
+                {
+                  id: `${rowId}-${index}`,
+                  label: (
+                    <Body2>
+                      {item.cyclePatternTime + " "} {t("panel.schedule.minute")}
+                    </Body2>
+                  ),
+                  children: [
+                    {
+                      id: `${rowId}-${index}-1`,
+                      label: (
+                        <Body2 className="text-slate-500">
+                          {t("table.cycle.inTimeAction")}: {item.controlFor || EMPTY_DATA}
+                        </Body2>
+                      ),
+                    },
+                    {
+                      id: `${rowId}-${index}-2`,
+                      label: (
+                        <Body2 className="text-slate-500">
+                          {t("table.cycle.endTimeAction")}: {item.controlEnd || EMPTY_DATA}
+                        </Body2>
+                      ),
+                    },
+                    {
+                      id: `${rowId}-${index}-3`,
+                      label: (
+                        <Body2 className="text-slate-500">
+                          {t("panel.schedule.continuousLimitTime")}:{" "}
+                          {limitTimeVal && limitTimeVal !== EMPTY_DATA
+                            ? `${limitTimeVal}${t("panel.schedule.minute")}`
+                            : EMPTY_DATA}
+                        </Body2>
+                      ),
+                    },
+                  ],
+                },
+              ]}
+            />
+          );
+        })}
+      </div>
+    );
+  },
+  (prev, next) => prev.rowId === next.rowId && prev.list === next.list,
+);
+
+CyclePatternCell.displayName = "CyclePatternCell";
+
 interface GetOCycleSettingTableColumnProps {
   t: TFunction;
-  removeRows: (rowIds: string[]) => void;
 }
 
 /**
@@ -23,7 +98,6 @@ interface GetOCycleSettingTableColumnProps {
  */
 export function getOCycleSettingTableColumn({
   t,
-  removeRows,
 }: GetOCycleSettingTableColumnProps): ColumnDef<CycleRow>[] {
   return [
     {
@@ -72,64 +146,12 @@ export function getOCycleSettingTableColumn({
       header: () => (
         <Body2 className="font-bold text-slate-700">{t("table.cycle.cyclePattern")}</Body2>
       ),
-      cell: ({ row }) => {
-        const { cyclePatternControlList } = row.original;
-        const list = cyclePatternControlList || [];
-
-        return (
-          <div className="flex flex-col gap-2 max-h-30 overflow-y-auto [ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-            {list.map((item, index) => {
-              const limitTimeVal = item.limitTimeString || item.limitTime;
-
-              return (
-                <ATree
-                  key={index}
-                  items={[
-                    {
-                      id: `${row.original.id}-${index}`,
-                      label: (
-                        <Body2>
-                          {item.cyclePatternTime + " "} {t("panel.schedule.minute")}
-                          {/* {t("panel.cycle.monitoringTime")} */}
-                        </Body2>
-                      ),
-                      children: [
-                        {
-                          id: `${row.original.id}-${index}-1`,
-                          label: (
-                            <Body2 className="text-slate-500">
-                              {t("table.cycle.inTimeAction")}: {item.controlFor || EMPTY_DATA}
-                            </Body2>
-                          ),
-                        },
-                        {
-                          id: `${row.original.id}-${index}-2`,
-                          label: (
-                            <Body2 className="text-slate-500">
-                              {t("table.cycle.endTimeAction")}: {item.controlEnd || EMPTY_DATA}
-                            </Body2>
-                          ),
-                        },
-                        {
-                          id: `${row.original.id}-${index}-3`,
-                          label: (
-                            <Body2 className="text-slate-500">
-                              {t("panel.schedule.continuousLimitTime")}:{" "}
-                              {limitTimeVal && limitTimeVal !== EMPTY_DATA
-                                ? `${limitTimeVal}${t("panel.schedule.minute")}`
-                                : EMPTY_DATA}
-                            </Body2>
-                          ),
-                        },
-                      ],
-                    },
-                  ]}
-                />
-              );
-            })}
-          </div>
-        );
-      },
+      cell: ({ row }) => (
+        <CyclePatternCell
+          rowId={row.original.id}
+          list={row.original.cyclePatternControlList ?? EMPTY_LIST}
+        />
+      ),
       enableSorting: false,
       enableHiding: false,
     },
@@ -138,16 +160,19 @@ export function getOCycleSettingTableColumn({
       size: 50,
       minSize: 50,
       header: () => null,
-      cell: ({ row }) => (
-        <AButton
-          variant="ghost"
-          size="icon"
-          className="text-red-500 hover:text-red-600 hover:bg-red-50 w-8 h-8"
-          onClick={() => removeRows([row.original.id])}
-        >
-          <Trash2Icon className="w-4 h-4" />
-        </AButton>
-      ),
+      cell: ({ row, table }) => {
+        const onRemove = table.options.meta?.removeRows;
+        return (
+          <AButton
+            variant="ghost"
+            size="icon"
+            className="text-red-500 hover:text-red-600 hover:bg-red-50 w-8 h-8"
+            onClick={() => onRemove?.([row.original.id])}
+          >
+            <Trash2Icon className="w-4 h-4" />
+          </AButton>
+        );
+      },
       enableSorting: false,
       enableHiding: false,
     },

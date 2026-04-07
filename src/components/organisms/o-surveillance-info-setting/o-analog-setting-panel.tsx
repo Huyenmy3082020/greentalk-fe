@@ -15,7 +15,7 @@ import { AInput } from "@/components/atoms/a-input";
 import { ASelect } from "@/components/atoms/a-select";
 import { Body2, Subtitle1 } from "@/components/atoms/a-typography";
 import { MAnalogFormFields } from "@/components/organisms/o-surveillance-info-setting/m-surveillance-form-fields";
-// import { EMPTY_DATA } from "@/lib/constants";
+import { EMPTY_DATA } from "@/lib/constants";
 import { notification } from "@/lib/notification";
 import { useSurveillanceInfoSettingStore } from "@/stores/surveillance-info-setting.store";
 
@@ -141,6 +141,28 @@ export const OAnalogSettingPanel = ({
       return;
     }
 
+    const isFilled = (val?: string) => val !== undefined && val !== "" && val !== EMPTY_DATA;
+
+    const upperFilled = isFilled(data.upperLimitTrigger) || isFilled(data.upperLimitRestore);
+    if (upperFilled && (!isFilled(data.upperLimitTrigger) || !isFilled(data.upperLimitRestore))) {
+      notification.warning(
+        !isFilled(data.upperLimitTrigger)
+          ? t("validation.analog.reqUpperTrigger")
+          : t("validation.analog.reqUpperRestore"),
+      );
+      return;
+    }
+
+    const lowerFilled = isFilled(data.lowerLimitTrigger) || isFilled(data.lowerLimitRestore);
+    if (lowerFilled && (!isFilled(data.lowerLimitTrigger) || !isFilled(data.lowerLimitRestore))) {
+      notification.warning(
+        !isFilled(data.lowerLimitTrigger)
+          ? t("validation.analog.reqLowerTrigger")
+          : t("validation.analog.reqLowerRestore"),
+      );
+      return;
+    }
+
     let hasError = false;
 
     const ut = parseFloat(data.upperLimitTrigger);
@@ -234,7 +256,11 @@ export const OAnalogSettingPanel = ({
 
     if (!valid) return;
 
-    const values = getValues();
+    const rawValues = getValues();
+    const values = Object.fromEntries(
+      Object.entries(rawValues).map(([k, v]) => [k, typeof v === "string" ? v.trim() : v]),
+    ) as typeof rawValues;
+
     const normalized = normalizeEndTime(
       values.startHour,
       values.startMinute,

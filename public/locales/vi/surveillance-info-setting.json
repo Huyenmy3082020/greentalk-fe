@@ -36,7 +36,8 @@
   },
   "clock": {
     "am": "AM",
-    "pm": "PM"
+    "pm": "PM",
+    "valueSuffix": "{{value}} {{suffix}}"
   },
   "table": {
     "time": "Thời gian",
@@ -112,7 +113,7 @@
       "title": "Cài đặt giám sát lịch trình",
       "inTimeAction": "Điều khiển trong thời gian",
       "endTimeAction": "Điều khiển khi kết thúc",
-      "continuousLimitTime": "Thời gian giới hạn \n điều khiển liên tục",
+      "continuousLimitTime": "Thời gian giới hạn điều khiển liên tục",
       "minute": "phút",
       "controlCycle": "Chu kỳ điều khiển"
     },
@@ -126,14 +127,14 @@
   },
   "validation": {
     "generalInformation": "Thông tin không hợp lệ",
-    "numericFormat": "Vui lòng nhập giá trị với phần nguyên tối đa 9 chữ số và phần thập phân tối đa 4 chữ số",
+    "numericFormat": "Nhập tối đa 9 số nguyên và 4 số thập phân.",
     "message": {
       "maxLength": "Vui lòng không nhập quá {{max}} ký tự",
-      "prohibitChar": "Thông báo chứa ký tự không hợp lệ"
+      "prohibitChar": "Thông báo khi xảy ra {{field}} có chứa ký tự không hợp lệ."
     },
     "demand": {
       "targetRequired": "Vui lòng nhập giá trị mục tiêu.",
-      "numericFormat": "Vui lòng nhập số dương, tối đa 9 chữ số phần nguyên và 4 chữ số phần thập phân.",
+      "numericFormat": "Nhập tối đa 9 số nguyên và 4 số thập phân.",
       "atLeastOnePair": "Phải nhập ít nhất một cặp cảnh báo",
       "atLeastOneTriggerOrRestore": "Vui lòng nhập ít nhất một giá trị phát sinh/phục hồi.",
       "pairRequired": "Vui lòng nhập {{field}}.",
@@ -186,7 +187,8 @@
   "confirm": {
     "emptyTable": {
       "title": "Xác nhận",
-      "message": "Vì chưa thiết lập thời gian giám sát, nên sẽ không được đăng ký làm kỳ thông thường. Bạn có chắc chắn không?"
+      "message": "Vì chưa thiết lập thời gian giám sát, nên sẽ không được đăng ký làm kỳ thông thường. Bạn có chắc chắn không?",
+      "notRegistered": "Nếu không đăng ký kỳ giám sát, thông tin giám sát cũng sẽ không được lưu.Bạn có muốn tiếp tục không?"
     }
   }
 }
