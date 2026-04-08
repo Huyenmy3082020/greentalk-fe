@@ -58,7 +58,7 @@ export function getPointConnectColumns({
     },
 
     {
-      accessorKey: "dataType",
+      accessorKey: "pointType",
       minSize: 180,
       header: ({ column }) => (
         <ATableColumnHeader column={column} label={t("groupConnect.table.dataType")} />
@@ -67,7 +67,7 @@ export function getPointConnectColumns({
     },
 
     {
-      accessorKey: "unit",
+      accessorKey: "pointUnit",
       minSize: 120,
       header: ({ column }) => (
         <ATableColumnHeader column={column} label={t("groupConnect.table.unit")} />

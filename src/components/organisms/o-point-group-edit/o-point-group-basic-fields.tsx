@@ -37,16 +37,23 @@ export const OPointGroupBasicFields = ({
     groupTypeValue === GroupTypeValue.MAIN ? t("fields.mainGroupLabel") : t("fields.subGroup");
 
   if (!canEdit) {
+    const groupDescription = form.watch("groupDescription");
+
     return (
       <>
         <DetailRow label={`${t("groupId")}:`} value={pointGroupId} />
         <DetailRow label={`${t("fields.groupType")}:`} value={groupTypeLabel} />
         <DetailRow label={`${t("fields.groupName")}:`} value={form.watch("groupName")} />
-        <DetailRow
-          showDivider={groupTypeValue === GroupTypeValue.SUB ? true : false}
-          label={`${t("fields.groupDescription")}:`}
-          value={form.watch("groupDescription")}
-        />
+
+        <div className="grid grid-cols-[156px_1fr] items-start gap-x-2">
+          <Subtitle1 className="font-semibold">{`${t("fields.groupDescription")}:`}</Subtitle1>
+
+          <div className="max-h-32 overflow-y-auto py-2">
+            <Subtitle1 className="whitespace-pre-line break-words">{groupDescription}</Subtitle1>
+          </div>
+        </div>
+
+        {groupTypeValue === GroupTypeValue.SUB && <div className="border-t" />}
       </>
     );
   }

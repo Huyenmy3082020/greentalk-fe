@@ -48,17 +48,22 @@ export const OGroupPointConnectFilter = ({
         <AInput
           id="type"
           label={t("groupConnect.label.pointName")}
-          value={valueFilter.pointName}
+          value={valueFilter.pointName ?? ""}
           onChange={(e) =>
-            setValueFilter({
-              ...valueFilter,
-              pointName: e.target.value,
-            })
+            setValueFilter((prev) => ({
+              ...prev,
+              pointName: e.target.value || undefined,
+            }))
+          }
+          onClear={() =>
+            setValueFilter((prev) => ({
+              ...prev,
+              pointName: undefined,
+            }))
           }
           clearable
           placeholder={t("groupConnect.label.pointName")}
         />
-
         {/* Unit */}
         <ASelect
           id="unit"

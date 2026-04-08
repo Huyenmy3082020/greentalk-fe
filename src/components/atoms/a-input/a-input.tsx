@@ -53,6 +53,7 @@ export const AInput = React.forwardRef<HTMLInputElement, AInputProps>(
       maxLength,
       onKeyDown,
       onChange,
+      onClear,
       clearable = false,
       ...props
     },
@@ -61,6 +62,9 @@ export const AInput = React.forwardRef<HTMLInputElement, AInputProps>(
     const generatedId = React.useId();
     const inputId = id ?? (label ? generatedId : undefined);
     const isComposingRef = React.useRef(false);
+    const inputRef = React.useRef<HTMLInputElement | null>(null);
+
+    React.useImperativeHandle(ref, () => inputRef.current as HTMLInputElement);
 
     const handleCompositionStart = () => {
       isComposingRef.current = true;
@@ -98,23 +102,25 @@ export const AInput = React.forwardRef<HTMLInputElement, AInputProps>(
       onKeyDown?.(e);
     };
 
-    const inputRef = React.useRef<HTMLInputElement | null>(null);
-
-    React.useImperativeHandle(ref, () => inputRef.current as HTMLInputElement);
-
     const handleReset = () => {
       const input = inputRef.current;
       if (!input) return;
 
-      input.value = "";
+      // Controlled mode: parent quản lý value
+      if (onClear) {
+        onClear();
+      } else {
+        // Fallback cho uncontrolled input
+        input.value = "";
 
-      const event = new Event("input", { bubbles: true });
-      input.dispatchEvent(event);
+        const event = new Event("input", { bubbles: true });
+        input.dispatchEvent(event);
+      }
 
       input.focus();
     };
 
-    const hasValue = Boolean(props.value);
+    const hasValue = String(props.value ?? "").length > 0;
 
     return (
       <div
@@ -160,6 +166,7 @@ export const AInput = React.forwardRef<HTMLInputElement, AInputProps>(
         {clearable && hasValue && (
           <InputGroupButton
             aria-label="Reset"
+            type="button"
             size="icon-xs"
             className={cn(
               "absolute right-2 top-1/2 -translate-y-1/2 hover:bg-transparent",

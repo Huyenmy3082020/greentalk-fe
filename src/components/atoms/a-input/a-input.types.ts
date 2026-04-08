@@ -24,8 +24,11 @@ export type AInputProps = {
   };
   /** Marks the field as required and shows a visual marker next to the label. */
   required?: boolean;
+  onClear?: () => void;
+
   /** Size variant of the input. */
   variant?: AInputVariant;
+
   clearable?: boolean | { autoFocus?: boolean };
 } & React.InputHTMLAttributes<HTMLInputElement>;
 
