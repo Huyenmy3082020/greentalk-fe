@@ -27,7 +27,7 @@ export function MDashboardSidebar({ ...props }: React.ComponentProps<typeof Side
   return (
     <Sidebar
       collapsible="icon"
-      className="top-(--header-height) h-[calc(100vh-var(--header-height))]! supports-[height:100dvh]:h-[calc(100dvh-var(--header-height))]"
+      className="top-(--header-height) h-[calc(100dvh-var(--header-height))]! supports-[height:100dvh]:h-[calc(100dvh-var(--header-height))]"
       {...props}
     >
       <SidebarHeader className="pb-0">
