@@ -12,6 +12,7 @@ import { EMPTY_DATA } from "@/lib/constants";
 interface GetODemandSettingTableColumnProps {
   t: TFunction;
   removeRows: (rowIds: string[]) => void;
+  language?: string;
 }
 
 const formatPair = (trigger: string, restore: string) => {
@@ -19,9 +20,29 @@ const formatPair = (trigger: string, restore: string) => {
   return `${trigger || EMPTY_DATA}/${restore || EMPTY_DATA}`;
 };
 
+const renderLevelHeader = (triggerText: string, levelText: string, language?: string) => {
+  if (language?.startsWith("vi")) {
+    return (
+      <Body2 className="font-bold text-slate-700 text-center">
+        {triggerText}
+        <br />
+        {levelText}
+      </Body2>
+    );
+  }
+  return (
+    <Body2 className="font-bold text-slate-700 text-center">
+      {levelText}
+      <br />
+      {triggerText}
+    </Body2>
+  );
+};
+
 export function getODemandSettingTableColumn({
   t,
   removeRows,
+  language = "vi",
 }: GetODemandSettingTableColumnProps): ColumnDef<DemandRow>[] {
   return [
     {
@@ -57,13 +78,6 @@ export function getODemandSettingTableColumn({
         const r = row.original;
         return (
           <Body2 className="text-slate-800">
-            {/* {r.startHour}
-            {t("time.hour")}
-            {r.startMinute}
-            {t("time.minute")}〜{r.endHour}
-            {t("time.hour")}
-            {r.endMinute}
-            {t("time.minute")} */}
             {r.startHour}:{r.startMinute}〜{r.endHour}:{r.endMinute}
           </Body2>
         );
@@ -88,13 +102,12 @@ export function getODemandSettingTableColumn({
       id: "noteLight",
       size: 120,
       minSize: 120,
-      header: () => (
-        <Body2 className="font-bold text-slate-700">
-          {t("table.demand.triggerRestoreValue")}
-          <br />
-          {t("table.demand.noteLight")}
-        </Body2>
-      ),
+      header: () =>
+        renderLevelHeader(
+          t("table.demand.triggerRestoreValue"),
+          t("table.demand.noteLight"),
+          language,
+        ),
       cell: ({ row }) => (
         <Body2 className="text-slate-800">
           {formatPair(row.original.noteLightTrigger, row.original.noteLightRestore)}
@@ -107,13 +120,12 @@ export function getODemandSettingTableColumn({
       id: "noteHeavy",
       size: 120,
       minSize: 120,
-      header: () => (
-        <Body2 className="font-bold text-slate-700">
-          {t("table.demand.triggerRestoreValue")}
-          <br />
-          {t("table.demand.noteHeavy")}
-        </Body2>
-      ),
+      header: () =>
+        renderLevelHeader(
+          t("table.demand.triggerRestoreValue"),
+          t("table.demand.noteHeavy"),
+          language,
+        ),
       cell: ({ row }) => (
         <Body2 className="text-slate-800">
           {formatPair(row.original.noteHeavyTrigger, row.original.noteHeavyRestore)}
@@ -126,13 +138,12 @@ export function getODemandSettingTableColumn({
       id: "alertLight",
       size: 120,
       minSize: 120,
-      header: () => (
-        <Body2 className="font-bold text-slate-700">
-          {t("table.demand.triggerRestoreValue")}
-          <br />
-          {t("table.demand.alertLight")}
-        </Body2>
-      ),
+      header: () =>
+        renderLevelHeader(
+          t("table.demand.triggerRestoreValue"),
+          t("table.demand.alertLight"),
+          language,
+        ),
       cell: ({ row }) => (
         <Body2 className="text-slate-800">
           {formatPair(row.original.alertLightTrigger, row.original.alertLightRestore)}
@@ -145,13 +156,12 @@ export function getODemandSettingTableColumn({
       id: "alertHeavy",
       size: 120,
       minSize: 120,
-      header: () => (
-        <Body2 className="font-bold text-slate-700">
-          {t("table.demand.triggerRestoreValue")}
-          <br />
-          {t("table.demand.alertHeavy")}
-        </Body2>
-      ),
+      header: () =>
+        renderLevelHeader(
+          t("table.demand.triggerRestoreValue"),
+          t("table.demand.alertHeavy"),
+          language,
+        ),
       cell: ({ row }) => (
         <Body2 className="text-slate-800">
           {formatPair(row.original.alertHeavyTrigger, row.original.alertHeavyRestore)}

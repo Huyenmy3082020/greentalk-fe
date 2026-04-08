@@ -41,6 +41,8 @@ export const OAnalogSettingTable = ({ valueUnit }: { valueUnit?: string }) => {
   const safeRemoveRows = React.useCallback(
     (ids: string[]) => {
       const disabledRows = analogRows.filter((row) => ids.includes(row.id) && row.disabled?.trim());
+      const removableIds = ids.filter((id) => !disabledRows.some((row) => row.id === id));
+
       if (disabledRows.length > 0) {
         const details = disabledRows.map(
           (row) =>
@@ -51,7 +53,10 @@ export const OAnalogSettingTable = ({ valueUnit }: { valueUnit?: string }) => {
         });
         return;
       }
-      removeRows(ids);
+      // removeRows(ids);
+      if (removableIds.length > 0) {
+        removeRows(removableIds);
+      }
     },
     [analogRows, removeRows, t],
   );

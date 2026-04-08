@@ -14,6 +14,7 @@ import {
   isTimeOverlapping,
   normalizeEndTime,
 } from "@/components/organisms/o-surveillance-info-setting/o-cycle-setting-utils";
+import { EMPTY_DATA } from "@/lib/constants";
 import { notification } from "@/lib/notification";
 import { useSurveillanceInfoSettingStore } from "@/stores/surveillance-info-setting.store";
 import { DisableCodeAnalog } from "@/types";
@@ -109,6 +110,29 @@ export const OAnalogEditModal = ({
       !data.lowerLimitRestore
     ) {
       notification.warning(t("validation.analog.atLeastOneTriggerOrRestore"));
+      return;
+    }
+
+    const isFilled = (val?: string) => val !== undefined && val !== "" && val !== EMPTY_DATA;
+
+    /** Pair completeness: if one side is filled, the other must be too */
+    const upperFilled = isFilled(data.upperLimitTrigger) || isFilled(data.upperLimitRestore);
+    if (upperFilled && (!isFilled(data.upperLimitTrigger) || !isFilled(data.upperLimitRestore))) {
+      notification.warning(
+        !isFilled(data.upperLimitTrigger)
+          ? t("validation.analog.reqUpperTrigger")
+          : t("validation.analog.reqUpperRestore"),
+      );
+      return;
+    }
+
+    const lowerFilled = isFilled(data.lowerLimitTrigger) || isFilled(data.lowerLimitRestore);
+    if (lowerFilled && (!isFilled(data.lowerLimitTrigger) || !isFilled(data.lowerLimitRestore))) {
+      notification.warning(
+        !isFilled(data.lowerLimitTrigger)
+          ? t("validation.analog.reqLowerTrigger")
+          : t("validation.analog.reqLowerRestore"),
+      );
       return;
     }
 
