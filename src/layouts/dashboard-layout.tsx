@@ -14,7 +14,7 @@ export function DashboardLayout() {
   const canViewSidebar = usePermission(PERMISSIONS.DASHBOARD.SIDEBAR_VIEW);
   return (
     <SidebarProvider
-      className="h-screen flex flex-col sm:overflow-hidden"
+      className="h-dvh supports-[height:100dvh]:h-dvh flex flex-col sm:overflow-hidden"
       defaultOpen={defaultOpen}
     >
       <PageHeaderProvider>
