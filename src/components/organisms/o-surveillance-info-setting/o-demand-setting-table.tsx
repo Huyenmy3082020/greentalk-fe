@@ -22,7 +22,7 @@ interface ODemandSettingTableProps {
 }
 
 export const ODemandSettingTable = ({ valueUnit = "" }: ODemandSettingTableProps) => {
-  const { t } = useTranslation(["surveillance-info-setting", "common"]);
+  const { t, i18n } = useTranslation(["surveillance-info-setting", "common"]);
   const rows = useSurveillanceInfoSettingStore((s) =>
     s.activeTab === "work" ? s.workRows : s.unworkRows,
   );
@@ -66,8 +66,8 @@ export const ODemandSettingTable = ({ valueUnit = "" }: ODemandSettingTableProps
   );
 
   const columns = React.useMemo<ColumnDef<DemandRow>[]>(
-    () => getODemandSettingTableColumn({ t, removeRows: safeRemoveRows }),
-    [t, safeRemoveRows],
+    () => getODemandSettingTableColumn({ t, removeRows: safeRemoveRows, language: i18n.language }),
+    [t, safeRemoveRows, i18n.language],
   );
 
   const { table } = useTable<DemandRow>({
