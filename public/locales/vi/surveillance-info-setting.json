@@ -92,7 +92,7 @@
       "alertLightRestore": "Giá trị phục hồi Cảnh báo nhẹ",
       "alertHeavyTrigger": "Giá trị phát sinh Cảnh báo nghiêm trọng",
       "alertHeavyRestore": "Giá trị phục hồi Cảnh báo nghiêm trọng",
-      "noteLightMessage": "Thông báo khi xảy ra cảnh báo Chú ý",
+      "noteLightMessage": "Thông báo khi xảy ra cảnh báo chú ý",
       "noteHeavyMessage": "Thông báo khi xảy ra cảnh báo cần lưu ý",
       "alertLightMessage": "Thông báo khi xảy ra cảnh báo nhẹ",
       "alertHeavyMessage": "Thông báo khi xảy ra cảnh báo nghiêm trọng",
@@ -107,6 +107,8 @@
       "lowerLimitRestore": "Giá trị phục hồi ngưỡng dưới",
       "upperLimitMessage": "Thông báo khi vượt ngưỡng trên",
       "lowerLimitMessage": "Thông báo khi vượt ngưỡng dưới",
+      "upperLimitMessage2": "vượt ngưỡng trên",
+      "lowerLimitMessage2": "vượt ngưỡng dưới",
       "messageTitle": "Thông báo khi vượt ngưỡng trên/dưới (dùng chung)"
     },
     "schedule": {

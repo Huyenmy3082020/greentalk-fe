@@ -107,6 +107,8 @@
       "lowerLimitRestore": "Lower Limit Recovery Value",
       "upperLimitMessage": "Upper Limit Alert Message",
       "lowerLimitMessage": "Lower Limit Alert Message",
+      "upperLimitMessage2": "Upper Limit",
+      "lowerLimitMessage2": "Lower Limit",
       "messageTitle": "Upper/Lower Limit Alert Message (Common)"
     },
     "schedule": {
