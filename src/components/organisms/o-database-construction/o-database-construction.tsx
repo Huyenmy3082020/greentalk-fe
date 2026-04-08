@@ -60,7 +60,13 @@ export const ODatabaseConstruction = () => {
       notification.error(t("uploadSection.noFileSelected"));
       return;
     }
+    if (!selectedFile.name.toLowerCase().endsWith(".gt")) {
+      await uploadFile(selectedFile);
+      setOpenUploadDialog(false);
+      setSelectedFile(null);
 
+      return;
+    }
     if (pageData?.uploadFileName === null) {
       try {
         await uploadFile(selectedFile);
@@ -144,7 +150,6 @@ export const ODatabaseConstruction = () => {
         setSelectedFile={setSelectedFile}
         onOpenChange={setOpenUploadDialog}
         t={t}
-        isLoading={isUploading}
       />
     </>
   );

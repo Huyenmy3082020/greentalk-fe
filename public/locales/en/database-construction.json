@@ -18,8 +18,8 @@
   },
   "historySection": {
     "title": "Database Construction File Application  History",
-    "uploadedAt": "Upload Date and Time",
-    "processedAt": "Processing Date and Time",
+    "uploadedAt": "Upload Date And Time",
+    "processedAt": "Processing Date And Time",
     "result": "Processing Result",
     "noHistory": "No file reflection history available."
   },
@@ -28,10 +28,12 @@
     "confirm": "Confirm"
   },
   "dialog": {
-    "title": "Confirm Override",
-    "content": "The existing download file will be overwritten. Do you wish to proceed?",
+    "uploadTitle": "Confirm Overwrite",
+    "uploadContent": "The existing uploaded file will be overwritten. Do you wish to proceed?",
     "reflectTitle": "Confirm Update",
-    "reflectContent": "The content of the uploaded file will be applied to GreenTALK. Do you wish to proceed?"
+    "reflectContent": "The content of the uploaded file will be applied to GreenTALK. Do you wish to proceed?",
+    "downloadTitle": "Confirm Overwrite",
+    "downloadContent": "The existing download file will be overwritten. Do you wish to proceed?"
   },
   "databaseConstruction": {
     "processResult": {

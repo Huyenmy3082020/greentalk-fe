@@ -29,8 +29,10 @@
     "confirm": "Xác nhận"
   },
   "dialog": {
-    "title": "Xác nhận ghi đè",
-    "content": "Tệp tải xuống đã tồn tại sẽ bị ghi đè, bạn có chắc chắn muốn tiếp tục?",
+    "uploadTitle": "Xác nhận ghi đè",
+    "uploadContent": "Tệp đã tồn tại sẽ bị ghi đè, bạn có chắc chắn muốn tiếp tục?",
+    "downloadTitle": "Xác nhận ghi đè",
+    "downloadContent": "Tệp tải xuống đã tồn tại sẽ bị ghi đè, bạn có chắc chắn muốn tiếp tục?",
     "reflectTitle": "Xác nhận cập nhật",
     "reflectContent": "Nội dung tệp tải lên sẽ được áp dụng vào GreenTALK, bạn có chắc chắn muốn tiếp tục?"
   },

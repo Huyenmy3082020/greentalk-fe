@@ -9,7 +9,6 @@ interface ODatabaseConstructionUploadDialogProps {
   t: TFunction;
   selectedFile: File | null;
   setSelectedFile: (file: File | null) => void;
-  isLoading?: boolean;
 }
 
 export const ODatabaseConstructionUploadDialog = ({
@@ -18,9 +17,8 @@ export const ODatabaseConstructionUploadDialog = ({
   t,
   selectedFile,
   setSelectedFile,
-  isLoading,
 }: ODatabaseConstructionUploadDialogProps) => {
-  const { uploadFile } = useUploadFileMutation();
+  const { uploadFile, isUploading } = useUploadFileMutation();
 
   const handleSubmit = async () => {
     uploadFile(selectedFile!);
@@ -32,13 +30,13 @@ export const ODatabaseConstructionUploadDialog = ({
   return (
     <AAlertDialog
       open={open}
-      title={t("dialog.title")}
+      title={t("dialog.uploadTitle")}
       cancelText={t("button.cancel")}
       actionText={t("button.confirm")}
-      description={t("dialog.content")}
+      description={t("dialog.uploadContent")}
       onOpenChange={onOpenChange}
       onAction={handleSubmit}
-      isLoading={isLoading}
+      isLoading={isUploading}
     />
   );
 };

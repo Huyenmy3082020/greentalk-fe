@@ -28,9 +28,11 @@
     "confirm": "確認"
   },
   "dialog": {
-    "title": "上書き確認",
-    "content": "既に存在しているダウンロードファイルを上書きしますが、宜しいですか？",
-    "reflectTitle": "アップロードの確認 ",
+    "uploadTitle": "上書きの確認",
+    "uploadContent": "既に存在しているアップロードファイルを上書きしますが、宜しいですか？",
+    "downloadTitle": "上書きの確認",
+    "downloadContent": "既に存在しているダウンロードファイルを上書きしますが、宜しいですか？",
+    "reflectTitle": "アップロードの確認",
     "reflectContent": "アップロードファイルの内容がGreenTALKに反映されますが、宜しいですか？"
   },
   "databaseConstruction": {
