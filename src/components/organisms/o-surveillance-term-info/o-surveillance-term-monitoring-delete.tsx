@@ -78,7 +78,7 @@ export const OSurveillanceTermMonitoringDelete = ({
               search: createSearchParams({
                 pid: String(termDetail?.pointId),
                 suType: params?.suType,
-                seCeType: params?.seCeType,
+                seCeType: params?.scheduleCycleType,
               }).toString(),
             },
             { replace: true },

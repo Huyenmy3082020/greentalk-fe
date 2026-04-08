@@ -28,8 +28,9 @@ export const OCyclePatternEditRegistration = ({ form, isUpdate }: Props) => {
                 name="cyclePatternId"
                 control={form.control}
                 render={({ field, fieldState }) => (
-                  <AField data-invalid={fieldState.invalid}>
+                  <AField data-invalid={fieldState.invalid} autoFocus>
                     <AInput
+                      {...field}
                       disabled
                       id="cyclePatternId"
                       name={field.name}
@@ -49,6 +50,7 @@ export const OCyclePatternEditRegistration = ({ form, isUpdate }: Props) => {
               render={({ field, fieldState }) => (
                 <AField data-invalid={fieldState.invalid}>
                   <AInput
+                    {...field}
                     id="cyclePatternName"
                     name={field.name}
                     label={t("form.name.label")}

@@ -120,7 +120,7 @@ export const OSurveillanceSettingsTable = ({
           serializeUrl(ROUTES.DASHBOARD.UTILITY.SURVEILLANCE_TERM_INFO, {
             pid: pointId,
             suType: String(surveillanceType),
-            seCeType: scheduleCycleType ? String(scheduleCycleType) : null,
+            scheduleCycleType: scheduleCycleType ? String(scheduleCycleType) : null,
           }),
         );
       }

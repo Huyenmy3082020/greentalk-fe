@@ -72,11 +72,7 @@ export const OSurveillanceTermBasicPopup = () => {
     [termDetail?.cycleList, t],
   );
 
-  const defaultValues = React.useMemo(
-    () => getSurveillanceTermBasicInfo(termDetail),
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-    [],
-  );
+  const defaultValues = React.useMemo(() => getSurveillanceTermBasicInfo(termDetail), [termDetail]);
   const form = useI18nForm<SurveillanceTermBasicFormData>({
     schema: surveillanceTermBasicSchema(t),
     defaultValues,

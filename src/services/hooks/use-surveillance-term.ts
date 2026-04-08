@@ -28,6 +28,8 @@ export const useSurveillanceTermDetailQuery = (
     queryFn: () => surveillanceTermService.getSurveillanceTermDetail(params),
     enabled: !!params.pointId,
     refetchOnMount: "always",
+    staleTime: 0,
+    gcTime: 0,
     ...options,
   });
 
@@ -55,6 +57,8 @@ export const useSurveillanceTermMonitoringSpecialQuery = (
     queryFn: () => surveillanceTermService.getSurveillanceTermMonitoringSpecial(params),
     enabled: !!params.pointId,
     refetchOnMount: "always",
+    staleTime: 0,
+    gcTime: 0,
   });
   return {
     data: query.data,
