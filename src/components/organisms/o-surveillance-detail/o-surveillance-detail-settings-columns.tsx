@@ -142,7 +142,7 @@ export const getOSurveillanceDetailSettingsColumns = ({
                 pgid: String(surveillance.periodGroupId),
                 pid: String(detail?.pointId),
                 suType: String(surveillanceType),
-                seCeType: scheduleCycleType,
+                scheduleCycleType: scheduleCycleType,
               })}
             >
               <SquarePenIcon className="size-5 text-primary" />
@@ -176,7 +176,7 @@ export const getOSurveillanceDetailSettingsColumns = ({
           <ATableColumnHeader
             column={column}
             label={t("detail.surveillanceTable.level1")}
-            subLabel={t("detail.surveillanceTable.triggerRecovery")}
+            subLabel={t("detail.surveillanceTable.triggerRecovery1")}
           />
         ),
         enableColumnFilter: false,
@@ -200,7 +200,7 @@ export const getOSurveillanceDetailSettingsColumns = ({
           <ATableColumnHeader
             column={column}
             label={t("detail.surveillanceTable.level2")}
-            subLabel={t("detail.surveillanceTable.triggerRecovery")}
+            subLabel={t("detail.surveillanceTable.triggerRecovery2")}
           />
         ),
         enableColumnFilter: false,
@@ -224,7 +224,7 @@ export const getOSurveillanceDetailSettingsColumns = ({
           <ATableColumnHeader
             column={column}
             label={t("detail.surveillanceTable.level3")}
-            subLabel={t("detail.surveillanceTable.triggerRecovery")}
+            subLabel={t("detail.surveillanceTable.triggerRecovery3")}
           />
         ),
         enableColumnFilter: false,
@@ -248,7 +248,7 @@ export const getOSurveillanceDetailSettingsColumns = ({
           <ATableColumnHeader
             column={column}
             label={t("detail.surveillanceTable.level4")}
-            subLabel={t("detail.surveillanceTable.triggerRecovery")}
+            subLabel={t("detail.surveillanceTable.triggerRecovery4")}
           />
         ),
         enableColumnFilter: false,

@@ -34,12 +34,13 @@ export const useI18nForm = <TFieldValues extends FieldValues = FieldValues>({
   const { i18n } = useTranslation();
 
   const form = useForm<TFieldValues>({
+    shouldFocusError: true,
     ...options,
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     resolver: zodResolver(schema as any),
   });
 
-  // Re-validate form when language changes to update error messages
+  // Re-validate form when language changes to update  error messages
   useEffect(() => {
     const hasErrors = Object.keys(form.formState.errors).length > 0;
     if (hasErrors) {

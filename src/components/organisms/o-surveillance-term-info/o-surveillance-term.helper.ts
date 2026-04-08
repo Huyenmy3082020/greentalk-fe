@@ -26,7 +26,7 @@ import {
 
 export const getSurveillanceTermPageTitle = (ctx: RouteTitleContext): string => {
   const suType = getSearchParamValue(ctx.search, "suType");
-  const scheduleCycleType = getSearchParamValue(ctx.search, "seCeType");
+  const scheduleCycleType = getSearchParamValue(ctx.search, "scheduleCycleType");
 
   if (suType === String(SurveillanceTermType.SCHEDULE_CYCLE)) {
     if (scheduleCycleType === ScheduleCycle.CYCLE) {

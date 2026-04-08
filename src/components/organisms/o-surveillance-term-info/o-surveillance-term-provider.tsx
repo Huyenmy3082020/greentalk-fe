@@ -148,7 +148,7 @@ export const OSurveillanceTermProvider = ({ children }: SurveillanceTermProvider
     isFirstMount.current = false;
 
     const hasExistingInfo = basicInfo || termDetail?.periodGroupName;
-    if (!hasExistingInfo && !params.pgid) {
+    if (termDetail && !hasExistingInfo && !params.pgid) {
       setOpenBasicPopup(true);
     }
   }, [basicInfo, termDetail, isDetailLoading, params.pgid]);
