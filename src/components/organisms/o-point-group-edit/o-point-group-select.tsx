@@ -31,11 +31,14 @@ export const OPointGroupParentSelect = ({
   canEdit,
 }: OPointGroupParentSelectProps) => {
   const { t } = useTranslation("point-group");
-  const { data: mainGroups } = usePointGroupMainGroupsQuery();
 
   const mainGroupId = form.watch("mainGroupId");
   const parentGroupId = form.watch("parentGroupId");
   const groupTypeValue = form.watch("groupType");
+  const { data: mainGroups } = usePointGroupMainGroupsQuery({
+    create: mode === PointGroupEditMod.REGISTER ? true : false,
+    groupId: pointGroupId ? Number(pointGroupId) : undefined,
+  });
   const { data: upperGroups } = usePointGroupUpperGroupsQuery(
     {
       mainGroupId: mainGroupId ? +mainGroupId : undefined,

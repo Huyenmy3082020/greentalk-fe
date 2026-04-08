@@ -380,7 +380,7 @@ export const useDeviceEditForm = () => {
         ...basePayload,
         deviceId: Number(deviceId),
         deviceInfoId: Number(data.deviceInfoId),
-        parentDeviceId: data.deviceParentId ? Number(data.deviceParentId) : 0,
+        parentDeviceId: data.deviceParentId ? Number(data.deviceParentId) : null,
         properties,
         sampling: showSampling
           ? {
@@ -405,7 +405,7 @@ export const useDeviceEditForm = () => {
         ...basePayload,
         deviceId: null,
         deviceInfoId: Number(data.deviceInfoId),
-        parentDeviceId: data.deviceParentId ? Number(data.deviceParentId) : 0,
+        parentDeviceId: data.deviceParentId ? Number(data.deviceParentId) : null,
         properties,
         sampling: showSampling
           ? {

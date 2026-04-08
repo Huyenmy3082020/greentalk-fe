@@ -3,15 +3,15 @@
     "title": "Database Construction File Download",
     "createFile": "File Creation",
     "download": "Download",
-    "createdAtLabel": "Download File Creation Date and Time"
+    "createdAtLabel": "Download File Creation Date And Time"
   },
   "uploadSection": {
     "title": "Database Construction File Upload",
-    "selectFile": "Database Construction File Upload",
+    "selectFile": "Database Construction File Selection",
     "selectFileHighlight": "Select File",
     "acceptedFormat": "db_products.gt",
     "upload": "Upload",
-    "uploadedAtLabel": "File Upload Date and Time",
+    "uploadedAtLabel": "File Upload Date And Time",
     "apply": "Reflect",
     "delete": "Delete    ",
     "noFileSelected": "No upload file has been specified."

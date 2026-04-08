@@ -117,8 +117,8 @@ export interface DevicePropertyItem {
 /** POST /devices/save — Request body (upsert) */
 export interface DeviceSaveRequest {
   deviceId: number | null;
-  deviceInfoId: number;
-  parentDeviceId: number;
+  deviceInfoId: number | null;
+  parentDeviceId: number | null;
   deviceName: string;
   serialNumber?: string;
   acquisitionDate?: string;

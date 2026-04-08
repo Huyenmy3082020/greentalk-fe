@@ -35,7 +35,7 @@ const PointGraphicText = memo(
 
     return (
       <div style={style}>
-        <div className="relative font-bold">{status.pointName}</div>
+        <div className="relative font-bold">{status?.pointName ?? "undefined"}</div>
 
         {status?.values
           ?.filter((v): v is string => typeof v === "string" && v.includes(":"))
