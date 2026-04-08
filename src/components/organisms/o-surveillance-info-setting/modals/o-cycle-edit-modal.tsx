@@ -286,6 +286,7 @@ export const OCycleEditModal = ({
 
     onSave({
       ...data,
+      endHour: (data?.endHour === "00" ? "24" : data?.endHour || "24") as string,
       cyclePatternControlList,
     } as unknown as CycleFormData);
     onOpenChange(false);

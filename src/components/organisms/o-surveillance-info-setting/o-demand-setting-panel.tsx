@@ -199,26 +199,8 @@ export const ODemandSettingPanel = ({
   };
 
   const handlePreSubmit = async () => {
-    const valid = await trigger(
-      [
-        "startHour",
-        "startMinute",
-        "endHour",
-        "endMinute",
-        "targetValue",
-        "noteLightTrigger",
-        "noteLightRestore",
-        "noteHeavyTrigger",
-        "noteHeavyRestore",
-        "alertLightTrigger",
-        "alertLightRestore",
-        "alertHeavyTrigger",
-        "alertHeavyRestore",
-      ],
-      { shouldFocus: true },
-    );
-
-    if (!valid) return;
+    const timeValid = await trigger(["startHour", "startMinute", "endHour", "endMinute"]);
+    if (!timeValid) return;
 
     const rawValues = getValues();
     const values = Object.fromEntries(
@@ -235,6 +217,24 @@ export const ODemandSettingPanel = ({
       notification.warning(t("validation.timeOverlap"));
       return;
     }
+
+    const restValid = await trigger(
+      [
+        "targetValue",
+        "noteLightTrigger",
+        "noteLightRestore",
+        "noteHeavyTrigger",
+        "noteHeavyRestore",
+        "alertLightTrigger",
+        "alertLightRestore",
+        "alertHeavyTrigger",
+        "alertHeavyRestore",
+      ],
+      { shouldFocus: true },
+    );
+
+    if (!restValid) return;
+
     onSubmit(values);
   };
 
@@ -251,7 +251,7 @@ export const ODemandSettingPanel = ({
               <AField data-invalid={fieldState.invalid}>
                 <AInput
                   id="noteLightMessage"
-                  label={t("panel.demand.noteLightMessage").toLocaleLowerCase()}
+                  label={t("panel.demand.noteLightMessage")}
                   value={field.value}
                   onChange={field.onChange}
                   onBlur={field.onBlur}

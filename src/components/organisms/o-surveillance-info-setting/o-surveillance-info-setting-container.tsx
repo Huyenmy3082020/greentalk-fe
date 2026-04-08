@@ -95,7 +95,7 @@ export const OSurveillanceInfoSettingContainer = ({ queryParams }: Props) => {
 
   const navigate = useNavigate();
 
-  useEffect(() => {
+  const syncStoreWithData = () => {
     if (data?.surveillancePointType !== undefined) {
       const typeNum = Number(data.surveillancePointType);
 
@@ -153,6 +153,10 @@ export const OSurveillanceInfoSettingContainer = ({ queryParams }: Props) => {
         setActiveTab("unwork");
       }
     }
+  };
+
+  useEffect(() => {
+    syncStoreWithData();
     return () => {
       resetStore();
     };
@@ -203,6 +207,7 @@ export const OSurveillanceInfoSettingContainer = ({ queryParams }: Props) => {
     } catch (error) {
       console.error("error", error);
       setShowEmptyConfirm(false);
+      syncStoreWithData();
       void refetch();
     }
   };

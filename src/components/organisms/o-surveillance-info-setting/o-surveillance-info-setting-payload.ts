@@ -262,7 +262,7 @@ export const buildSavePayload = ({
   } else if (String(pType) === "2") {
     finalUnworkCheck = serializeRows(unworkRows, data, queryParams);
   } else {
-    finalWorkCheck = serializeRows(unworkRows, data, queryParams);
+    finalUnworkCheck = serializeRows(unworkRows, data, queryParams);
   }
 
   return {

@@ -160,6 +160,7 @@ export const OCycleSettingTable = ({
           cyclePatternList={cyclePatternList}
           actionOptions={actionOptions}
           pointType={pointType}
+          isSelectControl={pointType === PointType.AO_ENUM || pointType === PointType.DO}
         />
       )}
     </div>

@@ -232,7 +232,7 @@ const createClockOptions = (
         } // close 'else'
 
         return `
-          <div style="font-size: 12px; min-width: 220px; color: #0f172a;">
+          <div style="font-size: 12px; min-width: 220px; width: 300px; white-space: normal; color: #0f172a;">
             <div style="text-align: left;">
               ${contentHtml2}
             </div>

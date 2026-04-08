@@ -64,9 +64,12 @@ export const demandFormSchema = (t: TFunction) =>
     targetValue: z
       .string()
       .min(1, { message: t("validation.demand.targetRequired") })
-      .refine((val) => NUMERIC_PATTERN.test(val), {
-        message: t("validation.demand.numericFormat"),
-      }),
+      .refine(
+        (val) => val.trim() === "" || val.trim() === EMPTY_DATA || NUMERIC_PATTERN.test(val),
+        {
+          message: t("validation.demand.numericFormat"),
+        },
+      ),
     noteLightTrigger: demandNumericString(t),
     noteLightRestore: demandNumericString(t),
     noteHeavyTrigger: demandNumericString(t),
@@ -184,8 +187,8 @@ export const analogFormSchema = (t: TFunction) =>
     upperLimitRestore: numericString(t),
     lowerLimitTrigger: numericString(t),
     lowerLimitRestore: numericString(t),
-    upperLimitMessage: messageField(t, t("panel.analog.upperLimitMessage")),
-    lowerLimitMessage: messageField(t, t("panel.analog.lowerLimitMessage")),
+    upperLimitMessage: messageField(t, t("panel.analog.upperLimitMessage2")),
+    lowerLimitMessage: messageField(t, t("panel.analog.lowerLimitMessage2")),
   });
 // .superRefine((data, ctx) => {
 //   const isFilled = (val?: string) => val !== undefined && val !== "" && val !== EMPTY_DATA;
