@@ -24,7 +24,7 @@ export default function PointInfoPage() {
   const [queryParams, setQueryParams] = useQueryStates<UseQueryStatesKeysMap<PointInfoListRequest>>(
     {
       keyword: parseAsString.withDefault(initSearchParams.keyword),
-      group: parseAsString.withDefault(initSearchParams.group),
+      groupId: parseAsString.withDefault(initSearchParams.groupId),
       typeList: parseAsArrayOf(parseAsInteger, ";").withDefault(initSearchParams.typeList),
       unitIds: parseAsArrayOf(parseAsInteger, ";").withDefault(initSearchParams.unitIds),
     },

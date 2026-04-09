@@ -75,8 +75,8 @@ export const OPointInfoFilter = ({ filter, open, onRest, setFilter, onOpenChange
         id="group"
         label={t("group")}
         placeholder={t("group")}
-        value={filter.group}
-        onChange={(value) => setFilter({ ...filter, group: value })}
+        value={filter.groupId}
+        onChange={(value) => setFilter({ ...filter, groupId: value })}
         options={pointGroupOptions}
         clearable
         classNames={{
