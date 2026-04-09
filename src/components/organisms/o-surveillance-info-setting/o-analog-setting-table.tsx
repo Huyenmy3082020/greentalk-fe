@@ -51,7 +51,6 @@ export const OAnalogSettingTable = ({ valueUnit }: { valueUnit?: string }) => {
         notification.error(t("validation.controlExistsCannotDelete"), {
           description: details.join("\n"),
         });
-        return;
       }
       // removeRows(ids);
       if (removableIds.length > 0) {
