@@ -14,7 +14,8 @@
     "uploadedAtLabel": "Ngày giờ tải tệp lên",
     "apply": "Phản ánh",
     "delete": "Xóa",
-    "noFileSelected": "Chưa chọn tệp để tải lên."
+    "noFileSelected": "Chưa chọn tệp để tải lên.",
+    "emptyFile": "Tệp tải lên không được để trống."
   },
   "historySection": {
     "title": "Lịch sử áp dụng tệp cấu trúc cơ sở dữ liệu",

@@ -64,7 +64,10 @@ export const ODatabaseConstruction = () => {
       await uploadFile(selectedFile);
       setOpenUploadDialog(false);
       setSelectedFile(null);
-
+      return;
+    }
+    if (selectedFile.size === 0) {
+      notification.error(t("uploadSection.emptyFile"));
       return;
     }
     if (pageData?.uploadFileName === null) {
