@@ -13,6 +13,7 @@ import { MAnalogFormFields } from "@/components/organisms/o-surveillance-info-se
 import {
   isTimeOverlapping,
   normalizeEndTime,
+  stripLeadingZeros,
 } from "@/components/organisms/o-surveillance-info-setting/o-cycle-setting-utils";
 import { EMPTY_DATA } from "@/lib/constants";
 import { notification } from "@/lib/notification";
@@ -229,7 +230,15 @@ export const OAnalogEditModal = ({
       }
     }
 
-    onSave(data);
+    const parseData: AnalogFormData = {
+      ...data,
+      upperLimitRestore: stripLeadingZeros(data.upperLimitRestore),
+      lowerLimitRestore: stripLeadingZeros(data.lowerLimitRestore),
+      upperLimitTrigger: stripLeadingZeros(data.upperLimitTrigger),
+      lowerLimitTrigger: stripLeadingZeros(data.lowerLimitTrigger),
+    };
+
+    onSave(parseData);
     onOpenChange(false);
   };
 

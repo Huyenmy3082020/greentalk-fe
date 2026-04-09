@@ -16,6 +16,7 @@ import { MDemandFormFields } from "@/components/organisms/o-surveillance-info-se
 import {
   isTimeOverlapping,
   normalizeEndTime,
+  stripLeadingZeros,
 } from "@/components/organisms/o-surveillance-info-setting/o-cycle-setting-utils";
 import { notification } from "@/lib/notification";
 import { useSurveillanceInfoSettingStore } from "@/stores/surveillance-info-setting.store";
@@ -176,7 +177,20 @@ export const ODemandEditModal = ({
       }
     }
 
-    onSave(data);
+    const parseData: DemandFormData = {
+      ...data,
+      targetValue: stripLeadingZeros(data.targetValue),
+      noteLightTrigger: stripLeadingZeros(data.noteLightTrigger),
+      noteLightRestore: stripLeadingZeros(data.noteLightRestore),
+      noteHeavyTrigger: stripLeadingZeros(data.noteHeavyTrigger),
+      noteHeavyRestore: stripLeadingZeros(data.noteHeavyRestore),
+      alertLightTrigger: stripLeadingZeros(data.alertLightTrigger),
+      alertLightRestore: stripLeadingZeros(data.alertLightRestore),
+      alertHeavyTrigger: stripLeadingZeros(data.alertHeavyTrigger),
+      alertHeavyRestore: stripLeadingZeros(data.alertHeavyRestore),
+    };
+
+    onSave(parseData);
     onOpenChange(false);
   };
 

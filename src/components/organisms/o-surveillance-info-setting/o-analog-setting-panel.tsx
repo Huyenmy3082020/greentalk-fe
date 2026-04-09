@@ -4,7 +4,7 @@ import { useEffect, useRef } from "react";
 import { Controller, useForm, useWatch } from "react-hook-form";
 import { useTranslation } from "react-i18next";
 
-import { isTimeOverlapping, normalizeEndTime } from "./o-cycle-setting-utils";
+import { isTimeOverlapping, normalizeEndTime, stripLeadingZeros } from "./o-cycle-setting-utils";
 import { analogFormSchema, type AnalogFormData } from "./o-surveillance-info-setting-schema";
 
 import type { AnalogRow } from "@/types";
@@ -233,6 +233,10 @@ export const OAnalogSettingPanel = ({
         ...finalData,
         upperLimitMessage: finalData.upperLimitMessage ?? "",
         lowerLimitMessage: finalData.lowerLimitMessage ?? "",
+        upperLimitRestore: stripLeadingZeros(finalData.upperLimitRestore),
+        lowerLimitRestore: stripLeadingZeros(finalData.lowerLimitRestore),
+        upperLimitTrigger: stripLeadingZeros(finalData.upperLimitTrigger),
+        lowerLimitTrigger: stripLeadingZeros(finalData.lowerLimitTrigger),
       };
       addRow(row);
       // reset(defaultEmptyValues);
