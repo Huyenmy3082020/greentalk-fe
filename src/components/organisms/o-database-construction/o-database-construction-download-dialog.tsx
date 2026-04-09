@@ -14,7 +14,7 @@ export const ODatabaseConstructionDialog = ({
   onOpenChange,
   t,
 }: ODatabaseConstructionDialogProps) => {
-  const { createFile } = useCreateFileMutation();
+  const { createFile, isLoading } = useCreateFileMutation();
 
   const handleSubmit = async () => {
     try {
@@ -28,13 +28,13 @@ export const ODatabaseConstructionDialog = ({
   return (
     <AAlertDialog
       open={open}
-      title={t("dialog.title")}
+      title={t("dialog.downloadTitle")}
       cancelText={t("button.cancel")}
       actionText={t("button.confirm")}
-      description={t("dialog.content")}
+      description={t("dialog.downloadContent")}
       onOpenChange={onOpenChange}
       onAction={handleSubmit}
-      // isLoading={isLoading}
+      isLoading={isLoading}
     />
   );
 };
