@@ -187,7 +187,11 @@ export const OCycleEditModal = ({
         header: () => (
           <Body2 className="font-bold text-slate-700">{t("panel.cycle.monitoringTime")}</Body2>
         ),
-        cell: ({ getValue }) => <Body2 className="text-slate-800">{getValue<string>()}</Body2>,
+        cell: ({ getValue }) => (
+          <Body2 className="text-slate-800">
+            {getValue<string>() + " "} {t("panel.schedule.minute")}
+          </Body2>
+        ),
       },
       {
         accessorKey: "inTimeAction",
@@ -218,7 +222,7 @@ export const OCycleEditModal = ({
           const val = getValue<string>();
           return (
             <Body2 className="text-slate-800">
-              {!isEmptyAction(val) ? `${val}${t("time.minute")}` : EMPTY_DATA}
+              {!isEmptyAction(val) ? `${val} ${t("panel.schedule.minute")}` : EMPTY_DATA}
             </Body2>
           );
         },

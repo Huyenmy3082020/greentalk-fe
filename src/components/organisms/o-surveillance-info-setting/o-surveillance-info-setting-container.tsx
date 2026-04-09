@@ -61,7 +61,7 @@ export const OSurveillanceInfoSettingContainer = ({ queryParams }: Props) => {
     errorMessage: t("save.error"),
   });
   const [showEmptyConfirm, setShowEmptyConfirm] = useState(false);
-  const [formErrors, setFormErrors] = useState<Record<string, string>>({});
+  const [formErrors] = useState<Record<string, string>>({});
 
   const workRows = useSurveillanceInfoSettingStore((s) => s.workRows);
   const unworkRows = useSurveillanceInfoSettingStore((s) => s.unworkRows);
@@ -339,7 +339,7 @@ export const OSurveillanceInfoSettingContainer = ({ queryParams }: Props) => {
       }
     }
 
-    setFormErrors(newFormErrors);
+    // setFormErrors(newFormErrors);
 
     if (Object.keys(newFormErrors).length > 0) {
       if (invalidMessageError) {

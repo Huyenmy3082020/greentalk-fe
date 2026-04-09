@@ -243,7 +243,7 @@ export const OCycleSettingPanel = ({
           const val = getValue<string>();
           return (
             <Body2 className="text-foreground">
-              {!isEmptyAction(val) ? `${val}${t("time.minute")}` : EMPTY_DATA}
+              {!isEmptyAction(val) ? `${val} ${t("panel.schedule.minute")}` : EMPTY_DATA}
             </Body2>
           );
         },

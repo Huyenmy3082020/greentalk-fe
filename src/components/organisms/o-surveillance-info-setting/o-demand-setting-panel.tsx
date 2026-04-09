@@ -5,7 +5,7 @@ import { Controller, useForm, useWatch } from "react-hook-form";
 import { useTranslation } from "react-i18next";
 import { useShallow } from "zustand/react/shallow";
 
-import { isTimeOverlapping, normalizeEndTime } from "./o-cycle-setting-utils";
+import { isTimeOverlapping, normalizeEndTime, stripLeadingZeros } from "./o-cycle-setting-utils";
 import {
   demandFormSchema,
   validateDemandCrossFields,
@@ -235,7 +235,20 @@ export const ODemandSettingPanel = ({
 
     if (!restValid) return;
 
-    onSubmit(values);
+    const parseData: DemandFormData = {
+      ...values,
+      targetValue: stripLeadingZeros(values.targetValue),
+      noteLightTrigger: stripLeadingZeros(values.noteLightTrigger),
+      noteLightRestore: stripLeadingZeros(values.noteLightRestore),
+      noteHeavyTrigger: stripLeadingZeros(values.noteHeavyTrigger),
+      noteHeavyRestore: stripLeadingZeros(values.noteHeavyRestore),
+      alertLightTrigger: stripLeadingZeros(values.alertLightTrigger),
+      alertLightRestore: stripLeadingZeros(values.alertLightRestore),
+      alertHeavyTrigger: stripLeadingZeros(values.alertHeavyTrigger),
+      alertHeavyRestore: stripLeadingZeros(values.alertHeavyRestore),
+    };
+
+    onSubmit(parseData);
   };
 
   return (

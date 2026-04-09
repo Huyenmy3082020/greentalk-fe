@@ -192,3 +192,19 @@ export const getSurveillanceInfoSettingPageTitle = (ctx: RouteTitleContext): str
   ) as SurveillanceTermTypeType;
   return pageTitleMap[surveillanceTermType];
 };
+
+/**
+ * Description: Strips leading zeros from a numeric string value.
+ * Preserves "0", "0.x", empty strings, and EMPTY_DATA.
+ * @param {string} val - The string value to process
+ * @returns {string} The cleaned value without unnecessary leading zeros
+ */
+export const stripLeadingZeros = (val: string): string => {
+  if (!val || val === EMPTY_DATA || val.trim() === "") return val;
+  const trimmed = val.trim();
+  if (trimmed === "0") return trimmed;
+  const isNegative = trimmed.startsWith("-");
+  const abs = isNegative ? trimmed.slice(1) : trimmed;
+  const stripped = abs.replace(/^0+(?=\d)/, "");
+  return isNegative ? `-${stripped}` : stripped;
+};
