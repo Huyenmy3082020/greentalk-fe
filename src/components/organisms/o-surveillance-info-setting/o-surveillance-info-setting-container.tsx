@@ -132,7 +132,7 @@ export const OSurveillanceInfoSettingContainer = ({ queryParams }: Props) => {
       setWorkRows(parsedWorkRows);
       setUnworkRows(parsedUnworkRows);
 
-      if (data.workWeek && data.workWeek.length > 0) {
+      if (data.workWeek) {
         setWorkDays(data.workWeek.map(Number));
       }
       setDemandMessages({
@@ -300,7 +300,7 @@ export const OSurveillanceInfoSettingContainer = ({ queryParams }: Props) => {
           triggerKey: "upperLimitTrigger",
           restoreKey: "upperLimitRestore",
           name: `${t("table.analog.upperLimitTrigger")}, ${t("table.analog.upperLimitRestore")}`,
-          label: t("panel.analog.upperLimitMessage"),
+          label: t("panel.analog.upperLimitMessage2"),
         },
         {
           field: "lowerLimitMessage",
@@ -308,7 +308,7 @@ export const OSurveillanceInfoSettingContainer = ({ queryParams }: Props) => {
           triggerKey: "lowerLimitTrigger",
           restoreKey: "lowerLimitRestore",
           name: `${t("table.analog.lowerLimitTrigger")}, ${t("table.analog.lowerLimitRestore")}`,
-          label: t("panel.analog.lowerLimitMessage"),
+          label: t("panel.analog.lowerLimitMessage2"),
         },
       ];
       for (const msg of analogMessages) {

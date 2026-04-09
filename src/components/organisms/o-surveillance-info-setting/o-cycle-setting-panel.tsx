@@ -204,8 +204,8 @@ export const OCycleSettingPanel = ({
         ),
         cell: ({ getValue }) => (
           <Body2 className="text-foreground">
-            {getValue<string>()}
-            {t("time.minute")}
+            {getValue<string>() + " "}
+            {t("panel.schedule.minute")}
           </Body2>
         ),
         enableSorting: false,

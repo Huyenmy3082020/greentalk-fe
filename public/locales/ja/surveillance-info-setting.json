@@ -77,10 +77,10 @@
     "demand": {
       "title": "デマンド監視設定",
       "targetValue": "目標値",
-      "noteLight": "注意(軽)",
-      "noteHeavy": "注意(重)",
-      "alertLight": "警報(軽)",
-      "alertHeavy": "警報(重)",
+      "noteLight": "軽注意報",
+      "noteHeavy": "重注意報",
+      "alertLight": "軽警報",
+      "alertHeavy": "重警報",
       "trigger": "発生値",
       "restore": "復旧値",
       "message": "メッセージ",
@@ -132,7 +132,7 @@
     "numericFormat": "値は整数部９桁以下、小数部４桁以下の数字で入力して下さい。",
     "message": {
       "maxLength": "{{max}}文字以上入力しないでください。",
-      "prohibitChar": "{{field}} に禁則文字が入力されています"
+      "prohibitChar": "{{field}}に禁則文字が入力されています"
     },
     "demand": {
       "targetRequired": "目標値を入力してください。",
