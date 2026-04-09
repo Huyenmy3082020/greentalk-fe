@@ -14,7 +14,8 @@
     "uploadedAtLabel": "File Upload Date And Time",
     "apply": "Reflect",
     "delete": "Delete    ",
-    "noFileSelected": "No upload file has been specified."
+    "noFileSelected": "No upload file has been specified.",
+    "emptyFile": "The upload file is required."
   },
   "historySection": {
     "title": "Database Construction File Application  History",

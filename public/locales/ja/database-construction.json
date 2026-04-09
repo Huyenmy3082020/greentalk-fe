@@ -14,7 +14,8 @@
     "uploadedAtLabel": "ファイルアップロード日時",
     "apply": "反映",
     "delete": "削除",
-    "noFileSelected": "アップロードファイルが指定されていません。"
+    "noFileSelected": "アップロードファイルが指定されていません。",
+    "emptyFile": "アップロードファイルは必須です。"
   },
   "historySection": {
     "title": "データベース構築ファイル反映履歴",
