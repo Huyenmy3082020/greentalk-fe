@@ -1,7 +1,7 @@
 import type { PointInfoListRequest } from "@/types";
 
 export const initSearchParams: PointInfoListRequest = {
-  group: "",
+  groupId: "",
   keyword: "",
   typeList: [],
   unitIds: [],

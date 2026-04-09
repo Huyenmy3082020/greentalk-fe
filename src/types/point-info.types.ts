@@ -188,7 +188,7 @@ export type PointInfoListResponse = ApiListData<PointInfo, PointInfoListStatisti
 
 export type PointInfoListRequest = {
   keyword: string;
-  group: string;
+  groupId: string;
   typeList: number[];
   unitIds: number[];
 };
