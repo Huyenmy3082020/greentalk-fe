@@ -231,7 +231,6 @@ export const OSurveillanceControlTable = ({
           disabled: isLoading,
         }}
         onAction={handleDirectRoute}
-        variant="destructive"
       />
     </>
   );
