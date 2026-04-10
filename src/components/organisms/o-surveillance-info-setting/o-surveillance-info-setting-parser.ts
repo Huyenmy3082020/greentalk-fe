@@ -64,28 +64,28 @@ const parseScheduleRow = (item: ScheduleItem): ScheduleRow => {
   const stateParts = item.state ? item.state.split(",") : [];
 
   if (pt === PointType.DO) {
-    inTimeAction = item.controlStatus || stateParts[0] || "";
-    endTimeAction = item.controlEndStatus || stateParts[1] || "";
-    limitTime = item.controlLimitTime ?? stateParts[2] ?? "";
+    inTimeAction = item.controlStatus || stateParts[1] || "";
+    endTimeAction = item.controlEndStatus || stateParts[2] || "";
+    limitTime = item.controlLimitTime ?? stateParts[3] ?? "";
   } else if (pt === PointType.AO) {
-    inTimeAction = item.analogValue || stateParts[0] || "";
-    endTimeAction = item.analogValueEnd || stateParts[1] || "";
-    limitTime = item.controlLimitTime ?? stateParts[2] ?? "";
+    inTimeAction = item.analogValue || stateParts[1] || "";
+    endTimeAction = item.analogValueEnd || stateParts[2] || "";
+    limitTime = item.controlLimitTime ?? stateParts[3] ?? "";
   } else if (pt === PointType.AO_ENUM) {
-    inTimeAction = item.analogEnumString || stateParts[0] || "";
-    endTimeAction = item.analogEnumEndString || stateParts[1] || "";
-    limitTime = item.controlLimitTime || stateParts[2] || "";
+    inTimeAction = item.analogEnumString || stateParts[1] || "";
+    endTimeAction = item.analogEnumEndString || stateParts[2] || "";
+    limitTime = item.controlLimitTime || stateParts[3] || "";
   } else {
     // Fallback if pointType is empty but state has values
     inTimeAction =
-      item.controlStatus || stateParts[0] || item.analogValue || item.analogEnumString || "";
+      item.controlStatus || stateParts[1] || item.analogValue || item.analogEnumString || "";
     endTimeAction =
       item.controlEndStatus ||
-      stateParts[1] ||
+      stateParts[2] ||
       item.analogValueEnd ||
       item.analogEnumEndString ||
       "";
-    limitTime = item.controlLimitTime ?? stateParts[2] ?? "";
+    limitTime = item.controlLimitTime ?? stateParts[3] ?? "";
   }
 
   return {
@@ -99,8 +99,8 @@ const parseScheduleRow = (item: ScheduleItem): ScheduleRow => {
     inTimeAction,
     endTimeAction,
     continuousLimitTime: limitTime,
-    analogValue: item.analogValue || "",
-    analogValueEnd: item.analogValueEnd || "",
+    // analogValue: item.analogValue || "",
+    // analogValueEnd: item.analogValueEnd || "",
   };
 };
 

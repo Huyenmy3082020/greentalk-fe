@@ -76,9 +76,7 @@ export function getOScheduleSettingTableColumn({
         </Body2>
       ),
       cell: ({ row }) => (
-        <Body2 className="text-slate-800">
-          {row.original.analogValue || row.original.inTimeAction || EMPTY_DATA}
-        </Body2>
+        <Body2 className="text-slate-800">{row.original.inTimeAction || EMPTY_DATA}</Body2>
       ),
       enableSorting: false,
       enableHiding: false,
@@ -93,9 +91,7 @@ export function getOScheduleSettingTableColumn({
         </Body2>
       ),
       cell: ({ row }) => (
-        <Body2 className="text-slate-800">
-          {row.original.analogValueEnd || row.original.endTimeAction || EMPTY_DATA}
-        </Body2>
+        <Body2 className="text-slate-800">{row.original.endTimeAction || EMPTY_DATA}</Body2>
       ),
       enableSorting: false,
       enableHiding: false,

@@ -2,7 +2,11 @@ import React from "react";
 import { useTranslation } from "react-i18next";
 
 import { OScheduleEditModal } from "./modals";
-import { buildSchedulePatternOptions, DO_ACTION_OPTIONS } from "./o-cycle-setting-utils";
+import {
+  buildSchedulePatternOptions,
+  DO_ACTION_OPTIONS,
+  stripLeadingZeros,
+} from "./o-cycle-setting-utils";
 import { getOScheduleSettingTableColumn } from "./o-schedule-setting-column";
 
 import type { ScheduleFormData } from "./o-surveillance-info-setting-schema";
@@ -112,7 +116,18 @@ export const OScheduleSettingTable = ({
    */
   const handleSave = (data: ScheduleFormData) => {
     if (editingRow) {
-      updateRow(editingRow.id, data as unknown as Partial<ScheduleRow>);
+      const row = {
+        ...editingRow,
+        ...data,
+      };
+
+      if (pointType === PointType.AO) {
+        row.inTimeAction = stripLeadingZeros(data.inTimeAction);
+        row.endTimeAction = stripLeadingZeros(data.endTimeAction);
+        row.continuousLimitTime = data.continuousLimitTime;
+      }
+
+      updateRow(editingRow.id, row as unknown as Partial<ScheduleRow>);
     }
   };
 
