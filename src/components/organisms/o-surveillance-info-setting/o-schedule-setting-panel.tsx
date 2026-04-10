@@ -9,6 +9,7 @@ import {
   buildSchedulePatternOptions,
   isTimeOverlapping,
   normalizeEndTime,
+  stripLeadingZeros,
 } from "./o-cycle-setting-utils";
 import { scheduleFormSchema, type ScheduleFormData } from "./o-surveillance-info-setting-schema";
 
@@ -129,10 +130,17 @@ export const OScheduleSettingPanel = ({
         id: nanoid(),
         periodId: "",
         disabled: "",
-        analogValue: "",
-        analogValueEnd: "",
+        // analogValue: "",
+        // analogValueEnd: "",
         ...finalData,
       };
+
+      if (_pointType === PointType.AO) {
+        row.inTimeAction = stripLeadingZeros(finalData.inTimeAction);
+        row.endTimeAction = stripLeadingZeros(finalData.endTimeAction);
+        row.continuousLimitTime = finalData.continuousLimitTime;
+      }
+
       addRow(row);
       // reset(defaultEmptyValues);
     }
