@@ -45,5 +45,6 @@
       "failure": "Thất bại",
       "none": "Không có"
     }
-  }
+  },
+  "noDataTable": "Không có lịch sử phản ánh (áp dụng) file."
 }

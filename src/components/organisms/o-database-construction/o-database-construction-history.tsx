@@ -47,7 +47,12 @@ export const ODatabaseConstructionHistory = ({
   return (
     <div className="flex flex-col gap-2">
       <H6>{t("historySection.title")}</H6>
-      <ATable table={table} withPagination={false} isLoading={isLoading} />
+      <ATable
+        table={table}
+        withPagination={false}
+        isLoading={isLoading}
+        noDataText={t("noDataTable")}
+      />
     </div>
   );
 };

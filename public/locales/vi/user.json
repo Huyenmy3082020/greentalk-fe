@@ -49,5 +49,6 @@
     "passwordMaxLength": "Mật khẩu tối đa 32 ký tự",
     "passwordInvalidChars": "Mật khẩu chứa ký tự không hợp lệ",
     "userTypeRequired": "Vui lòng chọn loại người dùng"
-  }
+  },
+  "noDataTable": "Không có người dùng nào được đăng ký."
 }

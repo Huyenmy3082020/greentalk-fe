@@ -72,5 +72,6 @@
     },
     "add": "Thêm",
     "exclude": "Loại"
-  }
+  },
+  "noDataTable": "Không có sub-group hoặc điểm nào được đăng ký."
 }

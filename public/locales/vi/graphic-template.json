@@ -39,5 +39,6 @@
       "fileError": "Định dạng của tệp không hợp lệ",
       "imageLength": "Vui lòng nhập kích thước hình ảnh tối đa 4 chữ số"
     }
-  }
+  },
+  "noDataTable": "Không có template đã đăng ký."
 }

@@ -7,5 +7,6 @@
     "cancel": "Hủy",
     "confirm": "Xác nhận",
     "message": "Bạn có chắc chắn muốn xóa mẫu chu kỳ đã chọn không? Hành động này không thể hoàn tác."
-  }
+  },
+  "noDataTable": "Không có thông tin mẫu chu kỳ."
 }

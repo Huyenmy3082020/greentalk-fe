@@ -7,5 +7,6 @@
     "cancel": "Cancel",
     "confirm": "Confirm",
     "message": "Are You Sure You Want To Delete The Selected Cycle Pattern(s)? This Action Cannot Be Undone."
-  }
+  },
+  "noDataTable": "No cycle pattern information available."
 }

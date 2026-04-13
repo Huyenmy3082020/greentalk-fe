@@ -27,5 +27,6 @@
     "weekBefore": "Compare with last week",
     "previousMonth": "Compare with last month",
     "previousYear": "Compare with last year"
-  }
+  },
+  "noDataTable": "No points available."
 }

@@ -49,5 +49,6 @@
     "passwordMaxLength": "パスワードは32文字以内で入力してください。",
     "passwordInvalidChars": "パスワードに使用できない文字が含まれています。",
     "userTypeRequired": "ユーザー種別を選択してください。"
-  }
+  },
+  "noDataTable": "登録されているユーザがありません。"
 }

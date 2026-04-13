@@ -54,7 +54,12 @@ export const OUserListTable = ({ data, filter, setFilter, isLoading }: OUserList
     navigate(ROUTES.DASHBOARD.UTILITY.USER_EDIT);
   };
   return (
-    <ATable table={table} withPagination={false} isLoading={isLoading}>
+    <ATable
+      table={table}
+      withPagination={false}
+      isLoading={isLoading}
+      noDataText={t("noDataTable")}
+    >
       <OUserToorbarAction
         table={table}
         filter={filter}

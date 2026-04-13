@@ -27,5 +27,6 @@
     "weekBefore": "So sánh với tuần trước",
     "previousMonth": "So sánh với tháng trước",
     "previousYear": "So sánh với năm trước"
-  }
+  },
+  "noDataTable": "Không có điểm nào."
 }

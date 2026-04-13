@@ -94,7 +94,12 @@ export const OPointListTable = ({ data, isLoading, filter, setFilter }: OPointLi
 
   return (
     <>
-      <ATable table={table} withPagination={false} isLoading={isLoading}>
+      <ATable
+        table={table}
+        withPagination={false}
+        isLoading={isLoading}
+        noDataText={t("noDataTable")}
+      >
         <OPointListToolbarActions
           table={table}
           setFilter={setFilter}

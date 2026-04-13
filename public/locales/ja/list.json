@@ -169,5 +169,6 @@
   "result": {
     "success": "成功",
     "failure": "失敗"
-  }
+  },
+  "noDataTable": "ポイントがありません。"
 }
