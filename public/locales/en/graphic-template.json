@@ -38,5 +38,6 @@
       "fileError": "File extension is incorrect",
       "imageLength": "Please enter a half-width number up to 4 digits for the image size "
     }
-  }
+  },
+  "noDataTable": "No registered templates."
 }

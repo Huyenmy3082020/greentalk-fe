@@ -44,5 +44,6 @@
       "failure": "Failure",
       "none": "None"
     }
-  }
+  },
+  "noDataTable": "No file application history available."
 }

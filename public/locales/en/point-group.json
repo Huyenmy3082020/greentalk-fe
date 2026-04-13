@@ -73,5 +73,6 @@
     },
     "add": "Add",
     "exclude": "Exclude"
-  }
+  },
+  "noDataTable": "No registered sub-groups or points."
 }

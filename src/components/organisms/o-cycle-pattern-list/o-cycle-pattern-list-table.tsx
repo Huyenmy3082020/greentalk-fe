@@ -49,7 +49,12 @@ export const OCyclePatternListTable = ({
 
   return (
     <>
-      <ATable table={table} withPagination={false} isLoading={isLoading}>
+      <ATable
+        table={table}
+        withPagination={false}
+        isLoading={isLoading}
+        noDataText={t("noDataTable")}
+      >
         <OCyclePatternToolbarAction table={table} filter={filter} setFilter={setFilter} />
       </ATable>
 

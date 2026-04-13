@@ -175,5 +175,6 @@
   "result": {
     "success": "Successful",
     "failure": "Failed"
-  }
+  },
+  "noDataTable": "No points available."
 }

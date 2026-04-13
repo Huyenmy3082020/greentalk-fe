@@ -53,6 +53,7 @@ export const ORawDataReportTable = ({
         table={table}
         withPagination={false}
         isLoading={isLoading}
+        noDataText={t("noDataTable")}
       >
         <ORawDataReportFilter filter={filter} setFilter={setFilter} isLoading={isLoading} />
       </ATable>

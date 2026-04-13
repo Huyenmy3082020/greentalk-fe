@@ -27,5 +27,6 @@
     "weekBefore": "前週比較",
     "previousMonth": "前月比較",
     "previousYear": "前年比較"
-  }
+  },
+  "noDataTable": "ポイントがありません。"
 }

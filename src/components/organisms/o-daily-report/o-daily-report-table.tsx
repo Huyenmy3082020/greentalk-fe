@@ -59,6 +59,7 @@ export const ODailyReportTable = ({
         table={table}
         withPagination={false}
         isLoading={isLoading}
+        noDataText={t("noDataTable")}
       >
         <ODailyReportFilter filter={filter} setFilter={setFilter} isLoading={isLoading} />
       </ATable>

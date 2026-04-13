@@ -6,5 +6,6 @@
   },
   "validation": {
     "selectPoints": "出力するポイントを選択してください。"
-  }
+  },
+  "noDataTable": "ポイントがありません。"
 }

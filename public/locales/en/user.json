@@ -49,5 +49,6 @@
     "passwordMaxLength": "Password must not exceed 32 characters.",
     "passwordInvalidChars": "Password contains prohibited characters.",
     "userTypeRequired": "User type is required."
-  }
+  },
+  "noDataTable": "There are no registered users."
 }

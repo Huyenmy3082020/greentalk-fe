@@ -176,5 +176,6 @@
   "result": {
     "success": "Thành công",
     "failure": "Thất bại"
-  }
+  },
+  "noDataTable": "Không có điểm nào."
 }

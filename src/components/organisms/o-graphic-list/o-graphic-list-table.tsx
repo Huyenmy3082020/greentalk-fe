@@ -61,7 +61,12 @@ export const OGraphicListTable = ({ isLoading, data, filter, setFilter }: OPoint
 
   return (
     <>
-      <ATable table={table} withPagination={false} isLoading={isLoading}>
+      <ATable
+        table={table}
+        withPagination={false}
+        isLoading={isLoading}
+        noDataText={t("noDataTable")}
+      >
         <OGraphicListToobarAction
           setFilter={setFilter}
           filter={filter}
