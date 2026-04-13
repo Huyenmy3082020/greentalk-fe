@@ -27,5 +27,8 @@
   "confirmOptions": {
     "unconfirmed": "Chưa xác nhận",
     "confirmed": "Đã xác nhận"
+  },
+  "table": {
+    "noResults": "Không tìm thấy bản ghi phù hợp"
   }
 }

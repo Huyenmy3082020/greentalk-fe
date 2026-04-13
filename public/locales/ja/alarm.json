@@ -27,5 +27,8 @@
   "confirmOptions": {
     "unconfirmed": "未確認",
     "confirmed": "処理確認済み"
+  },
+  "table": {
+    "noResults": "該当するデータがありません"
   }
 }

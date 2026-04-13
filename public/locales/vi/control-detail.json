@@ -76,5 +76,8 @@
     "description": "Thao tác này sẽ xác nhận độ ưu tiên cho các cài đặt điều khiển đã chọn. Bạn có chắc chắn không?",
     "cancelText": "Thoát",
     "actionText": "Xác nhận"
+  },
+  "table": {
+    "noResults": "Không có thông tin cài đặt điều khiển."
   }
 }

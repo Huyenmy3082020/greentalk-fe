@@ -76,5 +76,8 @@
     "description": "This action will confirm the priority for the selected control settings. Are you sure?",
     "cancelText": "Cancel",
     "actionText": "Confirm"
+  },
+  "table": {
+    "noResults": "No control setting information found."
   }
 }

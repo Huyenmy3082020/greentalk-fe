@@ -11,5 +11,8 @@
   "initialize": "Initialize",
   "select": {
     "placeholder": "Group"
+  },
+  "table": {
+    "noResults": "No control points found."
   }
 }

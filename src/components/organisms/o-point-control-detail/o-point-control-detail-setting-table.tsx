@@ -223,7 +223,12 @@ export const OPointControlDetailSettingTable = ({
           </AButton>
         </div>
       </div>
-      <ATable table={table} withPagination={false} isLoading={isLoading} />
+      <ATable
+        table={table}
+        withPagination={false}
+        isLoading={isLoading}
+        noDataText={t("table.noResults")}
+      />
       <div />
       <MConfirmDeleteDialog
         open={deleteDialogProps.open}

@@ -28,7 +28,7 @@ export const OPointGroupTable = () => {
 
   const [searchGroupId, setSearchGroupId] = React.useState<number | undefined>(undefined);
 
-  const { data } = usePointGroupSearchQuery(
+  const { data, isLoading } = usePointGroupSearchQuery(
     searchGroupId !== undefined ? { groupId: searchGroupId } : undefined,
   );
   const { data: mainGroups } = usePointGroupMainGroupsQuery();
@@ -95,7 +95,12 @@ export const OPointGroupTable = () => {
 
   return (
     <div className="min-h-0">
-      <ATable table={table} withPagination={false}>
+      <ATable
+        table={table}
+        withPagination={false}
+        isLoading={isLoading}
+        noDataText={t("table.noResults")}
+      >
         <OPointGroupToolbarActions
           table={table}
           onClickCreate={handeOnClick}

@@ -45,7 +45,12 @@ export const OPointControlListTable = () => {
   });
 
   return (
-    <ATable table={table} withPagination={false} isLoading={isLoading}>
+    <ATable
+      table={table}
+      withPagination={false}
+      isLoading={isLoading}
+      noDataText={t("table.noResults", "ポイントがありません。")}
+    >
       <OPointControlListFilter
         filter={filter as ControlListPointQuery}
         setFilter={setFilter}

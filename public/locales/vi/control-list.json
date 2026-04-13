@@ -11,5 +11,8 @@
   "initialize": "Khởi tạo",
   "select": {
     "placeholder": "Nhóm"
+  },
+  "table": {
+    "noResults": "Không có điểm điều khiển nào."
   }
 }

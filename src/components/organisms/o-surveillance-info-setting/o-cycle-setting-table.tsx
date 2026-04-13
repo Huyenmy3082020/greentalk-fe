@@ -129,6 +129,7 @@ export const OCycleSettingTable = ({
         table={table}
         classNames={{ container: "max-h-[400px] overflow-y-auto" }}
         withPagination={false}
+        noDataText={t("table.noResults")}
       />
 
       {/* Table Footer */}

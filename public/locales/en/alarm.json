@@ -27,5 +27,8 @@
   "confirmOptions": {
     "unconfirmed": "Unconfirmed",
     "confirmed": "Confirmed"
+  },
+  "table": {
+    "noResults": "No matching records found"
   }
 }

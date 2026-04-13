@@ -65,6 +65,7 @@ export const ODemandDataReportTable = ({
       table={table}
       withPagination={false}
       isLoading={isLoading}
+      noDataText={tAccount("pointSelection.noPoints")}
     />
   );
 };

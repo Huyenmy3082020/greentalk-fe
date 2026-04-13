@@ -69,7 +69,8 @@
       "minutes": "min",
       "inTimeAction": "In-Time Control Detail",
       "endTimeAction": "End-Time Control Detail"
-    }
+    },
+    "noResults": "No monitoring settings found."
   },
   "panel": {
     "applyTime": "Application Time",

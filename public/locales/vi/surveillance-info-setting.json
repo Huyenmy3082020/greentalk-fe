@@ -69,7 +69,8 @@
       "minutes": "phút",
       "inTimeAction": "Nội dung điều khiển trong thời gian",
       "endTimeAction": "Nội dung điều khiển khi kết thúc"
-    }
+    },
+    "noResults": "Không có cài đặt giám sát."
   },
   "panel": {
     "applyTime": "Thời điểm áp dụng",
