@@ -26,5 +26,6 @@
   "deviceEquipment": "Thiết bị",
   "deviceData": "Dữ liệu thiết bị",
   "displaySettings": "Cài đặt hiển thị",
-  "pointSignificantDigits": "Số nguyên {{integer}} chữ số, số thập phân {{decimal}} chữ số"
+  "pointSignificantDigits": "Số nguyên {{integer}} chữ số, số thập phân {{decimal}} chữ số",
+  "tableNoData": "Không có điểm nào."
 }

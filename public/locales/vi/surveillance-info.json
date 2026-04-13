@@ -12,7 +12,7 @@
     "deleteNotPointName": "Không thể xóa vì {{delPointName}} đang được thiết lập làm điểm điều khiển.",
     "noSetUp": "Chưa thiết lập điều khiển giám sát."
   },
-
+  "noDataTable": "Không có điểm giám sát nào được đăng ký.",
   "detail": {
     "title": "Thông tin điểm giám sát",
     "surveillanceRegister": "Đăng ký giám sát",
@@ -42,7 +42,8 @@
       "lowerRecovery": "Giá trị phục hồi ngưỡng dưới",
       "startTime": "Thời gian bắt đầu",
       "endTime": "Thời gian kết thúc",
-      "demandType": "Loại nhu cầu"
+      "demandType": "Loại nhu cầu",
+      "noDataText": "Không có cài đặt giám sát."
     },
     "alertTable": {
       "alertType": "Loại cảnh báo",
@@ -52,7 +53,8 @@
       "restorationTime": "Thời điểm khôi phục",
 
       "title": "Thông tin phát sinh cảnh báo",
-      "outbreakTime": "Thời điểm phát sinh"
+      "outbreakTime": "Thời điểm phát sinh",
+      "noDataText": "Không có giám sát nào được chọn."
     },
     "message": {
       "registerDemand": "Giám sát nhu cầu không thể được thiết lập nhiều lần.",

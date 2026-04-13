@@ -133,6 +133,7 @@ export const OSurveillanceTermMonitoringTable = () => {
         classNames={{
           container: "**:data-[slot=table-container]:max-h-[268px] overscroll-contain",
         }}
+        noDataText={t("noDataTable")}
       />
       <div className={cn("flex gap-2 items-center flex-wrap pb-4")}>
         {termDetail?.periodGroupId && (

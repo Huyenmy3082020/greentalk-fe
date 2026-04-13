@@ -144,7 +144,11 @@ export const OSurveillanceSettingsTable = ({
         <H6 className="text-foreground">{t("detail.surveillanceTable.title")}</H6>
         <AButton onClick={handleSurveillanceRegister}>{t("detail.surveillanceRegister")}</AButton>
       </div>
-      <ATable table={table} isLoading={isLoading} />
+      <ATable
+        table={table}
+        isLoading={isLoading}
+        noDataText={t("detail.surveillanceTable.noDataText")}
+      />
       <ODeleteSurveillanceDetailDialog
         detail={detail}
         open={rowAction?.variant === "delete"}
