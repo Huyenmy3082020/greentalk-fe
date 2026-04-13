@@ -27,5 +27,6 @@
   "deviceEquipment": "デバイス機器",
   "deviceData": "デバイスデータ",
   "displaySettings": "表示設定",
-  "pointSignificantDigits": "整数{{integer}}桁 小数{{decimal}}桁"
+  "pointSignificantDigits": "整数{{integer}}桁 小数{{decimal}}桁",
+  "tableNoData": "ポイントがありません。"
 }

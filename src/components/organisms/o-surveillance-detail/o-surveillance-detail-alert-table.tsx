@@ -45,6 +45,7 @@ export const OSurveillanceInfoDetailAlertTable = ({ detail, data, isLoading }: P
             backgroundColor:
               row.original.alertRestorationTime === null ? row.original.bgcolor : undefined,
           })}
+          noDataText={t("detail.alertTable.noDataText")}
         />
       </div>
     </div>

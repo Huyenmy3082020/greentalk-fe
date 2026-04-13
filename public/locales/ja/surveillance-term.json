@@ -17,6 +17,7 @@
   "periodDateTitle": "監視期間設定",
   "surveillancePeriodTitle": "登録済み監視期間一覧",
   "monthCaption": "監視期間カレンダー{{year}}年",
+  "noDataTable": "監視情報が登録されていません。",
   "tooltip": {
     "noSettings": "設定なし",
     "upperFormat1": "上限発生値：",

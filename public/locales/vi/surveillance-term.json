@@ -17,6 +17,7 @@
   "periodDateTitle": "Thiết lập thời gian giám sát",
   "surveillancePeriodTitle": "Danh sách khoảng thời gian giám sát đã đăng ký",
   "monthCaption": "Lịch giám sát {{year}}",
+  "noDataTable": "Không có thông tin giám sát nào được đăng ký.",
   "tooltip": {
     "noSettings": "Chưa thiết lập",
     "upperFormat1": "Giá trị kích hoạt ngưỡng trên：",

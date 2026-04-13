@@ -76,7 +76,12 @@ export const OPointInfoTable = ({
 
   return (
     <>
-      <ATable table={table} isLoading={isLoading} withPagination={false}>
+      <ATable
+        table={table}
+        isLoading={isLoading}
+        withPagination={false}
+        noDataText={t("tableNoData")}
+      >
         <OPointInfoToolbarActions
           filter={queryParams as PointInfoListRequest}
           table={table}

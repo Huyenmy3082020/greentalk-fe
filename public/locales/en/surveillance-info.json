@@ -42,7 +42,8 @@
       "startTime": "Start Time",
       "endTime": "End Time",
       "demandType": "Demand Type",
-      "pi": {}
+      "pi": {},
+      "noDataTable": "There are no registered monitoring points."
     },
     "alertTable": {
       "alertType": "Alert Type",
@@ -51,7 +52,8 @@
       "title": "Alert Occurrence Information",
       "alertValue": "Alert Trigger Value",
       "outbreakTime": "Occurrence Time",
-      "restorationTime": "Recovery Time"
+      "restorationTime": "Recovery Time",
+      "noDataText": "No monitoring is selected."
     },
     "message": {
       "registerDemand": "Demand surveillance cannot be configured multiple times.",

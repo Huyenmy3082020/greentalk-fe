@@ -26,5 +26,6 @@
   "deviceEquipment": "Device Equipment",
   "deviceData": "Device Data",
   "displaySettings": "Display Settings",
-  "pointSignificantDigits": "Integer {{integer}} Digits, Decimal {{decimal}} Digits"
+  "pointSignificantDigits": "Integer {{integer}} Digits, Decimal {{decimal}} Digits",
+  "tableNoData": "No points available. "
 }

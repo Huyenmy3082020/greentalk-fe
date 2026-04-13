@@ -17,6 +17,7 @@
   "periodDateTitle": "Surveillance Term Setting",
   "surveillancePeriodTitle": "Registered Surveillance Period List",
   "monthCaption": "Surveillance Calendar {{year}}",
+  "noDataTable": "No monitoring information is registered.",
   "tooltip": {
     "noSettings": "No Settings",
     "upperFormat1": "Upper Limit Trigger Value：",

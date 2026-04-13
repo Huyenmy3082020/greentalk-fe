@@ -66,7 +66,7 @@ export const OSurveillanceInfoTable = ({
 
   return (
     <>
-      <ATable table={table} isLoading={isLoading}>
+      <ATable table={table} isLoading={isLoading} noDataText={t("noDataTable")}>
         <OSurveillanceInfoToolbarActions
           filter={queryParams}
           table={table}
