@@ -32,7 +32,7 @@ export const OScheduleSettingTable = ({
   valueUnit?: string;
   cyclePatternList: WordingSelectOption[];
 }) => {
-  const { t } = useTranslation(["surveillance-info-setting", "common"]);
+  const { t } = useTranslation(["surveillance-info-setting", "common", "account"]);
   const rows = useSurveillanceInfoSettingStore((s) =>
     s.activeTab === "work" ? s.workRows : s.unworkRows,
   );
@@ -137,6 +137,7 @@ export const OScheduleSettingTable = ({
         table={table}
         classNames={{ container: "max-h-[400px] overflow-y-auto" }}
         withPagination={false}
+        noDataText={t("table.noResults")}
       />
 
       {/* Table Footer */}

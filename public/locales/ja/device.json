@@ -49,5 +49,6 @@
       "serialNumberMaxLength": "シリアル番号の長さが最大値50を超えています。",
       "serialNumberInvalid": "シリアル番号に禁則文字が入力されています。"
     }
-  }
+  },
+  "table": "デバイスがありません。"
 }

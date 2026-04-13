@@ -11,5 +11,8 @@
   "initialize": "初期化",
   "select": {
     "placeholder": "グループ"
+  },
+  "table": {
+    "noResults": "制御ポイントがありません。"
   }
 }

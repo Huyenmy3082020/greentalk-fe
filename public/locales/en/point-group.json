@@ -32,7 +32,8 @@
     "type": {
       "main": "Main",
       "sub": "Sub"
-    }
+    },
+    "noResults": "No registered point groups found."
   },
   "information": {
     "title": "Point Group Information",

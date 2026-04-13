@@ -36,7 +36,8 @@
     "type": {
       "main": "Main",
       "sub": "Sub"
-    }
+    },
+    "noResults": "Không có nhóm điểm nào được đăng ký."
   },
   "title": "Đăng ký nhóm điểm",
   "titleEdit": "Cập nhật nhóm điểm",

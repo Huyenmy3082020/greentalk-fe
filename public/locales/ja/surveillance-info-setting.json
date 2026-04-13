@@ -69,7 +69,8 @@
       "minutes": "分",
       "inTimeAction": "時間内制御内容",
       "endTimeAction": "終了時制御内容"
-    }
+    },
+    "noResults": "監視設定がありません。"
   },
   "panel": {
     "applyTime": "適用時刻",

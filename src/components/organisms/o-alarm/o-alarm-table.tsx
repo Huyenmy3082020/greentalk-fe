@@ -78,6 +78,7 @@ export const OAlarmTable = ({ data, isLoading, filter, setFilter }: OAlarmTableP
           backgroundColor: row.original.alertColor ?? "bg-foreground",
         })}
         isLoading={isLoading}
+        noDataText={t("table.noResults")}
       >
         <OAlarmToolbarActions
           openFilter={openFilter}

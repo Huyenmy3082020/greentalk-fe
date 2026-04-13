@@ -236,6 +236,7 @@ export const OPointControlDetailMonitoring = ({
           withPagination={false}
           isLoading={isLoading}
           classNames={{ container: "min-h-0 3xl:min-h-0 flex-1" }}
+          noDataText={t("monitoring.empty")}
         />
       ) : isLoading ? (
         <div className="flex items-center justify-center" style={{ height: 250 }}>

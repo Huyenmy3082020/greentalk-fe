@@ -104,6 +104,7 @@ export const OAnalogSettingTable = ({ valueUnit }: { valueUnit?: string }) => {
         classNames={{ container: "max-h-[400px] overflow-y-auto" }}
         table={table}
         withPagination={false}
+        noDataText={t("table.noResults")}
       />
 
       {/* Table Footer */}

@@ -49,5 +49,6 @@
       "serialNumberMaxLength": "Mã sê-ri không vượt quá 50 ký tự",
       "serialNumberInvalid": "Mã sê-ri chứa ký tự không hợp lệ"
     }
-  }
+  },
+  "table": "Không tìm thấy thiết bị."
 }

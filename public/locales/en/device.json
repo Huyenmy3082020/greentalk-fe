@@ -49,5 +49,6 @@
       "serialNumberMaxLength": "Serial Number must not exceed 50 characters.",
       "serialNumberInvalid": "Serial Number contains invalid characters"
     }
-  }
+  },
+  "table": "Device not found"
 }

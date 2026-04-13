@@ -76,5 +76,8 @@
     "description": "この操作により、選択した制御設定の優先度が確定されます。 よろしいですか？",
     "cancelText": "中止",
     "actionText": "確認"
+  },
+  "table": {
+    "noResults": "制御設定情報がありません。"
   }
 }
