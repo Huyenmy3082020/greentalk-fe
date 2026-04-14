@@ -27,7 +27,7 @@ export const ODeviceEditActions = ({
         {t("form.backToList")}
       </AButton>
 
-      {diid === BULK_DEVICE_SOLAR_VIEW && (
+      {diid === BULK_DEVICE_SOLAR_VIEW && isEditMode && (
         <AButton type="button" onClick={handleNavigatorBulkDevice} className="w-[160px]">
           {t("form.bulkDevice")}
         </AButton>
