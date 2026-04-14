@@ -106,8 +106,8 @@ export const parseJP = (text: string) => {
 export const colorPCSStatus = {
   alert: {
     background: "bg-[#FEBE3D]",
-    text: "text-[#f59e0b]",
-    border: "border-[#f59e0b]",
+    text: "text-[#FEBE3D]",
+    border: "border-[#febe3d]",
   },
   error: {
     background: "bg-alarm-4",
