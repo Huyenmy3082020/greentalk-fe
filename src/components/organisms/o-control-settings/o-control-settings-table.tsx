@@ -79,6 +79,7 @@ export const OControlSettingsTable = () => {
             container: cn("border-none shadow-none p-0"),
             wrapper: "**:data-[slot=table-container]:max-h-[500px]",
           }}
+          noDataText={t("table.noDataText")}
         >
           <div className="flex items-start gap-4 mb-4">
             {showAoBatchInput && (

@@ -32,6 +32,7 @@
     "controlResult": "Kết quả điều khiển riêng lẻ",
     "remarks": "Ghi chú",
     "unitName": "Đơn vị",
+    "noDataText": "Không có điểm nào.",
     "status": {
       "normal": "Bình thường",
       "unusual": "Lỗi giao tiếp",
