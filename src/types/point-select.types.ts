@@ -49,7 +49,11 @@ export type PointSelectActions = {
   initScreen: (menuId: MenuIdType) => void;
   addPoint: (point: DemandPointSelect, sortType?: SortPointType) => boolean;
   addPointsFavorite: (point: DemandPointSelect[]) => void;
-  addPointsByScreen: (currentScreenId: MenuIdType, point: DemandPointSelect[]) => void;
+  addPointsByScreen: (
+    currentScreenId: MenuIdType,
+    point: DemandPointSelect[],
+    force?: boolean,
+  ) => void;
   removePoint: (rowKey: string) => void;
   confirmSelection: () => void;
   clearPointSelectStore: () => void;
