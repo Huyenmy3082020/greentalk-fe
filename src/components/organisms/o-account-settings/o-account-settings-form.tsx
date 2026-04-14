@@ -26,7 +26,7 @@ import {
   // usePostSimpleGraphPointConfig,
 } from "@/services/hooks/use-config-account";
 import { useGetProfile } from "@/services/hooks/use-get-profile";
-import { useAuthStore } from "@/stores";
+import { useAuthStore, usePointSelectStore } from "@/stores";
 import {
   MenuId,
   SectionToMenuId,
@@ -57,7 +57,10 @@ export const OAccountSettingsForm = () => {
   const [functionSettingsState, setFunctionSettingsState] = React.useState<FunctionSettingsState>({
     favoritePoints: {},
     simpleGraphPoints: [],
+    queryDataMap: {},
   });
+
+  const addPointsByScreen = usePointSelectStore((s) => s.addPointsByScreen);
 
   // Create memoized schema for i18n support
   const schema = useMemo(() => accountSettingsSchema(t), [t]);
@@ -229,6 +232,25 @@ export const OAccountSettingsForm = () => {
 
     // Always call API (even with empty array to clear all points if needed)
     await postPointConfigAsync(allRequests);
+    const { queryDataMap } = functionSettingsState;
+    Object.entries(functionSettingsState.favoritePoints).forEach(([sectionId, pointIds]) => {
+      const menuId = SectionToMenuId[sectionId];
+      if (!menuId) return;
+
+      const sectionPoints = queryDataMap[sectionId] || [];
+      const points = pointIds
+        .map((id) => sectionPoints.find((p) => String(p.pointId) === id))
+        .filter(Boolean)
+        .map((p) => ({
+          pointId: p!.pointId,
+          pointName: p!.pointName,
+          unitName: p!.unitName,
+          menuItemId: p!.menuItemId,
+          isFavorite: true,
+        }));
+
+      addPointsByScreen(menuId, points, true);
+    });
   };
 
   // Get submit handler and loading state based on active tab

@@ -85,7 +85,11 @@ export const usePointSelectStore = create<PointSelectStore>()(
         });
       },
 
-      addPointsByScreen: (currentScreenId: MenuIdType, points: DemandPointSelect[]) => {
+      addPointsByScreen: (
+        currentScreenId: MenuIdType,
+        points: DemandPointSelect[],
+        force?: boolean,
+      ) => {
         set((state) => {
           const hasInitialized = state.hasInitFavoriteByScreen[currentScreenId];
           const currentPointsByScreen = state.pointsByScreen[currentScreenId] ?? {
@@ -97,7 +101,7 @@ export const usePointSelectStore = create<PointSelectStore>()(
           };
           const currentPoints = currentPointsByScreen?.selectedPoints ?? [];
 
-          if (hasInitialized && currentPoints.length > 0) return;
+          if (!force && hasInitialized && currentPoints.length > 0) return;
 
           currentPointsByScreen.selectedPoints = points;
           state.pointsByScreen[currentScreenId] = currentPointsByScreen;

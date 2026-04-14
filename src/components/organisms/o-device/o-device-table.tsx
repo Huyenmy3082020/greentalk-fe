@@ -65,12 +65,7 @@ export const ODeviceTable = ({ filter, setFilter, data, isLoading }: ODeviceTabl
 
   return (
     <>
-      <ATable
-        table={table}
-        withPagination={false}
-        isLoading={isLoading}
-        noDataText={t("pointSelection.noPoints")}
-      >
+      <ATable table={table} withPagination={false} isLoading={isLoading} noDataText={t("table")}>
         <ODeviceToolbarActions
           table={table}
           openFilter={showFilter}

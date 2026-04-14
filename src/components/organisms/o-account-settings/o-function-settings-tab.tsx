@@ -31,6 +31,7 @@ interface SectionData {
 export interface FunctionSettingsState {
   favoritePoints: Record<string, string[]>;
   simpleGraphPoints: string[];
+  queryDataMap: Record<string, FavoritePointConfig[]>;
 }
 
 interface OFunctionSettingsTabProps {
@@ -75,13 +76,22 @@ export const OFunctionSettingsTab = ({
     simpleGraphQuery.isLoading;
 
   // Query data maps for looking up point names
-  const queryDataMap: Record<string, FavoritePointConfig[]> = {
-    demandGraph30min: demandGraph30minQuery.data || [],
-    demandGraph60min: demandGraph60minQuery.data || [],
-    managementGraph: managementGraphQuery.data || [],
-    officialDemand: officialDemandQuery.data || [],
-    trendGraph: trendGraphQuery.data || [],
-  };
+  const queryDataMap = React.useMemo<Record<string, FavoritePointConfig[]>>(
+    () => ({
+      demandGraph30min: demandGraph30minQuery.data || [],
+      demandGraph60min: demandGraph60minQuery.data || [],
+      managementGraph: managementGraphQuery.data || [],
+      officialDemand: officialDemandQuery.data || [],
+      trendGraph: trendGraphQuery.data || [],
+    }),
+    [
+      demandGraph30minQuery.data,
+      demandGraph60minQuery.data,
+      managementGraphQuery.data,
+      officialDemandQuery.data,
+      trendGraphQuery.data,
+    ],
+  );
 
   // Initialize local state from parent's initialState or API data when loaded
   React.useEffect(() => {
@@ -123,8 +133,9 @@ export const OFunctionSettingsTab = ({
     onStateChange?.({
       favoritePoints: localFavoritePoints,
       simpleGraphPoints: localSimpleGraphPoints,
+      queryDataMap,
     });
-  }, [localFavoritePoints, localSimpleGraphPoints, onStateChange]);
+  }, [localFavoritePoints, localSimpleGraphPoints, queryDataMap, onStateChange]);
 
   // Build sections data from local state (display points by looking up from API data)
   const sections: SectionData[] = [
