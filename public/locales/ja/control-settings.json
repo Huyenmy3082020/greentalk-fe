@@ -32,6 +32,7 @@
     "controlResult": "個別制御結果",
     "remarks": "備考",
     "unitName": "単位",
+    "noDataText": "ポイントがありません。",
     "status": {
       "normal": "正常",
       "unusual": "通信異常",

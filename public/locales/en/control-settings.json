@@ -32,6 +32,7 @@
     "controlResult": "Individual Control Result",
     "remarks": "Remarks",
     "unitName": "Unit",
+    "noDataText": "No points available. ",
     "status": {
       "normal": "Normal",
       "unusual": "Communication Error",
