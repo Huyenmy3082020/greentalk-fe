@@ -1,12 +1,11 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
 
-import { QUERY_KEYS } from "@/lib/configs";
+import { ENV, QUERY_KEYS } from "@/lib/configs";
 import { handleError } from "@/lib/error-handler";
 import { notification } from "@/lib/notification";
 import { databaseConstructionService } from "@/services/api";
 import {
-  URL_UPLOAD_FILE,
   type ApiResponse,
   type AppError,
   type DatabaseConstructionHistory,
@@ -155,7 +154,7 @@ export const useDownloadFileMutation = ({ downloadFileName }: UseDownloadFileMut
 
       setIsDownloading(true);
 
-      const fileUrl = `${URL_UPLOAD_FILE}${encodeURIComponent(downloadFileName)}`;
+      const fileUrl = `${ENV.VITE_URL_UPLOAD_FILE}${encodeURIComponent(downloadFileName)}`;
 
       const link = document.createElement("a");
       link.href = fileUrl;
