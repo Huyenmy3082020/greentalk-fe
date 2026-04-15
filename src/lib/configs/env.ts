@@ -5,6 +5,7 @@ const envSchema = z.object({
   VITE_DEV: z.coerce.boolean(),
   VITE_ENCRYPT_KEY_PUBLIC_PATH: z.string(),
   VITE_IMAGE_URL: z.string(),
+  VITE_URL_UPLOAD_FILE: z.string(),
 });
 
 const rawEnv = {
@@ -12,6 +13,7 @@ const rawEnv = {
   VITE_DEV: import.meta.env.VITE_DEV,
   VITE_ENCRYPT_KEY_PUBLIC_PATH: import.meta.env.VITE_ENCRYPT_KEY_PUBLIC_PATH,
   VITE_IMAGE_URL: import.meta.env.VITE_IMAGE_URL,
+  VITE_URL_UPLOAD_FILE: import.meta.env.VITE_URL_UPLOAD_FILE,
 };
 
 export const ENV = {

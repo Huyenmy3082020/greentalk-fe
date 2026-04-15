@@ -20,4 +20,3 @@ export const PROCESS_RESULT = {
 } as const;
 
 export type ProcessResult = (typeof PROCESS_RESULT)[keyof typeof PROCESS_RESULT];
-export const URL_UPLOAD_FILE = "https://api-greentalk.teracom.vn/gt-editor-files/";
