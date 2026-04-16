@@ -53,7 +53,8 @@
       "alertValue": "Alert Trigger Value",
       "outbreakTime": "Occurrence Time",
       "restorationTime": "Recovery Time",
-      "noDataText": "No monitoring is selected."
+      "noDataText": "No monitoring is selected.",
+      "noDataTextAlter": "There are no alerts."
     },
     "message": {
       "registerDemand": "Demand surveillance cannot be configured multiple times.",

@@ -21,6 +21,7 @@ export const OSurveillanceInfoDetail = () => {
     setSelectSurveillance,
   } = useSurveillanceDetailData();
 
+  const isNoDataAlert = selectSurveillance !== null;
   return (
     <div className="space-y-8">
       <div className="space-y-4">
@@ -29,6 +30,7 @@ export const OSurveillanceInfoDetail = () => {
           <OSurveillanceInfoDetailAlertTable
             isLoading={isLoadingDetailAlert}
             detail={surveillanceDetail}
+            isNoDataAlert={isNoDataAlert}
             data={surveillanceDetailAlert?.alertHistoryList}
           />
         </div>

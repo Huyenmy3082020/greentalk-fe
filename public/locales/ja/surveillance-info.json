@@ -53,7 +53,8 @@
       "demandAnticipation": "デマンド予想値",
       "alertValue": "警報発生値",
       "restorationTime": "復旧時刻",
-      "noDataText": "監視が選択されておりません。"
+      "noDataText": "監視が選択されておりません。",
+      "noDataTextAlter": "警報がありません。"
     },
     "message": {
       "registerDemand": "デマンド監視は複数設定することは出来ません。",

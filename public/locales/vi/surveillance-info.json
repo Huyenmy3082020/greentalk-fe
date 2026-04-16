@@ -54,7 +54,8 @@
 
       "title": "Thông tin phát sinh cảnh báo",
       "outbreakTime": "Thời điểm phát sinh",
-      "noDataText": "Không có giám sát nào được chọn."
+      "noDataText": "Không có giám sát nào được chọn.",
+      "noDataTextAlter": "Không có cảnh báo."
     },
     "message": {
       "registerDemand": "Giám sát nhu cầu không thể được thiết lập nhiều lần.",
