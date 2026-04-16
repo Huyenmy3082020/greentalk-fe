@@ -16,8 +16,14 @@ interface Props {
   data?: SurveillanceDetailAlertHistory[];
   detail?: SurveillanceDetail;
   isLoading?: boolean;
+  isNoDataAlert?: boolean;
 }
-export const OSurveillanceInfoDetailAlertTable = ({ detail, data, isLoading }: Props) => {
+export const OSurveillanceInfoDetailAlertTable = ({
+  detail,
+  data,
+  isLoading,
+  isNoDataAlert,
+}: Props) => {
   const { t } = useTranslation("surveillance-info");
 
   const columns = React.useMemo<ColumnDef<SurveillanceDetailAlertHistory>[]>(
@@ -45,7 +51,11 @@ export const OSurveillanceInfoDetailAlertTable = ({ detail, data, isLoading }: P
             backgroundColor:
               row.original.alertRestorationTime === null ? row.original.bgcolor : undefined,
           })}
-          noDataText={t("detail.alertTable.noDataText")}
+          noDataText={
+            isNoDataAlert
+              ? t("detail.alertTable.noDataTextAlter")
+              : t("detail.alertTable.noDataText")
+          }
         />
       </div>
     </div>
