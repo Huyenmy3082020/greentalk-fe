@@ -35,7 +35,7 @@ export const AImagePreview = ({
       <DialogTrigger asChild>{content}</DialogTrigger>
 
       <DialogContent showCloseButton={false} className={cn("max-w-[600px] p-2", classNameContent)}>
-        <img src={url} className="w-full h-auto object-contain rounded-md" />
+        <img src={url} className="w-full h-auto object-contain opacity-50" />
       </DialogContent>
     </Dialog>
   );

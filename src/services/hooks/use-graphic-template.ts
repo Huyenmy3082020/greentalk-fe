@@ -87,6 +87,7 @@ export const useGraphicTemplateMutations = () => {
     isCreateTemplate: createTemplateMutation.isPending,
     createTemplateError: createTemplateMutation.error,
     updateTemplate: updateTemplateMutation.mutateAsync,
+    updatedAt: updateTemplateMutation.data?.data.updateTime,
     isUpdateTemplate: updateTemplateMutation.isPending,
     updateTemplateError: updateTemplateMutation.error,
   };

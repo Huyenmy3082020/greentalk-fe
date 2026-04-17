@@ -12,6 +12,7 @@
     "deleteNotPointName": "Cannot delete because {{delPointName}} is set as a control point.",
     "noSetUp": "No surveillance control is configured."
   },
+  "noDataTable": "There are no registered monitoring points.",
   "detail": {
     "title": "Monitoring Point Information",
     "surveillanceRegister": "Surveillance Registration",
@@ -42,8 +43,7 @@
       "startTime": "Start Time",
       "endTime": "End Time",
       "demandType": "Demand Type",
-      "pi": {},
-      "noDataTable": "There are no registered monitoring points."
+      "pi": {}
     },
     "alertTable": {
       "alertType": "Alert Type",

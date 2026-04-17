@@ -26,6 +26,7 @@ import {
 export const OGraphicTemplateEditForm = () => {
   const location = useLocation();
   const templateId = getSearchParamValue(location.search, "grid") || "";
+
   const { t } = useTranslation("graphic-template");
 
   const form = useI18nForm<TemplateFormValues>({
@@ -34,7 +35,8 @@ export const OGraphicTemplateEditForm = () => {
     mode: "onChange",
   });
   const { data: detailTemplate, refetch } = useTemplateDetailQuery(templateId, !!templateId);
-  const { createTemplate, updateTemplate, isCreateTemplate, isUpdateTemplate } =
+  const isTemplateDeleteFlag = detailTemplate?.templateDeletableFlag === "1";
+  const { createTemplate, updateTemplate, isCreateTemplate, isUpdateTemplate, updatedAt } =
     useGraphicTemplateMutations();
 
   useEffect(() => {
@@ -126,10 +128,14 @@ export const OGraphicTemplateEditForm = () => {
           className="space-y-4"
         >
           <OGraphicTemplateBaseInfo templateId={templateId} />
-          <OGraphicTemplateImageUploadList />
+          <OGraphicTemplateImageUploadList
+            isTemplateDeleteFlag={isTemplateDeleteFlag}
+            updateTime={updatedAt ?? ""}
+          />
           <OGraphicTemplateEditActions
             isUpdate={!!templateId}
             isLoading={isCreateTemplate || isUpdateTemplate}
+            isTemplateDeleteFlag={isTemplateDeleteFlag}
           />
         </form>
       </FormProvider>
