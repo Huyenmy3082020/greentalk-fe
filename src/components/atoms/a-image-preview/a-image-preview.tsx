@@ -6,6 +6,9 @@ type ImagePreviewProps = {
   urlEmpty?: string;
   className?: string;
   classNameContent?: string;
+  imageWidth?: string | number;
+  imageHeight?: string | number;
+  imageSizeMode?: string;
 };
 
 export const AImagePreview = ({
@@ -13,6 +16,9 @@ export const AImagePreview = ({
   className,
   urlEmpty,
   classNameContent,
+  imageWidth,
+  imageHeight,
+  imageSizeMode,
 }: ImagePreviewProps) => {
   const content = (
     <div
@@ -34,8 +40,19 @@ export const AImagePreview = ({
     <Dialog>
       <DialogTrigger asChild>{content}</DialogTrigger>
 
-      <DialogContent showCloseButton={false} className={cn("max-w-[600px] p-2", classNameContent)}>
-        <img src={url} className="w-full h-auto object-contain opacity-50" />
+      <DialogContent
+        showCloseButton={false}
+        className={cn("p-2", imageSizeMode !== "1" ? "max-w-[600px]" : "w-max", classNameContent)}
+        style={imageSizeMode === "1" ? { width: "max-content", maxWidth: "none" } : undefined}
+      >
+        <img
+          src={url}
+          className="w-auto h-auto object-contain opacity-50 mx-auto"
+          style={{
+            width: imageWidth ? `${imageWidth}px` : undefined,
+            height: imageHeight ? `${imageHeight}px` : undefined,
+          }}
+        />
       </DialogContent>
     </Dialog>
   );
