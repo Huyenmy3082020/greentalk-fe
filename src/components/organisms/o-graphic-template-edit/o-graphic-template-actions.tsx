@@ -7,9 +7,14 @@ import { ROUTES } from "@/lib/configs";
 interface Props {
   isUpdate: boolean;
   isLoading: boolean;
+  isTemplateDeleteFlag: boolean;
 }
 
-export const OGraphicTemplateEditActions = ({ isUpdate, isLoading }: Props) => {
+export const OGraphicTemplateEditActions = ({
+  isUpdate,
+  isLoading,
+  isTemplateDeleteFlag,
+}: Props) => {
   const { t } = useTranslation("point-group");
   const navigate = useNavigate();
   return (
@@ -24,9 +29,11 @@ export const OGraphicTemplateEditActions = ({ isUpdate, isLoading }: Props) => {
       >
         {t("common:button.backToList")}
       </AButton>
-      <AButton loading={isLoading} type="submit" className="w-[154px]">
-        {isUpdate ? t("common:button.register") : t("common:button.register")}
-      </AButton>
+      {!isTemplateDeleteFlag && (
+        <AButton loading={isLoading} type="submit" className="w-[154px]">
+          {isUpdate ? t("common:button.register") : t("common:button.register")}
+        </AButton>
+      )}
     </div>
   );
 };

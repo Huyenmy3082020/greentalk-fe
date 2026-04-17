@@ -11,6 +11,7 @@ import { ATable } from "@/components/atoms/a-table";
 import { Subtitle1 } from "@/components/atoms/a-typography";
 import { useTable } from "@/hooks/use-table";
 import { notification } from "@/lib/notification";
+import { cn } from "@/lib/utils";
 
 interface OGroupPointConnectTableRegisterProps {
   data: GroupPointResponse[];
@@ -74,7 +75,10 @@ export const OGroupPointConnectTableRegister = ({
       />
       <div className="flex justify-end">
         <AButton
-          className="w-[154px] border-red-500 bg-transparent text-red-500"
+          className={cn(
+            "gap-2 text-red-500 border-red-500",
+            "hover:text-white hover:bg-red-500 w-[92px]",
+          )}
           variant={"outline"}
           onClick={handleRemotePoint}
         >

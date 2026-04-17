@@ -27,6 +27,8 @@ interface Props<T extends ImageTemplateFieldKeys> {
   urlKey: UrlKeyTemplateEdit<T>;
   isDefault?: boolean;
   showDivider?: boolean;
+  isTemplateDeleteFlag?: boolean;
+  updateTime: string;
 }
 
 export const OGraphicTemplateImageUploadField = <T extends ImageTemplateFieldKeys>({
@@ -36,6 +38,8 @@ export const OGraphicTemplateImageUploadField = <T extends ImageTemplateFieldKey
   urlKey,
   isDefault = false,
   showDivider = true,
+  isTemplateDeleteFlag,
+  updateTime,
 }: Props<T>) => {
   const inputRef = useRef<HTMLInputElement>(null);
   const { t } = useTranslation("graphic-template");
@@ -53,6 +57,9 @@ export const OGraphicTemplateImageUploadField = <T extends ImageTemplateFieldKey
   const url = value?.[urlKey] as string;
 
   const handleOpenFile = () => {
+    if (isTemplateDeleteFlag) {
+      return;
+    }
     inputRef.current?.click();
   };
 
@@ -123,7 +130,12 @@ export const OGraphicTemplateImageUploadField = <T extends ImageTemplateFieldKey
             <div className="flex items-center gap-2.5 w-full min-w-0 ">
               <div
                 onClick={handleOpenFile}
-                className="flex cursor-pointer min-w-[160px]  text-primary   items-center underline gap-2 "
+                className={cn(
+                  "flex min-w-[160px] items-center underline gap-2",
+                  isTemplateDeleteFlag
+                    ? "opacity-50 cursor-not-allowed text-gray-400"
+                    : "cursor-pointer text-primary",
+                )}
               >
                 <AFolderUploadIcon className="w-8 h-8" />
                 {t("templateEdit.chosenFile")}
@@ -157,7 +169,7 @@ export const OGraphicTemplateImageUploadField = <T extends ImageTemplateFieldKey
               <AImagePreview
                 urlEmpty={uploadEmpty}
                 className="w-[36px] h-[36px]"
-                url={getFullUrl(url)}
+                url={url ? `${getFullUrl(url)}?t=${updateTime}` : undefined}
               />
             ) : (
               <div className="w-[36px] h-[36px]" />
@@ -166,15 +178,17 @@ export const OGraphicTemplateImageUploadField = <T extends ImageTemplateFieldKey
             <div className="w-[92px]">
               {!isDefault && !!url && (
                 <AButton
+                  disabled={isTemplateDeleteFlag}
                   type="button"
                   className={cn(
                     "w-[92px] bg-white",
                     value?.deleted
-                      ? "border-primary text-primary hover:text-primary"
-                      : "border-red-500 text-red-500 hover:text-red-500",
+                      ? "border-primary text-primary"
+                      : "border-red-500 text-red-500 hover:text-white hover:bg-red-500",
+                    isTemplateDeleteFlag && "opacity-50 cursor-not-allowed",
                   )}
                   variant="outline"
-                  onClick={handleChangeStatusImage}
+                  onClick={!isTemplateDeleteFlag ? handleChangeStatusImage : undefined}
                 >
                   {value?.deleted ? t("templateEdit.undo") : t("common:button.delete")}
                 </AButton>
