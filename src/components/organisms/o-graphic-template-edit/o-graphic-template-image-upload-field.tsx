@@ -46,6 +46,10 @@ export const OGraphicTemplateImageUploadField = <T extends ImageTemplateFieldKey
   const { setValue, watch, control } = useFormContext<TemplateFormValues>();
 
   const value = watch(name);
+  const imageSizeMode = watch("imageSizeMode");
+  const imageWidth = watch("imageWidth");
+  const imageHeight = watch("imageHeight");
+
   const {
     fieldState: { error },
   } = useController({
@@ -170,6 +174,10 @@ export const OGraphicTemplateImageUploadField = <T extends ImageTemplateFieldKey
                 urlEmpty={uploadEmpty}
                 className="w-[36px] h-[36px]"
                 url={url ? `${getFullUrl(url)}?t=${updateTime}` : undefined}
+                classNameContent="w-auto p-2 outline-none"
+                imageWidth={imageSizeMode === "1" ? imageWidth : undefined}
+                imageHeight={imageSizeMode === "1" ? imageHeight : undefined}
+                imageSizeMode={imageSizeMode}
               />
             ) : (
               <div className="w-[36px] h-[36px]" />
