@@ -121,18 +121,25 @@ export const getOSurveillanceDetailSettingsColumns = ({
                 {
                   id: `period-group-${row.original.periodGroupId}`,
                   label: <Body2>{row.original.periodGroupName}</Body2>,
+
                   children: controlPoints.map((controlPoint, index) => ({
                     id: `control-point-${row.original.periodGroupId}-${controlPoint.pointId}-${index}`,
-                    label: (
-                      <Link
-                        to={serializeUrl(ROUTES.DASHBOARD.UTILITY.POINT_CONTROL_DETAIL, {
-                          pid: String(controlPoint.pointId),
-                        })}
-                        className="text-blue-700 hover:underline truncate"
-                      >
-                        <Caption>{controlPoint.pointName}</Caption>
-                      </Link>
-                    ),
+
+                    label:
+                      controlPoint.userCheck === 0 ? (
+                        <Caption className="truncate text-muted-foreground">
+                          {controlPoint.pointName}
+                        </Caption>
+                      ) : (
+                        <Link
+                          to={serializeUrl(ROUTES.DASHBOARD.UTILITY.POINT_CONTROL_DETAIL, {
+                            pid: String(controlPoint.pointId),
+                          })}
+                          className="text-blue-700 hover:underline truncate"
+                        >
+                          <Caption>{controlPoint.pointName}</Caption>
+                        </Link>
+                      ),
                   })),
                 },
               ]}

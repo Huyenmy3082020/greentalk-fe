@@ -82,25 +82,32 @@ export const getOSurveillanceInfoTableColumn = ({
       cell: ({ row }) => {
         const controls = row?.original?.surveillanceControlInfoList ?? [];
         if (controls.length === 0) return TABLE_CONFIG.cellEmpty;
+
         return (
           <ATree
             items={controls?.map((control, controlIndex) => {
               const surveillPointList = control?.surveillPointList ?? [];
+
               return {
                 id: `${row.original.id}-${control.periodGroupId}-${controlIndex}`,
                 label: <Body2>{control.name}</Body2>,
+
                 children: surveillPointList.map((point, pointIndex) => ({
                   id: `${control.periodGroupId}-${point.pointId}-${pointIndex}`,
-                  label: (
-                    <Link
-                      className="text-blue-700 underline"
-                      to={serializeUrl(ROUTES.DASHBOARD.UTILITY.POINT_CONTROL_DETAIL, {
-                        pid: String(point.pointId),
-                      })}
-                    >
-                      <Body2>{point.name}</Body2>
-                    </Link>
-                  ),
+
+                  label:
+                    point.authFlag === 0 ? (
+                      <Body2 className="text-muted-foreground">{point.name}</Body2>
+                    ) : (
+                      <Link
+                        className="text-blue-700 underline"
+                        to={serializeUrl(ROUTES.DASHBOARD.UTILITY.POINT_CONTROL_DETAIL, {
+                          pid: String(point.pointId),
+                        })}
+                      >
+                        <Body2>{point.name}</Body2>
+                      </Link>
+                    ),
                 })),
               };
             })}
@@ -134,10 +141,11 @@ export const getOSurveillanceInfoTableColumn = ({
                 }
                 if (surveillance.delete !== 0) {
                   notification.error(
-                    t("delPointName", {
+                    t("messages.deleteNotPointName", {
                       delPointName: surveillance.delPointName,
                     }),
                   );
+                  return;
                 }
                 setRowAction({ row, variant: "delete" });
               }}
