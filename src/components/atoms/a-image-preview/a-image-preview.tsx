@@ -42,12 +42,16 @@ export const AImagePreview = ({
 
       <DialogContent
         showCloseButton={false}
-        className={cn("p-2", imageSizeMode !== "1" ? "max-w-[600px]" : "w-max", classNameContent)}
+        className={cn(
+          "p-2  opacity-50",
+          imageSizeMode !== "1" ? "max-w-[600px]" : "w-max",
+          classNameContent,
+        )}
         style={imageSizeMode === "1" ? { width: "max-content", maxWidth: "none" } : undefined}
       >
         <img
           src={url}
-          className="w-auto h-auto object-contain opacity-50 mx-auto"
+          className="w-auto h-auto object-contain mx-auto"
           style={{
             width: imageWidth ? `${imageWidth}px` : undefined,
             height: imageHeight ? `${imageHeight}px` : undefined,
