@@ -1,3 +1,5 @@
+import { useState } from "react";
+
 import { Dialog, DialogContent, DialogTrigger } from "@/components/ui/dialog";
 import { cn } from "@/lib/utils";
 
@@ -20,6 +22,7 @@ export const AImagePreview = ({
   imageHeight,
   imageSizeMode,
 }: ImagePreviewProps) => {
+  const [open, setOpen] = useState(false);
   const content = (
     <div
       className={cn(
@@ -37,7 +40,7 @@ export const AImagePreview = ({
   }
 
   return (
-    <Dialog>
+    <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger asChild>{content}</DialogTrigger>
 
       <DialogContent
@@ -52,6 +55,7 @@ export const AImagePreview = ({
         <img
           src={url}
           className="w-auto h-auto object-contain mx-auto"
+          onClick={() => setOpen(false)}
           style={{
             width: imageWidth ? `${imageWidth}px` : undefined,
             height: imageHeight ? `${imageHeight}px` : undefined,
