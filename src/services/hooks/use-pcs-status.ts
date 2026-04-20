@@ -2,9 +2,10 @@ import { useQuery } from "@tanstack/react-query";
 
 import { pcsStatusService } from "../api";
 
-import type { pcsDeviceResponse, pcsStatusParams, pcStatusSearchParams } from "@/types";
+import type { AppError, pcsDeviceResponse, pcsStatusParams, pcStatusSearchParams } from "@/types";
 
 import { QUERY_KEYS } from "@/lib/configs";
+import { handleError } from "@/lib/error-handler";
 
 export function usePcsStatusDeviceQuery(enabled: boolean) {
   const query = useQuery<pcsDeviceResponse>({
@@ -27,7 +28,14 @@ export function usePcsStatusDeviceQuery(enabled: boolean) {
 export function usePcsStatusSearchQuery(params: pcStatusSearchParams, enabled: boolean) {
   const query = useQuery({
     queryKey: QUERY_KEYS.PCS_STATUS.GET_STATUS_SEARCH(params),
-    queryFn: () => pcsStatusService.getPcsStatusSearch(params),
+    queryFn: async () => {
+      try {
+        return await pcsStatusService.getPcsStatusSearch(params);
+      } catch (error) {
+        handleError(error as AppError, true);
+        throw error;
+      }
+    },
     enabled,
     refetchOnMount: "always",
     staleTime: 0,
