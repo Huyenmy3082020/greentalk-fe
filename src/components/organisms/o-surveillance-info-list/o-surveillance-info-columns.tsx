@@ -97,7 +97,7 @@ export const getOSurveillanceInfoTableColumn = ({
 
                   label:
                     point.authFlag === 0 ? (
-                      <Body2 className="text-muted-foreground">{point.name}</Body2>
+                      <Body2>{point.name}</Body2>
                     ) : (
                       <Link
                         className="text-blue-700 underline"

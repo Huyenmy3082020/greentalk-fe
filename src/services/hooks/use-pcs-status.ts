@@ -1,4 +1,4 @@
-import { useQuery } from "@tanstack/react-query";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
 
 import { pcsStatusService } from "../api";
 
@@ -26,12 +26,20 @@ export function usePcsStatusDeviceQuery(enabled: boolean) {
 }
 
 export function usePcsStatusSearchQuery(params: pcStatusSearchParams, enabled: boolean) {
+  const queryClient = useQueryClient();
+  const invalidateDeviceList = () => {
+    return queryClient.invalidateQueries({
+      queryKey: QUERY_KEYS.PCS_STATUS.GET_LIST_DEVICE(),
+    });
+  };
   const query = useQuery({
     queryKey: QUERY_KEYS.PCS_STATUS.GET_STATUS_SEARCH(params),
     queryFn: async () => {
       try {
+        invalidateDeviceList();
         return await pcsStatusService.getPcsStatusSearch(params);
       } catch (error) {
+        invalidateDeviceList();
         handleError(error as AppError, true);
         throw error;
       }
