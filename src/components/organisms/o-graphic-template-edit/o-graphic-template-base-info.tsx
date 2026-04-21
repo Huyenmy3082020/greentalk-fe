@@ -16,11 +16,10 @@ export const OGraphicTemplateBaseInfo = ({ templateId }: { templateId: string })
   const { control, trigger, watch } = useFormContext<TemplateFormValues>();
 
   const { t } = useTranslation("graphic-template");
-  const [imageSizeMode, imageWidth, imageHeight] = useWatch({
+  const [imageSizeMode] = useWatch({
     control: control,
     name: ["imageSizeMode", "imageWidth", "imageHeight"],
   });
-  console.log("imageSizeMode", imageWidth, imageHeight);
 
   return (
     <Card className="p-0">
