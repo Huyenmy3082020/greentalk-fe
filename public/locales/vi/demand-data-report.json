@@ -23,6 +23,7 @@
   "noPointsSelected": "Chưa chọn điểm nào",
   "validation": {
     "selectPoints": "Vui lòng chọn điểm cần xuất dữ liệu",
-    "selectReportType": "Vui lòng chọn báo cáo cần xuất dữ liệu"
+    "selectReportType": "Vui lòng chọn báo cáo cần xuất dữ liệu",
+    "dataOver": "Có quá nhiều dữ liệu cho các điểm đã chọn. Vui lòng đảm bảo rằng số điểm x số ngày tìm kiếm nhỏ hơn hoặc bằng số tối đa."
   }
 }

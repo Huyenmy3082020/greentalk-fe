@@ -10,7 +10,7 @@ import {
   useDemandDataDownloadMutation,
   useDemandDataSearchQuery,
 } from "@/services/hooks/use-report-demand";
-import { FileFormatValue, type FileFormat, type ReportType } from "@/types";
+import { FileFormatValue, ReportTypeValue, type FileFormat, type ReportType } from "@/types";
 
 /**
  * Description: Custom hook that encapsulates all state and logic for the demand data report page.
@@ -80,6 +80,36 @@ export const useDemandDataReport = () => {
     }
 
     if (!startDate || !endDate) return;
+
+    let result = 0;
+    const start = new Date(startDate).setHours(0, 0, 0, 0);
+    const end = new Date(endDate).setHours(23, 59, 59, 999);
+    const dateDiff = end - start;
+    const dataMaxNumber = 1000;
+
+    reportTypes.forEach((type) => {
+      switch (type) {
+        case ReportTypeValue.DAILY:
+          result += selectedPointIds.length * (dateDiff / 86400000 + 1);
+          break;
+        case ReportTypeValue.WEEKLY:
+          result += selectedPointIds.length * (dateDiff / 604800000 + 1);
+          break;
+        case ReportTypeValue.MONTHLY:
+          result += selectedPointIds.length * (dateDiff / 2592000000 + 1);
+          break;
+        case ReportTypeValue.YEARLY:
+          result += selectedPointIds.length * (dateDiff / 31104000000 + 1);
+          break;
+        default:
+          break;
+      }
+    });
+
+    if (result > dataMaxNumber) {
+      notification.warning(t("validation.dataOver"));
+      return;
+    }
 
     downloadMutation.mutate({
       pointIdList: selectedPointIds,
