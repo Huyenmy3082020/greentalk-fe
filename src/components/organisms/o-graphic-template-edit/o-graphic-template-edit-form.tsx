@@ -127,7 +127,10 @@ export const OGraphicTemplateEditForm = () => {
           onSubmit={form.handleSubmit(onSubmit, (err) => console.log("error: ", err))}
           className="space-y-4"
         >
-          <OGraphicTemplateBaseInfo templateId={templateId} />
+          <OGraphicTemplateBaseInfo
+            templateId={templateId}
+            isTemplateDeleteFlag={isTemplateDeleteFlag}
+          />
           <OGraphicTemplateImageUploadList
             isTemplateDeleteFlag={isTemplateDeleteFlag}
             updateTime={updatedAt ?? ""}

@@ -180,14 +180,14 @@ export const OGraphicTemplateImageUploadField = <T extends ImageTemplateFieldKey
                 <AButton
                   disabled={isTemplateDeleteFlag}
                   type="button"
+                  variant={value?.deleted ? "default" : "outline"}
                   className={cn(
-                    "w-[92px] bg-white",
+                    "w-[92px]",
                     value?.deleted
-                      ? "border-primary text-primary"
-                      : "border-red-500 text-red-500 hover:text-white hover:bg-red-500",
+                      ? ""
+                      : "bg-white border-red-500 text-red-500 hover:text-white hover:bg-red-500",
                     isTemplateDeleteFlag && "opacity-50 cursor-not-allowed",
                   )}
-                  variant="outline"
                   onClick={!isTemplateDeleteFlag ? handleChangeStatusImage : undefined}
                 >
                   {value?.deleted ? t("templateEdit.undo") : t("common:button.delete")}

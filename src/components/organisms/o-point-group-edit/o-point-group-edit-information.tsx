@@ -73,13 +73,7 @@ export const OPointGroupInformation = ({
         <Content1 className="text-secondary-foreground">{t("information.description")}</Content1>
 
         {canEdit && !isPointMainDefault && (
-          <AButton
-            type="button"
-            variant="outline"
-            size="sm"
-            className="text-primary border-primary"
-            onClick={handleOnConnect}
-          >
+          <AButton type="button" size="sm" onClick={handleOnConnect}>
             {t("actions.relationSetting")}
           </AButton>
         )}
