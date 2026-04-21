@@ -200,6 +200,8 @@ export const usePointGroupUpperGroupsQuery = (
     queryKey: QUERY_KEYS.POINT_GROUP.GET_UPPER_GROUPS(params),
     queryFn: () => pointGroupService.getUpperGroups(params),
     enabled: enabled,
+    refetchOnMount: "always",
+    staleTime: 0,
   });
 
   return {

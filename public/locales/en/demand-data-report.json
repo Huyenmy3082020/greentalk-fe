@@ -23,6 +23,7 @@
   "noPointsSelected": "No points selected",
   "validation": {
     "selectPoints": "Select point to export.",
-    "selectReportType": "Select report to export."
+    "selectReportType": "Select report to export.",
+    "dataOver": "There is too much data for the selected points. Please ensure that the number of points multiplied by the number of search days is less than or equal to the maximum number."
   }
 }

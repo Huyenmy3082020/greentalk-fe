@@ -23,6 +23,7 @@
   "noPointsSelected": "ポイントが選択されていません",
   "validation": {
     "selectPoints": "出力するポイントを選択してください。",
-    "selectReportType": " 出力する報告書を選択してください。"
+    "selectReportType": " 出力する報告書を選択してください。",
+    "dataOver": "選択したポイントのデータが多すぎます。ポイント数×検索日数が（上限数）以下になるようにしてください。"
   }
 }

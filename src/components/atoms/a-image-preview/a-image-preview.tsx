@@ -55,7 +55,7 @@ export const AImagePreview = ({
       >
         <img
           src={url}
-          className="w-auto h-auto object-contain mx-auto"
+          className="w-auto h-auto mx-auto"
           onClick={() => setOpen(false)}
           style={{
             width: imageWidth ? `${imageWidth}px` : undefined,
