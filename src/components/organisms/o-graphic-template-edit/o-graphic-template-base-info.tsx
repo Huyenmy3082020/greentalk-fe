@@ -12,7 +12,13 @@ import { ARadioGroup } from "@/components/atoms/a-radio-group";
 import { Subtitle1 } from "@/components/atoms/a-typography";
 import { Card, CardContent } from "@/components/ui/card";
 
-export const OGraphicTemplateBaseInfo = ({ templateId }: { templateId: string }) => {
+export const OGraphicTemplateBaseInfo = ({
+  templateId,
+  isTemplateDeleteFlag,
+}: {
+  templateId: string;
+  isTemplateDeleteFlag: boolean;
+}) => {
   const { control, trigger, watch } = useFormContext<TemplateFormValues>();
 
   const { t } = useTranslation("graphic-template");
@@ -38,6 +44,7 @@ export const OGraphicTemplateBaseInfo = ({ templateId }: { templateId: string })
             render={({ field, fieldState }) => (
               <AField data-invalid={fieldState.invalid}>
                 <AInput
+                  disabled={isTemplateDeleteFlag}
                   {...field}
                   placeholder={t("templateEdit.templateName")}
                   label={t("templateEdit.templateName")}
@@ -60,6 +67,7 @@ export const OGraphicTemplateBaseInfo = ({ templateId }: { templateId: string })
                 render={({ field }) => (
                   <AField>
                     <ARadioGroup
+                      disabled={isTemplateDeleteFlag}
                       value={field.value}
                       onValueChange={(value) => {
                         field.onChange(value);
