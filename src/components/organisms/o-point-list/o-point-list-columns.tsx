@@ -101,6 +101,7 @@ export function getOPointListTableColumn({
       enableColumnFilter: true,
       enableHiding: false,
       maxSize: 360,
+
       cell: ({ row }) => {
         const point = row.original;
 
@@ -196,6 +197,12 @@ export function getOPointListTableColumn({
       id: "pointSecession",
       enableColumnFilter: true,
       enableHiding: false,
+      accessorFn: (row) =>
+        PointRenderCellDisplay({
+          text: mapPointSecessionI18n(row.pointSecession?.pointSecession, t),
+          color: row?.pointSecession?.color,
+        }),
+      sortingFn: "alphanumeric",
       accessorKey: "pointSecession",
       header: ({ column }) => <ATableColumnHeader column={column} label={t("pointSecession")} />,
       cell: ({ row }) =>
@@ -213,6 +220,8 @@ export function getOPointListTableColumn({
         </div>
       ),
       accessorKey: "alert",
+      accessorFn: (row) => mapPointAlertLevelI18n(row.alert?.alert, t),
+      sortingFn: "alphanumeric",
       enableColumnFilter: true,
       size: 200,
       enableHiding: false,

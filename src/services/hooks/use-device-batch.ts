@@ -1,18 +1,28 @@
 import { useMutation, useQuery } from "@tanstack/react-query";
+import { useNavigate } from "react-router";
 
 import { deviceBatchService } from "../api/device-batch.service";
 
 import type { ApiResponse, DevicePointBatchData, DevicePointsEditRequest } from "@/types";
 
-import { QUERY_KEYS } from "@/lib/configs";
+import { QUERY_KEYS, ROUTES } from "@/lib/configs";
 import { handleError } from "@/lib/error-handler";
 import { notification } from "@/lib/notification";
-
 export const useDevicePointBatchQuery = (deviceId: string) => {
-  const query = useQuery<DevicePointBatchData>({
+  const navigate = useNavigate();
+
+  const query = useQuery<DevicePointBatchData, Error>({
     queryKey: QUERY_KEYS.DEVICE.GET_POINT_BATCH(deviceId),
-    queryFn: () => deviceBatchService.getDevicePointBatch(deviceId),
-    enabled: deviceId !== null && deviceId !== undefined && String(deviceId).trim() !== "",
+    queryFn: async () => {
+      try {
+        return await deviceBatchService.getDevicePointBatch(deviceId);
+      } catch (err: any) {
+        notification.error(err.response?.data?.message);
+        navigate(ROUTES.DASHBOARD.UTILITY.DEVICE_LIST);
+        throw err.response?.data?.message;
+      }
+    },
+    enabled: !!deviceId?.trim(),
     refetchOnMount: "always",
     staleTime: 0,
   });
