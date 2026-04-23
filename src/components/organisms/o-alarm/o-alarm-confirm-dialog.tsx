@@ -26,9 +26,10 @@ export const OAlarmConfirmDialog = ({
 
   const title = isConfirmed ? t("unconfirmTitle") : t("confirmTitle");
 
-  const description = isConfirmed ? t("unconfirmDescription") : t("confirmDescription");
+  // FIXME: t("confirmDescription")
+  const description = isConfirmed ? t("unconfirmDescription") : "";
 
-  const actionText = isConfirmed ? t("undo") : tCommon("button.confirm");
+  const actionText = isConfirmed ? t("undo") : tCommon("button.decide");
 
   const handleSubmit = async () => {
     if (!alarm) return;
