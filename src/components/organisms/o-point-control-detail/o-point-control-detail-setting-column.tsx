@@ -83,16 +83,19 @@ export function getControlSettingColumn({
       cell: ({ row }) => {
         const { controlPointId } = row.original;
 
+        const { authorityFlag } = row.original;
         return (
           <div className="flex items-center justify-between gap-2">
             <Body2>{row.original.surveillanceName || EMPTY_DATA}</Body2>
-            <Link
-              to={serializeUrl(ROUTES.DASHBOARD.UTILITY.SURVEILLANCE_INFO_DETAIL, {
-                pid: controlPointId,
-              })}
-            >
-              <SquarePenIcon className="size-5 text-primary" />
-            </Link>
+            {authorityFlag === "1" && (
+              <Link
+                to={serializeUrl(ROUTES.DASHBOARD.UTILITY.SURVEILLANCE_INFO_DETAIL, {
+                  pid: controlPointId,
+                })}
+              >
+                <SquarePenIcon className="size-5 text-primary" />
+              </Link>
+            )}
           </div>
         );
       },

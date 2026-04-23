@@ -67,5 +67,6 @@
   "tabs": {
     "main": "本体",
     "powerConditioner": "パワコン{{number}}"
-  }
+  },
+  "bulk_point_registration_not_supported": "このデバイスはポイント一括登録に対応しておりません。"
 }

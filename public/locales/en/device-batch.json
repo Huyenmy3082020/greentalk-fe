@@ -67,5 +67,6 @@
   "tabs": {
     "main": "Main Unit",
     "powerConditioner": "Power Conditioner {{number}}"
-  }
+  },
+  "bulk_point_registration_not_supported": "Bulk point registration is not supported for this device."
 }
