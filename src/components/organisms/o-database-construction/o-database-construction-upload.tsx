@@ -67,7 +67,7 @@ export const ODatabaseConstructionUpload = ({
             </div>
             <Body2 className="text-center text-secondary-foreground">
               {t("uploadSection.selectFile")}
-              <span className="text-primary">{t("uploadSection.selectFileHighlight")}</span>
+              <span className="text-primary">{t("uploadSection.selectFileHighlight")} </span>
             </Body2>
             <Body2 className="text-center text-slate-400">{selectedFile?.name}</Body2>{" "}
           </button>

@@ -266,7 +266,7 @@ export const OScheduleSettingPanel = ({
             className="bg-primary hover:bg-primary/80 text-white min-w-[100px]"
             onClick={handlePreSubmit}
           >
-            {selectedRow ? t("button.update") : t("button.add")}
+            {t("button.add")}
           </AButton>
         </div>
       </div>

@@ -154,7 +154,7 @@ export const OManagementRealtimeHeader = ({
                       onClick={handleUpdateData}
                       disabled={isLoading || isRefetching || isLoadingGroupInfo}
                     >
-                      {t("button.update", { ns: "common" })}
+                      {t("button.register", { ns: "common" })}
                     </AButton>
                   </div>
                 ),

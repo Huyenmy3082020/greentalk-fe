@@ -34,7 +34,7 @@ export const ODeviceEditActions = ({
       )}
 
       <AButton type="button" onClick={handleSubmit} loading={isSaving} className="w-[160px]">
-        {isEditMode ? t("form.update") : t("form.register")}
+        {t("form.register")}
       </AButton>
     </div>
   );

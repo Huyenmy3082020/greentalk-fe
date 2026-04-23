@@ -8,7 +8,7 @@
   "uploadSection": {
     "title": "Tải lên tệp cấu hình xây dựng cơ sở dữ liệu",
     "selectFile": "Chọn tệp cấu trúc cơ sở dữ liệu",
-    "selectFileHighlight": "Chọn tệp",
+    "selectFileHighlight": " Chọn tệp",
     "acceptedFormat": "db_products.gt",
     "upload": "Tải lên",
     "uploadedAtLabel": "Ngày giờ tải tệp lên",

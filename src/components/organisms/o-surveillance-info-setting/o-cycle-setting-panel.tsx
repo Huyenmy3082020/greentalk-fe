@@ -535,7 +535,7 @@ export const OCycleSettingPanel = ({
               onClick={handlePreSubmit}
               type="button"
             >
-              {selectedRow ? t("button.update") : t("button.add")}
+              {t("button.add")}
             </AButton>
           </div>
         </div>
