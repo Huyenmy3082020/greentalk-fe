@@ -67,5 +67,6 @@
   "tabs": {
     "main": "Phần chính",
     "powerConditioner": "Bộ biến tần {{number}}"
-  }
+  },
+  "bulk_point_registration_not_supported": "Đăng ký điểm hàng loạt không được hỗ trợ cho thiết bị này."
 }

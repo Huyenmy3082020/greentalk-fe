@@ -1,7 +1,7 @@
-import React, { createContext, useContext } from "react";
+import React, { createContext, useContext, useEffect } from "react";
 import { FormProvider, useFieldArray, type UseFormReturn } from "react-hook-form";
 import { useTranslation } from "react-i18next";
-import { useLocation } from "react-router";
+import { useLocation, useNavigate } from "react-router";
 
 import {
   createDevicePointBatchEditSchema,
@@ -11,7 +11,8 @@ import {
 } from "./o-device-point-batch-edit.schema";
 
 import { useI18nForm } from "@/hooks";
-import { getSearchParamValue } from "@/lib/configs";
+import { getSearchParamValue, ROUTES } from "@/lib/configs";
+import { notification } from "@/lib/notification";
 import { useDevicePointBatchQuery } from "@/services/hooks";
 import {
   DevicePointPattern,
@@ -45,15 +46,31 @@ const DevicePointBatchEditContext = createContext<DevicePointBatchEditContextVal
 
 export const ODevicePointBatchEditProvider = ({ children }: { children: React.ReactNode }) => {
   const location = useLocation();
+  const navigate = useNavigate();
+
   const deviceId = getSearchParamValue(location.search, "did") ?? "";
   const { t } = useTranslation("device-batch");
-
+  const BULK_DEVICE_SOLAR_VIEW = 150100;
   const {
     data,
     isLoading,
     refetch: dataRefetch,
     isRefetching,
   } = useDevicePointBatchQuery(deviceId);
+  useEffect(() => {
+    if (!deviceId) {
+      navigate(ROUTES.DASHBOARD.UTILITY.DEVICE_LIST, { replace: true });
+    }
+  }, [deviceId, navigate]);
+
+  useEffect(() => {
+    if (data) {
+      if (data.deviceInfoId !== BULK_DEVICE_SOLAR_VIEW) {
+        notification.error(t("bulk_point_registration_not_supported"));
+        navigate(ROUTES.DASHBOARD.UTILITY.DEVICE_LIST, { replace: true });
+      }
+    }
+  }, [data, navigate]);
 
   const [activeTab, setActiveTab] = React.useState<string | undefined>();
   const [deleteConfirm, setDeleteConfirm] = React.useState<boolean>(false);
