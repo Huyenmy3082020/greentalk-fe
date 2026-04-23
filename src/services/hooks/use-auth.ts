@@ -6,8 +6,9 @@ import type { LoginRequest, Profile } from "@/types";
 
 import { DEFAULT_ROUTE, ROUTES, STORAGE_KEYS } from "@/lib/configs";
 import { getRouteById } from "@/lib/helpers/routes-helper";
-import { resetRedirectState } from "@/lib/http-handler";
+import { resetRedirectState, setIsRedirecting } from "@/lib/http-handler";
 import { notification } from "@/lib/notification";
+import { queryClient } from "@/providers/query-client";
 import { authService } from "@/services/api";
 import { abortAllRequests } from "@/services/axios";
 import { useAuthStore, storeRegistry } from "@/stores";
@@ -64,8 +65,12 @@ export const useAuth = () => {
   });
 
   const handleLogout = async ({ redirectToLogin = false }: LogoutOptions = {}) => {
+    setIsRedirecting(true);
     abortAllRequests();
+    queryClient.clear();
     storeRegistry.reset(STORAGE_KEYS.AUTH_STORAGE);
+    queryClient.clear();
+    abortAllRequests();
 
     if (redirectToLogin) {
       navigate(ROUTES.AUTH.LOGIN, { replace: true });
@@ -77,6 +82,8 @@ export const useAuth = () => {
       // Ignore backend logout failure: local logout is already done.
     } finally {
       storeRegistry.resetAllExcept([STORAGE_KEYS.AUTH_STORAGE]);
+      queryClient.clear();
+      abortAllRequests();
     }
   };
 
