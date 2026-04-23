@@ -2,7 +2,7 @@ import { create } from "zustand";
 import { persist } from "zustand/middleware";
 import { immer } from "zustand/middleware/immer";
 
-import type { MenuList } from "@/types";
+import type { MenuList, Profile } from "@/types";
 import type { AuthActions, AuthState } from "@/types/auth.types";
 
 import { QUERY_KEYS, STORAGE_KEYS } from "@/lib/configs";
@@ -66,8 +66,14 @@ export const useAuthStore = create<AuthStore>()(
 
         set((state) => ({
           ...initialState,
-          user: state.rememberMe ? state.user : null,
+          user: state.rememberMe
+            ? ({
+                userId: state.user?.userId,
+                username: state.user?.username,
+              } as Profile)
+            : null,
           rememberMe: state.rememberMe,
+          isAuthenticated: false,
         }));
       },
     })),

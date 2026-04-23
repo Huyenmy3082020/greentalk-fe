@@ -3,6 +3,7 @@ import { authService } from "../services/api";
 import { ROUTES, STORAGE_KEYS } from "@/lib/configs";
 import { queryClient } from "@/providers/query-client";
 import { router } from "@/providers/router";
+import { abortAllRequests } from "@/services/axios";
 import { useAuthStore } from "@/stores/auth.store";
 import { storeRegistry } from "@/stores/store-registry";
 
@@ -11,22 +12,31 @@ export interface SystemErrorState {
   message?: string;
 }
 
-let isRedirecting = false;
+export let isRedirecting = false;
+
+export const setIsRedirecting = (value: boolean): void => {
+  isRedirecting = value;
+};
 
 const performLogoutAndNavigate = (path: string, state?: unknown): void => {
   if (isRedirecting) return;
-  isRedirecting = true;
+  setIsRedirecting(true);
 
-  queryClient.cancelQueries();
+  abortAllRequests();
+  queryClient.clear();
 
   useAuthStore.getState().setUser(null);
 
   void router.navigate(path, { replace: true, state }).then(() => {
     storeRegistry.reset(STORAGE_KEYS.AUTH_STORAGE);
+    queryClient.clear();
+    abortAllRequests();
   });
 
   authService.logout().finally(() => {
     storeRegistry.resetAllExcept([STORAGE_KEYS.AUTH_STORAGE]);
+    queryClient.clear();
+    abortAllRequests();
   });
 };
 

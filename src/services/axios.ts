@@ -5,7 +5,12 @@ import axios, {
   AxiosError,
 } from "axios";
 
-import { handleForbidden, handleServerError, handleSessionExpired } from "../lib/http-handler";
+import {
+  handleForbidden,
+  handleServerError,
+  handleSessionExpired,
+  isRedirecting,
+} from "../lib/http-handler";
 
 import type { ApiResponse } from "@/types";
 
@@ -131,6 +136,12 @@ const axiosInstance = axios.create({
 
 axiosInstance.interceptors.request.use(
   (config) => {
+    // Block all requests if we're in the middle of a logout redirect,
+    // except for the logout request itself.
+    if (isRedirecting && config.url !== API_ENDPOINTS.AUTH.LOGOUT) {
+      return Promise.reject(new axios.Cancel("Request blocked during logout redirect"));
+    }
+
     const headers = (config.headers ?? {}) as AxiosRequestHeaders;
     headers["Accept-Language"] = getAcceptLanguage();
     config.headers = headers;
@@ -159,6 +170,11 @@ axiosInstance.interceptors.response.use(
   async (error) => {
     const originalRequest = error.config as CustomAxiosRequestConfig | undefined;
     clearAbortController(originalRequest);
+
+    // If we're already redirecting (logging out), ignore any further errors
+    if (isRedirecting) {
+      return Promise.reject(error);
+    }
 
     // Silently reject aborted requests (logout, navigation, HMR)
     if (isRequestAborted(error)) {
@@ -220,6 +236,7 @@ axiosInstance.interceptors.response.use(
         processQueue(null);
         return axiosInstance(cloneConfigForRetry(originalRequest));
       } catch (refreshError) {
+        abortAllRequests();
         processQueue(refreshError as AxiosError);
         // Refresh failed for a non-401 reason (network, timeout, etc.)
         // The refresh endpoint's own 401 is already handled by the isRefreshEndpoint
