@@ -8,7 +8,7 @@
   "uploadSection": {
     "title": "Database Construction File Upload",
     "selectFile": "Database Construction File Selection",
-    "selectFileHighlight": "Select File",
+    "selectFileHighlight": " Select File",
     "acceptedFormat": "db_products.gt",
     "upload": "Upload",
     "uploadedAtLabel": "File Upload Date And Time",

@@ -129,7 +129,7 @@ export const ODatabaseConstruction = () => {
 
         <div className="flex justify-end">
           <AButton className="h-[38px] min-w-[120px]" onClick={handleUpdate}>
-            <ButtonText>{t("common:button.update")}</ButtonText>
+            <ButtonText>{t("common:button.register")}</ButtonText>
           </AButton>
         </div>
       </div>

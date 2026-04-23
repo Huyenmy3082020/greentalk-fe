@@ -80,9 +80,7 @@ export const OPointInfoEditForm = ({ pointInfo, onSubmit, isLoading }: Props) =>
           loading={isLoading}
           onClick={form.handleSubmit(onSubmit)}
         >
-          {isEditing
-            ? t("button.update", { ns: "common" })
-            : t("button.register", { ns: "common" })}
+          {t("button.register", { ns: "common" })}
         </AButton>
       </div>
     </div>

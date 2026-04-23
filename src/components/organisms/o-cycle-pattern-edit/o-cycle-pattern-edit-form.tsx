@@ -136,7 +136,7 @@ export const OCyclePatternEditForm = () => {
           loading={isMutating}
           disabled={isMutating}
         >
-          {!params.cid ? tCommon("button.register") : tCommon("button.update")}
+          {tCommon("button.register")}
         </AButton>
       </div>
     </form>

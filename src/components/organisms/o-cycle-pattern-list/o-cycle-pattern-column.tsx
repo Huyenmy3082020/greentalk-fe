@@ -63,7 +63,8 @@ export function getCyclePatternTableColumn({
       cell: ({ row }) => {
         const notes = row.original.note;
         if (!notes) return TABLE_CONFIG.cellEmpty;
-        return <Body2 className="truncate">{notes}</Body2>;
+
+        return <Body2 className="whitespace-pre-wrap break-words">{notes}</Body2>;
       },
       enableColumnFilter: true,
       enableHiding: false,

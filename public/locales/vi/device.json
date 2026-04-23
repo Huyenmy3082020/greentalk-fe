@@ -34,7 +34,7 @@
     "startingSecond": "Thời điểm bắt đầu (giây)",
     "backToList": "Quay lại danh sách",
     "register": "Đăng ký",
-    "update": "Cập nhật",
+    "update": "Đăng ký",
     "validation": {
       "deviceNameRequired": "Tên thiết bị là bắt buộc.",
       "deviceNameMaxLength": "Tên thiết bị không vượt quá 20 ký tự.",

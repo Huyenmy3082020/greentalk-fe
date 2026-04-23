@@ -8,7 +8,7 @@ interface Props {
   isUpdate: boolean;
 }
 
-export const OPointGroupActions = ({ onCancel, canEdit, isUpdate }: Props) => {
+export const OPointGroupActions = ({ onCancel, canEdit }: Props) => {
   const { t } = useTranslation("point-group");
 
   return (
@@ -19,7 +19,7 @@ export const OPointGroupActions = ({ onCancel, canEdit, isUpdate }: Props) => {
 
       {canEdit && (
         <AButton type="submit" className="w-[154px]">
-          {isUpdate ? t("common:button.update") : t("common:button.register")}
+          {t("common:button.register")}
         </AButton>
       )}
     </div>

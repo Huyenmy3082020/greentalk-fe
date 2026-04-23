@@ -21,7 +21,6 @@ import { ROUTES, getSearchParamValue } from "@/lib/configs";
 import { ROLE } from "@/lib/constants/role";
 import { applyServerFieldError } from "@/lib/helpers";
 import { notification } from "@/lib/notification";
-import { cn } from "@/lib/utils";
 import {
   useEmailConfigQuery,
   useUserDetailQuery,
@@ -280,22 +279,17 @@ export const OUserEdit = () => {
       {/* Action buttons footer */}
       <div className="pt-8 pb-2">
         <div className="flex items-center justify-end gap-3">
-          <AButton
-            type="button"
-            variant="outline"
-            className={cn("px-8 h-10", "border-gray-300 hover:bg-gray-100")}
-            onClick={handleCancel}
-          >
+          <AButton type="button" variant="outline" className="w-[160px]" onClick={handleCancel}>
             {t("button.cancel")}
           </AButton>
           <AButton
             type="button"
-            className="bg-primary hover:bg-primary/90 text-primary-foreground px-8 h-10"
+            className="w-[160px]"
             onClick={handleSubmit}
             loading={isSubmitting}
             disabled={isSubmitting}
           >
-            {isUpdateMode ? tUser("buttons.update") : tUser("buttons.register")}
+            {tUser("buttons.register")}
           </AButton>
         </div>
       </div>
