@@ -137,8 +137,12 @@ const axiosInstance = axios.create({
 axiosInstance.interceptors.request.use(
   (config) => {
     // Block all requests if we're in the middle of a logout redirect,
-    // except for the logout request itself.
-    if (isRedirecting && config.url !== API_ENDPOINTS.AUTH.LOGOUT) {
+    // except for the logout and login requests.
+    if (
+      isRedirecting &&
+      config.url !== API_ENDPOINTS.AUTH.LOGOUT &&
+      config.url !== API_ENDPOINTS.AUTH.LOGIN
+    ) {
       return Promise.reject(new axios.Cancel("Request blocked during logout redirect"));
     }
 

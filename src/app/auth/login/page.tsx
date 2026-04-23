@@ -1,3 +1,4 @@
+import * as React from "react";
 import { useTranslation } from "react-i18next";
 
 import LoginBackground from "@/assets/images/login-bg.jpg";
@@ -6,12 +7,20 @@ import { ALogoCompany } from "@/components/atoms/a-logo/a-logo-company";
 import { Content1 } from "@/components/atoms/a-typography";
 import { MSelectLanguage } from "@/components/molecules/m-select-language";
 import { OLoginForm } from "@/components/organisms/o-login/o-login-form";
+import { resetRedirectState } from "@/lib/http-handler";
 
 const LOGIN_FORM_MAX_WIDTH = "30rem";
 const LOGIN_FORM_WRAPPER_WIDTH = "38rem";
 
 export default function LoginPage() {
   const { t } = useTranslation("auth");
+
+  React.useEffect(() => {
+    // Reset redirect guard when entering the login page to ensure
+    // any subsequent login requests are not blocked.
+    resetRedirectState();
+  }, []);
+
   return (
     <div
       className="flex min-h-screen relative"
