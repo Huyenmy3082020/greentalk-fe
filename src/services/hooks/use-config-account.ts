@@ -4,12 +4,15 @@ import { accountService } from "../api";
 
 import type {
   ApiResponse,
+  AppError,
   EmailPointConfig,
   FavoritePointConfig,
   // FavoritePointConfigRequest,
   PointConfig,
   PointConfigRequest,
+  Profile,
   SimpleGraphPointConfig,
+  UpdateUserProfileRequest,
   // SimpleGraphPointConfigRequest,
 } from "@/types";
 import type { AxiosError } from "axios";
@@ -90,4 +93,23 @@ export const usePostPointConfig = () => {
       handleError(error);
     },
   });
+};
+
+export const useUpdateAccountSettings = () => {
+  const createMutation = useMutation({
+    mutationFn: (payload: UpdateUserProfileRequest) =>
+      accountService.updateAccountSettings(payload),
+
+    onSuccess: (data: ApiResponse<Profile>) => {
+      notification.success(data.message);
+    },
+    onError: (error: AppError) => {
+      handleError(error, true);
+    },
+  });
+  return {
+    updateSettings: createMutation.mutateAsync,
+    isUpdating: createMutation.isPending,
+    updateError: createMutation.error,
+  };
 };
