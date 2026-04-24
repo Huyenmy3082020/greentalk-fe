@@ -18,6 +18,7 @@ export const API_ENDPOINTS = {
     GET_SIMPLE_GRAPH_POINT: "/account/simple-graph-point-config",
     POST_POINT_CONFIG: "/account/point-config",
     GET_FAVORITE_POINT_CONFIG: "/account/favorite-point-config",
+    UPDATE_ACCOUNT_SETTINGS: "/account/update-account",
   },
   POINT: {
     GET_POINT_TYPE_LIST: "/point/get-point-type-list",

@@ -2,7 +2,7 @@ import { SquarePenIcon } from "lucide-react";
 import { Link } from "react-router";
 
 import { PointRenderCellDisplay } from "./o-point-render-display";
-import { mapPointStatusI18n } from "./o-point-render-display-status";
+import { getPointStatusText, mapPointStatusI18n } from "./o-point-render-display-status";
 
 import type { ColumnDef } from "@tanstack/react-table";
 import type { TFunction } from "i18next";
@@ -91,6 +91,8 @@ export function getOPointListTableColumn({
     {
       id: "pointStatus",
       accessorKey: "pointStatus",
+      accessorFn: (row) => getPointStatusText(row, t),
+      sortingFn: "alphanumeric",
       header: ({ column }) => (
         <ATableColumnHeader
           column={column}
@@ -108,10 +110,11 @@ export function getOPointListTableColumn({
         const isIcon = canShowDoControlIcon(point, canViewIndividual);
         const pointId = point.pointId;
 
+        const statusElement = mapPointStatusI18n(point, t);
+        console.log(statusElement);
         return (
           <div className="flex justify-between gap-2">
-            {mapPointStatusI18n(point, t)}
-
+            {statusElement}
             {isIcon && (
               <SquarePenIcon
                 className="size-5 text-primary cursor-pointer"
@@ -183,6 +186,8 @@ export function getOPointListTableColumn({
           subLabel={t("subOperationLock")}
         />
       ),
+      accessorFn: (row) => mapPointLockI18n(row.operationLock?.pointOperationLock, t) ?? EMPTY_DATA,
+      sortingFn: "alphanumeric",
       accessorKey: "operationLock",
       enableColumnFilter: true,
       enableHiding: false,

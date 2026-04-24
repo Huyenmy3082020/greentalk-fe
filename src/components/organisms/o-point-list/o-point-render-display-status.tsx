@@ -85,7 +85,55 @@ export function mapPointStatusI18n(point: PointListPage, t: TFunction): React.Re
 
   return resolveDigitalPointStatus(point, t);
 }
+export function getPointStatusText(point: PointListPage, t: TFunction): string {
+  if (!isDigitalPoint(point.pointTypeName)) {
+    return mapFallbackText(point.pointStatus?.value, t) ?? "";
+  }
 
+  return resolveDigitalPointStatusText(point, t);
+}
+function resolveDigitalPointStatusText(point: PointListPage, t: TFunction): string {
+  const type = point.pointTypeName ?? "";
+
+  // DI
+  if (type === PointType.DI) {
+    const di1 = mapDigitalValueText(point.pointStatusDi1?.value, t);
+
+    const hasIDI = type.includes(PointType.iDI);
+    if (hasIDI) {
+      const di2 = mapDigitalValueText(point.pointStatusDi2?.value, t);
+      return `${di1}/${di2}`;
+    }
+
+    return di1 ?? "";
+  }
+
+  // DO
+  if (type === PointType.DO) {
+    return mapDigitalValueText(point.pointStatusDo?.value, t) ?? "";
+  }
+
+  // DI_IDI
+  if (type === PointType.DI_IDI) {
+    return mapDigitalValueText(point.pointStatusDi1?.value, t) ?? "";
+  }
+
+  // iDI (empty)
+  if (type === PointType.iDI) {
+    return EMPTY_DATA;
+  }
+
+  // DI_DO_IDI
+  if (type === PointType.DI_DO_IDI) {
+    const di1 = mapDigitalValueText(point.pointStatusDi1?.value, t);
+    const di2 = mapDigitalValueText(point.pointStatusDi2?.value, t);
+    const doVal = mapDigitalValueText(point.pointStatusDo?.value, t);
+
+    return `${di1}/${di2} ${doVal}`;
+  }
+
+  return "";
+}
 function resolveDigitalPointStatus(point: PointListPage, t: TFunction): React.ReactNode {
   const type = point.pointTypeName ?? "";
 

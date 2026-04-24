@@ -87,3 +87,14 @@ export const SectionToMenuId: Record<string, MenuIdType> = {
 export type FavoritePointConfigRequest = SimpleGraphPointConfigRequest;
 
 export type PointConfigRequest = SimpleGraphPointConfigRequest;
+
+export interface UpdateUserProfileRequest {
+  accountInformation: {
+    username: string;
+    menuItemId: number;
+  };
+
+  accountEmailAlertConfig: EmailPointConfig;
+
+  favoritePoints: SimpleGraphPointConfigRequest[];
+}

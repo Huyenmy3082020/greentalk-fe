@@ -17,11 +17,9 @@ import { ATabs } from "@/components/atoms/a-tabs";
 import { useI18nForm } from "@/hooks";
 // import { notification } from "@/lib/notification";
 import { applyServerFieldError } from "@/lib/helpers";
-import { useChangeInformation } from "@/services/hooks/use-change-information";
 import {
   useGetEmailPointConfig,
-  usePostEmailPointConfig,
-  usePostPointConfig,
+  useUpdateAccountSettings,
   // usePostFavoritePointConfig,
   // usePostSimpleGraphPointConfig,
 } from "@/services/hooks/use-config-account";
@@ -31,8 +29,8 @@ import {
   MenuId,
   SectionToMenuId,
   type ApiResponse,
-  type EmailPointConfig,
-  type PointConfigRequest,
+  type MenuIdType,
+  type UpdateUserProfileRequest,
 } from "@/types";
 
 export const OAccountSettingsForm = () => {
@@ -42,16 +40,7 @@ export const OAccountSettingsForm = () => {
 
   const { data: profile, isLoading: isLoadingProfile, refetch: refetchProfile } = useGetProfile();
   const setUser = useAuthStore((state) => state.setUser);
-  const changeInformationMutation = useChangeInformation();
   const { data: emailPointConfig, isLoading: isLoadingEmailConfig } = useGetEmailPointConfig();
-  const { mutateAsync: updateEmailPointConfigAsync, isPending: isUpdatingEmailConfig } =
-    usePostEmailPointConfig();
-  // const { mutateAsync: postFavoritePointConfigAsync, isPending: isPostingFavoriteConfig } =
-  //   usePostFavoritePointConfig();
-  // const { mutateAsync: postSimpleGraphPointConfigAsync, isPending: isPostingSimpleGraphConfig } =
-  //   usePostSimpleGraphPointConfig();
-  const { mutateAsync: postPointConfigAsync, isPending: isPostingPointConfig } =
-    usePostPointConfig();
 
   // State for function settings (pending selections from dialogs)
   const [functionSettingsState, setFunctionSettingsState] = React.useState<FunctionSettingsState>({
@@ -60,6 +49,7 @@ export const OAccountSettingsForm = () => {
     queryDataMap: {},
   });
 
+  const { updateSettings, isUpdating } = useUpdateAccountSettings();
   const addPointsByScreen = usePointSelectStore((s) => s.addPointsByScreen);
 
   // Create memoized schema for i18n support
@@ -131,113 +121,40 @@ export const OAccountSettingsForm = () => {
     return <div>{t("noProfile")}</div>;
   }
 
-  // Handler for basicInfo tab — only validates basicInfo fields
-  const handleBasicInfoSubmit = async () => {
-    const isValid = await form.trigger(["username", "menuItemId"]);
-    if (!isValid) return;
-
-    const data = form.getValues();
-    await changeInformationMutation.mutateAsync({
-      username: data.username,
-      menuItemId: data.menuItemId,
-    });
-    form.resetField("username", { defaultValue: data.username });
-    form.resetField("menuItemId", { defaultValue: data.menuItemId });
-    const { data: updatedProfile } = await refetchProfile();
-    if (updatedProfile) {
-      setUser(updatedProfile);
-    }
-  };
-
-  // Handler for managementSettings tab — only validates alarm fields
-  const handleManagementSettingsSubmit = async () => {
-    const isValid = await form.trigger(["popupEnabled", "emailConfigs"]);
-    if (!isValid) return;
-
-    const data = form.getValues();
-    const emailPayload: EmailPointConfig = {
-      userPopupEffective: data.popupEnabled,
-      emailAlertConfigList: data.emailConfigs.map((config) => ({
-        emailAddress: config.email,
-        fromSendTime: config.startTime,
-        toSendTime: config.endTime,
-        useDay: {
-          MONDAY: config.daysOfWeek.includes(1),
-          TUESDAY: config.daysOfWeek.includes(2),
-          WEDNESDAY: config.daysOfWeek.includes(3),
-          THURSDAY: config.daysOfWeek.includes(4),
-          FRIDAY: config.daysOfWeek.includes(5),
-          SATURDAY: config.daysOfWeek.includes(6),
-          SUNDAY: config.daysOfWeek.includes(0),
-        },
-      })),
-    };
-
-    try {
-      await updateEmailPointConfigAsync(emailPayload);
-      form.resetField("popupEnabled", { defaultValue: data.popupEnabled });
-      form.resetField("emailConfigs", { defaultValue: data.emailConfigs });
-    } catch (error) {
-      const axiosError = error as AxiosError<ApiResponse<null>>;
-      const responseData = axiosError.response?.data;
-      const invalidField = responseData?.invalidField as string | undefined;
-
-      if (invalidField) {
-        applyServerFieldError(
-          form,
-          invalidField,
-          responseData?.message || t("alarmSettings.validation.serverError"),
-          [
-            {
-              pattern: /^emailAddress(\d+)$/,
-              getFieldPath: (match) => `emailConfigs.${parseInt(match[1], 10) - 1}.email` as const,
-            },
-          ],
-        );
-      }
-    }
-  };
-
   // Handler for functionSettings tab
-  const handleFunctionSettingsSubmit = async () => {
-    // Always collect all data and call API on every button click
-    let allRequests: PointConfigRequest[] = [];
+  const buildFavoritePoints = (state: FunctionSettingsState) => {
+    const result: { pointId: number; menuItemId: MenuIdType }[] = [];
 
-    // Collect all favorite points requests
-    const favoriteRequests = Object.entries(functionSettingsState.favoritePoints).flatMap(
-      ([sectionId, pointIds]) => {
-        const menuId = SectionToMenuId[sectionId];
-        if (!menuId) return [];
+    Object.entries(state.favoritePoints).forEach(([sectionId, pointIds]) => {
+      const menuId = SectionToMenuId[sectionId];
+      if (!menuId) return;
 
-        return pointIds
-          .map((pointIdStr) => {
-            const pointId = parseInt(pointIdStr, 10);
-            if (isNaN(pointId)) return null;
-            return { pointId, menuItemId: menuId };
-          })
-          .filter((req): req is PointConfigRequest => req !== null);
-      },
-    );
-    allRequests = [...allRequests, ...favoriteRequests];
+      pointIds.forEach((id) => {
+        const pointId = parseInt(id, 10);
+        if (!isNaN(pointId)) {
+          result.push({ pointId, menuItemId: menuId });
+        }
+      });
+    });
 
-    // Collect all simple graph requests
-    const simpleGraphRequests = functionSettingsState.simpleGraphPoints
-      .map((pointIdStr) => {
-        const pointId = parseInt(pointIdStr, 10);
-        if (isNaN(pointId)) return null;
-        return { pointId, menuItemId: MenuId.SIMPLE_GRAPH };
-      })
-      .filter((req) => req !== null);
-    allRequests = [...allRequests, ...simpleGraphRequests];
+    state.simpleGraphPoints.forEach((id) => {
+      const pointId = parseInt(id, 10);
+      if (!isNaN(pointId)) {
+        result.push({ pointId, menuItemId: MenuId.SIMPLE_GRAPH });
+      }
+    });
 
-    // Always call API (even with empty array to clear all points if needed)
-    await postPointConfigAsync(allRequests);
-    const { queryDataMap } = functionSettingsState;
-    Object.entries(functionSettingsState.favoritePoints).forEach(([sectionId, pointIds]) => {
+    return result;
+  };
+  const syncPointStore = (state: FunctionSettingsState) => {
+    const { queryDataMap } = state;
+
+    Object.entries(state.favoritePoints).forEach(([sectionId, pointIds]) => {
       const menuId = SectionToMenuId[sectionId];
       if (!menuId) return;
 
       const sectionPoints = queryDataMap[sectionId] || [];
+
       const points = pointIds
         .map((id) => sectionPoints.find((p) => String(p.pointId) === id))
         .filter(Boolean)
@@ -252,31 +169,87 @@ export const OAccountSettingsForm = () => {
       addPointsByScreen(menuId, points, true);
     });
   };
+  const handleSubmitAll = async () => {
+    const isValid = await form.trigger();
+    if (!isValid) return;
 
+    const data = form.getValues();
+
+    const payload: UpdateUserProfileRequest = {
+      accountInformation: {
+        username: data.username,
+        menuItemId: data.menuItemId,
+      },
+      accountEmailAlertConfig: {
+        userPopupEffective: data.popupEnabled,
+        emailAlertConfigList: data.emailConfigs.map((config) => ({
+          emailAddress: config.email,
+          fromSendTime: config.startTime,
+          toSendTime: config.endTime,
+          useDay: {
+            MONDAY: config.daysOfWeek.includes(1),
+            TUESDAY: config.daysOfWeek.includes(2),
+            WEDNESDAY: config.daysOfWeek.includes(3),
+            THURSDAY: config.daysOfWeek.includes(4),
+            FRIDAY: config.daysOfWeek.includes(5),
+            SATURDAY: config.daysOfWeek.includes(6),
+            SUNDAY: config.daysOfWeek.includes(0),
+          },
+        })),
+      },
+      favoritePoints: buildFavoritePoints(functionSettingsState),
+    };
+
+    try {
+      await updateSettings(payload);
+
+      if (activeTab === "basicInfo") {
+        const { data: updatedProfile } = await refetchProfile();
+        if (updatedProfile) {
+          setUser(updatedProfile);
+        }
+
+        form.resetField("username", { defaultValue: data.username });
+        form.resetField("menuItemId", { defaultValue: data.menuItemId });
+      }
+
+      if (activeTab === "managementSettings") {
+        form.resetField("popupEnabled", { defaultValue: data.popupEnabled });
+        form.resetField("emailConfigs", { defaultValue: data.emailConfigs });
+      }
+
+      if (activeTab === "functionSettings") {
+        syncPointStore(functionSettingsState);
+      }
+    } catch (error) {
+      if (activeTab === "managementSettings") {
+        const axiosError = error as AxiosError<ApiResponse<null>>;
+        const responseData = axiosError.response?.data;
+        const invalidField = responseData?.invalidField as string | undefined;
+
+        if (invalidField) {
+          applyServerFieldError(
+            form,
+            invalidField,
+            responseData?.message || t("alarmSettings.validation.serverError"),
+            [
+              {
+                pattern: /^emailAddress(\d+)$/,
+                getFieldPath: (match) =>
+                  `emailConfigs.${parseInt(match[1], 10) - 1}.email` as const,
+              },
+            ],
+          );
+        }
+      }
+    }
+  };
   // Get submit handler and loading state based on active tab
   const getSubmitConfig = () => {
-    switch (activeTab) {
-      case "basicInfo":
-        return {
-          handler: handleBasicInfoSubmit,
-          isLoading: changeInformationMutation.isPending,
-        };
-      case "managementSettings":
-        return {
-          handler: handleManagementSettingsSubmit,
-          isLoading: isUpdatingEmailConfig,
-        };
-      case "functionSettings":
-        return {
-          handler: handleFunctionSettingsSubmit,
-          isLoading: isPostingPointConfig,
-        };
-      default:
-        return {
-          handler: handleBasicInfoSubmit,
-          isLoading: false,
-        };
-    }
+    return {
+      handler: handleSubmitAll,
+      isLoading: isUpdating,
+    };
   };
 
   const { handler: activeHandler, isLoading: isSubmitting } = getSubmitConfig();

@@ -10,6 +10,7 @@ import type {
   PointConfigRequest,
   Profile,
   SimpleGraphPointConfig,
+  UpdateUserProfileRequest,
   // SimpleGraphPointConfigRequest,
 } from "@/types";
 
@@ -79,5 +80,11 @@ export const accountService = {
       API_ENDPOINTS.ACCOUNT.GET_SIMPLE_GRAPH_POINT,
     );
     return response.data;
+  },
+  /**
+   * Get simple graph point config
+   */
+  async updateAccountSettings(payload: UpdateUserProfileRequest): Promise<ApiResponse<Profile>> {
+    return await put<Profile>(API_ENDPOINTS.ACCOUNT.UPDATE_ACCOUNT_SETTINGS, payload);
   },
 };
