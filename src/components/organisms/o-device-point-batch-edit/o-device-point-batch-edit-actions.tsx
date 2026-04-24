@@ -20,7 +20,8 @@ import { useAuthStore } from "@/stores";
 export const ODevicePointBatchEditActions = () => {
   const navigate = useNavigate();
   const { t } = useTranslation("device-batch");
-  const { deviceId, data, formPattern, dataRefetch } = useDevicePointBatchEditContext();
+  const { deviceId, data, formPattern, dataRefetch, deleteNavigatingRef } =
+    useDevicePointBatchEditContext();
   const { register, isRegistering } = useDevicePointBatchMutations();
   const { isAuthenticated } = useAuthStore(
     useShallow((state) => ({
@@ -49,6 +50,7 @@ export const ODevicePointBatchEditActions = () => {
   );
 
   const blockerBack = useBlocker(({ currentLocation, nextLocation }) => {
+    if (deleteNavigatingRef.current) return false;
     if (autoRedirectPath.includes(nextLocation.pathname)) return false;
     return (
       nextLocation.pathname !== currentLocation.pathname && !!data?.deviceId && !!isAuthenticated
