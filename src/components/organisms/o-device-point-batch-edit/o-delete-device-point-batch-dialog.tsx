@@ -1,16 +1,19 @@
 import { useTranslation } from "react-i18next";
+import { useNavigate } from "react-router";
 
 import { useDevicePointBatchEditContext } from "./o-device-point-batch-edit-provider";
 
 import { AButton } from "@/components/atoms/a-button";
 import { MConfirmDeleteDialog } from "@/components/molecules/m-dialog";
+import { ROUTES } from "@/lib/configs";
 import { useDevicePointBatchMutations } from "@/services/hooks";
 
 export const ODeleteDevicePointBatchDialog = () => {
   const { t } = useTranslation("device-batch");
-  const { deviceId, deleteConfirm, setDeleteConfirm, dataRefetch } =
+  const { deviceId, deleteConfirm, setDeleteConfirm, dataRefetch, deleteNavigatingRef } =
     useDevicePointBatchEditContext();
   const { deleteAll, isDeletingAll } = useDevicePointBatchMutations();
+  const navigate = useNavigate();
 
   const handleDelete = async () => {
     if (!deviceId) return;
@@ -22,6 +25,8 @@ export const ODeleteDevicePointBatchDialog = () => {
         setDeleteConfirm(false);
       },
     });
+    deleteNavigatingRef.current = true;
+    navigate(ROUTES.DASHBOARD.UTILITY.DEVICE_LIST, { replace: true });
   };
   return (
     <div className="flex justify-end">

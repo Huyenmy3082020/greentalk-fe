@@ -34,6 +34,7 @@ interface DevicePointBatchEditContextValue {
   applyDevicePattern: (deviceName: string, pattern: DevicePointPatternType) => void;
   deleteConfirm?: boolean;
   setDeleteConfirm: React.Dispatch<React.SetStateAction<boolean>>;
+  deleteNavigatingRef: React.RefObject<boolean>;
   formPattern: UseFormReturn<DevicePointBatchEditPatternFormData>;
 }
 
@@ -57,6 +58,7 @@ export const ODevicePointBatchEditProvider = ({ children }: { children: React.Re
 
   const [activeTab, setActiveTab] = React.useState<string | undefined>();
   const [deleteConfirm, setDeleteConfirm] = React.useState<boolean>(false);
+  const deleteNavigatingRef = React.useRef<boolean>(false);
 
   // ── Build flat points array from all tabs for form initialization ──────────
   const initialPoints = React.useMemo<DevicePointBatchFormPoint[]>(() => {
@@ -170,6 +172,7 @@ export const ODevicePointBatchEditProvider = ({ children }: { children: React.Re
         applyDevicePattern,
         deleteConfirm,
         setDeleteConfirm,
+        deleteNavigatingRef,
         formPattern,
       }}
     >
