@@ -32,6 +32,7 @@ export function OPcsDeviceSelector({
         label={t("filter.device")}
         options={options}
         value={selectedGroup}
+        emptyText={t("empty.select")}
         onChange={onChange}
         className="w-[320px] "
         classNames={{

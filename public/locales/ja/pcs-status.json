@@ -13,5 +13,8 @@
   },
   "tab_label": "パワコン{{index}}",
   "tab_label_main": "本体",
-  "pcs_status": "パワコン{{pcs}} ステータス{{status}}"
+  "pcs_status": "パワコン{{pcs}} ステータス{{status}}",
+  "empty": {
+    "select": "表示可能なデバイスが存在しません。"
+  }
 }

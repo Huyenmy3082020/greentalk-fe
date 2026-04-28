@@ -38,7 +38,6 @@ export const OPointInfoEditForm = ({ pointInfo, onSubmit, isLoading }: Props) =>
       (getDefaultPoinInfo(PointInfoStatus.DEVICE) as PointInfo),
     mode: "onChange",
   });
-
   const [pointStatusType, pointsTypeBits] = useWatch({
     control: form.control,
     name: ["pointStatusType", "pointsTypeBits"],

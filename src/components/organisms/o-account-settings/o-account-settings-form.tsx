@@ -17,6 +17,8 @@ import { ATabs } from "@/components/atoms/a-tabs";
 import { useI18nForm } from "@/hooks";
 // import { notification } from "@/lib/notification";
 import { applyServerFieldError } from "@/lib/helpers";
+import { getFirstErrorMessage } from "@/lib/helpers/number-helper";
+import { notification } from "@/lib/notification";
 import {
   useGetEmailPointConfig,
   useUpdateAccountSettings,
@@ -171,7 +173,18 @@ export const OAccountSettingsForm = () => {
   };
   const handleSubmitAll = async () => {
     const isValid = await form.trigger();
-    if (!isValid) return;
+
+    if (!isValid) {
+      const errors = form.formState.errors;
+
+      const message = getFirstErrorMessage(errors);
+
+      if (message) {
+        notification.error(message);
+      }
+
+      return;
+    }
 
     const data = form.getValues();
 

@@ -111,7 +111,6 @@ export function getOPointListTableColumn({
         const pointId = point.pointId;
 
         const statusElement = mapPointStatusI18n(point, t);
-        console.log(statusElement);
         return (
           <div className="flex justify-between gap-2">
             {statusElement}

@@ -76,7 +76,7 @@ export const OPointInfoCommon = ({ form, isEditing }: OPointInfoCommonProps) => 
                     name={field?.name}
                     id="deviceIntegerNumber"
                     label={t("fields.integer")}
-                    value={field?.value}
+                    value={field?.value ?? ""}
                     onChange={(e: React.ChangeEvent<HTMLInputElement>) => {
                       const value = e.target.value;
                       field.onChange(value);
@@ -98,7 +98,7 @@ export const OPointInfoCommon = ({ form, isEditing }: OPointInfoCommonProps) => 
                     name={field?.name}
                     id="deviceDecimalNumber"
                     label={t("fields.decimal")}
-                    value={field.value}
+                    value={field.value ?? ""}
                     onChange={(e: React.ChangeEvent<HTMLInputElement>) => {
                       const value = e.target.value;
                       field.onChange(value);

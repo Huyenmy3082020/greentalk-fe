@@ -17,16 +17,20 @@ export const ODeleteDevicePointBatchDialog = () => {
 
   const handleDelete = async () => {
     if (!deviceId) return;
+
     await deleteAll(deviceId, {
       onSuccess: () => {
         dataRefetch();
       },
       onSettled: () => {
         setDeleteConfirm(false);
+        deleteNavigatingRef.current = true;
+
+        navigate(ROUTES.DASHBOARD.UTILITY.DEVICE_LIST, {
+          replace: true,
+        });
       },
     });
-    deleteNavigatingRef.current = true;
-    navigate(ROUTES.DASHBOARD.UTILITY.DEVICE_LIST, { replace: true });
   };
   return (
     <div className="flex justify-end">

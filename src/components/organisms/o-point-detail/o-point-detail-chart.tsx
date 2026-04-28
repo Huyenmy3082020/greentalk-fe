@@ -13,19 +13,37 @@ type Props = {
 
 export const OPointDetailChart = ({ dataChart, pointName }: Props) => {
   const chartComponentRef = useRef<HighchartsReact.RefObject>(null);
-
   const parseBackendDate = (dateString: string): number => {
     const [datePart, timePart] = dateString.split(" ");
     const [year, month, day] = datePart.split("-").map(Number);
     const [hour, minute, second] = timePart.split(":").map(Number);
-    return Date.UTC(year, month - 1, day, hour, minute, second);
+
+    return new Date(year, month - 1, day, hour, minute, second).getTime();
   };
 
   const chartData = useMemo<Highcharts.PointOptionsObject[]>(() => {
     const dates = dataChart?.arrayDataDate;
     const values = dataChart?.arrayValue;
 
-    if (!dates || dates.length === 0) return [];
+    if (!dates || dates.length === 0) {
+      const now = Date.now();
+      const TEN_MINUTES = 10 * 60 * 1000;
+      const step = 60 * 1000;
+
+      const start = now - TEN_MINUTES;
+
+      const fakeData: Highcharts.PointOptionsObject[] = [];
+
+      for (let t = start; t <= now; t += step) {
+        fakeData.push({
+          x: t,
+          y: 0,
+          custom: { isMissing: true },
+        });
+      }
+
+      return fakeData;
+    }
 
     return dates.map((date, index) => {
       const rawValue = values?.[index];
@@ -33,12 +51,11 @@ export const OPointDetailChart = ({ dataChart, pointName }: Props) => {
 
       return {
         x: parseBackendDate(date),
-        y: isMissing ? null : rawValue,
+        y: isMissing ? 0 : rawValue,
         custom: { isMissing },
       };
     });
   }, [dataChart]);
-
   const isAllMissing = useMemo(() => {
     if (!dataChart?.arrayValue) return true;
     return dataChart.arrayValue.every((v) => v === null || v === undefined);
@@ -52,7 +69,9 @@ export const OPointDetailChart = ({ dataChart, pointName }: Props) => {
       marginLeft: 80,
       marginTop: 30,
     },
-
+    time: {
+      useUTC: false,
+    } as any,
     title: { text: undefined },
     credits: { enabled: false },
     legend: { enabled: false },
@@ -97,32 +116,41 @@ export const OPointDetailChart = ({ dataChart, pointName }: Props) => {
       gridLineDashStyle: "Dot",
       gridLineColor: "hsl(220, 10%, 85%)",
     },
-
     tooltip: {
-      backgroundColor: "rgba(255, 255, 255, 0.95)",
+      backgroundColor: "#ffffff",
       borderColor: "hsl(220, 10%, 70%)",
       borderRadius: 8,
       shadow: true,
       useHTML: true,
+      positioner: function (labelWidth, labelHeight, point) {
+        return {
+          x: point.plotX + this.chart.plotLeft - labelWidth / 2,
+          y: point.plotY + this.chart.plotTop - labelHeight - 80,
+        };
+      },
       formatter: function () {
         const timestamp = this.x as number;
         const point = this as any;
 
         if (point.custom?.isMissing) {
           return `
-            <div style="padding: 4px 8px;">
-              <div style="font-weight: 600; margin-bottom: 4px;">${pointName}</div>
-              <b>${Highcharts.dateFormat("%Y-%m-%d %H:%M:%S", timestamp)}</b><br/>
-              <span style="color: hsl(220, 10%, 50%);">N/A</span>
-            </div>
-          `;
+    <div style="padding: 4px 8px;">
+      <span>
+        ${Highcharts.dateFormat("%Y-%m-%d %H:%M:%S", timestamp)}
+      </span>
+      <div style="font-weight: 600; margin-bottom: 4px;">
+        <span style="color:  hsl(142, 70%, 45%);">${pointName}:</span>
+        <span style="color: black;"> 0</span>
+      </div>
+    </div>
+  `;
         }
 
         return `
           <div style="padding: 4px 8px;">
             <div style="font-weight: 600; margin-bottom: 4px;">${pointName}</div>
-            <b>${Highcharts.dateFormat("%Y-%m-%d %H:%M:%S", timestamp)}</b><br/>
             <span style="color: hsl(142, 70%, 45%); font-weight: 600;">
+            <p style="color: hsl(142, 70%, 45%);>${Highcharts.dateFormat("%Y-%m-%d %H:%M:%S", timestamp)}</p><br/>
               ${this.y?.toLocaleString()}${dataChart?.dataUnit || ""}
             </span>
           </div>
@@ -162,7 +190,7 @@ export const OPointDetailChart = ({ dataChart, pointName }: Props) => {
             if (point.custom?.isMissing) {
               return `
                 <div style="
-                  border: 1px solid hsl(0, 70%, 50%);
+                  border: 1px solid hsl(142, 70%, 45%);
                   padding: 4px 8px;
                   font-size: 11px;
                   background: #fff;

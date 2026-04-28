@@ -34,7 +34,7 @@ export const basePointFields = (t: TFunction) =>
     pointStatus: z.coerce.number(),
     pointType: z.coerce.number(),
     pointTypeName: z.string().optional(),
-    unitName: z.string().nullable(),
+    unitName: z.string().nullable().optional(),
     unitId: z.coerce.number().nullable(),
     deviceTypeName: z.string().optional(),
     calcPriority: z.string().optional(),
@@ -55,43 +55,58 @@ export const pointStatusType0Schema = (t: TFunction) =>
     pointTypeName: z.string(),
     pointsTypeBits: z.string().optional(),
     pointSignificantDigits: z.string().nullable(),
-    deviceIntegerNumber: z.coerce
-      .string()
-      .trim()
-      .min(1, { error: t("validation.integerNumberRequired") })
-      .refine((v) => !Number.isNaN(Number(v)), {
-        error: t("validation.integerNumberInteger"),
-      })
-      .transform((v) => Number(v))
-      .refine((v) => Number.isInteger(v), {
-        error: t("validation.integerNumberInteger"),
-      })
-      .refine((v) => v >= 1, {
-        error: t("validation.integerNumberMax"),
-      })
-      .refine((v) => v <= 9, {
-        error: t("validation.integerNumberMax"),
-      })
-      .transform((v) => String(v)),
+    deviceIntegerNumber: z
+      .union([
+        z
+          .string()
+          .trim()
+          .min(1, { error: t("validation.integerNumberRequired") })
+          .refine((v) => !Number.isNaN(Number(v)), {
+            error: t("validation.integerNumberInteger"),
+          })
+          .transform((v) => Number(v))
+          .refine((v) => Number.isInteger(v), {
+            error: t("validation.integerNumberInteger"),
+          })
+          .refine((v) => v >= 1, {
+            error: t("validation.integerNumberMax"),
+          })
+          .refine((v) => v <= 9, {
+            error: t("validation.integerNumberMax"),
+          })
+          .transform((v) => String(v)),
 
-    deviceDecimalNumber: z.coerce
-      .string()
-      .trim()
-      .min(1, { error: t("validation.decimalNumberRequired") })
-      .refine((v) => !Number.isNaN(Number(v)), {
-        error: t("validation.decimalNumberInteger"),
-      })
-      .transform((v) => Number(v))
-      .refine((v) => Number.isInteger(v), {
-        error: t("validation.decimalNumberInteger"),
-      })
-      .refine((v) => v >= 0, {
-        error: t("validation.decimalNumberMin"),
-      })
-      .refine((v) => v <= 4, {
-        error: t("validation.decimalNumberMax"),
-      })
-      .transform((v) => String(v)),
+        z.literal(""),
+        z.null(),
+        z.undefined(),
+      ])
+      .optional(),
+    deviceDecimalNumber: z
+      .union([
+        z
+          .string()
+          .trim()
+          .min(1, { error: t("validation.decimalNumberRequired") })
+          .refine((v) => !Number.isNaN(Number(v)), {
+            error: t("validation.decimalNumberInteger"),
+          })
+          .transform((v) => Number(v))
+          .refine((v) => Number.isInteger(v), {
+            error: t("validation.decimalNumberInteger"),
+          })
+          .refine((v) => v >= 0, {
+            error: t("validation.decimalNumberMin"),
+          })
+          .refine((v) => v <= 4, {
+            error: t("validation.decimalNumberMax"),
+          })
+          .transform((v) => String(v)),
+
+        z.literal(""),
+        z.null(),
+        z.undefined(),
+      ])
+      .optional(),
   });
 
 export const pointStatusType1Schema = (t: TFunction) =>

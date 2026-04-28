@@ -13,5 +13,8 @@
   "ST": "Starting up",
   "tab_label": "Power Conditioner {{index}}",
   "tab_label_main": "Main Unit",
-  "pcs_status": "Power Conditioner {{pcs}} Status {{status}}"
+  "pcs_status": "Power Conditioner {{pcs}} Status {{status}}",
+  "empty": {
+    "select": "No displayable devices are available."
+  }
 }

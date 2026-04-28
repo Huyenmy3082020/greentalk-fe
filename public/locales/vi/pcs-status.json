@@ -13,5 +13,8 @@
   "ST": "Đang khởi động",
   "tab_label": "Bộ biến tần {{index}}",
   "tab_label_main": "Phần chính",
-  "pcs_status": "Trạng thái {{status}} của bộ biến tần {{pcs}}"
+  "pcs_status": "Trạng thái {{status}} của bộ biến tần {{pcs}}",
+  "empty": {
+    "select": "Không có thiết bị nào có thể hiển thị."
+  }
 }

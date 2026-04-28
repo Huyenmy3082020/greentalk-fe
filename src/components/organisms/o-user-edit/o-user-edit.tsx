@@ -20,6 +20,7 @@ import { useI18nForm } from "@/hooks";
 import { ROUTES, getSearchParamValue } from "@/lib/configs";
 import { ROLE } from "@/lib/constants/role";
 import { applyServerFieldError } from "@/lib/helpers";
+import { getFirstErrorMessage } from "@/lib/helpers/number-helper";
 import { notification } from "@/lib/notification";
 import {
   useEmailConfigQuery,
@@ -224,16 +225,6 @@ export const OUserEdit = () => {
        * @param obj - Error object from react-hook-form.
        * @returns First error message string or undefined.
        */
-      const getFirstErrorMessage = (obj: unknown): string | undefined => {
-        if (!obj || typeof obj !== "object") return undefined;
-        const record = obj as Record<string, unknown>;
-        if (typeof record.message === "string") return record.message;
-        for (const value of Object.values(record)) {
-          const msg = getFirstErrorMessage(value);
-          if (msg) return msg;
-        }
-        return undefined;
-      };
 
       const message = getFirstErrorMessage(errors);
       if (message) {
